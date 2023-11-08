@@ -1,17 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { UtilsComponent } from '@ng-smz/utils';
-import { TemplatesComponent } from '@ng-smz/templates';
-import { ComponentsComponent } from '@ng-smz/components';
+import { SmzUtilsStateService } from '@ng-smz/utils';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, UtilsComponent, TemplatesComponent, ComponentsComponent],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  imports: [CommonModule, RouterOutlet],
+  template: `<router-outlet></router-outlet>`
 })
 export class AppComponent {
   title = 'demo';
+  constructor() {
+    inject(SmzUtilsStateService);
+  }
 }

@@ -147,7 +147,7 @@
       "script": "start:demo",
       "options": {
         "cwd": "showcases",
-        "statusbar": { "hide" : true }
+        "statusbar": { "hide" : false }
       },
       "presentation": {
         "group": "serveWindow",
