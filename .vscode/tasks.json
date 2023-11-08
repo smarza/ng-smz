@@ -1,0 +1,169 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    // -------------------
+    // INSTALLS
+    {
+      "label": "Install in Packages",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "options": {
+        "cwd": "packages"
+      }
+    },
+    {
+      "label": "Install in Showcases",
+      "type": "shell",
+      "command": "npm",
+      "args": ["install"],
+      "options": {
+        "cwd": "showcases"
+      }
+    },
+    // -------------------
+    // WATCHS IN PACKAGES
+    {
+      "label": "Watch Components in Packages",
+      "type": "npm",
+      "script": "watch:components",
+      "options": {
+        "cwd": "packages",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "watchWindow",
+				"reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Compiling\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Compilation complete.*"
+					}
+				}
+			},
+    },
+    {
+      "label": "Watch Templates in Packages",
+      "type": "npm",
+      "script": "watch:templates",
+      "options": {
+        "cwd": "packages",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "watchWindow",
+				"reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Compiling\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Compilation complete.*"
+					}
+				}
+			},
+    },
+    {
+      "label": "Watch Utils in Packages",
+      "type": "npm",
+      "script": "watch:utils",
+      "options": {
+        "cwd": "packages",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "watchWindow",
+				"reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Compiling\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Compilation complete.*"
+					}
+				}
+			},
+    },
+    {
+      "label": "Watch all in Packages",
+      "dependsOn": ["Watch Components in Packages", "Watch Templates in Packages", "Watch Utils in Packages"],
+      "dependsOrder": "parallel"
+    },
+    // -------------------
+    // WATCHS IN SHOWCASES
+    {
+      "label": "Watch Demo in Showcases",
+      "type": "npm",
+      "script": "start:demo",
+      "options": {
+        "cwd": "showcases",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "serveWindow",
+				"reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Demo in Showcases",
+			"dependsOn":["Watch all in Packages", "Watch Demo in Showcases"],
+      "dependsOrder": "sequence",
+      "presentation": {
+        "group": "serveWindow",
+				"reveal": "always",
+        "panel": "new"
+      }
+    },
+  ]
+}
