@@ -156,7 +156,7 @@
       }
     },
     {
-      "label": "Demo in Showcases",
+      "label": "Demo: 4901",
 			"dependsOn":["Watch all in Packages", "Watch Demo in Showcases"],
       "dependsOrder": "sequence",
       "presentation": {
