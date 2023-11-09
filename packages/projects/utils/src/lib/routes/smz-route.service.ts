@@ -21,4 +21,12 @@ export class SmzRouteService {
     this.store.dispatch(new Navigate([`/${GlobalInjector.config.routes.authenticatedRoutePath}`]));
   }
 
+  public navigateToDiagnosticDataCollect(exceptionMessage: string, stackTrace: string, messages: string[]): void {
+    throw 'Not Implemented';
+  }
+
+  public navigateToErrors(): void {
+    throw 'Not Implemented';
+  }
+
 }

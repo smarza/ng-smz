@@ -1,11 +1,14 @@
-import { Injector, ModuleWithProviders, NgModule, inject } from '@angular/core';
+import { ErrorHandler, Injector, ModuleWithProviders, NgModule, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { GlobalInjector } from '../common/global-injector';
 import { PermissionsService } from '../auth/permissions.service';
 import { runRoutesInitialization } from './routes-initialization';
 import { LoggerService } from '../logger/logger.service';
 import { LogLevel } from '../logger/log-level';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { AuthInterceptor } from '../auth/auth.interceptor';
+import { HttpErrorInterceptor } from '../error-handler/error.interceptor';
+import { GlobalErrorHandler } from '../error-handler/global-error.interceptor';
 
 @NgModule({
   declarations: [],
@@ -13,6 +16,22 @@ import { HttpClientModule } from '@angular/common/http';
     HttpClientModule
   ],
   exports: [
+  ],
+  providers: [
+    {
+      provide: ErrorHandler,
+      useClass: GlobalErrorHandler
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpErrorInterceptor,
+      multi: true
+    },
   ]
 })
 export class NgSmzUtilsModule {
