@@ -12,6 +12,18 @@ export class PermissionsService {
 
   public canActivate(currentUser: UserTokenService): boolean {
 
+    if (!currentUser.isAuthenticated) {
+
+      try {
+        this.logger.info('User not authenticated, trying to login from localstorage...');
+        currentUser.retrieveLocalUserToken();
+      }
+      catch (ex) {
+        this.logger.warn('Error while trying to authenticate the user: ', ex);
+      }
+
+    }
+
     if (currentUser.isAuthenticated) {
 
       const hasAccess = true;

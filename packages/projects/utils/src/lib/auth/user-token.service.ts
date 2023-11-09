@@ -18,6 +18,19 @@ export class UserTokenService {
   public get refreshToken() { return this._refreshToken; }
   public get accessToken() { return this._accessToken; }
 
+  constructor() {
+    this.retrieveLocalUserToken();
+  }
+
+  public retrieveLocalUserToken(): void {
+    this.logger.info('Loading UserToken from storage');
+
+    this._accessToken = localStorage.getItem(this._storagePrefix + '_access_token');
+    this._refreshToken = localStorage.getItem(this._storagePrefix + '_refresh_token');
+
+    this._userdata = this.generateUserData(this._accessToken!);
+  }
+
   public setStoragePrefix(prefix: string): void {
     this._storagePrefix = prefix;
   }
@@ -37,11 +50,15 @@ export class UserTokenService {
 
     localStorage.setItem(this._storagePrefix + '_access_token', accessToken);
     localStorage.setItem(this._storagePrefix + '_refresh_token', refreshToken);
-
-    this.logger.info('New UserData', this._userdata);
   }
 
   private generateUserData(token: string): any {
+
+    if (token == null) {
+      this.logger.warn('No UserData because accessToken is null');
+      return null;
+    }
+
     const jwtDecoder = new JwtHelperService();
     const data = jwtDecoder.decodeToken(token);
 
@@ -107,6 +124,7 @@ export class UserTokenService {
       user.roles = [];
     }
 
+    this.logger.info('New UserData', this._userdata);
     return user;
   }
 }
