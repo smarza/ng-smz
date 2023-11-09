@@ -1,12 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 import { UserTokenService } from '../user-token/user-token.service';
 import { SmzRouteService } from '../../../routes/smz-route.service';
+import { LoggerService } from '../../../logger/logger.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PermissionsService {
   private readonly smzRouteService = inject(SmzRouteService);
+  private readonly logger = inject(LoggerService);
 
   public canActivate(currentUser: UserTokenService): boolean {
 

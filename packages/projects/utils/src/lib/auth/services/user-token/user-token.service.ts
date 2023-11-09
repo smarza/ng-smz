@@ -1,31 +1,22 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { compareInsensitive } from '../../../common/utils';
+import { LoggerService } from '../../../logger/logger.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserTokenService {
+  private readonly logger = inject(LoggerService);
   private _userdata: any | null = null;
   private _refreshToken: string | null = null;
   private _accessToken: string | null = null;
   private _storagePrefix: string = 'app';
-  private _accessTokenClaims: {
-    claimName: string;
-    propertyName: string;
-    type: 'string' | 'array' | 'boolean';
-  }[] = [];
-
+  private _accessTokenClaims: { claimName: string; propertyName: string; type: 'string' | 'array' | 'boolean'; }[] = [];
   public get isAuthenticated(): boolean { return this.userData != null };
-  public get userData() {
-    return this._userdata;
-  }
-  public get refreshToken() {
-    return this._refreshToken;
-  }
-  public get accessToken() {
-    return this._accessToken;
-  }
+  public get userData() { return this._userdata; }
+  public get refreshToken() { return this._refreshToken; }
+  public get accessToken() { return this._accessToken; }
 
   public setStoragePrefix(prefix: string): void {
     this._storagePrefix = prefix;
@@ -38,12 +29,16 @@ export class UserTokenService {
   }
 
   public registerUser(accessToken: string, refreshToken: string): void {
+    this.logger.info('Registering new UserToken');
+
     this._userdata = this.generateUserData(accessToken);
     this._accessToken = accessToken;
     this._refreshToken = refreshToken;
 
     localStorage.setItem(this._storagePrefix + '_access_token', accessToken);
     localStorage.setItem(this._storagePrefix + '_refresh_token', refreshToken);
+
+    this.logger.info('New UserData', this._userdata);
   }
 
   private generateUserData(token: string): any {
@@ -67,7 +62,7 @@ export class UserTokenService {
           finalValue = compareInsensitive(value, 'true');
         }
         else {
-          throw new Error('Unsuported claim type in the ngx-rbk-utils library');
+          this.logger.error('Unsuported claim type in the ngx-rbk-utils library', value);
         }
       } else {
         if (key.type === 'string') {
@@ -80,7 +75,7 @@ export class UserTokenService {
           finalValue = compareInsensitive(value, 'true');
         }
         else {
-          throw new Error('Unsuported claim type in the ngx-rbk-utils library');
+          this.logger.error('Unsuported claim type in the ngx-rbk-utils library', value);
         }
       }
 
@@ -95,9 +90,7 @@ export class UserTokenService {
           user[key.propertyName] = '';
         }
         else {
-          throw new Error(
-            'Unsupported type: ' + key.type + ', please update the library'
-          );
+          this.logger.error('Unsupported type: ' + key.type + ', please update the library');
         }
       }
     }

@@ -7,6 +7,8 @@ import { SmzRouteBuilder } from '../routes/smz-routes';
 import { PermissionsService } from '../auth/services/permissions/permissions.service';
 import { SMZ_LOGIN_PAGE, SmzLoginPageComponent } from '../login-page/smz-login-page.component';
 import { runRoutesInitialization } from './routes-initialization';
+import { LoggerService } from '../logger/logger.service';
+import { LogLevel } from '../logger/log-level';
 
 @NgModule({
   declarations: [],
@@ -17,8 +19,12 @@ import { runRoutesInitialization } from './routes-initialization';
 })
 export class NgSmzUtilsModule {
   permissionsService = inject(PermissionsService);
+  logger = inject(LoggerService);
   constructor(injector: Injector, router: Router) {
     GlobalInjector.instance = injector;
+
+    this.logger.setLogLevel(LogLevel.Error);
+
     runRoutesInitialization(router);
   }
 

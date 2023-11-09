@@ -18,3 +18,6 @@ export * from './lib/states/build-state';
 
 export * from './lib/initialization/global-injector';
 export * from './lib/initialization/smz-utils.module';
+
+export * from './lib/logger/logger.service';
+export * from './lib/logger/log-level';
