@@ -17,3 +17,5 @@ export * from './lib/initialization/smz-utils.module';
 
 export * from './lib/logger/logger.service';
 export * from './lib/logger/log-level';
+
+export * from './lib/models/smz-utils.config';

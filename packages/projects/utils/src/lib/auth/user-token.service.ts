@@ -2,6 +2,7 @@ import { Injectable, Signal, WritableSignal, computed, inject, signal } from '@a
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { compareInsensitive } from '../common/utils';
 import { LoggerService } from '../logger/logger.service';
+import { GlobalInjector } from '../common/global-injector';
 
 interface UserTokenData<T> {
   userdata: T | null;
@@ -16,9 +17,11 @@ export class UserTokenService {
   private readonly logger = inject(LoggerService);
   private readonly data: WritableSignal<UserTokenData<unknown>> = signal({ userdata: null, accessToken: null, refreshToken: null });
   public readonly isAuthenticated: Signal<boolean> = computed(() => this.data().userdata != null);
-
+  public readonly userdata: Signal<any> = computed(() => {
+    console.log(this.data());
+    return this.data().userdata;
+  });
   private _storagePrefix: string = 'app';
-  private _accessTokenClaims: { claimName: string; propertyName: string; type: 'string' | 'array' | 'boolean'; }[] = [];
 
   constructor() {
     this.retrieveLocalUserToken();
@@ -64,7 +67,9 @@ export class UserTokenService {
 
     const user: any = {};
 
-    for (const key of this._accessTokenClaims) {
+    const config = GlobalInjector.config.authentication;
+
+    for (const key of config.accessTokenClaims ?? []) {
       const value = data[key.claimName];
       let finalValue: any;
 
@@ -124,7 +129,7 @@ export class UserTokenService {
       user.roles = [];
     }
 
-    this.logger.info('New UserData', this.data().userdata);
+    this.logger.info('New UserData', user);
     return user;
   }
 }

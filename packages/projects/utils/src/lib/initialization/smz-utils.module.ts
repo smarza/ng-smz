@@ -5,10 +5,12 @@ import { PermissionsService } from '../auth/permissions.service';
 import { runRoutesInitialization } from './routes-initialization';
 import { LoggerService } from '../logger/logger.service';
 import { LogLevel } from '../logger/log-level';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [],
   imports: [
+    HttpClientModule
   ],
   exports: [
   ]
