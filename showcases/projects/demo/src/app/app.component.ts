@@ -9,14 +9,16 @@ import { UserTokenService } from '@ng-smz/utils';
   imports: [CommonModule, RouterOutlet],
   template: `
   <div>isAuthenticated: {{ userTokenService.isAuthenticated() }}</div>
-  <ng-container *ngIf="userTokenService.isAuthenticated()">
+
+  @if(userTokenService.isAuthenticated()) {
     <div>Usuário: {{ userTokenService.userdata().username }}</div>
-  </ng-container>
+  }
+
   <router-outlet></router-outlet>
   `
 })
 export class AppComponent {
-  public userTokenService = inject(UserTokenService);
+  public readonly userTokenService = inject(UserTokenService);
 
   constructor() {
   }

@@ -17,10 +17,7 @@ export class UserTokenService {
   private readonly logger = inject(LoggerService);
   private readonly data: WritableSignal<UserTokenData<unknown>> = signal({ userdata: null, accessToken: null, refreshToken: null });
   public readonly isAuthenticated: Signal<boolean> = computed(() => this.data().userdata != null);
-  public readonly userdata: Signal<any> = computed(() => {
-    console.log(this.data());
-    return this.data().userdata;
-  });
+  public readonly userdata: Signal<any> = computed(() => this.data().userdata);
   private _storagePrefix: string = 'app';
 
   constructor() {
@@ -42,6 +39,9 @@ export class UserTokenService {
   }
 
   public unRegisterUser(): void {
+    localStorage.removeItem(this._storagePrefix + '_access_token');
+    localStorage.removeItem(this._storagePrefix + '_refresh_token');
+
     this.data.set({ userdata: null, accessToken: null, refreshToken: null });
   }
 
