@@ -1,22 +1,24 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Signal, WritableSignal, computed, inject, signal } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { compareInsensitive } from '../common/utils';
 import { LoggerService } from '../logger/logger.service';
+
+interface UserTokenData<T> {
+  userdata: T | null;
+  accessToken: string | null;
+  refreshToken: string | null;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserTokenService {
   private readonly logger = inject(LoggerService);
-  private _userdata: any | null = null;
-  private _refreshToken: string | null = null;
-  private _accessToken: string | null = null;
+  private readonly data: WritableSignal<UserTokenData<unknown>> = signal({ userdata: null, accessToken: null, refreshToken: null });
+  public readonly isAuthenticated: Signal<boolean> = computed(() => this.data().userdata != null);
+
   private _storagePrefix: string = 'app';
   private _accessTokenClaims: { claimName: string; propertyName: string; type: 'string' | 'array' | 'boolean'; }[] = [];
-  public get isAuthenticated(): boolean { return this.userData != null };
-  public get userData() { return this._userdata; }
-  public get refreshToken() { return this._refreshToken; }
-  public get accessToken() { return this._accessToken; }
 
   constructor() {
     this.retrieveLocalUserToken();
@@ -25,10 +27,11 @@ export class UserTokenService {
   public retrieveLocalUserToken(): void {
     this.logger.info('Loading UserToken from storage');
 
-    this._accessToken = localStorage.getItem(this._storagePrefix + '_access_token');
-    this._refreshToken = localStorage.getItem(this._storagePrefix + '_refresh_token');
+    const accessToken = localStorage.getItem(this._storagePrefix + '_access_token');
+    const refreshToken = localStorage.getItem(this._storagePrefix + '_refresh_token');
+    const userdata = this.generateUserData(accessToken!);
 
-    this._userdata = this.generateUserData(this._accessToken!);
+    this.data.set({ userdata, accessToken, refreshToken });
   }
 
   public setStoragePrefix(prefix: string): void {
@@ -36,17 +39,14 @@ export class UserTokenService {
   }
 
   public unRegisterUser(): void {
-    this._userdata = null;
-    this._refreshToken = null;
-    this._accessToken = null;
+    this.data.set({ userdata: null, accessToken: null, refreshToken: null });
   }
 
   public registerUser(accessToken: string, refreshToken: string): void {
     this.logger.info('Registering new UserToken');
 
-    this._userdata = this.generateUserData(accessToken);
-    this._accessToken = accessToken;
-    this._refreshToken = refreshToken;
+    const userdata = this.generateUserData(accessToken!);
+    this.data.set({ userdata, accessToken, refreshToken });
 
     localStorage.setItem(this._storagePrefix + '_access_token', accessToken);
     localStorage.setItem(this._storagePrefix + '_refresh_token', refreshToken);
@@ -124,7 +124,7 @@ export class UserTokenService {
       user.roles = [];
     }
 
-    this.logger.info('New UserData', this._userdata);
+    this.logger.info('New UserData', this.data().userdata);
     return user;
   }
 }

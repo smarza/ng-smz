@@ -10,13 +10,13 @@ export class PermissionsService {
   private readonly smzRouteService = inject(SmzRouteService);
   private readonly logger = inject(LoggerService);
 
-  public canActivate(currentUser: UserTokenService): boolean {
+  public canActivate(userToken: UserTokenService): boolean {
 
-    if (!currentUser.isAuthenticated) {
+    if (!userToken.isAuthenticated()) {
 
       try {
         this.logger.info('User not authenticated, trying to login from localstorage...');
-        currentUser.retrieveLocalUserToken();
+        userToken.retrieveLocalUserToken();
       }
       catch (ex) {
         this.logger.warn('Error while trying to authenticate the user: ', ex);
@@ -24,9 +24,11 @@ export class PermissionsService {
 
     }
 
-    if (currentUser.isAuthenticated) {
+    if (userToken.isAuthenticated()) {
 
       const hasAccess = true;
+
+      // TODO: Validar se o usuário possui as claims para essa rota
 
       if (hasAccess) {
         // Valida acesso caso o usuário tenha as Claims requeridas na rota
