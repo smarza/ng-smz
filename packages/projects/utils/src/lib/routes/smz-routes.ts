@@ -1,4 +1,4 @@
-import { GlobalInjector } from '../initialization/global-injector';
+import { GlobalInjector } from '../common/global-injector';
 
 export class SmzRouteBuilder {
   private isAnonymous = false;

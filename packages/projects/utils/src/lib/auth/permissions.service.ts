@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { UserTokenService } from '../user-token/user-token.service';
-import { SmzRouteService } from '../../../routes/smz-route.service';
-import { LoggerService } from '../../../logger/logger.service';
+import { UserTokenService } from './user-token.service';
+import { SmzRouteService } from '../routes/smz-route.service';
+import { LoggerService } from '../logger/logger.service';
 
 @Injectable({
   providedIn: 'root'

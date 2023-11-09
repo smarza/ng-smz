@@ -1,11 +1,7 @@
 import { Injector, ModuleWithProviders, NgModule, inject } from '@angular/core';
-import { Store } from '@ngxs/store';
 import { Router } from '@angular/router';
-import { GlobalInjector } from './global-injector';
-import { smzAuthGuard } from '../auth/guards/smz-auth.guard';
-import { SmzRouteBuilder } from '../routes/smz-routes';
-import { PermissionsService } from '../auth/services/permissions/permissions.service';
-import { SMZ_LOGIN_PAGE, SmzLoginPageComponent } from '../login-page/smz-login-page.component';
+import { GlobalInjector } from '../common/global-injector';
+import { PermissionsService } from '../auth/permissions.service';
 import { runRoutesInitialization } from './routes-initialization';
 import { LoggerService } from '../logger/logger.service';
 import { LogLevel } from '../logger/log-level';

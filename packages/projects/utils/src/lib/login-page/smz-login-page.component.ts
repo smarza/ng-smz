@@ -1,9 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { UserTokenService } from '../auth/services/user-token/user-token.service';
-import { Store } from '@ngxs/store';
-import { Navigate } from '@ngxs/router-plugin';
+import { UserTokenService } from '../auth/user-token.service';
 import { SmzRouteService } from '../routes/smz-route.service';
 
 export const SMZ_LOGIN_PAGE = 'login';

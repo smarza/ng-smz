@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
-import { compareInsensitive } from '../../../common/utils';
-import { LoggerService } from '../../../logger/logger.service';
+import { compareInsensitive } from '../common/utils';
+import { LoggerService } from '../logger/logger.service';
 
 @Injectable({
   providedIn: 'root',

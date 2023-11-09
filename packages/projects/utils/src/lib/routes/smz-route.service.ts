@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { Navigate } from '@ngxs/router-plugin';
-import { GlobalInjector } from '../initialization/global-injector';
+import { GlobalInjector } from '../common/global-injector';
 import { LoggerService } from '../logger/logger.service';
 
 @Injectable({

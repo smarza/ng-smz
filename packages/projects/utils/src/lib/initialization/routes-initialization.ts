@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
-import { GlobalInjector } from './global-injector';
-import { smzAuthGuard } from '../auth/guards/smz-auth.guard';
+import { GlobalInjector } from '../common/global-injector';
+import { smzAuthGuard } from '../auth/auth.guard';
 
 export function runRoutesInitialization(router: Router) {
   const config = GlobalInjector.config;

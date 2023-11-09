@@ -1,5 +1,5 @@
 import { Injector } from '@angular/core';
-import { NgSmzUtilsConfig } from './smz-utils.config';
+import { NgSmzUtilsConfig } from '../initialization/smz-utils.config';
 
 export class GlobalInjector {
   public static instance: Injector;
