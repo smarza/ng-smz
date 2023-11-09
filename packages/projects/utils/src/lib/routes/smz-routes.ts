@@ -1,36 +1,20 @@
-import { Route, Routes } from '@angular/router';
-import { smzAuthGuard } from '../auth/guards/smz-auth.guard';
-
-const rootRoute: Route = { path: '', redirectTo: '/', pathMatch: 'full' };
-
-const anonymousRoute: Route = {
-  path: '',
-  canActivate: [],
-  children: [],
-};
-
-const authenticatedRoute: Route = {
-  path: '',
-  canActivate: [smzAuthGuard],
-  children: [],
-};
-
-export const smzRoutes: Routes = [
-  rootRoute,
-  anonymousRoute,
-  authenticatedRoute
-];
+import { GlobalInjector } from '../initialization/global-injector';
 
 export class SmzRouteBuilder {
   private isAnonymous = false;
 
   constructor(private path: string, private component: any) {
-
   }
 
   public isRoot(): SmzRouteBuilder {
-    rootRoute.redirectTo = this.path;
+    GlobalInjector.config.routes.rootRoute.redirectTo = this.path;
+    GlobalInjector.config.routes.authenticatedRoutePath = this.path;
     return this;
+  }
+
+  public isLogin(): SmzRouteBuilder {
+    GlobalInjector.config.routes.loginRoutePath = this.path;
+    return this.allowAnonymous();
   }
 
   public allowAnonymous(): SmzRouteBuilder {
@@ -40,11 +24,12 @@ export class SmzRouteBuilder {
 
   public execute(): SmzRouteBuilder {
     if (this.isAnonymous) {
-      anonymousRoute?.children?.push({ path: this.path, component: this.component });
+      GlobalInjector.config.routes.anonymousRoute.children?.push({ path: this.path, component: this.component });
     }
     else {
-      authenticatedRoute?.children?.push({ path: this.path, component: this.component });
+      GlobalInjector.config.routes.authenticatedRoute.children?.push({ path: this.path, component: this.component });
     }
+
     return this;
   }
 

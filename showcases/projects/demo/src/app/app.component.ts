@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { SmzUtilsStateService } from '@ng-smz/utils';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +11,5 @@ import { SmzUtilsStateService } from '@ng-smz/utils';
 export class AppComponent {
   title = 'demo';
   constructor() {
-    inject(SmzUtilsStateService);
   }
 }

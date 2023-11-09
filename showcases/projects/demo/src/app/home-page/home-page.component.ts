@@ -1,7 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { UserTokenService } from '@ng-smz/utils';
+import { SMZ_LOGIN_PAGE, UserTokenService } from '@ng-smz/utils';
+import { Store } from '@ngxs/store';
+import { Navigate } from '@ngxs/router-plugin';
 
 export const HOME_PATH = 'home';
 
@@ -14,15 +16,16 @@ export const HOME_PATH = 'home';
       home-page works!
     </p>
     <button type="button" (click)="logout()">Logout</button>
-    <button type="button" routerLink="/login">Ir para Login</button>
   `,
   styles: ``
 })
 export class HomePageComponent {
   private userTokenService = inject(UserTokenService);
+  private store = inject(Store);
 
   public logout(): void {
     this.userTokenService.unRegisterUser();
+    this.store.dispatch(new Navigate([SMZ_LOGIN_PAGE]));
   }
 
 }

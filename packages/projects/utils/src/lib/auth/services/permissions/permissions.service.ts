@@ -1,22 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { UserTokenService } from '../user-token/user-token.service';
+import { SmzRouteService } from '../../../routes/smz-route.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PermissionsService {
-  private _authenticatedRoot: string = '/';
-  private _nonAuthenticatedRoot: string = '/';
-
-  public setAuthenticatedRoot(path: string): PermissionsService {
-    this._authenticatedRoot = path;
-    return this;
-  }
-
-  public setnonAuthenticatedRoot(path: string): PermissionsService {
-    this._nonAuthenticatedRoot = path;
-    return this;
-  }
+  private readonly smzRouteService = inject(SmzRouteService);
 
   public canActivate(currentUser: UserTokenService): boolean {
 
@@ -31,14 +21,15 @@ export class PermissionsService {
       else {
         // Usuário sem permissão de acesso a rota
         // Navegar para a rota authenticada
-        // _authenticatedRoot
+        this.smzRouteService.navigateToAuthenticatedRoot();
         return false;
       }
 
     }
 
     // Navegar para a rota não authenticada
-    // _nonAuthenticatedRoot
+    this.smzRouteService.navigateToLogin();
+
     return false;
   }
 

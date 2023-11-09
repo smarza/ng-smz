@@ -44,9 +44,6 @@ export class UserTokenService {
 
     localStorage.setItem(this._storagePrefix + '_access_token', accessToken);
     localStorage.setItem(this._storagePrefix + '_refresh_token', refreshToken);
-
-    console.log('_userdata', this._userdata);
-    console.log('isAuthenticated ?', this.isAuthenticated);
   }
 
   private generateUserData(token: string): any {
