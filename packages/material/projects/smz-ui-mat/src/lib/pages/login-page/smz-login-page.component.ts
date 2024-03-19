@@ -14,16 +14,10 @@ export const SMZ_LOGIN_PAGE = 'login';
     <p>
       smz-mat-login-page works!
     </p>
-    <button mat-flat-button color="primary" (click)="fakeLogin()">Login com Token hardcoded</button>
-    <button mat-flat-button color="primary" (click)="login()">Login pegando Token da Api</button>
-
-    <div class="login-container">
-    <form class="login-form" (submit)="login()">
-      <input type="email" placeholder="Email" name="email" required>
-      <input type="password" placeholder="Password" name="password" required>
-      <button type="submit">Login</button>
-    </form>
-  </div>
+    <div class="flex items-center justify-start gap-4">
+      <button mat-flat-button color="primary" (click)="fakeLogin()">Login com Token hardcoded</button>
+      <button mat-flat-button color="primary" (click)="login()">Login pegando Token da Api</button>
+    </div>
   `,
   styles: ``
 })

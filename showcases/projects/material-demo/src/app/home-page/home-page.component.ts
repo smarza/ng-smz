@@ -15,7 +15,7 @@ export const HOME_PATH = 'home';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <p>
+    <p class="text-yellow-200">
       home-page works!
     </p>
     <button type="button" (click)="logout()">Logout</button>
