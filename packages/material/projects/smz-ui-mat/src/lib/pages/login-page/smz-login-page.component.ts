@@ -16,6 +16,14 @@ export const SMZ_LOGIN_PAGE = 'login';
     </p>
     <button mat-flat-button color="primary" (click)="fakeLogin()">Login com Token hardcoded</button>
     <button mat-flat-button color="primary" (click)="login()">Login pegando Token da Api</button>
+
+    <div class="login-container">
+    <form class="login-form" (submit)="login()">
+      <input type="email" placeholder="Email" name="email" required>
+      <input type="password" placeholder="Password" name="password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
   `,
   styles: ``
 })

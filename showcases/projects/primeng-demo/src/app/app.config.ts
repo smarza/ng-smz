@@ -6,7 +6,7 @@ import { GlobalInjector, NgSmzUtilsConfig, NgSmzUtilsModule, SmzRouteBuilder } f
 import { environment } from '../environments/environment';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { HOME_PATH, HomePageComponent } from './home-page/home-page.component';
-import { SMZ_LOGIN_PAGE, SmzLoginPageComponent } from '@ng-smz/ui-primeng';
+import { SMZ_LOGIN_PAGE, SmzLoginPageComponent, UiInitializationService } from '@ng-smz/ui-primeng';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -25,6 +25,10 @@ export const appConfig: ApplicationConfig = {
           new SmzRouteBuilder(SMZ_LOGIN_PAGE, SmzLoginPageComponent)
             .isLogin()
             .execute();
+
+          setTimeout(() => {
+            GlobalInjector.instance.get(UiInitializationService);
+          }, 0);
 
         }),
 

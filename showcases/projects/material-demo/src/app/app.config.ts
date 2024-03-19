@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { NgxsModule } from '@ngxs/store';
 import { GlobalInjector, NgSmzUtilsConfig, NgSmzUtilsModule, SmzRouteBuilder } from '@ng-smz/core';
-import { SMZ_LOGIN_PAGE, SmzLoginPageComponent } from '@ng-smz/ui-mat';
+import { SMZ_LOGIN_PAGE, SmzLoginPageComponent, UiInitializationService } from '@ng-smz/ui-mat';
 import { environment } from '../environments/environment';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { HOME_PATH, HomePageComponent } from './home-page/home-page.component';
@@ -25,6 +25,10 @@ export const appConfig: ApplicationConfig = {
           new SmzRouteBuilder(SMZ_LOGIN_PAGE, SmzLoginPageComponent)
             .isLogin()
             .execute();
+
+          setTimeout(() => {
+            GlobalInjector.instance.get(UiInitializationService);
+          }, 0);
 
         }),
 
