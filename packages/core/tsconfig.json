@@ -24,12 +24,8 @@
       "dom"
     ],
     "paths": {
-      "templates": [
-        "./dist/templates"
-      ],
-      "smz-core": [
-        "./dist/smz-core"
-      ]
+      "@ng-smz/ui-layouts": ["./dist/smz-ui-layouts"],
+      "@ng-smz/core": ["./dist/smz-core"],
     }
   },
   "angularCompilerOptions": {

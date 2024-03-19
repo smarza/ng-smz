@@ -4,3 +4,5 @@
 
 export * from './lib/smz-ui-mat.service';
 export * from './lib/smz-ui-mat.component';
+
+export * from './lib/pages/login-page/smz-login-page.component';

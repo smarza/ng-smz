@@ -1,23 +1,21 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { UserTokenService } from '../auth/user-token.service';
-import { SmzRouteService } from '../routes/smz-route.service';
-import { AuthenticationService } from '../auth/authentication.service';
-import { LoginPayload } from '../auth/api-auth.service';
+import { AuthenticationService, LoginPayload, SmzRouteService, UserTokenService } from '@ng-smz/core';
+import { ButtonModule } from 'primeng/button';
 
 export const SMZ_LOGIN_PAGE = 'login';
 
 @Component({
-  selector: 'smz-smz-login-page',
+  selector: 'smz-login-page',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, ButtonModule],
   template: `
     <p>
-      smz-login-page works!
+      smz-primeng-login-page works!
     </p>
-    <button type="button" (click)="fakeLogin()">Login com Token hardcoded</button>
-    <button type="button" (click)="login()">Login pegando Token da Api</button>
+    <button pButton (click)="fakeLogin()">Login com Token hardcoded</button>
+    <button pButton (click)="login()">Login pegando Token da Api</button>
   `,
   styles: ``
 })

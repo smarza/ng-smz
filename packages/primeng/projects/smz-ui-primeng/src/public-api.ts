@@ -4,3 +4,5 @@
 
 export * from './lib/smz-ui-primeng.service';
 export * from './lib/smz-ui-primeng.component';
+
+export * from './lib/pages/login-page/smz-login-page.component';

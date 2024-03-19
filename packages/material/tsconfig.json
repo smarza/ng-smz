@@ -17,9 +17,8 @@
     "moduleResolution": "node",
     "importHelpers": true,
     "paths": {
-      "smz-ui-mat": [
-        "./dist/smz-ui-mat"
-      ]
+      "@ng-smz/ui-layouts": ["../core/dist/smz-ui-layouts"],
+      "@ng-smz/core": ["../core/dist/smz-core"]
     },
     "target": "ES2022",
     "module": "ES2022",

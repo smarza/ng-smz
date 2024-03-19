@@ -8,6 +8,7 @@ import { UserTokenService } from '@ng-smz/core';
   standalone: true,
   imports: [CommonModule, RouterOutlet],
   template: `
+  Demo With Material
   <div>isAuthenticated: {{ userTokenService.isAuthenticated() }}</div>
 
   @if(userTokenService.isAuthenticated()) {

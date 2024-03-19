@@ -2,10 +2,11 @@ import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { NgxsModule } from '@ngxs/store';
-import { GlobalInjector, NgSmzUtilsConfig, NgSmzUtilsModule, SMZ_LOGIN_PAGE, SmzLoginPageComponent, SmzRouteBuilder } from '@ng-smz/core';
+import { GlobalInjector, NgSmzUtilsConfig, NgSmzUtilsModule, SmzRouteBuilder } from '@ng-smz/core';
 import { environment } from '../environments/environment';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { HOME_PATH, HomePageComponent } from './home-page/home-page.component';
+import { SMZ_LOGIN_PAGE, SmzLoginPageComponent } from '@ng-smz/ui-primeng';
 
 export const appConfig: ApplicationConfig = {
   providers: [

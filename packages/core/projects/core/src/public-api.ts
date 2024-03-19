@@ -3,7 +3,8 @@
  */
 
 export * from './lib/auth/auth.guard';
-export * from './lib/login-page/smz-login-page.component';
+export * from './lib/auth/authentication.service';
+export * from './lib/auth/api-auth.service';
 
 export * from './lib/routes/smz-routes';
 export * from './lib/routes/routes-state';

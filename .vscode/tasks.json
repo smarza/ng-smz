@@ -176,20 +176,20 @@
     // Watch All Packages
     {
       "label": "Watch All Packages",
-      "dependsOn": ["Watch Layouts in Packages", "Watch Core in Packages", "Watch Material in Packages", "Watch PrimeNg in Packages"],
-      "dependsOrder": "parallel"
+      "dependsOn": ["Watch Core in Packages", "Watch Layouts in Packages", "Watch Material in Packages", "Watch PrimeNg in Packages"],
+      "dependsOrder": "sequence"
     },
     // Watch Packages with Material
     {
       "label": "Watch Packages with Material",
       "dependsOn": ["Watch Layouts in Packages", "Watch Core in Packages", "Watch Material in Packages"],
-      "dependsOrder": "parallel"
+      "dependsOrder": "sequence"
     },
     // Watch Packages with PrimeNg
     {
       "label": "Watch Packages with PrimeNg",
-      "dependsOn": ["Watch Layouts in Packages", "Watch Core in Packages", "Watch PrimeNg in Packages"],
-      "dependsOrder": "parallel"
+      "dependsOn": ["Watch Core in Packages", "Watch Layouts in Packages", "Watch PrimeNg in Packages"],
+      "dependsOrder": "sequence"
     },
     // -------------------
     // WATCHS IN SHOWCASES

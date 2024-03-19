@@ -1,9 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { SMZ_LOGIN_PAGE, UserTokenService } from '@ng-smz/core';
+import { UserTokenService } from '@ng-smz/core';
 import { Store } from '@ngxs/store';
 import { Navigate } from '@ngxs/router-plugin';
+
+// UI
+import { SMZ_LOGIN_PAGE } from '@ng-smz/ui-mat';
 
 export const HOME_PATH = 'home';
 
