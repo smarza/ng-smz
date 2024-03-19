@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start:demo": "ng serve --port 4901 --open",
+    "start:material-demo": "ng serve material-demo --port 4901 --open",
+    "start:primeng-demo": "ng serve primeng-demo --port 4902 --open",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -23,6 +24,7 @@
     "@auth0/angular-jwt": "^5.2.0",
     "@ngxs/router-plugin": "^3.8.2",
     "@ngxs/store": "^3.8.2",
+    "primeng": "^17.11.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.2"

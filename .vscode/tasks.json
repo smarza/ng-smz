@@ -3,15 +3,13 @@
   "tasks": [
     // -------------------
     // INSTALLS
+    // Install in All Packages
     {
-      "label": "Install in Packages",
+      "label": "Install in All Packages",
       "type": "shell",
-      "command": "npm",
-      "args": ["install"],
-      "options": {
-        "cwd": "packages"
-      }
+      "command": "cd packages/core; npm install; cd ../../packages/material; npm install; cd ../../packages/primeng; npm install"
     },
+    // Install in Showcases
     {
       "label": "Install in Showcases",
       "type": "shell",
@@ -23,12 +21,89 @@
     },
     // -------------------
     // WATCHS IN PACKAGES
+    // Watch Layouts in Packages
     {
-      "label": "Watch Components in Packages",
+      "label": "Watch Layouts in Packages",
       "type": "npm",
-      "script": "watch:components",
+      "script": "watch:ui-layouts",
       "options": {
-        "cwd": "packages",
+        "cwd": "packages/core",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "watchWindow",
+				"reveal": "always",
+        "panel": "shared"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Compiling\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Compilation complete.*"
+					}
+				}
+			},
+    },
+    // Watch Core in Packages
+    {
+      "label": "Watch Core in Packages",
+      "type": "npm",
+      "script": "watch:core",
+      "options": {
+        "cwd": "packages/core",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "watchWindow",
+				"reveal": "always",
+        "panel": "shared"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Compiling\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Compilation complete.*"
+					}
+				}
+			},
+    },
+    // Watch Material in Packages
+    {
+      "label": "Watch Material in Packages",
+      "type": "npm",
+      "script": "watch:ui-mat",
+      "options": {
+        "cwd": "packages/material",
         "statusbar": { "hide" : true }
       },
       "presentation": {
@@ -60,12 +135,13 @@
 				}
 			},
     },
+    // Watch PrimeNg in Packages
     {
-      "label": "Watch Templates in Packages",
+      "label": "Watch PrimeNg in Packages",
       "type": "npm",
-      "script": "watch:templates",
+      "script": "watch:ui-primeng",
       "options": {
-        "cwd": "packages",
+        "cwd": "packages/primeng",
         "statusbar": { "hide" : true }
       },
       "presentation": {
@@ -97,58 +173,106 @@
 				}
 			},
     },
+    // Watch All Packages
     {
-      "label": "Watch Utils in Packages",
-      "type": "npm",
-      "script": "watch:utils",
-      "options": {
-        "cwd": "packages",
-        "statusbar": { "hide" : true }
-      },
-      "presentation": {
-        "group": "watchWindow",
-				"reveal": "always",
-        "panel": "new"
-      },
-      "isBackground": true,
-      "problemMatcher": {
-				"owner": "typescript",
-				"source": "ts",
-				"pattern":   {
-					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
-					"file": 1,
-					"line": 2,
-					"column": 3,
-					"severity": 4,
-					"code": 5,
-					"message": 6
-				},
-				"background": {
-					"activeOnStart": true,
-					"beginsPattern": {
-						"regexp": "Compiling\\.\\.\\.$"
-					},
-					"endsPattern": {
-						"regexp": "Compilation complete.*"
-					}
-				}
-			},
+      "label": "Watch All Packages",
+      "dependsOn": ["Watch Layouts in Packages", "Watch Core in Packages", "Watch Material in Packages", "Watch PrimeNg in Packages"],
+      "dependsOrder": "parallel"
     },
+    // Watch Packages with Material
     {
-      "label": "Watch all in Packages",
-      "dependsOn": ["Watch Components in Packages", "Watch Templates in Packages", "Watch Utils in Packages"],
+      "label": "Watch Packages with Material",
+      "dependsOn": ["Watch Layouts in Packages", "Watch Core in Packages", "Watch Material in Packages"],
+      "dependsOrder": "parallel"
+    },
+    // Watch Packages with PrimeNg
+    {
+      "label": "Watch Packages with PrimeNg",
+      "dependsOn": ["Watch Layouts in Packages", "Watch Core in Packages", "Watch PrimeNg in Packages"],
       "dependsOrder": "parallel"
     },
     // -------------------
     // WATCHS IN SHOWCASES
+    // Watch Demo Material in Showcases
     {
-      "label": "Watch Demo in Showcases",
+      "label": "Watch Demo Material in Showcases",
       "type": "npm",
-      "script": "start:demo",
+      "script": "start:material-demo",
       "options": {
         "cwd": "showcases",
-        "statusbar": { "hide" : false }
+        "statusbar": { "hide" : true }
       },
+      "presentation": {
+        "group": "serveWindow",
+				"reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Watch mode enabled\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Watching for file changes.*"
+					}
+				}
+			},
+    },
+    // Watch Demo PrimeNg in Showcases
+    {
+      "label": "Watch Demo PrimeNg in Showcases",
+      "type": "npm",
+      "script": "start:primeng-demo",
+      "options": {
+        "cwd": "showcases",
+        "statusbar": { "hide" : true }
+      },
+      "presentation": {
+        "group": "serveWindow",
+				"reveal": "always",
+        "panel": "new"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+				"owner": "typescript",
+				"source": "ts",
+				"pattern":   {
+					"regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+					"file": 1,
+					"line": 2,
+					"column": 3,
+					"severity": 4,
+					"code": 5,
+					"message": 6
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": {
+						"regexp": "Watch mode enabled\\.\\.\\.$"
+					},
+					"endsPattern": {
+						"regexp": "Watching for file changes.*"
+					}
+				}
+			},
+    },
+    {
+      "label": "Demo Material: 4901",
+			"dependsOn":["Watch Packages with Material", "Watch Demo Material in Showcases"],
+      "dependsOrder": "sequence",
       "presentation": {
         "group": "serveWindow",
 				"reveal": "always",
@@ -156,8 +280,18 @@
       }
     },
     {
-      "label": "Demo: 4901",
-			"dependsOn":["Watch all in Packages", "Watch Demo in Showcases"],
+      "label": "Demo PrimeNg: 4902",
+			"dependsOn":["Watch Packages with PrimeNg", "Watch Demo PrimeNg in Showcases"],
+      "dependsOrder": "sequence",
+      "presentation": {
+        "group": "serveWindow",
+				"reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Demo All",
+			"dependsOn":["Watch All Packages", "Watch Demo Material in Showcases", "Watch Demo PrimeNg in Showcases"],
       "dependsOrder": "sequence",
       "presentation": {
         "group": "serveWindow",

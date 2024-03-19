@@ -24,9 +24,10 @@
       "dom"
     ],
     "paths": {
-      "@ng-smz/components": ["../packages/dist/components"],
-      "@ng-smz/templates": ["../packages/dist/templates"],
-      "@ng-smz/utils": ["../packages/dist/utils"]
+      "@ng-smz/ui-layouts": ["../packages/core/dist/smz-ui-layouts"],
+      "@ng-smz/core": ["../packages/core/dist/smz-core"],
+      "@ng-smz/ui-mat": ["../packages/material/dist/smz-ui-mat"],
+      "@ng-smz/ui-primeng": ["../packages/primeng/dist/smz-ui-primeng"],
     }
   },
   "angularCompilerOptions": {
