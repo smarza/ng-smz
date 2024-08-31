@@ -3,28 +3,55 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AuthenticationService, LoginPayload, SmzRouteService, UserTokenService } from '@ng-smz/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 export const SMZ_LOGIN_PAGE = 'login';
 
 @Component({
   selector: 'smz-login-page',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatButtonModule],
+  imports: [CommonModule, RouterModule, MatButtonModule, MatCardModule, MatInputModule, MatFormFieldModule, FormsModule, ReactiveFormsModule],
   template: `
-    <p>
-      smz-mat-login-page works!
-    </p>
-    <div class="flex items-center justify-start gap-4">
-      <button mat-flat-button color="primary" (click)="fakeLogin()">Login com Token hardcoded</button>
-      <button mat-flat-button color="primary" (click)="login()">Login pegando Token da Api</button>
-    </div>
+    <mat-card class="w-64 gap-3">
+      <mat-card-header>
+        <mat-card-title>Login</mat-card-title>
+        <mat-card-subtitle>Entre com suas credenciais</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="login()" class="flex items-start justify-start flex-col">
+          <mat-form-field>
+              <mat-label>User</mat-label>
+              <input matInput placeholder="Placeholder" formControlName="username">
+          </mat-form-field>
+
+          <mat-form-field>
+              <mat-label>Password</mat-label>
+              <input matInput placeholder="Placeholder" formControlName="password">
+          </mat-form-field>
+
+          <div class="button">
+            <button type="submit" mat-button>Login</button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
   `,
-  styles: ``
+  styles: ``,
+  host: { class: "absolute inset-0 flex items-start justify-center" }
 })
 export class SmzLoginPageComponent {
   private readonly userTokenService = inject(UserTokenService);
   private readonly smzRouteService = inject(SmzRouteService);
   private readonly authenticationService = inject(AuthenticationService);
+  public form: FormGroup = new FormGroup({
+    username: new FormControl('n7qu'),
+    password: new FormControl(null),
+  });
   constructor() {
     this.userTokenService.unRegisterUser();
   }
@@ -37,10 +64,8 @@ export class SmzLoginPageComponent {
   }
 
   public login(): void {
-
     const payload: LoginPayload = {
-      username: 'n7qu',
-      password: null,
+      ...this.form.value,
       extraProperties: {}
     };
 
