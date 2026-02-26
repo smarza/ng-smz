@@ -450,7 +450,6 @@ function buildText() {
         .group
 
       .text('input2', "I'm required", 'sample')
-        .autoFocus()
         .validators()
           .required()
           .input
@@ -869,7 +868,6 @@ const SNIPPET_TEXT = `new SmzFormBuilder<any>()
     .text('input1', "I'm not required")
       .group
     .text('input2', "I'm required", 'sample')
-      .autoFocus()
       .validators().required().input
       .group
     .form
