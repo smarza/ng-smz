@@ -1,0 +1,4 @@
+@if (data | async; as message) {
+  <div [innerHTML]="message | safeHtml">
+  </div>
+}

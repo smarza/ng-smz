@@ -1,0 +1,10 @@
+<div
+  [style.background]="data.container.background"
+  class="grid grid-nogutter items-stretch justify-start h-full w-full relative"
+  [ngClass]="data.container.styles">
+
+  @for (field of data.fields; track field) {
+    <smz-document-field [ngClass]="field.flexWidth" [data]="field" [config]="config"></smz-document-field>
+  }
+
+</div>
