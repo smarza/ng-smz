@@ -85,7 +85,7 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin", "import", "mixed-decls"]
+                "silenceDeprecations": ["color-functions", "global-builtin", "import"]
               }
             },
             "outputPath": "dist/playground",
@@ -185,7 +185,7 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin", "import", "mixed-decls"]
+                "silenceDeprecations": ["color-functions", "global-builtin", "import"]
               }
             },
             "outputPath": "dist/overview",
@@ -331,7 +331,7 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin", "import", "mixed-decls"]
+                "silenceDeprecations": ["color-functions", "global-builtin", "import"]
               }
             },
             "browser": "projects/demos/src/main.ts",

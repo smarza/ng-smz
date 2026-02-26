@@ -136,11 +136,13 @@
 }
 
 .demos-main {
-  flex: 1;
-  min-width: 0;
-  padding: 2rem 2.5rem;
-  overflow-y: auto;
-  scroll-behavior: smooth;
+  & {
+    flex: 1;
+    min-width: 0;
+    padding: 2rem 2.5rem;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+  }
 
   /* TOC targets ficam visíveis abaixo do header ao navegar por âncora */
   [id] {

@@ -159,11 +159,13 @@ smz-ui-table {
         border-bottom: 1px solid var(--layer-2);
 
         > td {
-          text-align: left;
-          width: 100%;
-          display: flex;
-          align-items: center;
-          border: 0 none;
+          & {
+            text-align: left;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            border: 0 none;
+          }
 
           .p-column-title {
             min-width: 30%;

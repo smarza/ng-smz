@@ -1,6 +1,8 @@
 .pretty-json {
-  font-weight: 400;
-  display: block;
+  & {
+    font-weight: 400;
+    display: block;
+  }
 
   .number-line {
     color: var(--surface-400);

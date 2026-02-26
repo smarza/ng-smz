@@ -18,11 +18,15 @@ body {
 
 .layout-wrapper {
   .layout-topbar {
-    background-color: var(--surface-a);
-    color: var(--text-color);
+    & {
+      background-color: var(--surface-a);
+      color: var(--text-color);
+    }
 
     .action-icon {
-      color: var(--text-secondary-color);
+      & {
+        color: var(--text-secondary-color);
+      }
 
       &:hover {
         background: var(--surface-c);
@@ -30,7 +34,9 @@ body {
     }
 
     .route-link {
-      color: var(--text-secondary-color);
+      & {
+        color: var(--text-secondary-color);
+      }
 
       &:hover {
         background: var(--surface-c);
@@ -39,9 +45,11 @@ body {
   }
 
   .layout-editor {
-    background-color: var(--surface-a);
-    color: var(--text-color);
-    border-right: 1px solid var(--surface-d);
+    & {
+      background-color: var(--surface-a);
+      color: var(--text-color);
+      border-right: 1px solid var(--surface-d);
+    }
 
     p {
       background-color: var(--surface-b);
@@ -88,9 +96,11 @@ i:not([class~="pi"]) {
 
 pre[class*="language-"] {
   code {
-    border-left: 10px solid var(--surface-d) !important;
-    background: var(--surface-b) !important;
-    color: var(--text-color);
+    & {
+      border-left: 10px solid var(--surface-d) !important;
+      background: var(--surface-b) !important;
+      color: var(--text-color);
+    }
 
     .token {
       &.punctuation {
