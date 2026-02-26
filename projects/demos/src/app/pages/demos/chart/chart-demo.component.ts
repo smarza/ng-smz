@@ -10,6 +10,33 @@ interface NormalizedChartItem {
   config: unknown;
 }
 
+interface ChartLikeNode {
+  type: string;
+  data?: unknown;
+  config?: unknown;
+}
+
+interface ResultWithModelAndCSharp {
+  model?: unknown;
+  cSharp?: unknown;
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function hasModelShape(value: unknown): value is ResultWithModelAndCSharp {
+  return isObject(value) && 'model' in value;
+}
+
+function isChartNode(value: unknown): value is ChartLikeNode {
+  if (!isObject(value)) {
+    return false;
+  }
+  const type = value['type'];
+  return typeof type === 'string';
+}
+
 @Component({
   selector: 'app-chart-demo',
   standalone: true,
@@ -50,53 +77,52 @@ export class ChartDemoComponent implements OnInit {
       return [];
     }
 
-    const hasModelShape = typeof result === 'object' && 'model' in result;
-
-    if (!hasModelShape) {
-      return this.normalizeSingleChart(result);
+    if (hasModelShape(result)) {
+      return this.normalizeModelResult(result);
     }
 
-    return this.normalizeModelResult(result as { model?: unknown, cSharp?: unknown });
+    return this.normalizeSingleChart(result);
   }
 
   private normalizeSingleChart(rawChartResult: unknown): NormalizedChartItem[] {
-    const raw = rawChartResult as Record<string, unknown>;
-    const hasType = raw?.type != null;
-
-    if (!hasType) {
+    if (!isObject(rawChartResult)) {
       return [];
     }
 
-    const config = raw.config ?? raw.options ?? {};
+    const type = rawChartResult['type'];
+    if (typeof type !== 'string') {
+      return [];
+    }
+
+    const config = rawChartResult['config'] ?? rawChartResult['options'] ?? {};
     return [
       {
-        type: raw.type as string,
-        data: raw.data,
+        type,
+        data: rawChartResult['data'],
         config,
       },
     ];
   }
 
-  private normalizeModelResult(resultWithModelAndCSharp: {
-    model?: unknown,
-    cSharp?: unknown
-  }): NormalizedChartItem[] {
+  private normalizeModelResult(resultWithModelAndCSharp: ResultWithModelAndCSharp): NormalizedChartItem[] {
     const normalizedCharts: NormalizedChartItem[] = [];
+    const model = resultWithModelAndCSharp.model;
+    const cSharp = resultWithModelAndCSharp.cSharp;
 
-    if (resultWithModelAndCSharp.model?.type) {
-      const modelConfig = resultWithModelAndCSharp.model.config ?? {};
+    if (isChartNode(model)) {
+      const modelConfig = model.config ?? {};
       normalizedCharts.push({
-        type: resultWithModelAndCSharp.model.type,
-        data: resultWithModelAndCSharp.model.data,
+        type: model.type,
+        data: model.data,
         config: modelConfig,
       });
     }
 
-    if (resultWithModelAndCSharp.cSharp?.type) {
-      const cSharpConfig = resultWithModelAndCSharp.cSharp.config ?? {};
+    if (isChartNode(cSharp)) {
+      const cSharpConfig = cSharp.config ?? {};
       normalizedCharts.push({
-        type: resultWithModelAndCSharp.cSharp.type,
-        data: resultWithModelAndCSharp.cSharp.data,
+        type: cSharp.type,
+        data: cSharp.data,
         config: cSharpConfig,
       });
     }

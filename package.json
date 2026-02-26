@@ -67,6 +67,7 @@
     "@typescript-eslint/parser": "^8.0.0",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-local-rules": "file:./tooling/eslint-rules",
     "jasmine-core": "~5.6.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

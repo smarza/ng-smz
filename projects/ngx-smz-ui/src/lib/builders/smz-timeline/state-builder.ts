@@ -86,12 +86,12 @@ export class SmzTimelineBuilder<T> {
     return new SmzCardsTemplateBuilder(this, this._state.template);
   }
 
-  public view(): SmzTimelineViewBuilder {
-    return new SmzTimelineViewBuilder(this, this._state.view, 'vertical');
+  public view(): SmzTimelineViewBuilder<T> {
+    return new SmzTimelineViewBuilder<T>(this, this._state.view, 'vertical');
   }
 
-  public marker(): SmzTimelineMarkerBuilder {
-    return new SmzTimelineMarkerBuilder(this, this._state.marker);
+  public marker(): SmzTimelineMarkerBuilder<T> {
+    return new SmzTimelineMarkerBuilder<T>(this, this._state.marker);
   }
 
   public setDynamicTitle(callback: () => string): SmzTimelineBuilder<T> {
@@ -133,22 +133,22 @@ export class SmzTimelineBuilder<T> {
     return this;
   }
 
-  public buttons(items?: SmzMenuItem[]): SmzTimelineMenuBuilder {
+  public buttons(items?: SmzMenuItem[]): SmzTimelineMenuBuilder<T> {
 
     if (this._state.buttons?.callback != null) {
       throw Error('[Smz Timeline] You can\'t call \'buttons\' because it is already set.');
     }
 
-    return new SmzTimelineMenuBuilder(this, this._state.buttons, items);
+    return new SmzTimelineMenuBuilder<T>(this, this._state.buttons, items);
   }
 
-  public menu(items?: SmzMenuItem[]): SmzTimelineMenuBuilder {
+  public menu(items?: SmzMenuItem[]): SmzTimelineMenuBuilder<T> {
 
     if (this._state.menu?.callback != null) {
       throw Error('[Smz Timeline] You can\'t call \'menu\' because it is already set.');
     }
 
-    return new SmzTimelineMenuBuilder(this, this._state.menu, items);
+    return new SmzTimelineMenuBuilder<T>(this, this._state.menu, items);
   }
 
   public debugMode(): SmzTimelineBuilder<T> {

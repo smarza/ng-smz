@@ -462,7 +462,7 @@ function buildText(): FormConfig {
 }
 
 function buildTextButton(): FormConfig {
-  return new SmzFormBuilder<unknown>()
+  return new SmzFormBuilder<{ key: string }>()
     .showMultipleErrorsMessages()
     .group('Chave correta: access')
 
@@ -471,7 +471,7 @@ function buildTextButton(): FormConfig {
         'Chave',
         '',
         (
-          response: SmzFormsResponse<unknown>,
+          response: SmzFormsResponse<{ key: string }>,
           utils: SmzFormViewdata
         ): Observable<{ isValid: boolean, messages?: string[] }> => {
           if (response.data.key === 'access') {

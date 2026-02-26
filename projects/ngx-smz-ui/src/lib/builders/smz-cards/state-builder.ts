@@ -223,22 +223,22 @@ export class SmzCardsBuilder<TData> {
     return new SmzCardsInjectableComponentBuilder<SmzCardsBuilder<TData>>(this, this._state.view.emptyMessageComponent);
   }
 
-  public buttons(items?: SmzMenuItem[]): SmzCardsMenuBuilder {
+  public buttons(items?: SmzMenuItem[]): SmzCardsMenuBuilder<TData> {
 
     if (this._state.buttons?.callback != null) {
       throw Error('[Smz Cards] You can\'t call \'buttons\' because it is already set.');
     }
 
-    return new SmzCardsMenuBuilder(this, this._state.buttons, items);
+    return new SmzCardsMenuBuilder<TData>(this, this._state.buttons, items);
   }
 
-  public menu(items?: SmzMenuItem[]): SmzCardsMenuBuilder {
+  public menu(items?: SmzMenuItem[]): SmzCardsMenuBuilder<TData> {
 
     if (this._state.menu?.callback != null) {
       throw Error('[Smz Cards] You can\'t call \'menu\' because it is already set.');
     }
 
-    return new SmzCardsMenuBuilder(this, this._state.menu, items);
+    return new SmzCardsMenuBuilder<TData>(this, this._state.menu, items);
   }
 
   public debugMode(): SmzCardsBuilder<TData> {

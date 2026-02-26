@@ -21,9 +21,11 @@ module.exports = {
     "plugins": [
         "@typescript-eslint",
         "@angular-eslint",
-        "import"
+        "import",
+        "local-rules"
     ],
     "rules": {
+        "local-rules/no-unknown-member-access": "error",
         "@angular-eslint/component-class-suffix": "error",
         "@angular-eslint/component-selector": "off",
         "@angular-eslint/directive-class-suffix": "error",
