@@ -1,0 +1,78 @@
+@if (dialogConfig.data._context; as context) {
+  <p-toolbar class="smz-dialog-footer">
+    <div class="grid grid-nogutter items-center justify-end gap-2">
+      @if (context.customButtonsOrder == null || context.customButtonsOrder === 'first') {
+        @for (customButton of context.customButtons; track customButton) {
+          @if (customButton.visible == null || customButton.visible) {
+            <p-button
+              [label]="customButton.name"
+              [styleClass]="customButton.class"
+              [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled"
+              [pTooltip]="customButton.tooltip"
+              appendTo="body"
+              tooltipPosition="top"
+              (onClick)="customClick(customButton)">
+            </p-button>
+          }
+        }
+      }
+      @if (context.behaviors.showCancelButton) {
+        <p-button
+          [label]="context.builtInButtons.cancelName"
+          [styleClass]="context.builtInButtons.cancelClass"
+          (onClick)="close()">
+        </p-button>
+      }
+      <!-- DependsOnValidation -->
+      @if (context.behaviors.showConfirmButton) {
+        <p-button
+          [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
+          [dialogId]="context.id"
+          [label]="context.builtInButtons.confirmName"
+          [styleClass]="context.builtInButtons.confirmClass"
+          [disabled]="context.isGlobalDisabled"
+          (onClick)="confirm()">
+        </p-button>
+      }
+      <!-- DependsOnValidation -->
+      @if (context.behaviors.showOkButton) {
+        <p-button
+          [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
+          [dialogId]="context.id"
+          [label]="context.builtInButtons.okName"
+          [styleClass]="context.builtInButtons.okClass"
+          [disabled]="context.isGlobalDisabled"
+          (onClick)="ok()">
+        </p-button>
+      }
+      <!-- DependsOnValidation -->
+      @if (context.behaviors.showSaveButton) {
+        <p-button
+          [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
+          [dialogId]="context.id"
+          [label]="context.builtInButtons.saveName"
+          [styleClass]="context.builtInButtons.saveClass"
+          [icon]="context.isLoading ? 'fa-solid fa-spinner fa-spin' : ''"
+          [disabled]="context.isGlobalDisabled"
+          (onClick)="save()">
+        </p-button>
+      }
+      @if (context.customButtonsOrder === 'last') {
+        @for (customButton of context.customButtons; track customButton) {
+          <!-- DependsOnValidation -->
+          @if (customButton.visible == null || customButton.visible) {
+            <p-button
+              [label]="customButton.name"
+              [styleClass]="customButton.class"
+              [disabled]="context.isGlobalDisabled || customButton.disabled"
+              [pTooltip]="customButton.tooltip"
+              appendTo="body"
+              tooltipPosition="top"
+              (onClick)="customClick(customButton)">
+            </p-button>
+          }
+        }
+      }
+    </div>
+  </p-toolbar>
+}

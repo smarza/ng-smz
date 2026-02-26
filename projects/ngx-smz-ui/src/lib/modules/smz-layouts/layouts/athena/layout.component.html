@@ -1,0 +1,52 @@
+<smz-ui-outlet>
+
+  <ng-template pTemplate="layout">
+
+    @if (state$ | async; as state) {
+      <div #layoutWrapper class="layout-wrapper" [ngClass]="state.wrapperClass">
+        <!-- MENU SUPERIOR -->
+        @if (routerListener.data.layout.mode === 'full' || routerListener.data.layout.mode === 'topbar-only') {
+          <smz-ui-athena-topbar [notifications]="notifications" [profile]="profile">
+            @if (headerExtrasTemplate != null) {
+              <ng-template pTemplate="headerExtras">
+                <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
+              </ng-template>
+            }
+          </smz-ui-athena-topbar>
+        }
+        @if (routerListener.data.layout.mode === 'full' || routerListener.data.layout.mode === 'menu-only') {
+          <smz-ui-athena-horizontal-menu [menu]="menu"></smz-ui-athena-horizontal-menu>
+        }
+        <!-- CONTEÚDO -->
+        <div class="layout-content" [ngClass]="{ 'layout-content-no-footer': routerListener.data.layout.hideFooter || routerListener.data.layout.mode === 'none' }">
+          @if (state.isOverlayVisible) {
+            <div class="p-component-overlay clear-overlay" (click)="hideMenu()"></div>
+          }
+          <div class="layout-content-container {{ routerListener.data.layout.contentStyleClass }}" [ngStyle]="{ padding: routerListener.data.layout.contentPadding }" [ngClass]="contentClass$ | async">
+            <ng-container *ngTemplateOutlet="content"></ng-container>
+          </div>
+        </div>
+        <!-- FOOTER -->
+        @if (routerListener.data.layout.mode === 'full') {
+          @if (!routerListener.data.layout.hideFooter) {
+            <smz-ui-athena-footer>
+              @if (footerExtrasTemplate != null) {
+                <ng-template pTemplate="footerExtras">
+                  <ng-container *ngTemplateOutlet="footerExtrasTemplate"></ng-container>
+                </ng-template>
+              }
+            </smz-ui-athena-footer>
+          }
+        }
+      </div>
+    }
+
+  </ng-template>
+
+  <ng-template #content pTemplate="content">
+    <ng-content></ng-content>
+  </ng-template>
+
+</smz-ui-outlet>
+
+<smz-ui-athena-assistance></smz-ui-athena-assistance>
