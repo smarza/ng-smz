@@ -72,38 +72,9 @@ module.exports = {
                 }
             }
         ],
-        // note you must disable the base rule as it can report incorrect errors
-        "indent": "off",
-        "@typescript-eslint/indent": [
-            "error",
-            2,
-            { "MemberExpression": "off" }
-        ],
-        "@typescript-eslint/member-delimiter-style": [
-            "error",
-            {
-                "multiline": {
-                    "delimiter": "comma",
-                    "requireLast": false
-                },
-                "singleline": {
-                    "delimiter": "comma",
-                    "requireLast": false
-                },
-                "overrides": {
-                    "interface": {
-                        "multiline": {
-                            "delimiter": "semi",
-                            "requireLast": true
-                        },
-                        "singleline": {
-                            "delimiter": "semi",
-                            "requireLast": true
-                        }
-                    }
-                }
-            }
-        ],
+        // Formatação: regras @typescript-eslint/indent e member-delimiter-style foram removidas no v8.
+        // Usamos as regras base do ESLint para manter o estilo.
+        "indent": ["error", 2, { "MemberExpression": "off" }],
         "@typescript-eslint/naming-convention": [
             "error",
             {
@@ -125,29 +96,12 @@ module.exports = {
         "no-unused-expressions": "off",
         "@typescript-eslint/no-unused-expressions": "error",
         "@typescript-eslint/prefer-function-type": "error",
-        // note you must disable the base rule as it can report incorrect errors
-        "quotes": "off",
-        "@typescript-eslint/quotes": [
-            "error",
-            "single"
-        ],
-        // note you must disable the base rule as it can report incorrect errors
-        "semi": "off",
-        "@typescript-eslint/semi": [
-            "error",
-            "always"
-        ],
-        "@typescript-eslint/type-annotation-spacing": "error",
+        // quotes e semi: regras @typescript-eslint foram removidas no v8; usamos as regras base.
+        "quotes": ["error", "single"],
+        "semi": ["error", "always"],
         "@typescript-eslint/unified-signatures": "error",
-        // note you must disable the base rule as it can report incorrect errors
-        "brace-style": "off",
-        "@typescript-eslint/brace-style": [
-            "error",
-            "stroustrup",
-            {
-                "allowSingleLine": true
-            }
-        ],
+        // type-annotation-spacing e brace-style foram removidas no @typescript-eslint v8; usamos regra base.
+        "brace-style": ["error", "stroustrup", { "allowSingleLine": true }],
         // note you must disable the base rule as it can report incorrect errors
         "no-useless-constructor": "off",
         "@typescript-eslint/no-useless-constructor": "error",
