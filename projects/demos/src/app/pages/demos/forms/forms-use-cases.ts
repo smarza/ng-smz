@@ -868,6 +868,7 @@ const SNIPPET_TEXT = `new SmzFormBuilder<any>()
     .text('input1', "I'm not required")
       .group
     .text('input2', "I'm required", 'sample')
+
       .validators().required().input
       .group
     .form
