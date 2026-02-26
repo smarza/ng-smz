@@ -17,13 +17,13 @@ interface CachedMultiTablesUseCase {
   styleUrl: './multi-tables-demo.component.scss',
 })
 export class MultiTablesDemoComponent implements OnInit {
-  cachedUseCases: CachedMultiTablesUseCase[] = [];
+  public cachedUseCases: CachedMultiTablesUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly primeConfigService = inject(PrimeConfigService);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.primeConfigService.init();
 
     this.cachedUseCases = MULTI_TABLES_USE_CASES.map((useCase) => ({

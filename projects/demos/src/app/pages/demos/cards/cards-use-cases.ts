@@ -1,10 +1,10 @@
-import { nameof, SmzCardsBuilder, SmzCardsState, SimpleEntity } from '@ngx-smz/core';
+import { nameof, SmzCardsBuilder, SmzCardsState } from '@ngx-smz/core';
 import { of } from 'rxjs';
 
 export interface CardsUseCase {
   id: string;
   title: string;
-  getConfig: () => SmzCardsState<any>;
+  getConfig: () => SmzCardsState<unknown>;
   snippet: string;
 }
 
@@ -19,12 +19,60 @@ interface CardItem {
 }
 
 const SAMPLE_CARDS: CardItem[] = [
-  { id: '1', title: 'Sunset Beach', category: 'Nature', description: 'Golden hour at the coastline with waves crashing against the rocks.', date: new Date(2024, 0, 15), imagePath: 'https://picsum.photos/seed/sunset/300/200', isActive: true },
-  { id: '2', title: 'Mountain Trail', category: 'Adventure', description: 'A winding path through alpine meadows with snow-capped peaks.', date: new Date(2024, 1, 20), imagePath: 'https://picsum.photos/seed/mountain/300/200', isActive: true },
-  { id: '3', title: 'City Lights', category: 'Urban', description: 'Neon reflections on rain-soaked streets of downtown.', date: new Date(2024, 2, 10), imagePath: 'https://picsum.photos/seed/city/300/200', isActive: false },
-  { id: '4', title: 'Forest Canopy', category: 'Nature', description: 'Sunbeams filtering through dense emerald foliage.', date: new Date(2024, 3, 5), imagePath: 'https://picsum.photos/seed/forest/300/200', isActive: true },
-  { id: '5', title: 'Ocean Dive', category: 'Adventure', description: 'Exploring vibrant coral reefs beneath crystal-clear waters.', date: new Date(2024, 4, 12), imagePath: 'https://picsum.photos/seed/ocean/300/200', isActive: true },
-  { id: '6', title: 'Vintage Café', category: 'Urban', description: 'Cozy corner with exposed brick and warm espresso aroma.', date: new Date(2024, 5, 8), imagePath: 'https://picsum.photos/seed/cafe/300/200', isActive: false },
+  {
+    id: '1',
+    title: 'Sunset Beach',
+    category: 'Nature',
+    description: 'Golden hour at the coastline with waves crashing against the rocks.',
+    date: new Date(2024, 0, 15),
+    imagePath: 'https://picsum.photos/seed/sunset/300/200',
+    isActive: true,
+  },
+  {
+    id: '2',
+    title: 'Mountain Trail',
+    category: 'Adventure',
+    description: 'A winding path through alpine meadows with snow-capped peaks.',
+    date: new Date(2024, 1, 20),
+    imagePath: 'https://picsum.photos/seed/mountain/300/200',
+    isActive: true,
+  },
+  {
+    id: '3',
+    title: 'City Lights',
+    category: 'Urban',
+    description: 'Neon reflections on rain-soaked streets of downtown.',
+    date: new Date(2024, 2, 10),
+    imagePath: 'https://picsum.photos/seed/city/300/200',
+    isActive: false,
+  },
+  {
+    id: '4',
+    title: 'Forest Canopy',
+    category: 'Nature',
+    description: 'Sunbeams filtering through dense emerald foliage.',
+    date: new Date(2024, 3, 5),
+    imagePath: 'https://picsum.photos/seed/forest/300/200',
+    isActive: true,
+  },
+  {
+    id: '5',
+    title: 'Ocean Dive',
+    category: 'Adventure',
+    description: 'Exploring vibrant coral reefs beneath crystal-clear waters.',
+    date: new Date(2024, 4, 12),
+    imagePath: 'https://picsum.photos/seed/ocean/300/200',
+    isActive: true,
+  },
+  {
+    id: '6',
+    title: 'Vintage Café',
+    category: 'Urban',
+    description: 'Cozy corner with exposed brick and warm espresso aroma.',
+    date: new Date(2024, 5, 8),
+    imagePath: 'https://picsum.photos/seed/cafe/300/200',
+    isActive: false,
+  },
 ];
 
 function buildImageWithDetails(): SmzCardsState<CardItem> {
@@ -61,16 +109,16 @@ function buildImageWithDetails(): SmzCardsState<CardItem> {
       .cards
     .buttons()
       .item('View')
-        .setCallback((event: any) => console.log('View:', event))
+        .setCallback(() => { /* demo: view action */ })
         .menu
       .cards
     .menu()
       .item('Edit')
-        .setCallback((event: any) => console.log('Edit:', event))
+        .setCallback(() => { /* demo: edit action */ })
         .menu
       .separator()
       .item('Delete', 'fa-solid fa-trash')
-        .setCallback((event: any) => console.log('Delete:', event))
+        .setCallback(() => { /* demo: delete action */ })
         .menu
       .cards
     .build();
@@ -107,12 +155,12 @@ function buildInfoA(): SmzCardsState<CardItem> {
       .cards
     .buttons()
       .item('View')
-        .setCallback((event: any) => console.log('View:', event))
+        .setCallback(() => { /* demo: view action */ })
         .menu
       .cards
     .menu()
       .item('Edit')
-        .setCallback((event: any) => console.log('Edit:', event))
+        .setCallback(() => { /* demo: edit action */ })
         .menu
       .cards
     .build();

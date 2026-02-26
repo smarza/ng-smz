@@ -99,17 +99,17 @@ import { HighlightModule } from 'ngx-highlightjs';
   ],
 })
 export class DemoCodeBlockComponent {
-  @Input() code = '';
+  @Input() public code = '';
 
-  @Input() language = 'typescript';
+  @Input() public language = 'typescript';
 
-  readonly copied = signal(false);
+  public readonly copied = signal(false);
 
-  copyButtonLabel(): string {
+  public copyButtonLabel(): string {
     return this.copied() ? 'Copiado!' : 'Copiar código';
   }
 
-  async copyCode(): Promise<void> {
+  public async copyCode(): Promise<void> {
     if (!this.code || !navigator.clipboard) {
       return;
     }
@@ -118,7 +118,8 @@ export class DemoCodeBlockComponent {
       await navigator.clipboard.writeText(this.code);
       this.copied.set(true);
       setTimeout(() => this.copied.set(false), 2000);
-    } catch {
+    }
+    catch {
       // ignore
     }
   }

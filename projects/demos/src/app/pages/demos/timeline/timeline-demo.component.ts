@@ -6,7 +6,7 @@ import { DemosTocService } from '../../../layout/demos-toc.service';
 
 interface CachedTimelineUseCase {
   useCase: TimelineUseCase;
-  state: SmzTimelineState<any>;
+  state: SmzTimelineState<unknown>;
 }
 
 @Component({
@@ -17,12 +17,12 @@ interface CachedTimelineUseCase {
   styleUrl: './timeline-demo.component.scss',
 })
 export class TimelineDemoComponent implements OnInit {
-  cachedUseCases: CachedTimelineUseCase[] = [];
+  public cachedUseCases: CachedTimelineUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.cachedUseCases = TIMELINE_USE_CASES.map((useCase) => ({
       useCase,
       state: useCase.getConfig(),

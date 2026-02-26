@@ -14,15 +14,15 @@ import { SpeedSeries } from './data/speed-series';
 export interface ChartUseCase {
   id: string;
   title: string;
-  getConfig: () => any;
+  getConfig: () => unknown;
   snippet: string;
 }
 
-function buildConfigFromModel() {
+function buildConfigFromModel(): { model: unknown, cSharp: null } {
   return { model: VERTICAL_BAR_MODEL, cSharp: null };
 }
 
-function buildBarChartConfig() {
+function buildBarChartConfig(): unknown {
   const datePointData: NeutralDatePoint[] = [
     new NeutralDatePoint('Data 1', new Date(2021, 1, 1), 12, null),
     new NeutralDatePoint('Data 1', new Date(2021, 2, 1), 19, null),
@@ -57,7 +57,7 @@ function buildBarChartConfig() {
     .build(true);
 }
 
-function buildLineChartConfig() {
+function buildLineChartConfig(): unknown {
   const datePointData: NeutralDatePoint[] = [
     new NeutralDatePoint('Dataset 1', new Date(2021, 1, 1), 25, null),
     new NeutralDatePoint('Dataset 1', new Date(2021, 2, 1), 10, null),
@@ -103,7 +103,7 @@ function buildLineChartConfig() {
     .build(true);
 }
 
-function buildComboChartConfig() {
+function buildComboChartConfig(): unknown {
   const datePointData: NeutralDatePoint[] = [
     new NeutralDatePoint('Dataset 2', new Date(2021, 1, 1), 7, null),
     new NeutralDatePoint('Dataset 2', new Date(2021, 2, 1), 45, null),
@@ -151,7 +151,7 @@ function buildComboChartConfig() {
     .build(true);
 }
 
-function buildVerticalBarChartConfig() {
+function buildVerticalBarChartConfig(): unknown {
   const datePointData: NeutralDatePoint[] = [
     new NeutralDatePoint('Data 1', new Date(2021, 1, 1), 5, null),
     new NeutralDatePoint('Data 1', new Date(2021, 2, 1), 10, null),
@@ -197,7 +197,7 @@ function buildVerticalBarChartConfig() {
     .build(true);
 }
 
-function buildRoundedBarChartConfig() {
+function buildRoundedBarChartConfig(): unknown {
   const datePointData: NeutralDatePoint[] = [
     new NeutralDatePoint('Data 1', new Date(2021, 1, 1), 5, null),
     new NeutralDatePoint('Data 1', new Date(2021, 2, 1), 10, null),
@@ -212,7 +212,7 @@ function buildRoundedBarChartConfig() {
     new NeutralDatePoint('Data 2', new Date(2021, 5, 1), 30, null),
     new NeutralDatePoint('Data 2', new Date(2021, 6, 1), 60, null),
   ];
-return CreateLinearChart<NeutralDatePoint>(datePointData)
+  return CreateLinearChart<NeutralDatePoint>(datePointData)
     .prepareLinearDateData(GroupingType.Monthly)
       .seriesFrom((point) => point.serieId)
       .dateFrom((point) => point.date)
@@ -241,7 +241,7 @@ return CreateLinearChart<NeutralDatePoint>(datePointData)
     .build(true);
 }
 
-function buildStackedBarChartConfig() {
+function buildStackedBarChartConfig(): unknown {
   const datePointData: NeutralDatePoint[] = [
     new NeutralDatePoint('Data 1', new Date(2021, 1, 1), 5, null),
     new NeutralDatePoint('Data 1', new Date(2021, 2, 1), 10, null),
@@ -295,7 +295,7 @@ function buildStackedBarChartConfig() {
     .build(true);
 }
 
-function buildDoughnutChartConfig() {
+function buildDoughnutChartConfig(): unknown {
   const categoryPointData: NeutralCategoryPoint[] = [
     new NeutralCategoryPoint('Red', 5, null),
     new NeutralCategoryPoint('Orange', 15, null),
@@ -314,7 +314,7 @@ function buildDoughnutChartConfig() {
     .build(true);
 }
 
-function buildPieChartConfig() {
+function buildPieChartConfig(): unknown {
   const categoryPointData: NeutralCategoryPoint[] = [
     new NeutralCategoryPoint('Red', 5, null),
     new NeutralCategoryPoint('Orange', 15, null),
@@ -333,7 +333,7 @@ function buildPieChartConfig() {
     .build(true);
 }
 
-function buildPolarAreaChartConfig() {
+function buildPolarAreaChartConfig(): unknown {
   const categoryPointData: NeutralCategoryPoint[] = [
     new NeutralCategoryPoint('Red', 5, null),
     new NeutralCategoryPoint('Orange', 15, null),
@@ -352,7 +352,7 @@ function buildPolarAreaChartConfig() {
     .build(true);
 }
 
-function buildSprintsChartWithMultipleSeriesConfig() {
+function buildSprintsChartWithMultipleSeriesConfig(): unknown {
   const speedSeriesData: SpeedSeries[] = [
     new SpeedSeries('done', 'Sprint88', 50),
     new SpeedSeries('extra', 'Sprint88', 5),
@@ -381,7 +381,7 @@ function buildSprintsChartWithMultipleSeriesConfig() {
     .build(true);
 }
 
-function buildSprintsChartWithSingleSeriesConfig() {
+function buildSprintsChartWithSingleSeriesConfig(): unknown {
   const speedSeriesData: SpeedSeries[] = [
     new SpeedSeries('done', 'Sprint88', 50),
     new SpeedSeries('extra', 'Sprint88', 5),

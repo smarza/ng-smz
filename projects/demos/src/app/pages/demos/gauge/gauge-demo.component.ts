@@ -17,12 +17,12 @@ interface CachedGaugeUseCase {
   styleUrl: './gauge-demo.component.scss',
 })
 export class GaugeDemoComponent implements OnInit {
-  cachedUseCases: CachedGaugeUseCase[] = [];
+  public cachedUseCases: CachedGaugeUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.cachedUseCases = GAUGE_USE_CASES.map((useCase) => ({
       useCase,
       state: useCase.getConfig(),

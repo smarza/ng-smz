@@ -6,7 +6,10 @@ module.exports = {
     },
     "parser": "@typescript-eslint/parser",
     "parserOptions": {
-        "sourceType": "module"
+        "sourceType": "module",
+        "warnOnUnsupportedTypeScriptVersion": false,
+        "project": "./projects/demos/tsconfig.app.json",
+        "tsconfigRootDir": __dirname
     },
     "ignorePatterns": [
         ".eslintrc.js"
@@ -52,6 +55,10 @@ module.exports = {
             }
         ],
         "@typescript-eslint/no-unused-vars": "error",
+        "@typescript-eslint/no-unsafe-assignment": "error",
+        "@typescript-eslint/no-unsafe-member-access": "error",
+        "@typescript-eslint/no-unsafe-call": "error",
+        "@typescript-eslint/no-unsafe-return": "error",
         "@typescript-eslint/consistent-type-definitions": "error",
         // note you must disable the base rule as it can report incorrect errors
         "dot-notation": "off",

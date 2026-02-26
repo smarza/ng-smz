@@ -4,7 +4,7 @@ export interface TableUseCase {
   id: string;
   title: string;
   getConfig: () => SmzTableState;
-  getData: () => any[];
+  getData: () => unknown[];
   snippet: string;
 }
 
@@ -125,17 +125,17 @@ function buildMenuActionsTable(): SmzTableState {
     .useStrippedStyle()
     .menu()
       .item('View Details')
-        .setCallback((event: any) => console.log('View:', event))
+        .setCallback(() => { /* demo: view */ })
         .setIcon('fa-solid fa-eye')
         .menu
 
       .item('Edit')
-        .setCallback((event: any) => console.log('Edit:', event))
+        .setCallback(() => { /* demo: edit */ })
         .setIcon('fa-solid fa-pencil')
         .menu
 
       .item('Delete')
-        .setCallback((event: any) => console.log('Delete:', event))
+        .setCallback(() => { /* demo: delete */ })
         .setIcon('fa-solid fa-trash')
         .menu
 
@@ -163,8 +163,8 @@ function buildMultiSelectionTable(): SmzTableState {
     .setPaginationDefaultRows(10)
     .useStrippedStyle()
     .allowDefaultMultiSelection()
-    .setMultiSelectionCallback((selection: any[]) => {
-      console.log('Selected items:', selection);
+    .setMultiSelectionCallback(() => {
+      /* demo: selection */
     })
     .columns()
       .text('name', 'Product', '16em')
@@ -307,7 +307,7 @@ function buildEmptyFeedbackTable(): SmzTableState {
     .setEmptyFeedbackMessage('No products found')
     .setEmptyFeedbackExtraInfo('Try adjusting your search or add new products.')
     .setEmptyFeedbackImage('')
-    .addEmptyFeedbackButton('Reload', () => console.log('Reload clicked'))
+    .addEmptyFeedbackButton('Reload', () => { /* demo: reload */ })
     .useStrippedStyle()
     .columns()
       .text('name', 'Product', '16em')
@@ -428,15 +428,15 @@ new SmzTableBuilder()
   .useStrippedStyle()
   .menu()
     .item('View Details')
-      .setCallback((event) => console.log('View:', event))
+      .setCallback(() => { /* demo: view */ })
       .setIcon('fa-solid fa-eye')
       .menu
     .item('Edit')
-      .setCallback((event) => console.log('Edit:', event))
+      .setCallback(() => { /* demo: edit */ })
       .setIcon('fa-solid fa-pencil')
       .menu
     .item('Delete')
-      .setCallback((event) => console.log('Delete:', event))
+      .setCallback(() => { /* demo: delete */ })
       .setIcon('fa-solid fa-trash')
       .menu
     .table
@@ -454,8 +454,8 @@ new SmzTableBuilder()
   .usePagination()
   .useStrippedStyle()
   .allowDefaultMultiSelection()
-  .setMultiSelectionCallback((selection) => {
-    console.log('Selected items:', selection);
+  .setMultiSelectionCallback(() => {
+    /* demo: selection */
   })
   .columns()
     .text('name', 'Product', '16em').columns
@@ -542,7 +542,7 @@ new SmzTableBuilder()
   .setEmptyFeedbackMessage('No products found')
   .setEmptyFeedbackExtraInfo('Try adjusting your search or add new products.')
   .setEmptyFeedbackImage('')
-  .addEmptyFeedbackButton('Reload', () => console.log('Reload clicked'))
+  .addEmptyFeedbackButton('Reload', () => { /* demo: reload */ })
   .useStrippedStyle()
   .columns()
     .text('name', 'Product', '16em').columns

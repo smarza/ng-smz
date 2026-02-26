@@ -88,7 +88,7 @@ function openConfirmOnEnter(service: SmzDialogsService): void {
       .confirmOnEnter()
       .buttons()
         .confirm()
-          .callback(() => console.log('Confirmed via Enter'))
+          .callback(() => { /* demo: confirmed via Enter */ })
           .buttons
         .dialog
       .build()
@@ -141,13 +141,13 @@ function openBuiltInButtons(service: SmzDialogsService): void {
       .setLayout('EXTRA_LARGE', 'col-8')
       .buttons()
         .cancel()
-          .callback(() => console.log('cancel'))
+          .callback(() => { /* demo: cancel */ })
           .buttons
         .ok()
-          .callback(() => console.log('ok'))
+          .callback(() => { /* demo: ok */ })
           .buttons
         .confirm()
-          .callback(() => console.log('confirm'))
+          .callback(() => { /* demo: confirm */ })
           .buttons
         .dialog
       .build()
@@ -178,10 +178,10 @@ function openRenamedButtons(service: SmzDialogsService): void {
       .setLayout('EXTRA_LARGE', 'col-8')
       .buttons()
         .cancel('NO')
-          .callback(() => console.log('NO'))
+          .callback(() => { /* demo: NO */ })
           .buttons
         .ok('YES')
-          .callback(() => console.log('YES'))
+          .callback(() => { /* demo: YES */ })
           .buttons
         .dialog
       .build()
@@ -223,12 +223,12 @@ function openTopbarButtons(service: SmzDialogsService): void {
       .buttons()
         .topbar()
           .setIcon('fa-solid fa-question')
-          .setCallback(() => console.log('Help'))
+          .setCallback(() => { /* demo: Help */ })
           .setTooltip('Ajuda')
           .buttons
         .topbar()
           .setIcon('fa-solid fa-bug')
-          .setCallback(() => console.log('Report'))
+          .setCallback(() => { /* demo: Report */ })
           .setTooltip('Reportar Bug')
           .setClass('text-red-500')
           .buttons
@@ -366,7 +366,7 @@ function openWithForm(service: SmzDialogsService): void {
       .buttons()
         .confirm()
           .dependsOnValidation()
-          .callback((data: any) => console.log('Form data:', data))
+          .callback(() => { /* demo: form data */ })
           .buttons
         .dialog
       .build()
@@ -399,7 +399,7 @@ function openWithFormAndCalendar(service: SmzDialogsService): void {
       .buttons()
         .confirm()
           .dependsOnValidation()
-          .callback((data: any) => console.log('Form data:', data))
+          .callback(() => { /* demo: form data */ })
           .buttons
         .dialog
       .build()
@@ -463,7 +463,7 @@ const SNIPPET_CONFIRM_ON_ENTER = `new SmzDialogBuilder<void>()
   .confirmOnEnter()
   .buttons()
     .confirm()
-      .callback(() => console.log('Confirmed'))
+      .callback(() => { /* demo: confirmed */ })
       .buttons
     .dialog
   .build();`;
@@ -487,9 +487,9 @@ const SNIPPET_HIDE_RESTORE = `new SmzDialogBuilder<void>()
 const SNIPPET_BUILTIN_BUTTONS = `new SmzDialogBuilder<void>()
   .setTitle('Built-in Buttons')
   .buttons()
-    .cancel().callback(() => console.log('cancel')).buttons
-    .ok().callback(() => console.log('ok')).buttons
-    .confirm().callback(() => console.log('confirm')).buttons
+    .cancel().callback(() => { /* demo: cancel */ }).buttons
+    .ok().callback(() => { /* demo: ok */ }).buttons
+    .confirm().callback(() => { /* demo: confirm */ }).buttons
     .dialog
   .build();`;
 
@@ -526,12 +526,12 @@ new SmzDialogBuilder<void>()
   .buttons()
     .topbar()
       .setIcon('fa-solid fa-question')
-      .setCallback(() => console.log('Help'))
+      .setCallback(() => { /* demo: Help */ })
       .setTooltip('Ajuda')
       .buttons
     .topbar()
       .setIcon('fa-solid fa-bug')
-      .setCallback(() => console.log('Report'))
+      .setCallback(() => { /* demo: Report */ })
       .setTooltip('Reportar Bug')
       .setClass('text-red-500')
       .buttons
@@ -604,7 +604,7 @@ const SNIPPET_WITH_FORM = `new SmzDialogBuilder<void>()
   .buttons()
     .confirm()
       .dependsOnValidation()
-      .callback((data) => console.log('Form data:', data))
+      .callback(() => { /* demo: form data */ })
       .buttons
     .dialog
   .build();`;
@@ -624,7 +624,7 @@ new SmzDialogBuilder<void>()
     .dialog
   .buttons()
     .confirm().dependsOnValidation()
-      .callback((data) => console.log(data)).buttons
+      .callback((_data: unknown) => { /* demo: data */ }).buttons
     .dialog
   .build();`;
 

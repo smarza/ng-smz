@@ -12,7 +12,7 @@ import { DemosTocService } from '../../../layout/demos-toc.service';
   styleUrl: './forms-demo.component.scss',
 })
 export class FormsDemoComponent implements OnInit {
-  readonly useCases = FORMS_USE_CASES;
+  public readonly useCases = FORMS_USE_CASES;
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
@@ -20,7 +20,7 @@ export class FormsDemoComponent implements OnInit {
   /** Cache: config de cada use case (getConfig chamado uma única vez). */
   private cachedConfigByUseCaseId = new Map<string, ReturnType<FormUseCase['getConfig']>>();
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.useCases.forEach((useCase) => {
       this.cachedConfigByUseCaseId.set(useCase.id, useCase.getConfig());
     });
@@ -34,7 +34,7 @@ export class FormsDemoComponent implements OnInit {
     this.destroyRef.onDestroy(() => this.tableOfContentsService.clear());
   }
 
-  getConfigForUseCase(useCase: FormUseCase): ReturnType<FormUseCase['getConfig']> | undefined {
+  public getConfigForUseCase(useCase: FormUseCase): ReturnType<FormUseCase['getConfig']> | undefined {
     return this.cachedConfigByUseCaseId.get(useCase.id);
   }
 }

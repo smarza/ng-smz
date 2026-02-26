@@ -1,5 +1,5 @@
 import { SmzGaugeBuilder, SmzGaugeState } from '@ngx-smz/core';
-import { interval, map, of, takeWhile } from 'rxjs';
+import { Observable, interval, map, of, takeWhile } from 'rxjs';
 
 export interface GaugeUseCase {
   id: string;
@@ -8,7 +8,11 @@ export interface GaugeUseCase {
   snippet: string;
 }
 
-function createRangeObservable(min: number, max: number, durationMs: number) {
+function createRangeObservable(
+  min: number,
+  max: number,
+  durationMs: number
+): Observable<number> {
   const step = (max - min) / durationMs;
 
   return interval(100).pipe(

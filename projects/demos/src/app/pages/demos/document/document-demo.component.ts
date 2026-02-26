@@ -17,12 +17,12 @@ interface CachedDocumentUseCase {
   styleUrl: './document-demo.component.scss',
 })
 export class DocumentDemoComponent implements OnInit {
-  cachedUseCases: CachedDocumentUseCase[] = [];
+  public cachedUseCases: CachedDocumentUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.cachedUseCases = DOCUMENT_USE_CASES.map((useCase) => ({
       useCase,
       state: useCase.getConfig(),

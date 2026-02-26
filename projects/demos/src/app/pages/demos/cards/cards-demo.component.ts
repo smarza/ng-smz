@@ -6,7 +6,7 @@ import { DemosTocService } from '../../../layout/demos-toc.service';
 
 interface CachedCardsUseCase {
   useCase: CardsUseCase;
-  state: SmzCardsState<any>;
+  state: SmzCardsState<unknown>;
 }
 
 @Component({
@@ -17,12 +17,12 @@ interface CachedCardsUseCase {
   styleUrl: './cards-demo.component.scss',
 })
 export class CardsDemoComponent implements OnInit {
-  cachedUseCases: CachedCardsUseCase[] = [];
+  public cachedUseCases: CachedCardsUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.cachedUseCases = CARDS_USE_CASES.map((useCase) => ({
       useCase,
       state: useCase.getConfig(),

@@ -4,7 +4,11 @@ import { CHART_USE_CASES, ChartUseCase } from './chart-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { DemosTocService } from '../../../layout/demos-toc.service';
 
-type NormalizedChartItem = { type: string; data: any; config: any };
+interface NormalizedChartItem {
+  type: string;
+  data: unknown;
+  config: unknown;
+}
 
 @Component({
   selector: 'app-chart-demo',
@@ -14,7 +18,7 @@ type NormalizedChartItem = { type: string; data: any; config: any };
   styleUrl: './chart-demo.component.scss',
 })
 export class ChartDemoComponent implements OnInit {
-  readonly useCases = CHART_USE_CASES;
+  public readonly useCases = CHART_USE_CASES;
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
@@ -22,7 +26,7 @@ export class ChartDemoComponent implements OnInit {
   /** Cache: resultado de cada getConfig() chamado uma única vez (como no overview ao selecionar o nó). */
   private cachedChartItemsByUseCaseId = new Map<string, NormalizedChartItem[]>();
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.useCases.forEach((useCase) => {
       const normalizedCharts = this.normalizeResult(useCase.getConfig());
       this.cachedChartItemsByUseCaseId.set(useCase.id, normalizedCharts);
@@ -37,11 +41,11 @@ export class ChartDemoComponent implements OnInit {
     this.destroyRef.onDestroy(() => this.tableOfContentsService.clear());
   }
 
-  getChartsForUseCase(useCase: ChartUseCase): NormalizedChartItem[] {
+  public getChartsForUseCase(useCase: ChartUseCase): NormalizedChartItem[] {
     return this.cachedChartItemsByUseCaseId.get(useCase.id) ?? [];
   }
 
-  private normalizeResult(result: any): NormalizedChartItem[] {
+  private normalizeResult(result: unknown): NormalizedChartItem[] {
     if (result == null) {
       return [];
     }
@@ -52,29 +56,30 @@ export class ChartDemoComponent implements OnInit {
       return this.normalizeSingleChart(result);
     }
 
-    return this.normalizeModelResult(result as { model?: any; cSharp?: any });
+    return this.normalizeModelResult(result as { model?: unknown, cSharp?: unknown });
   }
 
-  private normalizeSingleChart(rawChartResult: any): NormalizedChartItem[] {
-    const hasType = rawChartResult?.type != null;
+  private normalizeSingleChart(rawChartResult: unknown): NormalizedChartItem[] {
+    const raw = rawChartResult as Record<string, unknown>;
+    const hasType = raw?.type != null;
 
     if (!hasType) {
       return [];
     }
 
-    const config = rawChartResult.config ?? rawChartResult.options ?? {};
+    const config = raw.config ?? raw.options ?? {};
     return [
       {
-        type: rawChartResult.type,
-        data: rawChartResult.data,
+        type: raw.type as string,
+        data: raw.data,
         config,
       },
     ];
   }
 
   private normalizeModelResult(resultWithModelAndCSharp: {
-    model?: any;
-    cSharp?: any;
+    model?: unknown,
+    cSharp?: unknown
   }): NormalizedChartItem[] {
     const normalizedCharts: NormalizedChartItem[] = [];
 

@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 export interface TimelineUseCase {
   id: string;
   title: string;
-  getConfig: () => SmzTimelineState<any>;
+  getConfig: () => SmzTimelineState<unknown>;
   snippet: string;
 }
 
@@ -62,16 +62,16 @@ function buildImageTimeline(): SmzTimelineState<TimelineEvent> {
       .timeline
     .buttons()
       .item('Details')
-        .setCallback((event: any) => console.log('Details:', event))
+        .setCallback(() => { /* demo: details */ })
         .menu
       .timeline
     .menu()
       .item('Edit')
-        .setCallback((event: any) => console.log('Edit:', event))
+        .setCallback(() => { /* demo: edit */ })
         .menu
       .separator()
       .item('Delete', 'fa-solid fa-trash')
-        .setCallback((event: any) => console.log('Delete:', event))
+        .setCallback(() => { /* demo: delete */ })
         .menu
       .timeline
     .build();
@@ -111,7 +111,7 @@ function buildInfoTimeline(): SmzTimelineState<TimelineEvent> {
       .timeline
     .buttons()
       .item('View')
-        .setCallback((event: any) => console.log('View:', event))
+        .setCallback(() => { /* demo: view */ })
         .menu
       .timeline
     .build();
@@ -165,7 +165,7 @@ const SNIPPET_IMAGE = `new SmzTimelineBuilder<TimelineEvent>()
     .setIcon('fa-solid fa-circle')
     .timeline
   .buttons()
-    .item('Details').setCallback((e) => console.log(e)).menu
+    .item('Details').setCallback(() => { /* demo */ }).menu
     .timeline
   .build();`;
 

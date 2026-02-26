@@ -4,7 +4,7 @@ export interface TreeUseCase {
   id: string;
   title: string;
   getConfig: () => SmzTreeState;
-  getData: () => any[];
+  getData: () => unknown[];
   snippet: string;
 }
 
@@ -106,12 +106,12 @@ function buildToolbarTree(): SmzTreeState {
       .useTreeExpandButtons()
       .buttons()
         .button('', 'fa-solid fa-print')
-          .setCallback(() => console.log('Print'))
+          .setCallback(() => { /* demo: print */ })
           .setTooltip('Print tree')
           .setColor('info')
           .buttons
         .button('', 'fa-solid fa-download')
-          .setCallback(() => console.log('Download'))
+          .setCallback(() => { /* demo: download */ })
           .setTooltip('Download data')
           .setColor('success')
           .buttons
@@ -126,7 +126,7 @@ function buildEmptyTree(): SmzTreeState {
     .emptyFeedback()
       .setMessage('No items found.')
       .setButtonLabel('Reload')
-      .setButtonCallback(() => console.log('Reload'))
+      .setButtonCallback(() => { /* demo: reload */ })
       .tree
     .dataSource()
       .flat('id', 'name')
@@ -210,12 +210,12 @@ const SNIPPET_TOOLBAR = `new SmzTreeBuilder()
     .useTreeExpandButtons()
     .buttons()
       .button('', 'fa-solid fa-print')
-        .setCallback(() => console.log('Print'))
+        .setCallback(() => { /* demo: print */ })
         .setTooltip('Print tree')
         .setColor('info')
         .buttons
       .button('', 'fa-solid fa-download')
-        .setCallback(() => console.log('Download'))
+        .setCallback(() => { /* demo: download */ })
         .setTooltip('Download data')
         .setColor('success')
         .buttons
@@ -228,7 +228,7 @@ const SNIPPET_EMPTY = `new SmzTreeBuilder()
   .emptyFeedback()
     .setMessage('No items found.')
     .setButtonLabel('Reload')
-    .setButtonCallback(() => console.log('Reload'))
+    .setButtonCallback(() => { /* demo: reload */ })
     .tree
   .dataSource()
     .flat('id', 'name')

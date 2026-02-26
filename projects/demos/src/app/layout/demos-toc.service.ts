@@ -7,22 +7,22 @@ export interface DemosTocItem {
 
 @Injectable({ providedIn: 'root' })
 export class DemosTocService {
-  private readonly _items = signal<DemosTocItem[]>([]);
-  private readonly _activeId = signal<string | null>(null);
+  private readonly itemsSignal = signal<DemosTocItem[]>([]);
+  private readonly activeIdSignal = signal<string | null>(null);
 
-  readonly items = this._items.asReadonly();
-  readonly activeId = this._activeId.asReadonly();
+  public readonly items = this.itemsSignal.asReadonly();
+  public readonly activeId = this.activeIdSignal.asReadonly();
 
-  setItems(items: DemosTocItem[]): void {
-    this._items.set(items);
+  public setItems(items: DemosTocItem[]): void {
+    this.itemsSignal.set(items);
   }
 
-  setActiveId(id: string | null): void {
-    this._activeId.set(id);
+  public setActiveId(id: string | null): void {
+    this.activeIdSignal.set(id);
   }
 
-  clear(): void {
-    this._items.set([]);
-    this._activeId.set(null);
+  public clear(): void {
+    this.itemsSignal.set([]);
+    this.activeIdSignal.set(null);
   }
 }

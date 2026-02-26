@@ -7,7 +7,7 @@ import { DemosTocService } from '../../../layout/demos-toc.service';
 interface CachedTableUseCase {
   useCase: TableUseCase;
   state: SmzTableState;
-  data: any[];
+  data: unknown[];
 }
 
 @Component({
@@ -18,13 +18,13 @@ interface CachedTableUseCase {
   styleUrl: './table-demo.component.scss',
 })
 export class TableDemoComponent implements OnInit {
-  cachedUseCases: CachedTableUseCase[] = [];
+  public cachedUseCases: CachedTableUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly primeConfigService = inject(PrimeConfigService);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.primeConfigService.init();
 
     this.cachedUseCases = TABLE_USE_CASES.map((useCase) => ({

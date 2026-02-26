@@ -14,12 +14,14 @@ export interface FormUseCase {
   snippet: string;
 }
 
-function buildVisibilityCondition() {
+type FormConfig = ReturnType<SmzFormBuilder<unknown>['build']>;
+
+function buildVisibilityCondition(): FormConfig {
   return new SmzFormBuilder<{
-    multiselect1Ids: string[];
-    check1: boolean;
-    check2: boolean;
-    check3: boolean;
+    multiselect1Ids: string[],
+    check1: boolean,
+    check2: boolean,
+    check3: boolean
   }>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
@@ -64,21 +66,21 @@ function buildVisibilityCondition() {
     .build();
 }
 
-function buildAllInputs() {
-  return new SmzFormBuilder<any>()
+function buildAllInputs(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .withNestedResponseKeySeparator('_')
     .disableFlattenResponse()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .text('info_input1', "I'm required", 'sample')
+      .text('info_input1', 'I\'m required', 'sample')
         .setLayout('EXTRA_SMALL', 'col-4')
         .validators()
           .required()
           .input
         .group
 
-      .checkbox('info_input3', "I'm required")
+      .checkbox('info_input3', 'I\'m required')
         .setLayout('EXTRA_SMALL', 'col-4')
         .useLabel('Label Text')
         .validators()
@@ -86,7 +88,7 @@ function buildAllInputs() {
           .input
         .group
 
-      .checkboxGroup('info_input4', "I'm required", [
+      .checkboxGroup('info_input4', 'I\'m required', [
         { id: '1', name: 'Option 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
@@ -104,7 +106,7 @@ function buildAllInputs() {
           .input
         .group
 
-      .dropdown('info_input6', "I'm required", [
+      .dropdown('info_input6', 'I\'m required', [
         { id: '1', name: 'Option 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
@@ -114,7 +116,7 @@ function buildAllInputs() {
           .input
         .group
 
-      .multiselect('info_input9', "I'm required", [
+      .multiselect('info_input9', 'I\'m required', [
         { id: '1', name: 'Option 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
@@ -124,13 +126,13 @@ function buildAllInputs() {
           .input
         .group
 
-      .colorPicker('info_input12', "I'm required")
+      .colorPicker('info_input12', 'I\'m required')
         .validators()
           .required()
           .input
         .group
 
-      .currency('metadata_input13', "I'm required")
+      .currency('metadata_input13', 'I\'m required')
         .validators()
           .required()
           .input
@@ -170,18 +172,18 @@ function buildAllInputs() {
     .build();
 }
 
-function buildCalendar() {
-  return new SmzFormBuilder<any>()
+function buildCalendar(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .calendar('input1', "I'm not required")
+      .calendar('input1', 'I\'m not required')
         .group
 
       .calendar('input2', 'With default', new Date())
         .group
 
-      .calendar('input3', "I'm required")
+      .calendar('input3', 'I\'m required')
         .validators()
           .required()
           .input
@@ -191,15 +193,15 @@ function buildCalendar() {
     .build();
 }
 
-function buildCheckbox() {
-  return new SmzFormBuilder<any>()
+function buildCheckbox(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .checkbox('input1', "I'm not required")
+      .checkbox('input1', 'I\'m not required')
         .group
 
-      .checkbox('input2', "I'm required")
+      .checkbox('input2', 'I\'m required')
         .validators()
           .required()
           .input
@@ -209,12 +211,12 @@ function buildCheckbox() {
     .build();
 }
 
-function buildCheckboxGroup() {
-  return new SmzFormBuilder<any>()
+function buildCheckboxGroup(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .checkboxGroup('input1', "I'm required", [
+      .checkboxGroup('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
@@ -228,12 +230,12 @@ function buildCheckboxGroup() {
     .build();
 }
 
-function buildDropdown() {
-  return new SmzFormBuilder<any>()
+function buildDropdown(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .dropdown('input1', "I'm required", [
+      .dropdown('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
@@ -248,8 +250,8 @@ function buildDropdown() {
     .build();
 }
 
-function buildLinkedDropdown() {
-  return new SmzFormBuilder<any>()
+function buildLinkedDropdown(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .disableFlattenResponse()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
@@ -288,12 +290,12 @@ function buildLinkedDropdown() {
     .build();
 }
 
-function buildMultiselect() {
-  return new SmzFormBuilder<any>()
+function buildMultiselect(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .multiselect('input1', "I'm required", [
+      .multiselect('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
@@ -307,12 +309,12 @@ function buildMultiselect() {
     .build();
 }
 
-function buildLinkedMultiselect() {
-  return new SmzFormBuilder<any>()
+function buildLinkedMultiselect(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .dropdown('input1', "I'm required", [
+      .dropdown('input1', 'I\'m required', [
         { id: 'A', name: 'Group A' },
         { id: 'B', name: 'Group B' },
       ], 'B')
@@ -321,7 +323,7 @@ function buildLinkedMultiselect() {
           .input
         .group
 
-      .linkedMultiselect('input2', 'input1', "I'm required", [
+      .linkedMultiselect('input2', 'input1', 'I\'m required', [
         {
           parentId: 'A',
           data: [
@@ -346,15 +348,15 @@ function buildLinkedMultiselect() {
     .build();
 }
 
-function buildColorPicker() {
-  return new SmzFormBuilder<any>()
+function buildColorPicker(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .colorPicker('input1', "I'm not required")
+      .colorPicker('input1', 'I\'m not required')
         .group
 
-      .colorPicker('input2', "I'm required")
+      .colorPicker('input2', 'I\'m required')
         .validators()
           .required()
           .input
@@ -364,15 +366,15 @@ function buildColorPicker() {
     .build();
 }
 
-function buildCurrency() {
-  return new SmzFormBuilder<any>()
+function buildCurrency(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .currency('input1', "I'm not required")
+      .currency('input1', 'I\'m not required')
         .group
 
-      .currency('input2', "I'm required")
+      .currency('input2', 'I\'m required')
         .validators()
           .required()
           .input
@@ -382,16 +384,16 @@ function buildCurrency() {
     .build();
 }
 
-function buildNumber() {
-  return new SmzFormBuilder<any>()
+function buildNumber(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .emitChangesOnFocusExit()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .number('input1', "I'm not required")
+      .number('input1', 'I\'m not required')
         .group
 
-      .number('input2', "I'm required")
+      .number('input2', 'I\'m required')
         .validators()
           .required()
           .input
@@ -406,8 +408,8 @@ function buildNumber() {
     .build();
 }
 
-function buildRadioGroup() {
-  return new SmzFormBuilder<any>()
+function buildRadioGroup(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
@@ -422,8 +424,8 @@ function buildRadioGroup() {
     .build();
 }
 
-function buildSwitch() {
-  return new SmzFormBuilder<any>()
+function buildSwitch(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
@@ -441,15 +443,15 @@ function buildSwitch() {
     .build();
 }
 
-function buildText() {
-  return new SmzFormBuilder<any>()
+function buildText(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .text('input1', "I'm not required")
+      .text('input1', 'I\'m not required')
         .group
 
-      .text('input2', "I'm required", 'sample')
+      .text('input2', 'I\'m required', 'sample')
         .validators()
           .required()
           .input
@@ -459,8 +461,8 @@ function buildText() {
     .build();
 }
 
-function buildTextButton() {
-  return new SmzFormBuilder<any>()
+function buildTextButton(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .showMultipleErrorsMessages()
     .group('Chave correta: access')
 
@@ -469,9 +471,9 @@ function buildTextButton() {
         'Chave',
         '',
         (
-          response: SmzFormsResponse<any>,
+          response: SmzFormsResponse<unknown>,
           utils: SmzFormViewdata
-        ): Observable<{ isValid: boolean; messages?: string[] }> => {
+        ): Observable<{ isValid: boolean, messages?: string[] }> => {
           if (response.data.key === 'access') {
             utils.updateInputValue('name', 'user.name');
             utils.updateInputValue('email', 'user@email.com');
@@ -517,12 +519,12 @@ function buildTextButton() {
     .build();
 }
 
-function buildFile() {
-  return new SmzFormBuilder<any>()
+function buildFile(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .text('input1', "I'm not required", 'Texto')
+      .text('input1', 'I\'m not required', 'Texto')
         .group
 
       .file('first', 'Confirmação First')
@@ -542,12 +544,12 @@ function buildFile() {
     .build();
 }
 
-function buildListDialogCrud() {
-  return new SmzFormBuilder<any>()
+function buildListDialogCrud(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .list('input1', "I'm not required", ['Option 1', 'Option 2', 'Option 3'])
+      .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
         .useDialogEditMode()
         .buttons()
           .add()
@@ -563,12 +565,12 @@ function buildListDialogCrud() {
     .build();
 }
 
-function buildListInlineCrud() {
-  return new SmzFormBuilder<any>()
+function buildListInlineCrud(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .list('input1', "I'm not required", ['Option 1', 'Option 2', 'Option 3'])
+      .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
         .buttons()
           .add()
           .clear()
@@ -583,8 +585,8 @@ function buildListInlineCrud() {
     .build();
 }
 
-function buildPassword() {
-  return new SmzFormBuilder<any>()
+function buildPassword(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
@@ -598,8 +600,8 @@ function buildPassword() {
     .build();
 }
 
-function buildPasswordWithConfirmation() {
-  return new SmzFormBuilder<any>()
+function buildPasswordWithConfirmation(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
@@ -619,8 +621,8 @@ function buildPasswordWithConfirmation() {
     .build();
 }
 
-function buildTagArea() {
-  return new SmzFormBuilder<any>()
+function buildTagArea(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 
@@ -636,13 +638,13 @@ function buildTagArea() {
     .build();
 }
 
-function buildMultipleGroups() {
-  return new SmzFormBuilder<any>()
+function buildMultipleGroups(): FormConfig {
+  return new SmzFormBuilder<unknown>()
     .runCustomFunctionsOnLoad()
     .group('Main')
       .setLayout('EXTRA_SMALL', 'col-12')
 
-      .dropdown('input1', "I'm required", [
+      .dropdown('input1', 'I\'m required', [
         { id: 'both', name: 'Show Both Groups' },
         { id: '1', name: 'Only Group 1' },
         { id: '2', name: 'Only Group 2' },

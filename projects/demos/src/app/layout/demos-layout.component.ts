@@ -34,7 +34,7 @@ const TOC_NAVIGATION_GRACE_MS = 900;
   styleUrl: './demos-layout.component.scss',
 })
 export class DemosLayoutComponent implements OnInit {
-  readonly navSections = DEMO_NAV_SECTIONS;
+  public readonly navSections = DEMO_NAV_SECTIONS;
   protected readonly toc = inject(DemosTocService);
   protected readonly router = inject(Router);
   private readonly location = inject(Location);
@@ -50,7 +50,7 @@ export class DemosLayoutComponent implements OnInit {
     return this.router.url.split('#')[0].split('?')[0];
   }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.syncActiveFromFragment();
     this.scrollToFragment();
     this.scheduleSetupTocScrollSync(0);

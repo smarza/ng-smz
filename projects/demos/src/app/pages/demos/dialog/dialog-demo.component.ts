@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { SmzDialogsService } from '@ngx-smz/core';
-import { DIALOG_USE_CASE_SECTIONS, DialogUseCaseSection } from './dialog-use-cases';
+import { DIALOG_USE_CASE_SECTIONS } from './dialog-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { DemosTocService } from '../../../layout/demos-toc.service';
 
@@ -12,13 +12,13 @@ import { DemosTocService } from '../../../layout/demos-toc.service';
   styleUrl: './dialog-demo.component.scss',
 })
 export class DialogDemoComponent implements OnInit {
-  readonly sections = DIALOG_USE_CASE_SECTIONS;
+  public readonly sections = DIALOG_USE_CASE_SECTIONS;
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly dialogsService = inject(SmzDialogsService);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     const tableOfContentsItems = this.sections.flatMap((section) =>
       section.useCases.map((useCase) => ({
         id: useCase.id,
@@ -30,7 +30,7 @@ export class DialogDemoComponent implements OnInit {
     this.destroyRef.onDestroy(() => this.tableOfContentsService.clear());
   }
 
-  openDialog(openFunction: (service: SmzDialogsService) => void): void {
+  public openDialog(openFunction: (service: SmzDialogsService) => void): void {
     openFunction(this.dialogsService);
   }
 }

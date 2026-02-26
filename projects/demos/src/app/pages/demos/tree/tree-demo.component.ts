@@ -8,7 +8,7 @@ import { SmzTreeState } from '@ngx-smz/core';
 interface CachedTreeUseCase {
   useCase: TreeUseCase;
   state: SmzTreeState;
-  data: any[];
+  data: unknown[];
 }
 
 @Component({
@@ -19,12 +19,12 @@ interface CachedTreeUseCase {
   styleUrl: './tree-demo.component.scss',
 })
 export class TreeDemoComponent implements OnInit {
-  cachedUseCases: CachedTreeUseCase[] = [];
+  public cachedUseCases: CachedTreeUseCase[] = [];
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.cachedUseCases = TREE_USE_CASES.map((useCase) => ({
       useCase,
       state: useCase.getConfig(),
