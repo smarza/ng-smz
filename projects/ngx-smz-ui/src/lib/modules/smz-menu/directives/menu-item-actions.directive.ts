@@ -1,4 +1,4 @@
-import { Directive, EventEmitter, HostListener, Input, Output } from '@angular/core';
+import { Directive, EventEmitter, HostListener, inject, Input, Output } from '@angular/core';
 import { Navigate } from '@ngxs/router-plugin';
 import { Store } from '@ngxs/store';
 import { ConfirmableFunction, CriticalConfirmableFunction } from '../../smz-dialogs/decorators/confirmable.decorator';
@@ -9,13 +9,10 @@ import { SmzMenuItem } from '../models/smz-menu-item';
     standalone: false
 })
 export class SmzMenuItemActionsDirective {
+    private readonly store = inject(Store);
     @Input() public item: SmzMenuItem;
     @Input() public data: any;
     @Output() public collapse: EventEmitter<void> = new EventEmitter<void>();
-
-    constructor(private store: Store) {
-        console.log('smzMenuItemActionsDirective constructor', this.item);
-    }
 
     @HostListener('click', ['$event'])
     public onClick(event: any): void {
