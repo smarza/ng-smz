@@ -120,7 +120,7 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
         getValue: (form: UntypedFormGroup, input: SmzDropDownControl<any>, flattenResponse: boolean) =>
         {
             const value = form.get(input.propertyName).value;
-            // console.log('getValue DROPDOWN', value);
+            // console.log('getValue DROPDOWN', input.advancedSettings?.overrideResponseFormat, value, flattenResponse, mapResponseValue(input, value, flattenResponse));
             return mapResponseValue(input, value, flattenResponse);
         },
     },
@@ -193,7 +193,7 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
         getValue: (form: UntypedFormGroup, input: SmzLinkedDropDownControl<any>, flattenResponse: boolean) =>
         {
             const value = form.get(input.propertyName).value;
-            // console.log('getValue DROPLINKED_DROPDOWNDOWN', value);
+            // console.log('getValue LINKED_DROPDOWN', input.advancedSettings?.overrideResponseFormat, value, flattenResponse, mapResponseValue(input, value, flattenResponse));
             return mapResponseValue(input, value, flattenResponse);
         },
     },
