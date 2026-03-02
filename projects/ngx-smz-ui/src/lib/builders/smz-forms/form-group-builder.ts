@@ -172,7 +172,7 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       }
 
       input = {
-        propertyName: property, type: SmzControlType.LINKED_DROPDOWN, name: label, advancedSettings: { overrideResponseFormat: this.form._state.behaviors.flattenResponse ? 'AppendIdSuffix' : 'IdOnly' },
+        propertyName: property, type: SmzControlType.LINKED_DROPDOWN, name: label,
         defaultValue: defaultValue, options: options, dependsOn: { propertyName: dependsOn, formId: this._formBuilder._state.formId }
       };
 
