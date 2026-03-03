@@ -7,6 +7,14 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
 [21.0.0-alpha.3] - 2026-03-02
 
+### Alterado
+- **Form (smz-form-group):** outputs renomeados para maior clareza:
+  - `changed` → `initialStateChanged` (emite quando o valor atual difere do valor inicial).
+  - `onChange` → `previousStateChanged` (emite quando o valor atual difere do valor anterior).
+- **SmzFormViewdata:** propriedades adicionadas para alinhar com a semântica dos outputs:
+  - `hasChangesFromInitialState`: indica se o valor atual difere do valor inicial.
+  - `hasChangesFromLastKnownState`: indica se o valor atual difere do valor anterior.
+
 ### Corrigido
 - Correção do erro ao tentar criar um linked dropdown com o flattenResponse desabilitado.
 

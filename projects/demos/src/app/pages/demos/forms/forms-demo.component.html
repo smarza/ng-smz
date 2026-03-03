@@ -12,7 +12,10 @@
     <div class="demos-demo-section__example">
       @if (getConfigForUseCase(useCase); as config) {
         <div class="demos-demo-section__form">
-          <smz-form-group [config]="config" />
+          <smz-form-group
+            [config]="config"
+            (initialStateChanged)="onInitialStateChanged($any($event))"
+            (previousStateChanged)="onPreviousStateChanged($any($event))" />
         </div>
       }
     </div>

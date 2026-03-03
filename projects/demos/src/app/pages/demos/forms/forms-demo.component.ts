@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { NgxSmzFormsModule } from '@ngx-smz/core';
+import { NgxSmzFormsModule, SmzFormsResponse } from '@ngx-smz/core';
 import { FORMS_USE_CASES, FormUseCase } from './forms-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { DemosTocService } from '../../../layout/demos-toc.service';
@@ -36,5 +37,15 @@ export class FormsDemoComponent implements OnInit {
 
   public getConfigForUseCase(useCase: FormUseCase): ReturnType<FormUseCase['getConfig']> | undefined {
     return this.cachedConfigByUseCaseId.get(useCase.id);
+  }
+
+  public onInitialStateChanged(event: SmzFormsResponse<any>): void {
+    // eslint-disable-next-line no-console
+    console.log('onInitialStateChanged', event);
+  }
+
+  public onPreviousStateChanged(event: SmzFormsResponse<any>): void {
+    // eslint-disable-next-line no-console
+    console.log('onPreviousStateChanged', event);
   }
 }

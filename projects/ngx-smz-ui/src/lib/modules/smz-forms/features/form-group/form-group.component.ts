@@ -37,10 +37,11 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
     public getData<T>(): SmzFormsResponse<T> { return this.viewdata?.getData(); };
     @Input() public config: SmzForm<any>;
     @Output() public statusChanges: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
-    @Output() public changed: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
+    // Emite quando o valor inicial for diferente do atual
+    @Output() public initialStateChanged: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
 
-    // Emite quando o valor anterior for diferente do atual
-    @Output() public onChange: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
+    // Emite quando o valor for diferente do anterior
+    @Output() public previousStateChanged: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
     @Output() public submit: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
     private isFirstUpdate = true;
     private emitChanges = true;
@@ -287,8 +288,7 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
             }
             else if (config != null && config.currentValue == null && config.previousValue != null)
             {
-                this.viewdata.isValid = false;
-                this.viewdata.hasChanges = false;
+                this.viewdata.resetValidation();
                 this.cdf.markForCheck();
             }
 
@@ -440,33 +440,22 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
     /** Atualiza o state do formulário com seus valores atuais */
     public resetState(): void
     {
-        const data = this.getData().data;
-        this.viewdata.originalState = JSON.stringify(data).replace(/['"]+/g, '');
-
-        if (this.config.isDebug) {
-            console.groupCollapsed('resetState()');
-            console.log('data', data);
-            console.log('originalState', this.viewdata.originalState);
-            console.groupEnd();
-        }
-
+        this.viewdata.resetState();
         this.updateHasChanges();
     }
 
     /** Atualiza o hasChanges */
     public updateHasChanges(): void
     {
-        const hadChangedBefore = this.viewdata.hasChanges;
-
         const response = this.getData();
+        this.viewdata.updateState();
 
-        if (hadChangedBefore === false && this.viewdata.hasChanges) {
-            this.changed.emit(response);
+        if (this.viewdata.hasChangesFromInitialState) {
+            this.initialStateChanged.emit(response);
         }
 
-
-        if (this.viewdata.hasChanges) {
-            this.onChange.emit(response);
+        if (this.viewdata.hasChangesFromLastKnownState) {
+            this.previousStateChanged.emit(response);
         }
 
         for (const group of this.config.groups)
@@ -504,8 +493,6 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
                 }
             };
         };
-
-
 
         this.cdf.markForCheck();
     }

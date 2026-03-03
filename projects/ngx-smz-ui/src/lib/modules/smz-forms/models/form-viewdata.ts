@@ -9,8 +9,19 @@ import { createObjectFromString, deepMerge } from '../../../common/utils/utils';
 export class SmzFormViewdata {
     public isValid: boolean = false;
     public isCustomValidationValid: boolean = true;
-    public hasChanges: boolean = false;
-    public originalState: string = '';
+
+    // Is the data different from the original state?
+    public get hasChangesFromInitialState(): boolean { return this._hasChangesFromInitialState; }
+    private set hasChangesFromInitialState(value: boolean) { this._hasChangesFromInitialState = value; }
+    private _hasChangesFromInitialState: boolean = false;
+    private originalState: string = '';
+
+    // Is the data different from the previous state?
+    public get hasChangesFromLastKnownState(): boolean { return this._hasChangesFromLastKnownState; }
+    private set hasChangesFromLastKnownState(value: boolean) { this._hasChangesFromLastKnownState = value; }
+    private _hasChangesFromLastKnownState: boolean = false;
+    private previousState: string = '';
+    private cachedResponse: SmzFormsResponse<any> = null;
 
     constructor(
         public config: SmzForm<any>,
@@ -113,29 +124,11 @@ export class SmzFormViewdata {
         // console.log('response.isValid', response.isValid);
         this.isValid = response.isValid;
 
-        const current = JSON.stringify(response.data).replace(/['"]+/g, '');
-
-        // originalState está null aqui
-        if (this.originalState === '') {
-            this.originalState = current;
-        }
-
-        if (this.config.isDebug) {
-            console.groupCollapsed('UpdateHasChanges');
-            console.log('response', response);
-            console.log('original', this.originalState);
-            console.log('current', current);
-            console.log('hasChanges', this.originalState !== current);
-            console.groupEnd();
-        }
-
-        this.hasChanges = this.originalState !== current;
-
-        response.hasUnsavedChanges = this.hasChanges;
-
         // console.log('Final isValid', this.isValid);
 
-        return response;
+        this.cachedResponse = response;
+
+        return this.cachedResponse;
 
     }
 
@@ -161,7 +154,6 @@ export class SmzFormViewdata {
 
         this.form.markAsPristine();
         this.cdf.markForCheck();
-
     }
 
     public updateInputValue(property: string, newValue: any): void {
@@ -203,5 +195,59 @@ export class SmzFormViewdata {
             this.updateFormValues(false);
             this.getData();
         }
+    }
+
+    public resetState(): void {
+
+        const data = this.getData().data;
+        this.originalState = JSON.stringify(data).replace(/['"]+/g, '');
+
+        this.previousState = this.originalState;
+        this.hasChangesFromInitialState = false;
+
+        if (this.config.isDebug) {
+            console.groupCollapsed('resetState()');
+            console.log('data', data);
+            console.log('originalState', this.originalState);
+            console.log('previousState', this.previousState);
+            console.log('hasChanges', this.hasChangesFromInitialState);
+            console.groupEnd();
+        }
+    }
+
+    public resetValidation(): void {
+        this.isValid = false;
+        this.hasChangesFromInitialState = false;
+    }
+
+    public updateState(): void {
+
+        const current = this.convertDataToString(this.cachedResponse.data);
+
+        // originalState está null aqui
+        if (this.originalState === '') {
+            this.originalState = current;
+            this.previousState = current;
+        }
+
+        this.hasChangesFromInitialState = this.originalState !== current;
+        this.hasChangesFromLastKnownState = this.previousState !== current;
+
+        if (this.config.isDebug) {
+            console.groupCollapsed('UpdateHasChanges');
+            console.log('response', this.cachedResponse);
+            console.log('original', this.originalState);
+            console.log('current', current);
+            console.log('hasChangesFromInitialState', this.hasChangesFromInitialState);
+            console.log('hasChangesFromLastKnownState', this.hasChangesFromLastKnownState);
+            console.groupEnd();
+        }
+
+        this.previousState = current;
+        this.cachedResponse.hasUnsavedChanges = this.hasChangesFromInitialState;
+    }
+
+    private convertDataToString(data: any): string {
+        return JSON.stringify(data).replace(/['"]+/g, '')
     }
 }
