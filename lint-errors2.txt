@@ -1,0 +1,305 @@
+﻿
+> ngx-smz-ui-workspace@0.0.0 lint:smz-ui
+> npx eslint projects/ngx-smz-ui/src/**/*.ts
+
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\prime\overlaypanel\overlaypanel.ts
+  42:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  68:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  70:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  97:22  error  The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type                                 @typescript-eslint/no-unsafe-function-type
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\prime\table\table.ts
+   265:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+   330:26  error  The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type                                 @typescript-eslint/no-unsafe-function-type
+   424:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   426:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   428:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   430:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   432:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   434:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   436:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   438:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   440:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   442:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   444:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   446:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   448:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   450:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   452:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   454:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   462:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   464:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+   772:11  error  Opening curly brace does not appear on the same line as controlling statement                                                                           brace-style
+  1927:7   error  Expected an assignment or function call and instead saw an expression                                                                                   @typescript-eslint/no-unused-expressions
+  2693:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  2829:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  2836:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  2845:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  2852:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  2906:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  2917:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  2995:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  3063:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3072:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3213:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3221:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3224:12  error  Input bindings should not be aliased (https://angular.dev/guide/components/inputs#choosing-input-names)                                                 @angular-eslint/no-input-rename
+  3269:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3277:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3322:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3328:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3349:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3355:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3434:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3440:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3545:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3551:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3876:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3882:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3895:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3901:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3912:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3918:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3929:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  3935:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  3961:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  4008:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  4085:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  4164:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  4244:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  4250:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  4261:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  4267:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  4527:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  4693:9   error  Unexpected var, use let or const instead                                                                                                                no-var
+  4704:9   error  Unexpected var, use let or const instead                                                                                                                no-var
+  5081:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  5120:21  error  The `Function` type accepts any function-like value.
+Prefer explicitly defining any function parameters and return type                                 @typescript-eslint/no-unsafe-function-type
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\rbk-utils\auth\guards\can-access-if.directive.ts
+  8:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\rbk-utils\ui\input-clear-extension.directive.ts
+  8:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\rbk-utils\ui\table-clear-extension.directive.ts
+  5:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-cards\directives\button-actions.directive.ts
+  9:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-cards\directives\content-selector.directive.ts
+  7:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-cards\directives\img-placeholder.directive.ts
+  5:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-cards\directives\inject-component.directive.ts
+   8:13  error  The selector should start with one of these prefixes: "fury"              @angular-eslint/directive-selector
+  11:14  error  Directive class names should end with one of these suffixes: "Directive"  @angular-eslint/directive-class-suffix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-comments\features\smz-comments-section\smz-comments-section.component.ts
+  53:32  error  Property 'comment' does not exist on type 'unknown'. Narrow the type or use a type assertion before accessing properties  local-rules/no-unknown-member-access
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-comments\features\smz-comments\smz-comments.component.ts
+  68:32  error  Property 'comment' does not exist on type 'unknown'. Narrow the type or use a type assertion before accessing properties  local-rules/no-unknown-member-access
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-documents\services\smz-documents.service.ts
+   10:1   error  Unexpected var, use let or const instead      no-var
+   90:11  error  Unexpected lexical declaration in case block  no-case-declarations
+  126:11  error  Unexpected lexical declaration in case block  no-case-declarations
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-export-dialog\smz-export-dialog.service.ts
+  109:30  error  Property 'field' does not exist on type 'unknown'. Narrow the type or use a type assertion before accessing properties   local-rules/no-unknown-member-access
+  109:62  error  Property 'header' does not exist on type 'unknown'. Narrow the type or use a type assertion before accessing properties  local-rules/no-unknown-member-access
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-gauge\smz-gauge.component.ts
+    1:1   error  This line has a length of 341. Maximum allowed is 240            max-len
+   54:12  error  Missing accessibility modifier on class property state           @typescript-eslint/explicit-member-accessibility
+   74:3   error  Useless constructor                                              @typescript-eslint/no-useless-constructor
+   80:3   error  Missing accessibility modifier on method definition ngOnInit     @typescript-eslint/explicit-member-accessibility
+   83:7   error  Unexpected console statement                                     no-console
+  115:3   error  Missing accessibility modifier on method definition ngOnDestroy  @typescript-eslint/explicit-member-accessibility
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-gauge\smz-gauge.types.ts
+  1:1  error  This line has a length of 341. Maximum allowed is 240  max-len
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-gauge\smz-svg-gauge.component.ts
+    1:1   error  This line has a length of 341. Maximum allowed is 240              max-len
+   97:12  error  Missing accessibility modifier on class property title             @typescript-eslint/explicit-member-accessibility
+   98:12  error  Missing accessibility modifier on class property min               @typescript-eslint/explicit-member-accessibility
+   99:12  error  Missing accessibility modifier on class property max               @typescript-eslint/explicit-member-accessibility
+  100:12  error  Missing accessibility modifier on class property value             @typescript-eslint/explicit-member-accessibility
+  101:12  error  Missing accessibility modifier on class property unit              @typescript-eslint/explicit-member-accessibility
+  102:12  error  Missing accessibility modifier on class property thresholds        @typescript-eslint/explicit-member-accessibility
+  103:12  error  Missing accessibility modifier on class property size              @typescript-eslint/explicit-member-accessibility
+  105:12  error  Missing accessibility modifier on class property valuePipeFormat   @typescript-eslint/explicit-member-accessibility
+  106:12  error  Missing accessibility modifier on class property valueFontWeight   @typescript-eslint/explicit-member-accessibility
+  107:12  error  Missing accessibility modifier on class property valueFontColor    @typescript-eslint/explicit-member-accessibility
+  109:12  error  Missing accessibility modifier on class property minMaxPipeFormat  @typescript-eslint/explicit-member-accessibility
+  110:12  error  Missing accessibility modifier on class property minMaxFontWeight  @typescript-eslint/explicit-member-accessibility
+  111:12  error  Missing accessibility modifier on class property minMaxFontColor   @typescript-eslint/explicit-member-accessibility
+  113:12  error  Missing accessibility modifier on class property backgroundColor   @typescript-eslint/explicit-member-accessibility
+  115:12  error  Missing accessibility modifier on class property showMin           @typescript-eslint/explicit-member-accessibility
+  116:12  error  Missing accessibility modifier on class property showMax           @typescript-eslint/explicit-member-accessibility
+  127:3   error  Missing accessibility modifier on method definition ngOnChanges    @typescript-eslint/explicit-member-accessibility
+  127:15  error  'changes' is defined but never used                                @typescript-eslint/no-unused-vars
+  204:10  error  Unexpected use of '&'                                              no-bitwise
+  204:11  error  Unexpected use of '>>'                                             no-bitwise
+  205:10  error  Unexpected use of '&'                                              no-bitwise
+  205:11  error  Unexpected use of '>>'                                             no-bitwise
+  206:10  error  Unexpected use of '&'                                              no-bitwise
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-layouts\layouts\athena\components\notifications\items\notification-items.component.ts
+  29:20  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-layouts\layouts\hephaestus\components\notifications\notification-items.component.ts
+  28:20  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-layouts\layouts\hephaestus\components\profile-menu\profile-menu-items.component.ts
+  26:20  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-layouts\layouts\new-athena\components\notifications\items\notification-items.component.ts
+  29:20  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-menu\components\menu.ts
+   47:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+   61:7   error  Unexpected var, use let or const instead                                                                                                                no-var
+   70:7   error  Unexpected var, use let or const instead                                                                                                                no-var
+  139:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  162:13  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  164:13  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-menu\directives\menu-item-actions.directive.ts
+  9:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-messages\components\tag-message\tag-message.component.ts
+  35:14  error  Component class names should end with one of these suffixes: "Component"  @angular-eslint/component-class-suffix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-notifications\services\smz-notifications.service.ts
+  28:7  error  Unexpected lexical declaration in case block  no-case-declarations
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-router-params\decorators\host-element.decorator.ts
+  57:37  error  Property '[arg]' does not exist on type 'unknown'. Narrow the type or use a type assertion before accessing properties  local-rules/no-unknown-member-access
+  65:41  error  Use the spread operator instead of '.apply()'                                                                           prefer-spread
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-side-content\smz-side-content.component.ts
+  24:20  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-svg\smz-svg.component.ts
+  313:11  error  Unexpected aliasing of 'this' to local variable  @typescript-eslint/no-this-alias
+  488:15  error  Unexpected lexical declaration in case block     no-case-declarations
+  540:11  error  Unexpected aliasing of 'this' to local variable  @typescript-eslint/no-this-alias
+  567:11  error  Unexpected aliasing of 'this' to local variable  @typescript-eslint/no-this-alias
+  725:11  error  Unexpected lexical declaration in case block     no-case-declarations
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-tables\features\table\table.component.ts
+  110:5   error  The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype  guard-for-in
+  575:18  error  Expected a conditional expression and instead saw an assignment                                             no-cond-assign
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-timeline\features\smz-timeline\smz-timeline.component.ts
+   1:1   error  This line has a length of 341. Maximum allowed is 240         max-len
+  17:35  error  Missing accessibility modifier on class property templates    @typescript-eslint/explicit-member-accessibility
+  22:3   error  Missing accessibility modifier on method definition ngOnInit  @typescript-eslint/explicit-member-accessibility
+  24:7   error  Unexpected console statement                                  no-console
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-timeline\models\smz-timeline-state.ts
+  1:1  error  This line has a length of 341. Maximum allowed is 240  max-len
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-timeline\smz-timeline.module.ts
+  1:1  error  This line has a length of 341. Maximum allowed is 240  max-len
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-toast\toast.ts
+   67:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+   85:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  208:14  error  Component class names should end with one of these suffixes: "Component"                                                                                @angular-eslint/component-class-suffix
+  238:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  368:9   error  The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype                                              guard-for-in
+  370:11  error  The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype                                              guard-for-in
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-trees\models\node-helper.ts
+  71:46  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-ui-block\smz-ui-block.directive.ts
+  7:13  error  The selector should start with one of these prefixes: "fury"  @angular-eslint/directive-selector
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-viewport\models\smz-viewport-config.ts
+  38:5   error  Unexpected dangling '_' in '_root'        no-underscore-dangle
+  39:5   error  Unexpected dangling '_' in '_rootMargin'  no-underscore-dangle
+  40:5   error  Unexpected dangling '_' in '_threshold'   no-underscore-dangle
+  41:5   error  Unexpected dangling '_' in '_partial'     no-underscore-dangle
+  42:5   error  Unexpected dangling '_' in '_direction'   no-underscore-dangle
+  43:5   error  Unexpected dangling '_' in '_checkFn'     no-underscore-dangle
+  45:5   error  Unexpected dangling '_' in '_hash'        no-underscore-dangle
+  68:12  error  Unexpected dangling '_' in '_root'        no-underscore-dangle
+  72:12  error  Unexpected dangling '_' in '_rootMargin'  no-underscore-dangle
+  76:12  error  Unexpected dangling '_' in '_threshold'   no-underscore-dangle
+  80:12  error  Unexpected dangling '_' in '_partial'     no-underscore-dangle
+  84:12  error  Unexpected dangling '_' in '_direction'   no-underscore-dangle
+  88:12  error  Unexpected dangling '_' in '_hash'        no-underscore-dangle
+  92:12  error  Unexpected dangling '_' in '_checkFn'     no-underscore-dangle
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-viewport\smz-viewport.directive.ts
+  82:7   error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+  95:11  error  Unsafe assignment of an `any` value  @typescript-eslint/no-unsafe-assignment
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\modules\smz-viewport\utils\utils.ts
+  16:10  error  'e' is defined but never used                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  25:10  error  'e' is defined but never used                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  32:5   error  Unsafe return of a value of type ``any``. `this` is typed as `any`.
+You can try to fix this by turning on the `noImplicitThis` compiler option, or adding a `this` parameter to the function      @typescript-eslint/no-unsafe-return
+  32:12  error  Unsafe call of an `any` typed value. `this` is typed as an `any`.
+You can try to fix this by turning on the `noImplicitThis` compiler option, or adding a `this` parameter to the function        @typescript-eslint/no-unsafe-call
+  32:17  error  Unsafe member access .btoa on an `any` value. `this` is typed as `any`.
+You can try to fix this by turning on the `noImplicitThis` compiler option, or adding a `this` parameter to the function  @typescript-eslint/no-unsafe-member-access
+  34:10  error  'e' is defined but never used                                                                                                                                                                     @typescript-eslint/no-unused-vars
+  41:5   error  Unsafe return of a value of type `any`                                                                                                                                                            @typescript-eslint/no-unsafe-return
+  41:12  error  Unsafe call of an `any` typed value                                                                                                                                                               @typescript-eslint/no-unsafe-call
+  41:12  error  Unsafe call of an `any` typed value                                                                                                                                                               @typescript-eslint/no-unsafe-call
+  41:19  error  Unsafe member access .Buffer on an `any` value                                                                                                                                                    @typescript-eslint/no-unsafe-member-access
+  41:38  error  Unsafe member access .toString on an `any` value                                                                                                                                                  @typescript-eslint/no-unsafe-member-access
+  43:10  error  'e' is defined but never used                                                                                                                                                                     @typescript-eslint/no-unused-vars
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\ngx-smz-ui.module.ts
+  34:7  error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\standalones\easy-table\services\table-data-source.service.ts
+  238:9  error  Unexpected lexical declaration in case block  no-case-declarations
+  243:9  error  Unexpected lexical declaration in case block  no-case-declarations
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\standalones\easy-table\services\table-data-utils.ts
+  86:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  87:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  90:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  91:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  93:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  94:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  95:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  96:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  97:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+  98:3  error  Mixed spaces and tabs  no-mixed-spaces-and-tabs
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\standalones\smz-drag-drop\directives\smz-drag.ts
+  11:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  17:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  26:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  28:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  30:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\standalones\smz-drag-drop\directives\smz-drop.ts
+   9:13  error  The selector should start with one of these prefixes: "fury"                                                                                            @angular-eslint/directive-selector
+  15:14  error  Directive class names should end with one of these suffixes: "Directive"                                                                                @angular-eslint/directive-class-suffix
+  20:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  21:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  22:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+  24:15  error  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/guide/components/outputs#choosing-event-names)  @angular-eslint/no-output-on-prefix
+
+F:\Repositories\Personal\ng-smz\projects\ngx-smz-ui\src\lib\standalones\smz-drag-drop\utils\parent-position-tracker.ts
+  54:20  error  Forbidden non-null assertion  @typescript-eslint/no-non-null-assertion
+
+Γ£û 206 problems (206 errors, 0 warnings)
+

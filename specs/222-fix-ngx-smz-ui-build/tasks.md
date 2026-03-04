@@ -25,8 +25,8 @@
 
 **Purpose**: Verify environment and design docs before editing 221/tasks.md
 
-- [ ] T001 Verify feature branch and docs: confirm branch is `222-fix-ngx-smz-ui-build` and that `specs/222-fix-ngx-smz-ui-build/plan.md`, `spec.md`, `research.md`, and `quickstart.md` exist
-- [ ] T002 Open `specs/221-fix-eslint-warnings/tasks.md` and confirm Phase 3 ends with T008 and current Phase 4 starts with "## Phase 4: User Story 2 - Comportamento da lib preservado" and tasks T009–T011; note the exact line or heading where the new block must be inserted (after Phase 3, before current Phase 4)
+- [x] T001 Verify feature branch and docs: confirm branch is `222-fix-ngx-smz-ui-build` and that `specs/222-fix-ngx-smz-ui-build/plan.md`, `spec.md`, `research.md`, and `quickstart.md` exist
+- [x] T002 Open `specs/221-fix-eslint-warnings/tasks.md` and confirm Phase 3 ends with T008 and current Phase 4 starts with "## Phase 4: User Story 2 - Comportamento da lib preservado" and tasks T009–T011; note the exact line or heading where the new block must be inserted (after Phase 3, before current Phase 4)
 
 ---
 
@@ -36,8 +36,8 @@
 
 **Checkpoint**: Content and ID mapping are decided before editing 221
 
-- [ ] T003 From `specs/222-fix-ngx-smz-ui-build/research.md` and `quickstart.md`, write the exact markdown block for the new Phase 4 (title: "Phase 4: Resolve ngx-smz-ui build errors (intermediate)", Goal, Independent Test, and three tasks: run build and document errors; fix errors in `projects/ngx-smz-ui/src` in batches with build+lint after each batch; run lint and confirm zero — per FR-004, each task independently verifiable)
-- [ ] T004 Decide renumbering: new phase uses task IDs T009, T010, T011; current 221 T009→T012, T010→T013, T011→T014, T012→T015, T013→T016, T014→T017; current Phase 4→5, Phase 5→6, Phase 6→7; document in a short note or keep in mind for T006
+- [x] T003 From `specs/222-fix-ngx-smz-ui-build/research.md` and `quickstart.md`, write the exact markdown block for the new Phase 4 (title: "Phase 4: Resolve ngx-smz-ui build errors (intermediate)", Goal, Independent Test, and three tasks: run build and document errors; fix errors in `projects/ngx-smz-ui/src` in batches with build+lint after each batch; run lint and confirm zero — per FR-004, each task independently verifiable)
+- [x] T004 Decide renumbering: new phase uses task IDs T009, T010, T011; current 221 T009→T012, T010→T013, T011→T014, T012→T015, T013→T016, T014→T017; current Phase 4→5, Phase 5→6, Phase 6→7; document in a short note or keep in mind for T006
 
 ---
 
@@ -47,8 +47,8 @@
 
 **Independent Test**: After completing this phase, open `specs/221-fix-eslint-warnings/tasks.md` and confirm a "Phase 4: Resolve ngx-smz-ui build errors" block exists between Phase 3 and the next phase, with tasks that reference `npm run build-prod-smz-ui` and `npm run lint:smz-ui`; then (optional) run those commands from repo root to confirm current state.
 
-- [ ] T005 [US1] In `specs/221-fix-eslint-warnings/tasks.md`, insert the new Phase 4 block immediately after the Phase 3 section (after the line with T008 and the `---` that follows) and before the current "## Phase 4: User Story 2" heading; new phase must include Goal, Independent Test, and three tasks (T009 run build and document errors, T010 fix build errors in `projects/ngx-smz-ui/src` with batch verification, T011 run lint and confirm zero)
-- [ ] T006 [US1] In `specs/221-fix-eslint-warnings/tasks.md`, renumber all phases and task IDs after the new Phase 4: current Phase 4→Phase 5, Phase 5→Phase 6, Phase 6→Phase 7; current T009→T012, T010→T013, T011→T014, T012→T015, T013→T016, T014→T017; update any in-document references to phase numbers or task IDs (e.g. in Dependencies & Execution Order, Implementation Strategy)
+- [x] T005 [US1] In `specs/221-fix-eslint-warnings/tasks.md`, insert the new Phase 4 block immediately after the Phase 3 section (after the line with T008 and the `---` that follows) and before the current "## Phase 4: User Story 2" heading; new phase must include Goal, Independent Test, and three tasks (T009 run build and document errors, T010 fix build errors in `projects/ngx-smz-ui/src` with batch verification, T011 run lint and confirm zero)
+- [x] T006 [US1] In `specs/221-fix-eslint-warnings/tasks.md`, renumber all phases and task IDs after the new Phase 4: current Phase 4→Phase 5, Phase 5→Phase 6, Phase 6→Phase 7; current T009→T012, T010→T013, T011→T014, T012→T015, T013→T016, T014→T017; update any in-document references to phase numbers or task IDs (e.g. in Dependencies & Execution Order, Implementation Strategy)
 
 ---
 
@@ -58,8 +58,8 @@
 
 **Independent Test**: Read `specs/221-fix-eslint-warnings/tasks.md`; confirm the new phase appears in order and each of its tasks has a clear verification step (run build, run lint, or fix-and-verify).
 
-- [ ] T007 [US2] Verify in `specs/221-fix-eslint-warnings/tasks.md` that the new Phase 4 is positioned between Phase 3 and Phase 5 (Comportamento da lib preservado); confirm the three tasks (T009, T010, T011) each include a verifiable action (e.g. "run npm run build-prod-smz-ui", "run npm run lint:smz-ui")
-- [ ] T008 [US2] Update the Dependencies & Execution Order section in `specs/221-fix-eslint-warnings/tasks.md` so Phase 4 (Resolve ngx-smz-ui build errors) is listed as depending on Phase 3 and Phase 5 depends on Phase 4; adjust "Within Each User Story" or phase order list if present
+- [x] T007 [US2] Verify in `specs/221-fix-eslint-warnings/tasks.md` that the new Phase 4 is positioned between Phase 3 and Phase 5 (Comportamento da lib preservado); confirm the three tasks (T009, T010, T011) each include a verifiable action (e.g. "run npm run build-prod-smz-ui", "run npm run lint:smz-ui")
+- [x] T008 [US2] Update the Dependencies & Execution Order section in `specs/221-fix-eslint-warnings/tasks.md` so Phase 4 (Resolve ngx-smz-ui build errors) is listed as depending on Phase 3 and Phase 5 depends on Phase 4; adjust "Within Each User Story" or phase order list if present
 
 ---
 
@@ -67,8 +67,8 @@
 
 **Purpose**: Final validation and cross-reference
 
-- [ ] T009 Run quickstart validation from `specs/222-fix-ngx-smz-ui-build/quickstart.md`: from repo root run `npm run build-prod-smz-ui` and `npm run lint:smz-ui`; document whether both succeed or list current errors (establishes baseline for whoever will execute the new phase)
-- [ ] T010 [P] In `specs/222-fix-ngx-smz-ui-build/quickstart.md`, ensure "Onde estão as tarefas" and "Fluxo resumido" refer to the new Phase 4 in `specs/221-fix-eslint-warnings/tasks.md` and match the phase title and task IDs (T009–T011 then T012+)
+- [x] T009 Run quickstart validation from `specs/222-fix-ngx-smz-ui-build/quickstart.md`: from repo root run `npm run build-prod-smz-ui` and `npm run lint:smz-ui`; document whether both succeed or list current errors (establishes baseline for whoever will execute the new phase)
+- [x] T010 [P] In `specs/222-fix-ngx-smz-ui-build/quickstart.md`, ensure "Onde estão as tarefas" and "Fluxo resumido" refer to the new Phase 4 in `specs/221-fix-eslint-warnings/tasks.md` and match the phase title and task IDs (T009–T011 then T012+)
 
 ---
 
