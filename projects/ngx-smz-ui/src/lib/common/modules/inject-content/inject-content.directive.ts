@@ -1,4 +1,5 @@
-import { Directive, ViewContainerRef, Input, AfterContentInit } from '@angular/core';
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
+import { ComponentRef, Directive, Input, Type, ViewContainerRef, AfterContentInit } from '@angular/core';
 import { InjectContentService } from './inject-content.service';
 import { InjectableContentEntity } from './models/inject-content.model';
 import { takeWhile } from 'rxjs/operators';
@@ -6,82 +7,61 @@ import { UntypedFormGroup } from '@angular/forms';
 import { SmzForm, SmzFormsResponse } from '../../../modules/smz-forms/models/smz-forms';
 
 @Directive({
-    // tslint:disable-next-line:directive-selector
-    selector: '[appInjectContent]',
-    standalone: false
+  selector: '[appInjectContent]',
+  standalone: false
 })
-export class InjectContentDirective implements AfterContentInit
-{
-    @Input() public appInjectContent: any;
-    @Input() public config: SmzForm<any>;
-    @Input() public inputs: InjectableContentEntity[];
-    @Input() public outputs: string[];
-    @Input() public form: UntypedFormGroup;
-    @Input() public data: () => SmzFormsResponse<any>;
-    @Input() public componentRef: { componentRef: any };
-    public isActive = true;
+export class InjectContentDirective implements AfterContentInit {
+  @Input() public appInjectContent: Type<unknown>;
+  @Input() public config: SmzForm<unknown>;
+  @Input() public inputs: InjectableContentEntity[];
+  @Input() public outputs: string[];
+  @Input() public form: UntypedFormGroup;
+  @Input() public data: () => SmzFormsResponse<unknown>;
+  @Input() public componentRef: { componentRef: ComponentRef<unknown> };
+  public isActive = true;
 
-    constructor(public viewContainerRef: ViewContainerRef, private service: InjectContentService)
-    {
+  constructor(public viewContainerRef: ViewContainerRef, private service: InjectContentService) {
+  }
+
+  public ngAfterContentInit(): void {
+    if (this.appInjectContent != null) {
+      setTimeout(() => {
+        this.addComp();
+      }, 0);
+    }
+  }
+
+  public addComp(): void {
+    const componentRef = this.viewContainerRef.createComponent(this.appInjectContent);
+
+    this.inputs.forEach(i => {
+      (componentRef.instance as Record<string, unknown>)[i.input] = i.data;
+    });
+
+    if (this.outputs != null) {
+      this.outputs.forEach(output => {
+        ((componentRef.instance as Record<string, unknown>)[output] as { pipe: (op: unknown) => { subscribe: (fn: (event: unknown) => void) => void } })
+          .pipe(takeWhile(() => this.isActive))
+          .subscribe((event: unknown) => {
+            const emit: Record<string, Record<string, unknown>> = {};
+            const componentName = (this.appInjectContent as { name?: string }).name ?? '';
+            emit[componentName] = {};
+            emit[componentName][output] = event;
+
+            this.config.functions?.customBehavior?.(this.data(), this.config, this.form, emit);
+          });
+      });
     }
 
-    public ngAfterContentInit(): void
-    {
-
-        if (this.appInjectContent != null)
-        {
-            setTimeout(() =>
-            {
-                this.addComp();
-            }, 0);
-        }
+    if (this.componentRef != null) {
+      this.componentRef.componentRef = componentRef;
     }
 
-    public addComp(): void
-    {
+    this.service.setComponent(componentRef);
+  }
 
-        const componentRef = this.viewContainerRef.createComponent(this.appInjectContent);
-
-        this.inputs.forEach(i =>
-        {
-            (<any>componentRef.instance)[i.input] = i.data;
-        });
-
-        if (this.outputs != null)
-        {
-
-            this.outputs.forEach(output =>
-            {
-                (<any>componentRef.instance)[output]
-                    .pipe(takeWhile(x => this.isActive))
-                    .subscribe(event =>
-                    {
-                        // console.log('catch event', event);
-                        const emit = {};
-                        emit[this.appInjectContent.name] = {};
-                        emit[this.appInjectContent.name][output] = event;
-
-                        this.config.functions.customBehavior(this.data(), this.config, this.form, emit);
-                    });
-            });
-        }
-
-
-        if (this.componentRef != null)
-        {
-            this.componentRef.componentRef = componentRef;
-        }
-
-        // console.log('addComp', componentRef);
-
-        this.service.setComponent(componentRef);
-    }
-
-
-    public removeComp(): void
-    {
-        console.log('.....removeComp');
-        this.isActive = false;
-        this.viewContainerRef.remove();
-    }
+  public removeComp(): void {
+    this.isActive = false;
+    this.viewContainerRef.remove();
+  }
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call -- cloneDeep(defaultColumn) */
 import { cloneDeep } from 'lodash-es';
 import { ObjectUtils } from 'primeng/utils';
 import { SmzExcelDataDefinitions, SmzExcelFontDefinitions, SmzExcelSortOrderDefinitions } from '../../modules/smz-excels/models/smz-excel-definitions';
@@ -9,7 +10,7 @@ import { SmzExcelsTablesBuilder } from './excels-tables';
 export class SmzExcelsTableColumnsBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnsBuilder> {
 
   protected override that = this;
-  private _dataProperties: string[] = [];
+  private dataPropertiesRef: string[] = [];
   private defaultColumn: SmzExcelColumn = {
     data: [],
     style: {
@@ -28,123 +29,129 @@ export class SmzExcelsTableColumnsBuilder extends SmzBuilderUtilities<SmzExcelsT
     newLineSeparator: ''
   };
 
-  constructor(private _builder: SmzExcelsTablesBuilder, public _: SmzExcelState, private _state: SmzExcelTableSheet) {
+  constructor(
+    private builderRef: SmzExcelsTablesBuilder,
+    public excelStateRef: SmzExcelState,
+    private sheetStateRef: SmzExcelTableSheet
+  ) {
     super();
   }
 
-  public auto(dataPropertyPath: string, header: string, sort?: SmzExcelSortOrderDefinitions): SmzExcelsTableColumnAutoDetectBuilder {
+  public auto(
+    dataPropertyPath: string,
+    header: string,
+    _sort?: SmzExcelSortOrderDefinitions // eslint-disable-line @typescript-eslint/no-unused-vars -- reserved for API
+  ): SmzExcelsTableColumnAutoDetectBuilder {
 
-    this._state.header.data.push(header);
-    this._dataProperties.push(dataPropertyPath);
+    this.sheetStateRef.header.data.push(header);
+    this.dataPropertiesRef.push(dataPropertyPath);
 
-    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) };
+    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) as SmzExcelColumn };
 
-    // if (sort != null)
-    //   this._sort(sort);
-
-    this._state.columns.push(column);
+    this.sheetStateRef.columns.push(column);
 
     return new SmzExcelsTableColumnAutoDetectBuilder(this, column);
   }
 
 
-  public text(dataPropertyPath: string, header: string, sort?: SmzExcelSortOrderDefinitions): SmzExcelsTableColumnTextBuilder {
+  public text(
+    dataPropertyPath: string,
+    header: string,
+    _sort?: SmzExcelSortOrderDefinitions // eslint-disable-line @typescript-eslint/no-unused-vars -- reserved for API
+  ): SmzExcelsTableColumnTextBuilder {
 
-    this._state.header.data.push(header);
-    this._dataProperties.push(dataPropertyPath);
+    this.sheetStateRef.header.data.push(header);
+    this.dataPropertiesRef.push(dataPropertyPath);
 
-    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) };
+    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) as SmzExcelColumn };
 
-    // if (sort != null)
-    //   this._sort(sort);
-
-    this._state.columns.push(column);
+    this.sheetStateRef.columns.push(column);
 
     return new SmzExcelsTableColumnTextBuilder(this, column);
   }
 
-  public number(dataPropertyPath: string, header: string, sort?: SmzExcelSortOrderDefinitions): SmzExcelsTableColumnNumberBuilder {
+  public number(
+    dataPropertyPath: string,
+    header: string,
+    _sort?: SmzExcelSortOrderDefinitions // eslint-disable-line @typescript-eslint/no-unused-vars -- reserved for API
+  ): SmzExcelsTableColumnNumberBuilder {
 
-    this._state.header.data.push(header);
-    this._dataProperties.push(dataPropertyPath);
+    this.sheetStateRef.header.data.push(header);
+    this.dataPropertiesRef.push(dataPropertyPath);
 
-    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) };
+    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) as SmzExcelColumn };
 
-    // if (sort != null)
-    //   this._sort(sort);
-
-    this._state.columns.push(column);
+    this.sheetStateRef.columns.push(column);
 
     return new SmzExcelsTableColumnNumberBuilder(this, column);
   }
 
-  public hyperlink(dataPropertyPath: string, header: string, sort?: SmzExcelSortOrderDefinitions): SmzExcelsTableColumnHyperlinkBuilder {
+  public hyperlink(
+    dataPropertyPath: string,
+    header: string,
+    _sort?: SmzExcelSortOrderDefinitions // eslint-disable-line @typescript-eslint/no-unused-vars -- reserved for API
+  ): SmzExcelsTableColumnHyperlinkBuilder {
 
-    this._state.header.data.push(header);
-    this._dataProperties.push(dataPropertyPath);
+    this.sheetStateRef.header.data.push(header);
+    this.dataPropertiesRef.push(dataPropertyPath);
 
-    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) };
+    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) as SmzExcelColumn };
 
-    // if (sort != null)
-    //   this._sort(sort);
-
-    this._state.columns.push(column);
+    this.sheetStateRef.columns.push(column);
 
     return new SmzExcelsTableColumnHyperlinkBuilder(this, column);
   }
 
-  public date(dataPropertyPath: string, header: string, sort?: SmzExcelSortOrderDefinitions): SmzExcelsTableColumnDateBuilder {
+  public date(
+    dataPropertyPath: string,
+    header: string,
+    _sort?: SmzExcelSortOrderDefinitions // eslint-disable-line @typescript-eslint/no-unused-vars -- reserved for API
+  ): SmzExcelsTableColumnDateBuilder {
 
-    this._state.header.data.push(header);
-    this._dataProperties.push(dataPropertyPath);
+    this.sheetStateRef.header.data.push(header);
+    this.dataPropertiesRef.push(dataPropertyPath);
 
-    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) };
+    const column: SmzExcelColumn = { ...cloneDeep(this.defaultColumn) as SmzExcelColumn };
 
-    // if (sort != null)
-    //   this._sort(sort);
-
-    this._state.columns.push(column);
+    this.sheetStateRef.columns.push(column);
 
     return new SmzExcelsTableColumnDateBuilder(this, column);
   }
 
-  public setData(items: any[]): SmzExcelsTableColumnsBuilder
-  {
+  public setData(items: unknown[]): SmzExcelsTableColumnsBuilder {
 
-    if (this._.isDebug) {
+    if (this.excelStateRef.isDebug) {
+      /* eslint-disable no-console -- debug only */
       console.log('SmzExcelsTableColumnsBuilder > setData');
       console.log('items', items);
-      console.log('_dataProperties', this._dataProperties);
+      console.log('dataPropertiesRef', this.dataPropertiesRef);
       console.log('this', this);
+      /* eslint-enable no-console */
     }
 
-    if (this._dataProperties.length === 0) {
-      throw new Error(`Excel Builder => You need to set at least one column before set the data.`);
+    if (this.dataPropertiesRef.length === 0) {
+      throw new Error('Excel Builder => You need to set at least one column before set the data.');
     }
 
     try {
-      this._dataProperties.forEach((propertyPath, index) => {
-        this._state.columns[index].data = items
-          .map(x => ObjectUtils.resolveFieldData(x, propertyPath)?.toString() ?? '')
+      this.dataPropertiesRef.forEach((propertyPath, index) => {
+        this.sheetStateRef.columns[index].data = items
+          .map((x: unknown) => (ObjectUtils.resolveFieldData(x, propertyPath) as unknown)?.toString() ?? '');
       });
-    } catch (error) {
-      console.warn(`Can't resolve all items on SmzExcelsTableColumnsBuilder.setData()`, error);
+    }
+    catch (error) {
+      /* eslint-disable no-console -- debug/warn */
+      console.warn('Can\'t resolve all items on SmzExcelsTableColumnsBuilder.setData()', error);
       console.log('items', items);
-      console.log('_dataProperties', this._dataProperties);
+      console.log('dataPropertiesRef', this.dataPropertiesRef);
       console.log('this', this);
+      /* eslint-enable no-console */
     }
 
     return this;
   }
 
-  // private _sort(order: SmzExcelSortOrderDefinitions): void {
-  //   this._state.shouldSort = true;
-  //   this._state.sortOrder = order;
-  //   this._state.matchCase = false;
-  //   this._state.sortColumn = this._state.header.data.length;
-  // }
-
   public get table(): SmzExcelsTablesBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 }

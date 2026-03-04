@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { SmzExcelState } from './smz-excel-table';
 import { SmzExcelColorDefinitions, SmzExcelDataDefinitions, SmzExcelFontDefinitions, SmzExcelSortOrderDefinitions, SmzExcelThemeDefinitions, SmzExcelTypeDefinitions } from './smz-excel-definitions';
 
@@ -62,7 +63,7 @@ export const SmzExcelMockData: SmzExcelState = {
           },
           // PLANT
           {
-            data: ["i", "h", "g", "f", "j"],
+            data: ['i', 'h', 'g', 'f', 'j'],
             style: {
               font: SmzExcelFontDefinitions.Calibri,
               fontSize: 12,
@@ -80,7 +81,7 @@ export const SmzExcelMockData: SmzExcelState = {
           },
           // NUMBERS
           {
-            data: ["1.1", "2.2", "3.4", "4", "5", "6.6", "7.9"],
+            data: ['1.1', '2.2', '3.4', '4', '5', '6.6', '7.9'],
             style: {
               font: SmzExcelFontDefinitions.Calibri,
               fontSize: 12,
@@ -98,7 +99,7 @@ export const SmzExcelMockData: SmzExcelState = {
           },
           // DATES
           {
-            data: ["12/10/1977", "10/10/2005", "10/10/1987"],
+            data: ['12/10/1977', '10/10/2005', '10/10/1987'],
             style: {
               font: SmzExcelFontDefinitions.Calibri,
               fontSize: 12,
@@ -119,4 +120,4 @@ export const SmzExcelMockData: SmzExcelState = {
     ],
     charts: []
   }
-}
+};

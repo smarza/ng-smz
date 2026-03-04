@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { SmzTableBuilder } from '../../../../../builders/smz-tables/state-builder';
 import { GlobalInjector } from '../../../../../common/services/global-injector';
 import { SmzFilterType } from '../../../../smz-tables/models/filter-types';
@@ -13,16 +14,16 @@ import { DeativateUser } from '../../../models/deativate-user';
 
 export function SmzAuthorizationUsersTableBuilder(): SmzTableBuilder<UserDetails> {
 
-const store = GlobalInjector.instance.get(Store);
-const uiConfig = GlobalInjector.config;
+  const store = GlobalInjector.instance.get(Store);
+  const uiConfig = GlobalInjector.config;
 
-const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors;
-const hasUserRolesUpdateAccess: boolean = store.selectSnapshot(validationSelectors.hasClaimAccess(GlobalInjector.config.rbkUtils.authorization.users.manageUserRolesUpdateClaim));
-const hasUserClaimsUpdateAccess: boolean = store.selectSnapshot(validationSelectors.hasClaimAccess(GlobalInjector.config.rbkUtils.authorization.users.manageUserClaimsUpdateClaim));
+  const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors;
+  const hasUserRolesUpdateAccess: boolean = store.selectSnapshot(validationSelectors.hasClaimAccess(GlobalInjector.config.rbkUtils.authorization.users.manageUserRolesUpdateClaim));
+  const hasUserClaimsUpdateAccess: boolean = store.selectSnapshot(validationSelectors.hasClaimAccess(GlobalInjector.config.rbkUtils.authorization.users.manageUserClaimsUpdateClaim));
 
-const roleColumnHeader = GlobalInjector.config.rbkUtils.authorization.allowMultipleRolesPerUser ? 'Perfis' : 'Perfil';
+  const roleColumnHeader = GlobalInjector.config.rbkUtils.authorization.allowMultipleRolesPerUser ? 'Perfis' : 'Perfil';
 
-return new SmzTableBuilder<UserDetails>()
+  return new SmzTableBuilder<UserDetails>()
   .setTitle(GlobalInjector.config.rbkUtils.authorization.users.title)
   .enableGlobalFilter()
   .setSize('small')

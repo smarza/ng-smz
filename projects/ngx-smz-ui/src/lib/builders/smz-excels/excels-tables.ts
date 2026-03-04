@@ -7,24 +7,28 @@ import { SmzExcelsTableColumnsBuilder } from './excels-table-columns';
 export class SmzExcelsTablesBuilder {
 
 
-  constructor(private _builder: SmzExcelsSheetsBuilder, private _: SmzExcelState, private _state: SmzExcelTableSheet) {
+  constructor(
+    private builderRef: SmzExcelsSheetsBuilder,
+    private excelStateRef: SmzExcelState,
+    private sheetStateRef: SmzExcelTableSheet
+  ) {
 
   }
 
   public setTheme(theme: SmzExcelThemeDefinitions): SmzExcelsTablesBuilder {
-    this._state.theme = theme;
+    this.sheetStateRef.theme = theme;
     return this;
   }
 
   public columns(): SmzExcelsTableColumnsBuilder {
-    return new SmzExcelsTableColumnsBuilder(this, this._, this._state);
+    return new SmzExcelsTableColumnsBuilder(this, this.excelStateRef, this.sheetStateRef);
   }
 
   public headers(): SmzExcelsStylesBuilder<SmzExcelsTablesBuilder> {
-    return new SmzExcelsStylesBuilder<SmzExcelsTablesBuilder>(this, this._state.header.style);
+    return new SmzExcelsStylesBuilder<SmzExcelsTablesBuilder>(this, this.sheetStateRef.header.style);
   }
 
   public get sheets(): SmzExcelsSheetsBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 }

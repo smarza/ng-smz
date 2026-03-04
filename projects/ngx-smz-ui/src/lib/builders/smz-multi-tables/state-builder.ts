@@ -6,18 +6,14 @@ import { generateGUID } from '../../common/utils/guid-generator';
 
 export class SmzMultiTablesBuilder extends SmzBuilderUtilities<SmzMultiTablesBuilder> {
   protected override that = this;
-  public _state: SmzMultiTablesState = {
+  public multiTablesState: SmzMultiTablesState = {
     isDebug: false,
     styleClass: '',
     tabs: []
   };
 
-  constructor() {
-    super();
-  }
-
   public setTitle(styleClass: string): SmzMultiTablesBuilder {
-    this._state.styleClass = styleClass;
+    this.multiTablesState.styleClass = styleClass;
     return this.that;
   }
 
@@ -50,22 +46,23 @@ export class SmzMultiTablesBuilder extends SmzBuilderUtilities<SmzMultiTablesBui
       }
     };
 
-    this._state.tabs.push(newTab);
+    this.multiTablesState.tabs.push(newTab);
 
     return new SmzMultiTablesTabBuilder(this, newTab, label);
   }
 
   public debugMode(): SmzMultiTablesBuilder {
-    this._state.isDebug = true;
+    this.multiTablesState.isDebug = true;
     return this.that;
   }
 
   public build(): SmzMultiTablesState {
 
-    if (this._state.isDebug) {
-      console.log(cloneDeep(this._state));
+    if (this.multiTablesState.isDebug) {
+      /* eslint-disable-next-line no-console, @typescript-eslint/no-unsafe-call -- debug only */
+      console.log(cloneDeep(this.multiTablesState));
     }
 
-    return this._state;
+    return this.multiTablesState;
   }
 }

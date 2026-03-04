@@ -15,32 +15,41 @@ import { SmzHeaderActionsBuilder } from './column-header-action-builder';
 export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TData>, TData> {
   protected that: T;
 
-  public _column: SmzTableColumn = null;
+  public columnRef: SmzTableColumn = null;
 
-  constructor(protected _table: SmzTableBuilder<TData>, protected _parent: SmzColumnCollectionBuilder<TData>, type: SmzContentType, filterType: SmzFilterType, field: string, header: string, isOrderable: boolean, width: string = 'auto') {
+  constructor(
+    protected tableRef: SmzTableBuilder<TData>,
+    protected parentRef: SmzColumnCollectionBuilder<TData>,
+    type: SmzContentType,
+    filterType: SmzFilterType,
+    field: string,
+    header: string,
+    isOrderable: boolean,
+    width: string = 'auto'
+  ) {
 
-    if (this._table._state.viewport.scrollable && !this._table._state.styles.columnsWidth.estimate && (width === 'auto' || width === 'fit')) {
+    if (this.tableRef.tableState.viewport.scrollable && !this.tableRef.tableState.styles.columnsWidth.estimate && (width === 'auto' || width === 'fit')) {
       throw Error('You need to set a width in pixels for all columns while using \'useScrolling\' method. Or enable the \'useEstimatedColWidth\' method.');
     }
 
-    if (this._table._state.viewport.scrollable && this._table._state.styles.columnsWidth.estimate && width === 'fit') {
+    if (this.tableRef.tableState.viewport.scrollable && this.tableRef.tableState.styles.columnsWidth.estimate && width === 'fit') {
       throw Error('You can\'t set width FIT while using \'useEstimatedColWidth\' method. You have to set AUTO or specify a measure value (px, em, rem...).');
     }
 
-    const columnIndex = _table._state.columns.findIndex(c => c.field === field);
+    const columnIndex = tableRef.tableState.columns.findIndex(c => c.field === field);
 
     if (columnIndex !== -1) {
       // JÁ EXISTE UMA COLUNA
-      this._column = this._table._state.columns[columnIndex];
-      this._column.width = width;
-      this._column.header = header;
-      this._column.content.type = type;
-      this._column.content.data = { matches: [] }
+      this.columnRef = this.tableRef.tableState.columns[columnIndex];
+      this.columnRef.width = width;
+      this.columnRef.header = header;
+      this.columnRef.content.type = type;
+      this.columnRef.content.data = { matches: [] };
     }
     else {
       // NÃO EXISTE A COLUNA AINDA
 
-      this._column = {
+      this.columnRef = {
         field: field,
         filterField: field,
         sortField: field,
@@ -61,9 +70,8 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
         export: {
           exportAs: undefined,
           isExportable: true,
-          dataCallback: (data, item, index) => {
-            return item == null ? '' : ObjectUtils.resolveFieldData(item, field);
-          },
+          /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature */
+          dataCallback: (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : ObjectUtils.resolveFieldData(item, field),
           header
         },
         editable: {
@@ -92,199 +100,197 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
         showHeaderActions: false
       };
 
-      this._table._state.columns.push(this._column);
+      this.tableRef.tableState.columns.push(this.columnRef);
 
     }
 
   }
 
   public overrideFilter(propertyPath?: string, filterType: SmzFilterType = SmzFilterType.TEXT): T {
-    this._column.filterField = propertyPath;
-    this._column.filter.type = filterType;
+    this.columnRef.filterField = propertyPath;
+    this.columnRef.filter.type = filterType;
     return this.that;
   }
 
   public overrideSort(propertyPath?: string): T {
-    this._column.sortField = propertyPath;
-    this._column.isOrderable = true;
+    this.columnRef.sortField = propertyPath;
+    this.columnRef.isOrderable = true;
     return this.that;
   }
 
   public overrideGlobalFilter(propertyPath?: string): T {
-    this._column.globalFilterField = propertyPath;
-    this._column.filter.isGlobalFilterable = true;
+    this.columnRef.globalFilterField = propertyPath;
+    this.columnRef.filter.isGlobalFilterable = true;
     return this.that;
   }
 
   public disableSort(): T {
-    this._column.isOrderable = false;
+    this.columnRef.isOrderable = false;
     return this.that;
   }
 
   public hide(condition?: boolean): T {
-    this._column.isVisible = condition == null ? false : (condition ? false : true);
+    this.columnRef.isVisible = condition === null || condition === undefined ? false : (condition ? false : true);
     return this.that;
   }
 
   public setVisibility(callback: (field: string) => boolean): T {
-    this._column.isVisible = callback(this._column.field);
+    this.columnRef.isVisible = callback(this.columnRef.field);
     return this.that;
   }
 
   public frozen(): T {
-    this._column.isFrozen = true;
-    this._table._state.frozen.isEnabled = true;
+    this.columnRef.isFrozen = true;
+    this.tableRef.tableState.frozen.isEnabled = true;
     return this.that;
   }
 
   public addStyles(styleClass: string): T {
-    this._column.content.styleClass = styleClass;
+    this.columnRef.content.styleClass = styleClass;
     return this.that;
   }
 
   public overideContentStyleClass(styleClass: string): T {
-    this._column.content.contentStyleClass = styleClass;
+    this.columnRef.content.contentStyleClass = styleClass;
     return this.that;
   }
 
-  public addTooltip(tooltip: (item: any) => string): T {
-    this._column.content.tooltip = tooltip;
+  public addTooltip(tooltip: (item: unknown) => string): T {
+    this.columnRef.content.tooltip = tooltip;
     return this.that;
   }
 
   public useSubTotal(): T {
-    if (!this._table._state.caption.exportToExcel.isButtonVisible) {
+    if (!this.tableRef.tableState.caption.exportToExcel.isButtonVisible) {
       throw Error('You need to call \'enableExportToExcel\' before');
     }
 
-    this._column.hasSubTotal = true;
+    this.columnRef.hasSubTotal = true;
     return this.that;
   }
 
   public ignoreOnGlobalFilter(): T {
 
-    if (!this._column.filter.isGlobalFilterable) {
-      throw Error(`You can remove the call ignoreOnGlobalFilter for the field ${this._column.field} because it's already ignored on global filter.`);
+    if (!this.columnRef.filter.isGlobalFilterable) {
+      throw Error(`You can remove the call ignoreOnGlobalFilter for the field ${this.columnRef.field} because it's already ignored on global filter.`);
     }
 
-    this._column.filter.isGlobalFilterable = false;
+    this.columnRef.filter.isGlobalFilterable = false;
     return this.that;
   }
 
   public disableFilter(): T {
-    this._column.filter.type = SmzFilterType.NONE;
+    this.columnRef.filter.type = SmzFilterType.NONE;
     return this.that;
   }
 
   public ignoreOnExport(): T {
-    this._column.export.isExportable = false;
-    this._column.export.exportAs = SmzExportableContentType.NONE;
+    this.columnRef.export.isExportable = false;
+    this.columnRef.export.exportAs = SmzExportableContentType.NONE;
     return this.that;
   }
 
   public overrideExportHeader(header: string): T {
-    this._column.export.header = header;
+    this.columnRef.export.header = header;
     return this.that;
   }
 
   public exportAs(type: SmzExportableContentType): T {
 
-    this._column.export.exportAs = type;
+    this.columnRef.export.exportAs = type;
 
     if (type === SmzExportableContentType.NONE) {
-      this._column.export.isExportable = false;
+      this.columnRef.export.isExportable = false;
     }
     else {
-      this._column.export.isExportable = true;
+      this.columnRef.export.isExportable = true;
     }
 
     return this.that;
   }
 
-  public setExportTransform(callback: (data: any, row: any, index: number) => any): T {
+  public setExportTransform(callback: (data: unknown, row: unknown, index: number) => string): T {
 
-    if (this._column.export.exportAs === SmzExportableContentType.NONE) {
-      throw new Error(`You need to setExportAs before setExportTransform for the field ${this._column.field}`);
+    if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {
+      throw new Error(`You need to setExportAs before setExportTransform for the field ${this.columnRef.field}`);
     }
 
-    this._column.export.dataCallback = callback;
+    this.columnRef.export.dataCallback = callback;
     return this.that;
   }
 
-  public setExportAsMultilined(overrideNewlineSeparator?: string): T
-  {
-    this._column.export.isMultilined = true;
-    this._column.export.newLineSeparator = overrideNewlineSeparator;
+  public setExportAsMultilined(overrideNewlineSeparator?: string): T {
+    this.columnRef.export.isMultilined = true;
+    this.columnRef.export.newLineSeparator = overrideNewlineSeparator;
     return this.that;
   }
 
-  public setExportDataFormat(format: string): T
-  {
-    this._column.export.dataFormat = format;
+  public setExportDataFormat(format: string): T {
+    this.columnRef.export.dataFormat = format;
     return this.that;
   }
 
-  public editable(): SmzEditableCollectionBuilder<TData> {
-    const editableBuilder = new SmzEditableCollectionBuilder(this._table, this);
+  public editable(): SmzEditableCollectionBuilder<T, TData> {
+    const editableBuilder = new SmzEditableCollectionBuilder(this.tableRef, this);
     return editableBuilder;
   }
 
   public actions(): SmzContentActionsBuilder<T, TData> {
-    return new SmzContentActionsBuilder<T, TData>(this._table, this);
+    return new SmzContentActionsBuilder<T, TData>(this.tableRef, this);
   }
 
   public headerActions(): SmzHeaderActionsBuilder<T, TData> {
-    return new SmzHeaderActionsBuilder<T, TData>(this._table, this);
+    return new SmzHeaderActionsBuilder<T, TData>(this.tableRef, this);
   }
 
   public get columns(): SmzColumnCollectionBuilder<TData> {
 
 
-    if (this._table._state.caption.exportToExcel.isButtonVisible) {
+    if (this.tableRef.tableState.caption.exportToExcel.isButtonVisible) {
 
-      const columnsWithSameNameCount = this._table._state.columns.filter(x => x.header == this._column.header).length;
+      const columnsWithSameNameCount = this.tableRef.tableState.columns.filter(x => x.header === this.columnRef.header).length;
 
       if (columnsWithSameNameCount > 1) {
-        throw Error(`You can´t set more than one column with the same header name. ${this._column.header}`);
+        throw Error(`You can´t set more than one column with the same header name. ${this.columnRef.header}`);
       }
 
     }
 
-    const columnsWithSameFieldNameCount = this._table._state.columns.filter(x => x.field == this._column.field).length;
+    const columnsWithSameFieldNameCount = this.tableRef.tableState.columns.filter(x => x.field === this.columnRef.field).length;
 
     if (columnsWithSameFieldNameCount > 1) {
-      throw Error(`You can´t set more than one column with the same field name. ${this._column.field}`);
+      throw Error(`You can´t set more than one column with the same field name. ${this.columnRef.field}`);
     }
 
-    if (this._column.actions.length > 0 && this._column.actionsAlignment === 'begin') {
-      this._column.content.styleClass += ' col grid grid-nogutter items-center justify-start';
+    if (this.columnRef.actions.length > 0 && this.columnRef.actionsAlignment === 'begin') {
+      this.columnRef.content.styleClass += ' col grid grid-nogutter items-center justify-start';
     }
 
-    return this._parent;
+    return this.parentRef;
   }
 }
 
 export class SmzDateColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzDateColumnBuilder<TData>, TData> {
   protected override that = this;
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
-    super(_table, _parent, SmzContentType.CALENDAR, SmzFilterType.DATE, field, header, true, width);
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+    super(tableRef, parentRef, SmzContentType.CALENDAR, SmzFilterType.DATE, field, header, true, width);
 
-    this._column.export.exportAs = SmzExportableContentType.DATETIME;
-    this._column.export.dataFormat = 'dd/MM/yyyy';
+    this.columnRef.export.exportAs = SmzExportableContentType.DATETIME;
+    this.columnRef.export.dataFormat = 'dd/MM/yyyy';
   }
 
   public setDateFormat(format: 'shortDate' | 'short' | 'medium' | 'long' | 'mediumDate' | 'longDate' | 'shortTime'): SmzDateColumnBuilder<TData> {
-    if (this._column.content.type !== SmzContentType.CALENDAR) throw new Error('You can set the date for Calendar columns only');
-    this._column.content.data = { format };
+    if (this.columnRef.content.type !== SmzContentType.CALENDAR) throw new Error('You can set the date for Calendar columns only');
+    this.columnRef.content.data = { format };
     return this;
   }
 
   public setFilter(type: SmzFilterType): SmzDateColumnBuilder<TData> {
-    this._column.filter.type = type;
+    this.columnRef.filter.type = type;
 
     if (type === SmzFilterType.DATE_TIME) {
-      this._column.filter.showTime = true;
-      this._column.filter.type = SmzFilterType.DATE;
+      this.columnRef.filter.showTime = true;
+      this.columnRef.filter.type = SmzFilterType.DATE;
     }
 
     return this;
@@ -294,28 +300,28 @@ export class SmzDateColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzDateCol
 
 export class SmzCurrencyColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCurrencyColumnBuilder<TData>, TData> {
   protected override that = this;
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
-    super(_table, _parent, SmzContentType.CURRENCY, SmzFilterType.TEXT, field, header, true, width);
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+    super(tableRef, parentRef, SmzContentType.CURRENCY, SmzFilterType.TEXT, field, header, true, width);
 
-    this._column.export.exportAs = SmzExportableContentType.NUMBER;
+    this.columnRef.export.exportAs = SmzExportableContentType.NUMBER;
 
     const locale = GlobalInjector.instance.get(LOCALE_ID);
     const numberFormat = '0.00'; // Intl.NumberFormat(this.locale, { style: 'decimal', minimumFractionDigits: 2}).format(0);
-    this._column.export.dataFormat = `${getCurrencySymbol(getLocaleCurrencyCode(locale), 'wide', locale)} ${numberFormat}`;
+    this.columnRef.export.dataFormat = `${getCurrencySymbol(getLocaleCurrencyCode(locale), 'wide', locale)} ${numberFormat}`;
   }
 
 }
 
 export class SmzTextColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzTextColumnBuilder<TData>, TData> {
   protected override that = this;
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
-    super(_table, _parent, SmzContentType.TEXT, SmzFilterType.TEXT, field, header, true, width);
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+    super(tableRef, parentRef, SmzContentType.TEXT, SmzFilterType.TEXT, field, header, true, width);
 
-    this._column.export.exportAs = SmzExportableContentType.TEXT;
+    this.columnRef.export.exportAs = SmzExportableContentType.TEXT;
   }
 
   public setFilter(type: SmzFilterType): SmzTextColumnBuilder<TData> {
-    this._column.filter.type = type;
+    this.columnRef.filter.type = type;
     return this;
   }
 
@@ -323,59 +329,59 @@ export class SmzTextColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzTextCol
 
 export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCustomColumnBuilder<TData>, TData> {
   protected override that = this;
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
-    super(_table, _parent, SmzContentType.CUSTOM, SmzFilterType.NONE, field, header, false, width);
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+    super(tableRef, parentRef, SmzContentType.CUSTOM, SmzFilterType.NONE, field, header, false, width);
 
-    this._column.export.exportAs = SmzExportableContentType.NONE;
-    this._column.export.isExportable = false;
-    this._column.filter.isGlobalFilterable = false;
+    this.columnRef.export.exportAs = SmzExportableContentType.NONE;
+    this.columnRef.export.isExportable = false;
+    this.columnRef.filter.isGlobalFilterable = false;
   }
 
   public setFilter(type: SmzFilterType): SmzCustomColumnBuilder<TData> {
-    this._column.filter.type = type;
+    this.columnRef.filter.type = type;
 
     if (type === SmzFilterType.TEXT) {
-      this._column.filter.isGlobalFilterable = true;
+      this.columnRef.filter.isGlobalFilterable = true;
     }
 
-    if (this._column.filterField !== this._column.field) {
-      throw new Error(`You need to overrideFilter after calling setFilter for the field ${this._column.field}`);
+    if (this.columnRef.filterField !== this.columnRef.field) {
+      throw new Error(`You need to overrideFilter after calling setFilter for the field ${this.columnRef.field}`);
     }
 
-    if (this._column.globalFilterField !== this._column.field) {
-      throw new Error(`You need to overrideGlobalFilter after calling setFilter for the field ${this._column.field}`);
+    if (this.columnRef.globalFilterField !== this.columnRef.field) {
+      throw new Error(`You need to overrideGlobalFilter after calling setFilter for the field ${this.columnRef.field}`);
     }
 
     if (type === SmzFilterType.DATE_TIME) {
-      this._column.filter.showTime = true;
-      this._column.filter.type = SmzFilterType.DATE;
+      this.columnRef.filter.showTime = true;
+      this.columnRef.filter.type = SmzFilterType.DATE;
     }
 
-    this._column.filterField = `_filterable_${this._column.field}`;
-    this._column.globalFilterField = `_filterable_${this._column.field}`;
+    this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
+    this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
 
     return this;
   }
 
   public enableSort(): SmzCustomColumnBuilder<TData> {
-    this._column.isOrderable = true;
+    this.columnRef.isOrderable = true;
     return this;
   }
 
   public forceGlobalFilter(): SmzCustomColumnBuilder<TData> {
 
-    if (this._column.filter.isGlobalFilterable) {
-      throw Error(`You can remove the call forceGlobalFilter because the field ${this._column.field} is already on global filter.`);
+    if (this.columnRef.filter.isGlobalFilterable) {
+      throw Error(`You can remove the call forceGlobalFilter because the field ${this.columnRef.field} is already on global filter.`);
     }
 
-    this._column.filter.isGlobalFilterable = true;
+    this.columnRef.filter.isGlobalFilterable = true;
     return this;
   }
 
-  public setFilterableData(getFilterableDataCallback: (data: any, row: any, index: number) => string): SmzCustomColumnBuilder<TData> {
-    this._column.filterField = `_filterable_${this._column.field}`;
-    this._column.globalFilterField = `_filterable_${this._column.field}`;
-    (this._column.content.data as SmzCustomContent).getFilterableData = getFilterableDataCallback;
+  public setFilterableData(getFilterableDataCallback: (data: unknown, row: unknown, index: number) => string): SmzCustomColumnBuilder<TData> {
+    this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
+    this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
+    (this.columnRef.content.data as SmzCustomContent).getFilterableData = getFilterableDataCallback;
     return this;
   }
 
@@ -383,50 +389,50 @@ export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCusto
 
 export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconColumnBuilder<TData>, TData> {
   protected override that = this;
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
-    super(_table, _parent, SmzContentType.ICON, SmzFilterType.NONE, field, header, false, width);
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+    super(tableRef, parentRef, SmzContentType.ICON, SmzFilterType.NONE, field, header, false, width);
 
-    this._column.export.exportAs = SmzExportableContentType.NONE;
-    this._column.export.isExportable = false;
-    this._column.filter.isGlobalFilterable = false;
+    this.columnRef.export.exportAs = SmzExportableContentType.NONE;
+    this.columnRef.export.isExportable = false;
+    this.columnRef.filter.isGlobalFilterable = false;
   }
 
-  public addIconConfiguration(icon: string, value: any, styleClass: string = null, tooltip: string = null): SmzIconColumnBuilder<TData> {
-    if (this._column.content.type !== SmzContentType.ICON) throw new Error('You can use this option for Icon columns only');
-    (this._column.content.data as SmzIconContent).matches.push({ icon, value, class: styleClass, tooltip });
+  public addIconConfiguration(icon: string, value: unknown, styleClass: string | null = null, tooltip: string | null = null): SmzIconColumnBuilder<TData> {
+    if (this.columnRef.content.type !== SmzContentType.ICON) throw new Error('You can use this option for Icon columns only');
+    (this.columnRef.content.data as SmzIconContent).matches.push({ icon, value, class: styleClass, tooltip });
     return this;
   }
   public setFilter(type: SmzFilterType): SmzIconColumnBuilder<TData> {
-    this._column.filter.type = type;
+    this.columnRef.filter.type = type;
 
-    if (this._column.filterField !== this._column.field) {
-      throw new Error(`You need to overrideFilter after calling setFilter for the field ${this._column.field}`);
+    if (this.columnRef.filterField !== this.columnRef.field) {
+      throw new Error(`You need to overrideFilter after calling setFilter for the field ${this.columnRef.field}`);
     }
 
-    if (this._column.globalFilterField !== this._column.field) {
-      throw new Error(`You need to overrideGlobalFilter after calling setFilter for the field ${this._column.field}`);
+    if (this.columnRef.globalFilterField !== this.columnRef.field) {
+      throw new Error(`You need to overrideGlobalFilter after calling setFilter for the field ${this.columnRef.field}`);
     }
 
-    this._column.filterField = `_filterable_${this._column.field}`;
-    this._column.globalFilterField = `_filterable_${this._column.field}`;
+    this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
+    this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
 
     return this;
   }
 
   public forceGlobalFilter(): SmzIconColumnBuilder<TData> {
 
-    if (this._column.filter.isGlobalFilterable) {
-      throw Error(`You can remove the call forceGlobalFilter because the field ${this._column.field} is already on global filter.`);
+    if (this.columnRef.filter.isGlobalFilterable) {
+      throw Error(`You can remove the call forceGlobalFilter because the field ${this.columnRef.field} is already on global filter.`);
     }
 
-    this._column.filter.isGlobalFilterable = true;
+    this.columnRef.filter.isGlobalFilterable = true;
     return this;
   }
 
-  public setFilterableData(getFilterableDataCallback: (data: any, row: any, index: number) => string): SmzIconColumnBuilder<TData> {
-    this._column.filterField = `_filterable_${this._column.field}`;
-    this._column.globalFilterField = `_filterable_${this._column.field}`;
-    (this._column.content.data as SmzIconContent).getFilterableData = getFilterableDataCallback;
+  public setFilterableData(getFilterableDataCallback: (data: unknown, row: unknown, index: number) => string): SmzIconColumnBuilder<TData> {
+    this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
+    this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
+    (this.columnRef.content.data as SmzIconContent).getFilterableData = getFilterableDataCallback;
     return this;
   }
 
@@ -434,92 +440,98 @@ export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconCol
 
 export class SmzDataTransformColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzDataTransformColumnBuilder<TData>, TData> {
   protected override that = this;
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzColumnCollectionBuilder<TData>, field: string, header: string, callback: (data: any, row: any, index: number) => string, width: string = 'auto') {
-    super(_table, _parent, SmzContentType.DATA_TRANSFORM, SmzFilterType.NONE, field, header, false, width);
+  constructor(
+    protected override tableRef: SmzTableBuilder<TData>,
+    protected override parentRef: SmzColumnCollectionBuilder<TData>,
+    field: string,
+    header: string,
+    callback: (data: unknown, row: unknown, index: number) => string,
+    width: string = 'auto'
+  ) {
+    super(tableRef, parentRef, SmzContentType.DATA_TRANSFORM, SmzFilterType.NONE, field, header, false, width);
 
-    (this._column.content.data as SmzDataTransform).callback = callback;
+    (this.columnRef.content.data as SmzDataTransform).callback = callback;
 
-    this._column.export.dataCallback = callback;
-    this._column.export.exportAs = SmzExportableContentType.TEXT;
+    this.columnRef.export.dataCallback = callback;
+    this.columnRef.export.exportAs = SmzExportableContentType.TEXT;
   }
 
   public setFilter(type: SmzFilterType): SmzDataTransformColumnBuilder<TData> {
-    this._column.filter.type = type;
+    this.columnRef.filter.type = type;
 
-    if (this._column.filterField !== this._column.field) {
-      throw new Error(`You need to overrideFilter after calling setFilter for the field ${this._column.field}`);
+    if (this.columnRef.filterField !== this.columnRef.field) {
+      throw new Error(`You need to overrideFilter after calling setFilter for the field ${this.columnRef.field}`);
     }
 
-    if (this._column.globalFilterField !== this._column.field) {
-      throw new Error(`You need to overrideGlobalFilter after calling setFilter for the field ${this._column.field}`);
+    if (this.columnRef.globalFilterField !== this.columnRef.field) {
+      throw new Error(`You need to overrideGlobalFilter after calling setFilter for the field ${this.columnRef.field}`);
     }
 
-    if ((this._column.content.data as SmzDataTransform).getFilterableData != null) {
-      throw new Error(`You need to setFilterableData after setFilter for the field ${this._column.field}`);
+    if ((this.columnRef.content.data as SmzDataTransform).getFilterableData !== null && (this.columnRef.content.data as SmzDataTransform).getFilterableData !== undefined) {
+      throw new Error(`You need to setFilterableData after setFilter for the field ${this.columnRef.field}`);
     }
 
-    if (this._column.filterField.startsWith('_filterable_')) {
-      throw new Error(`You need to call setFilter before other filter methods for the field ${this._column.field}`);
+    if (this.columnRef.filterField.startsWith('_filterable_')) {
+      throw new Error(`You need to call setFilter before other filter methods for the field ${this.columnRef.field}`);
     }
 
     if (type === SmzFilterType.MULTI_SELECT_ARRAY) {
-      this._column.globalFilterDataType = 'array';
+      this.columnRef.globalFilterDataType = 'array';
     }
 
     switch (type) {
-      case SmzFilterType.MULTI_SELECT_ARRAY:
-        this._column.filterField = this._column.field;
-        break;
+    case SmzFilterType.MULTI_SELECT_ARRAY:
+      this.columnRef.filterField = this.columnRef.field;
+      break;
 
-      case SmzFilterType.MULTI_SELECT:
-        this._column.filterField = this._column.field;
-        break;
+    case SmzFilterType.MULTI_SELECT:
+      this.columnRef.filterField = this.columnRef.field;
+      break;
 
-      case SmzFilterType.MULTI_SELECT_STRING:
-        this._column.filterField = this._column.field;
-        break;
+    case SmzFilterType.MULTI_SELECT_STRING:
+      this.columnRef.filterField = this.columnRef.field;
+      break;
 
-      case SmzFilterType.DROPDOWN:
-        this._column.filterField = this._column.field;
-        break;
+    case SmzFilterType.DROPDOWN:
+      this.columnRef.filterField = this.columnRef.field;
+      break;
 
-      case SmzFilterType.DATE:
-        this._column.filterField = this._column.field;
-        break;
+    case SmzFilterType.DATE:
+      this.columnRef.filterField = this.columnRef.field;
+      break;
 
-      case SmzFilterType.DATE_TIME:
-        this._column.filter.type = SmzFilterType.DATE;
-        this._column.filterField = this._column.field;
-        this._column.filter.showTime = true;
-        break;
+    case SmzFilterType.DATE_TIME:
+      this.columnRef.filter.type = SmzFilterType.DATE;
+      this.columnRef.filterField = this.columnRef.field;
+      this.columnRef.filter.showTime = true;
+      break;
 
-      default:
-        this._column.filterField = `_filterable_${this._column.field}`;
+    default:
+      this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
     }
 
     return this;
   }
 
   public filterWithTransformedData(): SmzDataTransformColumnBuilder<TData> {
-    this._column.filterField = `_filterable_${this._column.field}`;
-    this._column.globalFilterField = `_filterable_${this._column.field}`;
+    this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
+    this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
     return this;
   }
 
   public ignoreTransformOnExport(): SmzDataTransformColumnBuilder<TData> {
 
-    if (this._column.export.exportAs === SmzExportableContentType.NONE) {
-      throw new Error(`You need to setExportAs before ignoreTransformOnExport for the field ${this._column.field}`);
+    if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {
+      throw new Error(`You need to setExportAs before ignoreTransformOnExport for the field ${this.columnRef.field}`);
     }
 
-    this._column.export.dataCallback = (data, item, index) => {
-      return item == null ? '' : ObjectUtils.resolveFieldData(item, this._column.field);
-    };
+    /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature, ObjectUtils */
+    this.columnRef.export.dataCallback = (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : ObjectUtils.resolveFieldData(item, this.columnRef.field);
     return this;
   }
 
-  public setFilterableData(getFilterableDataCallback: (data: any, row: any, index: number) => string): SmzDataTransformColumnBuilder<TData> {
-    (this._column.content.data as SmzDataTransform).getFilterableData = getFilterableDataCallback;
+  public setFilterableData(getFilterableDataCallback: (data: unknown, row: unknown, index: number) => string): SmzDataTransformColumnBuilder<TData> {
+    (this.columnRef.content.data as SmzDataTransform).getFilterableData = getFilterableDataCallback;
     return this.filterWithTransformedData();
   }
 
@@ -527,35 +539,35 @@ export class SmzDataTransformColumnBuilder<TData> extends SmzBaseColumnBuilder<S
 
 export class SmzColumnCollectionBuilder<TData> extends SmzBuilderUtilities<SmzColumnCollectionBuilder<TData>> {
   protected override that = this;
-  constructor(private _tableBuilder: SmzTableBuilder<TData>) {
+  constructor(private tableRefBuilder: SmzTableBuilder<TData>) {
     super();
   }
 
   public text(field: string, header: string, width: string = 'auto'): SmzTextColumnBuilder<TData> {
-    return new SmzTextColumnBuilder<TData>(this._tableBuilder, this, field, header, width);
+    return new SmzTextColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
   public custom(field: string, header: string, width: string = 'auto'): SmzCustomColumnBuilder<TData> {
-    return new SmzCustomColumnBuilder<TData>(this._tableBuilder, this, field, header, width);
+    return new SmzCustomColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
   public icon(field: string, header: string, width: string = 'auto'): SmzIconColumnBuilder<TData> {
-    return new SmzIconColumnBuilder<TData>(this._tableBuilder, this, field, header, width);
+    return new SmzIconColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
   public date(field: string, header: string, width: string = 'auto'): SmzDateColumnBuilder<TData> {
-    return new SmzDateColumnBuilder<TData>(this._tableBuilder, this, field, header, width);
+    return new SmzDateColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
   public currency(field: string, header: string, width: string = 'auto'): SmzCurrencyColumnBuilder<TData> {
-    return new SmzCurrencyColumnBuilder<TData>(this._tableBuilder, this, field, header, width);
+    return new SmzCurrencyColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
-  public dataTransform(field: string, header: string, callback: (data: any, row: any, index: number) => string, width: string = 'auto'): SmzDataTransformColumnBuilder<TData> {
-    return new SmzDataTransformColumnBuilder<TData>(this._tableBuilder, this, field, header, callback, width);
+  public dataTransform(field: string, header: string, callback: (data: unknown, row: unknown, index: number) => string, width: string = 'auto'): SmzDataTransformColumnBuilder<TData> {
+    return new SmzDataTransformColumnBuilder<TData>(this.tableRefBuilder, this, field, header, callback, width);
   }
 
   public get table(): SmzTableBuilder<TData> {
-    return this._tableBuilder;
+    return this.tableRefBuilder;
   }
 }

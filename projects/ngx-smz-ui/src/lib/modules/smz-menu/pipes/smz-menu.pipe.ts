@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Pipe, PipeTransform } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MenuItem } from 'primeng/api';
@@ -6,8 +7,8 @@ import { AuthenticationSelectors } from '../../../state/global/authentication/au
 import { GlobalInjector } from '../../../common/services/global-injector';
 
 @Pipe({
-    name: 'smzMenu',
-    standalone: false
+  name: 'smzMenu',
+  standalone: false
 })
 
 export class SmzMenuPipe implements PipeTransform {
@@ -41,13 +42,13 @@ export class SmzMenuPipe implements PipeTransform {
 
   private applyMenuState(item: SmzMenuItem, data: any): MenuItem {
 
-    let items = undefined;
+    let items;
 
     if (item.conditional?.condition != null) {
 
-        const condition = item.conditional.condition(item.dataMap != null ? item.dataMap(data) : data);
-        Reflect.set(item, item.conditional.property ?? 'visible', condition);
-        items = [];
+      const condition = item.conditional.condition(item.dataMap != null ? item.dataMap(data) : data);
+      Reflect.set(item, item.conditional.property ?? 'visible', condition);
+      items = [];
     }
 
     if (item.hasClaimAccess != null) {

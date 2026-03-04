@@ -1,6 +1,10 @@
-
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- cloneDeep(documentState.config) */
 import { SmzDocumentCell, SmzDocumentRow, SmzDocumentContent } from '../../modules/smz-documents/models/smz-document';
-import { SmzDocumentTitle, SmzDocumentFeatureDefinitions, SmzDocumentDivider, SmzDocumentField, SmzDocumentImage, SmzDocumentSpacer, SmzDocumentSubTitle, SmzDocumentFieldsGroup, SmzDocumentTable, SmzDocumentChart, SmzDocumentPageBreak, SmzDocumentComponent, SmzDocumentHiddenBreak } from '../../modules/smz-documents/models/smz-document-features';
+import {
+  SmzDocumentTitle, SmzDocumentFeatureDefinitions, SmzDocumentDivider, SmzDocumentField,
+  SmzDocumentImage, SmzDocumentSpacer, SmzDocumentSubTitle, SmzDocumentFieldsGroup,
+  SmzDocumentTable, SmzDocumentChart, SmzDocumentPageBreak, SmzDocumentComponent, SmzDocumentHiddenBreak
+} from '../../modules/smz-documents/models/smz-document-features';
 import { SmzDocumentBuilder } from './document-builder';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzChart } from '../../modules/smz-charts/models/chart';
@@ -22,42 +26,42 @@ import { generateGUID } from '../../common/utils/guid-generator';
 
 export class SmzDocumentContentBuilder extends SmzBuilderUtilities<SmzDocumentContentBuilder> {
   protected override that = this;
-  constructor(private _documentBuilder: SmzDocumentBuilder, private _content: SmzDocumentContent) {
+  constructor(private documentBuilderRef: SmzDocumentBuilder, private contentData: SmzDocumentContent) {
     super();
-    const defaultConfig = cloneDeep(this._documentBuilder._state.config);
-    _content.container = { styles: defaultConfig.contents.container };
-    _content.breakPage = { enabled: false, overlap: 0 }
+    const defaultConfig = cloneDeep(this.documentBuilderRef.documentState.config);
+    contentData.container = { styles: defaultConfig.contents.container };
+    contentData.breakPage = { enabled: false, overlap: 0 };
 
-    if (this._documentBuilder._state.isDebug) {
-      this._content.container.styles += ' border-dashed border-2 border-violet-500';
+    if (this.documentBuilderRef.documentState.isDebug) {
+      this.contentData.container.styles += ' border-dashed border-2 border-violet-500';
     }
   }
 
   public pageBreak(): SmzDocumentContentBuilder {
-
-    if (this._documentBuilder._state.renderer == 'jspdf') {
-      throw new Error(`Page Break doen't work with jspdf renderer`);
+    if (this.documentBuilderRef.documentState.renderer === 'jspdf') {
+      throw new Error('Page Break doen\'t work with jspdf renderer');
     }
 
-    this._content.breakPage.enabled = true;
-    this._content.breakPage.overlap = this._documentBuilder._state.export.pageOverlapCompensation * this.document._state.contents.filter(x => x.breakPage.enabled).length;
+    this.contentData.breakPage.enabled = true;
+    this.contentData.breakPage.overlap = this.documentBuilderRef.documentState.export.pageOverlapCompensation
+      * this.documentBuilderRef.documentState.contents.filter(x => x.breakPage.enabled).length;
 
     return this.that;
   }
 
   public row(): SmzDocumentRowBuilder {
     const row: SmzDocumentRow = { id: generateGUID(), cells: [] };
-    this._content.rows.push(row)
-    return new SmzDocumentRowBuilder(this, row, this._documentBuilder, this._content);
+    this.contentData.rows.push(row);
+    return new SmzDocumentRowBuilder(this, row, this.documentBuilderRef, this.contentData);
   }
 
   public overrideContainerStyles(styleClass: string): SmzDocumentContentBuilder {
-    this._content.container.styles = styleClass;
+    this.contentData.container.styles = styleClass;
     return this.that;
   }
 
   public addContainerStyles(styleClass: string): SmzDocumentContentBuilder {
-    this._content.container.styles += ' ' + styleClass;
+    this.contentData.container.styles += ' ' + styleClass;
     return this.that;
   }
 
@@ -66,135 +70,138 @@ export class SmzDocumentContentBuilder extends SmzBuilderUtilities<SmzDocumentCo
   }
 
   public get document(): SmzDocumentBuilder {
-    return this._documentBuilder;
+    return this.documentBuilderRef;
   }
 }
-export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBuilder>{
+export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBuilder> {
   protected override that = this;
-  constructor(private _contentBuilder: SmzDocumentContentBuilder, private _row: SmzDocumentRow, private _documentBuilder: SmzDocumentBuilder, private _content: SmzDocumentContent) {
+  constructor(
+    private contentBuilderRef: SmzDocumentContentBuilder,
+    private rowData: SmzDocumentRow,
+    private documentBuilderRef: SmzDocumentBuilder,
+    private contentData: SmzDocumentContent
+  ) {
     super();
   }
 
   public title(text: string): SmzCellTitleBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentTitle = { type: SmzDocumentFeatureDefinitions.TITLE, text: { value: text } };
     cell.data = item;
-    return new SmzCellTitleBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellTitleBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public divider(): SmzCellDividerBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentDivider = { type: SmzDocumentFeatureDefinitions.DIVIDER };
     cell.data = item;
-    return new SmzCellDividerBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellDividerBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public pageBreak(): SmzCellPageBreakBuilder {
-
-    if (this._documentBuilder._state.renderer == 'jspdf') {
-      throw new Error(`Page Break doen't work with jspdf renderer`);
+    if (this.documentBuilderRef.documentState.renderer === 'jspdf') {
+      throw new Error('Page Break doen\'t work with jspdf renderer');
     }
 
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentPageBreak = { type: SmzDocumentFeatureDefinitions.PAGE_BREAK };
     cell.data = item;
 
-    return new SmzCellPageBreakBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellPageBreakBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public field(text: string, label?: string): SmzCellFieldBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
-    const item: SmzDocumentField = { type: SmzDocumentFeatureDefinitions.FIELD, text: { value: text }, label: { value: label, isVisible: label != null } };
+    this.rowData.cells.push(cell);
+    const item: SmzDocumentField = { type: SmzDocumentFeatureDefinitions.FIELD, text: { value: text }, label: { value: label, isVisible: label !== null && label !== undefined } };
     cell.data = item;
-    return new SmzCellFieldBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellFieldBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public image(src: string): SmzCellImageBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentImage = { type: SmzDocumentFeatureDefinitions.IMAGE, image: { src, width: '100%' } };
     cell.data = item;
-    return new SmzCellImageBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellImageBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public spacer(): SmzCellSpacerBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentSpacer = { type: SmzDocumentFeatureDefinitions.SPACER, height: '100%' };
     cell.data = item;
-    return new SmzCellSpacerBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellSpacerBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public hiddenBreak(): SmzCellHiddenBreakBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentHiddenBreak = { type: SmzDocumentFeatureDefinitions.HIDDEN_BREAK, height: '100%' };
     cell.data = item;
-    return new SmzCellHiddenBreakBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellHiddenBreakBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public subTitle(text: string): SmzCellSubTitleBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentSubTitle = { type: SmzDocumentFeatureDefinitions.SUB_TITLE, text: { value: text } };
     cell.data = item;
-    return new SmzCellSubTitleBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellSubTitleBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public group(): SmzCellFieldsGroupBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentFieldsGroup = { type: SmzDocumentFeatureDefinitions.FIELDS_GROUP, fields: [] };
     cell.data = item;
-    return new SmzCellFieldsGroupBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellFieldsGroupBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public table(): SmzCellTableBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentTable = { type: SmzDocumentFeatureDefinitions.TABLE };
     cell.data = item;
-    return new SmzCellTableBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellTableBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public chart(chartData: SmzChart): SmzCellChartBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell)
+    this.rowData.cells.push(cell);
     const item: SmzDocumentChart = { type: SmzDocumentFeatureDefinitions.CHART, content: { chartData }, flexWidth: 'col', height: undefined };
     cell.data = item;
-    return new SmzCellChartBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellChartBuilder(this, cell, item, this.documentBuilderRef);
   }
 
-  public component(component: any): SmzCellComponentBuilder {
+  public component(component: unknown): SmzCellComponentBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
-    this._row.cells.push(cell);
+    this.rowData.cells.push(cell);
     const injectable: SmzInjectableComponent = { component, inputs: [], outputs: [], styleClass: 'w-full h-full' };
     const item: SmzDocumentComponent = { type: SmzDocumentFeatureDefinitions.COMPONENT, content: { component: injectable }, flexWidth: 'col' };
     cell.data = item;
-    return new SmzCellComponentBuilder(this, cell, item, this._documentBuilder);
+    return new SmzCellComponentBuilder(this, cell, item, this.documentBuilderRef);
   }
 
   public get content(): SmzDocumentContentBuilder {
-
-    const colsCount = this._row.cells.map(x => x.colspan).reduce((a, b) => (a + b));
-    const currentIndex = this._content.rows.findIndex(x => x.id === this._row.id);
-    const rowsBefore = this._content.rows.slice(0, currentIndex);
+    const colsCount = this.rowData.cells.map(x => x.colspan).reduce((a, b) => (a + b));
+    const currentIndex = this.contentData.rows.findIndex(x => x.id === this.rowData.id);
+    const rowsBefore = this.contentData.rows.slice(0, currentIndex);
 
     let cellsMerging = 0;
-    rowsBefore.reverse().forEach((x, i) => {
-      const test = x.cells.filter(c => c.rowspan !== 1 && c.rowspan > i);
+    rowsBefore.reverse().forEach((rowItem, i) => {
+      const test = rowItem.cells.filter(c => c.rowspan !== 1 && c.rowspan > i);
       if (test.length > 0) {
         cellsMerging += test.length;
       }
     });
 
-    if ((colsCount + cellsMerging) > this._content.colsCount) {
-      this._content.colsCount = colsCount;
+    if ((colsCount + cellsMerging) > this.contentData.colsCount) {
+      this.contentData.colsCount = colsCount;
     }
-    return this._contentBuilder;
+    return this.contentBuilderRef;
   }
 }

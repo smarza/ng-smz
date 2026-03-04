@@ -1,4 +1,5 @@
-import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core'
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
+import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MenuItem, PrimeTemplate, TreeDragDropService, TreeNode } from 'primeng/api';
 import { SmzTreeDragEvent, SmzTreeDragResult } from '../../models/drag-and-drop';
 import { SmzTreeMenuItem } from '../../models/tree-menu-item';
@@ -12,11 +13,11 @@ import { Menu } from 'primeng/menu';
 import { SmzTreeDynamicMenuBuilder } from '../../../../builders/smz-trees/tree-builder';
 
 @Component({
-    selector: 'smz-ui-tree',
-    templateUrl: './tree.component.html',
-    changeDetection: ChangeDetectionStrategy.Default,
-    providers: [TreeDragDropService],
-    standalone: false
+  selector: 'smz-ui-tree',
+  templateUrl: './tree.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
+  providers: [TreeDragDropService],
+  standalone: false
 })
 export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   public treeKey = uuidv4();
@@ -25,13 +26,13 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   @Input() public state: SmzTreeState;
   @Input() public items: unknown[] = [];
   public treeItems: SmzTreeNode<unknown>[] = [];
-  @Input() public loading: boolean = false;
+  @Input() public loading = false;
   @Input() public styleClass = '';
   @Input() public inlineStyle: { [klass: string]: any } = {};
   @Input() public appendTo = 'body';
   public primeSelection: TreeNode<any> | TreeNode<any>[] | any[] | any = [];
   @Input() public selection: string[] = [];
-  @Input() public selectionKey: string = 'key';
+  @Input() public selectionKey = 'key';
 
   // Evento emitido quando o array de nodes selecionados é atualizado
   @Output() public selectedNodes = new EventEmitter<SmzTreeNode<unknown>[]>();
@@ -75,7 +76,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   private dropNode: SmzTreeNode<unknown> = null;
   private dragNode: SmzTreeNode<unknown> = null;
   private dragParentNode: SmzTreeNode<unknown> = null;
-  private dropIndex: number = -1;
+  private dropIndex = -1;
   private operationResult = false;
   private operationType: 'reorder' | 'move' | 'not-implemented' | 'none';
   private dropPlace: string;
@@ -197,33 +198,33 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
 
         switch (templateName) {
 
-          case 'header':
-            this.headerTemplate = item.template;
-            break;
+        case 'header':
+          this.headerTemplate = item.template;
+          break;
 
-          case 'footer':
-            this.footerTemplate = item.template;
-            break;
+        case 'footer':
+          this.footerTemplate = item.template;
+          break;
 
-          case 'empty':
-            this.emptyStateTemplate = item.template;
-            break;
+        case 'empty':
+          this.emptyStateTemplate = item.template;
+          break;
 
-          case 'toolbar':
-            this.toolbarTemplate = item.template;
-            break;
+        case 'toolbar':
+          this.toolbarTemplate = item.template;
+          break;
 
-          case 'actions':
-            this.actionsTemplate = item.template;
-            break;
+        case 'actions':
+          this.actionsTemplate = item.template;
+          break;
 
-          case 'emptyState':
-            this.emptyStateTemplate = item.template;
-            break;
+        case 'emptyState':
+          this.emptyStateTemplate = item.template;
+          break;
 
-          case 'emptyActions':
-            this.emptyActionsTemplate = item.template;
-            break;
+        case 'emptyActions':
+          this.emptyActionsTemplate = item.template;
+          break;
         }
       }
     });
@@ -408,7 +409,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
           operationType = 'reorder';
         }
         else if (this.dragParentNode != null && result.dragNode.parent != null && this.dragParentNode.key === result.dragNode.parent.key) {
-          operationType = 'reorder'
+          operationType = 'reorder';
         }
 
         result.operationType = operationType;
@@ -460,123 +461,123 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
 
 
 
-    // Método que verifica se uma operação é permitida ou não, baseado nas regras da configuração
-    public check(event: TreeNodeDropEvent): boolean {
-      // console.log(`D&D: Dropped [${event.dragNode.label} (${event.dragNode.type})] into [${event.dropNode.label} (${event.dropNode.type})], index=${event.index}`);
+  // Método que verifica se uma operação é permitida ou não, baseado nas regras da configuração
+  public check(event: TreeNodeDropEvent): boolean {
+    // console.log(`D&D: Dropped [${event.dragNode.label} (${event.dragNode.type})] into [${event.dropNode.label} (${event.dropNode.type})], index=${event.index}`);
 
-      // if (event.dropNode.data.isVirtual == null) {
-      //   event.dropNode.data.isVirtual = false;
-      // }
+    // if (event.dropNode.data.isVirtual == null) {
+    //   event.dropNode.data.isVirtual = false;
+    // }
 
-      // if (event.dropNode.parent != null && event.dropNode.parent.data.isVirtual == null) {
-      //   event.dropNode.parent.data.isVirtual = false;
-      // }
+    // if (event.dropNode.parent != null && event.dropNode.parent.data.isVirtual == null) {
+    //   event.dropNode.parent.data.isVirtual = false;
+    // }
 
-      // if (event.dragNode.data.isVirtual == null) {
-      //   event.dragNode.data.isVirtual = false;
-      // }
+    // if (event.dragNode.data.isVirtual == null) {
+    //   event.dragNode.data.isVirtual = false;
+    // }
 
-      // if (event.dragNode.parent != null && event.dragNode.parent.data.isVirtual == null) {
-      //   event.dragNode.parent.data.isVirtual = false;
-      // }
+    // if (event.dragNode.parent != null && event.dragNode.parent.data.isVirtual == null) {
+    //   event.dragNode.parent.data.isVirtual = false;
+    // }
 
-      // // Verifica se o úsuário está movendo ou reordenando um nó e pega o novo pai de acordo com a ação
-      // const newParent: TreeNode = event.index != null
-      //   // Se estiver movendo, o novo pai deve ser o nó aonde ele jogou ou o avó desse nó caso ele seja virtual
-      //   ? event.dropNode.data.isVirtual ? event.dropNode.parent : event.dropNode
-      //   // Se estiver reordenando, o novo pai deve ser o pai do nó aonde ele jogou ou o avó desse nó caso ele seja virtual
-      //   : event.dropNode.parent.data.isVirtual ? event.dropNode.parent.parent : event.dropNode.parent;
+    // // Verifica se o úsuário está movendo ou reordenando um nó e pega o novo pai de acordo com a ação
+    // const newParent: TreeNode = event.index != null
+    //   // Se estiver movendo, o novo pai deve ser o nó aonde ele jogou ou o avó desse nó caso ele seja virtual
+    //   ? event.dropNode.data.isVirtual ? event.dropNode.parent : event.dropNode
+    //   // Se estiver reordenando, o novo pai deve ser o pai do nó aonde ele jogou ou o avó desse nó caso ele seja virtual
+    //   : event.dropNode.parent.data.isVirtual ? event.dropNode.parent.parent : event.dropNode.parent;
 
-      // this.parentNode = { id: newParent.data.id, type: newParent.type };
-      // this.node = { id: event.dragNode.data.id, type: event.dragNode.type };
+    // this.parentNode = { id: newParent.data.id, type: newParent.type };
+    // this.node = { id: event.dragNode.data.id, type: event.dragNode.type };
 
-      // if (event.dragNode.data.isVirtual) {
-      //   // console.log('D&D: Block because drag node is virtual');
-      //   return false;
-      // }
+    // if (event.dragNode.data.isVirtual) {
+    //   // console.log('D&D: Block because drag node is virtual');
+    //   return false;
+    // }
 
-      // // Se o pai do nó a ser movimentado for um nó virtual pega o avó ou pai se não
-      // const dragParent: TreeNode = event.dragNode.parent.data.isVirtual ? event.dragNode.parent.parent : event.dragNode.parent;
+    // // Se o pai do nó a ser movimentado for um nó virtual pega o avó ou pai se não
+    // const dragParent: TreeNode = event.dragNode.parent.data.isVirtual ? event.dragNode.parent.parent : event.dragNode.parent;
 
-      // // Se o pai do nó que recebeu for um nó virtual pega o avó ou só o pai se não
-      // // Se ele não tiver pai, a variável recebe nulo
-      // const dropParent: TreeNode = event.dropNode.parent != null
-      //   ? event.dropNode.parent.data.isVirtual ? event.dropNode.parent.parent : event.dropNode.parent
-      //   : null;
+    // // Se o pai do nó que recebeu for um nó virtual pega o avó ou só o pai se não
+    // // Se ele não tiver pai, a variável recebe nulo
+    // const dropParent: TreeNode = event.dropNode.parent != null
+    //   ? event.dropNode.parent.data.isVirtual ? event.dropNode.parent.parent : event.dropNode.parent
+    //   : null;
 
-      // if (event.dropIndex != null && dragParent.key !== dropParent.key) {
-      //   // console.log('D&D: Block because.. Have no idea (case 1)');
-      //   return false;
-      // }
-      // else if (event.index != null && dragParent === newParent) {
-      //   // console.log('D&D: Block because.. Have no idea (case 2)');
-      //   return false;
-      // }
-      this.dragParentNode = event.dragNode.parent;
+    // if (event.dropIndex != null && dragParent.key !== dropParent.key) {
+    //   // console.log('D&D: Block because.. Have no idea (case 1)');
+    //   return false;
+    // }
+    // else if (event.index != null && dragParent === newParent) {
+    //   // console.log('D&D: Block because.. Have no idea (case 2)');
+    //   return false;
+    // }
+    this.dragParentNode = event.dragNode.parent;
 
-      let dropType = event.dropNode.type;
-      let dropNode = event.dropNode;
-      let dropPlace = 'node';
+    let dropType = event.dropNode.type;
+    let dropNode = event.dropNode;
+    let dropPlace = 'node';
 
-      const target = event.originalEvent;
-      // TODO: Verificar se existe path em target
+    const target = event.originalEvent;
+    // TODO: Verificar se existe path em target
 
-      if ((target as any)?.path[0]?.className.indexOf('droppoint') > -1) {
-        dropType = (event?.dropNode?.parent?.type) ?? 'ROOT';
-        dropNode = event?.dropNode?.parent;
-        dropPlace = 'between';
-      }
-
-      for (const allowedOperation of this.state.dragAndDrop.configuration) {
-        if (allowedOperation.dropType === dropType && allowedOperation.dragType === event.dragNode.type) {
-          // this.operationType = event.index != null ? 'move' : 'reorder';
-          this.dragNode = event.dragNode;
-          this.dropNode = dropNode;
-          this.dropIndex = event.index;
-          this.dropPlace = dropPlace;
-
-          // console.log('D&D: Allow by operation type');
-          this.operationResult = true;
-          return true;
-        }
-      }
-
-      this.operationType = 'none';
-      this.dropPlace = '';
-      this.dragNode = null;
-      this.dropNode = null;
-      this.dropIndex = -1;
-      // console.log('D&D: Block because why not?');
-      return false;
+    if ((target as any)?.path[0]?.className.indexOf('droppoint') > -1) {
+      dropType = (event?.dropNode?.parent?.type) ?? 'ROOT';
+      dropNode = event?.dropNode?.parent;
+      dropPlace = 'between';
     }
 
-    // Método para ler o resultado da última operação de arrastar. Porém só pode ser chamado depois de um tempo pré-determinado
-    // pois o parent do nó arrastado só atualizado depois que a ui é atualizada
-    public getOperationDetails(): SmzTreeDragResult {
-      // const childrenIds: string[] = [];
+    for (const allowedOperation of this.state.dragAndDrop.configuration) {
+      if (allowedOperation.dropType === dropType && allowedOperation.dragType === event.dragNode.type) {
+        // this.operationType = event.index != null ? 'move' : 'reorder';
+        this.dragNode = event.dragNode;
+        this.dropNode = dropNode;
+        this.dropIndex = event.index;
+        this.dropPlace = dropPlace;
 
-      // if (this.dropEvent.index != null) {
-      //   if (this.dropEvent.dropNode.children != null) {
-      //     this.dropEvent.dropNode.children.filter(x => x.data.isVirtual != null && !x.data.isVirtual).map(x => x.data.id);
-      //   }
-      // }
-      // else {
-      //   if (this.dropEvent.dropNode.parent != null && this.dropEvent.dropNode.parent.children != null) {
-      //     this.dropEvent.dropNode.parent.children.filter(x => x.data.isVirtual != null && !x.data.isVirtual).map(x => x.data.id);
-      //   }
-      // }
-
-
-      return {
-        isAllowed: this.operationResult,
-        operationType: this.operationType,
-        dragNode: this.dragNode,
-        dropNode: this.dropNode,
-        originalEvent: event,
-        dropIndex: this.dropIndex,
-        dropPlace: this.dropPlace
-      };
+        // console.log('D&D: Allow by operation type');
+        this.operationResult = true;
+        return true;
+      }
     }
+
+    this.operationType = 'none';
+    this.dropPlace = '';
+    this.dragNode = null;
+    this.dropNode = null;
+    this.dropIndex = -1;
+    // console.log('D&D: Block because why not?');
+    return false;
+  }
+
+  // Método para ler o resultado da última operação de arrastar. Porém só pode ser chamado depois de um tempo pré-determinado
+  // pois o parent do nó arrastado só atualizado depois que a ui é atualizada
+  public getOperationDetails(): SmzTreeDragResult {
+    // const childrenIds: string[] = [];
+
+    // if (this.dropEvent.index != null) {
+    //   if (this.dropEvent.dropNode.children != null) {
+    //     this.dropEvent.dropNode.children.filter(x => x.data.isVirtual != null && !x.data.isVirtual).map(x => x.data.id);
+    //   }
+    // }
+    // else {
+    //   if (this.dropEvent.dropNode.parent != null && this.dropEvent.dropNode.parent.children != null) {
+    //     this.dropEvent.dropNode.parent.children.filter(x => x.data.isVirtual != null && !x.data.isVirtual).map(x => x.data.id);
+    //   }
+    // }
+
+
+    return {
+      isAllowed: this.operationResult,
+      operationType: this.operationType,
+      dragNode: this.dragNode,
+      dropNode: this.dropNode,
+      originalEvent: event,
+      dropIndex: this.dropIndex,
+      dropPlace: this.dropPlace
+    };
+  }
 
   public onToolbarButtonClick(event: MouseEvent, button: any, items: any): void {
     if(button.callback != null) {

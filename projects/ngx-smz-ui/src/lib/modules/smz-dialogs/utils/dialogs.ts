@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- optional logResult logging */
 import { ValidatorFn, Validators } from '@angular/forms';
 import { Store } from '@ngxs/store';
 import { SmzDialog } from '../models/smz-dialogs';
@@ -9,9 +10,10 @@ import { SmzDialogBuilder } from '../../../builders/smz-dialogs/dialog-builder';
 import { PrettyJsonPipe } from '../../../common/data-pipes/pipes/pretty-json.pipe';
 
 export function showPersistentDialog(
-  entity: { [key: string]: any },
-  entityName: string, title: string,
-  action: any,
+  entity: Record<string, unknown>,
+  entityName: string,
+  title: string,
+  action: (payload?: unknown) => void,
   options: InputConversionOptions = null,
 ): void {
 
@@ -48,8 +50,9 @@ export function showPersistentDialog(
 }
 
 export function showDialog<T>(
-  entity: { [key: string]: any },
-  entityName: string, title: string,
+  entity: Record<string, unknown>,
+  entityName: string,
+  title: string,
   confirmCallback: (data: T) => void,
   options: InputConversionOptions = null,
   logResult: boolean = false
@@ -123,7 +126,7 @@ export function showMessage(title: string, message: string, confirmCallback: () 
   }));
 }
 
-export function showObjectDialog(title: string, event: any, confirmCallback: () => void = () => {}): void {
+export function showObjectDialog(title: string, event: unknown, confirmCallback: () => void = () => {}): void {
 
   GlobalInjector.instance.get(SmzDialogsService)
     .open(new SmzDialogBuilder()
@@ -162,18 +165,27 @@ export function showMarkdownDialog(title: string, message: string): void {
 
 export function getValidatorsForInput(entityName: string, propertyName: string): ValidatorFn {
   const store = GlobalInjector.instance.get(Store);
-  if (store == null) throw new Error('Could not get an instance of the Store');
+  if (store == null) {
+    throw new Error('Could not get an instance of the Store');
+  }
 
-  const uiDefinitions = store.selectSnapshot(x => x.database['uiDefinitions']?.data);
-  if (uiDefinitions == null) throw new Error('Ui Definitions seems to be not loaded');
+  interface GroupWithControls { controls: InputConfig[] }
+  interface EntityUiDef { create?: GroupWithControls[]; update?: GroupWithControls[] }
+  interface SnapshotWithDb { database?: { uiDefinitions?: { data?: Record<string, EntityUiDef> } } }
+  const uiDefinitions = store.selectSnapshot((x: SnapshotWithDb) => x.database?.uiDefinitions?.data) as Record<string, EntityUiDef> | undefined;
+  if (uiDefinitions == null) {
+    throw new Error('Ui Definitions seems to be not loaded');
+  }
 
   const entityData = uiDefinitions[entityName];
-  if (entityData == null) throw new Error(`There are no Ui Definitions data for the entity ${entityName}`);
+  if (entityData == null) {
+    throw new Error(`There are no Ui Definitions data for the entity ${entityName}`);
+  }
 
-  const createData = entityData?.create;
-  const updateData = entityData?.update;
+  const createData = entityData?.create ?? [];
+  const updateData = entityData?.update ?? [];
 
-  let input: InputConfig;
+  let input: InputConfig | undefined;
   for (const groupConfig of createData) {
     input = groupConfig.controls.find(x => x.propertyName === propertyName);
   }

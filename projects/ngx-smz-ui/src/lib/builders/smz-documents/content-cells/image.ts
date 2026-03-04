@@ -6,25 +6,30 @@ import { SmzDocumentRowBuilder } from '../document-content';
 
 export class SmzCellImageBuilder extends SmzDocumentBaseCellBuilder<SmzCellImageBuilder> {
   protected override that = this;
-  constructor(public override _rowBuilder: SmzDocumentRowBuilder, public override _cell: SmzDocumentCell, public override _data: SmzDocumentImage, public override _documentBuilder: SmzDocumentBuilder) {
-    super(_rowBuilder, _cell, _data, _documentBuilder);
-    const defaultConfig = this._documentBuilder._state.config.images;
-    _data.container = { styles: defaultConfig.container };
-    _data.image.styles = defaultConfig.styles;
+  constructor(
+    public override rowBuilderRef: SmzDocumentRowBuilder,
+    public override cellRef: SmzDocumentCell,
+    public override cellData: SmzDocumentImage,
+    public override documentBuilderRef: SmzDocumentBuilder
+  ) {
+    super(rowBuilderRef, cellRef, cellData, documentBuilderRef);
+    const defaultConfig = this.documentBuilderRef.documentState.config.images;
+    cellData.container = { styles: defaultConfig.container };
+    cellData.image.styles = defaultConfig.styles;
   }
 
   public overrideContainerStyles(styleClass: string): SmzCellImageBuilder {
-    this._data.container.styles = styleClass;
+    this.cellData.container.styles = styleClass;
     return this.that;
   }
 
   public overrideImageStyles(styleClass: string): SmzCellImageBuilder {
-    this._data.image.styles = styleClass;
+    this.cellData.image.styles = styleClass;
     return this.that;
   }
 
   public addContainerStyles(styleClass: string): SmzCellImageBuilder {
-    this._data.container.styles += ' ' + styleClass;
+    this.cellData.container.styles += ' ' + styleClass;
     return this.that;
   }
 
@@ -33,17 +38,17 @@ export class SmzCellImageBuilder extends SmzDocumentBaseCellBuilder<SmzCellImage
   }
 
   public addImageStyles(styleClass: string): SmzCellImageBuilder {
-    this._data.image.styles += ' ' + styleClass;
+    this.cellData.image.styles += ' ' + styleClass;
     return this.that;
   }
 
   public setBackgroundColor(color: string): SmzCellImageBuilder {
-    this._data.container.background = `${color} !important`;
+    this.cellData.container.background = `${color} !important`;
     return this.that;
   }
 
   public setImageWidth(width: string): SmzCellImageBuilder {
-    this._data.image.width = width;
+    this.cellData.image.width = width;
     return this.that;
   }
 

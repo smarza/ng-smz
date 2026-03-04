@@ -12,10 +12,10 @@ import { nameof } from '../../../../../../common/models/simple-named-entity';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
 
 @Component({
-    selector: 'app-tenants-page',
-    templateUrl: 'tenants-page.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'app-tenants-page',
+  templateUrl: 'tenants-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
 export class TenantsPageComponent implements OnInit {
   public tenants$ = inject(Store).select(TenantsSelectors.all);

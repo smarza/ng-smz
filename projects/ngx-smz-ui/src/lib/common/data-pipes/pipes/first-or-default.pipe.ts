@@ -1,8 +1,8 @@
-import { NgModule, Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'firstOrDefault',
-    standalone: false
+  name: 'firstOrDefault',
+  standalone: false
 })
 export class FirstOrDefaultPipe implements PipeTransform {
 

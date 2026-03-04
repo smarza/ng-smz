@@ -3,90 +3,90 @@ import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { SmzTableBuilder } from './state-builder';
 
 export class SmzBatchMenuBuilder<TData> {
-  constructor(private _tableBuilder: SmzTableBuilder<TData>) {
+  constructor(private tableBuilderRef: SmzTableBuilder<TData>) {
 
   }
 
   public item(label: string, icon: string = null, tooltip: string = null): SmzBatchMenuItemBuilder<TData> {
-    this._tableBuilder._state.actions.batchActions.isVisible = true;
+    this.tableBuilderRef.tableState.actions.batchActions.isVisible = true;
     const item: SmzMenuItem = { label, icon, tooltip, transforms: [], visible: true, disabled: false };
-    this._tableBuilder._state.actions.batchActions.items.push(item);
+    this.tableBuilderRef.tableState.actions.batchActions.items.push(item);
     return new SmzBatchMenuItemBuilder(this, null, item);
   }
 
   public separator(): SmzBatchMenuBuilder<TData> {
-    this._tableBuilder._state.actions.batchActions.items.push({ separator: true });
+    this.tableBuilderRef.tableState.actions.batchActions.items.push({ separator: true });
     return this;
   }
 
   public get table(): SmzTableBuilder<TData> {
-    return this._tableBuilder;
+    return this.tableBuilderRef;
   }
 
 }
 
 export class SmzBatchMenuItemBuilder<TData> {
-  constructor(private _menuBuilder: SmzBatchMenuBuilder<TData>, private _parent: SmzBatchMenuItemBuilder<TData>, private _item: SmzMenuItem) {
+  constructor(private menuBuilderRef: SmzBatchMenuBuilder<TData>, private parentRef: SmzBatchMenuItemBuilder<TData>, private itemRef: SmzMenuItem) {
 
   }
 
   public addChild(label: string, icon: string = null): SmzBatchMenuItemBuilder<TData> {
-    if (this._item.items == null) {
-      this._item.items = [];
+    if (this.itemRef.items === null || this.itemRef.items === undefined) {
+      this.itemRef.items = [];
     }
     const item: SmzMenuItem = { label, icon, transforms: [] };
-    this._item.items.push(item);
+    this.itemRef.items.push(item);
 
-    return new SmzBatchMenuItemBuilder(this._menuBuilder, this, item);
+    return new SmzBatchMenuItemBuilder(this.menuBuilderRef, this, item);
   }
 
   public setCallback<T>(callback: (item: T) => void): SmzBatchMenuItemBuilder<TData> {
-    this._item.command = callback;
+    this.itemRef.command = callback;
     return this;
   }
 
   public setRedirect(paths: string[]): SmzBatchMenuItemBuilder<TData> {
-    this._item.routerLink = paths;
+    this.itemRef.routerLink = paths;
     return this;
   }
 
   public setVisibilityRule<T>(callback: (item: T) => boolean): SmzBatchMenuItemBuilder<TData> {
-    if (this._item.conditional != null) {
+    if (this.itemRef.conditional !== null && this.itemRef.conditional !== undefined) {
       throw Error('You can\'t call \'setVisibilityRule\' in conjunction with setActivationRule');
     }
-    this._item.conditional = { condition: callback, property: 'visible' };
+    this.itemRef.conditional = { condition: callback, property: 'visible' };
     return this;
   }
 
   public setActivationRule<T>(callback: (item: T) => boolean): SmzBatchMenuItemBuilder<TData> {
-    if (this._item.conditional != null) {
+    if (this.itemRef.conditional !== null && this.itemRef.conditional !== undefined) {
       throw Error('You can\'t call \'setActivationRule\' in conjunction with setVisibilityRule');
     }
-    this._item.conditional = { condition: callback, property: 'disabled' };
+    this.itemRef.conditional = { condition: callback, property: 'disabled' };
     return this;
   }
 
   public hide(): SmzBatchMenuItemBuilder<TData> {
-    this._item.visible = false;
+    this.itemRef.visible = false;
     return this;
   }
 
   public disable(): SmzBatchMenuItemBuilder<TData> {
-    this._item.disabled = true;
+    this.itemRef.disabled = true;
     return this;
   }
 
   public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzBatchMenuItemBuilder<TData> {
-    this._item.transforms.push(callback);
+    this.itemRef.transforms.push(callback);
     return this;
   }
 
   public get menu(): SmzBatchMenuBuilder<TData> {
-    return this._menuBuilder;
+    return this.menuBuilderRef;
   }
 
   public applyChild(): SmzBatchMenuItemBuilder<TData> {
-    return this._parent;
+    return this.parentRef;
   }
 
 }

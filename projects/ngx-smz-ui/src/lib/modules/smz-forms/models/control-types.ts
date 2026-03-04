@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, @typescript-eslint/no-empty-object-type, max-len */
 import { ParentEntity, SimpleEntity, SimpleParentEntity } from '../../../common/models/simple-named-entity';
 import { SmzSmartTagConfig } from '../directives/smart-tag.directive';
 import { SmzFormsBaseControl } from './controls';
@@ -271,7 +272,7 @@ export interface SmzCheckBoxControl extends SmzFormsBaseControl
 {
     showLabel?: boolean;
     label?: string;
-    defaultValue?: Boolean;
+    defaultValue?: boolean;
 
 }
 
@@ -286,7 +287,7 @@ export interface SmzDropDownControl<T> extends SmzFormsBaseControl
 {
     options?: SimpleEntity<T>[];
     defaultValue?: T | SimpleEntity<T>;
-    showFilter?: Boolean;
+    showFilter?: boolean;
     autofocusFilter?: boolean;
     filterMatchMode?: DefaultPrimeNgFilterMatchMode | any;
     emptyMessage?: string;
@@ -301,7 +302,7 @@ export interface SmzLinkedDropDownControl<T> extends SmzFormsBaseControl, SmzFor
 {
     options?: SimpleParentEntity<T>[];
     defaultValue?: T;
-    showFilter?: Boolean;
+    showFilter?: boolean;
     autofocusFilter?: boolean;
     filterMatchMode?: DefaultPrimeNgFilterMatchMode | any;
     dependsOn?: { propertyName: string, formId?: string };
@@ -315,7 +316,7 @@ export interface SmzLinkedMultiSelectControl<T> extends SmzFormsBaseControl, Smz
     options?: SimpleParentEntity<T>[];
     currentOptions?: T[];
     defaultValue?: T[];
-    showFilter?: Boolean;
+    showFilter?: boolean;
     autofocusFilter?: boolean;
     filterMatchMode?: 'contains' | 'startsWith' | 'endsWith' | 'equals' | 'notEquals' | 'in' | 'lt' | 'lte' | 'gt' | 'gte';
     dependsOn?: { propertyName: string, formId?: string };
@@ -330,7 +331,7 @@ export interface SmzMultiSelectControl<T> extends SmzFormsBaseControl
 {
     options?: SimpleEntity<T>[];
     defaultValue?: T[] | SimpleEntity<T>[];
-    showFilter?: Boolean;
+    showFilter?: boolean;
     autofocusFilter?: boolean;
     filterMatchMode?: DefaultPrimeNgFilterMatchMode | any;
     defaultLabel?: string;
@@ -345,7 +346,7 @@ export interface SmzTreeControl<T> extends SmzFormsBaseControl, SmzFormBaseLinke
     options?: ParentEntity<string, SmzTreeNode<T>>[];
     currentNodes?: SmzTreeNode<T>[];
     defaultValue?: (T | SimpleEntity<T>)[];
-    showFilter?: Boolean;
+    showFilter?: boolean;
     autofocusFilter?: boolean;
     emptyMessage?: string;
     emptyFilterMessage?: string;

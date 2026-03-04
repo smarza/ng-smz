@@ -1,67 +1,66 @@
-import { SmzUiGuidesStep } from '../../standalones/smz-ui-guides/models/smz-ui-guides-state';
 import { SmzUiGuidesBuilder } from './ui-guides-builder';
 
 export class SmzUiGuidesDefaultStepBuilder {
-  constructor(private _builder: SmzUiGuidesBuilder) {
+  constructor(private builderRef: SmzUiGuidesBuilder) {
   }
 
   public setTitle(title: string): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.title = title;
+    this.builderRef.defaultStepRef.title = title;
     return this;
   }
 
   public setContent(content: string): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.content = content;
+    this.builderRef.defaultStepRef.content = content;
     return this;
   }
 
   public setStyles(styleClass: string): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.style.styleClass = styleClass;
+    this.builderRef.defaultStepRef.style.styleClass = styleClass;
     return this;
   }
 
   public setWidth(width: string): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.size.width = width;
+    this.builderRef.defaultStepRef.size.width = width;
     return this;
   }
 
   public setHeight(height: string): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.size.height = height;
+    this.builderRef.defaultStepRef.size.height = height;
     return this;
   }
 
   public offsetX(percentage: number): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.alignment.offsetX = percentage;
+    this.builderRef.defaultStepRef.alignment.offsetX = percentage;
     return this;
   }
 
   public offsetY(percentage: number): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.alignment.offsetY = percentage;
+    this.builderRef.defaultStepRef.alignment.offsetY = percentage;
     return this;
   }
 
   public horizontal(): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.alignment.offsetX = 50;
+    this.builderRef.defaultStepRef.alignment.offsetX = 50;
     return this;
   }
 
   public vertical(): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.alignment.offsetY = 50;
+    this.builderRef.defaultStepRef.alignment.offsetY = 50;
     return this;
   }
 
   public disableHighlight(): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.highlight.enabled = false;
+    this.builderRef.defaultStepRef.highlight.enabled = false;
     return this;
   }
 
   public setHighlightMargin(margin: number): SmzUiGuidesDefaultStepBuilder {
-    this._builder._defaultStep.highlight.margin = margin;
+    this.builderRef.defaultStepRef.highlight.margin = margin;
     return this;
   }
 
   public get defaults(): SmzUiGuidesBuilder {
 
-    return this._builder;
+    return this.builderRef;
   }
 }

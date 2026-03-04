@@ -14,36 +14,37 @@ export interface UiDefinitionsDbStateModel {
 }
 
 export const getUiDefinitionsInitialState = (): UiDefinitionsDbStateModel => ({
-        lastUpdated: null,
-        data: null
-    });
+  lastUpdated: null,
+  data: null
+});
 
 // @dynamic
 @State<UiDefinitionsDbStateModel>({
-    name: UI_DEFINITIONS_STATE_NAME,
-    defaults: getUiDefinitionsInitialState()
+  name: UI_DEFINITIONS_STATE_NAME,
+  defaults: getUiDefinitionsInitialState()
 })
 @Injectable()
 export class UiDefinitionsDbState {
-    constructor(private apiService: UiDefinitionsService) { }
+  constructor(private apiService: UiDefinitionsService) { }
 
-    @Action(UiDefinitionsDbActions.LoadAll)
-    public loadAll(ctx: StateContext<UiDefinitionsDbStateModel>, action: UiDefinitionsDbActions.LoadAll): Observable<any[]> {
-        return this.apiService
-            .withParameters<UiDefinitionsService>({ authentication: false, needToRefreshToken: false })
-            .all()
-            .pipe(
-                tap((result: any) => ctx.patchState({
-                    data: result,
-                    lastUpdated: new Date()
-                }))
-        );
-    }
+  @Action(UiDefinitionsDbActions.LoadAll)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- NGXS action handler signature
+  public loadAll(ctx: StateContext<UiDefinitionsDbStateModel>, _action: UiDefinitionsDbActions.LoadAll): Observable<Record<string, FormDefinitionData>> {
+    return this.apiService
+      .withParameters<UiDefinitionsService>({ authentication: false, needToRefreshToken: false })
+      .all()
+      .pipe(
+        tap((result: Record<string, FormDefinitionData>) => ctx.patchState({
+          data: result,
+          lastUpdated: new Date()
+        }))
+      );
+  }
 
-    @Action(UiDefinitionsDbActions.Inject)
-    public inject(ctx: StateContext<UiDefinitionsDbStateModel>, action: UiDefinitionsDbActions.Inject): void {
-        ctx.patchState({
-            data: action.data
-        });
-    }
+  @Action(UiDefinitionsDbActions.Inject)
+  public inject(ctx: StateContext<UiDefinitionsDbStateModel>, action: UiDefinitionsDbActions.Inject): void {
+    ctx.patchState({
+      data: action.data
+    });
+  }
 }

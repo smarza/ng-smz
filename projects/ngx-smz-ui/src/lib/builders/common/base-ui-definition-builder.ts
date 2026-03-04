@@ -4,13 +4,11 @@ import { SmzControlTypes } from '../../modules/smz-forms/models/control-types';
 
 export class SmzBaseUiDefinitionBuilder<T> {
   protected that: T;
-  protected dataEntity: any;
+  protected dataEntity: unknown;
   protected behavior: 'creation' | 'update';
   protected uiDefinitionOptions: InputConversionOptions = {fieldsToConvert : [], fieldsWithLayoutTemplates: [], fieldsToUseSelectors: [], fieldsToIgnore: [], fieldsToOverwriteControl: []};
-  constructor() {
-  }
 
-  public forEntity(entity: any): T {
+  public forEntity(entity: unknown): T {
     this.dataEntity = entity;
     return this.that;
   }
@@ -31,7 +29,7 @@ export class SmzBaseUiDefinitionBuilder<T> {
   }
 
   public rename(originalName: string, newName: string): T {
-    const field = this.uiDefinitionOptions.fieldsToConvert.find(x => x.originalName == originalName);
+    const field = this.uiDefinitionOptions.fieldsToConvert.find(x => x.originalName === originalName);
     if (field == null) {
       this.uiDefinitionOptions.fieldsToConvert.push({originalName, newName});
     }
@@ -41,10 +39,10 @@ export class SmzBaseUiDefinitionBuilder<T> {
     return this.that;
   }
 
-  public useSelector(propertyName: string, selector: any): T {
-    const field = this.uiDefinitionOptions.fieldsToUseSelectors.find(x => x.propertyName == propertyName);
+  public useSelector(propertyName: string, selector: (entity: unknown) => unknown): T {
+    const field = this.uiDefinitionOptions.fieldsToUseSelectors.find(x => x.propertyName === propertyName);
     if (field == null) {
-      this.uiDefinitionOptions.fieldsToUseSelectors.push({propertyName, selector})
+      this.uiDefinitionOptions.fieldsToUseSelectors.push({propertyName, selector});
     }
     else {
       throw Error(`useSelector already used for the property name ${propertyName}`);
@@ -54,7 +52,7 @@ export class SmzBaseUiDefinitionBuilder<T> {
   }
 
   public override(propertyName: string, callback: (controls: SmzControlTypes) => void): T {
-    const field = this.uiDefinitionOptions.fieldsToOverwriteControl.find(x => x.propertyName == propertyName);
+    const field = this.uiDefinitionOptions.fieldsToOverwriteControl.find(x => x.propertyName === propertyName);
     if (field == null) {
       this.uiDefinitionOptions.fieldsToOverwriteControl.push({propertyName, callback});
     }
@@ -73,8 +71,8 @@ export class SmzBaseUiDefinitionBuilder<T> {
   public useLayout(field: string, breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): T {
 
-      const template = getSmzTemplate(breakpoint, colType) as any;
-      this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({propertyName: field, template });
+    const template = getSmzTemplate(breakpoint, colType);
+    this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({propertyName: field, template });
 
     return this.that;
   }

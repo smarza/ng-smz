@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- cloneDeep(documentState.config) */
 import { Store } from '@ngxs/store';
 import cloneDeep from 'lodash-es/cloneDeep';
 import { Observable, of } from 'rxjs';
@@ -10,12 +11,17 @@ import { SmzDocumentRowBuilder } from '../document-content';
 
 export class SmzCellTableBuilder extends SmzDocumentBaseCellBuilder<SmzCellTableBuilder> {
   protected override that = this;
-  constructor(public override _rowBuilder: SmzDocumentRowBuilder, public override _cell: SmzDocumentCell, public override _data: SmzDocumentTable, public override _documentBuilder: SmzDocumentBuilder) {
-    super(_rowBuilder, _cell, _data, _documentBuilder);
-    const defaultConfig = cloneDeep(this._documentBuilder._state.config);
-    _data.container = { styles: defaultConfig.tables.container };
-    _data.header = { styles: defaultConfig.tables.header.container, isVisible: false, columns: [] };
-    _data.content = { styles: defaultConfig.tables.content };
+  constructor(
+    public override rowBuilderRef: SmzDocumentRowBuilder,
+    public override cellRef: SmzDocumentCell,
+    public override cellData: SmzDocumentTable,
+    public override documentBuilderRef: SmzDocumentBuilder
+  ) {
+    super(rowBuilderRef, cellRef, cellData, documentBuilderRef);
+    const defaultConfig = cloneDeep(this.documentBuilderRef.documentState.config);
+    cellData.container = { styles: defaultConfig.tables.container };
+    cellData.header = { styles: defaultConfig.tables.header.container, isVisible: false, columns: [] };
+    cellData.content = { styles: defaultConfig.tables.content };
   }
 
   // public setWidth(width: SmzDocumentWidthTypes): SmzCellTableBuilder {
@@ -32,12 +38,12 @@ export class SmzCellTableBuilder extends SmzDocumentBaseCellBuilder<SmzCellTable
   // }
 
   public overrideContainerStyles(styleClass: string): SmzCellTableBuilder {
-    this._data.container.styles = styleClass;
+    this.cellData.container.styles = styleClass;
     return this.that;
   }
 
   public addContainerStyles(styleClass: string): SmzCellTableBuilder {
-    this._data.container.styles += ' ' + styleClass;
+    this.cellData.container.styles += ' ' + styleClass;
     return this.that;
   }
 
@@ -46,46 +52,46 @@ export class SmzCellTableBuilder extends SmzDocumentBaseCellBuilder<SmzCellTable
   }
 
   public setContainerBackgroundColor(color: string): SmzCellTableBuilder {
-    this._data.container.background = `${color} !important`;
+    this.cellData.container.background = `${color} !important`;
     return this.that;
   }
 
   public overrideStyles(header?: string, content?: string): SmzCellTableBuilder {
-    this._data.header.styles = header ?? this._data.header.styles;
-    this._data.content.styles = content ?? this._data.content.styles;
+    this.cellData.header.styles = header ?? this.cellData.header.styles;
+    this.cellData.content.styles = content ?? this.cellData.content.styles;
     return this.that;
   }
 
   public setBackgroundColor(header?: string, content?: string): SmzCellTableBuilder {
-    this._data.header.background = header ?? this._data.header.background;
-    this._data.content.background = content ?? this._data.content.background;
+    this.cellData.header.background = header ?? this.cellData.header.background;
+    this.cellData.content.background = content ?? this.cellData.content.background;
     return this.that;
   }
 
   public setTextColor(header?: string, content?: string): SmzCellTableBuilder {
-    this._data.header.color = header ?? this._data.header.color;
-    this._data.content.color = content ?? this._data.content.color;
+    this.cellData.header.color = header ?? this.cellData.header.color;
+    this.cellData.content.color = content ?? this.cellData.content.color;
     return this.that;
   }
 
   public addColumn(property: string, label?: string): SmzCellTableColumnBuilder {
-    this._data.header.isVisible = true;
-    return new SmzCellTableColumnBuilder(this, property, label, this._documentBuilder);
+    this.cellData.header.isVisible = true;
+    return new SmzCellTableColumnBuilder(this, property, label, this.documentBuilderRef);
   }
 
-  public setSource(selector?: any, items$?: Observable<any[]>, items?: any[]): SmzCellTableBuilder {
-    if (selector != null) {
+  public setSource(selector?: (state: unknown) => unknown, items$?: Observable<unknown[]>, items?: unknown[]): SmzCellTableBuilder {
+    if (selector !== null && selector !== undefined) {
       const store = GlobalInjector.instance.get(Store);
-      this._data.content.items$ = store.select(selector);
+      this.cellData.content.items$ = store.select(selector);
     }
-    else if (items$ != null) {
-      this._data.content.items$ = items$;
+    else if (items$ !== null && items$ !== undefined) {
+      this.cellData.content.items$ = items$;
     }
-    else if (items != null) {
-      this._data.content.items$ = of(items);
+    else if (items !== null && items !== undefined) {
+      this.cellData.content.items$ = of(items);
     }
     else {
-      throw new Error(`You need to provide at least one type of items to the table (setSource())`);
+      throw new Error('You need to provide at least one type of items to the table (setSource())');
     }
     return this.that;
   }
@@ -93,12 +99,16 @@ export class SmzCellTableBuilder extends SmzDocumentBaseCellBuilder<SmzCellTable
 }
 
 export class SmzCellTableColumnBuilder {
-  private _data: SmzDocumentTableColumn;
-  constructor(public _tableBuilder: SmzCellTableBuilder, property: string, label: string, public _documentBuilder: SmzDocumentBuilder) {
+  private columnData: SmzDocumentTableColumn;
+  constructor(
+    public tableBuilderRef: SmzCellTableBuilder,
+    property: string,
+    label: string,
+    public documentBuilderRef: SmzDocumentBuilder
+  ) {
+    const defaultConfig = cloneDeep(this.documentBuilderRef.documentState.config);
 
-    const defaultConfig = cloneDeep(this._documentBuilder._state.config);
-
-    this._data = {
+    this.columnData = {
       colspan: 1,
       rowspan: 1,
       height: 'auto',
@@ -114,69 +124,57 @@ export class SmzCellTableColumnBuilder {
       }
     };
 
-    this._tableBuilder._data.header.columns.push(this._data)
-
+    this.tableBuilderRef.cellData.header.columns.push(this.columnData);
   }
 
-  // public setRowspan(rowsCount: number): SmzCellTableColumnBuilder {
-  //   this._data.rowspan = rowsCount;
-  //   return this;
-  // }
-
-  // public setColspan(colsCount: number): SmzCellTableColumnBuilder {
-  //   this._data.colspan = colsCount;
-  //   return this;
-  // }
-
   public setHeight(height: string): SmzCellTableColumnBuilder {
-    this._data.height = height;
+    this.columnData.height = height;
     return this;
   }
 
   public setWidth(width: SmzDocumentWidthTypes): SmzCellTableColumnBuilder {
     let newWidth = 'unset';
 
-    if (width !== 'auto')
-    {
+    if (width !== 'auto') {
       const size = Number(width.split('-')[1]);
-      newWidth = `${(100/12) * size}%`;
+      newWidth = `${(100 / 12) * size}%`;
     }
 
-    this._data.width = newWidth;
+    this.columnData.width = newWidth;
     return this;
   }
 
   public overrideStyles(header?: string, content?: string): SmzCellTableColumnBuilder {
-    this._data.headerStyles.styles = header ?? this._data.headerStyles.styles;
-    this._data.contentStyles.styles = content ?? this._data.contentStyles.styles;
+    this.columnData.headerStyles.styles = header ?? this.columnData.headerStyles.styles;
+    this.columnData.contentStyles.styles = content ?? this.columnData.contentStyles.styles;
     return this;
   }
 
   public setBackgroundColor(header?: string, content?: string): SmzCellTableColumnBuilder {
-    this._data.headerStyles.background = header ?? this._data.headerStyles.background;
-    this._data.contentStyles.background = content ?? this._data.contentStyles.background;
+    this.columnData.headerStyles.background = header ?? this.columnData.headerStyles.background;
+    this.columnData.contentStyles.background = content ?? this.columnData.contentStyles.background;
     return this;
   }
 
   public setTextColor(header?: string, content?: string): SmzCellTableColumnBuilder {
-    this._data.headerStyles.color = header ?? this._data.headerStyles.color;
-    this._data.contentStyles.color = content ?? this._data.contentStyles.color;
+    this.columnData.headerStyles.color = header ?? this.columnData.headerStyles.color;
+    this.columnData.contentStyles.color = content ?? this.columnData.contentStyles.color;
     return this;
   }
 
   public useCentralized(): SmzCellTableColumnBuilder {
-    this._data.contentStyles.styles += ' items-center text-center';
-    this._data.headerStyles.styles += ' items-center text-center';
+    this.columnData.contentStyles.styles += ' items-center text-center';
+    this.columnData.headerStyles.styles += ' items-center text-center';
     return this;
   }
 
-  public dataTransform(callback: (value: string, row: any, index: number) => string): SmzCellTableColumnBuilder {
-    this._data.dataTransform = callback;
+  public dataTransform(callback: (value: string, row: unknown, index: number) => string): SmzCellTableColumnBuilder {
+    this.columnData.dataTransform = callback;
     return this;
   }
 
   public get table(): SmzCellTableBuilder {
-    return this._tableBuilder;
+    return this.tableBuilderRef;
   }
 
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, Component, ContentChildren, inject, Input, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MenuItem, PrimeTemplate } from 'primeng/api';
@@ -10,14 +11,13 @@ import { SmzMenuItem } from '../../../../../smz-menu/models/smz-menu-item';
 import { Observable } from 'rxjs';
 
 @Component({
-    selector: 'smz-ui-hephaestus-sidebar',
-    templateUrl: './sidebar.component.html',
-    styleUrls: ['./sidebar.component.scss'],
-    host: { 'class': 'z-30' },
-    standalone: false
+  selector: 'smz-ui-hephaestus-sidebar',
+  templateUrl: './sidebar.component.html',
+  styleUrls: ['./sidebar.component.scss'],
+  host: { 'class': 'z-30' },
+  standalone: false
 })
-export class HephaestusSidebarComponent implements AfterContentInit
-{
+export class HephaestusSidebarComponent implements AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   public layout$ = inject(Store).select(UiHephaestusSelectors.layout);
   public appName$ = inject(Store).select(LayoutUiSelectors.appName);
@@ -30,34 +30,27 @@ export class HephaestusSidebarComponent implements AfterContentInit
   public uiConfig = GlobalInjector.config;
   constructor() { }
 
-  public ngAfterContentInit()
-  {
-    this.templates.forEach((item) =>
-    {
-      switch (item.getType())
-      {
-        case 'headerExtras':
-          this.headerExtrasTemplate = item.template;
-          break;
+  public ngAfterContentInit() {
+    this.templates.forEach((item) => {
+      switch (item.getType()) {
+      case 'headerExtras':
+        this.headerExtrasTemplate = item.template;
+        break;
       }
     });
   }
 
-  public toogleOnly(item: MenuItem, menu: MenuItem[]): void
-  {
+  public toogleOnly(item: MenuItem, menu: MenuItem[]): void {
     this.collapseAll(menu);
 
     item.expanded = !item.expanded;
     this.isAnyMenuExpanded = item.expanded;
   }
 
-  public collapseAll(menu: MenuItem[]): void
-  {
-    menu.forEach(x =>
-    {
+  public collapseAll(menu: MenuItem[]): void {
+    menu.forEach(x => {
       x.expanded = false;
-      if (x.items != null && x.items.length > 0)
-      {
+      if (x.items != null && x.items.length > 0) {
         this.collapseAll(x.items);
       }
     });

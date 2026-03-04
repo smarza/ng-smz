@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, HostBinding, inject, Input, OnInit } from "@angular/core";
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
+import { ChangeDetectionStrategy, Component, HostBinding, inject, Input, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MenuItem } from 'primeng/api';
 import { AuthenticationSelectors } from '../../../../../../state/global/authentication/authentication.selectors';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
 
 @Component({
-    selector: "[smz-ui-hephaestus-profile-menu]",
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
+  selector: '[smz-ui-hephaestus-profile-menu]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
     <a class="profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
       @if (userData$ | async; as userdata) {
         <span class="username">{{ uiConfig.layouts.profileMessage }}{{ userdata[uiConfig.layouts.usernameProperty] }}</span>
@@ -26,13 +27,13 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
         <i class="fa-solid fa-circle-user profile-image profile-icon-menu"></i>
         <i class="profile-submenu-icon pi pi-angle-down"></i>
       }
-    
+
     </a>
     @if (isExpanded) {
       <ul class="profile-menu fade-in-up" smz-ui-hephaestus-profile-menu-items [items]="items" (onClose)="collapse()"></ul>
     }
     `,
-    standalone: false
+  standalone: false
 })
 export class HephaestusProfileMenuComponent implements OnInit {
   @Input() public items: MenuItem[] = [];
@@ -44,8 +45,8 @@ export class HephaestusProfileMenuComponent implements OnInit {
 
   public ngOnInit(): void {}
 
-  @HostBinding("class") public get themeClass() {
-    return this.isExpanded ? "active-menuitem" : "";
+  @HostBinding('class') public get themeClass() {
+    return this.isExpanded ? 'active-menuitem' : '';
   }
 
   public collapse(): void {
@@ -56,8 +57,7 @@ export class HephaestusProfileMenuComponent implements OnInit {
     this.isExpanded = !this.isExpanded;
   }
 
-  public test(event): void
-  {
+  public test(event): void {
     console.log(event);
   }
 

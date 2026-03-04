@@ -3,39 +3,42 @@ import { Injectable } from '@angular/core';
 import { DatabaseActions } from './database.actions';
 import { GlobalInjector } from '../../common/services/global-injector';
 
-export const DATABASE_STATES: any[] = [];
+type NgxsStateClass = new (...args: unknown[]) => unknown;
 
-export const DATABASE_REQUIRED_ACTIONS = [];
+export const DATABASE_STATES: NgxsStateClass[] = [];
+
+export const DATABASE_REQUIRED_ACTIONS: unknown[] = [];
 
 @State({
-    name: 'database',
-    defaults: {},
-    children: DATABASE_STATES
+  name: 'database',
+  defaults: {},
+  children: DATABASE_STATES as never[]
 })
 @Injectable()
 export class DatabaseState {
-    constructor() { }
 
-    @Action(DatabaseActions.Clear)
-    public clear(ctx: StateContext<any>): void {
-        const newState = {};
+  @Action(DatabaseActions.Clear)
+  public clear(ctx: StateContext<Record<string, unknown>>): void {
+    const newState = {};
 
-        for (const stateConfig of Object.keys(GlobalInjector.config.rbkUtils.state.database)) {
-            if (GlobalInjector.config.rbkUtils.state.database[stateConfig].clearFunction != null) {
-                newState[stateConfig] = GlobalInjector.config.rbkUtils.state.database[stateConfig].clearFunction();
-            }
-            if (GlobalInjector.config.rbkUtils.state.database[stateConfig].clearAction != null) {
-                ctx.dispatch(GlobalInjector.config.rbkUtils.state.database[stateConfig].clearAction);
-            }
-        }
-
-        ctx.patchState(newState);
+    const databaseConfig = GlobalInjector.config.rbkUtils.state.database as Record<string, { clearFunction?: () => unknown; clearAction?: unknown }>;
+    for (const stateConfig of Object.keys(databaseConfig)) {
+      const clearFn = databaseConfig[stateConfig].clearFunction;
+      if (clearFn != null) {
+        newState[stateConfig] = clearFn();
+      }
+      if (databaseConfig[stateConfig].clearAction != null) {
+        ctx.dispatch(databaseConfig[stateConfig].clearAction);
+      }
     }
 
-    @Action(DatabaseActions.Restore)
-    public restore(ctx: StateContext<any>): void {
-        ctx.patchState({
-            ...ctx.getState()
-        });
-    }
+    ctx.patchState(newState);
+  }
+
+  @Action(DatabaseActions.Restore)
+  public restore(ctx: StateContext<Record<string, unknown>>): void {
+    ctx.patchState({
+      ...ctx.getState()
+    });
+  }
 }

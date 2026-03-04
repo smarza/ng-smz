@@ -4,9 +4,9 @@ import { SmzDocumentConfig } from '../../models/smz-document-config';
 import { SmzDocumentComponent } from '../../models/smz-document-features';
 
 @Component({
-    selector: 'smz-document-injectable',
-    templateUrl: 'injectable.component.html',
-    standalone: false
+  selector: 'smz-document-injectable',
+  templateUrl: 'injectable.component.html',
+  standalone: false
 })
 
 export class SmzDocumentInjectableComponent {

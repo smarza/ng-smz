@@ -1,5 +1,4 @@
-export class ExcelsUiSelector
-{
+export class ExcelsUiSelector {
 
 
 }

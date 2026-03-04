@@ -1,17 +1,21 @@
-import { Directive, TemplateRef, ViewContainerRef, OnDestroy, NgModule, Input } from '@angular/core';
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
+import { Directive, TemplateRef, ViewContainerRef, OnDestroy, NgModule } from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Subscription } from 'rxjs';
 
 @Directive({
-    selector: '[ngIfLandscape]',
-    standalone: false
+  selector: '[ngIfLandscape]',
+  standalone: false
 })
 export class NgIfLandscapeDirective implements OnDestroy {
   private hasView = false;
   private subscription: Subscription;
 
-  constructor(private templateRef: TemplateRef<any>, private viewContainer: ViewContainerRef, private breakpointObserver: BreakpointObserver) {
-
+  constructor(
+    private templateRef: TemplateRef<unknown>,
+    private viewContainer: ViewContainerRef,
+    private breakpointObserver: BreakpointObserver
+  ) {
     this.subscription = this.breakpointObserver.observe([
       Breakpoints.HandsetLandscape,
       Breakpoints.TabletLandscape,
@@ -20,7 +24,8 @@ export class NgIfLandscapeDirective implements OnDestroy {
       if (result.matches && !this.hasView) {
         this.viewContainer.createEmbeddedView(this.templateRef);
         this.hasView = true;
-      } else if (!result.matches && this.hasView) {
+      }
+      else if (!result.matches && this.hasView) {
         this.viewContainer.clear();
         this.hasView = false;
       }
@@ -28,7 +33,7 @@ export class NgIfLandscapeDirective implements OnDestroy {
 
   }
 
-  ngOnDestroy() {
+  public ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
 }

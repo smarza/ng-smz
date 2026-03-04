@@ -1,27 +1,27 @@
-﻿import { BaseChartBuilder } from '../base-chart-builder';
+import { BaseChartBuilder } from '../base-chart-builder';
 
-export class HistogramDataBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData>
-{
+export class HistogramDataBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData> {
 
-    constructor(private _builder: TFactory, public intervalCount: number)
-    {
+  constructor(private builderRef: TFactory, public intervalCount: number) {
+  }
 
-    }
+  public appendExtraData(converterParam: (x: TData) => unknown): HistogramDataBuilder<TFactory, TData> {
+    void converterParam;
+    return this;
+  }
 
-    public appendExtraData(converter: (x: TData) => any): HistogramDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public setDesiredIntervalFraction(valueParam: number): HistogramDataBuilder<TFactory, TData> {
+    void valueParam;
+    return this;
+  }
 
-    public setDesiredIntervalFraction(value: number): HistogramDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public valuesFrom(valueSelectorParam: (x: TData[]) => number): HistogramDataBuilder<TFactory, TData> {
+    void valueSelectorParam;
+    return this;
+  }
 
-    public valuesFrom(valueSelector: (x: TData[]) => number): HistogramDataBuilder<TFactory, TData> {
-        return this;
-    }
-
-    public get chart(): TFactory {
-        return this._builder;
-    }
+  public get chart(): TFactory {
+    return this.builderRef;
+  }
 
 }

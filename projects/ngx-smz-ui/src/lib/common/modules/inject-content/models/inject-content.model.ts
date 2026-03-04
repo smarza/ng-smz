@@ -1,12 +1,9 @@
-export interface InjectableContentEntity
-{
-    input: string;
-    data: any;
+export interface InjectableContentEntity {
+  input: string;
+  data: unknown;
 }
 
-
-export interface InjectableOutput
-{
-    output: string;
-    callback?: (data: any) => void;
+export interface InjectableOutput {
+  output: string;
+  callback?: (data: unknown) => void;
 }

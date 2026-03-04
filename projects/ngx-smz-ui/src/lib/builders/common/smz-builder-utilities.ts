@@ -2,6 +2,8 @@ import cloneDeep from 'lodash-es/cloneDeep';
 import { inject } from '@angular/core';
 import { SmzEnvironment } from '../../config';
 
+const cloneDeepTyped = cloneDeep as <T>(value: T) => T;
+
 
 /**
  * Interface que define as caches utilizadas nas utilidades do builder.
@@ -51,11 +53,6 @@ export class SmzBuilderUtilities<T> {
   };
 
   /**
-   * Inicializa uma nova instância do SmzBuilderUtilities.
-   */
-  constructor() {}
-
-  /**
    * Executa um bloco condicional dentro do builder, permitindo reverter as alterações
    * feitas se a condição não for atendida.
    * @param condition - A condição a ser avaliada. Se falsa, as alterações serão revertidas.
@@ -72,7 +69,7 @@ export class SmzBuilderUtilities<T> {
 
     // Se a condição não for atendida, criar um backup do estado atual
     if (!condition) {
-      this.cache.if.data = cloneDeep(this.that);
+      this.cache.if.data = cloneDeepTyped(this.that) as T | null;
     }
 
     return this.that as T;
@@ -92,8 +89,9 @@ export class SmzBuilderUtilities<T> {
     this.cache.if.isActive = true;
 
     // Se estiver em ambiente de produção, criar um backup do estado atual
-    if (inject(SmzEnvironment).production) {
-      this.cache.if.data = cloneDeep(this.that);
+    const environment = inject(SmzEnvironment);
+    if (environment.production) {
+      this.cache.if.data = cloneDeepTyped(this.that) as T | null;
     }
 
     return this.that as T;
@@ -113,8 +111,9 @@ export class SmzBuilderUtilities<T> {
     this.cache.if.isActive = true;
 
     // Se não estiver em ambiente de produção, criar um backup do estado atual
-    if (!inject(SmzEnvironment).production) {
-      this.cache.if.data = cloneDeep(this.that);
+    const environment = inject(SmzEnvironment);
+    if (!environment.production) {
+      this.cache.if.data = cloneDeepTyped(this.that) as T | null;
     }
 
     return this.that as T;
@@ -128,8 +127,9 @@ export class SmzBuilderUtilities<T> {
   public get endIf(): T {
     const data = conclude('endif', this.cache.if, this.that);
     // Limpando cache após a finalização do bloco condicional
-    (data as any)['cache'].data = null;
-    (data as any)['cache'].if.isActive = false;
+    const dataWithCache = data as T & { cache: BuilderUtilitiesCaches<T> };
+    dataWithCache.cache.if.data = null;
+    dataWithCache.cache.if.isActive = false;
 
     return data as T;
   }
@@ -140,7 +140,7 @@ export class SmzBuilderUtilities<T> {
    * @param callback - A função de callback a ser executada em cada item.
    * @returns O estado final do builder após a aplicação do callback em todos os itens.
    */
-  public for(items: any[], callback: (builder: T, item: any, index: number) => T): T {
+  public for(items: unknown[], callback: (builder: T, item: unknown, index: number) => T): T {
     let result = this.that;
 
     items.forEach((item, i) => {
@@ -169,7 +169,8 @@ function conclude<T>(methodName: string, cache: Cache<T>, that: T): T {
   if (cache.data != null) {
     // Retorna o estado original, descartando alterações feitas durante o bloco condicional
     return cache.data;
-  } else {
+  }
+  else {
     // Retorna o estado atual, mantendo as alterações feitas
     return that;
   }

@@ -1,6 +1,10 @@
 import { cloneDeep } from 'lodash-es';
 import groupBy from 'lodash-es/groupBy';
 import mapValues from 'lodash-es/mapValues';
+
+const cloneDeepTyped = cloneDeep as <T>(value: T) => T;
+const groupByTyped = groupBy as <T>(collection: T[], iteratee: (item: T) => string) => Record<string, T[]>;
+const mapValuesTyped = mapValues as <T, U>(object: Record<string, T>, callback: (value: T) => U) => Record<string, U>;
 import { TreeNode } from 'primeng/api';
 import { ObjectUtils } from 'primeng/utils';
 import { SimpleEntity, SimpleNamedEntity, SimpleParentEntity } from '../../common/models/simple-named-entity';
@@ -23,10 +27,10 @@ function fixStringDate(originalDate: string): Date {
 
 function fixEpochDate(epochData: number): Date {
   if (epochData > 99999999999) { // timestamp miliseconds
-      return new Date(epochData);
+    return new Date(epochData);
   }
   else { // timestamp seconds
-      return new Date(epochData * 1000);
+    return new Date(epochData * 1000);
   }
 }
 
@@ -34,66 +38,63 @@ export function fixDate(date: FormGroupConfig): Date {
   if (date == null) return null;
 
   if (typeof date === 'string') {
-      return fixStringDate(date);
+    return fixStringDate(date);
   }
   else if (typeof date === 'number') {
-      return fixEpochDate(date);
+    return fixEpochDate(date);
   }
   else {
-      throw new Error('fixDate(): unsuported date format.');
+    throw new Error('fixDate(): unsuported date format.');
   }
 }
 
-export function groupTreeNode(items: any[], endNode: SmzTreeGroupNodeConfig, group: SmzTreeGroupData): SmzTreeNode<unknown>[] {
+export function groupTreeNode(items: unknown[], endNode: SmzTreeGroupNodeConfig, group: SmzTreeGroupData): SmzTreeNode<unknown>[] {
 
   const result: SmzTreeNode<unknown>[] = [];
 
   if (group == null) {
 
-    items.forEach(item => {
+    items.forEach((item: unknown) => {
       const node: SmzTreeNode<unknown> = {
         ...group.nodeOverrides,
         type: group.type,
-        label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty),
-        key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue),
+        label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
+        key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
         data:  item,
         children: [],
       };
 
-      result.push(node as any);
+      result.push(node);
     });
 
     return result;
 
   }
 
-  const grouped = groupBy(items, (i) => {
-    return ObjectUtils.resolveFieldData(i, group.keyPropertyValue);
-  });
+  const grouped = groupByTyped(items, (i: unknown) => ObjectUtils.resolveFieldData(i, group.keyPropertyValue) as string);
 
-  mapValues(grouped, uniques =>
-  {
-      const unique = cloneDeep(uniques[0]);
+  mapValuesTyped(grouped, (uniques: unknown[]) => {
+    const unique = cloneDeepTyped(uniques[0]) as Record<string, unknown>;
 
-      const node: SmzTreeNode<unknown> = {
-          ...group.nodeOverrides,
-          type: group.type,
-          label: ObjectUtils.resolveFieldData(unique, group.labelProperty),
-          key:  ObjectUtils.resolveFieldData(unique, group.keyPropertyValue),
-          data:  ObjectUtils.resolveFieldData(unique, group.keyPropertyData),
-          children: group.group != null ?
-            groupTreeNode(uniques, endNode, group.group) :
-            uniques.map((x => ({
-              ...endNode.nodeOverrides,
-              type: endNode.type,
-              label:  ObjectUtils.resolveFieldData(x, endNode.labelProperty),
-              key: ObjectUtils.resolveFieldData(x, endNode.keyPropertyValue),
-              data: x,
-              children: null
-            }))),
-      };
+    const node: SmzTreeNode<unknown> = {
+      ...group.nodeOverrides,
+      type: group.type,
+      label: ObjectUtils.resolveFieldData(unique, group.labelProperty) as string,
+      key:  ObjectUtils.resolveFieldData(unique, group.keyPropertyValue) as string,
+      data:  ObjectUtils.resolveFieldData(unique, group.keyPropertyData) as unknown,
+      children: group.group != null ?
+        groupTreeNode(uniques, endNode, group.group) :
+        uniques.map((x: unknown) => ({
+          ...endNode.nodeOverrides,
+          type: endNode.type,
+          label:  ObjectUtils.resolveFieldData(x, endNode.labelProperty) as string,
+          key: ObjectUtils.resolveFieldData(x, endNode.keyPropertyValue) as string,
+          data: x,
+          children: null
+        })),
+    };
 
-      result.push(node as any);
+    result.push(node);
   });
 
   // console.log('result', result);
@@ -101,17 +102,17 @@ export function groupTreeNode(items: any[], endNode: SmzTreeGroupNodeConfig, gro
   return result;
 }
 
-export function createTreeFromNestedData<T = any>(data: T[], config: SmzTreeNestedData): SmzTreeNode<SimpleNamedEntity>[] {
+export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTreeNestedData): SmzTreeNode<SimpleNamedEntity>[] {
 
   function createTreeNodes(items: T[], nodeConfig: SmzTreeNestedData): SmzTreeNode<SimpleNamedEntity>[] {
     if (items == null || nodeConfig == null) {
       return [];
     }
 
-    return items.map(item => {
+    return items.map((item: T) => {
 
       if (nodeConfig.children == null) {
-        console.warn(nodeConfig);
+        // console.warn(nodeConfig);
         throw new Error('createTreeFromNestedData(): You cannot provide an children null.');
       }
 
@@ -120,7 +121,7 @@ export function createTreeFromNestedData<T = any>(data: T[], config: SmzTreeNest
       nodeConfig.children.forEach(child => {
 
         if (child.group.makeChildrenAsGroup) {
-          const childKey = ObjectUtils.resolveFieldData(item, child.group.key);
+          const childKey = ObjectUtils.resolveFieldData(item, child.group.key) as string;
 
           const childData = createTreeData(item, child, nodeConfig);
 
@@ -128,27 +129,27 @@ export function createTreeFromNestedData<T = any>(data: T[], config: SmzTreeNest
             ...transformNodeOverride(child.group.nodeOverridesConfig, childData),
             label: child.group.label,
             key: childKey,
-            data: childData,
+            data: childData as SimpleNamedEntity,
             type: child.group.type,
-            children: createTreeNodes(ObjectUtils.resolveFieldData(item, child.key) || [], child),
-          });
+            children: createTreeNodes((ObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child),
+          } as TreeNode<SimpleNamedEntity>);
         }
         else {
-          children.push(...createTreeNodes(ObjectUtils.resolveFieldData(item, child.key) || [], child));
+          children.push(...createTreeNodes((ObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child));
         }
 
       });
 
-      const label = ObjectUtils.resolveFieldData(item, nodeConfig.labelKey);
-      const key = ObjectUtils.resolveFieldData(item, nodeConfig.valueKey);
+      const label = ObjectUtils.resolveFieldData(item, nodeConfig.labelKey) as string;
+      const key = ObjectUtils.resolveFieldData(item, nodeConfig.valueKey) as string;
 
-      const data = createTreeData(item, nodeConfig, nodeConfig);
+      const nodeData = createTreeData(item, nodeConfig, nodeConfig);
 
       return {
-        ...transformNodeOverride(nodeConfig.nodeOverridesConfig, data),
+        ...transformNodeOverride(nodeConfig.nodeOverridesConfig, nodeData),
         label,
         key,
-        data,
+        data: nodeData as SimpleNamedEntity,
         type: nodeConfig.type,
         children,
       };
@@ -162,29 +163,29 @@ export function createTreeFromNestedData<T = any>(data: T[], config: SmzTreeNest
 
 }
 
-function transformNodeOverride(config: SmzTreeOverridesConfig, item: any): Partial<TreeNode<any>> {
+function transformNodeOverride(config: SmzTreeOverridesConfig, item: unknown): Partial<TreeNode<unknown>> {
 
   return {
     selectable: config.conditionalSelection(item),
     ...config.nodeOverrides,
-  }
+  };
 
 }
 
-function createTreeData(item: any, nodeConfig: SmzTreeNestedData, parentConfig: SmzTreeNestedData): any {
+function createTreeData(item: unknown, nodeConfig: SmzTreeNestedData, parentConfig: SmzTreeNestedData): SimpleNamedEntity | Record<string, unknown> {
 
   switch (nodeConfig.dataType) {
-    case 'simpleNamedEntity':
-      return toSimpleNamedEntity(item, nodeConfig.group.key, nodeConfig.group.label);
+  case 'simpleNamedEntity':
+    return toSimpleNamedEntity(item as Record<string, unknown>, nodeConfig.group.key, nodeConfig.group.label);
 
-    case 'same':
-      return item;
+  case 'same':
+    return item as Record<string, unknown>;
 
-    case 'clean':
-      return cloneAndRemoveProperties(item, parentConfig.children.map(x => x.key));
+  case 'clean':
+    return cloneAndRemoveProperties(item as Record<string, unknown>, parentConfig.children.map(x => x.key));
 
-    default:
-      break;
+  default:
+    return item as Record<string, unknown>;
   }
 }
 
@@ -193,20 +194,17 @@ export function groupSimpleParentEntity<TInput extends { parentId: TResponse, da
   const keyPropertyValue = 'parentId';
   const result: SimpleParentEntity<TResponse>[] = [];
 
-  const grouped = groupBy(items, (i) => {
-    return ObjectUtils.resolveFieldData(i, keyPropertyValue);
-  });
+  const grouped = groupByTyped(items, (i: TInput) => ObjectUtils.resolveFieldData(i, keyPropertyValue) as string);
 
-  mapValues(grouped, uniques =>
-  {
-      const unique = cloneDeep(uniques[0]);
+  mapValuesTyped(grouped, (uniques: TInput[]) => {
+    const unique = cloneDeepTyped(uniques[0]) as TInput;
 
-      const item: SimpleParentEntity<TResponse> = {
-          parentId: unique.parentId,
-          data: uniques.map(x => x.data)
-      };
+    const item: SimpleParentEntity<TResponse> = {
+      parentId: unique.parentId,
+      data: uniques.map((x: TInput) => x.data)
+    };
 
-      result.push(item);
+    result.push(item);
   });
 
   // console.log('result', result);
@@ -214,9 +212,9 @@ export function groupSimpleParentEntity<TInput extends { parentId: TResponse, da
   return result;
 }
 
-export function arrayToTreeNodeWithRoot(items: any[], endNode: SmzTreeGroupNodeConfig, rootName: string, overrides: Partial<TreeNode<any>> = {}): SmzTreeNode<unknown>[] {
+export function arrayToTreeNodeWithRoot(items: unknown[], endNode: SmzTreeGroupNodeConfig, rootName: string, overrides: Partial<TreeNode<unknown>> = {}): SmzTreeNode<unknown>[] {
 
-  const rootNode = {
+  const rootNode: { type: string; label: string; key: string; data: null; children: SmzTreeNode<unknown>[] } = {
     ...overrides,
     type: 'root',
     label:  rootName,
@@ -227,38 +225,38 @@ export function arrayToTreeNodeWithRoot(items: any[], endNode: SmzTreeGroupNodeC
 
   const result: SmzTreeNode<unknown>[] = [rootNode];
 
-  items.forEach(item => {
+  items.forEach((item: unknown) => {
     const node: SmzTreeNode<unknown> = {
       ...endNode.nodeOverrides,
       type: endNode.type,
-      label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty),
-      key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue),
+      label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
+      key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
       data:  item,
       children: null,
     };
 
-    rootNode.children.push(node as any);
+    rootNode.children.push(node);
   });
 
   return result;
 }
 
-export function arrayToTreeNode(items: any[], endNode: SmzTreeGroupNodeConfig): SmzTreeNode<unknown>[] {
+export function arrayToTreeNode(items: unknown[], endNode: SmzTreeGroupNodeConfig): SmzTreeNode<unknown>[] {
 
-const result: SmzTreeNode<unknown>[] = [];
+  const result: SmzTreeNode<unknown>[] = [];
 
-items.forEach(item => {
-  const node: SmzTreeNode<unknown> = {
-    ...endNode.nodeOverrides,
-    type: endNode.type,
-    label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty),
-    key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue),
-    data:  item,
-    children: null,
-  };
+  items.forEach((item: unknown) => {
+    const node: SmzTreeNode<unknown> = {
+      ...endNode.nodeOverrides,
+      type: endNode.type,
+      label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
+      key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
+      data:  item,
+      children: null,
+    };
 
-  result.push(node as any);
-});
+    result.push(node);
+  });
 
-return result;
+  return result;
 }

@@ -9,32 +9,32 @@ import { SmzEnvironment } from '../../../config/config';
 
 @Injectable({providedIn: 'root'})
 export class UiNotificationsService extends BaseApiService {
-    private readonly environment = inject(SmzEnvironment);
+  private readonly environment = inject(SmzEnvironment);
 
-    constructor(private http: HttpClient) {
-        super();
-    }
+  constructor(private http: HttpClient) {
+    super();
+  }
 
-    public all(data: NotificationGetRequest): Observable<NotificationData[]> {
-        const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.notifications.url}/all`;
+  public all(data: NotificationGetRequest): Observable<NotificationData[]> {
+    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.notifications.url}/all`;
 
-        return this.http.post<NotificationData[]>(url, data,
-            this.generateDefaultHeaders({...GlobalInjector.config.rbkUtils.notifications.httpBehavior, errorHandlingType: 'none' }))
+    return this.http.post<NotificationData[]>(url, data,
+      this.generateDefaultHeaders({...GlobalInjector.config.rbkUtils.notifications.httpBehavior, errorHandlingType: 'none' }))
             .pipe(fixDates());
-    }
+  }
 
-    public update(data: NotificationUpdateRequest): Observable<void> {
-        const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.notifications.url}/update`;
+  public update(data: NotificationUpdateRequest): Observable<void> {
+    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.notifications.url}/update`;
 
-        return this.http.put<void>(url, data,
-            this.generateDefaultHeaders({...GlobalInjector.config.rbkUtils.notifications.httpBehavior, errorHandlingType: 'toast' }));
-    }
+    return this.http.put<void>(url, data,
+      this.generateDefaultHeaders({...GlobalInjector.config.rbkUtils.notifications.httpBehavior, errorHandlingType: 'toast' }));
+  }
 
-    public delete(data: NotificationDeleteRequest): Observable<void> {
-        const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.notifications.url}/delete`;
+  public delete(data: NotificationDeleteRequest): Observable<void> {
+    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.notifications.url}/delete`;
 
-        return this.http.post<void>(url, data,
-            this.generateDefaultHeaders({...GlobalInjector.config.rbkUtils.notifications.httpBehavior, errorHandlingType: 'toast' }));
-    }
+    return this.http.post<void>(url, data,
+      this.generateDefaultHeaders({...GlobalInjector.config.rbkUtils.notifications.httpBehavior, errorHandlingType: 'toast' }));
+  }
 }
 

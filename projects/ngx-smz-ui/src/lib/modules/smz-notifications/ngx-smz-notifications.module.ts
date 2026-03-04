@@ -22,41 +22,41 @@ import { FilterByPipe } from '../../common/data-pipes/pipes/filter-by';
 import { ShortenPipe } from '../../common/data-pipes/pipes/shorten.pipe';
 
 @NgModule({
-    imports: [
-      CommonModule,
-      FormsModule,
-      BadgeModule,
-      OverlayPanelModule,
-      ButtonModule,
-      NgxSmzTablesModule,
-      InputTextModule,
-      TooltipModule,
-      SelectButtonModule,
-      NgVarModule,
-      ClickStopPropagationModule,
-      NgxSmzDataPipesModule,
-      SharedModule,
-      SmzResponsiveComponent,
-      FilterByPipe,
-      ShortenPipe
-    ],
-    exports: [SmzNotificationsComponent],
-    declarations: [SmzNotificationsComponent, NotificationsListComponent, NotificationItemComponent]
-  })
-  export class SmzNotificationsModule {
-    constructor(service: SmzNotificationsService) {
+  imports: [
+    CommonModule,
+    FormsModule,
+    BadgeModule,
+    OverlayPanelModule,
+    ButtonModule,
+    NgxSmzTablesModule,
+    InputTextModule,
+    TooltipModule,
+    SelectButtonModule,
+    NgVarModule,
+    ClickStopPropagationModule,
+    NgxSmzDataPipesModule,
+    SharedModule,
+    SmzResponsiveComponent,
+    FilterByPipe,
+    ShortenPipe
+  ],
+  exports: [SmzNotificationsComponent],
+  declarations: [SmzNotificationsComponent, NotificationsListComponent, NotificationItemComponent]
+})
+export class SmzNotificationsModule {
+  constructor(service: SmzNotificationsService) {
 
-      const config = GlobalInjector.config;
+    const config = GlobalInjector.config;
 
-      if (config.rbkUtils.notifications?.url != null) {
+    if (config.rbkUtils.notifications?.url != null) {
 
-        if (config.rbkUtils.notifications?.httpBehavior == null) {
-          throw Error('You need to specify the notification httpBehavior on rbk configuration.');
-        }
-
-        service.init();
+      if (config.rbkUtils.notifications?.httpBehavior == null) {
+        throw Error('You need to specify the notification httpBehavior on rbk configuration.');
       }
 
-  }
+      service.init();
+    }
 
   }
+
+}

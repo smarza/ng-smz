@@ -7,29 +7,30 @@ import { GlobalActions } from './global.actions';
 import { AuthenticationStateModel } from './authentication/authentication.state';
 
 export interface GlobalStateModel {
-    application: ApplicationStateModel;
-    authentication: AuthenticationStateModel<any>;
+  application: ApplicationStateModel;
+  authentication: AuthenticationStateModel<unknown>;
 }
 export const getGlobalInitialState = (): GlobalStateModel => ({
-    application: getInitialApplicationState(),
-    authentication: getAuthenticationInitialState(),
+  application: getInitialApplicationState(),
+  authentication: getAuthenticationInitialState(),
 });
 
 @State<GlobalStateModel>({
-    name: 'global',
-    defaults: null,
-    children: [
-        ApplicationState,
-        AuthenticationState,
-    ]
+  name: 'global',
+  defaults: null,
+  children: [
+    ApplicationState,
+    AuthenticationState,
+  ]
 })
 @Injectable()
 export class GlobalState {
-    @Action(GlobalActions.Clear)
-    public clear(ctx: StateContext<GlobalStateModel>, action: GlobalActions.Clear): void {
-        ctx.patchState({
-                ...getGlobalInitialState()
-            }
-        );
+  @Action(GlobalActions.Clear)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- NGXS action handler signature
+  public clear(ctx: StateContext<GlobalStateModel>, _action: GlobalActions.Clear): void {
+    ctx.patchState({
+      ...getGlobalInitialState()
     }
+    );
+  }
 }

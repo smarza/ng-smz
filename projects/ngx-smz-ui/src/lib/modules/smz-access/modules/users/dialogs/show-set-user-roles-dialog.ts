@@ -41,7 +41,7 @@ export function buildShowSetUserRolesDialog(user: UserDetails, success?: () => v
           .dispatch(new UsersActions.ReplaceUserRoles(data))
           .subscribe(() => {
             if (success != null) {
-              success()
+              success();
             }
           }))
         .buttons

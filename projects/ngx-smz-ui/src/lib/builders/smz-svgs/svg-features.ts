@@ -7,66 +7,75 @@ import { SmzSvgFeatureBuilder } from './svg-feature';
 
 export class SmzSvgRootBuilder extends SmzSvgBaseFeatureBuilder<SmzSvgRootBuilder> {
   protected override that = this;
-  constructor(public override _featureBuilder: SmzSvgFeatureBuilder, public override _feature: SmzSvgRoot, public override _svgBuilder: SmzSvgBuilder) {
-    super(_featureBuilder, _feature, _svgBuilder);
+  constructor(
+    public override featureBuilderRef: SmzSvgFeatureBuilder,
+    public override featureRef: SmzSvgRoot,
+    public override svgBuilderRef: SmzSvgBuilder
+  ) {
+    super(featureBuilderRef, featureRef, svgBuilderRef);
   }
 
-  public overrideContainerStyles(styleClass: string): SmzSvgRootBuilder {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- reserved for override
+  public overrideContainerStyles(_styleClass: string): SmzSvgRootBuilder {
     // this.feature.root.container.styles = styleClass;
     return this.that;
   }
 
   public override get feature(): SmzSvgFeatureBuilder {
-    return this._featureBuilder;
+    return this.featureBuilderRef;
   }
 
 }
 
 export class SmzSvgPinBuilder extends SmzSvgBaseFeatureBuilder<SmzSvgPinBuilder> {
   protected override that = this;
-  constructor(public override _featureBuilder: SmzSvgFeatureBuilder, public override _feature: SmzSvgPin, public override _svgBuilder: SmzSvgBuilder) {
-    super(_featureBuilder, _feature, _svgBuilder);
+  constructor(
+    public override featureBuilderRef: SmzSvgFeatureBuilder,
+    public override featureRef: SmzSvgPin,
+    public override svgBuilderRef: SmzSvgBuilder
+  ) {
+    super(featureBuilderRef, featureRef, svgBuilderRef);
   }
 
   public setPosition(x: number, y: number): SmzSvgPinBuilder {
 
-    if (this._svgBuilder._state.worldCoordinates.enabled) {
-      throw new Error(`You need to call 'setCoordinates' to register the position while using world coordinates`);
+    if (this.svgBuilderRef.svgState.worldCoordinates.enabled) {
+      throw new Error('You need to call \'setCoordinates\' to register the position while using world coordinates');
     }
 
-    this._feature.position.x = x;
-    this._feature.position.y = y;
+    this.featureRef.position.x = x;
+    this.featureRef.position.y = y;
     return this.that;
   }
 
   public setCoordinates(latitude: number, longitude: number): SmzSvgPinBuilder {
 
-    if (!this._svgBuilder._state.worldCoordinates.enabled) {
-      throw new Error(`You need to enable world coordinates to call 'setCoordinates'`);
+    if (!this.svgBuilderRef.svgState.worldCoordinates.enabled) {
+      throw new Error('You need to enable world coordinates to call \'setCoordinates\'');
     }
 
-    this._feature.position.x = longitude;
-    this._feature.position.y = latitude;
+    this.featureRef.position.x = longitude;
+    this.featureRef.position.y = latitude;
     return this.that;
   }
 
   public setDynamicBuild(callback: (rootContainer: Container, feature: SmzSvgBaseFeature) => Element): SmzSvgPinBuilder {
-    this._feature.dynamicBuild.callback = callback;
+    this.featureRef.dynamicBuild.callback = callback;
     return this.that;
   }
 
   public setAnchor(anchor: SmzSvgAnchorTypes): SmzSvgPinBuilder {
 
-    if (this._svgBuilder._state.worldCoordinates.enabled && anchor !== 'world') {
-      throw new Error(`You cannot set anchor diferent of 'world' while using world coordinates`);
+    if (this.svgBuilderRef.svgState.worldCoordinates.enabled && anchor !== 'world') {
+      throw new Error('You cannot set anchor diferent of \'world\' while using world coordinates');
     }
 
-    this._feature.anchor = anchor;
+    this.featureRef.anchor = anchor;
     return this.that;
   }
 
   public override setColor(color: string): SmzSvgPinBuilder {
-    this._feature.color = color;
+    this.featureRef.color = color;
     return this.that;
   }
 

@@ -2,14 +2,15 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { getFirstElements } from '../../utils/utils';
 
 @Pipe({
-    name: 'smzInitial',
-    standalone: false
+  name: 'smzInitial',
+  standalone: false
 })
 export class SmzInitialPipe implements PipeTransform {
-  transform(input: any[], num: number): any[];
-  transform(input: any): any;
 
-  transform(input: any, num: number = 0): any[] {
-    return getFirstElements(input, num);
+  public transform(input: unknown[], num: number): unknown[];
+  public transform(input: unknown): unknown;
+
+  public transform(input: unknown, num: number = 0): unknown[] {
+    return getFirstElements(input, num) as unknown[];
   }
 }

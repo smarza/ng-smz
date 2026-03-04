@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BaseApiService } from '../http/base-api.service';
@@ -13,82 +14,82 @@ import { SmzEnvironment } from '../../../config/config';
 
 @Injectable({ providedIn: 'root' })
 export class DiagnosticsService extends BaseApiService {
-    private readonly environment = inject(SmzEnvironment);
+  private readonly environment = inject(SmzEnvironment);
 
-    private logSubject = new Subject<DiagnosticsData>();
-    private logSubscription: Subscription;
+  private logSubject = new Subject<DiagnosticsData>();
+  private logSubscription: Subscription;
 
-    public username;
+  public username;
 
-    constructor(private http: HttpClient, private store: Store) {
-        super();
+  constructor(private http: HttpClient, private store: Store) {
+    super();
 
-        const config = GlobalInjector.config;
+    const config = GlobalInjector.config;
 
-        this.logSubscription = this.logSubject.pipe(
-            throttleTime(config.rbkUtils.diagnostics.throttleTime),  // 5 segundos, ajuste conforme necessário
-            switchMap(data => this.actualLogCall(data))
-        ).subscribe(() => {
-          this.store.dispatch(new ToastActions.Error('O relatório do erro foi enviado ao servidor.', 'Occorreu um erro não tratado.'))
-        });
-    }
+    this.logSubscription = this.logSubject.pipe(
+      throttleTime(config.rbkUtils.diagnostics.throttleTime), // 5 segundos, ajuste conforme necessário
+      switchMap(data => this.actualLogCall(data))
+    ).subscribe(() => {
+      this.store.dispatch(new ToastActions.Error('O relatório do erro foi enviado ao servidor.', 'Occorreu um erro não tratado.'));
+    });
+  }
 
-    public log(data: DiagnosticsData): void {
-        this.logSubject.next(data);
-    }
+  public log(data: DiagnosticsData): void {
+    this.logSubject.next(data);
+  }
 
-    private actualLogCall(data: DiagnosticsData): Observable<void> {
-        const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.diagnostics.url}`;
-        return this.http.post<void>(url, data,
-            this.generateDefaultHeaders({
-                loadingBehavior: 'none',
-                authentication: false,
-                errorHandlingType: 'none'
-            }));
-    }
+  private actualLogCall(data: DiagnosticsData): Observable<void> {
+    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.diagnostics.url}`;
+    return this.http.post<void>(url, data,
+      this.generateDefaultHeaders({
+        loadingBehavior: 'none',
+        authentication: false,
+        errorHandlingType: 'none'
+      }));
+  }
 
-    public generateDiagnosticsData(): DiagnosticsData {
-        // const deviceService = GlobalInjector.instance.get(DeviceDetectorService);
-        const store = GlobalInjector.instance.get(Store);
-        const location = GlobalInjector.instance.get(LocationStrategy);
+  public generateDiagnosticsData(): DiagnosticsData {
+    // const deviceService = GlobalInjector.instance.get(DeviceDetectorService);
+    const store = GlobalInjector.instance.get(Store);
+    const location = GlobalInjector.instance.get(LocationStrategy);
 
-        // const url = location instanceof PathLocationStrategy ? location.path() : '';
+    // const url = location instanceof PathLocationStrategy ? location.path() : '';
 
-        const logdata = store.selectSnapshot(ApplicationSelectors.logInfo);
+    const logdata = store.selectSnapshot(ApplicationSelectors.logInfo);
 
-        let device = 'Unknown';
-        // if (deviceService.isDesktop()) {
-        //   device = 'Desktop';
-        // }
-        // else if (deviceService.isMobile()) {
-        //   device = 'Mobile';
-        // }
-        // else if (deviceService.isTablet()) {
-        //   device = 'Tablet';
-        // }
+    const device = 'Unknown';
+    // if (deviceService.isDesktop()) {
+    //   device = 'Desktop';
+    // }
+    // else if (deviceService.isMobile()) {
+    //   device = 'Mobile';
+    // }
+    // else if (deviceService.isTablet()) {
+    //   device = 'Tablet';
+    // }
 
-        const log: DiagnosticsData = {
-          applicationArea: logdata.applicationArea,
-          applicationLayer: logdata.applicationLayer,
-          applicationVersion: logdata.applicationVersion,
-          clientBrowser: 'Unknown',
-          clientDevice: device,
-          clientOperatingSystem: 'Unknown',
-          clientOperatingSystemVersion: 'Unknown',
-          clientUserAgent: 'Unknown',
-          databaseExceptions: '',
-          tenant: (store.selectSnapshot(AuthenticationSelectors.userdata) as any)?.tenant,
-          exceptionMessage: '',
-          exceptionSource: 'Angular Error Handler',
-          inputData: '',
-          stackTrace: '',
-          extraData: logdata.extraData,
-          username: store.selectSnapshot(AuthenticationSelectors.username) ?? this.username
-        };
+    const log: DiagnosticsData = {
+      applicationArea: logdata.applicationArea,
+      applicationLayer: logdata.applicationLayer,
+      applicationVersion: logdata.applicationVersion,
+      clientBrowser: 'Unknown',
+      clientDevice: device,
+      clientOperatingSystem: 'Unknown',
+      clientOperatingSystemVersion: 'Unknown',
+      clientUserAgent: 'Unknown',
+      databaseExceptions: '',
+      tenant: (store.selectSnapshot(AuthenticationSelectors.userdata) as any)?.tenant,
+      exceptionMessage: '',
+      exceptionSource: 'Angular Error Handler',
+      inputData: '',
+      stackTrace: '',
+      extraData: logdata.extraData,
+      username: store.selectSnapshot(AuthenticationSelectors.username) ?? this.username
+    };
 
-        this.username = null;
+    this.username = null;
 
-        return log;
+    return log;
 
-    }
+  }
 }

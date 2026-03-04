@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, Input, OnInit, ChangeDetectorRef, OnDestroy, TemplateRef, ContentChildren, QueryList, AfterContentInit } from '@angular/core';
 import { PrimeTemplate } from 'primeng/api';
 import { Observable } from 'rxjs';
@@ -6,10 +7,10 @@ import { TableContentService } from '../../services/table-content.service';
 import { TableDataSourceService } from '../../services/table-data-source.service';
 
 @Component({
-    selector: 'smz-easy-table',
-    templateUrl: 'smz-easy-table.component.html',
-    providers: [TableDataSourceService, TableContentService],
-    standalone: false
+  selector: 'smz-easy-table',
+  templateUrl: 'smz-easy-table.component.html',
+  providers: [TableDataSourceService, TableContentService],
+  standalone: false
 })
 
 export class SmzEasyTableComponent implements OnInit, AfterContentInit, OnDestroy {

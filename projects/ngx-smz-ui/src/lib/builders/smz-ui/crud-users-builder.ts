@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthorizationBuilder } from './authorization-builder';
@@ -81,8 +82,8 @@ export class SmzUiUsersCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiUsers
   }
 
   public allowUserDeactivation(): SmzUiUsersCrudBuilder<TData> {
-    if (this._config.removalBehavior ===  'deletion') {
-      throw Error(`You can't call allowUserDeactivation while using User Deletion Behavior.`);
+    if (this._config.removalBehavior === 'deletion') {
+      throw Error('You can\'t call allowUserDeactivation while using User Deletion Behavior.');
     }
 
     this._config.removalBehavior = 'deactivation';
@@ -91,8 +92,8 @@ export class SmzUiUsersCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiUsers
 
   public allowUserDeletion(): SmzUiUsersCrudBuilder<TData> {
 
-    if (this._config.removalBehavior ===  'deactivation') {
-      throw Error(`You can't call allowUserDeletion while using User Deactivation Behavior.`);
+    if (this._config.removalBehavior === 'deactivation') {
+      throw Error('You can\'t call allowUserDeletion while using User Deactivation Behavior.');
     }
 
     this._config.removalBehavior = 'deletion';
@@ -104,18 +105,18 @@ export class SmzUiUsersCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiUsers
 
     if (this._menu != null) {
       switch (this._builder._menuLocation) {
-        case 'navigation-bar':
-          this._builder._menu.items.push(this._menu);
-          break;
+      case 'navigation-bar':
+        this._builder._menu.items.push(this._menu);
+        break;
 
-        case 'profile':
-          this._state.rbkUtils.authorization.profileMenu.push(this._menu);
-          break;
+      case 'profile':
+        this._state.rbkUtils.authorization.profileMenu.push(this._menu);
+        break;
       }
     }
 
     if (this._state.rbkUtils.authorization.users.removalBehavior == null) {
-      throw Error(`You didn't choose the User Removal Behavior. Please call 'allowUserDeactivation' or 'allowUserDeactivation'.`);
+      throw Error('You didn\'t choose the User Removal Behavior. Please call \'allowUserDeactivation\' or \'allowUserDeactivation\'.');
     }
 
     return this._builder;

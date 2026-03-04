@@ -1,9 +1,10 @@
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
 import { Directive, HostBinding, OnInit, ViewChild } from '@angular/core';
 import { Tooltip } from 'primeng/tooltip';
 
 @Directive({
-    selector: '[appTooltipTouchSupport]',
-    standalone: false
+  selector: '[appTooltipTouchSupport]',
+  standalone: false
 })
 export class TooltipTouchSupportDirective implements OnInit {
   @HostBinding('tabindex') public tabindex = '0';

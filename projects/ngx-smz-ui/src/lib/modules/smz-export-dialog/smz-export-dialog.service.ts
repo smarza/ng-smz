@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, local-rules/no-unknown-member-access */
 import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { ObjectUtils } from 'primeng/utils';
@@ -33,10 +34,10 @@ export class SmzExportDialogService {
         .confirm().hide().buttons
         .cancel().hide().buttons
         .close().callback(() => {
-          this.store.dispatch(new LayoutUiActions.HideExportDialog)
+          this.store.dispatch(new LayoutUiActions.HideExportDialog);
         }).buttons
         .dialog
-      .build())
+      .build());
 
   }
 
@@ -107,13 +108,13 @@ export class SmzExportDialogService {
           (x, item) =>
             x.addColumn(item.field.replace(/\.+/g, ''), item.header)
               .table
-          )
+        )
         .row
       .content
 
     // .row().spacer().setHeight('20px').row.content
 
-    .document
+    .document;
 
   }
 

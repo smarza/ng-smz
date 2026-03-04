@@ -55,8 +55,7 @@ export const routerModuleForChildUsersModule = RouterModule.forChild(routes);
   ],
   exports: []
 })
-export class UsersModule
-{
+export class UsersModule {
   constructor() {
 
     if (GlobalInjector.config.rbkUtils.authorization.users?.httpBehavior?.authentication) routes[0].canActivate.push(RbkAuthGuard);

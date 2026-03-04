@@ -36,54 +36,49 @@ import { MessageFromObservableContentComponent } from './features/message-from-o
 // export const ngxsModuleForFeatureDialogsState = NgxsModule.forFeature([DialogsState]);
 
 @NgModule({
-    declarations: [
-        DialogContentManagerComponent,
-        MessageContentComponent,
-        MessageFromObservableContentComponent,
-        HtmlContentComponent,
-        TableContentComponent,
-        DialogFooterComponent,
-        GuideFooterComponent,
-        ConfirmOnEnterDirective,
-        DocumentContentComponent,
-        MarkdownContentComponent
-    ],
-    imports: [
-        CommonModule,
-        ReactiveFormsModule,
-        DialogModule,
-        // ngxsModuleForFeatureDialogsState,
-        OverlayPanelModule,
-        TableModule,
-        ButtonModule,
-        MessageModule,
-        ProgressSpinnerModule,
-        NgxSmzFormsModule,
-        InjectContentAppModule,
-        NgGroupByPipeModule,
-        DynamicDialogModule,
-        ToolbarModule,
-        SmzTemplatesPipeModule,
-        TooltipModule,
-        ProgressBarModule,
-        SafeContentPipeModule,
-        NgxSmzTablesModule,
-        NgxSmzDocumentsModule,
-        AutoFocusModule,
-    ],
-    providers: [SmzDynamicDialogConfig, DynamicDialogConfig, DynamicDialogRef, ContextMenuService]
+  declarations: [
+    DialogContentManagerComponent,
+    MessageContentComponent,
+    MessageFromObservableContentComponent,
+    HtmlContentComponent,
+    TableContentComponent,
+    DialogFooterComponent,
+    GuideFooterComponent,
+    ConfirmOnEnterDirective,
+    DocumentContentComponent,
+    MarkdownContentComponent
+  ],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    DialogModule,
+    // ngxsModuleForFeatureDialogsState,
+    OverlayPanelModule,
+    TableModule,
+    ButtonModule,
+    MessageModule,
+    ProgressSpinnerModule,
+    NgxSmzFormsModule,
+    InjectContentAppModule,
+    NgGroupByPipeModule,
+    DynamicDialogModule,
+    ToolbarModule,
+    SmzTemplatesPipeModule,
+    TooltipModule,
+    ProgressBarModule,
+    SafeContentPipeModule,
+    NgxSmzTablesModule,
+    NgxSmzDocumentsModule,
+    AutoFocusModule,
+  ],
+  providers: [SmzDynamicDialogConfig, DynamicDialogConfig, DynamicDialogRef, ContextMenuService]
 })
 
-export class NgxSmzDialogsModule
-{
-    constructor() {
-    }
-
-    public static forRoot(): ModuleWithProviders<NgxSmzDialogsModule>
-    {
-        return {
-            ngModule: NgxSmzDialogsModule,
-            providers: []
-        };
-    }
+export class NgxSmzDialogsModule {
+  public static forRoot(): ModuleWithProviders<NgxSmzDialogsModule> {
+    return {
+      ngModule: NgxSmzDialogsModule,
+      providers: []
+    };
+  }
 }

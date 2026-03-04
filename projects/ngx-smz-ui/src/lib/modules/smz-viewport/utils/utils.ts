@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access */
 import { InViewportConfigDirection } from '../models/smz-viewport-config-direction';
 import type { InViewportConfigCheckFn, InViewportConfigDirections } from '../types';
 

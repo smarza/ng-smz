@@ -2,23 +2,23 @@ import { Observable } from 'rxjs';
 import { Store } from '@ngxs/store';
 import { GlobalInjector } from '../../common/services/global-injector';
 import { SmzTimelineBuilder } from './state-builder';
+/* eslint-disable @typescript-eslint/no-unsafe-call -- store.selectSnapshot(validationSelectors) */
 import { SmzCardsSource } from '../../modules/smz-cards/models/smz-cards-state';
-import { AuthenticationSelectors } from '../../state/global/authentication/authentication.selectors';
 
 export class SmzTimelineSourcesBuilder<TItem> {
-  constructor(private _builder: SmzTimelineBuilder<TItem>) {
-    if (this._builder._state.items$ != null) {
-      throw Error(`You can't call sources() after setSource().`);
+  constructor(private builderRef: SmzTimelineBuilder<TItem>) {
+    if (this.builderRef.timelineState.items$ !== null && this.builderRef.timelineState.items$ !== undefined) {
+      throw Error('You can\'t call sources() after setSource().');
     }
   }
 
   public addSource(items$: Observable<TItem[]>, label: string): SmzTimelineSourceBuilder<TItem> {
-    return new SmzTimelineSourceBuilder<TItem>(this._builder, this, items$, label);
+    return new SmzTimelineSourceBuilder<TItem>(this.builderRef, this, items$, label);
   }
 
-  public get timeline(): SmzTimelineBuilder<any> {
+  public get timeline(): SmzTimelineBuilder<TItem> {
 
-    return this._builder;
+    return this.builderRef;
   }
 }
 
@@ -27,16 +27,21 @@ export class SmzTimelineSourceBuilder<TItem> {
   private allowed: string[] = [];
   private restricted: string[] = [];
 
-  constructor(protected _cardsBuilder: SmzTimelineBuilder<TItem>, protected _sourcesBuilder: SmzTimelineSourcesBuilder<TItem>, items$: Observable<TItem[]>, label: string) {
+  constructor(
+    protected cardsBuilderRef: SmzTimelineBuilder<TItem>,
+    protected sourcesBuilderRef: SmzTimelineSourcesBuilder<TItem>,
+    items$: Observable<TItem[]>,
+    label: string
+  ) {
     this.sourceData = {
       items$,
-      isDefault: this._cardsBuilder._state.sources.length === 0,
+      isDefault: this.cardsBuilderRef.timelineState.sources.length === 0,
       label: label,
     };
   }
 
   public setAsDefault(): SmzTimelineSourceBuilder<TItem> {
-    this._cardsBuilder._state.sources.forEach(x => x.isDefault = false);
+    this.cardsBuilderRef.timelineState.sources.forEach(x => x.isDefault = false);
     this.sourceData.isDefault = true;
     return this;
   }
@@ -54,7 +59,7 @@ export class SmzTimelineSourceBuilder<TItem> {
   public get source(): SmzTimelineSourcesBuilder<TItem> {
 
     if (this.allowed.length === 0 && this.restricted.length === 0) {
-      this._cardsBuilder._state.sources.push(this.sourceData);
+      this.cardsBuilderRef.timelineState.sources.push(this.sourceData);
     }
     else {
       const store: Store = GlobalInjector.instance.get(Store);
@@ -65,17 +70,19 @@ export class SmzTimelineSourceBuilder<TItem> {
 
       if (!isBlocked && isAllow) {
 
-        if (this._cardsBuilder._state.isDebug) {
+        if (this.cardsBuilderRef.timelineState.isDebug) {
+          /* eslint-disable no-console -- debug only */
           console.log('User has access');
           console.log('allowed: ', this.allowed);
           console.log('restricted', this.restricted);
         }
 
-        this._cardsBuilder._state.sources.push(this.sourceData);
+        this.cardsBuilderRef.timelineState.sources.push(this.sourceData);
       }
       else {
 
-        if (this._cardsBuilder._state.isDebug) {
+        if (this.cardsBuilderRef.timelineState.isDebug) {
+          /* eslint-disable no-console -- debug only */
           console.log('User doesn\'t have access');
           console.log('allowed: ', this.allowed);
           console.log('restricted', this.restricted);
@@ -84,7 +91,7 @@ export class SmzTimelineSourceBuilder<TItem> {
       }
     }
 
-    return this._sourcesBuilder;
+    return this.sourcesBuilderRef;
   }
 
 }

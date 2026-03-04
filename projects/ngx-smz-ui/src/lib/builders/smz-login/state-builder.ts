@@ -7,7 +7,7 @@ import { GlobalInjector } from '../../common/services/global-injector';
 import { SmzGenericMenuBuilder } from '../smz-menu/generic-menu-builder';
 
 export class SmzLoginBuilder<TResponse, TPayload> {
-  public _state: SmzLoginState<TResponse, TPayload> = {
+  public loginState: SmzLoginState<TResponse, TPayload> = {
     isDebug: false,
     message: null,
     loginButtonLabel: 'ENTRAR',
@@ -50,8 +50,10 @@ export class SmzLoginBuilder<TResponse, TPayload> {
     },
     isFormVisible: true,
     callbacks: {
-      payload: (response: TResponse) => (null),
-      submit: (response: TResponse) => { }
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- default no-op signature
+      payload: (_response: TResponse) => (null),
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars -- default no-op signature
+      submit: (_response: TResponse) => { }
     },
     isAuthenticatedSelector: AuthenticationSelectors.isAuthenticated,
     actions: {
@@ -70,104 +72,105 @@ export class SmzLoginBuilder<TResponse, TPayload> {
   }
 
   public setMessage(message: string): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.message = message;
+    this.loginState.message = message;
     return this;
   }
 
   public setLoginButtonLabel(label: string): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.loginButtonLabel = label;
+    this.loginState.loginButtonLabel = label;
     return this;
   }
 
   public setExtraInfo(extraInfo: string): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.extraInfo = extraInfo;
+    this.loginState.extraInfo = extraInfo;
     return this;
   }
 
   public setPayloadCallback(callback: (response: TResponse) => TPayload): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.callbacks.payload = callback;
+    this.loginState.callbacks.payload = callback;
     return this;
   }
 
   public setSubmitCallback(callback: (response: TResponse) => void): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.callbacks.submit = callback;
+    this.loginState.callbacks.submit = callback;
     return this;
   }
 
   public setLogoType(type: 'horizontal' | 'vertical' | 'icon' | 'typo'): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.logo.type = type;
+    this.loginState.logo.type = type;
     return this;
   }
 
   public useCustomLogo(imagePath: string): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.logo.customPath = imagePath;
+    this.loginState.logo.customPath = imagePath;
     return this;
   }
 
   public addButtons(): SmzGenericMenuBuilder<SmzLoginBuilder<TResponse, TPayload>> {
-    return new SmzGenericMenuBuilder(this, this._state.customButtons);
+    return new SmzGenericMenuBuilder(this, this.loginState.customButtons);
   }
 
   public setLogoSize(sizes: 'small' | 'medium' | 'large' | 'hero'): SmzLoginBuilder<TResponse, TPayload> {
     switch (sizes) {
-      case 'small':
-        this._state.logo.styleClass = 'w-1/4';
-        break;
-      case 'medium':
-        this._state.logo.styleClass = 'w-2/5 ';
-        break;
-      case 'large':
-        this._state.logo.styleClass = 'w-3/5 ';
-        break;
-      case 'hero':
-        this._state.logo.styleClass = 'w-full';
-        break;
+    case 'small':
+      this.loginState.logo.styleClass = 'w-1/4';
+      break;
+    case 'medium':
+      this.loginState.logo.styleClass = 'w-2/5 ';
+      break;
+    case 'large':
+      this.loginState.logo.styleClass = 'w-3/5 ';
+      break;
+    case 'hero':
+      this.loginState.logo.styleClass = 'w-full';
+      break;
     }
     return this;
   }
 
   public debugMode(): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.isDebug = true;
+    this.loginState.isDebug = true;
     return this;
   }
 
   public setForm(form: SmzForm<TResponse>): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.form = form;
+    this.loginState.form = form;
     return this;
   }
 
-  public setLogoutAction(action: any, redirection: string = GlobalInjector.config.rbkUtils.authentication.login.route): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.actions.logout = action;
-    this._state.logoutRedirection = redirection;
+  public setLogoutAction(action: unknown, redirection: string = GlobalInjector.config.rbkUtils.authentication.login.route): SmzLoginBuilder<TResponse, TPayload> {
+    this.loginState.actions.logout = action;
+    this.loginState.logoutRedirection = redirection;
     return this;
   }
 
-  public setLoginAction(action: any): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.actions.login = action;
+  public setLoginAction(action: unknown): SmzLoginBuilder<TResponse, TPayload> {
+    this.loginState.actions.login = action;
     return this;
   }
 
   public disableLoginActionCall(): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.actions.login = null;
+    this.loginState.actions.login = null;
     return this;
   }
 
   public setBackground(styleClass: string): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.styleClass.background = styleClass;
+    this.loginState.styleClass.background = styleClass;
     return this;
   }
 
   public setCard(styleClass: string): SmzLoginBuilder<TResponse, TPayload> {
-    this._state.styleClass.card = styleClass;
+    this.loginState.styleClass.card = styleClass;
     return this;
   }
 
   public build(): SmzLoginState<TResponse, TPayload> {
 
-    if (this._state.isDebug) {
-      console.log(this._state);
+    if (this.loginState.isDebug) {
+      // eslint-disable-next-line no-console -- debug only
+      console.log(this.loginState);
     }
 
-    return this._state;
+    return this.loginState;
   }
 }

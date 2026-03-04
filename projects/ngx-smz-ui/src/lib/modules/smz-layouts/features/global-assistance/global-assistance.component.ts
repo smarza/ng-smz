@@ -14,11 +14,11 @@ import { ToastActions } from '../../../../state/global/application/application.a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'smz-ui-global-assistance',
-    templateUrl: './global-assistance.component.html',
-    styleUrls: ['./global-assistance.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-global-assistance',
+  templateUrl: './global-assistance.component.html',
+  styleUrls: ['./global-assistance.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class GlobalAssistanceComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
@@ -91,28 +91,28 @@ export class GlobalAssistanceComponent implements OnInit {
 
   public onShowToast(toast: SmzToast): void {
     switch (toast) {
-      case SmzToast.CUSTOM:
-        this.store.dispatch(new ToastActions.Custom({ }));
-        break;
+    case SmzToast.CUSTOM:
+      this.store.dispatch(new ToastActions.Custom({ }));
+      break;
 
-      case SmzToast.ERROR:
-        this.store.dispatch(new ToastActions.Error('Error Message', 'Error'));
-        break;
+    case SmzToast.ERROR:
+      this.store.dispatch(new ToastActions.Error('Error Message', 'Error'));
+      break;
 
-      case SmzToast.INFO:
-        this.store.dispatch(new ToastActions.Info('Info Message', 'Info'));
-        break;
+    case SmzToast.INFO:
+      this.store.dispatch(new ToastActions.Info('Info Message', 'Info'));
+      break;
 
-      case SmzToast.SUCCESS:
-        this.store.dispatch(new ToastActions.Success('Success Message', 'Success'));
-        break;
+    case SmzToast.SUCCESS:
+      this.store.dispatch(new ToastActions.Success('Success Message', 'Success'));
+      break;
 
-      case SmzToast.WARNING:
-        this.store.dispatch(new ToastActions.Warning('Warning Message', 'Warning'));
-        break;
+    case SmzToast.WARNING:
+      this.store.dispatch(new ToastActions.Warning('Warning Message', 'Warning'));
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
   }
 

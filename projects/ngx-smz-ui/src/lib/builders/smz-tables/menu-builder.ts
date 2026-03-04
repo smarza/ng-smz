@@ -5,98 +5,98 @@ import { SmzTableBuilder } from './state-builder';
 
 export class SmzMenuTableBuilder<TData, TMappedData> extends SmzBuilderUtilities<SmzMenuTableBuilder<TData, TMappedData>> {
   protected override that = this;
-  constructor(private _tableBuilder: SmzTableBuilder<TData>) {
+  constructor(private tableBuilderRef: SmzTableBuilder<TData>) {
     super();
   }
 
   public item(label: string = null, icon: string = null, tooltip: string = null): SmzMenuItemTableBuilder<SmzMenuTableBuilder<TData, TMappedData>, TData, TMappedData> {
-    this._tableBuilder._state.actions.menu.isVisible = true;
+    this.tableBuilderRef.tableState.actions.menu.isVisible = true;
     const item: SmzMenuItem = { label, icon, tooltip, transforms: [], visible: true, disabled: false };
-    this._tableBuilder._state.actions.menu.items.push(item);
+    this.tableBuilderRef.tableState.actions.menu.items.push(item);
     return new SmzMenuItemTableBuilder<SmzMenuTableBuilder<TData, TMappedData>, TData, TMappedData>(this, null, item);
   }
 
   public separator(): SmzMenuTableBuilder<TData, TMappedData> {
-    this._tableBuilder._state.actions.menu.items.push({ separator: true });
+    this.tableBuilderRef.tableState.actions.menu.items.push({ separator: true });
     return this;
   }
 
   public useInline(minWidth: string = 'auto'): SmzMenuTableBuilder<TData, TMappedData> {
-    this._tableBuilder._state.actions.menu.behavior = 'inline';
-    this._tableBuilder._state.actions.menu.minWidth = minWidth;
+    this.tableBuilderRef.tableState.actions.menu.behavior = 'inline';
+    this.tableBuilderRef.tableState.actions.menu.minWidth = minWidth;
     return this;
   }
 
   public get table(): SmzTableBuilder<TData> {
-    return this._tableBuilder;
+    return this.tableBuilderRef;
   }
 
 }
 
 export class SmzMenuItemTableBuilder<TBuilder, TData, TMappedData = TData> extends SmzBuilderUtilities<SmzMenuItemTableBuilder<TBuilder, TData, TMappedData>> {
   protected override that = this;
-  constructor(private _builder: TBuilder, private _parent: SmzMenuItemTableBuilder<TBuilder, TData, TMappedData>, private _item: SmzMenuItem) {
+  constructor(private builderRef: TBuilder, private parentRef: SmzMenuItemTableBuilder<TBuilder, TData, TMappedData>, private itemRef: SmzMenuItem) {
     super();
   }
 
   public addChild(label: string, icon: string = null): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    if (this._item.items == null) {
-      this._item.items = [];
+    if (this.itemRef.items === null || this.itemRef.items === undefined) {
+      this.itemRef.items = [];
     }
     const item: SmzMenuItem = { label, icon, transforms: [] };
-    this._item.items.push(item);
+    this.itemRef.items.push(item);
 
-    return new SmzMenuItemTableBuilder(this._builder, this, item);
+    return new SmzMenuItemTableBuilder(this.builderRef, this, item);
   }
 
   public setCallback(callback: (item: TMappedData) => void): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.command = callback;
+    this.itemRef.command = callback;
     return this.that;
   }
 
   public setRedirect(paths: string[]): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.routerLink = paths;
+    this.itemRef.routerLink = paths;
     return this.that;
   }
 
   public setVisibilityRule(callback: (item: TMappedData) => boolean): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    if (this._item.conditional != null) {
+    if (this.itemRef.conditional !== null && this.itemRef.conditional !== undefined) {
       throw Error('You can\'t call \'setVisibilityRule\' in conjunction with setActivationRule');
     }
-    this._item.conditional = { condition: callback, property: 'visible' };
+    this.itemRef.conditional = { condition: callback, property: 'visible' };
     return this.that;
   }
 
   public setActivationRule(callback: (item: TMappedData) => boolean): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    if (this._item.conditional != null) {
+    if (this.itemRef.conditional !== null && this.itemRef.conditional !== undefined) {
       throw Error('You can\'t call \'setActivationRule\' in conjunction with setVisibilityRule');
     }
-    this._item.conditional = { condition: callback, property: 'disabled' };
+    this.itemRef.conditional = { condition: callback, property: 'disabled' };
     return this.that;
   }
 
   public hide(): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.visible = false;
+    this.itemRef.visible = false;
     return this.that;
   }
 
   public disable(): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.disabled = true;
+    this.itemRef.disabled = true;
     return this.that;
   }
 
   public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.transforms.push(callback);
+    this.itemRef.transforms.push(callback);
     return this.that;
   }
 
   public setDataMapping(callback: (item: TData) => TMappedData): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.dataMap = callback;
+    this.itemRef.dataMap = callback;
     return this.that;
   }
 
   public askForConfirmation(title: string, message: string): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: false
@@ -105,7 +105,7 @@ export class SmzMenuItemTableBuilder<TBuilder, TData, TMappedData = TData> exten
   }
 
   public askForCriticalConfirmation(title: string, message: string): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: true
@@ -114,26 +114,26 @@ export class SmzMenuItemTableBuilder<TBuilder, TData, TMappedData = TData> exten
   }
 
   public setIcon(icon: string): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.icon = icon;
+    this.itemRef.icon = icon;
     return this.that;
   }
 
   public setStyles(styleClass: string): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.styleClass = styleClass;
+    this.itemRef.styleClass = styleClass;
     return this.that;
   }
 
   public setTooltip(message: string): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    this._item.tooltip = message;
+    this.itemRef.tooltip = message;
     return this.that;
   }
 
   public get menu(): TBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 
   public applyChild(): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
-    return this._parent;
+    return this.parentRef;
   }
 
 }

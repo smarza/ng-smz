@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- cloneDeep(documentState.config) */
 import cloneDeep from 'lodash-es/cloneDeep';
 import { SmzDocumentCell } from '../../../modules/smz-documents/models/smz-document';
 import { SmzDocumentChart } from '../../../modules/smz-documents/models/smz-document-features';
@@ -7,19 +8,24 @@ import { SmzDocumentRowBuilder } from '../document-content';
 
 export class SmzCellChartBuilder extends SmzDocumentBaseCellBuilder<SmzCellChartBuilder> {
   protected override that = this;
-  constructor(public override _rowBuilder: SmzDocumentRowBuilder, public override _cell: SmzDocumentCell, public override _data: SmzDocumentChart, public override _documentBuilder: SmzDocumentBuilder) {
-    super(_rowBuilder, _cell, _data, _documentBuilder);
-    const defaultConfig = cloneDeep(this._documentBuilder._state.config);
-    _data.container = { styles: defaultConfig.charts.container };
+  constructor(
+    public override rowBuilderRef: SmzDocumentRowBuilder,
+    public override cellRef: SmzDocumentCell,
+    public override cellData: SmzDocumentChart,
+    public override documentBuilderRef: SmzDocumentBuilder
+  ) {
+    super(rowBuilderRef, cellRef, cellData, documentBuilderRef);
+    const defaultConfig = cloneDeep(this.documentBuilderRef.documentState.config);
+    cellData.container = { styles: defaultConfig.charts.container };
   }
 
   public overrideContainerStyles(styleClass: string): SmzCellChartBuilder {
-    this._data.container.styles = styleClass;
+    this.cellData.container.styles = styleClass;
     return this.that;
   }
 
   public addContainerStyles(styleClass: string): SmzCellChartBuilder {
-    this._data.container.styles += ' ' + styleClass;
+    this.cellData.container.styles += ' ' + styleClass;
     return this.that;
   }
 
@@ -28,19 +34,19 @@ export class SmzCellChartBuilder extends SmzDocumentBaseCellBuilder<SmzCellChart
   }
 
   public setContainerBackgroundColor(color: string): SmzCellChartBuilder {
-    this._data.container.background = `${color} !important`;
+    this.cellData.container.background = `${color} !important`;
     return this.that;
   }
 
   public override setWidth(width: SmzDocumentWidthTypes): SmzCellChartBuilder {
     const newStyle = width === 'auto' ? 'col' : `${width}`;
-    this._data.flexWidth = newStyle;
+    this.cellData.flexWidth = newStyle;
     return this;
   }
 
   public override setHeight(height: string): SmzCellChartBuilder {
-    this._cell.height = height;
-    this._data.height = height;
+    this.cellRef.height = height;
+    this.cellData.height = height;
     return this.that;
   }
 

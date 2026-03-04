@@ -4,84 +4,88 @@ import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 
 export class SmzMenuCreationBuilder<TGet> extends SmzBuilderUtilities<SmzMenuCreationBuilder<TGet>> {
   protected override that = this;
-  constructor(private _builder: TGet, private _items: MenuCreation[] = []) {
+  constructor(private builderRef: TGet, private itemsRef: MenuCreation[] = []) {
     super();
   }
 
   public item(label: string, icon: string = null, tooltip: string = null): SmzMenuCreationItemBuilder<TGet> {
     const item: SmzMenuItem = { label, icon, tooltip, transforms: [], visible: true, disabled: false };
-    this._items.push(item);
-    return new SmzMenuCreationItemBuilder(this, null, item);
+    this.itemsRef.push(item as MenuCreation);
+    return new SmzMenuCreationItemBuilder(this, null, item as MenuCreation);
   }
 
   public get back(): TGet {
-    return this._builder;
+    return this.builderRef;
   }
 
   public build(): SmzMenuItem[] {
-    return this._items;
+    return this.itemsRef as unknown as SmzMenuItem[];
   }
 
 }
 
 export class SmzMenuCreationItemBuilder<TGet> {
-  constructor(private _menuBuilder: SmzMenuCreationBuilder<TGet>, private _parent: SmzMenuCreationItemBuilder<TGet>, private _item: MenuCreation) {
+  constructor(
+    private menuBuilderRef: SmzMenuCreationBuilder<TGet>,
+    private parentRef: SmzMenuCreationItemBuilder<TGet>,
+    private itemRef: MenuCreation
+  ) {
 
   }
 
   public addChild(label: string, icon: string = null): SmzMenuCreationItemBuilder<TGet> {
-    if (this._item.items == null) {
-      this._item.items = [];
+    if (this.itemRef.items === null || this.itemRef.items === undefined) {
+      this.itemRef.items = [];
     }
     // const item: MenuCreation = { label, icon, transforms: [] };
     const item: MenuCreation = { label, icon, claims: [] };
-    this._item.items.push(item);
+    this.itemRef.items.push(item);
 
-    return new SmzMenuCreationItemBuilder(this._menuBuilder, this, item);
+    return new SmzMenuCreationItemBuilder(this.menuBuilderRef, this, item);
   }
 
   public setCallback<T>(callback: (item: T) => void): SmzMenuCreationItemBuilder<TGet> {
-    this._item.command = callback;
+    this.itemRef.command = callback;
     return this;
   }
 
   public setRedirect(paths: string[]): SmzMenuCreationItemBuilder<TGet> {
-    this._item.routerLink = paths;
+    this.itemRef.routerLink = paths;
     return this;
   }
 
   public hasClaimAccess(claim: string): SmzMenuCreationItemBuilder<TGet> {
-    this._item.claims.push(claim);
+    this.itemRef.claims.push(claim);
     return this;
   }
 
   // public setVisibilityRule<T>(callback: (item: T) => boolean): SmzMenuCreationItemBuilder {
-  //   this._item.conditional = { condition: callback, property: 'visible' };
+  //   this.itemRef.conditional = { condition: callback, property: 'visible' };
   //   return this;
   // }
 
   // public setActivationRule<T>(callback: (item: T) => boolean): SmzMenuCreationItemBuilder {
-  //   this._item.conditional = { condition: callback, property: 'disabled' };
+  //   this.itemRef.conditional = { condition: callback, property: 'disabled' };
   //   return this;
   // }
 
   public hide(): SmzMenuCreationItemBuilder<TGet> {
-    this._item.visible = false;
+    this.itemRef.visible = false;
     return this;
   }
 
   public disable(): SmzMenuCreationItemBuilder<TGet> {
-    this._item.disabled = true;
+    this.itemRef.disabled = true;
     return this;
   }
 
   // public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuCreationItemBuilder {
-  //   this._item.transforms.push(callback);
+  //   this.itemRef.transforms.push(callback);
   //   return this;
   // }
 
   // public askForConfirmation(title: string, message: string): SmzMenuCreationItemBuilder {
-  //   this._item.confirmable = {
+  //   this.itemRef.confirmable = {
   //     title,
   //     message,
   //     isCritical: false
@@ -90,7 +94,7 @@ export class SmzMenuCreationItemBuilder<TGet> {
   // }
 
   // public askForCriticalConfirmation(title: string, message: string): SmzMenuCreationItemBuilder {
-  //   this._item.confirmable = {
+  //   this.itemRef.confirmable = {
   //     title,
   //     message,
   //     isCritical: true
@@ -99,11 +103,11 @@ export class SmzMenuCreationItemBuilder<TGet> {
   // }
 
   public get menu(): SmzMenuCreationBuilder<TGet> {
-    return this._menuBuilder;
+    return this.menuBuilderRef;
   }
 
   public applyChild(): SmzMenuCreationItemBuilder<TGet> {
-    return this._parent;
+    return this.parentRef;
   }
 
 }

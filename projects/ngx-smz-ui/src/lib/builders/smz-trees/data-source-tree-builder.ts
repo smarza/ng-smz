@@ -8,20 +8,20 @@ import { SmzPropertyBasedDataSourceTreeBuilder } from './property-based-data-sou
 export class SmzDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzDataSourceTreeBuilder<TBuilder>> {
   protected override that = this;
 
-  constructor(private _builder: TBuilder, private _content: SmzTreeSourceTransform) {
+  constructor(private builderRef: TBuilder, private contentRef: SmzTreeSourceTransform) {
     super();
   }
 
   public grouping(data: SmzTreeGroup): SmzDataSourceTreeBuilder<TBuilder> {
-    this._content.dataTransform = (items: any[]) => {
+    this.contentRef.dataTransform = (items: unknown[]): TreeNode[] => {
       const root = groupTreeNode(items, data.endNode, data.group);
       return root;
-    }
+    };
     return this.that;
   }
 
-  public flat(keyPropertyValue: string, labelProperty: string, overrides: Partial<TreeNode<any>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
-    this._content.dataTransform = (items: any[]) => {
+  public flat(keyPropertyValue: string, labelProperty: string, overrides: Partial<TreeNode<unknown>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
+    this.contentRef.dataTransform = (items: unknown[]): TreeNode[] => {
       const root = arrayToTreeNode(items, {
         keyPropertyValue,
         labelProperty,
@@ -29,12 +29,12 @@ export class SmzDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzD
         nodeOverrides: overrides,
       });
       return root;
-    }
+    };
     return this;
   }
 
-  public flatWithRoot(rootName: string, keyPropertyValue: string, labelProperty: string, rootOverrides: Partial<TreeNode<any>> = {}, itemOverrides: Partial<TreeNode<any>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
-    this._content.dataTransform = (items: any[]) => {
+  public flatWithRoot(rootName: string, keyPropertyValue: string, labelProperty: string, rootOverrides: Partial<TreeNode<unknown>> = {}, itemOverrides: Partial<TreeNode<unknown>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
+    this.contentRef.dataTransform = (items: unknown[]): TreeNode[] => {
       const root = arrayToTreeNodeWithRoot(items, {
         keyPropertyValue,
         labelProperty,
@@ -43,20 +43,20 @@ export class SmzDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzD
       }
       , rootName, rootOverrides);
       return root;
-    }
+    };
     return this;
   }
 
   public nested(type: string): SmzNestedDataSourceTreeBuilder<TBuilder> {
-    return new SmzNestedDataSourceTreeBuilder<TBuilder>(this._content, this, type);
+    return new SmzNestedDataSourceTreeBuilder<TBuilder>(this.contentRef, this, type);
   }
 
   public propertyBased(): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
-    return new SmzPropertyBasedDataSourceTreeBuilder<TBuilder>(this._content, this);
+    return new SmzPropertyBasedDataSourceTreeBuilder<TBuilder>(this.contentRef, this);
   }
 
   public get tree(): TBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 
 }

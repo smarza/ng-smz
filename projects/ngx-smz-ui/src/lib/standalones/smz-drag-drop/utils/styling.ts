@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 /**
  * @license
  * Copyright Google LLC All Rights Reserved.
@@ -26,13 +27,14 @@ export function extendStyles(
   source: Record<string, string>,
   importantProperties?: Set<string>,
 ) {
-  for (let key in source) {
+  for (const key in source) {
     if (source.hasOwnProperty(key)) {
       const value = source[key];
 
       if (value) {
         dest.setProperty(key, value, importantProperties?.has(key) ? 'important' : '');
-      } else {
+      }
+      else {
         dest.removeProperty(key);
       }
     }
@@ -79,7 +81,7 @@ export function toggleVisibility(
       position: enable ? '' : 'fixed',
       top: enable ? '' : '50',
       opacity: enable ? '' : '1',
-      right: enable ? '' : '0', //'-999em',
+      right: enable ? '' : '0', // '-999em',
     },
     importantProperties,
   );

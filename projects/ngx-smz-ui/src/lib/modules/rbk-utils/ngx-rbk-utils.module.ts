@@ -12,52 +12,52 @@ import { CachedRouteReuseStrategy } from './utils/reusable-route';
 import { GlobalErrorHandler } from './error-handler/global-error.interceptor';
 
 @NgModule({
-    exports: [],
-    declarations: [],
-    imports: [],
-    providers: [
-        AuthService,
-        TitleService,
-        MessageService,
-        {
-            provide: RouteReuseStrategy,
-            useClass: CachedRouteReuseStrategy,
-        },
-        {
-            provide: ErrorHandler,
-            useClass: GlobalErrorHandler
-        },
-        {
-            provide: HTTP_INTERCEPTORS,
-            useClass: GlobalPendingInterceptorService,
-            multi: true
-        },
-        {
-            provide: HTTP_INTERCEPTORS,
-            useClass: LocalPendingInterceptorService,
-            multi: true
-        },
-        {
-            provide: HTTP_INTERCEPTORS,
-            useClass: AuthInterceptor,
-            multi: true
-        },
-        {
-            provide: HTTP_INTERCEPTORS,
-            useClass: HttpErrorInterceptor,
-            multi: true
-        },
-        provideHttpClient(withInterceptorsFromDi()),
-    ] })
+  exports: [],
+  declarations: [],
+  imports: [],
+  providers: [
+    AuthService,
+    TitleService,
+    MessageService,
+    {
+      provide: RouteReuseStrategy,
+      useClass: CachedRouteReuseStrategy,
+    },
+    {
+      provide: ErrorHandler,
+      useClass: GlobalErrorHandler
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: GlobalPendingInterceptorService,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: LocalPendingInterceptorService,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpErrorInterceptor,
+      multi: true
+    },
+    provideHttpClient(withInterceptorsFromDi()),
+  ] })
 export class NgxRbkUtilsModule {
-    constructor(private router: Router) {
-    }
+  constructor(private router: Router) {
+  }
 
-    public static forRoot(): ModuleWithProviders<NgxRbkUtilsModule> {
-        return {
-            ngModule: NgxRbkUtilsModule,
-            providers: []
-        };
-    }
+  public static forRoot(): ModuleWithProviders<NgxRbkUtilsModule> {
+    return {
+      ngModule: NgxRbkUtilsModule,
+      providers: []
+    };
+  }
 
 }

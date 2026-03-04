@@ -10,6 +10,7 @@ import { InputListDialogCrudComponent } from '../../../smz-forms/components/inpu
 import { DialogCrudStateService } from './dialog-crud-state.service';
 import { InputListBatchCrudComponent } from '../../../smz-forms/components/input-list/input-list-batch-crud.component';
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- NGXS state placeholder
 export interface DialogsStateModel {
 }
 
@@ -31,68 +32,65 @@ export class DialogsState {
   public onMessage(ctx: StateContext<DialogsStateModel>, action: DialogsActions.Message): void {
 
 
-    const dialog: SmzDialog<any> = {
+    const dialog: SmzDialog<unknown> = {
       title: action.title,
       features: [
-          { type: 'message', data: action.messages },
+        { type: 'message', data: action.messages },
       ],
       behaviors: {
-          showCancelButton: false,
-          useAdvancedResponse: false,
-          showConfirmButton: false,
-          closeOnEscape: true,
-          showCloseButton: false,
-          showFooter: true,
-          showHeader: true,
-          showOkButton: true,
+        showCancelButton: false,
+        useAdvancedResponse: false,
+        showConfirmButton: false,
+        closeOnEscape: true,
+        showCloseButton: false,
+        showFooter: true,
+        showHeader: true,
+        showOkButton: true,
       },
       builtInButtons: {
-          confirmDependsOnValidation: false,
-          okName: 'OK'
+        confirmDependsOnValidation: false,
+        okName: 'OK'
       },
-  };
+    };
 
-  this.dialogs.open(dialog);
+    this.dialogs.open(dialog);
 
   }
 
   @Action(DialogsActions.Confirmation)
   public onConfirmation(ctx: StateContext<DialogsStateModel>, action: DialogsActions.Confirmation): void {
 
-    const dialog: SmzDialog<any> = {
-        title: action.title,
-        features: [
-            { type: 'message', data: action.messages },
-        ],
-        behaviors: {
-            showCancelButton: false,
-            useAdvancedResponse: false,
-            showConfirmButton: false,
-            closeOnEscape: true,
-            showCloseButton: false,
-            showFooter: true,
-            showHeader: true,
-            showOkButton: true,
+    const dialog: SmzDialog<unknown> = {
+      title: action.title,
+      features: [
+        { type: 'message', data: action.messages },
+      ],
+      behaviors: {
+        showCancelButton: false,
+        useAdvancedResponse: false,
+        showConfirmButton: false,
+        closeOnEscape: true,
+        showCloseButton: false,
+        showFooter: true,
+        showHeader: true,
+        showOkButton: true,
+      },
+      builtInButtons: {
+        confirmDependsOnValidation: false,
+        okName: 'OK'
+      },
+      callbacks: {
+        onConfirm: () => {
+          ctx.dispatch(new DialogsActions.ConfirmationSuccess());
         },
-        builtInButtons: {
-            confirmDependsOnValidation: false,
-            okName: 'OK'
+        onCancel: () => {
+          ctx.dispatch(new DialogsActions.ConfirmationFailure());
         },
-        callbacks: {
-          onConfirm: () =>
-          {
-            ctx.dispatch(new DialogsActions.ConfirmationSuccess());
-          },
-          onCancel: () =>
-          {
-            ctx.dispatch(new DialogsActions.ConfirmationFailure());
-          },
-          onClose: () =>
-          {
-            ctx.dispatch(new DialogsActions.ConfirmationFailure());
-          }
-        },
-        presetId: action.isCritical ? SmzPresets.CriticalConfirmation : SmzPresets.Confirmation,
+        onClose: () => {
+          ctx.dispatch(new DialogsActions.ConfirmationFailure());
+        }
+      },
+      presetId: action.isCritical ? SmzPresets.CriticalConfirmation : SmzPresets.Confirmation,
     };
 
     this.dialogs.open(dialog);
@@ -105,16 +103,17 @@ export class DialogsState {
     const topDialogId = this.dialogs.dialogRefs[this.dialogs.dialogRefs.length - 1].id;
 
     if (topDialogId === action.dialogId) {
-        // console.log('me', this.dialogId);
+      // console.log('me', this.dialogId);
 
-        if (action.delayConfirmationRate != null) {
-            setTimeout(() => {
-              action.element.nativeElement.dispatchEvent(new Event(action.targetEventClick));
-            }, action.delayConfirmationRate);
-        }
-        else {
-            action.element.nativeElement.dispatchEvent(new Event(action.targetEventClick));
-        }
+      const el = action.element.nativeElement as HTMLElement;
+      if (action.delayConfirmationRate != null) {
+        setTimeout(() => {
+          el.dispatchEvent(new Event(action.targetEventClick));
+        }, action.delayConfirmationRate);
+      }
+      else {
+        el.dispatchEvent(new Event(action.targetEventClick));
+      }
     }
 
   }
@@ -125,17 +124,17 @@ export class DialogsState {
     const ref = this.dialogService.open(InputListDialogCrudComponent, {
       header: action.title,
       width: '50%',
-      contentStyle: {"max-height": "500px", "overflow": "auto"},
+      contentStyle: {'max-height': '500px', 'overflow': 'auto'},
       baseZIndex: 10000,
       data: { input: action.input, value: action.value }
-    })
+    });
 
     this.dialogCrudService.ref = ref;
 
     ref.onClose.subscribe((event: SmzFormsResponse<{ name: string }>) => {
 
       if (event) {
-          ctx.dispatch(new DialogsActions.ShowInputListCreationCrudDialogSuccess(true, action.value, event.data.name));
+        ctx.dispatch(new DialogsActions.ShowInputListCreationCrudDialogSuccess(true, action.value, event.data.name));
       }
       else {
         ctx.dispatch(new DialogsActions.ShowInputListCreationCrudDialogSuccess(false));
@@ -150,16 +149,16 @@ export class DialogsState {
     const ref = this.dialogService.open(InputListBatchCrudComponent, {
       header: action.title,
       width: '50%',
-      contentStyle: {"max-height": "500px", "overflow": "auto"},
+      contentStyle: {'max-height': '500px', 'overflow': 'auto'},
       baseZIndex: 10000,
       data: { input: action.input, value: ''}
-    })
+    });
 
     this.dialogCrudService.ref = ref;
 
     ref.onClose.subscribe((event: { names: string[] }) => {
       if (event) {
-          ctx.dispatch(new DialogsActions.ShowInputListBatchCreationCrudDialogSuccess(true, event.names));
+        ctx.dispatch(new DialogsActions.ShowInputListBatchCreationCrudDialogSuccess(true, event.names));
       }
       else {
         ctx.dispatch(new DialogsActions.ShowInputListBatchCreationCrudDialogSuccess(false));

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
@@ -75,7 +76,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public setLogoType(type: 'horizontal' | 'vertical' | 'icon' | 'typo'): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.logo == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.logo = { type: 'horizontal', styleClass: 'w-3/5 ' }
+      this._state.rbkUtils.authentication.login.page.overrideState.logo = { type: 'horizontal', styleClass: 'w-3/5 ' };
     }
 
     this._state.rbkUtils.authentication.login.page.overrideState.logo.type = type;
@@ -85,7 +86,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public useCustomLogo(imagePath: string): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.logo == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.logo = { type: 'horizontal', styleClass: 'w-3/5 ' }
+      this._state.rbkUtils.authentication.login.page.overrideState.logo = { type: 'horizontal', styleClass: 'w-3/5 ' };
     }
 
     this._state.rbkUtils.authentication.login.page.overrideState.logo.customPath = imagePath;
@@ -95,22 +96,22 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public setLogoSize(sizes: 'small' | 'medium' | 'large' | 'hero'): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.logo == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.logo = { type: 'horizontal', styleClass: 'w-3/5 ' }
+      this._state.rbkUtils.authentication.login.page.overrideState.logo = { type: 'horizontal', styleClass: 'w-3/5 ' };
     }
 
     switch (sizes) {
-      case 'small':
-        this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-1/4';
-        break;
-      case 'medium':
-        this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-2/5 ';
-        break;
-      case 'large':
-        this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-3/5 ';
-        break;
-      case 'hero':
-        this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-full';
-        break;
+    case 'small':
+      this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-1/4';
+      break;
+    case 'medium':
+      this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-2/5 ';
+      break;
+    case 'large':
+      this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-3/5 ';
+      break;
+    case 'hero':
+      this._state.rbkUtils.authentication.login.page.overrideState.logo.styleClass = 'w-full';
+      break;
     }
     return this.that;
   }

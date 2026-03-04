@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len */
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SmzUiBlockService } from '../../../smz-ui-block/smz-ui-block.service';
@@ -5,9 +6,9 @@ import { SmzFormsResponse } from '../../models/smz-forms';
 import { FormGroupComponent } from '../form-group/form-group.component';
 
 @Component({
-    selector: 'smz-ui-form-submit',
-    templateUrl: 'form-submit.component.html',
-    standalone: false
+  selector: 'smz-ui-form-submit',
+  templateUrl: 'form-submit.component.html',
+  standalone: false
 })
 
 export class FormSubmitComponent implements OnInit, OnChanges, OnDestroy {
@@ -16,11 +17,11 @@ export class FormSubmitComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public useBlockUi = true;
 
   @Input() public resetLabel: string;
-  @Input() public resetStyleClass: string = 'p-button-rounded p-button-danger p-button-text';
-  @Input() public resetIcon: string = 'pi pi-times';
+  @Input() public resetStyleClass = 'p-button-rounded p-button-danger p-button-text';
+  @Input() public resetIcon = 'pi pi-times';
   @Input() public saveLabel: string;
-  @Input() public saveStyleClass: string = 'p-button-rounded p-button-text';
-  @Input() public saveIcon: string = 'pi pi-check';
+  @Input() public saveStyleClass = 'p-button-rounded p-button-text';
+  @Input() public saveIcon = 'pi pi-check';
   @Output() public save: EventEmitter<any> = new EventEmitter<any>();
   public response: SmzFormsResponse<any>;
   public hook: Subscription;

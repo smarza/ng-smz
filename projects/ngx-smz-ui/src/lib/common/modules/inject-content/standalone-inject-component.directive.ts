@@ -1,78 +1,67 @@
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
 import { Directive, ViewContainerRef, Input, AfterContentInit, OnDestroy } from '@angular/core';
 import { takeWhile } from 'rxjs/operators';
 import { InjectComponentService } from './inject-component.service';
 import { SmzInjectableComponent } from './models/injectable.model';
 
 @Directive({
-    // tslint:disable-next-line:directive-selector
-    selector: '[smzStandaloneInjectComponent]',
-    standalone: true
+  selector: '[smzStandaloneInjectComponent]',
+  standalone: true
 })
-export class StandaloneInjectComponentDirective implements AfterContentInit, OnDestroy
-{
-    @Input() public smzStandaloneInjectComponent: SmzInjectableComponent;
-    @Input() public context: any;
-    public isActive = true;
+export class StandaloneInjectComponentDirective implements AfterContentInit, OnDestroy {
+  @Input() public smzStandaloneInjectComponent: SmzInjectableComponent;
+  @Input() public context: unknown;
+  public isActive = true;
 
-    constructor(public viewContainerRef: ViewContainerRef, private service: InjectComponentService)
-    {
+  constructor(public viewContainerRef: ViewContainerRef, private service: InjectComponentService) {
+  }
+
+  public ngAfterContentInit(): void {
+    if (this.smzStandaloneInjectComponent != null && this.smzStandaloneInjectComponent.component != null) {
+      setTimeout(() => {
+        this.addComp();
+      }, 0);
+    }
+  }
+
+  public addComp(): void {
+    const componentRef = this.viewContainerRef.createComponent(this.smzStandaloneInjectComponent.component, {});
+
+    if (this.smzStandaloneInjectComponent.styleClass != null) {
+      const element = componentRef.location.nativeElement as HTMLElement;
+      element.classList.add(...this.smzStandaloneInjectComponent.styleClass.split(' '));
     }
 
-    public ngAfterContentInit(): void
-    {
-        if (this.smzStandaloneInjectComponent != null && this.smzStandaloneInjectComponent.component != null)
-        {
-            setTimeout(() =>
-            {
-                this.addComp();
-            }, 0);
-        }
+    this.smzStandaloneInjectComponent.inputs.forEach(i => {
+      (componentRef.instance as Record<string, unknown>)[i.input] = i.data;
+    });
+
+    if (this.smzStandaloneInjectComponent.outputs != null) {
+      this.smzStandaloneInjectComponent.outputs.forEach(output => {
+        const instance = componentRef.instance as Record<string, { pipe: (op: unknown) => { subscribe: (fn: (event: unknown) => void) => void } }>;
+        instance[output.output]
+          .pipe(takeWhile(() => this.isActive))
+          .subscribe((event: unknown) => {
+            if (output.callback != null) {
+              output.callback(event);
+            }
+          });
+      });
     }
 
-    public addComp(): void
-    {
+    this.smzStandaloneInjectComponent.ref = { componentRef: componentRef };
+    const componentId = this.smzStandaloneInjectComponent.componentId ?? '';
+    this.service.setComponent(componentId, componentRef);
 
-        const componentRef = this.viewContainerRef.createComponent(this.smzStandaloneInjectComponent.component, {});
+    componentRef.hostView.markForCheck();
+  }
 
-        if (this.smzStandaloneInjectComponent.styleClass != null) {
-            componentRef.location.nativeElement.classList.add(...this.smzStandaloneInjectComponent.styleClass.split(' '));
-        }
+  public removeComp(): void {
+    this.isActive = false;
+    this.viewContainerRef.remove();
+  }
 
-
-        this.smzStandaloneInjectComponent.inputs.forEach(i =>
-        {
-            (<any>componentRef.instance)[i.input] = i.data;
-        });
-
-        if (this.smzStandaloneInjectComponent.outputs != null)
-        {
-
-            this.smzStandaloneInjectComponent.outputs.forEach(output =>
-            {
-                (<any>componentRef.instance)[output.output]
-                    .pipe(takeWhile(x => this.isActive))
-                    .subscribe(event =>
-                    {
-                        if (output.callback != null) output.callback(event);
-                    });
-            });
-        }
-
-        this.smzStandaloneInjectComponent.ref = { componentRef: componentRef };
-        this.service.setComponent(this.smzStandaloneInjectComponent.componentId, componentRef);
-
-        componentRef.hostView.markForCheck();
-    }
-
-    public removeComp(): void
-    {
-        // console.log('.....removeComp');
-        this.isActive = false;
-        this.viewContainerRef.remove();
-    }
-
-    public ngOnDestroy(): void {
-        this.removeComp();
-    }
-
+  public ngOnDestroy(): void {
+    this.removeComp();
+  }
 }

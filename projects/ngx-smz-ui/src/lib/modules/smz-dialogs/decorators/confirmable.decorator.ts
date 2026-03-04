@@ -17,25 +17,21 @@ export function Confirmable(
   *
   * Define se o botão de confirmação deverá ser evidenciado.
   */
-  isCritical?: boolean)
-{
-  return (target: Object, key: string | symbol, descriptor: PropertyDescriptor) =>
-  {
-    const original = descriptor.value;
+  isCritical?: boolean): (target: object, key: string | symbol, descriptor: PropertyDescriptor) => PropertyDescriptor {
+  return (target: object, _key: string | symbol, descriptor: PropertyDescriptor): PropertyDescriptor => {
+    const original = descriptor.value as (...args: never[]) => Promise<unknown>;
 
-    descriptor.value = async function (...args: never[])
-    {
+    descriptor.value = async function (this: unknown, ...args: never[]): Promise<void> {
       const store = GlobalInjector.instance.get(Store);
       const actions$ = GlobalInjector.instance.get(Actions);
       let isConfirming = true;
 
-      actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationSuccess), take(1), takeWhile(x => isConfirming)).subscribe(() => {
+      actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationSuccess), take(1), takeWhile(() => isConfirming)).subscribe(() => {
         isConfirming = false;
-        const result = original.apply(this, args);
-        return result;
+        void original.apply(this, args);
       });
 
-      actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationFailure), take(1), takeWhile(x => isConfirming)).subscribe(() => {
+      actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationFailure), take(1), takeWhile(() => isConfirming)).subscribe(() => {
         isConfirming = false;
         return null;
       });
@@ -48,19 +44,19 @@ export function Confirmable(
   };
 }
 
-export function ConfirmableFunction(title: string, message: string, callback: () => void) {
+export function ConfirmableFunction(title: string, message: string, callback: () => void): void {
   const store = GlobalInjector.instance.get(Store);
   const actions$ = GlobalInjector.instance.get(Actions);
 
   let isConfirming = true;
 
-  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationSuccess), take(1), takeWhile(x => isConfirming)).subscribe(() => {
+  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationSuccess), take(1), takeWhile(() => isConfirming)).subscribe(() => {
     isConfirming = false;
     callback();
     return true;
   });
 
-  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationFailure), take(1), takeWhile(x => isConfirming)).subscribe(() => {
+  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationFailure), take(1), takeWhile(() => isConfirming)).subscribe(() => {
     isConfirming = false;
     return null;
   });
@@ -68,19 +64,19 @@ export function ConfirmableFunction(title: string, message: string, callback: ()
   store.dispatch(new DialogsActions.Confirmation(title ?? 'Mensagem', [message], false));
 }
 
-export function CriticalConfirmableFunction(title: string, message: string, callback: () => void) {
+export function CriticalConfirmableFunction(title: string, message: string, callback: () => void): void {
   const store = GlobalInjector.instance.get(Store);
   const actions$ = GlobalInjector.instance.get(Actions);
 
   let isConfirming = true;
 
-  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationSuccess), take(1), takeWhile(x => isConfirming)).subscribe(() => {
+  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationSuccess), take(1), takeWhile(() => isConfirming)).subscribe(() => {
     isConfirming = false;
     callback();
     return true;
   });
 
-  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationFailure), take(1), takeWhile(x => isConfirming)).subscribe(() => {
+  actions$.pipe(ofActionSuccessful(DialogsActions.ConfirmationFailure), take(1), takeWhile(() => isConfirming)).subscribe(() => {
     isConfirming = false;
     return null;
   });

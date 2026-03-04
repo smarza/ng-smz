@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- applyData/flatten dynamic form state */
 import { SmzDialogBuilder } from '../smz-dialogs/dialog-builder';
 import { SmzForm, SmzFormGroup, SmzFormsResponse } from '../../modules/smz-forms/models/smz-forms';
 import { SmzFormGroupBuilder } from './form-group-builder';
@@ -9,7 +10,7 @@ import { UntypedFormGroup } from '@angular/forms';
 import { generateGUID } from '../../common/utils/guid-generator';
 export class SmzFormBuilder<TResponse> {
   private defaultConfig = GlobalInjector.config.dialogs;
-  public _state: SmzForm<TResponse> = {
+  public formState: SmzForm<TResponse> = {
     isDebug: false,
     formId: generateGUID(),
     groups: [],
@@ -38,166 +39,186 @@ export class SmzFormBuilder<TResponse> {
 
   public createdByUiDefinitions = false;
 
-  constructor(public _dialogBuilder: SmzDialogBuilder<TResponse> = null, state: SmzForm<TResponse> = null) {
-    if (state != null) {
-      this._state = state;
+  constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse> = null, state: SmzForm<TResponse> = null) {
+    if (state !== null && state !== undefined) {
+      this.formState = state;
     }
 
-    if (this._dialogBuilder) {
-      this.createdByUiDefinitions = this._dialogBuilder.createdByUiDefinitions;
+    if (this.dialogBuilderRef !== null && this.dialogBuilderRef !== undefined) {
+      this.createdByUiDefinitions = this.dialogBuilderRef.createdByUiDefinitions;
     }
   }
 
   public debugMode(): SmzFormBuilder<TResponse> {
-    this._state.isDebug = true;
+    this.formState.isDebug = true;
     return this;
   }
 
   public group(name: string = null, key: string = null): SmzFormGroupBuilder<TResponse> {
     if (this.createdByUiDefinitions) {
-      return new SmzFormGroupBuilder(this, this._state.groups[this._state.groups.length - 1]);
+      return new SmzFormGroupBuilder(this, this.formState.groups[this.formState.groups.length - 1]);
     }
 
-    const group: SmzFormGroup = { name, showName: name != null, key, children: [] };
-    this._state.groups.push(group)
+    const group: SmzFormGroup = { name, showName: name !== null && name !== undefined, key, children: [] };
+    this.formState.groups.push(group);
     return new SmzFormGroupBuilder(this, group);
   }
 
   public disableFlattenResponse(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.flattenResponse = false;
+    this.formState.behaviors.flattenResponse = false;
     return this;
   }
 
   public runCustomFunctionsOnLoad(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.runCustomFunctionsOnLoad = true;
+    this.formState.behaviors.runCustomFunctionsOnLoad = true;
     return this;
   }
 
-  public setCustomBehavior(callback: (data: SmzFormsResponse<TResponse>, config: SmzForm<TResponse>, form: UntypedFormGroup, outputEvents: {}) => void): SmzFormBuilder<TResponse> {
-    this._state.functions.customBehavior = callback;
+  public setCustomBehavior(callback: (data: SmzFormsResponse<TResponse>, config: SmzForm<TResponse>, form: UntypedFormGroup, outputEvents: Record<string, unknown>) => void): SmzFormBuilder<TResponse> {
+    this.formState.functions.customBehavior = callback;
     return this;
   }
 
   public withNestedResponseKeySeparator(separator: string): SmzFormBuilder<TResponse> {
-    if (separator == '.') {
-      throw Error("Separator cannot be a dot (.)");
+    if (separator === '.') {
+      throw Error('Separator cannot be a dot (.)');
     }
 
-    this._state.behaviors.nestedResponseKeySeparator = separator;
+    this.formState.behaviors.nestedResponseKeySeparator = separator;
     return this;
   }
 
-  public applyValues(...values: { propertyName: string, value: any }[]): SmzFormBuilder<TResponse> {
+  public applyValues(...values: { propertyName: string, value: unknown }[]): SmzFormBuilder<TResponse> {
 
-    if (this._state.groups.length === 0) {
-      throw Error("You need to have at least one group to applyValues");
+    if (this.formState.groups.length === 0) {
+      throw Error('You need to have at least one group to applyValues');
     }
 
-    this._state.groups.forEach(group => {
+    this.formState.groups.forEach(group => {
       group.children.forEach(input => {
         const value = values.find(x => x.propertyName === input.propertyName);
-        if (value != null) input.defaultValue = value.value;
+        if (value !== null && value !== undefined) {
+          input.defaultValue = value.value;
+        }
       });
     });
 
     return this;
   }
 
-  public applyData(data: any, debug = false): SmzFormBuilder<TResponse> {
+  public applyData(data: Record<string, unknown>, debug: boolean = false): SmzFormBuilder<TResponse> {
 
-    if (this._state.groups.length === 0) {
-      throw Error("You need to have at least one group to applyData");
+    if (this.formState.groups.length === 0) {
+      throw Error('You need to have at least one group to applyData');
     }
 
-    const inputs = flatten(this._state.groups.map(x => x.children));
+    const inputs = flatten(this.formState.groups.map((x: SmzFormGroup) => x.children));
 
-    if (debug) console.log('flatten inputs', inputs);
+    /* eslint-disable no-console -- debug only */
+    if (debug) {
+      console.log('flatten inputs', inputs);
+    }
 
     Reflect
       .ownKeys(data)
-      .forEach(key => {
-        if (debug) console.log('------ key', key);
+      .forEach((key: string | symbol) => {
+        if (debug) {
+          console.log('------ key', key);
+        }
 
-        const value = data[key];
-        if (debug) console.log('------ value', value);
+        const value = data[key as string];
+        if (debug) {
+          console.log('------ value', value);
+        }
 
         if (isSimpleNamedEntity(value)) {
-          const input = inputs.find(x => x.propertyName === key);
-          if (debug) console.log('------ isSimpleNamedEntity', input, value.id);
-          if (input != null) input.defaultValue = value.id;
+          const input = inputs.find((x: { propertyName: string }) => x.propertyName === key);
+          if (debug) {
+            console.log('------ isSimpleNamedEntity', input, (value as { id: unknown }).id);
+          }
+          if (input !== null && input !== undefined) {
+            input.defaultValue = (value as { id: unknown }).id;
+          }
         }
         else {
-          const input = inputs.find(x => x.propertyName === key);
-          if (debug) console.log('------ else', input, value);
-          if (input != null) input.defaultValue = value;
+          const input = inputs.find((x: { propertyName: string }) => x.propertyName === key);
+          if (debug) {
+            console.log('------ else', input, value);
+          }
+          if (input !== null && input !== undefined) {
+            input.defaultValue = value;
+          }
         }
 
       });
 
-      if (debug) console.log('state', this._state);
+    if (debug) {
+      console.log('state', this.formState);
+    }
+    /* eslint-enable no-console */
 
     return this;
   }
 
   public setDebounceTime(debouceTime: number): SmzFormBuilder<TResponse> {
-    this._state.behaviors.debounceTime = debouceTime;
+    this.formState.behaviors.debounceTime = debouceTime;
     return this;
   }
 
   public emitChangesOnFocusExit(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.updateOn = 'blur';
-    this._state.behaviors.skipEmitChangesOnLoad = true;
+    this.formState.behaviors.updateOn = 'blur';
+    this.formState.behaviors.skipEmitChangesOnLoad = true;
     return this;
   }
 
   // public EmitChangesOnSubmit(): SmzFormBuilder<TResponse> {
-  //   this._state.behaviors.updateOn = 'submit';
-  //   this._state.behaviors.skipEmitChangesOnLoad = true;
+  //   this.formState.behaviors.updateOn = 'submit';
+  //   this.formState.behaviors.skipEmitChangesOnLoad = true;
   //   return this;
   // }
 
   public enableSubmitOnEnter(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.submitOnEnter = true;
+    this.formState.behaviors.submitOnEnter = true;
     return this;
   }
 
   public emitChangesOnAllChanges(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.updateOn = 'change';
+    this.formState.behaviors.updateOn = 'change';
     return this;
   }
 
 
   public avoidEmitChangesOnLoad(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.skipEmitChangesOnLoad = true;
+    this.formState.behaviors.skipEmitChangesOnLoad = true;
     return this;
   }
 
   public showMultipleErrorsMessages(): SmzFormBuilder<TResponse> {
-    this._state.behaviors.showMultipleErrorMessages = true;
+    this.formState.behaviors.showMultipleErrorMessages = true;
     return this;
   }
 
   public setCustomValidator(callback: (data: SmzFormsResponse<TResponse>, formGroup: UntypedFormGroup) => boolean): SmzFormBuilder<TResponse> {
-    this._state.functions.customValidator = callback;
+    this.formState.functions.customValidator = callback;
     return this;
   }
 
   public get dialog(): SmzDialogBuilder<TResponse> {
-    return this._dialogBuilder;
+    return this.dialogBuilderRef;
   }
 
   public build(): SmzForm<TResponse> {
 
-    if (!allInputsMustHaveUniquePropertyNames(this._state.groups)) {
-      throw Error("All inputs must have unique property names.");
+    if (!allInputsMustHaveUniquePropertyNames(this.formState.groups)) {
+      throw Error('All inputs must have unique property names.');
     }
 
-    return this._state;
+    return this.formState;
   }
 
   public fromUiDefinition(entity: string): SmzFormUiDefinitionBuilder<TResponse> {
     if (this.createdByUiDefinitions) {
-      throw Error("Form already created from ui definition.")
+      throw Error('Form already created from ui definition.');
     }
     this.createdByUiDefinitions = true;
     return new SmzFormUiDefinitionBuilder(this, entity);

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, TemplateRef, AfterContentInit, ContentChildren, QueryList, ViewEncapsulation, Output, EventEmitter, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { PrimeTemplate, TreeNode } from 'primeng/api';
 import { SmzTreeComponent } from '../../../smz-trees/features/tree/tree.component';
@@ -5,12 +6,12 @@ import { SmzTreeNode } from '../../../smz-trees/models/tree-node';
 import { SmzTreeWithDetailsState } from '../../models/tree-with-details-state';
 
 @Component({
-    selector: 'smz-ui-tree-with-details',
-    templateUrl: './tree-with-details.component.html',
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    host: { class: 'absolute inset-0' },
-    standalone: false
+  selector: 'smz-ui-tree-with-details',
+  templateUrl: './tree-with-details.component.html',
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'absolute inset-0' },
+  standalone: false
 })
 export class SmzTreeWithDetailsComponent implements OnInit, AfterContentInit, OnChanges {
   @ViewChild(SmzTreeComponent) public treeComponent: SmzTreeComponent;
@@ -57,21 +58,21 @@ export class SmzTreeWithDetailsComponent implements OnInit, AfterContentInit, On
 
         switch (templateName) {
 
-          case 'details':
-            this.detailsTemplate = item.template;
-            break;
+        case 'details':
+          this.detailsTemplate = item.template;
+          break;
 
-          case 'EmptySelection':
-            this.emptySelectionTemplate = item.template;
-            break;
+        case 'EmptySelection':
+          this.emptySelectionTemplate = item.template;
+          break;
 
-          case 'header':
-            this.headerTemplate = item.template;
-            break;
+        case 'header':
+          this.headerTemplate = item.template;
+          break;
 
-          case 'toolbar':
-            this.toolbarTemplate = item.template;
-            break;
+        case 'toolbar':
+          this.toolbarTemplate = item.template;
+          break;
         }
 
       }

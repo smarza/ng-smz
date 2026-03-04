@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, Component, inject, OnInit, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GlobalInjector } from '../../../../common/services/global-injector';
@@ -13,15 +14,15 @@ import { SharedModule } from 'primeng/api';
 import { showSwitchTenantDialog } from './show-tenant-switch-dialog';
 
 @Component({
-    selector: 'smz-tenant-switch',
-    imports: [CommonModule, SelectModule, FormsModule, SharedModule],
-    host: { class: 'w-full h-full relative' },
-    styles: [
-        '.smz-tenant-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
-    ],
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.Default,
-    template: `
+  selector: 'smz-tenant-switch',
+  imports: [CommonModule, SelectModule, FormsModule, SharedModule],
+  host: { class: 'w-full h-full relative' },
+  styles: [
+    '.smz-tenant-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
+  ],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
+  template: `
   @if ((isAuthenticated$ | async) && (isSuperuserLogged$ | async) === false && showTenantSwitch) {
     <p-select appendTo="body" [options]="userAllowedTenants$ | async" styleClass="smz-tenant-switch-small w-full" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (onChange)="onSelectorChange($event)"></p-select>
   }

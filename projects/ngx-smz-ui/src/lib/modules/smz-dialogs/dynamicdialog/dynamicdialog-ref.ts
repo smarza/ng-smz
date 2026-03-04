@@ -1,20 +1,19 @@
 import { Observable, Subject } from 'rxjs';
 
 export class DynamicDialogRef {
-    public id: string;
-	constructor() { }
+  public id: string;
 
-	close(result?: any) {
-		this._onClose.next(result);
-    }
+  private readonly onCloseSubject = new Subject<unknown>();
+  public onClose: Observable<unknown> = this.onCloseSubject.asObservable();
 
-    destroy() {
-		this._onDestroy.next(null);
-	}
+  private readonly onDestroySubject = new Subject<unknown>();
+  public onDestroy: Observable<unknown> = this.onDestroySubject.asObservable();
 
-	private readonly _onClose = new Subject<any>();
-    onClose: Observable<any> = this._onClose.asObservable();
+  public close(result?: unknown): void {
+    this.onCloseSubject.next(result);
+  }
 
-    private readonly _onDestroy = new Subject<any>();
-	onDestroy: Observable<any> = this._onDestroy.asObservable();
+  public destroy(): void {
+    this.onDestroySubject.next(null);
+  }
 }

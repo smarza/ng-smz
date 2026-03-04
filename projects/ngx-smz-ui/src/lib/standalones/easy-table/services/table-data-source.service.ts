@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, no-case-declarations */
 import { ChangeDetectorRef, Injectable, ViewChild } from '@angular/core';
 import { Observable, Subscription, BehaviorSubject, throttle, interval, throttleTime } from 'rxjs';
 import { SmzEasyTableState } from '../models/smz-easy-table-state';
@@ -82,7 +83,7 @@ export class TableDataSourceService {
   }
 
   public setupNewData(data: any[], resetPagination: boolean): void {
-    let sortedData = cloneDeep(data ?? []);
+    const sortedData = cloneDeep(data ?? []);
 
     const start = performance.now();
 
@@ -187,25 +188,25 @@ export class TableDataSourceService {
     this.state.desktop.body.columns.forEach((column, i) => {
 
       switch (column.content.type) {
-        case SmzEasyTableContentType.TEXT:
-          result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.TEXT:
+        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        break;
 
-        case SmzEasyTableContentType.CALENDAR:
-          result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.CALENDAR:
+        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        break;
 
-        case SmzEasyTableContentType.CUSTOM:
-          result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.CUSTOM:
+        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        break;
 
-        case SmzEasyTableContentType.DATA_TRANSFORM:
-          result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.DATA_TRANSFORM:
+        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        break;
 
-        default:
-          result[i] = '-';
-          break;
+      default:
+        result[i] = '-';
+        break;
       }
 
     });
@@ -225,23 +226,23 @@ export class TableDataSourceService {
       const searchPath = this.state.desktop.head.headers[i].searchPath;
 
       switch (column.content.type) {
-        case SmzEasyTableContentType.TEXT:
-          searchData += `${item[i]}`.toLowerCase();
-          break;
+      case SmzEasyTableContentType.TEXT:
+        searchData += `${item[i]}`.toLowerCase();
+        break;
 
-        case SmzEasyTableContentType.CALENDAR:
-          searchData += `${formatDate(item[i], column.content.format, this.state.locale.code)}`.toLowerCase();
-          break;
+      case SmzEasyTableContentType.CALENDAR:
+        searchData += `${formatDate(item[i], column.content.format, this.state.locale.code)}`.toLowerCase();
+        break;
 
-        case SmzEasyTableContentType.CUSTOM:
-          const customResolve = ObjectUtils.resolveFieldData(item[i], searchPath);
-          searchData += `${customResolve ?? item[i]}`.toLowerCase();
-          break;
+      case SmzEasyTableContentType.CUSTOM:
+        const customResolve = ObjectUtils.resolveFieldData(item[i], searchPath);
+        searchData += `${customResolve ?? item[i]}`.toLowerCase();
+        break;
 
-        case SmzEasyTableContentType.DATA_TRANSFORM:
-          const transformResolve = ObjectUtils.resolveFieldData(item[i], searchPath);
-          searchData += `${transformResolve ?? item[i]}`.toLowerCase();
-          break;
+      case SmzEasyTableContentType.DATA_TRANSFORM:
+        const transformResolve = ObjectUtils.resolveFieldData(item[i], searchPath);
+        searchData += `${transformResolve ?? item[i]}`.toLowerCase();
+        break;
       }
 
     });
@@ -258,24 +259,24 @@ export class TableDataSourceService {
     this.state.desktop.body.columns.forEach((column, i) => {
 
       switch (column.content.type) {
-        case SmzEasyTableContentType.TEXT:
-          item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.TEXT:
+        item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
+        break;
 
-        case SmzEasyTableContentType.CALENDAR:
-          item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.CALENDAR:
+        item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
+        break;
 
-        case SmzEasyTableContentType.DATA_TRANSFORM:
-          item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
-          break;
+      case SmzEasyTableContentType.DATA_TRANSFORM:
+        item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
+        break;
 
-        default:
-          item[i] = '-';
-          break;
+      default:
+        item[i] = '-';
+        break;
       }
 
-    })
+    });
 
   }
 

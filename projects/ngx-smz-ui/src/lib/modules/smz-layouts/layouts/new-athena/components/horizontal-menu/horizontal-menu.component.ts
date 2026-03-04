@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, inject, Input, OnChanges, OnInit, QueryList, SimpleChanges, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MenuItem, PrimeTemplate } from 'primeng/api';
@@ -8,13 +9,13 @@ import { RouterState } from '@ngxs/router-plugin';
 import { Observable } from 'rxjs';
 
 @Component({
-    selector: 'smz-ui-new-athena-horizontal-menu',
-    templateUrl: './horizontal-menu.component.html',
-    styleUrls: ['./horizontal-menu.component.scss'],
-    host: { "(document:click)": "collapseFromOutside($event)" },
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'smz-ui-new-athena-horizontal-menu',
+  templateUrl: './horizontal-menu.component.html',
+  styleUrls: ['./horizontal-menu.component.scss'],
+  host: { '(document:click)': 'collapseFromOutside($event)' },
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
 export class NewAthenaHorizontalMenuComponent implements OnInit, AfterContentInit, OnChanges {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
@@ -35,26 +36,24 @@ export class NewAthenaHorizontalMenuComponent implements OnInit, AfterContentIni
   public ngAfterContentInit() {
     this.templates.forEach((item) => {
       switch (item.getType()) {
-        case 'headerExtras':
-          this.headerExtrasTemplate = item.template;
-          break;
+      case 'headerExtras':
+        this.headerExtrasTemplate = item.template;
+        break;
       }
     });
   }
 
-  public ngOnChanges(changes: SimpleChanges): void
-  {
-      if (changes['menu'] != null)
-      {
-          const data = changes['menu'].currentValue;
+  public ngOnChanges(changes: SimpleChanges): void {
+    if (changes['menu'] != null) {
+      const data = changes['menu'].currentValue;
 
-          if (data == null) {
-            document.documentElement.style.setProperty('--layout-menu-height', '0em');
-          }
-          else {
-            document.documentElement.style.setProperty('--layout-menu-height', '4em');
-          }
+      if (data == null) {
+        document.documentElement.style.setProperty('--layout-menu-height', '0em');
       }
+      else {
+        document.documentElement.style.setProperty('--layout-menu-height', '4em');
+      }
+    }
   }
 
   public toogleOnly(item: MenuItem, menu: MenuItem[]): void {

@@ -15,18 +15,16 @@ export const ngxsModuleForFeatureUiHephaestusLayoutState = NgxsModule.forFeature
   exports: [
   ]
 })
-export class HephaestusProviderModule
-{
-  public static forRoot(configuration: HephaestusLayout): ModuleWithProviders<HephaestusProviderModule>
-  {
-      return {
-          ngModule: HephaestusProviderModule,
-          providers: [
-              {
-                  provide: HephaestusLayout,
-                  useValue: mergeClone(defaultHephaestusConfig, configuration)
-              }
-          ]
-      };
+export class HephaestusProviderModule {
+  public static forRoot(configuration: HephaestusLayout): ModuleWithProviders<HephaestusProviderModule> {
+    return {
+      ngModule: HephaestusProviderModule,
+      providers: [
+        {
+          provide: HephaestusLayout,
+          useValue: mergeClone(defaultHephaestusConfig, configuration)
+        }
+      ]
+    };
   }
 }

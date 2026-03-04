@@ -6,94 +6,94 @@ import { SmzTableBuilder } from './state-builder';
 
 
 export class SmzEditableTableBuilder<TData> {
-  constructor(private _tableBuilder: SmzTableBuilder<TData>) {
-    _tableBuilder._state.editable.isEditable = true;
-    this._tableBuilder._state.actions.customActions.columnWidth += 150;
+  constructor(private tableBuilderRef: SmzTableBuilder<TData>) {
+    tableBuilderRef.tableState.editable.isEditable = true;
+    this.tableBuilderRef.tableState.actions.customActions.columnWidth += 150;
   }
 
-  public useFlattenResults<T>(): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.mapResults.push((data, changes: EditableChanges<any>) => flattenMapResults(data, changes));
+  public useFlattenResults(): SmzEditableTableBuilder<TData> {
+    this.tableBuilderRef.tableState.editable.mapResults.push((data, changes: EditableChanges<unknown>) => flattenMapResults(data, changes));
     return this;
   }
 
-  public addMappingResults<T>(mapFunction: (data: T, changes: EditableChanges<T>) => any): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.mapResults.push(mapFunction);
+  public addMappingResults<T>(mapFunction: (data: T, changes: EditableChanges<T>) => unknown): SmzEditableTableBuilder<TData> {
+    this.tableBuilderRef.tableState.editable.mapResults.push(mapFunction);
     return this;
   }
 
-  public setCreationAction(action: any, claim?: string, overrideActionPayload?: (row: any) => any): SmzEditableTableBuilder<TData> {
+  public setCreationAction(action: unknown, claim?: string, overrideActionPayload?: (row: unknown) => unknown): SmzEditableTableBuilder<TData> {
 
-    this._tableBuilder._state.editable.actions.creation = action;
-    this._tableBuilder._state.editable.creation.isButtonVisible = true;
-    this._tableBuilder._state.editable.creation.accessClaim = claim;
-    this._tableBuilder._state.editable.creation.overrideActionPayloadCallback = overrideActionPayload;
+    this.tableBuilderRef.tableState.editable.actions.creation = action;
+    this.tableBuilderRef.tableState.editable.creation.isButtonVisible = true;
+    this.tableBuilderRef.tableState.editable.creation.accessClaim = claim;
+    this.tableBuilderRef.tableState.editable.creation.overrideActionPayloadCallback = overrideActionPayload;
 
     return this;
   }
 
   public onCreationInit(onInit: () => void): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.creation.onInit = onInit;
+    this.tableBuilderRef.tableState.editable.creation.onInit = onInit;
     return this;
   }
 
-  public setUpdateAction(action: any, claim?: string, overrideActionPayload?: (row: any) => any): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.actions.update = action;
-    this._tableBuilder._state.editable.update.isButtonVisible = true;
-    this._tableBuilder._state.editable.update.accessClaim = claim;
-    this._tableBuilder._state.editable.update.overrideActionPayloadCallback = overrideActionPayload;
+  public setUpdateAction(action: unknown, claim?: string, overrideActionPayload?: (row: unknown) => unknown): SmzEditableTableBuilder<TData> {
+    this.tableBuilderRef.tableState.editable.actions.update = action;
+    this.tableBuilderRef.tableState.editable.update.isButtonVisible = true;
+    this.tableBuilderRef.tableState.editable.update.accessClaim = claim;
+    this.tableBuilderRef.tableState.editable.update.overrideActionPayloadCallback = overrideActionPayload;
 
     return this;
   }
 
   public setUpdateActionCondition(callback: (row: TData) => boolean): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.update.condition = callback;
+    this.tableBuilderRef.tableState.editable.update.condition = callback;
     return this;
   }
 
   public setRemoveActionCondition(callback: (row: TData) => boolean): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.remove.condition = callback;
+    this.tableBuilderRef.tableState.editable.remove.condition = callback;
     return this;
   }
 
-  public onUpdateInit(onInit: (row: any) => void): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.update.onInit = onInit;
+  public onUpdateInit(onInit: (row: unknown) => void): SmzEditableTableBuilder<TData> {
+    this.tableBuilderRef.tableState.editable.update.onInit = onInit;
     return this;
   }
 
-  public setRemoveAction(action: any, claim?: string, overrideActionPayload?: (row: any) => any): SmzEditableTableBuilder<TData> {
+  public setRemoveAction(action: unknown, claim?: string, overrideActionPayload?: (row: unknown) => unknown): SmzEditableTableBuilder<TData> {
 
-    this._tableBuilder._state.editable.actions.remove = action;
-    this._tableBuilder._state.editable.remove.isButtonVisible = true;
-    this._tableBuilder._state.editable.remove.accessClaim = claim;
-    this._tableBuilder._state.editable.remove.overrideActionPayloadCallback = overrideActionPayload;
+    this.tableBuilderRef.tableState.editable.actions.remove = action;
+    this.tableBuilderRef.tableState.editable.remove.isButtonVisible = true;
+    this.tableBuilderRef.tableState.editable.remove.accessClaim = claim;
+    this.tableBuilderRef.tableState.editable.remove.overrideActionPayloadCallback = overrideActionPayload;
 
     return this;
   }
 
-  public onRemoveInit(onInit: (row: any) => void): SmzEditableTableBuilder<TData> {
-    this._tableBuilder._state.editable.remove.onInit = onInit;
+  public onRemoveInit(onInit: (row: unknown) => void): SmzEditableTableBuilder<TData> {
+    this.tableBuilderRef.tableState.editable.remove.onInit = onInit;
     return this;
   }
 
   public get table(): SmzTableBuilder<TData> {
 
-    const actions = this._tableBuilder._state.editable.actions;
-    if (actions.creation == null && actions.remove == null && actions.update == null) {
+    const actions = this.tableBuilderRef.tableState.editable.actions;
+    if ((actions.creation === null || actions.creation === undefined) && (actions.remove === null || actions.remove === undefined) && (actions.update === null || actions.update === undefined)) {
       throw Error('You did not set any actions at editable builder.');
     }
 
-    return this._tableBuilder;
+    return this.tableBuilderRef;
   }
 
 }
 
 
-export abstract class SmzBaseEditableBuilder<T extends SmzBaseEditableBuilder<T, TData>, TData> {
+export abstract class SmzBaseEditableBuilder<T extends SmzBaseEditableBuilder<T, TColumn, TData>, TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> {
 
-  protected _editable: SmzTableEditableColumn = null;
+  protected editableRef: SmzTableEditableColumn = null;
 
-  constructor(protected _table: SmzTableBuilder<TData>, protected _parent: SmzBaseColumnBuilder<any, TData>, type: SmzEditableType, property: string, data: any) {
-    this._editable = {
+  constructor(protected tableRef: SmzTableBuilder<TData>, protected parentRef: SmzBaseColumnBuilder<TColumn, TData>, type: SmzEditableType, property: string, data: Record<string, unknown>) {
+    this.editableRef = {
       property,
       type,
       data,
@@ -103,114 +103,114 @@ export abstract class SmzBaseEditableBuilder<T extends SmzBaseEditableBuilder<T,
       defaultCreationValue: null
     };
 
-    // this._table._state.editable.update.isButtonVisible = false;
-    // this._table._state.editable.creation.isButtonVisible = false;
-    this._parent._column.editable = this._editable;
-    this._table._state.editable.isEditable = true;
+    // this.tableRef.tableState.editable.update.isButtonVisible = false;
+    // this.tableRef.tableState.editable.creation.isButtonVisible = false;
+    this.parentRef.columnRef.editable = this.editableRef;
+    this.tableRef.tableState.editable.isEditable = true;
   }
 
-  public disableUpdate(): SmzBaseEditableBuilder<T, TData> {
+  public disableUpdate(): SmzBaseEditableBuilder<T, TColumn, TData> {
 
-    this._table._state.editable.update.isButtonVisible = this._table._state.columns.some(x => x.editable.type !== SmzEditableType.NONE);
+    this.tableRef.tableState.editable.update.isButtonVisible = this.tableRef.tableState.columns.some(x => x.editable.type !== SmzEditableType.NONE);
 
     return this;
   }
 
-  public disableCreation(): SmzBaseEditableBuilder<T, TData> {
+  public disableCreation(): SmzBaseEditableBuilder<T, TColumn, TData> {
 
-    this._table._state.editable.creation.isButtonVisible = this._table._state.columns.some(x => x.editable.type !== SmzEditableType.NONE);
-
-    return this;
-  }
-
-  public removeRequirement(): SmzBaseEditableBuilder<T, TData> {
-
-    this._editable.validatorsPreset.isRequired = false;
+    this.tableRef.tableState.editable.creation.isButtonVisible = this.tableRef.tableState.columns.some(x => x.editable.type !== SmzEditableType.NONE);
 
     return this;
   }
 
-  public setMinValidator(min: number): SmzBaseEditableBuilder<T, TData> {
+  public removeRequirement(): SmzBaseEditableBuilder<T, TColumn, TData> {
 
-    this._editable.validatorsPreset.min = min;
-
-    return this;
-  }
-
-  public setMinLengthValidator(minLength: number): SmzBaseEditableBuilder<T, TData> {
-
-    this._editable.validatorsPreset.minLength = minLength;
+    this.editableRef.validatorsPreset.isRequired = false;
 
     return this;
   }
 
-  public setMaxValidator(max: number): SmzBaseEditableBuilder<T, TData> {
+  public setMinValidator(min: number): SmzBaseEditableBuilder<T, TColumn, TData> {
 
-    this._editable.validatorsPreset.max = max;
-
-    return this;
-  }
-
-  public setMaxLengthValidator(maxLength: number): SmzBaseEditableBuilder<T, TData> {
-
-    this._editable.validatorsPreset.maxLength = maxLength;
+    this.editableRef.validatorsPreset.min = min;
 
     return this;
   }
 
-  public get column(): SmzBaseColumnBuilder<any, TData> {
-    return this._parent;
+  public setMinLengthValidator(minLength: number): SmzBaseEditableBuilder<T, TColumn, TData> {
+
+    this.editableRef.validatorsPreset.minLength = minLength;
+
+    return this;
+  }
+
+  public setMaxValidator(max: number): SmzBaseEditableBuilder<T, TColumn, TData> {
+
+    this.editableRef.validatorsPreset.max = max;
+
+    return this;
+  }
+
+  public setMaxLengthValidator(maxLength: number): SmzBaseEditableBuilder<T, TColumn, TData> {
+
+    this.editableRef.validatorsPreset.maxLength = maxLength;
+
+    return this;
+  }
+
+  public get column(): SmzBaseColumnBuilder<TColumn, TData> {
+    return this.parentRef;
   }
 }
 
 
-export class SmzEditableCollectionBuilder<TData> {
-  constructor(protected _table: SmzTableBuilder<TData>, protected _parent: SmzBaseColumnBuilder<any, TData>) {
+export class SmzEditableCollectionBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> {
+  constructor(protected tableRef: SmzTableBuilder<TData>, protected parentRef: SmzBaseColumnBuilder<TColumn, TData>) {
 
   }
 
-  public text(property: string = this._parent._column.field): SmzTextEditableBuilder<TData> {
-    return new SmzTextEditableBuilder(this._table, this._parent, property);
+  public text(property: string = this.parentRef.columnRef.field): SmzTextEditableBuilder<TColumn, TData> {
+    return new SmzTextEditableBuilder(this.tableRef, this.parentRef, property);
   }
 
-  public switch(property: string = this._parent._column.field): SmzSwitchEditableBuilder<TData> {
-    return new SmzSwitchEditableBuilder(this._table, this._parent, property);
+  public switch(property: string = this.parentRef.columnRef.field): SmzSwitchEditableBuilder<TColumn, TData> {
+    return new SmzSwitchEditableBuilder(this.tableRef, this.parentRef, property);
   }
 
-  public dropdown(property: string = this._parent._column.field): SmzDropdownEditableBuilder<TData> {
-    return new SmzDropdownEditableBuilder(this._table, this._parent, property);
+  public dropdown(property: string = this.parentRef.columnRef.field): SmzDropdownEditableBuilder<TColumn, TData> {
+    return new SmzDropdownEditableBuilder(this.tableRef, this.parentRef, property);
   }
 
-  public number(property: string = this._parent._column.field): SmzNumberEditableBuilder<TData> {
-    return new SmzNumberEditableBuilder(this._table, this._parent, property);
+  public number(property: string = this.parentRef.columnRef.field): SmzNumberEditableBuilder<TColumn, TData> {
+    return new SmzNumberEditableBuilder(this.tableRef, this.parentRef, property);
   }
 
-  public get column(): SmzBaseColumnBuilder<any, TData> {
-    return this._parent;
-  }
-}
-
-export class SmzTextEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzTextEditableBuilder<TData>, TData> {
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzBaseColumnBuilder<any, TData>, property: string) {
-    super(_table, _parent, SmzEditableType.TEXT, property, {});
+  public get column(): SmzBaseColumnBuilder<TColumn, TData> {
+    return this.parentRef;
   }
 }
 
-export class SmzSwitchEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzSwitchEditableBuilder<TData>, TData> {
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzBaseColumnBuilder<any, TData>, property: string) {
-    super(_table, _parent, SmzEditableType.SWITCH, property, {});
+export class SmzTextEditableBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> extends SmzBaseEditableBuilder<SmzTextEditableBuilder<TColumn, TData>, TColumn, TData> {
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzBaseColumnBuilder<TColumn, TData>, property: string) {
+    super(tableRef, parentRef, SmzEditableType.TEXT, property, {});
   }
 }
 
-export class SmzDropdownEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzDropdownEditableBuilder<TData>, TData> {
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzBaseColumnBuilder<any, TData>, property: string, placeholder = 'Selecione uma opção') {
-    super(_table, _parent, SmzEditableType.DROPDOWN, property, {});
+export class SmzSwitchEditableBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> extends SmzBaseEditableBuilder<SmzSwitchEditableBuilder<TColumn, TData>, TColumn, TData> {
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzBaseColumnBuilder<TColumn, TData>, property: string) {
+    super(tableRef, parentRef, SmzEditableType.SWITCH, property, {});
+  }
+}
 
-    (this._editable.data as SmzDropdownEditable).placeholder = placeholder;
+export class SmzDropdownEditableBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> extends SmzBaseEditableBuilder<SmzDropdownEditableBuilder<TColumn, TData>, TColumn, TData> {
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzBaseColumnBuilder<TColumn, TData>, property: string, placeholder: string = 'Selecione uma opção') {
+    super(tableRef, parentRef, SmzEditableType.DROPDOWN, property, {});
+
+    (this.editableRef.data as SmzDropdownEditable).placeholder = placeholder;
   }
 
-  public setOptions(options: any[]): SmzDropdownEditableBuilder<TData> {
-    const data: SmzDropdownEditable = this._editable.data as SmzDropdownEditable;
+  public setOptions(options: unknown[]): SmzDropdownEditableBuilder<TColumn, TData> {
+    const data: SmzDropdownEditable = this.editableRef.data as SmzDropdownEditable;
 
     data.sourceType = 'object';
     data.sourceData = options;
@@ -218,8 +218,8 @@ export class SmzDropdownEditableBuilder<TData> extends SmzBaseEditableBuilder<Sm
     return this;
   }
 
-  public setSelector(selector: any): SmzDropdownEditableBuilder<TData> {
-    const data: SmzDropdownEditable = this._editable.data as SmzDropdownEditable;
+  public setSelector(selector: () => unknown): SmzDropdownEditableBuilder<TColumn, TData> {
+    const data: SmzDropdownEditable = this.editableRef.data as SmzDropdownEditable;
 
     data.sourceType = 'selector';
     data.sourceData = selector;
@@ -228,9 +228,9 @@ export class SmzDropdownEditableBuilder<TData> extends SmzBaseEditableBuilder<Sm
   }
 }
 
-export class SmzNumberEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzNumberEditableBuilder<TData>, TData> {
-  constructor(protected override _table: SmzTableBuilder<TData>, protected override _parent: SmzBaseColumnBuilder<any, TData>, property: string) {
-    super(_table, _parent, SmzEditableType.NUMBER, property, {
+export class SmzNumberEditableBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> extends SmzBaseEditableBuilder<SmzNumberEditableBuilder<TColumn, TData>, TColumn, TData> {
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzBaseColumnBuilder<TColumn, TData>, property: string) {
+    super(tableRef, parentRef, SmzEditableType.NUMBER, property, {
       mode: 'decimal',
       minFractionDigits: null,
       maxFractionDigits: null,
@@ -244,8 +244,8 @@ export class SmzNumberEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzN
     });
   }
 
-  public setDecimal(digits: number): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public setDecimal(digits: number): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
 
     data.mode = 'decimal';
     data.minFractionDigits = digits;
@@ -254,8 +254,8 @@ export class SmzNumberEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzN
     return this;
   }
 
-  public setFraction(minFractionDigits: number, maxFractionDigits: number): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public setFraction(minFractionDigits: number, maxFractionDigits: number): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
 
     data.mode = 'decimal';
     data.minFractionDigits = minFractionDigits;
@@ -264,43 +264,43 @@ export class SmzNumberEditableBuilder<TData> extends SmzBaseEditableBuilder<SmzN
     return this;
   }
 
-  public addPrefix(prefix: string): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public addPrefix(prefix: string): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
     data.prefix = prefix;
 
     return this;
   }
 
-  public addSufix(suffix: string): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public addSufix(suffix: string): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
     data.suffix = suffix;
 
     return this;
   }
 
-  public showSpinners(): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public showSpinners(): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
     data.showButtons = true;
 
     return this;
   }
 
-  public showClear(): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public showClear(): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
     data.showClear = true;
 
     return this;
   }
 
-  public forbidEmpty(): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public forbidEmpty(): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
     data.allowEmpty = false;
 
     return this;
   }
 
-  public useGrouping(): SmzNumberEditableBuilder<TData> {
-    const data: SmzNumberEditable = this._editable.data as SmzNumberEditable;
+  public useGrouping(): SmzNumberEditableBuilder<TColumn, TData> {
+    const data: SmzNumberEditable = this.editableRef.data as SmzNumberEditable;
     data.useGrouping = true;
 
     return this;

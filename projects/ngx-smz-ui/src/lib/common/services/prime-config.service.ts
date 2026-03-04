@@ -35,13 +35,14 @@ export class PrimeConfigService {
         filter.getMinutes() === 0 &&
         filter.getSeconds() === 0;
 
-    if (isTimeIgnored) {
+      if (isTimeIgnored) {
       // Compara apenas a data (dia, mês, ano)
-      return moment(value).isSame(filter, 'day');
-    } else {
+        return moment(value).isSame(filter, 'day');
+      }
+      else {
       // Compara a data completa (data e hora)
-      return moment(value).isSame(filter, 'minute');
-    }
+        return moment(value).isSame(filter, 'minute');
+      }
     });
 
     this.filterUtils.register(FilterMatchMode.DATE_BEFORE, (value: Date, filter: Date): boolean => {
@@ -91,19 +92,20 @@ export class PrimeConfigService {
     this.filterUtils.register('array-some', (value: SimpleNamedEntity[], filters: SimpleNamedEntity[]) => {
       // console.log('array-some', value, filters);
       if (filters === undefined || filters === null || filters.length === 0) {
-          return true;
+        return true;
       }
       const results = value?.some(v => filters?.some(f => f.id === v.id));
       return results;
     });
 
     // register filter type for array items, when filter has every value
-    this.filterUtils.register('array-every', (value: any[], filters) => {
-      if (filters === undefined || filters === null || filters.length === 0) {
-          return true;
+    this.filterUtils.register('array-every', (value: unknown[], filters: unknown) => {
+      const filterArray = Array.isArray(filters) ? filters : [];
+      if (filterArray.length === 0) {
+        return true;
       }
 
-      return value.every(v => filters.includes(v));
+      return value.every(v => (filterArray as unknown[]).includes(v));
     });
   }
 

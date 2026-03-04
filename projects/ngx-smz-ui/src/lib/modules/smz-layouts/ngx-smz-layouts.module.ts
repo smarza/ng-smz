@@ -13,27 +13,25 @@ registerLocaleData(localePt, 'pt-BR');
 moment.locale('pt-br');
 
 @NgModule({
-    declarations: [],
-    imports: [
-        BrowserAnimationsModule,
-        CommonModule,
-        NgxSmzLayoutsRoutingModule,
-        NgxSmzRouterParamsModule,
-    ],
-    exports: [],
+  declarations: [],
+  imports: [
+    BrowserAnimationsModule,
+    CommonModule,
+    NgxSmzLayoutsRoutingModule,
+    NgxSmzRouterParamsModule,
+  ],
+  exports: [],
 })
-export class NgxSmzLayoutsModule
-{
-    public static forRoot(): ModuleWithProviders<NgxSmzLayoutsModule>
-    {
+export class NgxSmzLayoutsModule {
+  public static forRoot(): ModuleWithProviders<NgxSmzLayoutsModule> {
 
-        return {
-            ngModule: NgxSmzLayoutsModule,
-            providers: [
-                { provide: LOCALE_ID, useValue: 'pt-BR' },
-                { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' },
-            ]
-        };
-    }
+    return {
+      ngModule: NgxSmzLayoutsModule,
+      providers: [
+        { provide: LOCALE_ID, useValue: 'pt-BR' },
+        { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' },
+      ]
+    };
+  }
 }
 

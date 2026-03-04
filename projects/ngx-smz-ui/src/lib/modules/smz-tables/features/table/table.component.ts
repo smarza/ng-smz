@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, guard-for-in, no-cond-assign */
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
 import { PrimeTemplate, FilterMetadata } from 'primeng/api';
 import { SmzContentType, SmzExportableContentType } from '../../models/content-types';
@@ -26,11 +27,11 @@ import { GlobalInjector } from '../../../../common/services/global-injector';
 import { Table } from 'primeng/table';
 
 @Component({
-    selector: 'smz-ui-table',
-    templateUrl: './table.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [TableEditableService, TableFormsService],
-    standalone: false
+  selector: 'smz-ui-table',
+  templateUrl: './table.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [TableEditableService, TableFormsService],
+  standalone: false
 })
 export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentInit, OnChanges, OnDestroy {
   public uiConfig = GlobalInjector.config;
@@ -40,7 +41,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   @ViewChild('columnMultiselect') public columnMultiselect: any;
   @Input() public state: SmzTableState;
   @Input() public items: any[] = [];
-  @Input() public loading: boolean = false;
+  @Input() public loading = false;
   @Output() public selectionChange: EventEmitter<any> = new EventEmitter<any>();
   @Output() public filterChange: EventEmitter<any> = new EventEmitter<any>();
   @Output() public columnVisibilityChange: EventEmitter<string[]> = new EventEmitter<string[]>();
@@ -68,7 +69,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     text: SmzContentType.TEXT,
     custom: SmzContentType.CUSTOM,
     dataTransform: SmzContentType.DATA_TRANSFORM
-  }
+  };
   public editableTypes = {
     none: SmzEditableType.NONE,
     custom: SmzEditableType.CUSTOM,
@@ -78,7 +79,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     dropdown: SmzEditableType.DROPDOWN,
     switch: SmzEditableType.SWITCH,
     number: SmzEditableType.NUMBER,
-  }
+  };
   public filterTypes = {
     boolean: SmzFilterType.BOOLEAN,
     date: SmzFilterType.DATE,
@@ -89,7 +90,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     multiselect: SmzFilterType.MULTI_SELECT,
     multiselect_array: SmzFilterType.MULTI_SELECT_ARRAY,
     multiselect_string: SmzFilterType.MULTI_SELECT_STRING
-  }
+  };
 
   constructor(
     public cdr: ChangeDetectorRef,
@@ -106,15 +107,16 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   public hasFilters(): boolean {
-    for (let key in this.table?.filters) {
-      let filter = this.table.filters[key];
+    for (const key in this.table?.filters) {
+      const filter = this.table.filters[key];
       if (Array.isArray(filter)) {
-        for (let subFilter of filter) {
+        for (const subFilter of filter) {
           if (subFilter.value !== null) {
             return true;
           }
         }
-      } else {
+      }
+      else {
         if (filter.value !== null) {
           return true;
         }
@@ -143,11 +145,11 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
       this.state.columns
         .filter(x => x.isVisible)
         .map(x => x.field)
-      );
+    );
 
-      if(triggerViewport) {
-        this.viewportChange();
-      }
+    if(triggerViewport) {
+      this.viewportChange();
+    }
   }
 
   public hideColumn(column: SmzTableColumn, context: SmzTableContext): void {
@@ -162,8 +164,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     this.selectedColumns = this.selectedColumns.filter(x => x.field !== column.field);
   }
 
-  public ngAfterViewInit(): void
-  {
+  public ngAfterViewInit(): void {
     setTimeout(() => {
       this.initializeState();
     }, 0);
@@ -181,14 +182,14 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     if (this.state.viewport?.state?.isEnabled) {
 
       switch (this.state.viewport?.state?.persistance) {
-        case 'auto':
-          this.loadViewportFromLocalStorage();
-          break;
-        case 'manual':
-          this.loadViewportFromManualCallback();
-          break;
-        default:
-          break;
+      case 'auto':
+        this.loadViewportFromLocalStorage();
+        break;
+      case 'manual':
+        this.loadViewportFromManualCallback();
+        break;
+      default:
+        break;
       }
 
       // Executar atualização da viewport com dados default de pesquisa global, filtros de coluna e ordenação
@@ -266,9 +267,9 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
         this.table.firstChange.emit(this.table.first);
 
         if (this.table.scrollable) {
-            this.table.resetScrollTop();
+          this.table.resetScrollTop();
         }
-    }
+      }
 
       this.table.sortSingle();
 
@@ -324,37 +325,37 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     this.templates.forEach((item) => {
       switch (item.getType()) {
 
-        case 'content':
-          this.contentTemplate = item.template;
-          break;
+      case 'content':
+        this.contentTemplate = item.template;
+        break;
 
-        case 'editable':
-          this.editableTemplate = item.template;
-          break;
+      case 'editable':
+        this.editableTemplate = item.template;
+        break;
 
-        case 'actions':
-          this.actionsTemplate = item.template;
-          break;
+      case 'actions':
+        this.actionsTemplate = item.template;
+        break;
 
-        case 'caption':
-          this.captionTemplate = item.template;
-          break;
+      case 'caption':
+        this.captionTemplate = item.template;
+        break;
 
-        case 'toolbar':
-          this.toolbarTemplate = item.template;
-          break;
+      case 'toolbar':
+        this.toolbarTemplate = item.template;
+        break;
 
-        case 'emptyActions':
-          this.emptyActionsTemplate = item.template;
-          break;
+      case 'emptyActions':
+        this.emptyActionsTemplate = item.template;
+        break;
 
-        case 'emptyState':
-          this.emptyStateTemplate = item.template;
-          break;
+      case 'emptyState':
+        this.emptyStateTemplate = item.template;
+        break;
 
-        case 'rowContent':
-          this.rowContentTemplate = item.template;
-          break;
+      case 'rowContent':
+        this.rowContentTemplate = item.template;
+        break;
       }
     });
   }
@@ -460,8 +461,8 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                 const normalizedField = column.field.replace(/\.+/g, '');
 
                 switch (column.type) {
-                  case SmzExportableContentType.AUTODETECT:
-                    return _
+                case SmzExportableContentType.AUTODETECT:
+                  return _
                       .auto(normalizedField, column.header)
                         .if(this.state.styles.columnsWidth?.maxWidth != null)
                           .setMaxWidthInPixels(this.state.styles.columnsWidth.maxWidth)
@@ -469,10 +470,10 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                         .if(column.isMultilined)
                           .setAsMultilined(column.newLineSeparator)
                           .endIf
-                        .column
+                        .column;
 
-                    case SmzExportableContentType.DATETIME:
-                      return _
+                case SmzExportableContentType.DATETIME:
+                  return _
                         .date(normalizedField, column.header)
                           .if(this.state.styles.columnsWidth?.maxWidth != null)
                             .setMaxWidthInPixels(this.state.styles.columnsWidth.maxWidth)
@@ -481,10 +482,10 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                             .setAsMultilined(column.newLineSeparator)
                             .endIf
                           .setDateFormat(column.dataFormat)
-                          .column
+                          .column;
 
-                  case SmzExportableContentType.TEXT:
-                    return _
+                case SmzExportableContentType.TEXT:
+                  return _
                       .text(normalizedField, column.header)
                         .if(this.state.styles.columnsWidth?.maxWidth != null)
                           .setMaxWidthInPixels(this.state.styles.columnsWidth.maxWidth)
@@ -492,11 +493,11 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                         .if(column.isMultilined)
                           .setAsMultilined(column.newLineSeparator)
                           .endIf
-                        .column
+                        .column;
 
-                  case SmzExportableContentType.NUMBER:
+                case SmzExportableContentType.NUMBER:
 
-                    return _
+                  return _
                       .number(normalizedField, column.header)
                         .if(this.state.styles.columnsWidth?.maxWidth != null)
                           .setMaxWidthInPixels(this.state.styles.columnsWidth.maxWidth)
@@ -505,11 +506,11 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                           .setAsMultilined(column.newLineSeparator)
                           .endIf
                         .setFormat(column.dataFormat)
-                        .column
+                        .column;
 
-                  case SmzExportableContentType.BOOLEAN:
+                case SmzExportableContentType.BOOLEAN:
 
-                    return _
+                  return _
                       .text(normalizedField, column.header)
                         .if(this.state.styles.columnsWidth?.maxWidth != null)
                           .setMaxWidthInPixels(this.state.styles.columnsWidth.maxWidth)
@@ -517,11 +518,11 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                         .if(column.isMultilined)
                           .setAsMultilined(column.newLineSeparator)
                           .endIf
-                        .column
+                        .column;
 
-                  case SmzExportableContentType.HYPERLINK:
+                case SmzExportableContentType.HYPERLINK:
 
-                    return _
+                  return _
                       .hyperlink(normalizedField, column.header)
                         .if(this.state.styles.columnsWidth?.maxWidth != null)
                           .setMaxWidthInPixels(this.state.styles.columnsWidth.maxWidth)
@@ -529,10 +530,10 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
                         .if(column.isMultilined)
                           .setAsMultilined(column.newLineSeparator)
                           .endIf
-                        .column
+                        .column;
 
-                  default:
-                    return _;
+                default:
+                  return _;
                 }
 
               })
@@ -559,39 +560,40 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
       const result = column.callback(resolve, item, index);
 
       switch (column.type) {
-        case SmzExportableContentType.BOOLEAN:
-          results[normalizedField] = isBoolean(result) ? result : '';
-          break;
-        case SmzExportableContentType.TEXT:
-          results[normalizedField] = result?.toString() ?? '';
-          break;
-        case SmzExportableContentType.HYPERLINK:
-          try {
-            const regex = /<a\s+(?:[^>]*?\s+)?href="([^"]*)"/gm;
-            const matches = [];
-            let match;
+      case SmzExportableContentType.BOOLEAN:
+        results[normalizedField] = isBoolean(result) ? result : '';
+        break;
+      case SmzExportableContentType.TEXT:
+        results[normalizedField] = result?.toString() ?? '';
+        break;
+      case SmzExportableContentType.HYPERLINK:
+        try {
+          const regex = /<a\s+(?:[^>]*?\s+)?href="([^"]*)"/gm;
+          const matches = [];
+          let match;
 
-            while (match = regex.exec((result as string).toString())) {
-              matches.push(match[1]);
-            }
-
-            if (matches.length > 0) {
-              results[normalizedField] = matches.join(';');
-            }
-            else {
-              results[normalizedField] = '';
-            }
-          } catch (error) {
-            console.warn(`Could not perform regex on the hyperlink ${column.field}`);
+          while (match = regex.exec((result as string).toString())) {
+            matches.push(match[1]);
           }
 
-          break;
-        case SmzExportableContentType.NONE:
-          results[normalizedField] = '';
-          break;
-        default:
-          results[normalizedField] = result;
-          break;
+          if (matches.length > 0) {
+            results[normalizedField] = matches.join(';');
+          }
+          else {
+            results[normalizedField] = '';
+          }
+        }
+        catch (error) {
+          console.warn(`Could not perform regex on the hyperlink ${column.field}`);
+        }
+
+        break;
+      case SmzExportableContentType.NONE:
+        results[normalizedField] = '';
+        break;
+      default:
+        results[normalizedField] = result;
+        break;
       }
 
     });
@@ -643,14 +645,14 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
         const viewportData = this.extractViewportStateData();
 
         switch (this.state.viewport?.state?.persistance) {
-          case 'auto':
-            this.saveViewportOnLocalStorage(viewportData);
-            break;
-          case 'manual':
-            this.state.viewport.state.manual.saveCallback(viewportData);
-            break;
-          default:
-            break;
+        case 'auto':
+          this.saveViewportOnLocalStorage(viewportData);
+          break;
+        case 'manual':
+          this.state.viewport.state.manual.saveCallback(viewportData);
+          break;
+        default:
+          break;
         }
       }
 
@@ -690,14 +692,14 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
         const viewportData = this.extractViewportStateData();
 
         switch (this.state.viewport?.state?.persistance) {
-          case 'auto':
-            this.saveViewportOnLocalStorage(viewportData);
-            break;
-          case 'manual':
-            this.state.viewport.state.manual.saveCallback(viewportData);
-            break;
-          default:
-            break;
+        case 'auto':
+          this.saveViewportOnLocalStorage(viewportData);
+          break;
+        case 'manual':
+          this.state.viewport.state.manual.saveCallback(viewportData);
+          break;
+        default:
+          break;
         }
       }
 

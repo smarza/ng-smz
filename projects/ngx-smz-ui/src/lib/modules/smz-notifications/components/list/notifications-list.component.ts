@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { NotificationsUiActions } from '../../../../state/ui/notifications/notifications.actions';
@@ -10,12 +11,12 @@ import { NotificationsUiSelectors } from '../../../../state/ui/notifications/not
 import { GlobalInjector } from '../../../../common/services/global-injector';
 
 @Component({
-    selector: 'smz-notifications-list',
-    templateUrl: 'notifications-list.component.html',
-    styleUrls: ['notifications-list.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-notifications-list',
+  templateUrl: 'notifications-list.component.html',
+  styleUrls: ['notifications-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 
 export class NotificationsListComponent {
@@ -41,7 +42,7 @@ export class NotificationsListComponent {
       rebuild: () => this.setupArchivedTable(),
       count$: this.store.select(NotificationsUiSelectors.archivedCount)
     }
-  ]
+  ];
   public currentFolder = this.folders[0];
   constructor() {
     this.setupInboxTable();
@@ -76,7 +77,7 @@ export class NotificationsListComponent {
 
     this.tableState = this.buildBaseTable()
       .setSize('small')
-      .setTitle(`Caixa de Entrada`)
+      .setTitle('Caixa de Entrada')
       .setRowClickCallback((event: NotificationData) => {
         if (!this.store.selectSnapshot(NotificationsUiSelectors.hasRuningRequest)) {
           this.store.dispatch(new NotificationsUiActions.MarkAsViewed([event.id]));
@@ -97,7 +98,7 @@ export class NotificationsListComponent {
   public setupArchivedTable(): void {
 
     this.tableState = this.buildBaseTable()
-      .setTitle(`Arquivados`)
+      .setTitle('Arquivados')
       .batchMenu()
         .item('', 'fa-solid fa-inbox', 'Mover Seleção para Caixa de Entrada')
           .setCallback((event: NotificationData[]) => this.moveToInbox(event))

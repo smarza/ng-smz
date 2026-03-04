@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, no-case-declarations */
 import { Injectable } from '@angular/core';
 import { Actions, ofActionSuccessful, Store } from '@ngxs/store';
 import { GlobalInjector } from '../../../common/services/global-injector';
@@ -14,24 +15,24 @@ export class SmzNotificationsService {
     const updateMethod = GlobalInjector.config.rbkUtils.notifications.updateMethod ?? 'interval';
 
     switch (updateMethod) {
-      case 'interval':
+    case 'interval':
 
-        this.actions$.pipe(ofActionSuccessful(AuthenticationActions.LocalLoginSuccess)).subscribe(() => {
-          this.loadAll();
-        });
+      this.actions$.pipe(ofActionSuccessful(AuthenticationActions.LocalLoginSuccess)).subscribe(() => {
+        this.loadAll();
+      });
 
-        this.actions$.pipe(ofActionSuccessful(AuthenticationActions.RemoteLoginSuccess)).subscribe(() => {
-          this.loadAll();
-        });
+      this.actions$.pipe(ofActionSuccessful(AuthenticationActions.RemoteLoginSuccess)).subscribe(() => {
+        this.loadAll();
+      });
 
-        const timer = setInterval(() => {
-          this.loadAll();
-        }, updateRate);
+      const timer = setInterval(() => {
+        this.loadAll();
+      }, updateRate);
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
   }
 

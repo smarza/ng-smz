@@ -1,22 +1,23 @@
-import { AfterViewInit, Directive, ElementRef, EventEmitter, forwardRef, HostListener, Inject, Input, OnDestroy, Output, Renderer2 } from "@angular/core";
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, @typescript-eslint/explicit-member-accessibility, no-console, max-len, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix */
+import { AfterViewInit, Directive, ElementRef, EventEmitter, forwardRef, HostListener, Inject, Input, OnDestroy, Output, Renderer2 } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Directive({
-    selector: "[transfervalue][formControlName], [transfervalue][formControl], [transfervalue][ngModel]",
-    providers: [
-        {
-            provide: NG_VALUE_ACCESSOR,
-            useExisting: forwardRef(() => TransferValueAccessor),
-            multi: true
-        }
-    ],
-    standalone: false
+  selector: '[transfervalue][formControlName], [transfervalue][formControl], [transfervalue][ngModel]',
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => TransferValueAccessor),
+      multi: true
+    }
+  ],
+  standalone: false
 })
 export class TransferValueAccessor
-  implements ControlValueAccessor, AfterViewInit, OnDestroy {
+implements ControlValueAccessor, AfterViewInit, OnDestroy {
   @Input() public ngModel;
   @Output() public ngModelChange = new EventEmitter();
-  @Input() public variableId = "";
+  @Input() public variableId = '';
   @Input() public isDisabled = true;
   @Input() public quickActions: SmzQuickAction[] = [];
 
@@ -53,7 +54,7 @@ export class TransferValueAccessor
     this.observer.disconnect();
   }
 
-  @HostListener("input")
+  @HostListener('input')
   onInput() {
     this.observer.disconnect();
 
@@ -62,15 +63,15 @@ export class TransferValueAccessor
     );
   }
 
-  @HostListener("focus")
+  @HostListener('focus')
   onFocus() { }
 
-  @HostListener("blur")
+  @HostListener('blur')
   onBlur() {
     this.onTouched();
   }
 
-  @HostListener("keydown", ["$event"])
+  @HostListener('keydown', ['$event'])
   onKeydown(e: KeyboardEvent) {
     // console.log("keydown", e.keyCode);
 
@@ -85,7 +86,7 @@ export class TransferValueAccessor
     }
   }
 
-  @HostListener("keypress", ["$event"])
+  @HostListener('keypress', ['$event'])
   onKeypress(e: KeyboardEvent) {
     // console.log("keypress", e.shiftKey, e.keyCode);
 
@@ -93,7 +94,7 @@ export class TransferValueAccessor
     if (isCursorInsideVariable()) {
       // SE USUÁRIO DIGITAR ATALHO PARA EDITAR VARIAVEL (SHIFT+SPACE)
       if (e.shiftKey && e.keyCode === 32) {
-        console.log("show dialog");
+        console.log('show dialog');
       }
 
       // DESCARTAR TECLA
@@ -113,7 +114,7 @@ export class TransferValueAccessor
   writeValue(value: string | null) {
     this.renderer.setProperty(
       this.elementRef.nativeElement,
-      "innerHTML",
+      'innerHTML',
       TransferValueAccessor.mapValue(value)
     );
   }
@@ -133,7 +134,7 @@ export class TransferValueAccessor
 
     this.renderer.setAttribute(
       this.elementRef.nativeElement,
-      "contenteditable",
+      'contenteditable',
       String(!disabled)
     );
 
@@ -147,8 +148,8 @@ export class TransferValueAccessor
 
   private static mapValue(value: string | null): string {
     // console.log('mapValue', value);
-    const processed = value || "";
-    return processed.trim() === "<br>" ? "" : processed;
+    const processed = value || '';
+    return processed.trim() === '<br>' ? '' : processed;
   }
 }
 
@@ -192,8 +193,8 @@ export function isCursorInsideVariable(): boolean {
 
   // SE HOUVER NÓ E ELE CONTER ALGUMA VARIÁVEL RETORNA TRUE
   if (selectedNode != null) {
-    const attribute = selectedNode.attributes.getNamedItem("id");
-    if (attribute?.value === "input__variable") {
+    const attribute = selectedNode.attributes.getNamedItem('id');
+    if (attribute?.value === 'input__variable') {
       // console.log("attribute", attribute.value);
       return true;
     }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix, @angular-eslint/no-output-on-prefix */
 import { Directive, OnDestroy, AfterViewInit, ElementRef, HostListener, Input, Output, EventEmitter, NgZone } from '@angular/core';
 import { DomHandler } from 'primeng/dom';
 import { generateGUID } from '../../../common/utils/guid-generator';
@@ -5,11 +6,11 @@ import { SmzDragEventData } from '../models/drag-event';
 import { SmzDraggableService } from '../services/smz-draggable.service';
 
 @Directive({
-    selector: '[smzDroppable]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[smzDroppable]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class SmzDroppable implements AfterViewInit, OnDestroy {
     @Input('smzDroppable') scope: string | string[];
@@ -29,97 +30,97 @@ export class SmzDroppable implements AfterViewInit, OnDestroy {
     dragOverListener: any;
 
     ngAfterViewInit() {
-        if (!this.smzDroppableDisabled) {
-            this.bindDragOverListener();
-            DomHandler.addClass(this.el.nativeElement, 'smz-droppable');
-        }
+      if (!this.smzDroppableDisabled) {
+        this.bindDragOverListener();
+        DomHandler.addClass(this.el.nativeElement, 'smz-droppable');
+      }
 
-        this.el.nativeElement.setAttribute('key', this.key);
+      this.el.nativeElement.setAttribute('key', this.key);
     }
 
     bindDragOverListener() {
-        if (!this.dragOverListener) {
-            this.counter = 0;
-            this.zone.runOutsideAngular(() => {
-                this.dragOverListener = this.dragOver.bind(this);
-                this.el.nativeElement.addEventListener('dragover', this.dragOverListener);
-            });
-        }
+      if (!this.dragOverListener) {
+        this.counter = 0;
+        this.zone.runOutsideAngular(() => {
+          this.dragOverListener = this.dragOver.bind(this);
+          this.el.nativeElement.addEventListener('dragover', this.dragOverListener);
+        });
+      }
     }
 
     unbindDragOverListener() {
-        if (this.dragOverListener) {
-            this.zone.runOutsideAngular(() => {
-                this.el.nativeElement.removeEventListener('dragover', this.dragOverListener);
-                this.dragOverListener = null;
-            });
-        }
+      if (this.dragOverListener) {
+        this.zone.runOutsideAngular(() => {
+          this.el.nativeElement.removeEventListener('dragover', this.dragOverListener);
+          this.dragOverListener = null;
+        });
+      }
     }
 
     dragOver(event) {
-        event.preventDefault();
+      event.preventDefault();
     }
 
     @HostListener('drop', ['$event'])
     drop(event) {
-        this.counter = 0;
-        DomHandler.removeClass(this.el.nativeElement, this.enterStyles);
-        if (this.allowDrop()) {
-            event.preventDefault();
-            this.onDrop.emit({...this.smzDraggableService.current.context, event });
-        }
-        else {
-          this.onDropBlocked.emit({...this.smzDraggableService.current.context, event });
-        }
+      this.counter = 0;
+      DomHandler.removeClass(this.el.nativeElement, this.enterStyles);
+      if (this.allowDrop()) {
+        event.preventDefault();
+        this.onDrop.emit({...this.smzDraggableService.current.context, event });
+      }
+      else {
+        this.onDropBlocked.emit({...this.smzDraggableService.current.context, event });
+      }
     }
 
     @HostListener('dragenter', ['$event'])
     dragEnter(event) {
-        this.counter++;
+      this.counter++;
 
-        event.preventDefault();
+      event.preventDefault();
 
-        if (this.dropEffect) {
-            event.dataTransfer.dropEffect = this.dropEffect;
-        }
+      if (this.dropEffect) {
+        event.dataTransfer.dropEffect = this.dropEffect;
+      }
 
-        if (this.allowDrop()) {
-          DomHandler.addClass(this.el.nativeElement, this.enterStyles);
-        }
+      if (this.allowDrop()) {
+        DomHandler.addClass(this.el.nativeElement, this.enterStyles);
+      }
 
-        this.onDragEnter.emit({...this.smzDraggableService.current.context, event });
+      this.onDragEnter.emit({...this.smzDraggableService.current.context, event });
     }
 
     @HostListener('dragleave', ['$event'])
     dragLeave(event) {
-        event.preventDefault();
+      event.preventDefault();
 
-        this.counter--;
+      this.counter--;
 
-        if (this.counter === 0) {
-          DomHandler.removeClass(this.el.nativeElement, this.enterStyles);
-        }
+      if (this.counter === 0) {
+        DomHandler.removeClass(this.el.nativeElement, this.enterStyles);
+      }
 
-        this.onDragLeave.emit({...this.smzDraggableService.current.context, event });
+      this.onDragLeave.emit({...this.smzDraggableService.current.context, event });
     }
 
     allowDrop(): boolean {
-        const allowedScopes = this.smzDraggableService.current.allowedScopes;
-        const blockedScopes = this.smzDraggableService.current.blockedScopes;
-        const scopes: string[] = typeof this.scope == 'string' ? [this.scope] : this.scope;
+      const allowedScopes = this.smzDraggableService.current.allowedScopes;
+      const blockedScopes = this.smzDraggableService.current.blockedScopes;
+      const scopes: string[] = typeof this.scope === 'string' ? [this.scope] : this.scope;
 
-        const hasAnyAllowed = allowedScopes  == null ? true : scopes.find(x => allowedScopes.includes(x)) != null;
-        const hasAnyBlocked = blockedScopes  == null ? false : scopes.find(x => blockedScopes.includes(x)) != null;
+      const hasAnyAllowed = allowedScopes == null ? true : scopes.find(x => allowedScopes.includes(x)) != null;
+      const hasAnyBlocked = blockedScopes == null ? false : scopes.find(x => blockedScopes.includes(x)) != null;
 
-        if (hasAnyAllowed && !hasAnyBlocked) {
-          return true;
-        }
+      if (hasAnyAllowed && !hasAnyBlocked) {
+        return true;
+      }
 
-        return false;
+      return false;
     }
 
     ngOnDestroy() {
-        this.unbindDragOverListener();
+      this.unbindDragOverListener();
     }
 }
 

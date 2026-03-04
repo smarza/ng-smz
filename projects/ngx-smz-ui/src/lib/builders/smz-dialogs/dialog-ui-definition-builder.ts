@@ -7,7 +7,7 @@ import { GlobalInjector } from '../../common/services/global-injector';
 export class SmzDialogUiDefinitionBuilder<TResponse> extends SmzBaseUiDefinitionBuilder<SmzDialogUiDefinitionBuilder<TResponse>> {
   protected override that = this;
 
-  constructor(public _dialogBuilder: SmzDialogBuilder<TResponse>, private entityName: string) {
+  constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse>, private entityName: string) {
     super();
   }
 
@@ -32,23 +32,21 @@ export class SmzDialogUiDefinitionBuilder<TResponse> extends SmzBaseUiDefinition
     const store = GlobalInjector.instance.get(Store);
 
     switch (this.behavior) {
-      case 'creation':
-        // Creation
-        const creationInputs = convertFormCreationFeature(this.entityName, store, this.dataEntity, this.uiDefinitionOptions);
-        this._dialogBuilder._state.features.push(creationInputs);
-        return this._dialogBuilder;
-
-      case 'update':
-        // Update
-        const updateInputs = convertFormUpdateFeature(this.entityName, store, this.dataEntity, this.uiDefinitionOptions);
-        this._dialogBuilder._state.features.push(updateInputs);
-        return this._dialogBuilder;
-
-      default:
-        // Legacy
-        const inputs = convertFormFeature(this.entityName, store, this.dataEntity, this.uiDefinitionOptions);
-        this._dialogBuilder._state.features.push(inputs);
-        return this._dialogBuilder;
+    case 'creation': {
+      const creationInputs = convertFormCreationFeature(this.entityName, store, this.dataEntity, this.uiDefinitionOptions);
+      this.dialogBuilderRef.dialogState.features.push(creationInputs);
+      return this.dialogBuilderRef;
+    }
+    case 'update': {
+      const updateInputs = convertFormUpdateFeature(this.entityName, store, this.dataEntity, this.uiDefinitionOptions);
+      this.dialogBuilderRef.dialogState.features.push(updateInputs);
+      return this.dialogBuilderRef;
+    }
+    default: {
+      const inputs = convertFormFeature(this.entityName, store, this.dataEntity, this.uiDefinitionOptions);
+      this.dialogBuilderRef.dialogState.features.push(inputs);
+      return this.dialogBuilderRef;
+    }
     }
 
   }

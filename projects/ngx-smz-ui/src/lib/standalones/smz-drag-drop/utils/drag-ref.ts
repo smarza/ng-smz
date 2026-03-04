@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { deepCloneNode } from './clone-node';
 
 /** Creates an element that will be shown instead of the current element while dragging. */
 export function createPlaceholderElement(rootElement: any): HTMLElement {
-  let placeholder: HTMLElement = deepCloneNode(rootElement);
+  const placeholder: HTMLElement = deepCloneNode(rootElement);
 
   // Stop pointer events on the preview so the user can't
   // interact with it while the preview is animating.

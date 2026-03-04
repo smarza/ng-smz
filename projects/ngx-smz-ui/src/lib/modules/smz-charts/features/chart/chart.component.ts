@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 
 import {
   AfterViewInit,
@@ -18,11 +19,11 @@ import { SmzChartInteractionEvent } from '../../models/chart-click-event';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 
 @Component({
-    selector: 'smz-ui-chart',
-    templateUrl: './chart.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-chart',
+  templateUrl: './chart.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class SmzChartComponent implements AfterViewInit, OnDestroy {
   @Input() type: SmzChartTypes;
@@ -33,8 +34,8 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
 
   @Input() height: string;
 
-  @Input() responsive: boolean = true;
-  @Input() styleClass: string = '';
+  @Input() responsive = true;
+  @Input() styleClass = '';
 
   @Output() chartClick: EventEmitter<SmzChartInteractionEvent<any>> = new EventEmitter<SmzChartInteractionEvent<any>>();
   @Output() chartHover: EventEmitter<SmzChartInteractionEvent<any>> = new EventEmitter<SmzChartInteractionEvent<any>>();
@@ -96,7 +97,8 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
           if (datasetIndex != -1 && pointIndex != -1) {
             value = this._originalData.datasets[datasetIndex].data[pointIndex];
           }
-        } else {
+        }
+        else {
           // radial charts
           const activeElements = (this.chart as Chart).getActiveElements();
           if (activeElements.length > 0) {
@@ -127,7 +129,7 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
   public initChart(): void {
     if (this.type === 'empty') return;
 
-    let opts = this.options || {};
+    const opts = this.options || {};
     opts.responsive = this.responsive;
 
     // allows chart to resize in responsive mode

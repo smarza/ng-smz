@@ -7,7 +7,7 @@ import { SmzExcelsSheetsBuilder } from './excels-sheets';
 export class SmzExcelsBuilder extends SmzBuilderUtilities<SmzExcelsBuilder> {
   protected override that = this;
   private defaultConfig = GlobalInjector.config;
-  public _state: SmzExcelState = {
+  public excelState: SmzExcelState = {
     isDebug: false,
     isRequestLimitExceeded: false,
     workbookModel: {
@@ -26,54 +26,50 @@ export class SmzExcelsBuilder extends SmzBuilderUtilities<SmzExcelsBuilder> {
       charts: []
     }
   };
-  constructor() {
-    super();
-  }
-
   public setFilename(fileName: string): SmzExcelsBuilder {
-    this._state.workbookModel.fileName = fileName ?? 'excel';
+    this.excelState.workbookModel.fileName = fileName ?? 'excel';
     return this;
   }
 
   public setInfo(title: string): SmzExcelsBuilder {
-    this._state.workbookModel.title = title;
+    this.excelState.workbookModel.title = title;
     return this;
   }
 
   public setAuthor(author: string): SmzExcelsBuilder {
-    this._state.workbookModel.author = author;
+    this.excelState.workbookModel.author = author;
     return this;
   }
 
   public setCompany(company: string): SmzExcelsBuilder {
-    this._state.workbookModel.company = company;
+    this.excelState.workbookModel.company = company;
     return this;
   }
 
   public setComments(comments: string): SmzExcelsBuilder {
-    this._state.workbookModel.comments = comments;
+    this.excelState.workbookModel.comments = comments;
     return this;
   }
 
   public setGlobalDateFormat(format: string): SmzExcelsBuilder {
-    this._state.workbookModel.globalColumnBehavior.date.format = format;
+    this.excelState.workbookModel.globalColumnBehavior.date.format = format;
     return this;
   }
 
   public setGlobalNewLineSeparator(separator: string): SmzExcelsBuilder {
-    this._state.workbookModel.globalColumnBehavior.newLineSeparator = separator;
+    this.excelState.workbookModel.globalColumnBehavior.newLineSeparator = separator;
     return this;
   }
 
   public setGlobalHyperlinkAsHtml(): SmzExcelsBuilder {
-    this._state.workbookModel.globalColumnBehavior.hyperlink.isHtml = true;
+    this.excelState.workbookModel.globalColumnBehavior.hyperlink.isHtml = true;
     return this;
   }
 
   // public draft(text: string): SmzExcelsDraftBuilder {
-  //   this._state.workbookModel.isDraft = true;
+  //   this.excelState.workbookModel.isDraft = true;
 
-  //   this._state.workbookModel.watermark = {
+  //   this.excelState.workbookModel.watermark = {
   //     text,
   //     alpha: 0.3,
   //     textColor: SmzExcelColorDefinitions.Red,
@@ -82,7 +78,7 @@ export class SmzExcelsBuilder extends SmzBuilderUtilities<SmzExcelsBuilder> {
   //     fontSize: 80
   //   };
 
-  //   return new SmzExcelsDraftBuilder(this, this._state.workbookModel.watermark);
+  //   return new SmzExcelsDraftBuilder(this, this.excelState.workbookModel.watermark);
   // }
 
   public sheet(name: string): SmzExcelsSheetsBuilder {
@@ -90,7 +86,7 @@ export class SmzExcelsBuilder extends SmzBuilderUtilities<SmzExcelsBuilder> {
     const sheet: SmzExcelTableSheet = {
       name: name?.slice(0, 30) ?? 'Excel',
       sheetType: SmzExcelTypeDefinitions.Table,
-      tabIndex: this._state.workbookModel.tables.length + this._state.workbookModel.charts.length,
+      tabIndex: this.excelState.workbookModel.tables.length + this.excelState.workbookModel.charts.length,
       theme: SmzExcelThemeDefinitions.None,
       tabColor: null,
       header: {
@@ -108,23 +104,24 @@ export class SmzExcelsBuilder extends SmzBuilderUtilities<SmzExcelsBuilder> {
       columns: []
     };
 
-    this._state.workbookModel.tables.push(sheet);
+    this.excelState.workbookModel.tables.push(sheet);
 
-    return new SmzExcelsSheetsBuilder(this, this._state, sheet);
+    return new SmzExcelsSheetsBuilder(this, this.excelState, sheet);
   }
 
   public debugMode(): SmzExcelsBuilder {
-    this._state.isDebug = true;
+    this.excelState.isDebug = true;
     return this;
   }
 
   public build(): SmzExcelState {
 
-    const size = new TextEncoder().encode(JSON.stringify(this._state)).length;
+    const size = new TextEncoder().encode(JSON.stringify(this.excelState)).length;
 
-    if (this._state.isDebug) {
+    if (this.excelState.isDebug) {
+      /* eslint-disable no-console -- debug only */
       console.log('SmzExcelState > build');
-      console.log('state', this._state);
+      console.log('state', this.excelState);
       console.log('this', this);
 
       const kiloBytes = size / 1024;
@@ -133,8 +130,9 @@ export class SmzExcelsBuilder extends SmzBuilderUtilities<SmzExcelsBuilder> {
       console.log(`Size: ${size}`);
       console.log(`-> KiloBytes: ${kiloBytes}`);
       console.log(`-> MegaBytes: ${megaBytes}`);
+      /* eslint-enable no-console */
     }
 
-    return this._state;
+    return this.excelState;
   }
 }

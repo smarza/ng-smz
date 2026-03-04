@@ -4,30 +4,30 @@ import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 
 export class SmzCaptionButtonsBuilder<TData> extends SmzBuilderUtilities<SmzCaptionButtonsBuilder<TData>> {
   protected override that = this;
-  constructor(protected _parent: SmzTableBuilder<TData>) {
+  constructor(protected parentRef: SmzTableBuilder<TData>) {
     super();
   }
 
   public add(label: string, callback: () => void): SmzCaptionButtonBuilder<TData> {
-    return new SmzCaptionButtonBuilder(this._parent, this, label, callback);
+    return new SmzCaptionButtonBuilder(this.parentRef, this, label, callback);
   }
 
   public get table(): SmzTableBuilder<TData> {
-    return this._parent;
+    return this.parentRef;
   }
 }
 
 
 export class SmzCaptionButtonBuilder<TData> {
-  private _action: SmzTableCaptionButton;
+  private actionRef: SmzTableCaptionButton;
 
-  constructor(protected _table: SmzTableBuilder<TData>, protected _parent: SmzCaptionButtonsBuilder<TData>, label: string, callback?: () => void) {
-    this._action = {
+  constructor(protected tableRef: SmzTableBuilder<TData>, protected parentRef: SmzCaptionButtonsBuilder<TData>, label: string, callback?: () => void) {
+    this.actionRef = {
       icon: null,
       label,
       tooltip: null,
-      visibilityCondition: () => true,
-      activationCondition: () => true,
+      visibilityCondition: (): boolean => true,
+      activationCondition: (): boolean => true,
       callback,
       styleClass: '',
       claimsWithAccess: null
@@ -35,47 +35,47 @@ export class SmzCaptionButtonBuilder<TData> {
   }
 
   public customAuthorize(claimsWithAccess: string): SmzCaptionButtonBuilder<TData> {
-    this._action.claimsWithAccess = claimsWithAccess;
+    this.actionRef.claimsWithAccess = claimsWithAccess;
     return this;
   }
 
   public setIcon(icon: string): SmzCaptionButtonBuilder<TData> {
-    this._action.icon = icon;
+    this.actionRef.icon = icon;
     return this;
   }
 
   public setStyleClass(styleClass: string): SmzCaptionButtonBuilder<TData> {
-    this._action.styleClass = styleClass;
+    this.actionRef.styleClass = styleClass;
     return this;
   }
 
   public setTooltip(tooltip: () => string): SmzCaptionButtonBuilder<TData> {
-    this._action.tooltip = tooltip;
+    this.actionRef.tooltip = tooltip;
     return this;
   }
 
   public setVisibility(condition: () => boolean): SmzCaptionButtonBuilder<TData> {
-    this._action.visibilityCondition = condition;
+    this.actionRef.visibilityCondition = condition;
     return this;
   }
 
   public setActivation(condition: () => boolean): SmzCaptionButtonBuilder<TData> {
-    this._action.activationCondition = condition;
+    this.actionRef.activationCondition = condition;
     return this;
   }
 
   public callback(callback: () => boolean): SmzCaptionButtonBuilder<TData> {
 
-    if (this._action.callback != null) {
+    if (this.actionRef.callback !== null && this.actionRef.callback !== undefined) {
       throw Error('You already set the callback for this caption button.');
     }
 
-    this._action.callback = callback;
+    this.actionRef.callback = callback;
     return this;
   }
 
   public get buttons(): SmzCaptionButtonsBuilder<TData> {
-    this._table._state.caption.buttons.push(this._action);
-    return this._parent;
+    this.tableRef.tableState.caption.buttons.push(this.actionRef);
+    return this.parentRef;
   }
 }

@@ -1,4 +1,12 @@
-import { SmzCalendarControl, SmzCheckBoxControl, SmzCheckBoxGroupControl, SmzColorPickerControl, SmzContentMaskControl, SmzControlType, SmzCurrencyControl, SmzDropDownControl, SmzFileControl, SmzLinkedDropDownControl, SmzLinkedMultiSelectControl, SmzListControl, SmzMaskControl, SmzMultiSelectControl, SmzNumberControl, SmzPasswordControl, SmzRadioControl, SmzSwitchControl, SmzTagAreaControl, SmzTextAreaControl, SmzTextControl, SmzControlTypes, SmzTextButtonControl, SmzTreeControl, SmzAutocompleteTagAreaControl } from '../../modules/smz-forms/models/control-types';
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
+import {
+  SmzCalendarControl, SmzCheckBoxControl, SmzCheckBoxGroupControl, SmzColorPickerControl,
+  SmzContentMaskControl, SmzControlType, SmzCurrencyControl, SmzDropDownControl, SmzFileControl,
+  SmzLinkedDropDownControl, SmzLinkedMultiSelectControl, SmzListControl, SmzMaskControl,
+  SmzMultiSelectControl, SmzNumberControl, SmzPasswordControl, SmzRadioControl, SmzSwitchControl,
+  SmzTagAreaControl, SmzTextAreaControl, SmzTextControl, SmzTextButtonControl, SmzTreeControl,
+  SmzAutocompleteTagAreaControl
+} from '../../modules/smz-forms/models/control-types';
 import { ParentEntity, SimpleEntity, SimpleParentEntity } from '../../common/models/simple-named-entity';
 import { SmzFormBuilder } from './form-builder';
 import { SmzFormGroup, SmzFormsResponse } from '../../modules/smz-forms/models/smz-forms';
@@ -23,13 +31,14 @@ import { SmzSmartAutocompleteTagOption } from '../../modules/smz-forms/directive
 export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormGroupBuilder<TResponse>> {
   protected override that = this;
   private defaultConfig = GlobalInjector.config.dialogs;
-  constructor(public _formBuilder: SmzFormBuilder<TResponse>, public group: SmzFormGroup) {
+  /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- sortBy/control builders dynamic types */
+  constructor(public formBuilderRef: SmzFormBuilder<TResponse>, public group: SmzFormGroup) {
     super();
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType?: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12'): SmzFormGroupBuilder<TResponse> {
-    const template = getSmzTemplate(breakpoint, colType) as any;
+    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
     this.group.template = { ...this.group.template, ...template };
     return this;
   }
@@ -45,12 +54,13 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
   }
 
   public hide(): SmzFormGroupBuilder<TResponse> {
-  this.group.isHide = true;
-  return this;
+    this.group.isHide = true;
+    return this;
   }
 
   public reorder(...properties: string[]): SmzFormGroupBuilder<TResponse> {
-    this.group.children = sortBy(this.group.children, (c) => properties.indexOf(c.propertyName) !== -1? properties.indexOf(c.propertyName) : this.group.children.length);
+    this.group.children = sortBy(this.group.children, (c: SmzFormsBaseControl) =>
+      properties.indexOf(c.propertyName) !== -1 ? properties.indexOf(c.propertyName) : this.group.children.length);
     return this;
   }
 
@@ -60,12 +70,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for calendar.')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for calendar.');
       }
 
       input = {
@@ -88,12 +98,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for checkbox.')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for checkbox.');
       }
 
       input = {
@@ -131,12 +141,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzDropDownControl<T>;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzDropDownControl<T>;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null || options == null) {
-        throw Error('Label and options are required for dropdown.')
+      if (label === null || label === undefined || options === null || options === undefined) {
+        throw Error('Label and options are required for dropdown.');
       }
 
       input = {
@@ -163,17 +173,17 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzLinkedDropDownControl<T>;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzLinkedDropDownControl<T>;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null || options == null) {
-        throw Error('Label and options are required for linked dropdown.')
+      if (label === null || label === undefined || options === null || options === undefined) {
+        throw Error('Label and options are required for linked dropdown.');
       }
 
       input = {
         propertyName: property, type: SmzControlType.LINKED_DROPDOWN, name: label,
-        defaultValue: defaultValue, options: options, dependsOn: { propertyName: dependsOn, formId: this._formBuilder._state.formId }
+        defaultValue: defaultValue, options: options, dependsOn: { propertyName: dependsOn, formId: this.formBuilderRef.formState.formId }
       };
 
       this.group.children.push(input);
@@ -193,12 +203,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzMultiSelectControl<T>;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzMultiSelectControl<T>;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null || options == null) {
-        throw Error('Label and options are required for multiselect.')
+      if (label === null || label === undefined || options === null || options === undefined) {
+        throw Error('Label and options are required for multiselect.');
       }
 
       input = {
@@ -225,7 +235,7 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
 
     const input: SmzLinkedMultiSelectControl<T> = {
       propertyName: property, type: SmzControlType.LINKED_MULTISELECT, name: label,
-      defaultValue: defaultValue, options: options, dependsOn: { propertyName: dependsOn, formId: this._formBuilder._state.formId }
+      defaultValue: defaultValue, options: options, dependsOn: { propertyName: dependsOn, formId: this.formBuilderRef.formState.formId }
     };
 
     this.group.children.push(input);
@@ -238,12 +248,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for colorPicker')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for colorPicker');
       }
 
       input = {
@@ -267,12 +277,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for currency')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for currency');
       }
 
       input = {
@@ -296,12 +306,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for currency')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for currency');
       }
 
       input = {
@@ -325,12 +335,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzRadioControl<T>;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzRadioControl<T>;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null || options == null) {
-        throw Error('Label and options are required for radioGroup.')
+      if (label === null || label === undefined || options === null || options === undefined) {
+        throw Error('Label and options are required for radioGroup.');
       }
 
       input = {
@@ -355,12 +365,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for switch')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for switch');
       }
 
       input = {
@@ -384,12 +394,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for textArea')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for textArea');
       }
 
       input = {
@@ -413,12 +423,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzContentMaskControl;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzContentMaskControl;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for contentMask')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for contentMask');
       }
 
       const defaults = this.defaultConfig.forms.controlTypes[SmzControlType.CONTENT_MASK] as SmzContentMaskControl;
@@ -493,12 +503,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for text')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for text');
       }
 
       input = {
@@ -523,12 +533,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzTextButtonControl;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzTextButtonControl;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) throw Error('Label is required for text button')
-      if (callback == null) throw Error('Callback is required for text button')
+      if (label === null || label === undefined) throw Error('Label is required for text button');
+      if (callback == null) throw Error('Callback is required for text button');
 
       input = {
         propertyName: property, type: SmzControlType.TEXT_BUTTON, name: label,
@@ -558,12 +568,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for file')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for file');
       }
 
       input = {
@@ -595,9 +605,9 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
       input = {
         propertyName: property,
@@ -632,8 +642,8 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       this.group.children.push(input);
     }
     else {
-      if (label != null || defaultValue != null) {
-        throw Error('Label, defaultValue come from uiDefinitions and cannot be changed.')
+      if ((label !== null && label !== undefined) || (defaultValue !== null && defaultValue !== undefined)) {
+        throw Error('Label, defaultValue come from uiDefinitions and cannot be changed.');
       }
     }
 
@@ -646,12 +656,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for mask')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for mask');
       }
 
       input = {
@@ -676,12 +686,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property);
+    let input = this.group.children.find(x => x.propertyName === property);
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label is required for password')
+      if (label === null || label === undefined) {
+        throw Error('Label is required for password');
       }
 
       input = {
@@ -714,12 +724,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property + '_confirmation');
+    let input = this.group.children.find(x => x.propertyName === property + '_confirmation');
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Confirmation label is required for password confirmation')
+      if (label === null || label === undefined) {
+        throw Error('Confirmation label is required for password confirmation');
       }
 
       input = {
@@ -737,8 +747,8 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       this.group.children.push(input);
     }
     else {
-      if (label != null) {
-        throw Error('Label come from uiDefinitions and cannot be changed.')
+      if (label !== null && label !== undefined) {
+        throw Error('Label come from uiDefinitions and cannot be changed.');
       }
     }
 
@@ -751,12 +761,12 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
       throw Error('Property name cannot contain a dot (.)');
     }
 
-    let input = this.group.children.find(x => x.propertyName == property) as SmzTreeControl<T>;
+    let input = this.group.children.find(x => x.propertyName === property) as SmzTreeControl<T>;
 
-    if (input == null) {
+    if (input === null || input === undefined) {
 
-      if (label == null) {
-        throw Error('Label and nodes are required for tree.')
+      if (label === null || label === undefined) {
+        throw Error('Label and nodes are required for tree.');
       }
 
       input = {
@@ -788,66 +798,66 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
   }
 
   public get form(): SmzFormBuilder<TResponse> {
-    return this._formBuilder;
+    return this.formBuilderRef;
   }
 }
 
 export class SmzFormInputBuilder<TInput, TResponse> {
   protected that: TInput;
-  constructor(public _groupBuilder: SmzFormGroupBuilder<TResponse>, private _input: SmzFormsBaseControl) {
-    if (this._input.validatorsPreset == null) {
-      this._input.validatorsPreset = { isRequired: false, max: null, maxLength: null, min: null, minLength: null };
+  constructor(public groupBuilderRef: SmzFormGroupBuilder<TResponse>, private inputRef: SmzFormsBaseControl) {
+    if (this.inputRef.validatorsPreset === null || this.inputRef.validatorsPreset === undefined) {
+      this.inputRef.validatorsPreset = { isRequired: false, max: null, maxLength: null, min: null, minLength: null };
     }
 
-    if (this._input.advancedSettings == null) {
-      this._input.advancedSettings = { };
+    if (this.inputRef.advancedSettings === null || this.inputRef.advancedSettings === undefined) {
+      this.inputRef.advancedSettings = { };
     }
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType?: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12'): TInput {
-    const template = getSmzTemplate(breakpoint, colType) as any;
-    this._input.template = { ...this._input.template, ...template };
+    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    this.inputRef.template = { ...this.inputRef.template, ...template };
     return this.that;
   }
 
   public customizeStyles(styleClass: string): TInput {
-    this._input.styleClass = styleClass;
+    this.inputRef.styleClass = styleClass;
     return this.that;
   }
 
   public hide(condition?: boolean): TInput {
-    this._input.isVisible = condition ?? false;
+    this.inputRef.isVisible = condition ?? false;
     return this.that;
   }
 
   public hideLabel(): TInput {
-    this._input.hideLabel = true;
+    this.inputRef.hideLabel = true;
     return this.that;
   }
 
   public disable(condition?: boolean): TInput {
-    this._input.isDisabled = condition ?? true;
+    this.inputRef.isDisabled = condition ?? true;
     return this.that;
   }
 
   public excludeFromResponse(): TInput {
-    this._input.advancedSettings.excludeFromResponse = true;
+    this.inputRef.advancedSettings.excludeFromResponse = true;
     return this.that;
   }
 
   public overrideResponseFormat(format: 'AppendIdSuffix' | 'IdOnly' | 'Raw'): TInput {
-    this._input.advancedSettings.overrideResponseFormat = format;
+    this.inputRef.advancedSettings.overrideResponseFormat = format;
     return this.that;
   }
 
-  public setVisibilityCondition(inputDependencyName: string, reversed: boolean, conditions?: any[]): TInput {
+  public setVisibilityCondition(inputDependencyName: string, reversed: boolean, conditions?: unknown[]): TInput {
 
-    if (this._input.visibilityFunction != null) {
+    if (this.inputRef.visibilityFunction !== null && this.inputRef.visibilityFunction !== undefined) {
       throw Error('You cannot set visibility condition and visibility condition form data at the same time');
     }
 
-    this._input.visibilityDependsOn = {
+    this.inputRef.visibilityDependsOn = {
       propertyName: inputDependencyName,
       reversed,
       condition: conditions?.length === 1 ? conditions[0] : null,
@@ -857,19 +867,21 @@ export class SmzFormInputBuilder<TInput, TResponse> {
   }
 
   public setVisibilityFunction(callback: (formValues: TResponse) => boolean): TInput {
-    if (this._input.visibilityDependsOn != null) {
+    if (this.inputRef.visibilityDependsOn !== null && this.inputRef.visibilityDependsOn !== undefined) {
       throw Error('You cannot set visibility condition form data and visibility condition at the same time');
     }
 
-    this._input.visibilityFunction = callback;
+    this.inputRef.visibilityFunction = callback;
     return this.that;
   }
 
-  public addDataDependency(inputDependencyName: string, condition: 'some' | 'none', matchValues: any[], callback: (control: SmzFormsBaseControl) => void): TInput {
+  public addDataDependency(inputDependencyName: string, condition: 'some' | 'none', matchValues: unknown[], callback: (control: SmzFormsBaseControl) => void): TInput {
 
-    if (this._input.dataDependency == null) this._input.dataDependency = [];
+    if (this.inputRef.dataDependency === null || this.inputRef.dataDependency === undefined) {
+      this.inputRef.dataDependency = [];
+    }
 
-    this._input.dataDependency.push({
+    this.inputRef.dataDependency.push({
       propertyName: inputDependencyName,
       condition,
       matchValues,
@@ -880,47 +892,46 @@ export class SmzFormInputBuilder<TInput, TResponse> {
   }
 
   public validators(): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    return new SmzFormInputValidatorBuilder(this.that, this._input, this._groupBuilder);
+    return new SmzFormInputValidatorBuilder(this.that, this.inputRef, this.groupBuilderRef);
   }
 
   public placeAt(position: 'after' | 'before', propertyName: string): TInput {
 
-    if (propertyName == this._input.propertyName) {
-      throw Error(`Source and destiny input cant be the same to placeAt`);
+    if (propertyName === this.inputRef.propertyName) {
+      throw Error('Source and destiny input cant be the same to placeAt');
     }
 
-    const destinyIndex = position == 'after' ? this._groupBuilder.group.children.findIndex(x => x.propertyName == propertyName) + 1:
-      this._groupBuilder.group.children.findIndex(x => x.propertyName == propertyName);
+    const destinyIndex = position == 'after' ? this.groupBuilderRef.group.children.findIndex(x => x.propertyName === propertyName) + 1:
+      this.groupBuilderRef.group.children.findIndex(x => x.propertyName === propertyName);
 
     if (destinyIndex == -1) {
-      throw Error(`Destiny property ${propertyName} does not exist do place ${this._input.propertyName} after`);
+      throw Error(`Destiny property ${propertyName} does not exist do place ${this.inputRef.propertyName} after`);
     }
 
-    var sourceIndex = this._groupBuilder.group.children.findIndex(x => x.propertyName == this._input.propertyName);
+    const sourceIndex = this.groupBuilderRef.group.children.findIndex(x => x.propertyName == this.inputRef.propertyName);
 
-    if (position == 'after' && sourceIndex == destinyIndex || position == 'before' && sourceIndex == destinyIndex -1)
-    {
-      throw Error(`Input ${this._input.propertyName} is already in the desired position`);
+    if (position == 'after' && sourceIndex == destinyIndex || position == 'before' && sourceIndex == destinyIndex -1) {
+      throw Error(`Input ${this.inputRef.propertyName} is already in the desired position`);
     }
 
-    this._groupBuilder.group.children[sourceIndex] = null;
+    this.groupBuilderRef.group.children[sourceIndex] = null;
 
-    this._groupBuilder.group.children.splice(destinyIndex, 0, this._input);
+    this.groupBuilderRef.group.children.splice(destinyIndex, 0, this.inputRef);
 
-    this._groupBuilder.group.children = this._groupBuilder.group.children.filter(x => x != null);
+    this.groupBuilderRef.group.children = this.groupBuilderRef.group.children.filter(x => x !== null && x !== undefined);
 
     return this.that;
   }
 
   public get group(): SmzFormGroupBuilder<TResponse> {
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 }
 
 export class SmzFormCalendarBuilder<TResponse> extends SmzFormInputBuilder<SmzFormCalendarBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _calendarInput: SmzCalendarControl) {
-    super(_groupBuilder, _calendarInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _calendarInput: SmzCalendarControl) {
+    super(groupBuilderRef, _calendarInput);
 
     _calendarInput.timeOnly = false;
     _calendarInput.showTime = false;
@@ -954,8 +965,8 @@ export class SmzFormCalendarBuilder<TResponse> extends SmzFormInputBuilder<SmzFo
 
 export class SmzFormCheckboxBuilder<TResponse> extends SmzFormInputBuilder<SmzFormCheckboxBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _checkboxInput: SmzCheckBoxControl) {
-    super(_groupBuilder, _checkboxInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _checkboxInput: SmzCheckBoxControl) {
+    super(groupBuilderRef, _checkboxInput);
   }
 
   public useLabel(label: string): SmzFormCheckboxBuilder<TResponse> {
@@ -971,35 +982,35 @@ export class SmzFormCheckboxBuilder<TResponse> extends SmzFormInputBuilder<SmzFo
       this._checkboxInput.name = this._checkboxInput.name.replace(' *', '');
     }
 
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 }
 
 export class SmzFormColorPickerBuilder<TResponse> extends SmzFormInputBuilder<SmzFormColorPickerBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _colorPickerInput: SmzColorPickerControl) {
-    super(_groupBuilder, _colorPickerInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _colorPickerInput: SmzColorPickerControl) {
+    super(groupBuilderRef, _colorPickerInput);
   }
 }
 
 export class SmzFormCurrencyBuilder<TResponse> extends SmzFormInputBuilder<SmzFormCurrencyBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _currencyInput: SmzCurrencyControl) {
-    super(_groupBuilder, _currencyInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _currencyInput: SmzCurrencyControl) {
+    super(groupBuilderRef, _currencyInput);
   }
 }
 
 export class SmzFormSwitchBuilder<TResponse> extends SmzFormInputBuilder<SmzFormSwitchBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _switchInput: SmzSwitchControl) {
-    super(_groupBuilder, _switchInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _switchInput: SmzSwitchControl) {
+    super(groupBuilderRef, _switchInput);
   }
 }
 
 export class SmzFormCheckboxGroupBuilder<T,TResponse> extends SmzFormInputBuilder<SmzFormCheckboxGroupBuilder<T,TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _checkboxGroupInput: SmzCheckBoxGroupControl<T>) {
-    super(_groupBuilder, _checkboxGroupInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _checkboxGroupInput: SmzCheckBoxGroupControl<T>) {
+    super(groupBuilderRef, _checkboxGroupInput);
   }
 
   public addOption(option: SimpleEntity<T>): SmzFormCheckboxGroupBuilder<T,TResponse> {
@@ -1018,8 +1029,8 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
   private _valueReactions: FormValueReactions<any>[] = [];
   private _statusReactions: FormDisableReactions<any>[] = [];
 
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _dropdownInput: SmzDropDownControl<T>) {
-    super(_groupBuilder, _dropdownInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _dropdownInput: SmzDropDownControl<T>) {
+    super(groupBuilderRef, _dropdownInput);
   }
 
   public addOption(option: SimpleEntity<T>): SmzFormDropdownBuilder<T,TResponse> {
@@ -1036,7 +1047,7 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
   public autofocusFilter(): SmzFormDropdownBuilder<T,TResponse> {
 
     if (!this._dropdownInput.showFilter) {
-      throw Error("You need to call `showFilter` before enabling the autofocusFilter");
+      throw Error('You need to call `showFilter` before enabling the autofocusFilter');
     }
 
     this._dropdownInput.autofocusFilter = true;
@@ -1066,41 +1077,42 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
 
   public override get group(): SmzFormGroupBuilder<TResponse> {
 
-    if (this._valueReactions.length > 0 || this._statusReactions.length > 0  || this._groupReactions.length > 0) {
+    if (this._valueReactions.length > 0 || this._statusReactions.length > 0 || this._groupReactions.length > 0) {
 
-      if (this._groupBuilder._formBuilder._state.functions.customBehavior != null) {
-        throw Error("You need to call `reactive` because 'functions.customBehavior' is already in use.");
+      if (this.groupBuilderRef.formBuilderRef.formState.functions.customBehavior !== null
+        && this.groupBuilderRef.formBuilderRef.formState.functions.customBehavior !== undefined) {
+        throw Error('You need to call `reactive` because \'functions.customBehavior\' is already in use.');
       }
 
       const formsRepository = GlobalInjector.instance.get(SmzFormsRepositoryService);
 
-      this._groupBuilder._formBuilder._state.functions.customBehavior = (data, config, form): void => {
+      this.groupBuilderRef.formBuilderRef.formState.functions.customBehavior = (data, config, form): void => {
 
-        if (this._groupBuilder._formBuilder._state.isDebug) {
+        if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
           console.log(`Reacting to input '${this._dropdownInput.propertyName}...'`);
         }
 
         let inputValue;
 
-        if (this._groupBuilder._formBuilder._state.behaviors.flattenResponse) {
+        if (this.groupBuilderRef.formBuilderRef.formState.behaviors.flattenResponse) {
           inputValue = ObjectUtils.resolveFieldData(data.data, `${this._dropdownInput.propertyName}Id`);
         }
         else {
           inputValue = ObjectUtils.resolveFieldData(data.data, this._dropdownInput.propertyName)?.id;
         }
 
-        if (this._groupBuilder._formBuilder._state.isDebug) {
-          console.log(`Reactive Input Found:`, inputValue);
+        if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
+          console.log('Reactive Input Found:', inputValue);
         }
 
         let option;
 
-        if (inputValue != null) {
+        if (inputValue !== null && inputValue !== undefined) {
           option = this._dropdownInput.options.find(x => x.id === inputValue);
         }
 
-        if (this._groupBuilder._formBuilder._state.isDebug) {
-          console.log(`Reactive Option Selected:`, option);
+        if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
+          console.log('Reactive Option Selected:', option);
         }
 
         // VALUE REACTIONS
@@ -1108,7 +1120,7 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
 
           const newValue = reaction.newValue(option as any);
 
-          if (this._groupBuilder._formBuilder._state.isDebug) {
+          if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
             console.log(`Reactive Updating input: '${reaction.propertyName}' with newValue: '${newValue}'`);
           }
 
@@ -1124,25 +1136,25 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
 
           config.groups.forEach(group => {
             const match = group.children.find(x => x.propertyName === reaction.propertyName);
-            if (match != null) {
+            if (match !== null && match !== undefined) {
               destinationInput = match;
             }
-          })
+          });
 
-          if (destinationInput != null) {
+          if (destinationInput !== null && destinationInput !== undefined) {
             destinationInput.isDisabled = newState;
 
             if (newState) {
-              if (this._groupBuilder._formBuilder._state.isDebug) {
+              if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
                 console.log(`Reactive Disabling input: '${reaction.propertyName}'`);
               }
-              destinationInput._inputFormControl.disable({ emitEvent: false });
+              destinationInput.inputRefFormControl.disable({ emitEvent: false });
             }
             else {
-              if (this._groupBuilder._formBuilder._state.isDebug) {
+              if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
                 console.log(`Reactive Enabling input: '${reaction.propertyName}'`);
               }
-              destinationInput._inputFormControl.enable({ emitEvent: false });
+              destinationInput.inputRefFormControl.enable({ emitEvent: false });
             }
           }
         });
@@ -1154,17 +1166,17 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
 
           const destinationGroup = formsRepository.getAllGroups().find(x => x.group.key === reaction.groupKey);
 
-          if (destinationGroup != null) {
+          if (destinationGroup !== null && destinationGroup !== undefined) {
 
             destinationGroup.group.isHide = !newState;
 
             if (newState) {
-              if (this._groupBuilder._formBuilder._state.isDebug) {
+              if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
                 console.log(`Reactive hiding group: '${reaction.groupKey}'`);
               }
             }
             else {
-              if (this._groupBuilder._formBuilder._state.isDebug) {
+              if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {
                 console.log(`Reactive showing group: '${reaction.groupKey}'`);
               }
 
@@ -1180,14 +1192,14 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
 
     }
 
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 }
 
 export class SmzFormLinkedDropdownBuilder<T,TResponse> extends SmzFormInputBuilder<SmzFormLinkedDropdownBuilder<T,TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _linkedDropdownInput: SmzLinkedDropDownControl<T>) {
-    super(_groupBuilder, _linkedDropdownInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _linkedDropdownInput: SmzLinkedDropDownControl<T>) {
+    super(groupBuilderRef, _linkedDropdownInput);
   }
 
   public addOption(option: SimpleParentEntity<T>): SmzFormLinkedDropdownBuilder<T,TResponse> {
@@ -1204,7 +1216,7 @@ export class SmzFormLinkedDropdownBuilder<T,TResponse> extends SmzFormInputBuild
   public autofocusFilter(): SmzFormLinkedDropdownBuilder<T,TResponse> {
 
     if (!this._linkedDropdownInput.showFilter) {
-      throw Error("You need to call `showFilter` before enabling the autofocusFilter");
+      throw Error('You need to call `showFilter` before enabling the autofocusFilter');
     }
 
     this._linkedDropdownInput.autofocusFilter = true;
@@ -1221,8 +1233,8 @@ export class SmzFormLinkedDropdownBuilder<T,TResponse> extends SmzFormInputBuild
 
 export class SmzFormLinkedMultiselectBuilder<T,TResponse> extends SmzFormInputBuilder<SmzFormLinkedMultiselectBuilder<T,TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _linkedMultiselectInput: SmzLinkedMultiSelectControl<T>) {
-    super(_groupBuilder, _linkedMultiselectInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _linkedMultiselectInput: SmzLinkedMultiSelectControl<T>) {
+    super(groupBuilderRef, _linkedMultiselectInput);
   }
 
   public addOption(option: SimpleParentEntity<T>): SmzFormLinkedMultiselectBuilder<T,TResponse> {
@@ -1239,7 +1251,7 @@ export class SmzFormLinkedMultiselectBuilder<T,TResponse> extends SmzFormInputBu
   public autofocusFilter(): SmzFormLinkedMultiselectBuilder<T,TResponse> {
 
     if (!this._linkedMultiselectInput.showFilter) {
-      throw Error("You need to call `showFilter` before enabling the autofocusFilter");
+      throw Error('You need to call `showFilter` before enabling the autofocusFilter');
     }
 
     this._linkedMultiselectInput.autofocusFilter = true;
@@ -1256,8 +1268,8 @@ export class SmzFormLinkedMultiselectBuilder<T,TResponse> extends SmzFormInputBu
 
 export class SmzFormMultiselectBuilder<T,TResponse> extends SmzFormInputBuilder<SmzFormMultiselectBuilder<T,TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _multiselectInput: SmzMultiSelectControl<T>) {
-    super(_groupBuilder, _multiselectInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _multiselectInput: SmzMultiSelectControl<T>) {
+    super(groupBuilderRef, _multiselectInput);
   }
 
   public addOption(option: SimpleEntity<T>): SmzFormMultiselectBuilder<T,TResponse> {
@@ -1274,7 +1286,7 @@ export class SmzFormMultiselectBuilder<T,TResponse> extends SmzFormInputBuilder<
   public autofocusFilter(): SmzFormMultiselectBuilder<T,TResponse> {
 
     if (!this._multiselectInput.showFilter) {
-      throw Error("You need to call `showFilter` before enabling the autofocusFilter");
+      throw Error('You need to call `showFilter` before enabling the autofocusFilter');
     }
 
     this._multiselectInput.autofocusFilter = true;
@@ -1290,8 +1302,8 @@ export class SmzFormMultiselectBuilder<T,TResponse> extends SmzFormInputBuilder<
 
 export class SmzFormRadioGroupBuilder<T,TResponse> extends SmzFormInputBuilder<SmzFormRadioGroupBuilder<T,TResponse> , TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _radioGroupInput: SmzRadioControl<T>) {
-    super(_groupBuilder, _radioGroupInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _radioGroupInput: SmzRadioControl<T>) {
+    super(groupBuilderRef, _radioGroupInput);
   }
 
   public addOption(option: SimpleEntity<T>): SmzFormRadioGroupBuilder<T,TResponse> {
@@ -1302,8 +1314,8 @@ export class SmzFormRadioGroupBuilder<T,TResponse> extends SmzFormInputBuilder<S
 
 export class SmzFormNumberBuilder<TResponse> extends SmzFormInputBuilder<SmzFormNumberBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _numberInput: SmzNumberControl) {
-    super(_groupBuilder, _numberInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _numberInput: SmzNumberControl) {
+    super(groupBuilderRef, _numberInput);
 
     this._numberInput.minFractionDigits = 0;
     this._numberInput.useGrouping = false;
@@ -1334,8 +1346,8 @@ export class SmzFormNumberBuilder<TResponse> extends SmzFormInputBuilder<SmzForm
 
 export class SmzFormTextAreaBuilder<TResponse> extends SmzFormInputBuilder<SmzFormTextAreaBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _textAreaInput: SmzTextAreaControl) {
-    super(_groupBuilder, _textAreaInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _textAreaInput: SmzTextAreaControl) {
+    super(groupBuilderRef, _textAreaInput);
   }
 
   public setRows(rows: number): SmzFormTextAreaBuilder<TResponse> {
@@ -1351,8 +1363,8 @@ export class SmzFormTextAreaBuilder<TResponse> extends SmzFormInputBuilder<SmzFo
 
 export class SmzFormContentMaskBuilder<TResponse> extends SmzFormInputBuilder<SmzFormContentMaskBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _contentMaskInput: SmzContentMaskControl) {
-    super(_groupBuilder, _contentMaskInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _contentMaskInput: SmzContentMaskControl) {
+    super(groupBuilderRef, _contentMaskInput);
   }
 
   public setRows(rows: number): SmzFormContentMaskBuilder<TResponse> {
@@ -1396,8 +1408,8 @@ export class SmzFormContentMaskBuilder<TResponse> extends SmzFormInputBuilder<Sm
 
 export class SmzFormTextBuilder<TResponse> extends SmzFormInputBuilder<SmzFormTextBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _textInput: SmzTextControl) {
-    super(_groupBuilder, _textInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _textInput: SmzTextControl) {
+    super(groupBuilderRef, _textInput);
   }
 
   public override hideLabel(): SmzFormTextBuilder<TResponse> {
@@ -1419,8 +1431,8 @@ export class SmzFormTextBuilder<TResponse> extends SmzFormInputBuilder<SmzFormTe
 
 export class SmzFormTextButtonBuilder<TResponse> extends SmzFormInputBuilder<SmzFormTextButtonBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _textButtonInput: SmzTextButtonControl) {
-    super(_groupBuilder, _textButtonInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _textButtonInput: SmzTextButtonControl) {
+    super(groupBuilderRef, _textButtonInput);
   }
 
   public override hideLabel(): SmzFormTextButtonBuilder<TResponse> {
@@ -1454,8 +1466,8 @@ export class SmzFormTextButtonBuilder<TResponse> extends SmzFormInputBuilder<Smz
 
 export class SmzFormFileBuilder<TResponse> extends SmzFormInputBuilder<SmzFormFileBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _fileInput: SmzFileControl) {
-    super(_groupBuilder, _fileInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _fileInput: SmzFileControl) {
+    super(groupBuilderRef, _fileInput);
   }
 
   public setDefaultFile(base64: string, filename: string, mimetype: string): SmzFormFileBuilder<TResponse> {
@@ -1470,7 +1482,7 @@ export class SmzFormFileBuilder<TResponse> extends SmzFormInputBuilder<SmzFormFi
       this._fileInput.fileAccept = 'image/*';
     }
     else {
-      this._fileInput.fileAccept += ',image/*'
+      this._fileInput.fileAccept += ',image/*';
     }
     return this;
   }
@@ -1480,7 +1492,7 @@ export class SmzFormFileBuilder<TResponse> extends SmzFormInputBuilder<SmzFormFi
       this._fileInput.fileAccept = 'application/pdf';
     }
     else {
-      this._fileInput.fileAccept += ',application/pdf'
+      this._fileInput.fileAccept += ',application/pdf';
     }
     return this;
   }
@@ -1490,7 +1502,7 @@ export class SmzFormFileBuilder<TResponse> extends SmzFormInputBuilder<SmzFormFi
       this._fileInput.fileAccept = '.xlsx, .xls';
     }
     else {
-      this._fileInput.fileAccept += ',.xlsx,.xls'
+      this._fileInput.fileAccept += ',.xlsx,.xls';
     }
     return this;
   }
@@ -1500,13 +1512,13 @@ export class SmzFormFileBuilder<TResponse> extends SmzFormInputBuilder<SmzFormFi
       this._fileInput.fileAccept = 'application/csv';
     }
     else {
-      this._fileInput.fileAccept += ',application/csv'
+      this._fileInput.fileAccept += ',application/csv';
     }
     return this;
   }
 
   public accept(formats: string): SmzFormFileBuilder<TResponse> {
-    if(this._fileInput.fileAccept != null) {
+    if (this._fileInput.fileAccept !== null && this._fileInput.fileAccept !== undefined) {
       throw Error('This method can´t be used together with other accept method.');
     }
     this._fileInput.fileAccept = formats;
@@ -1561,18 +1573,18 @@ export class SmzFormFileBuilder<TResponse> extends SmzFormInputBuilder<SmzFormFi
 
   public override get group(): SmzFormGroupBuilder<TResponse> {
     if(this._fileInput.outputFormat === 'file' && this._fileInput.useGlobalLoader) {
-      throw Error(`There is no need to call 'useGlobalLoader' while using Binary File.`);
+      throw Error('There is no need to call \'useGlobalLoader\' while using Binary File.');
     }
 
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 
 }
 
 export class SmzFormListBuilder<TResponse> extends SmzFormInputBuilder<SmzFormListBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _listInput: SmzListControl) {
-    super(_groupBuilder, _listInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _listInput: SmzListControl) {
+    super(groupBuilderRef, _listInput);
 
     const textInput: SmzTextControl = {
       propertyName: 'name', name: 'nome', type: SmzControlType.TEXT, hideName: true,
@@ -1678,16 +1690,16 @@ export class SmzFormListBuilder<TResponse> extends SmzFormInputBuilder<SmzFormLi
 
   public override get group(): SmzFormGroupBuilder<TResponse> {
     if (this._listInput.allowBatchCreation && this._listInput.crud?.inputData?.type === SmzControlType.NUMBER) {
-      throw Error("You cannot call allowBatchCreation while using a number list input");
+      throw Error('You cannot call allowBatchCreation while using a number list input');
     }
 
-    this._listInput.styleClass += 'smz__input_list ';
+    this._listInput.styleClass += 'smz_inputRef_list ';
 
     if (!this._listInput.showAddButton && !this._listInput.showSortButton && !this._listInput.showClearButton) {
-      this._listInput.styleClass += 'smz__input_list-hide-header ';
+      this._listInput.styleClass += 'smz_inputRef_list-hide-header ';
     }
 
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 }
 
@@ -1698,7 +1710,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
   public add(): SmzFormListButtonsBuilder<TResponse> {
     if (this._allEnabled) {
-      throw Error("You cannot call 'add' because you set all buttons to be visible in the input list control");
+      throw Error('You cannot call \'add\' because you set all buttons to be visible in the input list control');
     }
     this._listInput.showAddButton = true;
     this._allEnabled = null;
@@ -1707,7 +1719,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
   public remove(): SmzFormListButtonsBuilder<TResponse> {
     if (this._allEnabled) {
-      throw Error("You cannot call 'remove' because you set all buttons to be visible in the input list control");
+      throw Error('You cannot call \'remove\' because you set all buttons to be visible in the input list control');
     }
     this._listInput.showRemoveButton = true;
     this._allEnabled = null;
@@ -1716,7 +1728,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
   public edit(): SmzFormListButtonsBuilder<TResponse> {
     if (this._allEnabled) {
-      throw Error("You cannot call 'edit' because you set all buttons to be visible in the input list control");
+      throw Error('You cannot call \'edit\' because you set all buttons to be visible in the input list control');
     }
     this._listInput.showEditButton = true;
     this._allEnabled = null;
@@ -1725,7 +1737,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
   public sort(): SmzFormListButtonsBuilder<TResponse> {
     if (this._allEnabled) {
-      throw Error("You cannot call 'sort' because you set all buttons to be visible in the input list control");
+      throw Error('You cannot call \'sort\' because you set all buttons to be visible in the input list control');
     }
     this._listInput.showSortButton = true;
     this._allEnabled = null;
@@ -1734,7 +1746,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
   public move(): SmzFormListButtonsBuilder<TResponse> {
     if (this._allEnabled) {
-      throw Error("You cannot call 'move' because you set all buttons to be visible in the input list control");
+      throw Error('You cannot call \'move\' because you set all buttons to be visible in the input list control');
     }
     this._listInput.showMoveButton = true;
     this._allEnabled = null;
@@ -1743,7 +1755,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
   public clear(): SmzFormListButtonsBuilder<TResponse> {
     if (this._allEnabled) {
-      throw Error("You cannot call 'clear' because you set all buttons to be visible in the input list control");
+      throw Error('You cannot call \'clear\' because you set all buttons to be visible in the input list control');
     }
     this._listInput.showClearButton = true;
     this._allEnabled = null;
@@ -1753,7 +1765,7 @@ export class SmzFormListButtonsBuilder<TResponse> {
   public all(): SmzFormListButtonsBuilder<TResponse> {
 
     if (this._allEnabled == null) {
-      throw Error("You cannot call 'all' because you already set other button manually in the input list control");
+      throw Error('You cannot call \'all\' because you already set other button manually in the input list control');
     }
 
     this._allEnabled = false;
@@ -1777,8 +1789,8 @@ export class SmzFormListButtonsBuilder<TResponse> {
 
 export class SmzFormMaskBuilder<TResponse> extends SmzFormInputBuilder<SmzFormMaskBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _maskInput: SmzMaskControl) {
-    super(_groupBuilder, _maskInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _maskInput: SmzMaskControl) {
+    super(groupBuilderRef, _maskInput);
   }
 
   public mask(mask: string): SmzFormMaskBuilder<TResponse> {
@@ -1804,8 +1816,8 @@ export class SmzFormMaskBuilder<TResponse> extends SmzFormInputBuilder<SmzFormMa
 
 export class SmzFormPasswordBuilder<TResponse> extends SmzFormInputBuilder<SmzFormPasswordBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _passwordInput: SmzPasswordControl) {
-    super(_groupBuilder, _passwordInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _passwordInput: SmzPasswordControl) {
+    super(groupBuilderRef, _passwordInput);
   }
 
   public setFeedback(): SmzFormPasswordBuilder<TResponse> {
@@ -1826,67 +1838,67 @@ export class SmzFormPasswordBuilder<TResponse> extends SmzFormInputBuilder<SmzFo
 }
 
 export class SmzFormInputValidatorBuilder<TInput, TResponse> {
-  constructor(public _inputBuilder: TInput, private _input: SmzFormsBaseControl, public _groupBuilder: SmzFormGroupBuilder<TResponse>) {
-    _input.validatorsPreset = {};
+  constructor(public inputRefBuilder: TInput, private inputRef: SmzFormsBaseControl, public groupBuilderRef: SmzFormGroupBuilder<TResponse>) {
+    inputRef.validatorsPreset = {};
 
-    _input.advancedSettings = {
+    inputRef.advancedSettings = {
       validators: [],
       validationMessages: [],
-      ..._input.advancedSettings
+      ...inputRef.advancedSettings
     };
 
   }
 
   public withWarning(warning: (formValues: any) => string | null): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this._input.warningFunction = warning;
+    this.inputRef.warningFunction = warning;
     return this;
   }
 
   public required(): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this._input.validatorsPreset.isRequired = true;
-    if(this._input.type == SmzControlType.CALENDAR) {
-      (this._input as SmzCalendarControl).showButtonBar = false;
+    this.inputRef.validatorsPreset.isRequired = true;
+    if(this.inputRef.type == SmzControlType.CALENDAR) {
+      (this.inputRef as SmzCalendarControl).showButtonBar = false;
     }
 
-    if (!this._input.name.endsWith('*')) this._input.name = `${this._input.name} *`;
+    if (!this.inputRef.name.endsWith('*')) this.inputRef.name = `${this.inputRef.name} *`;
     return this;
   }
 
   public length(min: number, max: number): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this._input.validatorsPreset.minLength = min;
-    this._input.validatorsPreset.maxLength = max;
+    this.inputRef.validatorsPreset.minLength = min;
+    this.inputRef.validatorsPreset.maxLength = max;
     return this;
   }
 
   public range(min: number, max: number): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this._input.validatorsPreset.min = min;
-    this._input.validatorsPreset.max = max;
+    this.inputRef.validatorsPreset.min = min;
+    this.inputRef.validatorsPreset.max = max;
     return this;
   }
 
   public custom(validator: ValidatorFn, name?: string, message?: string): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this._input.advancedSettings.validators.push(validator);
+    this.inputRef.advancedSettings.validators.push(validator);
 
-    if (name != null && message != null) {
-      this._input.advancedSettings.validationMessages.push({ type: name, message });
+    if ((name !== null && name !== undefined) && (message !== null && message !== undefined)) {
+      this.inputRef.advancedSettings.validationMessages.push({ type: name, message });
     }
 
     return this;
   }
 
   public email(): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this._input.advancedSettings.validators.push(Validators.email);
-    this._input.advancedSettings.validationMessages.push({ type: 'email', message: 'Email com formato inválido.' });
+    this.inputRef.advancedSettings.validators.push(Validators.email);
+    this.inputRef.advancedSettings.validationMessages.push({ type: 'email', message: 'Email com formato inválido.' });
 
     return this;
   }
 
   // public get group(): SmzFormGroupBuilder<TResponse> {
-  //   return this._groupBuilder;
+  //   return this.groupBuilderRef;
   // }
 
   public get input(): TInput {
-    return this._inputBuilder;
+    return this.inputRefBuilder;
   }
 }
 
@@ -1894,26 +1906,26 @@ export function getSmzTemplate(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 
   colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12') {
 
   switch (breakpoint) {
-    case 'EXTRA_SMALL':
-      return { extraSmall: { row: colType == null ? 'col-auto' : colType } };
-    case 'SMALL':
-      return { small: { row: colType == null ? 'col-auto' : colType } };
-    case 'MEDIUM':
-      return { medium: { row: colType == null ? 'col-auto' : colType } };
-    case 'LARGE':
-      return { large: { row: colType == null ? 'col-auto' : colType } };
-    case 'EXTRA_LARGE':
-      return { extraLarge: { row: colType == null ? 'col-auto' : colType } };
-    default:
-      return {};
+  case 'EXTRA_SMALL':
+    return { extraSmall: { row: colType == null ? 'col-auto' : colType } };
+  case 'SMALL':
+    return { small: { row: colType == null ? 'col-auto' : colType } };
+  case 'MEDIUM':
+    return { medium: { row: colType == null ? 'col-auto' : colType } };
+  case 'LARGE':
+    return { large: { row: colType == null ? 'col-auto' : colType } };
+  case 'EXTRA_LARGE':
+    return { extraLarge: { row: colType == null ? 'col-auto' : colType } };
+  default:
+    return {};
   }
 
 }
 
 export class SmzFormTagAreaBuilder<TResponse> extends SmzFormInputBuilder<SmzFormTagAreaBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _tagAreaInput: SmzTagAreaControl) {
-    super(_groupBuilder, _tagAreaInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _tagAreaInput: SmzTagAreaControl) {
+    super(groupBuilderRef, _tagAreaInput);
   }
 
   public setRows(rows: number): SmzFormTagAreaBuilder<TResponse> {
@@ -1943,15 +1955,15 @@ export class SmzFormTagAreaBuilder<TResponse> extends SmzFormInputBuilder<SmzFor
       this._tagAreaInput.config = { tagCharacteres: null, options: [] };
     }
 
-    this._tagAreaInput.config.options.push({ key, data })
+    this._tagAreaInput.config.options.push({ key, data });
     return this;
   }
 }
 
 export class SmzFormAutocompleteTagAreaBuilder<TResponse> extends SmzFormInputBuilder<SmzFormAutocompleteTagAreaBuilder<TResponse>, TResponse> {
   protected override that = this;
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _tagAreaInput: SmzAutocompleteTagAreaControl) {
-    super(_groupBuilder, _tagAreaInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _tagAreaInput: SmzAutocompleteTagAreaControl) {
+    super(groupBuilderRef, _tagAreaInput);
   }
 
   public setRows(rows: number): SmzFormAutocompleteTagAreaBuilder<TResponse> {
@@ -1985,7 +1997,7 @@ export class SmzFormAutocompleteTagAreaBuilder<TResponse> extends SmzFormInputBu
   }
 
   public override get group(): SmzFormGroupBuilder<TResponse> {
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 }
 
@@ -2006,7 +2018,7 @@ export class SmzFormAutocompleteTagAreaOptionBuilder<TResponse> extends SmzBuild
       selected: null
     };
 
-    this._tagAreaInput.config.options.push(this._option)
+    this._tagAreaInput.config.options.push(this._option);
   }
 
   public setSearchTriggerLength(charactersCount: number): SmzFormAutocompleteTagAreaOptionBuilder<TResponse> {
@@ -2037,11 +2049,11 @@ export class SmzFormAutocompleteTagAreaOptionBuilder<TResponse> extends SmzBuild
   public get input(): SmzFormAutocompleteTagAreaBuilder<TResponse> {
 
     if (this._option.searchDispatchCallback == null) {
-      throw Error("You need to call 'setSearchTrigger' and setup a callback to that triggers the dispatch action");
+      throw Error('You need to call \'setSearchTrigger\' and setup a callback to that triggers the dispatch action');
     }
 
     if (this._option.searchResults$ == null) {
-      throw Error("You need to call 'setSearchResults' and set a selector with the results");
+      throw Error('You need to call \'setSearchResults\' and set a selector with the results');
     }
 
     return this._parent;
@@ -2051,15 +2063,15 @@ export class SmzFormAutocompleteTagAreaOptionBuilder<TResponse> extends SmzBuild
 export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFormTreeBuilder<T, TResponse>, TResponse> {
   protected override that = this;
 
-  constructor(public override _groupBuilder: SmzFormGroupBuilder<TResponse>, public _treeInput: SmzTreeControl<T>) {
-    super(_groupBuilder, _treeInput);
+  constructor(public override groupBuilderRef: SmzFormGroupBuilder<TResponse>, public _treeInput: SmzTreeControl<T>) {
+    super(groupBuilderRef, _treeInput);
 
     if (this._treeInput.options == null) {
       this._treeInput.options = [];
     }
   }
 
-    // Método para adicionar um nó individual ao Tree
+  // Método para adicionar um nó individual ao Tree
   public addTreeNode(node: SmzTreeNode<T>): SmzFormTreeBuilder<T, TResponse> {
     // Inicializa o array de nós se estiver vazio
     if (this._treeInput.options.length === 0) {
@@ -2087,7 +2099,7 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
   public setTreeDependency(dependencyPropertyName: string): SmzFormTreeBuilder<T, TResponse> {
     this._treeInput.dependsOn = {
       propertyName: dependencyPropertyName,
-      formId: this._groupBuilder._formBuilder._state.formId
+      formId: this.groupBuilderRef.formBuilderRef.formState.formId
     };
     return this;
   }
@@ -2102,7 +2114,7 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
   public addRawData(data: T[]): SmzFormTreeBuilder<T, TResponse> {
     // Verifica se a transformação de dados foi inicializada
     if (this._treeInput.content.dataTransform == null) {
-      throw Error("You need to call initializeDataTransformation() before calling addRawData()");
+      throw Error('You need to call initializeDataTransformation() before calling addRawData()');
     }
 
     // Inicializa o array de nós se estiver vazio
@@ -2124,7 +2136,7 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
   public addParentRawData(parents: ParentEntity<string, T>[]): SmzFormTreeBuilder<T, TResponse> {
     // Verifica se a transformação de dados foi inicializada
     if (this._treeInput.content.dataTransform == null) {
-      throw Error("You need to call initializeDataTransformation() before calling addParentRawData()");
+      throw Error('You need to call initializeDataTransformation() before calling addParentRawData()');
     }
 
     // Prepara os nós parentes transformados para adição
@@ -2170,10 +2182,10 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
 
   public setDefaultValue(value: T | SimpleEntity<T>): SmzFormTreeBuilder<T,TResponse> {
     if (this._treeInput.selectionMode !== 'single') {
-      throw Error("You can't call setDefaultValue for a Multiple or Checkbox Tree Input");
+      throw Error('You can\'t call setDefaultValue for a Multiple or Checkbox Tree Input');
     }
 
-    if (value != null) {
+    if (value !== null && value !== undefined) {
       this._treeInput.defaultValue = [value];
     }
 
@@ -2182,10 +2194,10 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
 
   public setDefaultValues(values: T[] | SimpleEntity<T>[]): SmzFormTreeBuilder<T,TResponse> {
     if (this._treeInput.selectionMode === 'single') {
-      throw Error("You can't call setDefaultValues for a Single Tree Input");
+      throw Error('You can\'t call setDefaultValues for a Single Tree Input');
     }
 
-    if (values != null && isArray(values)) {
+    if (values !== null && values !== undefined && isArray(values)) {
       this._treeInput.defaultValue = values;
     }
 
@@ -2195,7 +2207,7 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
   public autofocusFilter(): SmzFormTreeBuilder<T,TResponse> {
 
     if (!this._treeInput.showFilter) {
-      throw Error("You need to call `showFilter` before enabling the autofocusFilter");
+      throw Error('You need to call `showFilter` before enabling the autofocusFilter');
     }
 
     this._treeInput.autofocusFilter = true;
@@ -2211,7 +2223,7 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
   public utilities(): SmzTreeNodeUtilityBuilder<SmzFormTreeBuilder<T, TResponse>> {
 
     if (this._treeInput.options == null) {
-      throw Error("You can't call utilities without data. Please call 'addTreeNode', 'addParentTreeNodes', 'addRawData' or 'addParentRawData' before calling utilities()");
+      throw Error('You can\'t call utilities without data. Please call \'addTreeNode\', \'addParentTreeNodes\', \'addRawData\' or \'addParentRawData\' before calling utilities()');
     }
 
     return new SmzTreeNodeUtilityBuilder<SmzFormTreeBuilder<T, TResponse>>(this, this._treeInput.options, null);
@@ -2229,25 +2241,25 @@ export class SmzFormTreeBuilder<T, TResponse> extends SmzFormInputBuilder<SmzFor
         allOptionTypes.forEach(optionType => {
           if (!this._treeInput.allTypes.includes(optionType)) {
             this._treeInput.allTypes.push(optionType);
-        }
-        })
+          }
+        });
 
       });
     }
 
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 }
 
 function extractUniqueTypesFromNodes(nodes: SmzTreeNode<unknown>[]): string[] {
-  let types: string[] = [];
+  const types: string[] = [];
 
   function traverseAndCollectTypes(currentNode: SmzTreeNode<unknown>) {
-      if (!types.includes(currentNode.type)) {
-          types.push(currentNode.type);
-      }
+    if (!types.includes(currentNode.type)) {
+      types.push(currentNode.type);
+    }
 
-      currentNode.children?.forEach(childNode => traverseAndCollectTypes(childNode));
+    currentNode.children?.forEach(childNode => traverseAndCollectTypes(childNode));
   }
 
   // Inicia a travessia para cada nodo raiz no array

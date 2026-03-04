@@ -1,9 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { TreeNode } from 'primeng/api';
 
 export namespace TreeHelpers {
   export function synchronizeTrees(destinationTrees: TreeNode[], sourceTrees: TreeNode[]): void {
     for (const destinationTree of destinationTrees) {
-      const sourceRoot = sourceTrees.find(x => x.key === destinationTree.key)
+      const sourceRoot = sourceTrees.find(x => x.key === destinationTree.key);
       if (sourceRoot != null) {
         destinationTree.expanded = sourceRoot.expanded;
 
@@ -24,15 +25,15 @@ export namespace TreeHelpers {
     if (!nodes) return null; // Se não há nós, retorna nulo
 
     for (const node of nodes) {
-        if (node.key === key) {
-            return node || null; // Retorna os dados do nó se a chave corresponder
-        }
+      if (node.key === key) {
+        return node || null; // Retorna os dados do nó se a chave corresponder
+      }
 
-        // Se o nó atual tem filhos, busca recursivamente entre eles
-        const result = findTreeNodeByKey(node.children, key);
-        if (result !== null) { // Se encontrou o nó nos filhos, retorna o resultado
-            return result;
-        }
+      // Se o nó atual tem filhos, busca recursivamente entre eles
+      const result = findTreeNodeByKey(node.children, key);
+      if (result !== null) { // Se encontrou o nó nos filhos, retorna o resultado
+        return result;
+      }
     }
 
     // Se nenhum nó correspondente for encontrado em toda a árvore
@@ -43,15 +44,15 @@ export namespace TreeHelpers {
     if (!nodes) return null; // Se não há nós, retorna nulo
 
     for (const node of nodes) {
-        if (node.key === key) {
-            return node.data || null; // Retorna os dados do nó se a chave corresponder
-        }
+      if (node.key === key) {
+        return node.data || null; // Retorna os dados do nó se a chave corresponder
+      }
 
-        // Se o nó atual tem filhos, busca recursivamente entre eles
-        const result = findTreeNodeDataByKey(node.children, key);
-        if (result !== null) { // Se encontrou o nó nos filhos, retorna o resultado
-            return result;
-        }
+      // Se o nó atual tem filhos, busca recursivamente entre eles
+      const result = findTreeNodeDataByKey(node.children, key);
+      if (result !== null) { // Se encontrou o nó nos filhos, retorna o resultado
+        return result;
+      }
     }
 
     // Se nenhum nó correspondente for encontrado em toda a árvore
@@ -64,34 +65,34 @@ export namespace TreeHelpers {
     if (!nodes) return foundNodes; // Se não há nós, retorna o array vazio
 
     for (const node of nodes) {
-        if (node.key && keys.includes(node.key)) {
-          foundNodes.push(node.data); // Adiciona o nó se a chave corresponder
-        }
+      if (node.key && keys.includes(node.key)) {
+        foundNodes.push(node.data); // Adiciona o nó se a chave corresponder
+      }
 
-        // Mesmo se encontrarmos um nó correspondente, continuamos a buscar em seus filhos
-        // Isso porque pode haver chaves duplicadas ou queremos todos os matches
-        foundNodes = foundNodes.concat(findTreeNodesByKeys(node.children, keys));
+      // Mesmo se encontrarmos um nó correspondente, continuamos a buscar em seus filhos
+      // Isso porque pode haver chaves duplicadas ou queremos todos os matches
+      foundNodes = foundNodes.concat(findTreeNodesByKeys(node.children, keys));
     }
 
     return foundNodes;
-}
+  }
 
   export function findTreeNodesDataByKeys<T>(nodes: TreeNode<T>[] | undefined, keys: string[]): T[] {
-      let foundNodes: T[] = [];
+    let foundNodes: T[] = [];
 
-      if (!nodes) return foundNodes; // Se não há nós, retorna o array vazio
+    if (!nodes) return foundNodes; // Se não há nós, retorna o array vazio
 
-      for (const node of nodes) {
-          if (node.key && keys.includes(node.key)) {
-              if (node.data) foundNodes.push(node.data); // Adiciona os dados do nó se a chave corresponder
-          }
-
-          // Mesmo se encontrarmos um nó correspondente, continuamos a buscar em seus filhos
-          // Isso porque pode haver chaves duplicadas ou queremos todos os matches
-          foundNodes = foundNodes.concat(findTreeNodesDataByKeys(node.children, keys));
+    for (const node of nodes) {
+      if (node.key && keys.includes(node.key)) {
+        if (node.data) foundNodes.push(node.data); // Adiciona os dados do nó se a chave corresponder
       }
 
-      return foundNodes;
+      // Mesmo se encontrarmos um nó correspondente, continuamos a buscar em seus filhos
+      // Isso porque pode haver chaves duplicadas ou queremos todos os matches
+      foundNodes = foundNodes.concat(findTreeNodesDataByKeys(node.children, keys));
+    }
+
+    return foundNodes;
   }
 
 

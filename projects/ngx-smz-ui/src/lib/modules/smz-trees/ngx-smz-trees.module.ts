@@ -19,32 +19,32 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 
 @NgModule({
-    declarations: [
-        SmzTreeComponent,
-        SmzDataTransformTreePipe
-    ],
-    imports: [
-        CommonModule,
-        SharedModule,
-        TableModule,
-        ButtonModule,
-        FormsModule,
-        ClickStopPropagationModule,
-        NgxSmzDataInfoModule,
-        TooltipModule,
-        ContextMenuModule,
-        TreeModule,
-        TooltipModule,
-        InputTextModule,
-        SkeletonModule,
-        NgxSmzMenuModule,
-        MenuModule,
-        IconFieldModule,
-        InputIconModule
-    ],
-    exports: [
-        SmzTreeComponent,
-        SharedModule
-    ],
+  declarations: [
+    SmzTreeComponent,
+    SmzDataTransformTreePipe
+  ],
+  imports: [
+    CommonModule,
+    SharedModule,
+    TableModule,
+    ButtonModule,
+    FormsModule,
+    ClickStopPropagationModule,
+    NgxSmzDataInfoModule,
+    TooltipModule,
+    ContextMenuModule,
+    TreeModule,
+    TooltipModule,
+    InputTextModule,
+    SkeletonModule,
+    NgxSmzMenuModule,
+    MenuModule,
+    IconFieldModule,
+    InputIconModule
+  ],
+  exports: [
+    SmzTreeComponent,
+    SharedModule
+  ],
 })
 export class NgxSmzTreesModule { }

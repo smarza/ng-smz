@@ -1,15 +1,12 @@
-﻿import { BaseChartBuilder } from '../base-chart-builder';
+import { BaseChartBuilder } from '../base-chart-builder';
 
-export class DatasetBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData>
-{
+export class DatasetBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData> {
 
-    constructor(private _builder: TFactory)
-    {
+  constructor(private builderRef: TFactory) {
+  }
 
-    }
-
-    public get chart(): TFactory {
-        return this._builder;
-    }
+  public get chart(): TFactory {
+    return this.builderRef;
+  }
 
 }

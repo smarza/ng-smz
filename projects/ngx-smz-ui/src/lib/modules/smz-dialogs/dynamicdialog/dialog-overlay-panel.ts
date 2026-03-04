@@ -1,8 +1,8 @@
+/* eslint-disable max-len -- long clipPath template strings */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call -- DOM APIs */
 import { DomHandler } from 'primeng/dom';
 import { ZIndexUtils } from 'primeng/utils';
-import { deepCloneNode } from '../../../standalones/smz-drag-drop/utils/clone-node';
 import { SmzDialogOverlayPanel } from '../models/smz-dialogs';
-import { cloneDeep } from 'lodash';
 
 export class DialogOverlayPanel {
   private target: HTMLElement;
@@ -15,7 +15,7 @@ export class DialogOverlayPanel {
     private blend: HTMLDivElement
   ) {
     const elementId = this.config.targetElementId;
-    this.target = document.getElementById(elementId);
+    this.target = document.getElementById(elementId) as HTMLElement;
   }
 
   public kill(): void {
@@ -67,7 +67,7 @@ export class DialogOverlayPanel {
   }
 
   private handleOverlayDimensions(): void {
-    this.overlayClip.style.zIndex =  this.mask.style.zIndex;
+    this.overlayClip.style.zIndex = this.mask.style.zIndex;
     this.container.style.setProperty('width', this.config.width);
     this.container.style.setProperty('height', this.config.height);
     DomHandler.addClass(this.container, 'p-overlaypanel');
@@ -92,8 +92,8 @@ export class DialogOverlayPanel {
     const containerOffset = absolutePosition(this.container, this.target, this.config);
     const targetOffset = getOffset(this.target);
 
-    const targetOffsetTop =  targetOffset.top - this.config.hightlightMargin;
-    const targetOffsetLeft =  targetOffset.left - this.config.hightlightMargin;
+    const targetOffsetTop = targetOffset.top - this.config.hightlightMargin;
+    const targetOffsetLeft = targetOffset.left - this.config.hightlightMargin;
 
     let arrowLeft = 0;
 
@@ -115,7 +115,7 @@ export class DialogOverlayPanel {
 
 }
 
-function absolutePosition(element: any, target: any, config: SmzDialogOverlayPanel): { left: number, top: number } {
+function absolutePosition(element: HTMLElement, target: HTMLElement, config: SmzDialogOverlayPanel): { left: number, top: number } {
 
   const elementDimensions = element.offsetParent ? { width: element.offsetWidth, height: element.offsetHeight } : getHiddenElementDimensions(element);
   const elementOuterHeight = elementDimensions.height;
@@ -131,21 +131,22 @@ function absolutePosition(element: any, target: any, config: SmzDialogOverlayPan
 
   const arrowHalfWidth = 10;
 
-  const targetOffsetTop =  targetOffset.top - config.hightlightMargin;
-  const targetOffsetLeft =  targetOffset.left - config.hightlightMargin;
+  const targetOffsetTop = targetOffset.top - config.hightlightMargin;
+  const targetOffsetLeft = targetOffset.left - config.hightlightMargin;
 
   let top: number, left: number;
 
   if (targetOffsetTop + elementOuterHeight + extraOffsetY > viewport.height) {
-      top = targetOffsetTop + windowScrollTop - elementOuterHeight + extraOffsetY;
-      element.style.transformOrigin = 'bottom';
+    top = targetOffsetTop + windowScrollTop - elementOuterHeight + extraOffsetY;
+    element.style.transformOrigin = 'bottom';
 
-      if (top < 0) {
-          top = windowScrollTop;
-      }
-  } else {
-      top = targetOffsetTop + windowScrollTop + extraOffsetY;
-      element.style.transformOrigin = 'top';
+    if (top < 0) {
+      top = windowScrollTop;
+    }
+  }
+  else {
+    top = targetOffsetTop + windowScrollTop + extraOffsetY;
+    element.style.transformOrigin = 'top';
   }
 
   if ((targetOffsetLeft + elementOuterWidth + extraOffsetX) > viewport.width){
@@ -166,7 +167,7 @@ function absolutePosition(element: any, target: any, config: SmzDialogOverlayPan
   };
 }
 
-function getOffset(el) {
+function getOffset(el: HTMLElement): { left: number; top: number } {
   const rect = el.getBoundingClientRect();
   return {
     left: rect.left + window.scrollX,
@@ -175,28 +176,28 @@ function getOffset(el) {
 }
 
 function getWindowScrollTop(): number {
-  let doc = document.documentElement;
+  const doc = document.documentElement;
   return (window.pageYOffset || doc.scrollTop) - (doc.clientTop || 0);
 }
 
 function getWindowScrollLeft(): number {
-  let doc = document.documentElement;
+  const doc = document.documentElement;
   return (window.pageXOffset || doc.scrollLeft) - (doc.clientLeft || 0);
 }
 
-function getViewport(): any {
-  let win = window,
-      d = document,
-      e = d.documentElement,
-      g = d.getElementsByTagName('body')[0],
-      w = win.innerWidth || e.clientWidth || g.clientWidth,
-      h = win.innerHeight || e.clientHeight || g.clientHeight;
+function getViewport(): { width: number; height: number } {
+  const win = window;
+  const d = document;
+  const e = d.documentElement;
+  const g = d.getElementsByTagName('body')[0] ?? e;
+  const w = win.innerWidth ?? e.clientWidth ?? g.clientWidth;
+  const h = win.innerHeight ?? e.clientHeight ?? g.clientHeight;
 
   return { width: w, height: h };
 }
 
-function getHiddenElementDimensions(element: any): any {
-  let dimensions: any = {};
+function getHiddenElementDimensions(element: HTMLElement): { width: number; height: number } {
+  const dimensions: { width: number; height: number } = { width: 0, height: 0 };
   element.style.visibility = 'hidden';
   element.style.display = 'block';
   dimensions.width = element.offsetWidth;

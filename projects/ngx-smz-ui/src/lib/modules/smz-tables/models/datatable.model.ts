@@ -2,7 +2,7 @@ import { Observable } from 'rxjs';
 import { SimpleNamedEntity } from '../../../common/models/simple-named-entity';
 
 export interface TableColumn {
-    isVisible: Boolean;
+    isVisible: boolean;
     colgroup: {
         class: string;
     };

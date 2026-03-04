@@ -7,15 +7,15 @@ export function provideSmzCoreLogging(initializers: (() => SmzCoreLoggingConfigT
   const features = initializers();
 
   const providers = features?.map((feature) => ({
-      provide: SMZ_CORE_LOGGING_CONFIG,
-      useValue: feature,
-      multi: false
+    provide: SMZ_CORE_LOGGING_CONFIG,
+    useValue: feature,
+    multi: false
   }));
 
   const initializer = provideAppInitializer(() => {
-      const SmzCoreLoggingConfig = inject(SmzCoreLogging);
-      features?.forEach((feature) => SmzCoreLoggingConfig.setConfig(feature));
-      return;
+    const SmzCoreLoggingConfig = inject(SmzCoreLogging);
+    features?.forEach((feature) => SmzCoreLoggingConfig.setConfig(feature));
+    return;
   });
 
   return makeEnvironmentProviders([...providers, initializer]);

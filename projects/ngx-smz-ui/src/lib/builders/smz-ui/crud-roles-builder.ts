@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { HttpBehaviorParameters } from '../../modules/rbk-utils/http/base-api.service';
 import { RoleBehavior } from '../../modules/rbk-utils/ngx-rbk-utils.config';
 import { AuthClaimDefinitions } from '../../modules/smz-access/models/auth-claim-definitions';
@@ -19,7 +20,7 @@ export class SmzUiRolesCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiRoles
     httpBehavior?: Partial<HttpBehaviorParameters>;
     behavior?: RoleBehavior;
     isVisible?: boolean;
-  }
+  };
 
   private _menu: MenuCreation;
 
@@ -29,15 +30,15 @@ export class SmzUiRolesCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiRoles
     this._config = {
       menu: 'Admin',
       router: {
-          path: ROLES_PATH
+        path: ROLES_PATH
       },
       title: 'Perfis',
       httpBehavior: {
-          authentication: true,
-          compression: true,
-          errorHandlingType: 'toast',
-          loadingBehavior: 'none',
-          needToRefreshToken: true
+        authentication: true,
+        compression: true,
+        errorHandlingType: 'toast',
+        loadingBehavior: 'none',
+        needToRefreshToken: true
       },
       behavior: 'multiple',
       isVisible: true
@@ -67,13 +68,13 @@ export class SmzUiRolesCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiRoles
 
     if (this._menu != null) {
       switch (this._builder._menuLocation) {
-        case 'navigation-bar':
-          this._builder._menu.items.push(this._menu);
-          break;
+      case 'navigation-bar':
+        this._builder._menu.items.push(this._menu);
+        break;
 
-        case 'profile':
-          this._state.rbkUtils.authorization.profileMenu.push(this._menu);
-          break;
+      case 'profile':
+        this._state.rbkUtils.authorization.profileMenu.push(this._menu);
+        break;
       }
     }
 

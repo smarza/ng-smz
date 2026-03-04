@@ -17,7 +17,7 @@ import { GlobalInjector } from '../../common/services/global-injector';
 export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBuilder<TResponse>> {
   protected override that = this;
   private defaultConfig = GlobalInjector.config.dialogs;
-  public _state: SmzDialog<TResponse> = {
+  public dialogState: SmzDialog<TResponse> = {
     title: null,
     callbacks: {
       onCancel: null,
@@ -79,135 +79,131 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
 
   public createdByUiDefinitions = false;
 
-  constructor() {
-    super();
-  }
 
   public setTitle(title: string | null = null): SmzDialogBuilder<TResponse> {
-    this._state.title = title;
+    this.dialogState.title = title;
     return this;
   }
 
   public useAdvancedResponse(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.useAdvancedResponse = true;
+    this.dialogState.behaviors.useAdvancedResponse = true;
     return this;
   }
 
   public closeOnEscape(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.closeOnEscape = true;
+    this.dialogState.behaviors.closeOnEscape = true;
     return this;
   }
 
   public allowMaximize(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.showMaximizeButton = true;
+    this.dialogState.behaviors.showMaximizeButton = true;
     return this;
   }
 
   public openMaximized(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.openMaximized = true;
+    this.dialogState.behaviors.openMaximized = true;
     return this;
   }
 
   public disableAutoFocus(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.autoFocus = false;
+    this.dialogState.behaviors.autoFocus = false;
     return this;
   }
 
   public hideRestoreButton(): SmzDialogBuilder<TResponse> {
 
-    if (this._state.behaviors.showMaximizeButton) {
-      throw new Error(`You cannot set hide restore button 'hideRestoreButton' on maximizable dialogs.`);
+    if (this.dialogState.behaviors.showMaximizeButton) {
+      throw new Error('You cannot set hide restore button \'hideRestoreButton\' on maximizable dialogs.');
     }
 
-    this._state.behaviors.hideRestoreButton = true;
+    this.dialogState.behaviors.hideRestoreButton = true;
     return this;
   }
 
   public allowMinimize(label?: string): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.showMinimizeButton = true;
-    this._state.behaviors.minimizeLabel = label;
+    this.dialogState.behaviors.showMinimizeButton = true;
+    this.dialogState.behaviors.minimizeLabel = label;
     return this;
   }
 
   public setMinimizeDockImage(imagePath: string): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.minimizeDockImagePath = imagePath;
+    this.dialogState.behaviors.minimizeDockImagePath = imagePath;
     return this;
   }
 
   public setMinHeight(percentageOfScreen: 50 | 60 | 65 | 70 | 75 | 80 | 85 | 90): SmzDialogBuilder<TResponse> {
-    const styleClass = ['min-h-[50vh]', 'min-h-[60vh]', 'min-h-[65vh]', 'min-h-[70vh]', 'min-h-[75vh]', 'min-h-[80vh]', 'min-h-[85vh]', 'min-h-[90vh]'];
-    this._state.containerStyleClass = `min-h-[${percentageOfScreen}vh]`;
+    this.dialogState.containerStyleClass = `min-h-[${percentageOfScreen}vh]`;
     return this;
   }
 
-  public overrideFeatureContainerStyles(styleClass: string): SmzDialogBuilder<TResponse> {
-    this._state.featureContainerClass = styleClass;
+  public overrideFeatureContainerStyles(styleClassParam: string): SmzDialogBuilder<TResponse> {
+    this.dialogState.featureContainerClass = styleClassParam;
     return this;
   }
-  public setContainerStyles(styleClass: string): SmzDialogBuilder<TResponse> {
-    this._state.contentStyleClass = styleClass;
+  public setContainerStyles(styleClassParam: string): SmzDialogBuilder<TResponse> {
+    this.dialogState.contentStyleClass = styleClassParam;
     return this;
   }
 
   public hideHeader(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.showHeader = false;
+    this.dialogState.behaviors.showHeader = false;
     return this;
   }
 
   public hideFooter(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.showFooter = false;
+    this.dialogState.behaviors.showFooter = false;
     return this;
   }
 
   public dismissableMask(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.dismissableMask = true;
+    this.dialogState.behaviors.dismissableMask = true;
     return this;
   }
 
   public confirmOnEnter(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.confirmOnEnter = true;
+    this.dialogState.behaviors.confirmOnEnter = true;
     return this;
   }
 
   public padding(padding: string): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.contentPadding = padding;
+    this.dialogState.behaviors.contentPadding = padding;
     return this;
   }
 
   public baseZIndex(zIndex: number): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.baseZIndex = zIndex;
+    this.dialogState.behaviors.baseZIndex = zIndex;
     return this;
   }
 
   public includeComponentResponses(): SmzDialogBuilder<TResponse> {
-    this._state.behaviors.includeComponentResponses = true;
+    this.dialogState.behaviors.includeComponentResponses = true;
     return this;
   }
 
-  public onSave(callback: any): SmzDialogBuilder<TResponse> {
-    this._state.callbacks.onSaveAction = callback;
+  public onSave(callback: (dialog: SmzDialog<TResponse>) => void): SmzDialogBuilder<TResponse> {
+    this.dialogState.callbacks.onSaveAction = callback;
     return this;
   }
 
   public postProcessResponse(callback: (data: TResponse, dialog: SmzDialog<TResponse>) => TResponse): SmzDialogBuilder<TResponse> {
-    this._state.callbacks.postProcessResponse = callback;
+    this.dialogState.callbacks.postProcessResponse = callback;
     return this;
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogBuilder<TResponse> {
-      const template = getSmzTemplate(breakpoint, colType) as any;
-      this._state.dialogTemplate = { ...this._state.dialogTemplate, ...template };
-      return this;
+    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    this.dialogState.dialogTemplate = { ...this.dialogState.dialogTemplate, ...template };
+    return this;
   }
 
   public setPreset(preset: SmzPresetTypes): SmzDialogBuilder<TResponse> {
-    this._state.presetId = preset;
+    this.dialogState.presetId = preset;
     return this;
   }
 
   public useAsOverlayPanel(elementId: string, guideState: SmzUiGuidesState): SmzDialogOverlayPanelBuilder<TResponse> {
-    this._state.behaviors.showAsLinkedOverlayPanel = true;
+    this.dialogState.behaviors.showAsLinkedOverlayPanel = true;
     return new SmzDialogOverlayPanelBuilder(this, elementId, guideState);
   }
 
@@ -222,47 +218,45 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
 
   public form(form: SmzForm<TResponse> = null): SmzFormBuilder<TResponse> {
     if (this.createdByUiDefinitions) {
-      const feature = this._state.features[0];
-      const formBuilder = new SmzFormBuilder(this, feature.data as SmzForm<TResponse>);
+      const firstFeature = this.dialogState.features[0];
+      const formBuilder = new SmzFormBuilder(this, firstFeature.data as SmzForm<TResponse>);
       return formBuilder;
     }
 
-    const feature: SmzDialogFeature = {
+    const formFeature: SmzDialogFeature = {
       type: 'form',
-      data: form != null ? form : {groups: []},
+      data: form !== null && form !== undefined ? form : { groups: [] },
     };
 
-    this._state.features.push(feature);
+    this.dialogState.features.push(formFeature);
 
-    if (form == null) {
+    if (form === null || form === undefined) {
       const formBuilder = new SmzFormBuilder(this);
-      feature.data = formBuilder._state;
+      /* eslint-disable-next-line no-underscore-dangle -- SmzFormBuilder exposes _state */
+      formFeature.data = (formBuilder as { _state: SmzForm<TResponse> })._state;
       return formBuilder;
     }
-    else
-    {
-      return new SmzFormBuilder(this, form);
-    }
+    return new SmzFormBuilder(this, form);
   }
 
   public formFeature(): SmzDialogFormBuilder<TResponse> {
-    const feature: SmzDialogFeature = {
+    const formFeatureItem: SmzDialogFeature = {
       type: 'form',
       data: { groups: [] },
     };
 
-    this._state.features.push(feature);
+    this.dialogState.features.push(formFeatureItem);
 
-    return new SmzDialogFormBuilder(this, feature);
+    return new SmzDialogFormBuilder(this, formFeatureItem);
   }
 
-  public component(component: ComponentDataBase | any): SmzDialogComponentBuilder<TResponse> {
-    const feature: SmzDialogFeature = {
+  public component(component: ComponentDataBase | Record<string, unknown>): SmzDialogComponentBuilder<TResponse> {
+    const compFeature: SmzDialogFeature = {
       type: 'component',
-      data: {component: component, inputs: [], outputs: []},
+      data: { component, inputs: [], outputs: [] },
     };
-    this._state.features.push(feature);
-    return new SmzDialogComponentBuilder(this, feature);
+    this.dialogState.features.push(compFeature);
+    return new SmzDialogComponentBuilder(this, compFeature);
   }
 
   public message(message: string | string[]): SmzDialogBuilder<TResponse> {
@@ -271,7 +265,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
       data: message,
     };
 
-    this._state.features.push(feature);
+    this.dialogState.features.push(feature);
     return this;
   }
 
@@ -281,7 +275,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
       data: message,
     };
 
-    this._state.features.push(feature);
+    this.dialogState.features.push(feature);
     return this;
   }
 
@@ -290,7 +284,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
       type: 'html',
       data: html,
     };
-    this._state.features.push(feature);
+    this.dialogState.features.push(feature);
     return this;
   }
 
@@ -299,121 +293,123 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
       type: 'markdown',
       data: mdData,
     };
-    this._state.features.push(feature);
+    this.dialogState.features.push(feature);
     return this;
   }
 
-  public table(items$: Observable<any>, state: SmzTableState): SmzDialogBuilder<TResponse> {
-    const data: any = { items$, state };
-    const feature: SmzDialogFeature = {
+  public table(items$: Observable<unknown>, state: SmzTableState): SmzDialogBuilder<TResponse> {
+    const tableData: { items$: Observable<unknown>; state: SmzTableState } = { items$, state };
+    const tableFeature: SmzDialogFeature = {
       type: 'table',
-      data
+      data: tableData,
     };
-    this._state.features.push(feature);
+    this.dialogState.features.push(tableFeature);
     return this;
   }
 
-  public tableFeature(items$: Observable<any>): SmzDialogTableBuilder<TResponse> {
-    const feature: SmzDialogFeature = {
+  public tableFeature(items$: Observable<unknown>): SmzDialogTableBuilder<TResponse> {
+    const tableFeatureItem: SmzDialogFeature = {
       type: 'table',
-      data: { items$, state: null } as any,
+      data: { items$, state: null } as { items$: Observable<unknown>; state: SmzTableState | null },
     };
 
-    this._state.features.push(feature);
+    this.dialogState.features.push(tableFeatureItem);
 
-    return new SmzDialogTableBuilder(this, feature);
+    return new SmzDialogTableBuilder(this, tableFeatureItem);
   }
 
   public document(state: SmzDocumentState): SmzDialogBuilder<TResponse> {
-    const data: any = { state };
-    const feature: SmzDialogFeature = {
+    const docData: { state: SmzDocumentState } = { state };
+    const docFeature: SmzDialogFeature = {
       type: 'document',
-      data
+      data: docData,
     };
-    this._state.features.push(feature);
+    this.dialogState.features.push(docFeature);
     return this;
   }
 
   public debugMode(): SmzDialogBuilder<TResponse> {
-    this._state.isDebug = true;
+    this.dialogState.isDebug = true;
     return this;
   }
 
   public build(): SmzDialog<TResponse> {
-    if (this._state.isDebug) {
-      console.log(this._state);
+    if (this.dialogState.isDebug) {
+      // eslint-disable-next-line no-console -- debug mode
+      console.log(this.dialogState);
     }
 
-    return this._state;
+    return this.dialogState;
   }
 }
 
 export class SmzDialogComponentBuilder<TResponse> {
-  constructor(public _dialogBuilder: SmzDialogBuilder<TResponse>, public feature: SmzDialogFeature) {
+  constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse>, public feature: SmzDialogFeature) {
   }
 
-  public addInput(input: string, data: any): SmzDialogComponentBuilder<TResponse> {
+  public addInput(input: string, data: unknown): SmzDialogComponentBuilder<TResponse> {
     (this.feature.data as ComponentData).inputs.push({input, data});
     return this;
   }
 
-  public addOutput(output: string, callback: (data: any) => void): SmzDialogComponentBuilder<TResponse> {
+  public addOutput(output: string, callback: (data: unknown) => void): SmzDialogComponentBuilder<TResponse> {
     (this.feature.data as ComponentData).outputs.push({output, callback});
     return this;
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogComponentBuilder<TResponse> {
-      const template = getSmzTemplate(breakpoint, colType) as any;
-      this.feature.template = { ...this.feature.template, ...template };
-      return this;
+    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    this.feature.template = { ...this.feature.template, ...template };
+    return this;
   }
 
   public get dialog(): SmzDialogBuilder<TResponse> {
-    return this._dialogBuilder;
+    return this.dialogBuilderRef;
   }
 }
 
 export class SmzDialogFormBuilder<TResponse> {
-  constructor(public _dialogBuilder: SmzDialogBuilder<TResponse>, public feature: SmzDialogFeature) {
+  constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse>, public feature: SmzDialogFeature) {
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogFormBuilder<TResponse> {
-      const template = getSmzTemplate(breakpoint, colType) as any;
-      this.feature.template = { ...this.feature.template, ...template };
-      return this;
+    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    this.feature.template = { ...this.feature.template, ...template };
+    return this;
   }
 
   public form(): SmzFormBuilder<TResponse> {
-    const formBuilder = new SmzFormBuilder(this._dialogBuilder);
-    this.feature.data = formBuilder._state;
+    const formBuilder = new SmzFormBuilder(this.dialogBuilderRef);
+    /* eslint-disable-next-line no-underscore-dangle -- SmzFormBuilder exposes _state */
+    this.feature.data = (formBuilder as { _state: SmzForm<TResponse> })._state;
     return formBuilder;
-}
+  }
 
 
   public get dialog(): SmzDialogBuilder<TResponse> {
-    return this._dialogBuilder;
+    return this.dialogBuilderRef;
   }
 }
 
 export class SmzDialogTableBuilder<TResponse> {
-  constructor(public _dialogBuilder: SmzDialogBuilder<TResponse>, public feature: SmzDialogFeature) {
+  constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse>, public feature: SmzDialogFeature) {
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
     colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogTableBuilder<TResponse> {
-      const template = getSmzTemplate(breakpoint, colType) as any;
-      this.feature.template = { ...this.feature.template, ...template };
-      return this;
+    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    this.feature.template = { ...this.feature.template, ...template };
+    return this;
   }
 
   public addState(state: SmzTableState): SmzDialogTableBuilder<TResponse> {
-    (this.feature.data as any).state = state;
+    (this.feature.data as { state?: SmzTableState }).state = state;
     return this;
-}
+  }
 
   public get dialog(): SmzDialogBuilder<TResponse> {
-    return this._dialogBuilder;
+    return this.dialogBuilderRef;
   }
 }

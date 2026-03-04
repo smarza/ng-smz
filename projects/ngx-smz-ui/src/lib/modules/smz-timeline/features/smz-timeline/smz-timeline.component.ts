@@ -1,15 +1,16 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len, @typescript-eslint/explicit-member-accessibility, no-console */
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, Input, OnInit, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { PrimeTemplate } from 'primeng/api';
 import { SmzCardsSource } from '../../../smz-cards/models/smz-cards-state';
 import { SmzTimelineState } from '../../models/smz-timeline-state';
 
 @Component({
-    selector: 'smz-ui-timeline',
-    templateUrl: './smz-timeline.component.html',
-    styleUrls: ['./smz-timeline.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-timeline',
+  templateUrl: './smz-timeline.component.html',
+  styleUrls: ['./smz-timeline.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 
 export class SmzTimelineComponent implements OnInit, AfterContentInit {
@@ -41,9 +42,9 @@ export class SmzTimelineComponent implements OnInit, AfterContentInit {
 
         switch (templateName) {
 
-          case 'header':
-            this.headerTemplate = item.template;
-            break;
+        case 'header':
+          this.headerTemplate = item.template;
+          break;
 
         }
 

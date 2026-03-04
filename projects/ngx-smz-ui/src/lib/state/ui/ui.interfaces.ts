@@ -4,6 +4,6 @@ export interface UiStoreStateModel<T> {
 }
 
 export const getInitialUiStoreState = <T>(): UiStoreStateModel<T> => ({
-    items: [],
-    lastUpdated: null
+  items: [],
+  lastUpdated: null
 });

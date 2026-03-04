@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- cloneDeep(documentState.config) */
 import cloneDeep from 'lodash-es/cloneDeep';
 import { SmzDocumentCell } from '../../../modules/smz-documents/models/smz-document';
 import { SmzDocumentFeatureDefinitions, SmzDocumentFieldGroup, SmzDocumentFieldsGroup } from '../../../modules/smz-documents/models/smz-document-features';
@@ -7,19 +8,24 @@ import { SmzDocumentRowBuilder } from '../document-content';
 
 export class SmzCellFieldsGroupBuilder extends SmzDocumentBaseCellBuilder<SmzCellFieldsGroupBuilder> {
   protected override that = this;
-  constructor(public override _rowBuilder: SmzDocumentRowBuilder, public override _cell: SmzDocumentCell, public override _data: SmzDocumentFieldsGroup, public override _documentBuilder: SmzDocumentBuilder) {
-    super(_rowBuilder, _cell, _data, _documentBuilder);
-    const defaultConfig = cloneDeep(this._documentBuilder._state.config);
-    _data.container = { styles: defaultConfig.fieldsGroup.container };
+  constructor(
+    public override rowBuilderRef: SmzDocumentRowBuilder,
+    public override cellRef: SmzDocumentCell,
+    public override cellData: SmzDocumentFieldsGroup,
+    public override documentBuilderRef: SmzDocumentBuilder
+  ) {
+    super(rowBuilderRef, cellRef, cellData, documentBuilderRef);
+    const defaultConfig = cloneDeep(this.documentBuilderRef.documentState.config);
+    cellData.container = { styles: defaultConfig.fieldsGroup.container };
   }
 
   public overrideContainerStyles(styleClass: string): SmzCellFieldsGroupBuilder {
-    this._data.container.styles = styleClass;
+    this.cellData.container.styles = styleClass;
     return this.that;
   }
 
   public addContainerStyles(styleClass: string): SmzCellFieldsGroupBuilder {
-    this._data.container.styles += ' ' + styleClass;
+    this.cellData.container.styles += ' ' + styleClass;
     return this.that;
   }
 
@@ -28,59 +34,61 @@ export class SmzCellFieldsGroupBuilder extends SmzDocumentBaseCellBuilder<SmzCel
   }
 
   public setBackgroundColor(color: string): SmzCellFieldsGroupBuilder {
-    this._data.container.background = `${color} !important`;
+    this.cellData.container.background = `${color} !important`;
     return this.that;
   }
 
   public addField(text: string, label?: string): SmzCellFieldGroupBuilder {
-
-    return new SmzCellFieldGroupBuilder(this, text, label, this._documentBuilder);
+    return new SmzCellFieldGroupBuilder(this, text, label, this.documentBuilderRef);
   }
 
 }
 
 export class SmzCellFieldGroupBuilder {
-  private _data: SmzDocumentFieldGroup;
-  constructor(public _groupBuilder: SmzCellFieldsGroupBuilder, text: string, label: string, public _documentBuilder: SmzDocumentBuilder) {
+  private fieldGroupData: SmzDocumentFieldGroup;
+  constructor(
+    public groupBuilderRef: SmzCellFieldsGroupBuilder,
+    text: string,
+    label: string,
+    public documentBuilderRef: SmzDocumentBuilder
+  ) {
+    const defaultConfig = cloneDeep(this.documentBuilderRef.documentState.config);
 
-    const defaultConfig = cloneDeep(this._documentBuilder._state.config);
-
-    this._data = {
+    this.fieldGroupData = {
       type: SmzDocumentFeatureDefinitions.FIELD,
       container: { styles: defaultConfig.fields.container },
-      label: { value: label, isVisible: label != null, styles: defaultConfig.fields.label },
+      label: { value: label, isVisible: label !== null && label !== undefined, styles: defaultConfig.fields.label },
       text: { value: text, styles: defaultConfig.fields.text },
       flexWidth: 'col'
     };
 
-    this._groupBuilder._data.fields.push(this._data)
-
+    this.groupBuilderRef.cellData.fields.push(this.fieldGroupData);
   }
 
   public setWidth(width: SmzDocumentWidthTypes): SmzCellFieldGroupBuilder {
     const newStyle = width === 'auto' ? 'col' : `${width}`;
-    this._data.flexWidth = newStyle;
+    this.fieldGroupData.flexWidth = newStyle;
     return this;
   }
 
 
   public overrideContainerStyles(styleClass: string): SmzCellFieldGroupBuilder {
-    this._data.container.styles = styleClass;
+    this.fieldGroupData.container.styles = styleClass;
     return this;
   }
 
   public overrideLabelStyles(styleClass: string): SmzCellFieldGroupBuilder {
-    this._data.label.styles = styleClass;
+    this.fieldGroupData.label.styles = styleClass;
     return this;
   }
 
   public overrideTextStyles(styleClass: string): SmzCellFieldGroupBuilder {
-    this._data.text.styles = styleClass;
+    this.fieldGroupData.text.styles = styleClass;
     return this;
   }
 
   public addContainerStyles(styleClass: string): SmzCellFieldGroupBuilder {
-    this._data.container.styles += ' ' + styleClass;
+    this.fieldGroupData.container.styles += ' ' + styleClass;
     return this;
   }
 
@@ -89,59 +97,57 @@ export class SmzCellFieldGroupBuilder {
   }
 
   public addLabelStyles(styleClass: string): SmzCellFieldGroupBuilder {
-    this._data.label.styles += ' ' + styleClass;
+    this.fieldGroupData.label.styles += ' ' + styleClass;
     return this;
   }
 
   public addTextStyles(styleClass: string): SmzCellFieldGroupBuilder {
-    this._data.text.styles += ' ' + styleClass;
+    this.fieldGroupData.text.styles += ' ' + styleClass;
     return this;
   }
 
   public setBackgroundColor(color: string): SmzCellFieldGroupBuilder {
-    this._data.container.background = `${color} !important`;
+    this.fieldGroupData.container.background = `${color} !important`;
     return this;
   }
 
   public setLabelColor(color: string): SmzCellFieldGroupBuilder {
-    this._data.label.color = `${color} !important`;
+    this.fieldGroupData.label.color = `${color} !important`;
     return this;
   }
 
   public setTextColor(color: string): SmzCellFieldGroupBuilder {
-
-    if (this._data.text.color != null) {
-      throw new Error(`You already set the text color on the group field`);
+    if (this.fieldGroupData.text.color !== null && this.fieldGroupData.text.color !== undefined) {
+      throw new Error('You already set the text color on the group field');
     }
 
-    this._data.text.color = `${color} !important`;
+    this.fieldGroupData.text.color = `${color} !important`;
     return this;
   }
 
   public useCentralized(): SmzCellFieldGroupBuilder {
-    this._data.container.styles += ' items-center';
-    this._data.label.styles += ' text-center';
-    this._data.text.styles += ' text-center';
+    this.fieldGroupData.container.styles += ' items-center';
+    this.fieldGroupData.label.styles += ' text-center';
+    this.fieldGroupData.text.styles += ' text-center';
     return this;
   }
 
   public useBold(): SmzCellFieldGroupBuilder {
-    this._data.text.fontWeight = '700 !important';
+    this.fieldGroupData.text.fontWeight = '700 !important';
     return this;
   }
 
   public useAlert(): SmzCellFieldGroupBuilder {
-
-    if (this._data.text.color != null) {
-      throw new Error(`You can't use alert on the group field, because it will override your previous text color choice (setTextColor).`);
+    if (this.fieldGroupData.text.color !== null && this.fieldGroupData.text.color !== undefined) {
+      throw new Error('You can\'t use alert on the group field, because it will override your previous text color choice (setTextColor).');
     }
 
-    this._data.text.color = 'red !important';
+    this.fieldGroupData.text.color = 'red !important';
     return this;
   }
 
   public get group(): SmzCellFieldsGroupBuilder {
-    return this._groupBuilder;
+    return this.groupBuilderRef;
   }
 
 }

@@ -1,3 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- dialog config/ref */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- dialog data */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- dialog data */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- getData */
+/* eslint-disable @typescript-eslint/explicit-module-boundary-types -- callback */
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { MustBeUnique } from '../../../../../lib/common/utils/custom-validations';
@@ -6,8 +11,8 @@ import { SmzControlType, SmzListControl, SmzTextControl } from '../../models/con
 import { SmzForm } from '../../models/smz-forms';
 
 @Component({
-    selector: 'smz-input-list-dialog-crud',
-    template: `
+  selector: 'smz-input-list-dialog-crud',
+  template: `
     @if (form != null) {
       <div class="grid grid-nogutter items-start justify-start">
         <smz-form-group class="col" #formComponent [config]="form" clickStopPropagation></smz-form-group>
@@ -17,7 +22,7 @@ import { SmzForm } from '../../models/smz-forms';
       </div>
     }
     `,
-    standalone: false
+  standalone: false
 })
 
 export class InputListDialogCrudComponent implements OnInit {
@@ -25,20 +30,19 @@ export class InputListDialogCrudComponent implements OnInit {
   public form: SmzForm<any> = null;
   constructor(public dialogCrudService: DialogCrudStateService, public config: DynamicDialogConfig) { }
 
-  public ngOnInit(): void
-  {
+  public ngOnInit(): void {
     this.form = this.createEditForm(this.config.data.input, this.config.data.value);
   }
 
   public createEditForm(inputList: SmzListControl, defaultValue: any): SmzForm<{ name: string }> {
 
     const textInput: SmzTextControl = {
-        propertyName: 'name', name: 'nome', type: SmzControlType.TEXT, hideName: true,
-        validatorsPreset: { isRequired: true },
-        advancedSettings: { validators: [MustBeUnique(this.config.data.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] },
-        template: { large: { row: 'col-12' } },
-        defaultValue: defaultValue,
-        autoFocus: true
+      propertyName: 'name', name: 'nome', type: SmzControlType.TEXT, hideName: true,
+      validatorsPreset: { isRequired: true },
+      advancedSettings: { validators: [MustBeUnique(this.config.data.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] },
+      template: { large: { row: 'col-12' } },
+      defaultValue: defaultValue,
+      autoFocus: true
     };
 
     const input = inputList.crud?.inputData != null ? {
@@ -51,22 +55,21 @@ export class InputListDialogCrudComponent implements OnInit {
     } : null;
 
     const form: SmzForm<never> = {
-        formId: 'add-list-item-form',
-        behaviors: { flattenResponse: false, avoidFocusOnLoad: false },
-        groups: [
-            {
-                name: '', showName: false,
-                children: [input ?? textInput],
-                template: { large: { row: 'col-12' } }
-            }
-        ],
+      formId: 'add-list-item-form',
+      behaviors: { flattenResponse: false, avoidFocusOnLoad: false },
+      groups: [
+        {
+          name: '', showName: false,
+          children: [input ?? textInput],
+          template: { large: { row: 'col-12' } }
+        }
+      ],
     };
 
     return form;
   }
 
-  public confirm(): void
-  {
+  public confirm(): void {
     this.dialogCrudService.ref.close(this.formComponent.getData());
   }
 

@@ -49,7 +49,7 @@ import { SmzGaugeState, SmzGaugeThreshold } from '../../modules/smz-gauge/smz-ga
  */
 export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
   protected override that = this;
-  private _state: SmzGaugeState = {
+  private gaugeState: SmzGaugeState = {
     debugMode: false,
     size: 200,
     title: '',
@@ -57,12 +57,12 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
     showTitle: false,
     value$: null,
     valueThrottleTime: 300,
-    valuePipeFormat: "1.0-0",
-    valueFontWeight: "bold",
-    valueFontColor: "#000000",
-    minMaxPipeFormat: "1.0-0",
-    minMaxFontWeight: "bold",
-    minMaxFontColor: "#000000",
+    valuePipeFormat: '1.0-0',
+    valueFontWeight: 'bold',
+    valueFontColor: '#000000',
+    minMaxPipeFormat: '1.0-0',
+    minMaxFontWeight: 'bold',
+    minMaxFontColor: '#000000',
     min: 0,
     max: 100,
     showMin: true,
@@ -74,19 +74,12 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
   };
 
   /**
-   * Inicializa uma nova instância do SmzGaugeBuilder.
-   */
-  constructor() {
-    super();
-  }
-
-  /**
    * Define o modo de depuração do medidor.
    * @param debugMode - Indica se o modo de depuração está ativado.
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withDebugMode(debugMode: boolean): SmzGaugeBuilder {
-    this._state.debugMode = debugMode;
+    this.gaugeState.debugMode = debugMode;
     return this;
   }
 
@@ -100,7 +93,7 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
     if (size < 100) {
       throw new Error('SmzGaugeBuilder: Size must be a positive number');
     }
-    this._state.size = size;
+    this.gaugeState.size = size;
     return this;
   }
 
@@ -110,8 +103,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withTitle(title: string): SmzGaugeBuilder {
-    this._state.title = title;
-    this._state.showTitle = true;
+    this.gaugeState.title = title;
+    this.gaugeState.showTitle = true;
     return this;
   }
 
@@ -121,7 +114,7 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withTitleStyle(titleStyle: string): SmzGaugeBuilder {
-    this._state.titleStyle = titleStyle;
+    this.gaugeState.titleStyle = titleStyle;
     return this;
   }
 
@@ -131,7 +124,7 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withValue(value$: Observable<number>): SmzGaugeBuilder {
-    this._state.value$ = value$;
+    this.gaugeState.value$ = value$;
     return this;
   }
 
@@ -141,7 +134,7 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withValueThrottleTime(valueThrottleTime: number): SmzGaugeBuilder {
-    this._state.valueThrottleTime = valueThrottleTime;
+    this.gaugeState.valueThrottleTime = valueThrottleTime;
     return this;
   }
 
@@ -161,10 +154,10 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
       throw new Error('SmzGaugeBuilder: Decimal places must be less than 3');
     }
 
-    this._state.valuePipeFormat = `1.${decimalPlaces}-${decimalPlaces}`;
+    this.gaugeState.valuePipeFormat = `1.${decimalPlaces}-${decimalPlaces}`;
 
     if (includeMinMax) {
-      this._state.minMaxPipeFormat = `1.${decimalPlaces}-${decimalPlaces}`;
+      this.gaugeState.minMaxPipeFormat = `1.${decimalPlaces}-${decimalPlaces}`;
     }
 
     return this;
@@ -178,12 +171,12 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    */
   public withRange(min: number, max: number): SmzGaugeBuilder {
 
-    if (this._state.thresholds.length > 0) {
+    if (this.gaugeState.thresholds.length > 0) {
       throw new Error('SmzGaugeBuilder: Range must be set before thresholds');
     }
 
-    this._state.min = min;
-    this._state.max = max;
+    this.gaugeState.min = min;
+    this.gaugeState.max = max;
     return this;
   }
 
@@ -192,8 +185,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public hideMinMax(): SmzGaugeBuilder {
-    this._state.showMin = false;
-    this._state.showMax = false;
+    this.gaugeState.showMin = false;
+    this.gaugeState.showMax = false;
     return this;
   }
 
@@ -203,8 +196,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withUnit(unit: string): SmzGaugeBuilder {
-    this._state.unit = unit;
-    this._state.showUnit = true;
+    this.gaugeState.unit = unit;
+    this.gaugeState.showUnit = true;
     return this;
   }
 
@@ -215,8 +208,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withFont(fontWeight: string, fontColor: string): SmzGaugeBuilder {
-    this._state.valueFontWeight = fontWeight;
-    this._state.valueFontColor = fontColor;
+    this.gaugeState.valueFontWeight = fontWeight;
+    this.gaugeState.valueFontColor = fontColor;
     return this;
   }
 
@@ -227,8 +220,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withMinMaxFont(fontWeight: string, fontColor: string): SmzGaugeBuilder {
-    this._state.minMaxFontWeight = fontWeight;
-    this._state.minMaxFontColor = fontColor;
+    this.gaugeState.minMaxFontWeight = fontWeight;
+    this.gaugeState.minMaxFontColor = fontColor;
     return this;
   }
 
@@ -238,7 +231,7 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns A instância atual do SmzGaugeBuilder para encadeamento de métodos.
    */
   public withBackgroundColor(backgroundColor: string): SmzGaugeBuilder {
-    this._state.backgroundColor = backgroundColor;
+    this.gaugeState.backgroundColor = backgroundColor;
     return this;
   }
 
@@ -252,8 +245,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
       color: getRandomColor()
     };
 
-    this._state.thresholds.push(threshold);
-    return new SmzGaugeThresholdBuilder(this, threshold, this._state.min, this._state.max);
+    this.gaugeState.thresholds.push(threshold);
+    return new SmzGaugeThresholdBuilder(this, threshold, this.gaugeState.min, this.gaugeState.max);
   }
 
   /**
@@ -261,12 +254,12 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
    * @returns O estado completo do SmzGauge.
    */
   public build(): SmzGaugeState {
-    if (this._state.thresholds.length == 0) {
+    if (this.gaugeState.thresholds.length === 0) {
       throw new Error('SmzGaugeBuilder: Thresholds must be set before building');
     }
 
-    this._state.thresholds.sort((a, b) => a.value - b.value);
-    return this._state;
+    this.gaugeState.thresholds.sort((a, b) => a.value - b.value);
+    return this.gaugeState;
   }
 }
 
@@ -287,10 +280,15 @@ export class SmzGaugeThresholdBuilder extends SmzBuilderUtilities<SmzGaugeThresh
 
   /**
    * Inicializa uma nova instância do SmzGaugeThresholdBuilder.
-   * @param _parent - O builder pai (SmzGaugeBuilder) ao qual este threshold pertence.
-   * @param _threshold - O limite (threshold) sendo configurado.
+   * @param parentRef - O builder pai (SmzGaugeBuilder) ao qual este threshold pertence.
+   * @param thresholdRef - O limite (threshold) sendo configurado.
    */
-  constructor(private _parent: SmzGaugeBuilder, private _threshold: SmzGaugeThreshold, private _min: number, private _max: number) {
+  constructor(
+    private parentRef: SmzGaugeBuilder,
+    private thresholdRef: SmzGaugeThreshold,
+    private minRef: number,
+    private maxRef: number
+  ) {
     super();
   }
 
@@ -300,11 +298,11 @@ export class SmzGaugeThresholdBuilder extends SmzBuilderUtilities<SmzGaugeThresh
    * @returns A instância atual do SmzGaugeThresholdBuilder para encadeamento de métodos.
    */
   public withValue(value: number): SmzGaugeThresholdBuilder {
-    if (value < this._min || value > this._max) {
+    if (value < this.minRef || value > this.maxRef) {
       throw new Error('SmzGaugeThresholdBuilder: Value must be between min and max');
     }
 
-    this._threshold.value = value;
+    this.thresholdRef.value = value;
     return this;
   }
 
@@ -318,7 +316,7 @@ export class SmzGaugeThresholdBuilder extends SmzBuilderUtilities<SmzGaugeThresh
       throw new Error('SmzGaugeThresholdBuilder: Color must be a hexadecimal string');
     }
 
-    this._threshold.color = hexaColor;
+    this.thresholdRef.color = hexaColor;
     return this;
   }
 
@@ -327,7 +325,7 @@ export class SmzGaugeThresholdBuilder extends SmzBuilderUtilities<SmzGaugeThresh
    * @returns A instância do SmzGaugeBuilder.
    */
   public get gauge(): SmzGaugeBuilder {
-    return this._parent;
+    return this.parentRef;
   }
 
   /**
@@ -335,6 +333,6 @@ export class SmzGaugeThresholdBuilder extends SmzBuilderUtilities<SmzGaugeThresh
    * @returns O limite (SmzGaugeThreshold) completo.
    */
   public build(): SmzGaugeThreshold {
-    return this._threshold;
+    return this.thresholdRef;
   }
 }

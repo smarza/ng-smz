@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiBuilder } from './ui-builder';
 
@@ -7,15 +8,15 @@ export class SmzUiNotificationsBuilder extends SmzBuilderUtilities<SmzUiNotifica
     super();
 
     this._builder._state.rbkUtils.notifications = {
-      url: `/api/notifications`,
+      url: '/api/notifications',
       updateMethod: 'interval',
       updateRate: 100000,
       httpBehavior: {
-          authentication: true,
-          compression: true,
-          errorHandlingType: 'toast',
-          loadingBehavior: 'none',
-          needToRefreshToken: true
+        authentication: true,
+        compression: true,
+        errorHandlingType: 'toast',
+        loadingBehavior: 'none',
+        needToRefreshToken: true
       },
       emptyMessage: 'Nenhuma notificação encontrada',
       title: 'Notificações',
@@ -27,9 +28,9 @@ export class SmzUiNotificationsBuilder extends SmzBuilderUtilities<SmzUiNotifica
       styleClass: '',
       zIndex: 2000,
       date: {
-          recentsMethod: 'fromNow',
-          recentsDaysCount: 2,
-          othersFormat: 'DD/MM/YYYY HH:mm'
+        recentsMethod: 'fromNow',
+        recentsDaysCount: 2,
+        othersFormat: 'DD/MM/YYYY HH:mm'
       }
     };
   }

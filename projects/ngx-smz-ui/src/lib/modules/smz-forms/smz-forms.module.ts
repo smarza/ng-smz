@@ -18,7 +18,7 @@ import { InputTextAreaComponent } from './components/input-text-area/input-text-
 import { InputTreeComponent } from './components/input-tree/input-tree.component';
 
 import { DatePickerModule } from 'primeng/datepicker';
-import { SelectModule  } from 'primeng/select';
+import { SelectModule } from 'primeng/select';
 import { FileUploadModule } from 'primeng/fileupload';
 import { InputTextModule } from 'primeng/inputtext';
 import { RadioButtonModule } from 'primeng/radiobutton';
@@ -81,195 +81,195 @@ import { LabelComponent } from './components/label.component';
 import { PopoverModule } from 'primeng/popover';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
-    behaviors: {
-        avoidFocusOnLoad: true,
-        debounceTime: 400,
-        flattenResponse: true,
-        runCustomFunctionsOnLoad: false,
-        skipFunctionAfterNextEmit: false,
-        showErrorsMethod: 'touched'
+  behaviors: {
+    avoidFocusOnLoad: true,
+    debounceTime: 400,
+    flattenResponse: true,
+    runCustomFunctionsOnLoad: false,
+    skipFunctionAfterNextEmit: false,
+    showErrorsMethod: 'touched'
+  },
+  validators: {
+    isRequired: true,
+    max: null,
+    maxLength: null,
+    min: null,
+    minLength: null
+  },
+  validationMessages: [
+    { type: 'required', message: 'Campo obrigatório.' },
+    { type: 'minlength', message: 'Número mínimo de caracteres não atingido.' },
+    { type: 'maxlength', message: 'Número máximo de caracteres ultrapassado.' },
+    { type: 'min', message: 'Valor mínimo atingido' },
+    { type: 'max', message: 'Valor máximo atingido' },
+  ],
+  multipleErrorMessagesLabel: 'Multiplos erros',
+  controlTypes: {
+    [SmzControlType.MULTI_SELECT]: {
+      defaultLabel: 'Escolha multiplas opções',
+      emptyMessage: 'Lista vazia.',
+      emptyFilterMessage: 'Nenhum registro encontrado'
     },
-    validators: {
-        isRequired: true,
-        max: null,
-        maxLength: null,
-        min: null,
-        minLength: null
+    [SmzControlType.LINKED_MULTISELECT]: {
+      defaultLabel: 'Escolha multiplas opções',
+      emptyMessage: 'Lista vazia.',
+      emptyFilterMessage: 'Nenhum registro encontrado'
     },
-    validationMessages: [
-        { type: 'required', message: 'Campo obrigatório.' },
-        { type: 'minlength', message: 'Número mínimo de caracteres não atingido.' },
-        { type: 'maxlength', message: 'Número máximo de caracteres ultrapassado.' },
-        { type: 'min', message: 'Valor mínimo atingido' },
-        { type: 'max', message: 'Valor máximo atingido' },
-    ],
-    multipleErrorMessagesLabel: 'Multiplos erros',
-    controlTypes: {
-        [SmzControlType.MULTI_SELECT]: {
-            defaultLabel: 'Escolha multiplas opções',
-            emptyMessage: 'Lista vazia.',
-            emptyFilterMessage: 'Nenhum registro encontrado'
-        },
-        [SmzControlType.LINKED_MULTISELECT]: {
-            defaultLabel: 'Escolha multiplas opções',
-            emptyMessage: 'Lista vazia.',
-            emptyFilterMessage: 'Nenhum registro encontrado'
-        },
-        [SmzControlType.DROPDOWN]: {
-            emptyMessage: 'Lista vazia.',
-            emptyFilterMessage: 'Nenhum registro encontrado'
-        },
-        [SmzControlType.LIST]: {
-            emptyMessage: 'Lista vazia.',
-        },
-        [SmzControlType.LINKED_DROPDOWN]: {
-            emptyMessage: 'Lista vazia.',
-            emptyFilterMessage: 'Nenhum registro encontrado'
-        },
-        [SmzControlType.FILE]: {
-            fileAccept: 'image/*,application/pdf',
-            invalidFileTypeMessageDetail: 'Tipos permitidos: {0}.',
-            invalidFileSizeMessageDetail: 'Máximo permitido é {0}.',
-            maxFileSize: null,
-            thumbnailSize: '90px',
-            allowZoom: true,
-            dragIconClass: 'pi pi-upload text-primary-color',
-            inputMessage: 'Escolha o arquivo',
-            dragMessage: 'Arraste aqui',
-            showFileSize: true,
-            shortenLength: 10,
-            shortenSeparator: '...'
-        },
-        [SmzControlType.PASSWORD]: {
-            feedback: false,
-            toggleMask: false,
-            promptLabel: 'Digite a senha',
-            weakLabel: 'Fraca',
-            mediumLabel: 'Moderada',
-            strongLabel: 'Forte',
-            mediumRegex: '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})',
-            strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).'
-        },
-        [SmzControlType.CONTENT_MASK]: {
-            tagClass: 'text-green-500 font-bold',
-            variableBegin: '{{',
-            variableEnd: '}}',
-            exportHtmlNewLine: false,
-            quickActions: [],
-            variableId: 'input__variable',
-            inputClass: '',
-        }
+    [SmzControlType.DROPDOWN]: {
+      emptyMessage: 'Lista vazia.',
+      emptyFilterMessage: 'Nenhum registro encontrado'
+    },
+    [SmzControlType.LIST]: {
+      emptyMessage: 'Lista vazia.',
+    },
+    [SmzControlType.LINKED_DROPDOWN]: {
+      emptyMessage: 'Lista vazia.',
+      emptyFilterMessage: 'Nenhum registro encontrado'
+    },
+    [SmzControlType.FILE]: {
+      fileAccept: 'image/*,application/pdf',
+      invalidFileTypeMessageDetail: 'Tipos permitidos: {0}.',
+      invalidFileSizeMessageDetail: 'Máximo permitido é {0}.',
+      maxFileSize: null,
+      thumbnailSize: '90px',
+      allowZoom: true,
+      dragIconClass: 'pi pi-upload text-primary-color',
+      inputMessage: 'Escolha o arquivo',
+      dragMessage: 'Arraste aqui',
+      showFileSize: true,
+      shortenLength: 10,
+      shortenSeparator: '...'
+    },
+    [SmzControlType.PASSWORD]: {
+      feedback: false,
+      toggleMask: false,
+      promptLabel: 'Digite a senha',
+      weakLabel: 'Fraca',
+      mediumLabel: 'Moderada',
+      strongLabel: 'Forte',
+      mediumRegex: '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})',
+      strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).'
+    },
+    [SmzControlType.CONTENT_MASK]: {
+      tagClass: 'text-green-500 font-bold',
+      variableBegin: '{{',
+      variableEnd: '}}',
+      exportHtmlNewLine: false,
+      quickActions: [],
+      variableId: 'input__variable',
+      inputClass: '',
     }
+  }
 };
 
 @NgModule({
-    // tslint:disable-next-line:max-line-length
-    declarations: [
-        CalendarComponent,
-        CheckBoxComponent,
-        CheckBoxGroupComponent,
-        ColorPickerComponent,
-        DropdownComponent,
-        FileUploadComponent,
-        FormFocusFirstInputDirective,
-        FormGroupComponent,
-        InputCurrencyComponent,
-        InputListComponent,
-        InputMaskComponent,
-        InputNumberComponent,
-        InputPasswordComponent,
-        InputSwitchComponent,
-        InputTextAreaComponent,
-        SmzInputAutocompleteTagArea,
-        InputTextComponent,
-        InputTreeComponent,
-        LinkedDropdownComponent,
-        LinkedMultiSelectComponent,
-        MultiSelectComponent,
-        RadioButtonComponent,
-        ValidationMessagesComponent,
-        ValidationMessagesPipe,
-        FileDragDropDirective,
-        FileNameShortenPipe,
-        InputTagAreaComponent,
-        InputContentMaskComponent,
-        TransferValueAccessor,
-        InputContentMaskTextPipe,
-        InputListDialogCrudComponent,
-        InputListInlineCrudComponent,
-        InputListBatchCrudComponent,
-        InputTextButtonComponent,
-        FormSubmitComponent,
-        GetCurrentMultiselectOptionsPipe
-    ],
-    exports: [
-        CalendarComponent,
-        CheckBoxComponent,
-        CheckBoxGroupComponent,
-        ColorPickerComponent,
-        SelectModule,
-        FileUploadComponent,
-        FormGroupComponent,
-        InputCurrencyComponent,
-        InputListComponent,
-        InputMaskComponent,
-        InputNumberComponent,
-        InputPasswordComponent,
-        InputSwitchComponent,
-        InputTextAreaComponent,
-        SmzInputAutocompleteTagArea,
-        InputTextComponent,
-        InputTreeComponent,
-        LinkedDropdownComponent,
-        LinkedMultiSelectComponent,
-        MultiSelectComponent,
-        RadioButtonComponent,
-        FormSubmitComponent,
-    ],
-    imports: [
-        CommonModule,
-        DatePickerModule,
-        CheckboxModule,
-        ClickStopPropagationModule,
-        ColorPickerModule,
-        SelectModule,
-        FileUploadModule,
-        FormsModule,
-        InjectContentAppModule,
-        InputMaskModule,
-        InputNumberModule,
-        ToggleSwitchModule,
-        TextareaModule,
-        InputTextModule,
-        ListboxModule,
-        MultiSelectModule,
-        NgGroupByPipeModule,
-        PasswordModule,
-        RadioButtonModule,
-        ReactiveFormsModule,
-        SmzTemplatesPipeModule,
-        TooltipModule,
-        MessageModule,
-        SafeContentPipeModule,
-        SmzInputTagAreaModule,
-        NgxSmzDataPipesModule,
-        ButtonModule,
-        AutoFocusModule,
-        TreeSelectModule,
-        SmzAutocompleteSelectorComponent,
-        SmzSmartTagModule,
-        SmzSmartAutocompleteTagModule,
-        LabelComponent,
-        PopoverModule
-    ],
-    providers: [
-        DialogService,
-        provideHttpClient(withInterceptorsFromDi())
-    ]
+  // tslint:disable-next-line:max-line-length
+  declarations: [
+    CalendarComponent,
+    CheckBoxComponent,
+    CheckBoxGroupComponent,
+    ColorPickerComponent,
+    DropdownComponent,
+    FileUploadComponent,
+    FormFocusFirstInputDirective,
+    FormGroupComponent,
+    InputCurrencyComponent,
+    InputListComponent,
+    InputMaskComponent,
+    InputNumberComponent,
+    InputPasswordComponent,
+    InputSwitchComponent,
+    InputTextAreaComponent,
+    SmzInputAutocompleteTagArea,
+    InputTextComponent,
+    InputTreeComponent,
+    LinkedDropdownComponent,
+    LinkedMultiSelectComponent,
+    MultiSelectComponent,
+    RadioButtonComponent,
+    ValidationMessagesComponent,
+    ValidationMessagesPipe,
+    FileDragDropDirective,
+    FileNameShortenPipe,
+    InputTagAreaComponent,
+    InputContentMaskComponent,
+    TransferValueAccessor,
+    InputContentMaskTextPipe,
+    InputListDialogCrudComponent,
+    InputListInlineCrudComponent,
+    InputListBatchCrudComponent,
+    InputTextButtonComponent,
+    FormSubmitComponent,
+    GetCurrentMultiselectOptionsPipe
+  ],
+  exports: [
+    CalendarComponent,
+    CheckBoxComponent,
+    CheckBoxGroupComponent,
+    ColorPickerComponent,
+    SelectModule,
+    FileUploadComponent,
+    FormGroupComponent,
+    InputCurrencyComponent,
+    InputListComponent,
+    InputMaskComponent,
+    InputNumberComponent,
+    InputPasswordComponent,
+    InputSwitchComponent,
+    InputTextAreaComponent,
+    SmzInputAutocompleteTagArea,
+    InputTextComponent,
+    InputTreeComponent,
+    LinkedDropdownComponent,
+    LinkedMultiSelectComponent,
+    MultiSelectComponent,
+    RadioButtonComponent,
+    FormSubmitComponent,
+  ],
+  imports: [
+    CommonModule,
+    DatePickerModule,
+    CheckboxModule,
+    ClickStopPropagationModule,
+    ColorPickerModule,
+    SelectModule,
+    FileUploadModule,
+    FormsModule,
+    InjectContentAppModule,
+    InputMaskModule,
+    InputNumberModule,
+    ToggleSwitchModule,
+    TextareaModule,
+    InputTextModule,
+    ListboxModule,
+    MultiSelectModule,
+    NgGroupByPipeModule,
+    PasswordModule,
+    RadioButtonModule,
+    ReactiveFormsModule,
+    SmzTemplatesPipeModule,
+    TooltipModule,
+    MessageModule,
+    SafeContentPipeModule,
+    SmzInputTagAreaModule,
+    NgxSmzDataPipesModule,
+    ButtonModule,
+    AutoFocusModule,
+    TreeSelectModule,
+    SmzAutocompleteSelectorComponent,
+    SmzSmartTagModule,
+    SmzSmartAutocompleteTagModule,
+    LabelComponent,
+    PopoverModule
+  ],
+  providers: [
+    DialogService,
+    provideHttpClient(withInterceptorsFromDi())
+  ]
 })
 export class NgxSmzFormsModule {
-    constructor(injector: Injector) {
-        SmzFormsGlobalInjector.instance = injector;
-    }
+  constructor(injector: Injector) {
+    SmzFormsGlobalInjector.instance = injector;
+  }
 }
 

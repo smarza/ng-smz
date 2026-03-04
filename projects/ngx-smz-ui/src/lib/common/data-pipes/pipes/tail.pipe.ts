@@ -2,14 +2,15 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { getLastElements } from '../../utils/utils';
 
 @Pipe({
-    name: 'smzTail',
-    standalone: false
+  name: 'smzTail',
+  standalone: false
 })
 export class SmzTailPipe implements PipeTransform {
-  transform<T>(input: T, num?: number): T;
-  transform(input: any[], num?: number): any[];
 
-  transform(input: any, num: number = 0): any {
+  public transform<T>(input: T, num?: number): T;
+  public transform(input: unknown[], num?: number): unknown[];
+
+  public transform(input: unknown, num: number = 0): unknown {
     return getLastElements(input, num);
   }
 }

@@ -6,19 +6,24 @@ import { SmzDocumentRowBuilder } from '../document-content';
 
 export class SmzCellSpacerBuilder extends SmzDocumentBaseCellBuilder<SmzCellSpacerBuilder> {
   protected override that = this;
-  constructor(public override _rowBuilder: SmzDocumentRowBuilder, public override _cell: SmzDocumentCell, public override _data: SmzDocumentSpacer, public override _documentBuilder: SmzDocumentBuilder) {
-    super(_rowBuilder, _cell, _data, _documentBuilder);
-    const defaultConfig = this._documentBuilder._state.config.dividers;
-    _data.styles = defaultConfig.container;
+  constructor(
+    public override rowBuilderRef: SmzDocumentRowBuilder,
+    public override cellRef: SmzDocumentCell,
+    public override cellData: SmzDocumentSpacer,
+    public override documentBuilderRef: SmzDocumentBuilder
+  ) {
+    super(rowBuilderRef, cellRef, cellData, documentBuilderRef);
+    const defaultConfig = this.documentBuilderRef.documentState.config.dividers;
+    cellData.styles = defaultConfig.container;
   }
 
   public overrideStyles(styleClass: string): SmzCellSpacerBuilder {
-    this._data.styles = styleClass;
+    this.cellData.styles = styleClass;
     return this.that;
   }
 
   public setSpacerHeight(height: string): SmzCellSpacerBuilder {
-    this._data.height = height;
+    this.cellData.height = height;
     return this.that;
   }
 

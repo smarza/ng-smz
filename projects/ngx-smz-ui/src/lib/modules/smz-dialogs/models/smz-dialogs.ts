@@ -10,7 +10,7 @@ import { SmzUiGuidesState, SmzUiGuidesStep } from '../../../standalones/smz-ui-g
 import { Message } from '../../smz-toast/toast';
 
 export class SmzDynamicDialogConfig extends DynamicDialogConfig {
-    declare data?: SmzDialog<any>;
+  public declare data?: SmzDialog<unknown>;
 }
 
 export interface SmzDialog<T>
@@ -101,9 +101,9 @@ export type FeatureType = 'form' | 'message' | 'messageFromSubject' | 'component
 export interface SmzDialogFeature
 {
     type: FeatureType,
-    data: SmzForm<any> | string | string[] | ComponentData | BehaviorSubject<string[]>; // | SmzDialogTable;
+    data: SmzForm<unknown> | string | string[] | ComponentData | BehaviorSubject<string[]>; // | SmzDialogTable;
     template?: SmzTemplate;
-};
+}
 
 export interface SmzDialogContext<T>
 {
@@ -114,8 +114,8 @@ export interface SmzDialogContext<T>
     customButtons: SmzDialogCustomButton<T>[];
     customButtonsOrder: 'first' | 'last';
     topbarButtons: SmzDialogTopbarButton[];
-    advancedResponse: { [key: string] : any }; // cada formulário armazena suas respostas separadamente pelo form id. Atenção: os components injetáveis sempre armazenam em objetos com o nome do component (case sensitive)
-    simpleResponse: any; // todos os formulários armazenam as respostas na raiz. Atenção: os components injetáveis sempre armazenam em objetos com o nome do component (case sensitive)
+    advancedResponse: { [key: string]: unknown }; // cada formulário armazena suas respostas separadamente pelo form id. Atenção: os components injetáveis sempre armazenam em objetos com o nome do component (case sensitive)
+    simpleResponse: unknown; // todos os formulários armazenam as respostas na raiz. Atenção: os components injetáveis sempre armazenam em objetos com o nome do component (case sensitive)
     featureTemplate: SmzTemplate;
     dialogTemplate: SmzTemplate;
     apiErrors: Message[];
@@ -135,7 +135,7 @@ export interface SmzDialogCallbacks<T>
     onOk?: (data: T) => void;
     onCancel?: () => void;
     onClose?: () => void;
-    onSaveAction?: any;
+    onSaveAction?: (payload?: unknown) => void;
     postProcessResponse?: (data: T, dialog: SmzDialog<T>) => T
 
 }
@@ -214,8 +214,8 @@ export interface SmzDialogCustomButton<T>
     disabled?: boolean;
     tooltip?: string;
     blockUi?: {
-        successAction: any;
-        erroredAction: any;
+        successAction: unknown;
+        erroredAction: unknown;
     }
 
 }
@@ -229,6 +229,6 @@ export interface SmzDialogTopbarButton
 }
 
 export interface SmzDialogTable {
-    items$: Observable<any[]>;
-    state: any;
+    items$: Observable<unknown[]>;
+    state: unknown;
 }

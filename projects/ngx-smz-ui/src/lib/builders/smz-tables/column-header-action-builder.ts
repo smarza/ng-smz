@@ -5,65 +5,65 @@ import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 
 export class SmzHeaderActionsBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> extends SmzBuilderUtilities<SmzHeaderActionsBuilder<TColumn, TData>> {
   protected override that = this;
-  constructor(protected _table: SmzTableBuilder<TData>, protected _parent: SmzBaseColumnBuilder<TColumn, TData>) {
+  constructor(protected tableRef: SmzTableBuilder<TData>, protected parentRef: SmzBaseColumnBuilder<TColumn, TData>) {
     super();
   }
 
-  public add(icon: string, callback: (item: any) => void): SmzContentActionIconBuilder<TColumn, TData> {
-    this._parent._column.showHeaderActions = true;
-    return new SmzContentActionIconBuilder<TColumn, TData>(this._table, this._parent._column, this, icon, callback);
+  public add(icon: string, callback: (item: unknown) => void): SmzContentActionIconBuilder<TColumn, TData> {
+    this.parentRef.columnRef.showHeaderActions = true;
+    return new SmzContentActionIconBuilder<TColumn, TData>(this.tableRef, this.parentRef.columnRef, this, icon, callback);
   }
 
   public setVisibility(visibilityCondition: boolean): SmzHeaderActionsBuilder<TColumn, TData> {
-    this._parent._column.showHeaderActions = visibilityCondition;
+    this.parentRef.columnRef.showHeaderActions = visibilityCondition;
     return this.that;
   }
 
   public get column(): SmzBaseColumnBuilder<TColumn, TData> {
-    return this._parent;
+    return this.parentRef;
   }
 }
 
 export class SmzContentActionIconBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> {
-  private _action: SmzTableContentAction;
+  private actionRef: SmzTableContentAction;
 
-  constructor(protected _table: SmzTableBuilder<TData>, protected _column: SmzTableColumn, protected _parent: SmzHeaderActionsBuilder<TColumn, TData>, icon: string, callback?: (item: any) => void) {
-    this._action = {
+  constructor(protected tableRef: SmzTableBuilder<TData>, protected columnRef: SmzTableColumn, protected parentRef: SmzHeaderActionsBuilder<TColumn, TData>, icon: string, callback?: (item: unknown) => void) {
+    this.actionRef = {
       icon,
       tooltip: null,
-      condition: () => true,
+      condition: (): boolean => true,
       callback,
       styleClass: ''
     };
   }
 
   public setStyleClass(styleClass: string): SmzContentActionIconBuilder<TColumn, TData> {
-    this._action.styleClass = styleClass;
+    this.actionRef.styleClass = styleClass;
     return this;
   }
 
-  public setTooltip(tooltip: (item: any) => string): SmzContentActionIconBuilder<TColumn, TData> {
-    this._action.tooltip = tooltip;
+  public setTooltip(tooltip: (item: unknown) => string): SmzContentActionIconBuilder<TColumn, TData> {
+    this.actionRef.tooltip = tooltip;
     return this;
   }
 
-  public condition(condition: (item: any) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
-    this._action.condition = condition;
+  public condition(condition: (item: unknown) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
+    this.actionRef.condition = condition;
     return this;
   }
 
-  public callback(callback: (item: any) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
+  public callback(callback: (item: unknown) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
 
-    if (this._action.callback != null) {
+    if (this.actionRef.callback !== null && this.actionRef.callback !== undefined) {
       throw Error('You already set the callback for this column action.');
     }
 
-    this._action.callback = callback;
+    this.actionRef.callback = callback;
     return this;
   }
 
   public get action(): SmzHeaderActionsBuilder<TColumn, TData> {
-    this._column.headerActions.push(this._action);
-    return this._parent;
+    this.columnRef.headerActions.push(this.actionRef);
+    return this.parentRef;
   }
 }

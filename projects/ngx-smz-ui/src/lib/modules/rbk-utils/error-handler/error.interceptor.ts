@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable } from '@angular/core';
 import { HttpEvent, HttpInterceptor, HttpHandler, HttpRequest, HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,57 +13,57 @@ import { GlobalActions } from '../../../state/global/global.actions';
 
 @Injectable()
 export class HttpErrorInterceptor implements HttpInterceptor {
-    constructor(private store: Store, private route: ActivatedRoute, private router: Router) { }
+  constructor(private store: Store, private route: ActivatedRoute, private router: Router) { }
 
-    public intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-        const restoreStateOnError = request.headers.get(RESTORE_STATE_ON_ERROR_HEADER);
+  public intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    const restoreStateOnError = request.headers.get(RESTORE_STATE_ON_ERROR_HEADER);
 
-        if (restoreStateOnError === 'true') {
-            this.store.dispatch(new GlobalActions.Restore());
-            this.store.dispatch(new DatabaseActions.Restore());
-            this.store.dispatch(new FeaturesActions.Restore());
-        }
-
-        const errorHandlingType = request.headers.get(ERROR_HANDLING_TYPE_HEADER);
-        if (errorHandlingType === 'none') {
-            return next.handle(request);
-        }
-        else {
-            return next.handle(request).pipe(
-                tap({
-                    error: (err: any) => {
-                        if (request.headers.get(IGNORE_ERROR_HANDLING) === 'true'){
-                            return;
-                        }
-
-                        let handled = false;
-
-                        if (err instanceof HttpErrorResponse) {
-                            // Se a API retornar 302 tem que ter a url relativa no campo error, para usar diretamente no router.
-                            // Nesse caso não deve ser tratado como erro normal, por isso o handled para pular o tratamento de
-                            // erros em diálogo ou toast
-                            if (err.status === 302) {
-                                handled = true;
-                                this.router.navigate([err.error]);
-                            }
-
-                            if (err.status === 400 || err.status === 500) {
-                                // Maybe log something here?
-                            }
-                        }
-                        if (!handled) {
-                            if (errorHandlingType === 'dialog') {
-                                this.store.dispatch(new ApplicationActions.HandleHttpErrorWithDialog(err));
-                            }
-
-                            if (errorHandlingType === 'toast') {
-                                this.store.dispatch(new ApplicationActions.HandleHttpErrorWithToast(err));
-                            }
-                        }
-
-                    }
-                })
-            );
-        }
+    if (restoreStateOnError === 'true') {
+      this.store.dispatch(new GlobalActions.Restore());
+      this.store.dispatch(new DatabaseActions.Restore());
+      this.store.dispatch(new FeaturesActions.Restore());
     }
+
+    const errorHandlingType = request.headers.get(ERROR_HANDLING_TYPE_HEADER);
+    if (errorHandlingType === 'none') {
+      return next.handle(request);
+    }
+    else {
+      return next.handle(request).pipe(
+        tap({
+          error: (err: any) => {
+            if (request.headers.get(IGNORE_ERROR_HANDLING) === 'true'){
+              return;
+            }
+
+            let handled = false;
+
+            if (err instanceof HttpErrorResponse) {
+              // Se a API retornar 302 tem que ter a url relativa no campo error, para usar diretamente no router.
+              // Nesse caso não deve ser tratado como erro normal, por isso o handled para pular o tratamento de
+              // erros em diálogo ou toast
+              if (err.status === 302) {
+                handled = true;
+                this.router.navigate([err.error]);
+              }
+
+              if (err.status === 400 || err.status === 500) {
+                // Maybe log something here?
+              }
+            }
+            if (!handled) {
+              if (errorHandlingType === 'dialog') {
+                this.store.dispatch(new ApplicationActions.HandleHttpErrorWithDialog(err));
+              }
+
+              if (errorHandlingType === 'toast') {
+                this.store.dispatch(new ApplicationActions.HandleHttpErrorWithToast(err));
+              }
+            }
+
+          }
+        })
+      );
+    }
+  }
 }

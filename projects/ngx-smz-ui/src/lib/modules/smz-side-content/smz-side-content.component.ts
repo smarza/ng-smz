@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/no-output-on-prefix */
 import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { PrimeTemplate } from 'primeng/api';
@@ -5,20 +6,20 @@ import { LayoutUiActions } from '../../state/ui/layout/layout.actions';
 import { SmzSideContent, SmzSideContentDefault } from './models/side-content';
 
 @Component({
-    selector: 'smz-side-content',
-    templateUrl: 'smz-side-content.component.html',
-    styleUrls: ['smz-side-content.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-side-content',
+  templateUrl: 'smz-side-content.component.html',
+  styleUrls: ['smz-side-content.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 
 export class SmzSideContentComponent implements OnInit, AfterContentInit, OnChanges, OnDestroy {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   @Input() public config: SmzSideContent;
-  @Input() public visible: boolean = false;
+  @Input() public visible = false;
   @Input() public position: 'left' | 'right';
   @Input() public overlay: boolean;
-  @Input() public appendToBody: boolean = false;
+  @Input() public appendToBody = false;
   @Output() public clicked: EventEmitter<void> = new EventEmitter<void>();
   @Output() public onHide: EventEmitter<void> = new EventEmitter<void>();
   public defaultConfig = SmzSideContentDefault;
@@ -94,9 +95,9 @@ export class SmzSideContentComponent implements OnInit, AfterContentInit, OnChan
   public ngAfterContentInit() {
     this.templates.forEach((item) => {
       switch (item.getType()) {
-        case 'content':
-          this.contentTemplate = item.template;
-          break;
+      case 'content':
+        this.contentTemplate = item.template;
+        break;
       }
     });
   }

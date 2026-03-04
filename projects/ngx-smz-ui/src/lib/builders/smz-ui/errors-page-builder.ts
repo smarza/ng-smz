@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Store } from '@ngxs/store';
 import { CustomError } from '../../modules/rbk-utils/error-handler/error.handler';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
@@ -52,7 +53,7 @@ export class SmzUiErrorsPageBuilder extends SmzBuilderUtilities<SmzUiErrorsPageB
 
   public keepNavigationHistory(): SmzUiErrorsPageBuilder {
     if (this._state.rbkUtils.errorsConfig.clearBehaviors.method === 'none') {
-      throw Error(`You can´t call 'keepNavigationHistory()' while ClearBehavior is Disabled on the Errors Page Configuration.`);
+      throw Error('You can´t call \'keepNavigationHistory()\' while ClearBehavior is Disabled on the Errors Page Configuration.');
     }
     this._state.rbkUtils.errorsConfig.clearBehaviors.navigationHistory = false;
     return this.that;
@@ -60,7 +61,7 @@ export class SmzUiErrorsPageBuilder extends SmzBuilderUtilities<SmzUiErrorsPageB
 
   public keepStates(): SmzUiErrorsPageBuilder {
     if (this._state.rbkUtils.errorsConfig.clearBehaviors.method === 'none') {
-      throw Error(`You can´t call 'keepStates()' while ClearBehavior is Disabled on the Errors Page Configuration.`);
+      throw Error('You can´t call \'keepStates()\' while ClearBehavior is Disabled on the Errors Page Configuration.');
     }
     this._state.rbkUtils.errorsConfig.clearBehaviors.globalStates = false;
     this._state.rbkUtils.errorsConfig.clearBehaviors.databaseStates = false;

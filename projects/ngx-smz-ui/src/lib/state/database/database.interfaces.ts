@@ -4,6 +4,6 @@ export interface DatabaseStoreStateModel<T> {
 }
 
 export const getInitialDatabaseStoreState = <T>(): DatabaseStoreStateModel<T> => ({
-    items: [],
-    lastUpdated: null
+  items: [],
+  lastUpdated: null
 });

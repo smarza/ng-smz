@@ -34,19 +34,17 @@ export const ngxsModuleForFeatureUiAthenaLayoutState = NgxsModule.forFeature([Ui
     SharedModule
   ]
 })
-export class AthenaLayoutModule
-{
-  public static forRoot(configuration: AthenaLayout): ModuleWithProviders<AthenaLayoutModule>
-  {
-      return {
-          ngModule: AthenaLayoutModule,
-          providers: [
-              {
-                  provide: AthenaLayout,
-                  useValue: mergeClone(defaultAthenaConfig, configuration)
-              }
-          ]
-      };
+export class AthenaLayoutModule {
+  public static forRoot(configuration: AthenaLayout): ModuleWithProviders<AthenaLayoutModule> {
+    return {
+      ngModule: AthenaLayoutModule,
+      providers: [
+        {
+          provide: AthenaLayout,
+          useValue: mergeClone(defaultAthenaConfig, configuration)
+        }
+      ]
+    };
   }
 }
 

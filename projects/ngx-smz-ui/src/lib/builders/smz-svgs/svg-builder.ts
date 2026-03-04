@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call -- BehaviorSubject(null), uniq() */
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzSvgState } from '../../modules/smz-svg/models/smz-svg';
 import { SmzSvgFeatureBuilder } from './svg-feature';
@@ -10,7 +11,7 @@ import { GlobalInjector } from '../../common/services/global-injector';
 export class SmzSvgBuilder extends SmzBuilderUtilities<SmzSvgBuilder> {
   protected override that = this;
   private defaultConfig = GlobalInjector.config;
-  public _state: SmzSvgState = {
+  public svgState: SmzSvgState = {
     isDebug: false,
     features: [],
     panZoom: {
@@ -54,136 +55,137 @@ export class SmzSvgBuilder extends SmzBuilderUtilities<SmzSvgBuilder> {
   constructor(state: SmzSvgState = null) {
     super();
 
-    if (state != null) {
-      this._state = state;
+    if (state !== null && state !== undefined) {
+      this.svgState = state;
     }
 
   }
 
   public debugMode(): SmzSvgBuilder {
-    this._state.isDebug = true;
+    this.svgState.isDebug = true;
     return this;
   }
 
   public setContainerStyles(styleClass: string): SmzSvgBuilder {
-    this._state.containerClass = styleClass;
+    this.svgState.containerClass = styleClass;
     return this;
   }
 
   public setContainerSize(width: number, height: number): SmzSvgBuilder {
-    this._state.container.useWindowSize = false;
-    this._state.container.width = width;
-    this._state.container.height = height;
+    this.svgState.container.useWindowSize = false;
+    this.svgState.container.width = width;
+    this.svgState.container.height = height;
     return this;
   }
 
   public usePan(): SmzSvgBuilder {
-    this._state.panZoom.enabled = true;
-    this._state.panZoom.panning = true;
+    this.svgState.panZoom.enabled = true;
+    this.svgState.panZoom.panning = true;
     return this;
   }
 
   public avoidResetOnInit(): SmzSvgBuilder {
-    this._state.init.reset = false;
+    this.svgState.init.reset = false;
     return this;
   }
 
   public executeAfterInit(callback: () => void): SmzSvgBuilder {
-    this._state.init.afterInit = callback;
+    this.svgState.init.afterInit = callback;
     return this;
   }
 
   public setInitialScopes(scopes: string[]): SmzSvgBuilder {
-    this._state.scope.current = scopes;
+    this.svgState.scope.current = scopes;
     return this;
   }
 
   public enhancePerformance(): SmzSvgBuilder {
-    this._state.performance.zoomDebounce = 400;
-    this._state.performance.animationTime = 50;
+    this.svgState.performance.zoomDebounce = 400;
+    this.svgState.performance.animationTime = 50;
     return this;
   }
 
   public setZoomDebounce(milliseconds: number): SmzSvgBuilder {
 
     if (milliseconds >= 0) {
-      throw new Error(`You cannot set Zoom Debounce bellow zero`);
+      throw new Error('You cannot set Zoom Debounce bellow zero');
     }
 
-    this._state.performance.zoomDebounce = milliseconds;
+    this.svgState.performance.zoomDebounce = milliseconds;
     return this;
   }
 
   public setAnimationTime(milliseconds: number): SmzSvgBuilder {
 
     if (milliseconds >= 0) {
-      throw new Error(`You cannot set Animation Time bellow zero`);
+      throw new Error('You cannot set Animation Time bellow zero');
     }
 
-    this._state.performance.animationTime = milliseconds;
+    this.svgState.performance.animationTime = milliseconds;
     return this;
   }
 
   public useMouseZoom(min: number, max: number, factor?: number): SmzSvgBuilder {
 
-    if (this._state.panZoom.pinchZoom) {
-      throw new Error(`You cannot use both mouse and touch zoom at the same time.`);
+    if (this.svgState.panZoom.pinchZoom) {
+      throw new Error('You cannot use both mouse and touch zoom at the same time.');
     }
 
-    this._state.panZoom.enabled = true;
-    this._state.panZoom.zoomMin = min;
-    this._state.panZoom.zoomMax = max;
-    this._state.panZoom.wheelZoom = true;
+    this.svgState.panZoom.enabled = true;
+    this.svgState.panZoom.zoomMin = min;
+    this.svgState.panZoom.zoomMax = max;
+    this.svgState.panZoom.wheelZoom = true;
 
-    this._state.panZoom.zoomFactor = factor;
+    this.svgState.panZoom.zoomFactor = factor;
 
     return this;
   }
 
   public useTouchZoom(min: number, max: number): SmzSvgBuilder {
 
-    if (this._state.panZoom.wheelZoom) {
-      throw new Error(`You cannot use both mouse and touch zoom at the same time.`);
+    if (this.svgState.panZoom.wheelZoom) {
+      throw new Error('You cannot use both mouse and touch zoom at the same time.');
     }
 
-    this._state.panZoom.enabled = true;
-    this._state.panZoom.zoomMin = min;
-    this._state.panZoom.zoomMax = max;
-    this._state.panZoom.pinchZoom = true;
+    this.svgState.panZoom.enabled = true;
+    this.svgState.panZoom.zoomMin = min;
+    this.svgState.panZoom.zoomMax = max;
+    this.svgState.panZoom.pinchZoom = true;
 
     return this;
   }
 
   public feature(): SmzSvgFeatureBuilder {
-    return new SmzSvgFeatureBuilder(this, this._state);
+    return new SmzSvgFeatureBuilder(this, this.svgState);
   }
 
   public dispatch(): SmzSvgDispatchBuilder {
-    return new SmzSvgDispatchBuilder(this, this._state);
+    return new SmzSvgDispatchBuilder(this, this.svgState);
   }
 
   public useWorldCoordinates(): SmzSvgWorldCoordinatesBuilder {
-    return new SmzSvgWorldCoordinatesBuilder(this, this._state);
+    return new SmzSvgWorldCoordinatesBuilder(this, this.svgState);
   }
 
   public build(): SmzSvgState {
 
     const all = [];
 
-    this._state.features
-      .filter(x => x.scopes != null)
+    this.svgState.features
+      .filter(x => x.scopes !== null && x.scopes !== undefined)
       .map(x => x.scopes)
       .forEach((scopes) => {
         all.push(...scopes);
-      })
+      });
 
-    this._state.scope.all = uniq(all);
+    this.svgState.scope.all = uniq(all);
 
-    if (this._state.isDebug) {
-      console.log(this._state);
+    if (this.svgState.isDebug) {
+      // eslint-disable-next-line no-console -- debug only
+      console.log(this.svgState);
     }
 
-    return this._state;
+    return this.svgState;
   }
 
 }

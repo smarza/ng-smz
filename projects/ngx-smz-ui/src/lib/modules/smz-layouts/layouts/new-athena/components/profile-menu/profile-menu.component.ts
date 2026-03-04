@@ -1,14 +1,15 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, HostBinding, inject, Input, OnInit, QueryList } from "@angular/core";
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
+import { AfterViewInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, HostBinding, inject, Input, OnInit, QueryList } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationSelectors } from '../../../../../../state/global/authentication/authentication.selectors';
 import { MenuItem, PrimeTemplate } from 'primeng/api';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
 
 @Component({
-    selector: "[smz-ui-new-athena-profile-menu]",
-    host: { "(document:click)": "collapse($event)" },
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
+  selector: '[smz-ui-new-athena-profile-menu]',
+  host: { '(document:click)': 'collapse($event)' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
       <!-- <ng-content></ng-content> -->
       <a class="profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
         @if (userData$ | async; as userdata) {
@@ -28,13 +29,13 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
           <i class="fa-solid fa-circle-user profile-icon profile-icon-menu"></i>
           <i class="profile-submenu-icon pi pi-angle-down"></i>
         }
-      
+
       </a>
       @if (isExpanded) {
         <ul class="topbar-menu fadeInDown topbar-menu-visible" smz-ui-new-athena-profile-menu-items [items]="profile" (collapse)="isExpanded = false"></ul>
       }
       `,
-    standalone: false
+  standalone: false
 })
 export class NewAthenaProfileMenuComponent implements OnInit, AfterViewInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
@@ -50,8 +51,8 @@ export class NewAthenaProfileMenuComponent implements OnInit, AfterViewInit {
   public ngOnInit(): void {
   }
 
-  @HostBinding("class") public get themeClass() {
-    return this.isExpanded ? "active-menuitem" : "";
+  @HostBinding('class') public get themeClass() {
+    return this.isExpanded ? 'active-menuitem' : '';
   }
 
   public ngAfterViewInit(): void {

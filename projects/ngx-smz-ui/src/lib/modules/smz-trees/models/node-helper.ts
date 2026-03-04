@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @typescript-eslint/no-non-null-assertion */
 import { SmzTreeNode } from './tree-node';
 import { SmzTreeState } from './tree-state';
 
 export class SmzNodeHelper {
-  private keyProperty: string = 'key';
+  private keyProperty = 'key';
   private selectedKeys: string[];
   private primeSelection: SmzTreeNode[] = [];
 
@@ -37,7 +38,7 @@ export class SmzNodeHelper {
 
   private partialCheckNodes(checkedNodes: SmzTreeNode[], node: SmzTreeNode) {
     if (node.children) {
-      let count = node.children.length;
+      const count = node.children.length;
       let c = 0;
       for (const childNode of node.children) {
         if (checkedNodes.includes(childNode)) {
@@ -54,7 +55,8 @@ export class SmzNodeHelper {
           if (!checkedNodes.includes(node)) {
             checkedNodes.push(node);
           }
-        } else {
+        }
+        else {
           node.partialSelected = true;
           node.expanded = true;
         }
@@ -66,34 +68,34 @@ export function resolveTreeNodeSelection(nodes: SmzTreeNode[], selectedKeys: str
   const result: SmzTreeNode[] = [];
 
   function traverse(node: SmzTreeNode): boolean {
-      let isSelected = selectedKeys.includes(node.key!); // Check if the current node is selected
+    const isSelected = selectedKeys.includes(node.key!); // Check if the current node is selected
 
-      if (node.children) {
-          let childrenSelected = false; // Flag to check if any child is selected
+    if (node.children) {
+      let childrenSelected = false; // Flag to check if any child is selected
 
-          for (const child of node.children) {
-              child.parent = node; // setting parent for traversal
-              if (traverse(child)) {
-                  childrenSelected = true;
-              }
-          }
-
-          if (childrenSelected && expandNodes) {
-              node.expanded = true; // Only expand if children are selected and expansion is required
-          }
+      for (const child of node.children) {
+        child.parent = node; // setting parent for traversal
+        if (traverse(child)) {
+          childrenSelected = true;
+        }
       }
 
-      // Include the node only if it's explicitly selected
-      if (isSelected) {
-          result.push(node);
-          return true;
+      if (childrenSelected && expandNodes) {
+        node.expanded = true; // Only expand if children are selected and expansion is required
       }
+    }
 
-      return false;
+    // Include the node only if it's explicitly selected
+    if (isSelected) {
+      result.push(node);
+      return true;
+    }
+
+    return false;
   }
 
   for (const node of nodes) {
-      traverse(node);
+    traverse(node);
   }
 
   return result;

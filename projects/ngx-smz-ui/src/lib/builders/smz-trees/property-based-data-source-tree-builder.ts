@@ -1,57 +1,57 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- dynamic property access on unknown item (createTreeFromPropertyBasedConfig, buildNode) */
 import { SmzTreeSourceTransform } from '../../modules/smz-trees/models/tree-state';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzDataSourceTreeBuilder } from './data-source-tree-builder';
 import { TreeNode } from 'primeng/api';
-import { ObjectUtils } from 'primeng/utils';
 
 export class SmzPropertyBasedDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzPropertyBasedDataSourceTreeBuilder<TBuilder>> {
   protected override that = this;
-  private _config: SmzTreePropertyBasedConfig = {
+  private configRef: SmzTreePropertyBasedConfig = {
     labelProperty: 'name',
     keyProperty: 'id',
     includeData: false,
     nodes: [{ property: null, type: 'root', getTypeCallback: null }]
   };
-  constructor(private _content: SmzTreeSourceTransform, private _dataSourceBuilder: SmzDataSourceTreeBuilder<TBuilder>) {
+  constructor(private contentRef: SmzTreeSourceTransform, private dataSourceBuilderRef: SmzDataSourceTreeBuilder<TBuilder>) {
     super();
   }
 
   public addRootRelation(type: string): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
-    this._config.nodes.find(x => x.property == null).type = type;
+    this.configRef.nodes.find(x => x.property === null).type = type;
     return this.that;
   }
 
   public setLabelProperty(property: string): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
-    this._config.labelProperty = property;
+    this.configRef.labelProperty = property;
     return this.that;
   }
 
   public setKeyProperty(property: string): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
-    this._config.keyProperty = property;
+    this.configRef.keyProperty = property;
     return this.that;
   }
 
   public includeData(): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
-    this._config.includeData = true;
+    this.configRef.includeData = true;
     return this.that;
   }
 
   public addRelation(property: string, type: string): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
 
-    if (this._config.nodes.some(x => x.property === property)) {
-      throw Error("You can't call addRelation for a property already with relation set.");
+    if (this.configRef.nodes.some(x => x.property === property)) {
+      throw Error('You can\'t call addRelation for a property already with relation set.');
     }
 
-    this._config.nodes.push({ property, type, getTypeCallback: null });
+    this.configRef.nodes.push({ property, type, getTypeCallback: null });
     return this.that;
   }
 
   public addConditionalRootRelation<TNodeData>(getTypeCallback: (node: TNodeData) => string): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
 
-    const rootConfig = this._config.nodes.find(x => x.property == null);
+    const rootConfig = this.configRef.nodes.find(x => x.property === null);
 
-    if (rootConfig.getTypeCallback != null) {
-      throw Error("You can't apply a Conditional Relation more than once to the Root Node.");
+    if (rootConfig.getTypeCallback !== null && getTypeCallback !== undefined) {
+      throw Error('You can\'t apply a Conditional Relation more than once to the Root Node.');
     }
 
     rootConfig.type = null;
@@ -62,18 +62,18 @@ export class SmzPropertyBasedDataSourceTreeBuilder<TBuilder> extends SmzBuilderU
 
   public addConditionalRelation<TNodeData>(property: string, getTypeCallback: (node: TNodeData) => string, alsoApplyToRoot: boolean = false): SmzPropertyBasedDataSourceTreeBuilder<TBuilder> {
 
-    if (this._config.nodes.some(x => x.property === property)) {
-      throw Error("You can't call addConditionalRelation for a property already with relation set.");
+    if (this.configRef.nodes.some(x => x.property === property)) {
+      throw Error('You can\'t call addConditionalRelation for a property already with relation set.');
     }
 
-    this._config.nodes.push({ property, type: null, getTypeCallback });
+    this.configRef.nodes.push({ property, type: null, getTypeCallback });
 
     if (alsoApplyToRoot) {
 
-      const rootConfig = this._config.nodes.find(x => x.property == null);
+      const rootConfig = this.configRef.nodes.find(x => x.property === null);
 
-      if (rootConfig.getTypeCallback != null) {
-        throw Error("You can't apply a Conditional Relation more than once to the Root Node.");
+      if (rootConfig.getTypeCallback !== null && getTypeCallback !== undefined) {
+        throw Error('You can\'t apply a Conditional Relation more than once to the Root Node.');
       }
 
       rootConfig.getTypeCallback = getTypeCallback;
@@ -85,31 +85,31 @@ export class SmzPropertyBasedDataSourceTreeBuilder<TBuilder> extends SmzBuilderU
 
   public get dataSource(): SmzDataSourceTreeBuilder<TBuilder> {
 
-    if (this._config != null) {
+    if (this.configRef !== null && this.configRef !== undefined) {
 
-      this._content.dataTransform = (options: any[]) => {
+      this.contentRef.dataTransform = (options: unknown[]): TreeNode[] => {
 
         // Mapeia cada item do array para um TreeNode usando createTreeFromPropertyBasedConfig
-        const trees = options.map(item => createTreeFromPropertyBasedConfig(item, this._config)).filter(tree => tree !== null);
+        const trees = options.map(item => createTreeFromPropertyBasedConfig(item, this.configRef)).filter(tree => tree !== null);
 
         return trees.length > 0 ? trees : [];
-      }
+      };
     }
 
-    return this._dataSourceBuilder;
+    return this.dataSourceBuilderRef;
   }
 
 }
 
-function createTreeFromPropertyBasedConfig(item: any, config: SmzTreePropertyBasedConfig): TreeNode | null {
+function createTreeFromPropertyBasedConfig(item: unknown, config: SmzTreePropertyBasedConfig): TreeNode | null {
   if (!item || typeof item !== 'object') return null; // Garante que o item é um objeto
 
   let rootNode: TreeNode = {};
 
-  const rootNodeConfig = config.nodes.find(x => x.property == null);
+  const rootNodeConfig = config.nodes.find(x => x.property === null);
 
-  if (rootNodeConfig.getTypeCallback != null) {
-      rootNode = { label: item[config.labelProperty] ?? 'Unknown', type: rootNodeConfig.getTypeCallback(item), key: item[config.keyProperty], data: config.includeData ? item : undefined, children: [] };
+  if (rootNodeConfig.getTypeCallback !== null && rootNodeConfig.getTypeCallback !== undefined) {
+    rootNode = { label: item[config.labelProperty] ?? 'Unknown', type: rootNodeConfig.getTypeCallback(item), key: item[config.keyProperty], data: config.includeData ? item : undefined, children: [] };
   }
   else {
     rootNode = { label: item[config.labelProperty] ?? 'Unknown', type: rootNodeConfig.type, key: item[config.keyProperty], data: config.includeData ? item : undefined, children: [] };
@@ -117,19 +117,19 @@ function createTreeFromPropertyBasedConfig(item: any, config: SmzTreePropertyBas
 
   // Processa cada configuração de nó para adicionar crianças diretamente sem agrupá-las por tipo
   config.nodes
-    .filter(x => x.property != null)
+    .filter(x => x.property !== null && x.property !== undefined)
     .forEach(({ property, type, getTypeCallback }) => {
       const propertyValue = item[property];
       if (Array.isArray(propertyValue)) {
         // Para cada item na propriedade, cria um novo nó
         propertyValue.forEach(subItem => {
 
-          let childNode: TreeNode<any> = null;
+          let childNode: TreeNode | null = null;
 
-          if (getTypeCallback != null) {
+          if (getTypeCallback !== null && getTypeCallback !== undefined) {
             childNode = buildNode(subItem, getTypeCallback(subItem), config); // Aqui usamos property ao invés de type para construir o nó
           }
-          else if (type != null) {
+          else if (type !== null && type !== undefined) {
             childNode = buildNode(subItem, type, config); // Aqui usamos property ao invés de type para construir o nó
           }
 
@@ -137,13 +137,13 @@ function createTreeFromPropertyBasedConfig(item: any, config: SmzTreePropertyBas
             rootNode.children?.push(childNode); // Adiciona o nó filho diretamente ao rootNode
           }
         });
-    }
-  });
+      }
+    });
 
   return rootNode;
 }
 
-function buildNode(item: any, type: string, config: SmzTreePropertyBasedConfig): TreeNode | null {
+function buildNode(item: unknown, type: string, config: SmzTreePropertyBasedConfig): TreeNode | null {
   if (!item || typeof item !== 'object') return null;
 
   // Cria um novo TreeNode sem levar em conta o type, apenas usa a labelProperty para o rótulo
@@ -157,18 +157,18 @@ function buildNode(item: any, type: string, config: SmzTreePropertyBasedConfig):
 
   // Verifica se há mais filhos a serem adicionados com base na configuração
   config.nodes
-    .filter(x => x.property != null)
+    .filter(x => x.property !== null && x.property !== undefined)
     .forEach(configItem => {
       const items = item[configItem.property];
       if (Array.isArray(items)) {
         items.forEach(subItem => {
 
-          let childNode: TreeNode<any> = null;
+          let childNode: TreeNode | null = null;
 
-          if (configItem.getTypeCallback != null) {
+          if (configItem.getTypeCallback !== null && configItem.getTypeCallback !== undefined) {
             childNode = buildNode(subItem, configItem.getTypeCallback(subItem), config);
           }
-          else if (type != null) {
+          else if (configItem.type !== null && configItem.type !== undefined) {
             childNode = buildNode(subItem, configItem.type, config);
           }
 

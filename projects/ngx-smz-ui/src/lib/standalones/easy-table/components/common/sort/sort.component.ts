@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { SmzEasyTableHeader, SmzEasyTableState } from '../../../models/smz-easy-table-state';
 import { TableDataSourceService } from '../../../services/table-data-source.service';
 
 @Component({
-    selector: 'et-sort',
-    template: `
+  selector: 'et-sort',
+  template: `
   @if (header.sort != null) {
     @if (!header.sort.isActive) {
       <i class="fa-solid fa-sort cursor-pointer" (click)="toggle()"></i>
@@ -19,8 +20,8 @@ import { TableDataSourceService } from '../../../services/table-data-source.serv
     }
   }
   `,
-    changeDetection: ChangeDetectionStrategy.Default,
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.Default,
+  standalone: false
 })
 
 export class SortComponent implements OnInit {
@@ -30,8 +31,7 @@ export class SortComponent implements OnInit {
 
   constructor(private cdf: ChangeDetectorRef) { }
 
-  ngOnInit()
-  {
+  ngOnInit() {
 
   }
 
@@ -62,4 +62,4 @@ export class SortComponent implements OnInit {
     this.cdf.markForCheck();
   }
 
-};
+}

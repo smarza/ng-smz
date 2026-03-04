@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectorRef, Component, ContentChildren, inject, Input, OnInit, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { PrimeTemplate, MenuItem } from 'primeng/api';
@@ -10,11 +11,11 @@ import { AthenaLayout } from './layout.config';
 import { SmzNotification } from '../../core/models/notifications';
 
 @Component({
-    selector: 'smz-ui-athena-layout',
-    templateUrl: './layout.component.html',
-    styleUrls: ['./layout.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-athena-layout',
+  templateUrl: './layout.component.html',
+  styleUrls: ['./layout.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class AthenaLayoutComponent implements OnInit, AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
@@ -37,12 +38,12 @@ export class AthenaLayoutComponent implements OnInit, AfterContentInit {
   public ngAfterContentInit() {
     this.templates.forEach((item) => {
       switch (item.getType()) {
-        case 'headerExtras':
-          this.headerExtrasTemplate = item.template;
-          break;
-        case 'footerExtras':
-          this.footerExtrasTemplate = item.template;
-          break;
+      case 'headerExtras':
+        this.headerExtrasTemplate = item.template;
+        break;
+      case 'footerExtras':
+        this.footerExtrasTemplate = item.template;
+        break;
       }
     });
   }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, DestroyRef, inject, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { cloneDeep } from 'lodash-es';
@@ -11,11 +12,11 @@ import { MenuType } from '../../../../core/models/menu-types';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'smz-ui-hephaestus-assistance',
-    templateUrl: './assistance.component.html',
-    styleUrls: ['./assistance.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-hephaestus-assistance',
+  templateUrl: './assistance.component.html',
+  styleUrls: ['./assistance.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class HephaestusAssistanceComponent{
   private readonly destroyRef = inject(DestroyRef);
@@ -58,7 +59,7 @@ export class HephaestusAssistanceComponent{
       { label: 'Static', value: MenuType.STATIC },
       { label: 'Overlay', value: MenuType.OVERLAY },
       { label: 'Slim', value: MenuType.SLIM },
-    ]
+    ];
   }
 
   public onMenuTypeChange(): void {
@@ -81,8 +82,7 @@ export class HephaestusAssistanceComponent{
     this.store.dispatch(new UiHephaestusActions.HideSidebar);
   }
 
-  public showAssistance(): void
-  {
+  public showAssistance(): void {
     this.store.dispatch(new LayoutUiActions.ShowConfigAssistance);
   }
 

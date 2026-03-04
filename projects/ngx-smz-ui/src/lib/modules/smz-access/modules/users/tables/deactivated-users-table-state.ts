@@ -9,11 +9,11 @@ import { ActivateUser } from '../../../models/activate-user';
 
 export function SmzAuthorizationDeactivatedUsersTableBuilder(): SmzTableBuilder<UserDetails> {
 
-const store = GlobalInjector.instance.get(Store);
+  const store = GlobalInjector.instance.get(Store);
 
-const roleColumnHeader = GlobalInjector.config.rbkUtils.authorization.allowMultipleRolesPerUser ? 'Perfis' : 'Perfil';
+  const roleColumnHeader = GlobalInjector.config.rbkUtils.authorization.allowMultipleRolesPerUser ? 'Perfis' : 'Perfil';
 
-return new SmzTableBuilder<UserDetails>()
+  return new SmzTableBuilder<UserDetails>()
   .setTitle(GlobalInjector.config.rbkUtils.authorization.users.title)
   .enableGlobalFilter()
   .setSize('small')

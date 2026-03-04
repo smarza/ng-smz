@@ -3,16 +3,14 @@ import { SmzExcelState, SmzExcelsDetails } from '../../../modules/smz-excels/mod
 
 export namespace ExcelsUiActions
 {
-    export class GenerateTable
-    {
-        public static readonly type = '[Excels API] Generate Table';
-        constructor(public data: SmzExcelState, public downloadAfter?: boolean) { }
+    export class GenerateTable {
+      public static readonly type = '[Excels API] Generate Table';
+      constructor(public data: SmzExcelState, public downloadAfter?: boolean) { }
     }
 
-    export class GenerateTableSuccess
-    {
-        public static readonly type = '[Excels API] Generate Table Success';
-        constructor(public data: SmzExcelsDetails) {}
+    export class GenerateTableSuccess {
+      public static readonly type = '[Excels API] Generate Table Success';
+      constructor(public data: SmzExcelsDetails) {}
     }
 
 }

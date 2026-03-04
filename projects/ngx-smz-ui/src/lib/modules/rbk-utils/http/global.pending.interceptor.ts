@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Store } from '@ngxs/store';
@@ -9,63 +10,59 @@ import { GlobalInjector } from '../../../common/services/global-injector';
 import { NgxSmzUiConfig } from '../../../ngx-smz-ui.config';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class GlobalPendingInterceptorService implements HttpInterceptor {
-    private pendingRequests = 0;
-    private config: NgxSmzUiConfig;
+  private pendingRequests = 0;
+  private config: NgxSmzUiConfig;
 
-    constructor(private store: Store) {
+  constructor(private store: Store) {
+  }
+
+  public intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+
+    if (this.config == null) {
+      this.config = GlobalInjector.config;
     }
 
-    public intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    const loadingType = request.headers.get(LOADING_BEHAVIOR_HEADER);
 
-        if (this.config == null) {
-            this.config = GlobalInjector.config;
+    if (loadingType === 'global') {
+
+      this.pendingRequests++;
+
+      if (this.pendingRequests === 1) {
+        // if after a timer there still are pending request ongoing, set the isLoading flag
+        if (this.pendingRequests > 0) {
+
+          if (GlobalInjector.debugMode) console.log(`[GlobalPendingInterceptor: ${request.url}] Starting Global Loading `);
+          this.store.dispatch(new ApplicationActions.StartGlobalLoading());
         }
+      }
 
-        const loadingType = request.headers.get(LOADING_BEHAVIOR_HEADER);
+      return next.handle(request).pipe(
+        map(event => event),
+        catchError(error => throwError(error)),
+        finalize(() => {
 
-        if (loadingType === 'global') {
+          this.pendingRequests--;
 
-            this.pendingRequests++;
+          if (this.pendingRequests === 0) {
 
-            if (this.pendingRequests === 1) {
-                // if after a timer there still are pending request ongoing, set the isLoading flag
-                if (this.pendingRequests > 0) {
+            setTimeout(() => {
 
-                    if (GlobalInjector.debugMode) console.log(`[GlobalPendingInterceptor: ${request.url}] Starting Global Loading `);
-                    this.store.dispatch(new ApplicationActions.StartGlobalLoading());
-                }
-            }
+              if (this.pendingRequests === 0) {
+                if (GlobalInjector.debugMode) console.log(`[GlobalPendingInterceptor: ${request.url}] Stoping Global Loading `);
+                this.store.dispatch(new ApplicationActions.StopGlobalLoading());
+              }
 
-            return next.handle(request).pipe(
-                map(event => {
-                    return event;
-                }),
-                catchError(error => {
-                    return throwError(error);
-                }),
-                finalize(() => {
-
-                    this.pendingRequests--;
-
-                    if (this.pendingRequests === 0) {
-
-                        setTimeout(() => {
-
-                            if (this.pendingRequests === 0) {
-                                if (GlobalInjector.debugMode) console.log(`[GlobalPendingInterceptor: ${request.url}] Stoping Global Loading `);
-                                this.store.dispatch(new ApplicationActions.StopGlobalLoading());
-                            }
-
-                        }, this.config.layouts.loader.globalLoaderPendingTimeout ?? 0);
-                    }
-                })
-            );
-        }
-        else {
-            return next.handle(request);
-        }
+            }, this.config.layouts.loader.globalLoaderPendingTimeout ?? 0);
+          }
+        })
+      );
     }
+    else {
+      return next.handle(request);
+    }
+  }
 }

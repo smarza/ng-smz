@@ -19,74 +19,68 @@ export interface CommentsUiStateModel
 }
 
 export const getInitialState = (): CommentsUiStateModel => ({
-    comments: {}
+  comments: {}
 });
 
 @State<CommentsUiStateModel>({
-    name: COMMENTS_STATE_NAME,
-    defaults: getInitialState()
+  name: COMMENTS_STATE_NAME,
+  defaults: getInitialState()
 })
 
 @Injectable()
-export class CommentsUiState
-{
-    constructor(private apiService: CommentsService) { }
+export class CommentsUiState {
+  constructor(private apiService: CommentsService) { }
 
-    @Action(CommentsUiActions.LoadAll)
-    public onLoadAll$(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.LoadAll): Observable<TreeNode<SmzCommentsDetails>[]>
-    {
-        const query = ctx.getState().comments[action.orderId];
-        const cacheTime = action.forceUpdate ? 0 : GlobalInjector.config.rbkUtils.state.database[COMMENTS_STATE_NAME].cacheTimeout;
+  @Action(CommentsUiActions.LoadAll)
+  public onLoadAll$(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.LoadAll): Observable<TreeNode<SmzCommentsDetails>[]> {
+    const query = ctx.getState().comments[action.orderId];
+    const cacheTime = action.forceUpdate ? 0 : GlobalInjector.config.rbkUtils.state.database[COMMENTS_STATE_NAME].cacheTimeout;
 
-        if (query == null || !isWithinTime(query.lastUpdated, cacheTime))
-        {
-            return this.apiService.all(action.orderId).pipe(
-                tap((result: TreeNode<SmzCommentsDetails>[]) =>
-                {
-                    ctx.dispatch(new CommentsUiActions.LoadAllSuccess(action.orderId, result));
-                })
-            );
-        }
-        return of();
-
+    if (query == null || !isWithinTime(query.lastUpdated, cacheTime)) {
+      return this.apiService.all(action.orderId).pipe(
+        tap((result: TreeNode<SmzCommentsDetails>[]) => {
+          ctx.dispatch(new CommentsUiActions.LoadAllSuccess(action.orderId, result));
+        })
+      );
     }
+    return of();
+  }
 
-    @Action(CommentsUiActions.LoadAllSuccess)
-    public onLoadAllSuccess(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.LoadAllSuccess): void
-    {
-        const comments = cloneDeep(ctx.getState().comments);
+  @Action(CommentsUiActions.LoadAllSuccess)
+  public onLoadAllSuccess(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.LoadAllSuccess): void {
+    const current = ctx.getState().comments;
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- cloneDeep from lodash-es
+    const comments = cloneDeep(current) as Record<string, DbData<TreeNode<SmzCommentsDetails>[]>>;
 
-        comments[action.orderId] = {
-            lastUpdated: new Date(),
-            items: action.items,
-        };
+    comments[action.orderId] = {
+      lastUpdated: new Date(),
+      items: action.items,
+    };
 
-        ctx.patchState({ comments });
-    }
+    ctx.patchState({ comments });
+  }
 
-    @Action(CommentsUiActions.Create)
-    public onCreate$(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.Create): Observable<TreeNode<SmzCommentsDetails>[]>
-    {
-        return this.apiService.create(action.creation).pipe(
-            tap((result: TreeNode<SmzCommentsDetails>[]) =>
-            {
-                ctx.dispatch(new CommentsUiActions.CreateSuccess(action.creation.entityId, result));
-            })
-        );
+  @Action(CommentsUiActions.Create)
+  public onCreate$(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.Create): Observable<TreeNode<SmzCommentsDetails>[]> {
+    return this.apiService.create(action.creation).pipe(
+      tap((result: TreeNode<SmzCommentsDetails>[]) => {
+        ctx.dispatch(new CommentsUiActions.CreateSuccess(action.creation.entityId, result));
+      })
+    );
+  }
 
-    }
+  @Action(CommentsUiActions.CreateSuccess)
+  public onCreateSuccess(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.CreateSuccess): void {
+    const current = ctx.getState().comments;
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- cloneDeep from lodash-es
+    const comments = cloneDeep(current) as Record<string, DbData<TreeNode<SmzCommentsDetails>[]>>;
 
-    @Action(CommentsUiActions.CreateSuccess)
-    public onCreateSuccess(ctx: StateContext<CommentsUiStateModel>, action: CommentsUiActions.CreateSuccess): void
-    {
-        const comments = cloneDeep(ctx.getState().comments);
+    comments[action.orderId] = {
+      lastUpdated: new Date(),
+      items: action.items,
+    };
 
-        comments[action.orderId] = {
-            lastUpdated: new Date(),
-            items: action.items,
-        };
-
-        ctx.patchState({ comments });
-    }
+    ctx.patchState({ comments });
+  }
 
 }

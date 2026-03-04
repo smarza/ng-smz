@@ -1,3 +1,5 @@
+/* eslint-disable max-len -- template and config strings */
+/* eslint-disable @angular-eslint/no-output-on-prefix -- PrimeNG-style outputs */
 import { Component, NgModule, Type, ViewChild, OnDestroy, ComponentRef, AfterViewInit, ChangeDetectorRef, Renderer2, NgZone, ElementRef, ChangeDetectionStrategy, ViewRef, HostListener, HostBinding, OnInit, Output, EventEmitter, ViewEncapsulation, inject } from '@angular/core';
 import { trigger, style, transition, animate, AnimationEvent, animation, useAnimation } from '@angular/animations';
 import { DynamicDialogContent, DynamicDialogFooter } from './dynamicdialogcontent';
@@ -12,21 +14,20 @@ import { TooltipModule } from 'primeng/tooltip';
 import { DialogOverlayPanel } from './dialog-overlay-panel';
 import { SafeContentPipeModule } from '../../../common/pipes/safe-html.pipe';
 import { AutoFocusModule } from 'primeng/autofocus';
-import { GlobalInjector } from '../../../common/services/global-injector';
 import { PrimeNG } from 'primeng/config';
 
 const showAnimation = animation([
-    style({ transform: '{{transform}}', opacity: 0 }),
-    animate('{{transition}}', style({ transform: 'none', opacity: 1 }))
+  style({ transform: '{{transform}}', opacity: 0 }),
+  animate('{{transition}}', style({ transform: 'none', opacity: 1 }))
 ]);
 
 const hideAnimation = animation([
-    animate('{{transition}}', style({ transform: '{{transform}}', opacity: 0 }))
+  animate('{{transition}}', style({ transform: '{{transform}}', opacity: 0 }))
 ]);
 
 @Component({
-    selector: 'smz-dynamicDialog',
-    template: `
+  selector: 'smz-dynamicDialog',
+  template: `
 
 @if (dialogConfig.data.behaviors.showAsLinkedOverlayPanel) {
   <div #overlayBlendClip id="blend-clip" class="fixed inset-0" [ngClass]="dialogConfig.data.overlayPanel?.overlayBlendStylesClass"></div>
@@ -89,390 +90,372 @@ const hideAnimation = animation([
   }
 </div>
 `,
-    animations: [
-        trigger('animation', [
-            transition('void => visible', [
-                useAnimation(showAnimation)
-            ]),
-            transition('visible => void', [
-                useAnimation(hideAnimation)
-            ])
-        ])
-    ],
-    changeDetection: ChangeDetectionStrategy.Default,
-    encapsulation: ViewEncapsulation.None,
-    styleUrls: ['./dialog.css'],
-    host: {
-        'class': 'p-element'
-    },
-    standalone: false
+  animations: [
+    trigger('animation', [
+      transition('void => visible', [
+        useAnimation(showAnimation)
+      ]),
+      transition('visible => void', [
+        useAnimation(hideAnimation)
+      ])
+    ])
+  ],
+  changeDetection: ChangeDetectionStrategy.Default,
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./dialog.css'],
+  host: {
+    'class': 'p-element'
+  },
+  standalone: false
 })
-export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy
-{
-    private readonly primeConfig = inject(PrimeNG);
+export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy {
+  private readonly primeConfig = inject(PrimeNG);
 
+  public visible = true;
 
-    visible: boolean = true;
+  public componentRef: ComponentRef<unknown>;
 
-    componentRef: ComponentRef<any>;
+  public mask: HTMLDivElement;
 
-    mask: HTMLDivElement;
+  @ViewChild(DynamicDialogContent) public insertionPoint: DynamicDialogContent;
+  @ViewChild(DynamicDialogFooter) public insertionFooter: DynamicDialogFooter;
 
-    @ViewChild(DynamicDialogContent) insertionPoint: DynamicDialogContent;
-    @ViewChild(DynamicDialogFooter) insertionFooter: DynamicDialogFooter;
+  @ViewChild('mask') public maskViewChild: ElementRef;
 
-    @ViewChild('mask') maskViewChild: ElementRef;
+  @ViewChild('dialogContainer') public containerViewChild: ElementRef;
 
-    @ViewChild('dialogContainer') containerViewChild: ElementRef;
+  @ViewChild('highlightPanel') public highlightPanelViewChild: ElementRef;
 
-    @ViewChild('highlightPanel') highlightPanelViewChild: ElementRef;
+  @ViewChild('overlayPanelClip') public overlayPanelClipViewChild: ElementRef;
+  @ViewChild('overlayBlendClip') public overlayBlendClipViewChild: ElementRef;
 
-    @ViewChild('overlayPanelClip') overlayPanelClipViewChild: ElementRef;
-    @ViewChild('overlayBlendClip') overlayBlendClipViewChild: ElementRef;
+  public childComponentType: Type<unknown>;
+  public footerComponentType: Type<unknown>;
 
-    childComponentType: Type<any>;
-    footerComponentType: Type<any>;
+  public container: HTMLDivElement | null;
 
-    container: HTMLDivElement;
+  public wrapper: HTMLElement;
 
-    wrapper: HTMLElement;
+  public documentKeydownListener: ((event: KeyboardEvent) => void) | null = null;
 
-    documentKeydownListener: any;
+  public documentEscapeListener: (() => void) | null = null;
 
-    documentEscapeListener: Function;
+  public maskClickListener: (() => void) | null = null;
 
-    maskClickListener: Function;
+  public transformOptions = 'scale(0.7)';
+  @HostBinding('attr.id') public domId = 'smz-dialog';
+  public minimizeIcon = 'pi pi-window-minimize';
+  public maximizeIcon = 'pi pi-window-maximize';
+  @Output() public onMaximize: EventEmitter<unknown> = new EventEmitter();
+  public maximized: boolean;
 
-    transformOptions: string = "scale(0.7)";
-    @HostBinding('attr.id') domId = 'smz-dialog';
-    minimizeIcon: string = 'pi pi-window-minimize';
-    maximizeIcon: string = 'pi pi-window-maximize';
-    @Output() onMaximize: EventEmitter<any> = new EventEmitter();
-    maximized: boolean;
+  @Output() public onMinimize: EventEmitter<unknown> = new EventEmitter();
+  public minimized: boolean;
 
-    @Output() onMinimize: EventEmitter<any> = new EventEmitter();
-    minimized: boolean;
+  public preMaximizeContentHeight: number;
 
-    preMaximizeContentHeight: number;
+  public preMaximizeContainerWidth: number;
 
-    preMaximizeContainerWidth: number;
+  public preMaximizeContainerHeight: number;
 
-    preMaximizeContainerHeight: number;
+  public preMaximizePageX: number;
 
-    preMaximizePageX: number;
+  public preMaximizePageY: number;
+  private overlayPanel: DialogOverlayPanel;
 
-    preMaximizePageY: number;
-    private overlayPanel: DialogOverlayPanel;
+  constructor(private cd: ChangeDetectorRef, public renderer: Renderer2,
+    public config: DynamicDialogConfig, private dialogRef: DynamicDialogRef, public zone: NgZone, public dialogConfig: SmzDynamicDialogConfig, public dockService: SmzDockService) {
+  }
 
-    constructor(private cd: ChangeDetectorRef, public renderer: Renderer2,
-        public config: DynamicDialogConfig, private dialogRef: DynamicDialogRef, public zone: NgZone, public dialogConfig: SmzDynamicDialogConfig, public dockService: SmzDockService) { }
+  public ngOnInit(): void {
+    if (this.config.domElementId != null) {
+      this.domId = this.config.domElementId;
+    }
+  }
 
-    ngOnInit()
-    {
-        if (this.config.domElementId != null) this.domId = this.config.domElementId;
+  public ngAfterViewInit(): void {
+    if (this.dialogConfig.data.behaviors.showAsLinkedOverlayPanel) {
+      setTimeout(() => {
+        this.overlayPanel = new DialogOverlayPanel(this.dialogConfig.data.overlayPanel, this.container, this.maskViewChild.nativeElement, this.overlayPanelClipViewChild.nativeElement, this.highlightPanelViewChild.nativeElement, this.overlayBlendClipViewChild.nativeElement);
+        this.overlayPanel.initializeOverlay();
+      }, 0);
     }
 
-    ngAfterViewInit()
-    {
-        if (this.dialogConfig.data.behaviors.showAsLinkedOverlayPanel) {
-            setTimeout(() => {
-                this.overlayPanel = new DialogOverlayPanel(this.dialogConfig.data.overlayPanel, this.container, this.maskViewChild.nativeElement, this.overlayPanelClipViewChild.nativeElement, this.highlightPanelViewChild.nativeElement, this.overlayBlendClipViewChild.nativeElement);
-                this.overlayPanel.initializeOverlay();
-            }, 0);
+    this.loadChildComponent(this.childComponentType);
+
+    if (this.config.footer != null && this.config.footer !== '') {
+      this.loadFooterComponent(this.footerComponentType);
+    }
+
+    this.cd.detectChanges();
+  }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  public onEscapeHandler(_event: Event): void {
+    void _event;
+    const data = this.dialogConfig.data as { context?: { isLoading?: boolean } };
+    const dialogContext = data.context ?? (data as unknown as { _context?: { isLoading?: boolean } })['_context'];
+    if (this.config?.closeOnEscape && !dialogContext?.isLoading) {
+      this.close();
+    }
+  }
+
+  public loadChildComponent(componentType: Type<unknown>): void {
+    if (this.insertionPoint == null) {
+      return;
+    }
+    const viewContainerRef = this.insertionPoint.viewContainerRef;
+    viewContainerRef.clear();
+    this.componentRef = viewContainerRef.createComponent(componentType);
+  }
+
+  public loadFooterComponent(componentType: Type<unknown>): void {
+    if (this.insertionFooter == null) {
+      return;
+    }
+    const viewContainerRef = this.insertionFooter.viewContainerRef;
+    viewContainerRef.clear();
+    this.componentRef = viewContainerRef.createComponent(componentType);
+  }
+
+  public moveOnTop(): void {
+    if (this.config.autoZIndex === false || !this.container) {
+      return;
+    }
+    ZIndexUtils.set('modal', this.container, (this.config.baseZIndex ?? 0) + this.primeConfig.zIndex.modal);
+    this.wrapper.style.zIndex = String(parseInt(this.container.style.zIndex, 10) - 1);
+  }
+
+  public onAnimationStart(event: AnimationEvent): void {
+    switch (event.toState) {
+    case 'visible':
+      this.container = event.element as HTMLDivElement;
+      this.wrapper = this.container.parentElement as HTMLElement;
+      this.moveOnTop();
+      this.bindGlobalListeners();
+
+      if (this.config.modal !== false) {
+        this.enableModality();
+      }
+      this.focus();
+      break;
+
+    case 'void':
+      if (this.wrapper && this.config.modal !== false) {
+        DomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
+      }
+      break;
+    }
+  }
+
+  public onAnimationEnd(event: AnimationEvent): void {
+    if (event.toState === 'void') {
+      this.onContainerDestroy();
+      this.dialogRef.destroy();
+    }
+  }
+
+  public onContainerDestroy(): void {
+    this.unbindGlobalListeners();
+
+    if (this.container && this.config.autoZIndex !== false) {
+      ZIndexUtils.clear(this.container);
+    }
+
+    if (this.config.modal !== false) {
+      this.disableModality();
+    }
+    this.container = null;
+  }
+
+  public close(): void {
+    this.visible = false;
+    this.cd.markForCheck();
+  }
+
+  public hide(): void {
+    if (this.dialogRef) {
+      this.dialogRef.close();
+    }
+  }
+
+  public restore(): void {
+    this.minimized = false;
+    this.onMinimize.emit({ minimized: this.minimized });
+  }
+
+  public minimize(): void {
+    this.minimized = true;
+    this.dockService.appendDialog(this);
+    this.onMinimize.emit({ minimized: this.minimized });
+  }
+
+  public maximize(): void {
+    this.maximized = !this.maximized;
+
+    if (!this.config.modal) {
+      if (this.maximized) {
+        DomHandler.addClass(document.body, 'p-overflow-hidden');
+      }
+      else {
+        DomHandler.removeClass(document.body, 'p-overflow-hidden');
+      }
+    }
+
+    this.onMaximize.emit({ maximized: this.maximized });
+  }
+
+  public enableModality(): void {
+    if (this.config.closable !== false && this.config.dismissableMask) {
+      this.maskClickListener = this.renderer.listen(this.wrapper, 'mousedown', (event: MouseEvent) => {
+        if (this.wrapper && this.wrapper.isSameNode(event.target as Node)) {
+          this.hide();
         }
+      });
+    }
 
-        this.loadChildComponent(this.childComponentType);
+    if (this.config.modal !== false) {
+      DomHandler.addClass(document.body, 'p-overflow-hidden');
+    }
+  }
 
-        if (this.config.footer != null && this.config.footer != '')
-        {
-            this.loadFooterComponent(this.footerComponentType);
-        }
+  public disableModality(): void {
+    if (this.wrapper) {
+      if (this.config.dismissableMask) {
+        this.unbindMaskClickListener();
+      }
 
+      if (this.config.modal !== false) {
+        DomHandler.removeClass(document.body, 'p-overflow-hidden');
+      }
+
+      if (!(this.cd as ViewRef).destroyed) {
         this.cd.detectChanges();
+      }
     }
+  }
 
-    @HostListener('document:keydown.escape', ['$event']) onEscapeHandler(event: Event)
-    {
-        if (this.config?.closeOnEscape && !this.dialogConfig.data._context.isLoading)
-        {
-            this.close();
-        }
-    }
+  public onKeydown(event: KeyboardEvent): void {
+    if (event.which === 9) {
+      event.preventDefault();
 
-    loadChildComponent(componentType: Type<any>)
-    {
-        if (this.insertionPoint == null) {
-            console.warn('insertionPoint null', componentType, this);
-        }
-        else {
-            let viewContainerRef = this.insertionPoint.viewContainerRef;
-            viewContainerRef.clear();
+      if (!this.container) {
+        return;
+      }
+      const focusableElements = DomHandler.getFocusableElements(this.container) as HTMLElement[];
 
-            this.componentRef = viewContainerRef.createComponent(componentType);
-        }
-    }
+      if (focusableElements?.length > 0) {
+        const first = focusableElements[0];
+        const activeEl = first.ownerDocument.activeElement;
 
-    loadFooterComponent(componentType: Type<any>)
-    {
-        if (this.insertionFooter == null) {
-            console.warn('insertionFooter null', componentType, this);
+        if (!activeEl) {
+          first.focus();
         }
         else {
-            let viewContainerRef = this.insertionFooter.viewContainerRef;
-            viewContainerRef.clear();
+          const focusedIndex = focusableElements.indexOf(activeEl as HTMLElement);
 
-            this.componentRef = viewContainerRef.createComponent(componentType);
-        }
-
-    }
-
-    moveOnTop()
-    {
-        if (this.config.autoZIndex !== false) {
-            ZIndexUtils.set('modal', this.container, (this.config.baseZIndex||0) + this.primeConfig.zIndex.modal);
-            this.wrapper.style.zIndex = String(parseInt(this.container.style.zIndex, 10) - 1);
-
-            if (GlobalInjector.config.debugMode) {
-                console.groupCollapsed('DynamicDialogComponent => moveOnTop()');
-
-                console.log('config.baseZIndex', this.config.baseZIndex);
-                console.log('DomHandler.zindex', DomHandler.zindex);
-                console.log('primeConfig', this.primeConfig);
-                console.log('wrapper.style.zIndex', this.wrapper.style.zIndex);
-
-                console.groupEnd();
+          if (event.shiftKey) {
+            if (focusedIndex === -1 || focusedIndex === 0) {
+              focusableElements[focusableElements.length - 1].focus();
             }
-		}
-    }
-
-    onAnimationStart(event: AnimationEvent)
-    {
-		switch(event.toState) {
-			case 'visible':
-                this.container = event.element;
-                this.wrapper = this.container.parentElement;
-				this.moveOnTop();
-                this.bindGlobalListeners();
-
-                if (this.config.modal !== false) {
-                    this.enableModality();
-                }
-                this.focus();
-			break;
-
-			case 'void':
-                if (this.wrapper && this.config.modal !== false) {
-                    DomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
-                }
-			break;
-		}
-    }
-
-    onAnimationEnd(event: AnimationEvent)
-    {
-		if (event.toState === 'void') {
-            this.onContainerDestroy();
-			this.dialogRef.destroy();
-		}
-    }
-
-    onContainerDestroy()
-    {
-		this.unbindGlobalListeners();
-
-        if (this.container && this.config.autoZIndex !== false) {
-            ZIndexUtils.clear(this.container);
-        }
-
-        if (this.config.modal !== false) {
-            this.disableModality();
-        }
-        this.container = null;
-    }
-
-    close()
-    {
-        this.visible = false;
-        this.cd.markForCheck();
-    }
-
-    hide() {
-        if (this.dialogRef) {
-            this.dialogRef.close();
-        }
-    }
-
-    restore() {
-        this.minimized = false;
-        this.onMinimize.emit({'minimized': this.minimized});
-    }
-
-    minimize() {
-        this.minimized = true;
-        this.dockService.appendDialog(this);
-        this.onMinimize.emit({'minimized': this.minimized});
-    }
-
-    maximize() {
-        this.maximized = !this.maximized;
-
-        if (!this.config.modal) {
-            if (this.maximized)
-                DomHandler.addClass(document.body, 'p-overflow-hidden');
-            else
-                DomHandler.removeClass(document.body, 'p-overflow-hidden');
-        }
-
-        this.onMaximize.emit({'maximized': this.maximized});
-    }
-
-    enableModality()
-    {
-        if (this.config.closable !== false && this.config.dismissableMask) {
-            this.maskClickListener = this.renderer.listen(this.wrapper, 'mousedown', (event: any) => {
-                if (this.wrapper && this.wrapper.isSameNode(event.target)) {
-                    this.hide();
-                }
-            });
-        }
-
-        if (this.config.modal !== false) {
-            DomHandler.addClass(document.body, 'p-overflow-hidden');
-        }
-    }
-
-    disableModality()
-    {
-        if (this.wrapper) {
-            if (this.config.dismissableMask) {
-                this.unbindMaskClickListener();
+            else {
+              focusableElements[focusedIndex - 1].focus();
             }
-
-            if (this.config.modal !== false) {
-                DomHandler.removeClass(document.body, 'p-overflow-hidden');
+          }
+          else {
+            if (focusedIndex === -1 || focusedIndex === focusableElements.length - 1) {
+              focusableElements[0].focus();
             }
-
-            if (!(this.cd as ViewRef).destroyed) {
-                this.cd.detectChanges();
+            else {
+              focusableElements[focusedIndex + 1].focus();
             }
+          }
         }
+      }
     }
+  }
 
-    onKeydown(event: KeyboardEvent)
-    {
-        if (event.which === 9) {
-            event.preventDefault();
+  public focus(): void {
+    if (!this.container) {
+      return;
+    }
+    const focusable = DomHandler.findSingle(this.container, '[autofocus]') as HTMLElement | null;
+    if (focusable) {
+      this.zone.runOutsideAngular(() => {
+        setTimeout(() => focusable.focus(), 5);
+      });
+    }
+  }
 
-            let focusableElements = DomHandler.getFocusableElements(this.container);
+  public bindGlobalListeners(): void {
+    this.bindDocumentKeydownListener();
 
-            if (focusableElements && focusableElements.length > 0) {
-                if (!focusableElements[0].ownerDocument.activeElement) {
-                    focusableElements[0].focus();
-                }
-                else {
-                    let focusedIndex = focusableElements.indexOf(focusableElements[0].ownerDocument.activeElement);
+    if (this.config.closeOnEscape !== false && this.config.closable !== false) {
+      this.bindDocumentEscapeListener();
+    }
+  }
 
-                    if (event.shiftKey) {
-                        if (focusedIndex == -1 || focusedIndex === 0)
-                            focusableElements[focusableElements.length - 1].focus();
-                        else
-                            focusableElements[focusedIndex - 1].focus();
-                    }
-                    else {
-                        if (focusedIndex == -1 || focusedIndex === (focusableElements.length - 1))
-                            focusableElements[0].focus();
-                        else
-                            focusableElements[focusedIndex + 1].focus();
-                    }
-                }
-            }
+  public unbindGlobalListeners(): void {
+    this.unbindDocumentKeydownListener();
+    this.unbindDocumentEscapeListener();
+  }
+
+  public bindDocumentKeydownListener(): void {
+    this.zone.runOutsideAngular(() => {
+      const listener = this.onKeydown.bind(this) as (event: KeyboardEvent) => void;
+      this.documentKeydownListener = listener;
+      window.document.addEventListener('keydown', listener);
+    });
+  }
+
+  public unbindDocumentKeydownListener(): void {
+    if (this.documentKeydownListener) {
+      window.document.removeEventListener('keydown', this.documentKeydownListener);
+      this.documentKeydownListener = null;
+    }
+  }
+
+  public bindDocumentEscapeListener(): void {
+    const maskEl = this.maskViewChild?.nativeElement as HTMLElement & { ownerDocument?: Document } | undefined;
+    const documentTarget: Document = maskEl?.ownerDocument ?? window.document;
+
+    const teardown = this.renderer.listen(documentTarget, 'keydown', (event: KeyboardEvent) => {
+      if (event.which === 27 && this.container) {
+        if (parseInt(this.container.style.zIndex, 10) === ZIndexUtils.getCurrent()) {
+          this.hide();
         }
+      }
+    }) as (() => void) | undefined;
+    this.documentEscapeListener = teardown ?? null;
+  }
+
+  public unbindDocumentEscapeListener(): void {
+    if (this.documentEscapeListener) {
+      this.documentEscapeListener();
+      this.documentEscapeListener = null;
+    }
+  }
+
+  public unbindMaskClickListener(): void {
+    if (this.maskClickListener) {
+      this.maskClickListener();
+      this.maskClickListener = null;
+    }
+  }
+
+  public ngOnDestroy(): void {
+    this.onContainerDestroy();
+
+    if (this.componentRef) {
+      this.componentRef.destroy();
     }
 
-    focus()
-    {
-        let focusable = DomHandler.findSingle(this.container, '[autofocus]');
-        if (focusable) {
-            this.zone.runOutsideAngular(() => {
-                setTimeout(() => focusable.focus(), 5);
-            });
-        }
-    }
-
-    bindGlobalListeners()
-    {
-        this.bindDocumentKeydownListener();
-
-        if (this.config.closeOnEscape !== false && this.config.closable !== false) {
-            this.bindDocumentEscapeListener();
-        }
-    }
-
-    unbindGlobalListeners()
-    {
-        this.unbindDocumentKeydownListener();
-        this.unbindDocumentEscapeListener();
-    }
-
-    bindDocumentKeydownListener()
-    {
-        this.zone.runOutsideAngular(() => {
-            this.documentKeydownListener = this.onKeydown.bind(this);
-            window.document.addEventListener('keydown', this.documentKeydownListener);
-        });
-    }
-
-    unbindDocumentKeydownListener()
-    {
-        if (this.documentKeydownListener) {
-            window.document.removeEventListener('keydown', this.documentKeydownListener);
-            this.documentKeydownListener = null;
-        }
-    }
-
-    bindDocumentEscapeListener()
-    {
-        const documentTarget: any = this.maskViewChild ? this.maskViewChild.nativeElement.ownerDocument : 'document';
-
-        this.documentEscapeListener = this.renderer.listen(documentTarget, 'keydown', (event) => {
-            if (event.which == 27) {
-                if (parseInt(this.container.style.zIndex) == ZIndexUtils.getCurrent()) {
-					this.hide();
-				}
-            }
-        });
-    }
-
-    unbindDocumentEscapeListener()
-    {
-        if (this.documentEscapeListener) {
-            this.documentEscapeListener();
-            this.documentEscapeListener = null;
-        }
-    }
-
-    unbindMaskClickListener()
-    {
-        if (this.maskClickListener) {
-            this.maskClickListener();
-            this.maskClickListener = null;
-        }
-    }
-
-    ngOnDestroy()
-    {
-		this.onContainerDestroy();
-
-		if (this.componentRef) {
-			this.componentRef.destroy();
-		}
-
-        this.overlayPanel?.kill();
-    }
+    this.overlayPanel?.kill();
+  }
 }
 
 @NgModule({
-    imports: [CommonModule, TooltipModule, SafeContentPipeModule, AutoFocusModule],
-    declarations: [DynamicDialogComponent, DynamicDialogContent, DynamicDialogFooter]
+  imports: [CommonModule, TooltipModule, SafeContentPipeModule, AutoFocusModule],
+  declarations: [DynamicDialogComponent, DynamicDialogContent, DynamicDialogFooter]
 })
 export class DynamicDialogModule { }

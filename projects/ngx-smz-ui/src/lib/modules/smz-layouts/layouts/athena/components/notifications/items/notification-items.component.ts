@@ -1,12 +1,13 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from "@angular/core";
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/no-output-on-prefix */
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { SmzNotification } from '../../../../../core/models/notifications';
 
 @Component({
-    selector: "[smz-ui-athena-notification-items]",
-    host: { "(document:click)": "collapse($event)" },
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    styleUrls: ['./notification-items.component.scss'],
-    template: `
+  selector: '[smz-ui-athena-notification-items]',
+  host: { '(document:click)': 'collapse($event)' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrls: ['./notification-items.component.scss'],
+  template: `
     @for (item of items; track item; let index = $index) {
       <li role="menuitem">
         <a menuItemAction class="grid grid-nogutter items-center justify-start" style="display: flex;" [item]="item" [parent]="null" [breadcrumbs]="false" [tabindex]="index">
@@ -21,7 +22,7 @@ import { SmzNotification } from '../../../../../core/models/notifications';
       </li>
     }
     `,
-    standalone: false
+  standalone: false
 })
 export class AthenaNotificationItemsComponent implements OnInit, AfterViewInit {
   @Input() public items: SmzNotification[];

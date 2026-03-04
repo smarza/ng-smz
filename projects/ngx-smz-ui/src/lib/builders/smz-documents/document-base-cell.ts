@@ -8,44 +8,43 @@ export type SmzDocumentWidthTypes = 'auto' | 'col-1' | 'col-2' | 'col-3' | 'col-
 
 export class SmzDocumentBaseCellBuilder<T> extends SmzBuilderUtilities<T> {
   declare protected that: T;
-  constructor(public _rowBuilder: SmzDocumentRowBuilder, public _cell: SmzDocumentCell, public _data: SmzDocumentBaseCell, public _documentBuilder: SmzDocumentBuilder) {
+  constructor(
+    public rowBuilderRef: SmzDocumentRowBuilder,
+    public cellRef: SmzDocumentCell,
+    public cellData: SmzDocumentBaseCell,
+    public documentBuilderRef: SmzDocumentBuilder
+  ) {
     super();
   }
 
   public setRowspan(rowsCount: number): T {
-    this._cell.rowspan = rowsCount;
+    this.cellRef.rowspan = rowsCount;
     return this.that;
   }
 
   public setColspan(colsCount: number): T {
-    this._cell.colspan = colsCount;
+    this.cellRef.colspan = colsCount;
     return this.that;
   }
 
   public setHeight(height: string): T {
-    this._cell.height = height;
+    this.cellRef.height = height;
     return this.that;
   }
-
-  // public setWidth(width: string): T {
-  //   this._cell.width = width;
-  //   return this.that;
-  // }
 
   public setWidth(width: SmzDocumentWidthTypes): T {
     let newWidth = 'unset';
 
-    if (width !== 'auto')
-    {
+    if (width !== 'auto') {
       const size = Number(width.split('-')[1]);
-      newWidth = `${(100/12) * size}%`;
+      newWidth = `${(100 / 12) * size}%`;
     }
 
-    this._cell.width = newWidth;
+    this.cellRef.width = newWidth;
     return this.that;
   }
 
   public get row(): SmzDocumentRowBuilder {
-    return this._rowBuilder;
+    return this.rowBuilderRef;
   }
 }

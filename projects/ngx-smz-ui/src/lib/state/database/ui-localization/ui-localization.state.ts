@@ -4,51 +4,53 @@ import { tap } from 'rxjs/operators';
 import { UiLocalizationDbActions } from './ui-localization.actions';
 import { UiLocalizationService } from './ui-localization.service';
 import { Observable } from 'rxjs';
+import { FormDefinitionData } from '../../../builders/smz-dialogs/dialog-input-conversion';
 
-export interface SmzUiLocale { code: string, name: string, country: string };
+export interface SmzUiLocale { code: string, name: string, country: string }
 
 export const UI_LOCALIZATION_STATE_NAME = 'uiLocalization';
 
 export interface UiLocalizationDbStateModel {
-    lastUpdated: Date;
-    current: string;
-    locales: SmzUiLocale[];
-    data: any;
+  lastUpdated: Date;
+  current: string;
+  locales: SmzUiLocale[];
+  data: unknown;
 }
 
 export const getUiLocalizationInitialState = (): UiLocalizationDbStateModel => ({
-    lastUpdated: null,
-    current: null,
-    locales: [],
-    data: null
+  lastUpdated: null,
+  current: null,
+  locales: [],
+  data: null
 });
 
 // @dynamic
 @State<UiLocalizationDbStateModel>({
-    name: UI_LOCALIZATION_STATE_NAME,
-    defaults: getUiLocalizationInitialState()
+  name: UI_LOCALIZATION_STATE_NAME,
+  defaults: getUiLocalizationInitialState()
 })
 @Injectable()
 export class UiLocalizationDbState {
-    constructor(private apiService: UiLocalizationService) { }
+  constructor(private apiService: UiLocalizationService) { }
 
-    @Action(UiLocalizationDbActions.LoadAll)
-    public onLoadAll$(ctx: StateContext<UiLocalizationDbStateModel>, action: UiLocalizationDbActions.LoadAll): Observable<any[]> {
-        const current = ctx.getState().current;
+  @Action(UiLocalizationDbActions.LoadAll)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- NGXS action handler signature
+  public onLoadAll$(ctx: StateContext<UiLocalizationDbStateModel>, _action: UiLocalizationDbActions.LoadAll): Observable<{ [key: string]: FormDefinitionData }> {
+    const current = ctx.getState().current;
 
-        return this.apiService.all(current).pipe(
-            tap((result: any) => ctx.patchState({ data: result, lastUpdated: new Date() }))
-        );
-    }
+    return this.apiService.all(current).pipe(
+      tap((result: { [key: string]: FormDefinitionData }) => ctx.patchState({ data: result, lastUpdated: new Date() }))
+    );
+  }
 
     @Action(UiLocalizationDbActions.SetCurrent)
-    public onSetCurrent$(ctx: StateContext<UiLocalizationDbStateModel>, action: UiLocalizationDbActions.SetCurrent): void {
-        ctx.patchState({ current: action.current, lastUpdated: null });
-        ctx.dispatch(new UiLocalizationDbActions.LoadAll());
-    }
+  public onSetCurrent$(ctx: StateContext<UiLocalizationDbStateModel>, action: UiLocalizationDbActions.SetCurrent): void {
+    ctx.patchState({ current: action.current, lastUpdated: null });
+    ctx.dispatch(new UiLocalizationDbActions.LoadAll());
+  }
 
     @Action(UiLocalizationDbActions.SetLocales)
     public onSetLocales$(ctx: StateContext<UiLocalizationDbStateModel>, action: UiLocalizationDbActions.SetLocales): void {
-        ctx.patchState({ locales: action.locales })
+      ctx.patchState({ locales: action.locales });
     }
 }

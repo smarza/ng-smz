@@ -1,18 +1,19 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, Input, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 
 @Component({
-    selector: 'smz-ui-hephaestus-menu-expandable-item',
-    template: `
+  selector: 'smz-ui-hephaestus-menu-expandable-item',
+  template: `
       <li [ngClass]="{ 'active-menuitem': item.expanded }">
-      
+
         <a [tabindex]="index" (click)="item.expanded = !item.expanded;">
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
           <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
           <span class="p-ink"></span>
         </a>
-      
+
         @for (subItem of item.items | isVisible; track subItem; let subItemIndex = $index) {
           <ul role="menu" style="z-index: 100;" [ngStyle]="{ height: item.expanded ? 'unset' : 0 }">
             @switch (subItem | hasChild) {
@@ -25,10 +26,10 @@ import { MenuItem } from 'primeng/api';
             }
           </ul>
         }
-      
+
       </li>
       `,
-    standalone: false
+  standalone: false
 })
 
 export class HephaestusMenuExpandableItemComponent implements OnInit {
@@ -41,22 +42,22 @@ export class HephaestusMenuExpandableItemComponent implements OnInit {
 }
 
 @Component({
-    selector: 'smz-ui-hephaestus-menu-item',
-    template: `
+  selector: 'smz-ui-hephaestus-menu-item',
+  template: `
       <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : item.routerLink }">
         <a class="p-ripple" [ngClass]="{ 'active-route': currentUrl | urlChecker : item.routerLink, 'opacity-50 hover:bg-inherit select-none focus:shadow-none cursor-default': item.disabled }" menuItemAction [item]="item" [parent]="parent" [breadcrumbs]="true" [tabindex]="index">
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
           <span class="p-ink"></span>
         </a>
-      
+
         @for (subItem of item.items | isVisible; track subItem) {
           <smz-ui-hephaestus-menu-node [item]="subItem" [currentUrl]="currentUrl"></smz-ui-hephaestus-menu-node>
         }
-      
+
       </li>
       `,
-    standalone: false
+  standalone: false
 })
 
 export class HephaestusMenuItemComponent implements OnInit {
@@ -70,10 +71,10 @@ export class HephaestusMenuItemComponent implements OnInit {
 }
 
 @Component({
-    selector: 'smz-ui-hephaestus-menu-node',
-    template: `
+  selector: 'smz-ui-hephaestus-menu-node',
+  template: `
       <ul role="menu" style="z-index: 100;">
-      
+
         @for (subItem of item.items | isVisible; track subItem; let subItemIndex = $index) {
           @switch (subItem | hasChild) {
             @case (false) {
@@ -84,10 +85,10 @@ export class HephaestusMenuItemComponent implements OnInit {
             }
           }
         }
-      
+
       </ul>
       `,
-    standalone: false
+  standalone: false
 })
 
 export class HephaestusMenuNodeComponent implements OnInit {
@@ -100,8 +101,8 @@ export class HephaestusMenuNodeComponent implements OnInit {
 }
 
 @Component({
-    selector: '[smz-ui-hephaestus-menu-slim-node]',
-    template: `
+  selector: '[smz-ui-hephaestus-menu-slim-node]',
+  template: `
     @for (subItem of item.items | isVisible; track subItem; let last = $last; let subItemIndex = $index) {
       @switch (subItem | hasChild) {
         @case (false) {
@@ -124,7 +125,7 @@ export class HephaestusMenuNodeComponent implements OnInit {
       }
     }
     `,
-    standalone: false
+  standalone: false
 })
 
 export class HephaestusMenuSlimNodeComponent implements OnInit {

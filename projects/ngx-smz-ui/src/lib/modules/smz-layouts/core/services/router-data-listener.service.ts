@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { Store } from '@ngxs/store';
@@ -12,12 +13,10 @@ import { GlobalInjector } from '../../../../common/services/global-injector';
 @Injectable({
   providedIn: 'root'
 })
-export class RouterDataListenerService
-{
+export class RouterDataListenerService {
   public data: SmzRouteData = null;
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute, private dialogs: SmzDialogsService, private store: Store)
-  {
+  constructor(private router: Router, private activatedRoute: ActivatedRoute, private dialogs: SmzDialogsService, private store: Store) {
     if (GlobalInjector.config.layouts.debugMode) console.log('>> RouterDataListenerService constructor');
     if (GlobalInjector.config.layouts.debugMode) console.log('>> configuration', GlobalInjector.config);
 
@@ -26,13 +25,11 @@ export class RouterDataListenerService
     this.router.events
       .pipe(
         filter(event => event instanceof NavigationEnd),
-        tap((event: NavigationEnd) =>
-        {
+        tap((event: NavigationEnd) => {
           if (GlobalInjector.config.layouts.debugMode) console.log('\n##########');
           if (GlobalInjector.config.layouts.debugMode) console.log('>> NavigationEnd');
 
-          if (GlobalInjector.config.layouts.applicationActions.registerLogs)
-          {
+          if (GlobalInjector.config.layouts.applicationActions.registerLogs) {
             if (GlobalInjector.config.layouts.debugMode) console.log('ApplicationActions.SetLogExtraData > urlAfterRedirects', event.urlAfterRedirects);
             this.store.dispatch(new ApplicationActions.SetLogExtraData(event.urlAfterRedirects));
           }
@@ -42,8 +39,7 @@ export class RouterDataListenerService
           }
 
         }),
-        map((event) =>
-        {
+        map((event) => {
           if (GlobalInjector.config.layouts.debugMode) {
             console.group('router.events > mapping');
           }
@@ -79,8 +75,7 @@ export class RouterDataListenerService
         filter((event) => event.route.outlet === 'primary'),
         mergeMap((x) => x.route.data),
       )
-      .subscribe((data: SmzRouteData) =>
-      {
+      .subscribe((data: SmzRouteData) => {
         this.data = {
           ...data,
           layout: this.normalizeLayoutData(currentRouteData)
@@ -92,14 +87,12 @@ export class RouterDataListenerService
           console.groupEnd();
         }
 
-        if (GlobalInjector.config.layouts.applicationActions.registerLogs)
-        {
+        if (GlobalInjector.config.layouts.applicationActions.registerLogs) {
           if (GlobalInjector.config.layouts.debugMode) console.log('ApplicationActions.SetLogApplicatinArea > appArea', data.appArea);
           this.store.dispatch(new ApplicationActions.SetLogApplicatinArea(data.appArea));
         }
 
-        if (GlobalInjector.config.layouts.dialogs.closeAllAfterNavigate)
-        {
+        if (GlobalInjector.config.layouts.dialogs.closeAllAfterNavigate) {
           if (GlobalInjector.config.layouts.debugMode) console.log('>> Closing all dialogs');
           this.dialogs.closeAll();
         }
@@ -112,23 +105,21 @@ export class RouterDataListenerService
 
   }
 
-  private normalizeLayoutData(data: RouteLayoutData): RouteLayoutData
-  {
+  private normalizeLayoutData(data: RouteLayoutData): RouteLayoutData {
     return {
       mode: data?.mode ? data.mode : 'full',
       hideFooter: data?.hideFooter ?? false,
       contentPadding: data?.contentPadding ? data.contentPadding : '2em',
       contentStyleClass: data?.contentStyleClass ?? ''
-    }
+    };
   }
 
-  private mergeLayoutDatas(before: SmzRouteData, current: SmzRouteData): SmzRouteData
-  {
+  private mergeLayoutDatas(before: SmzRouteData, current: SmzRouteData): SmzRouteData {
     if (GlobalInjector.config.layouts.debugMode) {
       console.log('> mergeLayoutDatas');
       console.log('   before', before);
       console.log('   current', current);
-      console.log(`   merging`, before, current, mergeClone(before, current));
+      console.log('   merging', before, current, mergeClone(before, current));
     }
 
     return mergeClone(before, current);

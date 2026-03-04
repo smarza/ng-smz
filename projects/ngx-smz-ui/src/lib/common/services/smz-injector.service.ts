@@ -5,14 +5,11 @@ import { GlobalInjector } from './global-injector';
   providedIn: 'root'
 })
 export class SmzInjectorService {
-
-  static setInjector(injector: Injector) {
-    console.log('setInjector', injector);
+  public static setInjector(injector: Injector): void {
     GlobalInjector.instance = injector;
   }
 
-  static getInjector(): Injector {
-    console.log('getInjector', GlobalInjector.instance);
+  public static getInjector(): Injector {
     return GlobalInjector.instance;
   }
 }

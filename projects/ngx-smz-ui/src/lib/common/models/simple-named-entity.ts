@@ -1,9 +1,5 @@
-// export type SimpleNamedEntity = SimpleEntity<string>
-// {
-
-// }
-
-export interface SimpleNamedEntity extends SimpleEntity<string> { };
+/* eslint-disable @typescript-eslint/no-empty-object-type -- marker interface for domain */
+export type SimpleNamedEntity = SimpleEntity<string>;
 
 export interface SimpleEntity<T>
 {
@@ -33,28 +29,25 @@ export const namesof = <T, U>(first: Extract<keyof T, string>, second: Extract<k
 /*
     Map {property_name}.id properties to {property_name}Id in Javascript objects
 */
-export function flattenObject<T>(data: any): T
-{
-    const result = {};
-    for (const key of Object.keys(data))
-    {
-        if (data[key] != null && data[key].id !== undefined)
-        {
-            result[key + 'Id'] = data[key].id;
-        }
-        else
-        {
-            result[key] = data[key];
-        }
-    }
+export function flattenObject<T>(data: Record<string, unknown>): T {
+  const result: Record<string, unknown> = {};
 
-    for (const key of Object.keys(result))
-    {
-        if (Object.keys(result).find(x => x === key + 'Id') != null)
-        {
-            result[key] = undefined;
-        }
-    }
+  for (const key of Object.keys(data)) {
+    const value = data[key];
 
-    return result as T;
+    if (value != null && typeof value === 'object' && 'id' in value) {
+      result[key + 'Id'] = (value as { id: unknown }).id;
+    }
+    else {
+      result[key] = value;
+    }
+  }
+
+  for (const key of Object.keys(result)) {
+    if (Object.keys(result).find((x: string) => x === key + 'Id') != null) {
+      result[key] = undefined;
+    }
+  }
+
+  return result as T;
 }

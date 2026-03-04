@@ -7,22 +7,20 @@ import { GlobalInjector } from '../../../common/services/global-injector';
 import { SmzEnvironment } from '../../../config/config';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class ExcelsService extends BaseApiService {
-    private readonly environment = inject(SmzEnvironment);
+  private readonly environment = inject(SmzEnvironment);
 
-    constructor(private http: HttpClient)
-    {
-        super();
-    }
+  constructor(private http: HttpClient) {
+    super();
+  }
 
-    public generateTables(data: SmzExcelState, loaderOverride: boolean = false): Observable<SmzExcelsDetails>
-    {
-        const url = `${this.environment.serverUrl}${GlobalInjector.config.tables.export.absoluteApiUrl}`;
+  public generateTables(data: SmzExcelState, loaderOverride: boolean = false): Observable<SmzExcelsDetails> {
+    const url = `${this.environment.serverUrl}${GlobalInjector.config.tables.export.absoluteApiUrl}`;
 
-        return this.http.post<SmzExcelsDetails>(url, data,
-            this.generateDefaultHeaders({ compression: true, loadingBehavior: loaderOverride ? 'none' : 'global', authentication: true }));
-    }
+    return this.http.post<SmzExcelsDetails>(url, data,
+      this.generateDefaultHeaders({ compression: true, loadingBehavior: loaderOverride ? 'none' : 'global', authentication: true }));
+  }
 
 }

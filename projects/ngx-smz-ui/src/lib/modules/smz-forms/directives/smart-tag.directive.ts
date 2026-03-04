@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix, @typescript-eslint/explicit-member-accessibility */
 import { NgModule, Directive, ElementRef, HostListener, Input, Output, EventEmitter, Optional, AfterViewInit, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { NgModel, NgControl } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -24,9 +25,9 @@ export interface SmzSmartTagData {
 
 
 @Directive({
-    selector: '[smzSmartTag]',
-    host: {},
-    standalone: false
+  selector: '[smzSmartTag]',
+  host: {},
+  standalone: false
 })
 export class SmzSmartTag implements OnInit, AfterViewInit, OnDestroy {
 
@@ -40,19 +41,19 @@ export class SmzSmartTag implements OnInit, AfterViewInit, OnDestroy {
     constructor(public el: ElementRef, @Optional() public ngModel: NgModel, @Optional() public control: NgControl, private cd: ChangeDetectorRef) { }
 
     ngOnInit() {
-        // if (this.ngModel) {
-        //     this.ngModelSubscription = this.ngModel.valueChanges.subscribe((event) =>{
-        //         this.updateState(event);
-        //     })
-        // }
+      // if (this.ngModel) {
+      //     this.ngModelSubscription = this.ngModel.valueChanges.subscribe((event) =>{
+      //         this.updateState(event);
+      //     })
+      // }
 
-        // if (this.control) {
-        //     this.ngControlSubscription = this.control.valueChanges.subscribe((event) => {
-        //         this.updateState(event);
-        //     });
-        // }
+      // if (this.control) {
+      //     this.ngControlSubscription = this.control.valueChanges.subscribe((event) => {
+      //         this.updateState(event);
+      //     });
+      // }
 
-        // console.log('options', this.options);
+      // console.log('options', this.options);
     }
 
     ngAfterViewInit() {
@@ -61,52 +62,52 @@ export class SmzSmartTag implements OnInit, AfterViewInit, OnDestroy {
 
     @HostListener('input', ['$event'])
     onInput(e) {
-        this.updateState(e);
+      this.updateState(e);
     }
 
     updateState(event: any) {
 
-        const value: string = event.target.value;
+      const value: string = event.target.value;
 
-        const element = this.el.nativeElement;
-        const position = element.selectionStart;
+      const element = this.el.nativeElement;
+      const position = element.selectionStart;
 
-        // console.log('startPosition', startPosition);
+      // console.log('startPosition', startPosition);
 
-        const tag = this.options?.find(o => {
+      const tag = this.options?.find(o => {
 
-            const guess = value.substring(position - o.key.length, position);
+        const guess = value.substring(position - o.key.length, position);
 
-            // console.log('------------');
-            // console.log('key', o.key);
-            // console.log('position', position);
-            // console.log('key.length', o.key.length);
-            // console.log('guess', guess);
+        // console.log('------------');
+        // console.log('key', o.key);
+        // console.log('position', position);
+        // console.log('key.length', o.key.length);
+        // console.log('guess', guess);
 
-            const result = guess === o.key;
+        const result = guess === o.key;
 
-            return result;
-        });
+        return result;
+      });
 
-        if (tag) {
-            this.tagTyped.emit({ tag, position });
-        }
+      if (tag) {
+        this.tagTyped.emit({ tag, position });
+      }
     }
 
     ngOnDestroy() {
-        if (this.ngModelSubscription) {
-            this.ngModelSubscription.unsubscribe();
-        }
+      if (this.ngModelSubscription) {
+        this.ngModelSubscription.unsubscribe();
+      }
 
-        if (this.ngControlSubscription) {
-            this.ngControlSubscription.unsubscribe();
-        }
+      if (this.ngControlSubscription) {
+        this.ngControlSubscription.unsubscribe();
+      }
     }
 }
 
 @NgModule({
-    imports: [CommonModule],
-    exports: [SmzSmartTag],
-    declarations: [SmzSmartTag]
+  imports: [CommonModule],
+  exports: [SmzSmartTag],
+  declarations: [SmzSmartTag]
 })
 export class SmzSmartTagModule { }

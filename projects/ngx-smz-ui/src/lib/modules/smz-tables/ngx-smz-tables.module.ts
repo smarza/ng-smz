@@ -27,7 +27,7 @@ import { OverlayPanelModule } from '../prime/overlaypanel/overlaypanel';
 import { SmzContentErrorsPipe } from './pipes/content-errors.pipe';
 import { SmzTableValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
 import { ValidationMessagesPipe } from './components/validation-messages/validation-messages.pipe';
-import { ToggleSwitchModule  } from 'primeng/toggleswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { NgxSmzMenuModule } from '../smz-menu/smz-menu.module';
 import { ToggleButtonModule } from 'primeng/togglebutton';
@@ -44,59 +44,58 @@ import { InputIconModule } from 'primeng/inputicon';
 import { SelectModule } from 'primeng/select';
 
 @NgModule({
-    declarations: [
-        SmzTableComponent,
-        SmzTableContextPipe,
-        SmzTableContentPipe,
-        SmzFilterObjectPipe,
-        SmzContentIconMatchesPipe,
-        SmzCloneTableItemsPipe,
-        SmzColumnFilterComponent,
-        SmzColumnFilter2Component,
-        SmzEditableSourcePipe,
-        SmzContentErrorsPipe,
-        SmzTableValidationMessagesComponent,
-        ValidationMessagesPipe,
-        SmzSincronizeTablePipe,
-        SmzTableContentComponent,
-        SmzTableContentActionsComponent,
-        SmzTableCaptionButtonsComponent,
-        SmzTableHeaderActionsComponent
-    ],
-    imports: [
-        CommonModule,
-        SharedModule,
-        TableModule,
-        ButtonModule,
-        InputTextModule,
-        NgxSmzDataPipesModule,
-        MultiSelectModule,
-        SelectModule,
-        DatePickerModule,
-        FormsModule,
-        TableItemActionsModule,
-        ClickStopPropagationModule,
-        NgxSmzDataInfoModule,
-        TooltipModule,
-        SkeletonModule,
-        TextareaModule,
-        OverlayPanelModule,
-        ReactiveFormsModule,
-        ToggleSwitchModule,
-        InputNumberModule,
-        NgxSmzMenuModule,
-        ToggleButtonModule,
-        NgVarModule,
-        RbkAccessControlModule,
-        IconFieldModule,
-        InputIconModule
-    ],
-    exports: [
-        SmzTableComponent,
-        SmzSincronizeTablePipe,
-        SharedModule
-    ],
+  declarations: [
+    SmzTableComponent,
+    SmzTableContextPipe,
+    SmzTableContentPipe,
+    SmzFilterObjectPipe,
+    SmzContentIconMatchesPipe,
+    SmzCloneTableItemsPipe,
+    SmzColumnFilterComponent,
+    SmzColumnFilter2Component,
+    SmzEditableSourcePipe,
+    SmzContentErrorsPipe,
+    SmzTableValidationMessagesComponent,
+    ValidationMessagesPipe,
+    SmzSincronizeTablePipe,
+    SmzTableContentComponent,
+    SmzTableContentActionsComponent,
+    SmzTableCaptionButtonsComponent,
+    SmzTableHeaderActionsComponent
+  ],
+  imports: [
+    CommonModule,
+    SharedModule,
+    TableModule,
+    ButtonModule,
+    InputTextModule,
+    NgxSmzDataPipesModule,
+    MultiSelectModule,
+    SelectModule,
+    DatePickerModule,
+    FormsModule,
+    TableItemActionsModule,
+    ClickStopPropagationModule,
+    NgxSmzDataInfoModule,
+    TooltipModule,
+    SkeletonModule,
+    TextareaModule,
+    OverlayPanelModule,
+    ReactiveFormsModule,
+    ToggleSwitchModule,
+    InputNumberModule,
+    NgxSmzMenuModule,
+    ToggleButtonModule,
+    NgVarModule,
+    RbkAccessControlModule,
+    IconFieldModule,
+    InputIconModule
+  ],
+  exports: [
+    SmzTableComponent,
+    SmzSincronizeTablePipe,
+    SharedModule
+  ],
 })
-export class NgxSmzTablesModule
-{
+export class NgxSmzTablesModule {
 }

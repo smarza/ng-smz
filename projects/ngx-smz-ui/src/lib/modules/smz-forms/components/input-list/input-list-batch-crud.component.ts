@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- dialog/ref types */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- dialog data */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- dialog data */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- dialog ref */
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormControl, ValidatorFn } from '@angular/forms';
 import { DynamicDialogConfig } from 'primeng/dynamicdialog';
@@ -7,8 +11,8 @@ import { SmzForm } from '../../models/smz-forms';
 import { FormGroupComponent } from '../../features/form-group/form-group.component';
 
 @Component({
-    selector: 'smz-input-list-dialog-crud',
-    template: `
+  selector: 'smz-input-list-dialog-crud',
+  template: `
     @if (form != null) {
       <div class="grid grid-nogutter items-start justify-start">
         <smz-form-group class="col" #formComponent [config]="form" clickStopPropagation></smz-form-group>
@@ -18,7 +22,7 @@ import { FormGroupComponent } from '../../features/form-group/form-group.compone
       </div>
     }
     `,
-    standalone: false
+  standalone: false
 })
 
 export class InputListBatchCrudComponent implements OnInit {
@@ -26,37 +30,35 @@ export class InputListBatchCrudComponent implements OnInit {
   public form: SmzForm<any> = null;
   constructor(public dialogCrudService: DialogCrudStateService, public config: DynamicDialogConfig) { }
 
-  public ngOnInit(): void
-  {
+  public ngOnInit(): void {
     this.form = this.createEditForm(true, this.config.data.value);
   }
 
   public createEditForm(hideName: boolean, defaultValue: string): SmzForm<{ names: string }> {
     const input: SmzTextControl = {
-        propertyName: 'names', name: 'Nomes', type: SmzControlType.TEXT_AREA, hideName: true,
-        validatorsPreset: { isRequired: true },
-        advancedSettings: { validators: [unique(this.config.data.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse nome.' }] },
-        template: { large: { row: 'col-12' } },
-        defaultValue: defaultValue,
+      propertyName: 'names', name: 'Nomes', type: SmzControlType.TEXT_AREA, hideName: true,
+      validatorsPreset: { isRequired: true },
+      advancedSettings: { validators: [unique(this.config.data.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse nome.' }] },
+      template: { large: { row: 'col-12' } },
+      defaultValue: defaultValue,
     };
 
     const form: SmzForm<never> = {
-        formId: 'add-list-item-form',
-        behaviors: { flattenResponse: false, avoidFocusOnLoad: false },
-        groups: [
-            {
-                name: '', showName: false,
-                children: [input],
-                template: { large: { row: 'col-12' } }
-            }
-        ],
+      formId: 'add-list-item-form',
+      behaviors: { flattenResponse: false, avoidFocusOnLoad: false },
+      groups: [
+        {
+          name: '', showName: false,
+          children: [input],
+          template: { large: { row: 'col-12' } }
+        }
+      ],
     };
 
     return form;
   }
 
-  public confirm(): void
-  {
+  public confirm(): void {
     const event = this.formComponent.getData<{ names: string }>();
     this.dialogCrudService.ref.close({ names: event.data.names.split('\n')});
   }
@@ -65,16 +67,16 @@ export class InputListBatchCrudComponent implements OnInit {
 
 function unique(options: string[]): ValidatorFn {
   return (control: UntypedFormControl): { [key: string]: any } => {
-      const input: string[] = control.value.split('\n');
-      var hasError = false;
+    const input: string[] = control.value.split('\n');
+    let hasError = false;
 
-      input.forEach((name: string) => {
-          if (options.findIndex(x => x.toLowerCase() === name.toLowerCase()) !== -1) {
-            hasError = true;
-          }
-      });
+    input.forEach((name: string) => {
+      if (options.findIndex(x => x.toLowerCase() === name.toLowerCase()) !== -1) {
+        hasError = true;
+      }
+    });
 
-      return hasError ? { 'unique': true } : {};
+    return hasError ? { 'unique': true } : {};
 
   };
 }

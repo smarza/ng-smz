@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Store, State, Action, StateContext } from '@ngxs/store';
+import { State, Action, StateContext } from '@ngxs/store';
 import { AuthenticationActions } from './authentication.actions';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -23,116 +23,113 @@ export interface AuthenticationStateModel<T> {
     accessToken: string | null;
 }
 
-export const getAuthenticationInitialState = (): AuthenticationStateModel<any> => ({
-    userdata: null,
-    refreshToken: null,
-    accessToken: null,
+export const getAuthenticationInitialState = (): AuthenticationStateModel<unknown> => ({
+  userdata: null,
+  refreshToken: null,
+  accessToken: null,
 });
 
 // Do not remove the @dynamic flag, it's not a comment, it an Angular flag!
 // @dynamic
-@State<AuthenticationStateModel<any>>({
-    name: 'authentication',
-    defaults: getAuthenticationInitialState()
+@State<AuthenticationStateModel<unknown>>({
+  name: 'authentication',
+  defaults: getAuthenticationInitialState()
 })
 @Injectable()
 export class AuthenticationState {
-    constructor(private authService: AuthService, private authenticationService: AuthenticationService) { }
+  constructor(private authService: AuthService, private authenticationService: AuthenticationService) { }
 
-    @Action(AuthenticationActions.LocalLogin)
-    public localLogin(ctx: StateContext<AuthenticationStateModel<any>>, action: AuthenticationActions.LocalLogin): void {
+  @Action(AuthenticationActions.LocalLogin)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- NGXS action handler signature
+  public localLogin(ctx: StateContext<AuthenticationStateModel<unknown>>, _action: AuthenticationActions.LocalLogin): void {
+    const accessToken = localStorage.getItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_access_token');
+    const refreshToken = localStorage.getItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_refresh_token');
 
-        if (GlobalInjector.config.debugMode) console.log(`[Authentication State] Handling LocalLogin`);
-        const accessToken = localStorage.getItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_access_token');
-        const refreshToken = localStorage.getItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_refresh_token');
+    if (isEmpty(accessToken)) {
+      ctx.dispatch(new AuthenticationActions.LocalLoginFailure());
+    }
+    else {
 
-        if (isEmpty(accessToken)) {
-            ctx.dispatch(new AuthenticationActions.LocalLoginFailure());
+      const userdata = generateUserData(accessToken) as BaseUserData;
+
+      if (!isEmpty(userdata.tenant) && userdata.tenant != null) {
+        localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_tenant', userdata.tenant);
+      }
+
+      ctx.patchState({
+        userdata,
+        refreshToken,
+        accessToken,
+      });
+
+      ctx.dispatch(new AuthenticationActions.LocalLoginSuccess());
+    }
+  }
+
+  @Action(AuthenticationActions.LocalLoginFailure)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- NGXS action handler signature
+  public localLoginFailure(_ctx: StateContext<AuthenticationStateModel<unknown>>, _action: AuthenticationActions.LocalLoginFailure): void {
+  }
+
+  @Action(AuthenticationActions.RemoteLogin)
+  public remoteLogin(ctx: StateContext<AuthenticationStateModel<unknown>>, action: AuthenticationActions.RemoteLogin): Observable<LoginResponse> {
+    return this.authService.login(action.data.username, action.data.password, action.data.extraProperties as { [name: string]: string }).pipe(
+      tap((result: LoginResponse) => {
+        if (result.redirect == null) {
+          ctx.dispatch(new AuthenticationActions.RemoteLoginSuccess(result.accessToken, result.refreshToken));
+        }
+        else if (GlobalInjector.config.rbkUtils.authentication.login.redirectCallback != null) {
+          GlobalInjector.config.rbkUtils.authentication.login.redirectCallback(result);
         }
         else {
-
-            const userdata = generateUserData(accessToken) as BaseUserData;
-
-            if (!isEmpty(userdata.tenant) && userdata.tenant != null) {
-                localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_tenant', userdata.tenant);
-            }
-
-            ctx.patchState({
-                userdata,
-                refreshToken,
-                accessToken,
-            });
-
-            ctx.dispatch(new AuthenticationActions.LocalLoginSuccess());
+          throw new Error('Rbk Config redirectCallback not defined.');
         }
+      })
+    );
+  }
+
+  @Action([AuthenticationActions.RemoteLoginSuccess, AuthenticationActions.RefreshTokenSuccess])
+  public remoteLoginSuccess(ctx: StateContext<AuthenticationStateModel<unknown>>,
+    action: AuthenticationActions.RemoteLoginSuccess | AuthenticationActions.RefreshTokenSuccess): void {
+    localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_access_token', action.accessToken);
+    localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_refresh_token', action.refreshToken);
+
+    const userdata = generateUserData(action.accessToken) as BaseUserData;
+
+    if (!isEmpty(userdata.tenant) && userdata.tenant != null) {
+      localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_tenant', userdata.tenant);
     }
 
-    @Action(AuthenticationActions.LocalLoginFailure)
-    public localLoginFailure(ctx: StateContext<AuthenticationStateModel<any>>, action: AuthenticationActions.LocalLoginFailure): void {
-    }
+    ctx.patchState({
+      userdata,
+      refreshToken: action.refreshToken,
+      accessToken: action.accessToken,
+    });
+  }
 
-    @Action(AuthenticationActions.RemoteLogin)
-    public remoteLogin(ctx: StateContext<AuthenticationStateModel<any>>, action: AuthenticationActions.RemoteLogin): Observable<LoginResponse> {
-        return this.authService.login(action.data.username, action.data.password, action.data.extraProperties).pipe(
-            tap((result: LoginResponse) => {
+  @Action(AuthenticationActions.LocalLoginSuccess)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- NGXS action handler signature
+  public localLoginSuccess(ctx: StateContext<AuthenticationStateModel<unknown>>, _action: AuthenticationActions.LocalLoginSuccess): void {
+  }
 
-                if (result.redirect == null) {
-                    ctx.dispatch(new AuthenticationActions.RemoteLoginSuccess(result.accessToken, result.refreshToken));
-                }
-                else if (GlobalInjector.config.rbkUtils.authentication.login.redirectCallback != null) {
-                    GlobalInjector.config.rbkUtils.authentication.login.redirectCallback(result);
-                }
-                else {
-                    throw console.error('Rbk Config redirectCallback not defined.');
-                }
-            })
-        );
-    }
+  @Action(AuthenticationActions.Logout)
+  public logout(ctx: StateContext<AuthenticationStateModel<unknown>>): void {
+    localStorage.removeItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_access_token');
+    localStorage.removeItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_refresh_token');
 
-    @Action([AuthenticationActions.RemoteLoginSuccess, AuthenticationActions.RefreshTokenSuccess])
-    public remoteLoginSuccess(ctx: StateContext<AuthenticationStateModel<any>>,
-        action: AuthenticationActions.RemoteLoginSuccess | AuthenticationActions.RefreshTokenSuccess): void {
-        if (GlobalInjector.config.debugMode) console.log(`[Authentication State] Handling RemoteLoginSuccess/RefreshTokenSuccess`);
-        localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_access_token', action.accessToken);
-        localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_refresh_token', action.refreshToken);
+    ctx.dispatch(new GlobalActions.Restore());
+    ctx.dispatch(new DatabaseActions.Restore());
+    ctx.dispatch(new FeaturesActions.Restore());
+  }
 
-        const userdata = generateUserData(action.accessToken) as BaseUserData;
+  @Action(AuthenticationActions.SwitchTenant)
+  public onSwitchTenant(ctx: StateContext<AuthenticationStateModel<unknown>>, action: AuthenticationActions.SwitchTenant): Observable<JwtResponse> {
 
-        if (!isEmpty(userdata.tenant) && userdata.tenant != null) {
-            localStorage.setItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_tenant', userdata.tenant);
-        }
-
-        ctx.patchState({
-            userdata,
-            refreshToken: action.refreshToken,
-            accessToken: action.accessToken,
-        });
-    }
-
-    @Action(AuthenticationActions.LocalLoginSuccess)
-    public localLoginSuccess(ctx: StateContext<AuthenticationStateModel<any>>, action: AuthenticationActions.LocalLoginSuccess): void {
-        if (GlobalInjector.config.debugMode) console.log(`[Authentication State] Handling LocalLoginSuccess`);
-    }
-
-    @Action(AuthenticationActions.Logout)
-    public logout(ctx: StateContext<AuthenticationStateModel<any>>): void {
-        localStorage.removeItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_access_token');
-        localStorage.removeItem(GlobalInjector.config.rbkUtils.authentication.localStoragePrefix + '_refresh_token');
-
-        ctx.dispatch(new GlobalActions.Restore());
-        ctx.dispatch(new DatabaseActions.Restore());
-        ctx.dispatch(new FeaturesActions.Restore());
-    }
-
-    @Action(AuthenticationActions.SwitchTenant)
-    public onSwitchTenant(ctx: StateContext<AuthenticationStateModel<any>>, action: AuthenticationActions.SwitchTenant): Observable<JwtResponse> {
-        if (GlobalInjector.config.debugMode) console.log(`[Authentication State] Handling SwitchTenant`);
-
-        return this.authenticationService.switchTenant(action.data).pipe(
-            tap((result: JwtResponse) => {
-                ctx.dispatch(new AuthenticationActions.RemoteLoginSuccess(result.accessToken, result.refreshToken));
-                window.location.href = '';
-            })
-        );
-    }
+    return this.authenticationService.switchTenant(action.data).pipe(
+      tap((result: JwtResponse) => {
+        ctx.dispatch(new AuthenticationActions.RemoteLoginSuccess(result.accessToken, result.refreshToken));
+        window.location.href = '';
+      })
+    );
+  }
 }

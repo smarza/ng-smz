@@ -10,45 +10,45 @@ import { SmzCardsRawBuilder } from './types/raw-builder';
 
 export class SmzCardViewBuilder<TData> extends SmzBuilderUtilities<SmzCardViewBuilder<TData>> {
   protected override that = this;
-  constructor(private _cardsBuilder: SmzCardsBuilder<TData>, private _viewData: SmzCardView, private _layout: 'grid' | 'list') {
+  constructor(private cardsBuilderRef: SmzCardsBuilder<TData>, private viewData: SmzCardView, private layoutMode: 'grid' | 'list') {
     super();
 
-    this._viewData.isVisible = true;
+    this.viewData.isVisible = true;
   }
 
   public useAsDefault(): SmzCardViewBuilder<TData> {
-    this._cardsBuilder._state.view.layout = this._layout;
+    (this.cardsBuilderRef as SmzCardsBuilder<TData>).cardsState.view.layout = this.layoutMode;
     return this;
   }
 
   public setLayout(styleClass: string): SmzCardViewBuilder<TData> {
-    this._viewData.styleClass.layout = styleClass;
+    this.viewData.styleClass.layout = styleClass;
     return this;
   }
 
   public setPadding(styleClass: string): SmzCardViewBuilder<TData> {
-    this._viewData.styleClass.padding = styleClass;
+    this.viewData.styleClass.padding = styleClass;
     return this;
   }
 
   public setStyles(styleClass: string): SmzCardViewBuilder<TData> {
-    this._viewData.styleClass.general = styleClass;
+    this.viewData.styleClass.general = styleClass;
     return this;
   }
 
   public get cards(): SmzCardsBuilder<TData> {
 
-    let styles = this._viewData.styleClass;
-    this._viewData.styleClass.all = `${styles.layout} ${styles.padding} ${styles.general}`;
+    const styles = this.viewData.styleClass;
+    this.viewData.styleClass.all = `${styles.layout} ${styles.padding} ${styles.general}`;
 
-    return this._cardsBuilder;
+    return this.cardsBuilderRef;
   }
 }
 
 export class SmzCardsTemplateBuilder<TData, TBuilder> extends SmzBuilderUtilities<SmzCardsTemplateBuilder<TData, TBuilder>> {
   protected override that = this;
   private hasTemplate = false;
-  constructor(private _builder: TBuilder, private _template: SmzCardsTemplates<TData>) {
+  constructor(private builderRef: TBuilder, private templateData: SmzCardsTemplates<TData>) {
     super();
   }
 
@@ -57,7 +57,7 @@ export class SmzCardsTemplateBuilder<TData, TBuilder> extends SmzBuilderUtilitie
       throw Error('[Smz Cards] You cannot set more than one templete.');
     }
     this.hasTemplate = true;
-    return new SmzCardsRawBuilder(this._builder, this, this._template as RawTemplate<TData>);
+    return new SmzCardsRawBuilder(this.builderRef, this, this.templateData as RawTemplate<TData>);
   }
 
   public imageWithDetails(): SmzCardsImageWithDetailsBuilder<TData, TBuilder> {
@@ -65,7 +65,7 @@ export class SmzCardsTemplateBuilder<TData, TBuilder> extends SmzBuilderUtilitie
       throw Error('[Smz Cards] You cannot set more than one templete.');
     }
     this.hasTemplate = true;
-    return new SmzCardsImageWithDetailsBuilder(this._builder, this, this._template as ImageWithDetailsTemplate<TData>);
+    return new SmzCardsImageWithDetailsBuilder(this.builderRef, this, this.templateData as ImageWithDetailsTemplate<TData>);
   }
 
   public infoA(): SmzCardsInfoABuilder<TData, TBuilder> {
@@ -73,11 +73,11 @@ export class SmzCardsTemplateBuilder<TData, TBuilder> extends SmzBuilderUtilitie
       throw Error('[Smz Cards] You cannot set more than one templete.');
     }
     this.hasTemplate = true;
-    return new SmzCardsInfoABuilder(this._builder, this, this._template as InfoATemplate<TData>);
+    return new SmzCardsInfoABuilder(this.builderRef, this, this.templateData as InfoATemplate<TData>);
   }
 
   public get cards(): TBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 
   public flipCard(): SmzCardsFlipCardBuilder<TData, TBuilder> {
@@ -85,6 +85,6 @@ export class SmzCardsTemplateBuilder<TData, TBuilder> extends SmzBuilderUtilitie
       throw Error('[Smz Cards] You cannot set more than one templete.');
     }
     this.hasTemplate = true;
-    return new SmzCardsFlipCardBuilder(this._builder, this, this._template as FlipCardTemplate<TData>);
+    return new SmzCardsFlipCardBuilder(this.builderRef, this, this.templateData as FlipCardTemplate<TData>);
   }
 }

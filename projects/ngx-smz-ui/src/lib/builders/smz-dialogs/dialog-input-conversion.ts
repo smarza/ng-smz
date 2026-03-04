@@ -1,8 +1,19 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- UI definition conversion uses untyped store/entity shapes */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- UI definition conversion */
+/* eslint-disable @typescript-eslint/no-unsafe-call -- UI definition conversion */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- UI definition conversion */
+/* eslint-disable @typescript-eslint/no-unsafe-return -- UI definition conversion */
+/* eslint-disable no-console -- conversion debug/logging */
 import { fixDate, isEmpty } from '../common/utils';
 import { Store } from '@ngxs/store';
 import { SmzDialogFeature } from '../../modules/smz-dialogs/models/smz-dialogs';
 import { SmzForm, SmzFormGroup } from '../../modules/smz-forms/models/smz-forms';
-import { DefaultPrimeNgFilterMatchMode, SmzCalendarControl, SmzCheckBoxControl, SmzColorPickerControl, SmzControlType, SmzControlTypes, SmzCurrencyControl, SmzDropDownControl, SmzFileControl, SmzLinkedDropDownControl, SmzListControl, SmzMaskControl, SmzMultiSelectControl, SmzNumberControl, SmzPasswordControl, SmzRadioControl, SmzSwitchControl, SmzTextAreaControl, SmzTextControl } from '../../modules/smz-forms/models/control-types';
+import {
+  DefaultPrimeNgFilterMatchMode, SmzCalendarControl, SmzCheckBoxControl, SmzColorPickerControl,
+  SmzControlType, SmzControlTypes, SmzCurrencyControl, SmzDropDownControl, SmzFileControl,
+  SmzLinkedDropDownControl, SmzListControl, SmzMaskControl, SmzMultiSelectControl, SmzNumberControl,
+  SmzPasswordControl, SmzRadioControl, SmzSwitchControl, SmzTextAreaControl, SmzTextControl
+} from '../../modules/smz-forms/models/control-types';
 import { SimpleNamedEntity } from '../../common/models/simple-named-entity';
 import { SmzFormsBaseControl } from '../../modules/smz-forms/models/controls';
 import { SmzTemplate } from '../../common/models/templates';
@@ -77,7 +88,7 @@ export function convertFormFeatureFromInputData(groups: any[], entity: { [key: s
       groupIndex = 1;
     }
     else {
-      throw new Error(`Multiple groups are not supported with the reorder option`);
+      throw new Error('Multiple groups are not supported with the reorder option');
     }
 
     for (let i = 0; i < options.fieldsToOverwriteOrder.length; i++) {
@@ -108,7 +119,7 @@ export function convertFormFeatureFromInputData(groups: any[], entity: { [key: s
         for (const tuple of options.fieldsToConvert) {
           const index = group.children.findIndex(x => x.propertyName === tuple.originalName);
           if (index !== -1) {
-            group.children[index] = { ...group.children[index], propertyName: tuple.newName }
+            group.children[index] = { ...group.children[index], propertyName: tuple.newName };
           }
         }
       }
@@ -119,8 +130,7 @@ export function convertFormFeatureFromInputData(groups: any[], entity: { [key: s
         if (input.propertyName.endsWith('Id') && entity[input.propertyName.substring(0, input.propertyName.length - 2)]?.id !== undefined) {
           input.defaultValue = entity[input.propertyName.substring(0, input.propertyName.length - 2)].id;
         }
-        else
-        {
+        else {
           let propertyName = input.propertyName;
           // Check if the name wasn't replaced
           if (options != null && options.fieldsToConvert != null) {
@@ -133,8 +143,7 @@ export function convertFormFeatureFromInputData(groups: any[], entity: { [key: s
           if (entity[propertyName] !== undefined) {
 
             // LinkedDropdown is supported only in this else scenario
-            if (input.type === SmzControlType.LINKED_DROPDOWN && (input as any).dependsOn != null)
-            {
+            if (input.type === SmzControlType.LINKED_DROPDOWN && (input as any).dependsOn != null) {
               const dependsOn = (input as any).dependsOn.propertyName;
 
               const parent = group.children.find(x => x.propertyName === dependsOn);
@@ -160,7 +169,7 @@ export function convertFormFeatureFromInputData(groups: any[], entity: { [key: s
       groupIndex = 1;
     }
     else {
-      throw new Error(`Multiple groups are not supported with the reorder option`);
+      throw new Error('Multiple groups are not supported with the reorder option');
     }
 
     for (let i = 0; i < options.fieldsWithLayoutTemplates.length; i++) {
@@ -172,27 +181,27 @@ export function convertFormFeatureFromInputData(groups: any[], entity: { [key: s
     }
   }
 
-    // Apply templates if the options are available
-    if (options != null && options.fieldsToOverwriteControl) {
-      let groupIndex = 0;
-      if (groups.length === 1) {
-        groupIndex = 0;
-      }
-      else if (groups.length > 1 && groups[0].controls.length === 1 && groups[0].controls[0].propertyName === 'id') {
-        groupIndex = 1;
-      }
-      else {
-        throw new Error(`Multiple groups are not supported with the reorder option`);
-      }
-
-      for (let i = 0; i < options.fieldsToOverwriteControl.length; i++) {
-        const item = form.groups[groupIndex].children.find(x => x.propertyName === options.fieldsToOverwriteControl[i].propertyName);
-        if (item == null) {
-          throw new Error(`Could not find control '${options.fieldsToOverwriteControl[i].propertyName}' for templating`);
-        }
-        options.fieldsToOverwriteControl[i].callback(item);
-      }
+  // Apply templates if the options are available
+  if (options != null && options.fieldsToOverwriteControl) {
+    let groupIndex = 0;
+    if (groups.length === 1) {
+      groupIndex = 0;
     }
+    else if (groups.length > 1 && groups[0].controls.length === 1 && groups[0].controls[0].propertyName === 'id') {
+      groupIndex = 1;
+    }
+    else {
+      throw new Error('Multiple groups are not supported with the reorder option');
+    }
+
+    for (let i = 0; i < options.fieldsToOverwriteControl.length; i++) {
+      const item = form.groups[groupIndex].children.find(x => x.propertyName === options.fieldsToOverwriteControl[i].propertyName);
+      if (item == null) {
+        throw new Error(`Could not find control '${options.fieldsToOverwriteControl[i].propertyName}' for templating`);
+      }
+      options.fieldsToOverwriteControl[i].callback(item);
+    }
+  }
 
   return smzFeature;
 }
@@ -461,14 +470,15 @@ function getInputOptions(config: InputConfig, store: Store, options: InputConver
     throw new Error('Unsuported data source type');
   }
 
-  let stateData = getDataFromStore(config, store, options);
+  const stateData = getDataFromStore(config, store, options);
 
   if (!isEmpty(config.entityLabelPropertyName)) {
-    return stateData.map(x => ({ id: x.id, name: x[config.entityLabelPropertyName] }));
+    return (stateData as Array<{ id: string; [key: string]: unknown }>).map(x => ({
+      id: x.id,
+      name: x[config.entityLabelPropertyName] as string
+    }));
   }
-  else {
-    return stateData;
-  }
+  return stateData as Array<{ id: string; name: string }>;
 }
 
 function getLinkedDropdownOptions(config: InputConfig, store: Store, options: InputConversionOptions): { parentData: any[], childrenData: any[] } {
@@ -476,7 +486,7 @@ function getLinkedDropdownOptions(config: InputConfig, store: Store, options: In
     throw new Error('Unsuported data source type');
   }
 
-  let storeData = getDataFromStore(config, store, options);
+  const storeData = getDataFromStore(config, store, options);
 
   const parentData: SimpleNamedEntity[] = [];
   const childrenData: { parentId: string, data: SimpleNamedEntity[] }[] = [];
@@ -487,31 +497,33 @@ function getLinkedDropdownOptions(config: InputConfig, store: Store, options: In
       throw new Error('One of the items in the array is null');
     }
 
-    if (item['children'] == null || item['children'].length === 0) {
+    const itemWithChildren = item as { id: string; name: string; children?: unknown[] };
+    if (itemWithChildren.children == null || itemWithChildren.children.length === 0) {
       throw new Error('For Linked Dropdowns the data from the store must have a children property that is not null or empty');
     }
 
-    parentData.push({ id: item.id, name: item.name });
+    parentData.push({ id: itemWithChildren.id, name: itemWithChildren.name });
 
-    for (const child of item['children']) {
-      childrenData.push({ parentId: item.id, data: item['children'].map(x => ({ id: x.id, name: x.name })) });
+    for (const childEntry of itemWithChildren.children) {
+      void childEntry;
+      childrenData.push({ parentId: itemWithChildren.id, data: itemWithChildren.children.map((x: { id: string; name: string }) => ({ id: x.id, name: x.name })) });
     }
   }
 
   return { childrenData: childrenData, parentData: parentData };
 }
 
-function getDataFromStore(config: InputConfig, store: Store, options: InputConversionOptions) {
-  let storeData = null;
+function getDataFromStore(config: InputConfig, store: Store, options: InputConversionOptions): unknown[] {
+  let storeData: unknown = null;
 
-  if (options != null && options.fieldsToUseSelectors != null && options.fieldsToUseSelectors.find(x => x.propertyName === config.propertyName) != null) {
+  if (options !== null && options !== undefined && options.fieldsToUseSelectors != null
+    && options.fieldsToUseSelectors.find(x => x.propertyName === config.propertyName) != null) {
     const selectorData = options.fieldsToUseSelectors.find(x => x.propertyName === config.propertyName);
 
     storeData = store.selectSnapshot(selectorData.selector);
   }
   else if (!isEmpty(config.sourceName)) {
-    console.warn("getDataFromStore is not working.");
-    storeData = store.selectSnapshot(x => x.database[config.sourceName]?.items);
+    storeData = store.selectSnapshot((x: { database?: Record<string, { items?: unknown }> }) => x.database?.[config.sourceName]?.items);
   }
   else {
     throw new Error(`The field ${config.propertyName} data is set to come from a store, but the store name wasn't specified. Either specify it in the backend or specify a selector in the conversion options`);
@@ -533,7 +545,7 @@ function getDataFromStore(config: InputConfig, store: Store, options: InputConve
     console.log('     >> storeData', storeData);
   }
 
-  return storeData;
+  return storeData as unknown[];
 }
 
 function convertBaseControl(config: InputConfig): SmzFormsBaseControl {

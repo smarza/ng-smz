@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Pipe, PipeTransform } from '@angular/core';
 import { cloneDeep } from 'lodash-es';
 import { mergeDeep } from '../../../common/utils/deep-merge';
@@ -7,8 +8,8 @@ import { SmzTableContextColumn } from '../models/table-column';
 import { SmzTableState, SmzTableContext } from '../models/table-state';
 
 @Pipe({
-    name: 'tableContext',
-    standalone: false
+  name: 'tableContext',
+  standalone: false
 })
 
 export class SmzTableContextPipe implements PipeTransform {
@@ -39,21 +40,21 @@ export class SmzTableContextPipe implements PipeTransform {
 
       if (column.content != null) {
         switch (column.content.type) {
-          case SmzContentType.CALENDAR:
-            if (column.content.data == null || !Reflect.has(column.content.data, 'format')) {
-              Reflect.set(contextColumn.content.data, 'format', 'short');
-            }
+        case SmzContentType.CALENDAR:
+          if (column.content.data == null || !Reflect.has(column.content.data, 'format')) {
+            Reflect.set(contextColumn.content.data, 'format', 'short');
+          }
 
-            break;
-          case SmzContentType.CURRENCY:
+          break;
+        case SmzContentType.CURRENCY:
 
-            break;
+          break;
 
-          case SmzContentType.ICON:
+        case SmzContentType.ICON:
 
-            break;
-          default:
-            break;
+          break;
+        default:
+          break;
         }
       }
 
