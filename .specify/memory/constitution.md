@@ -1,50 +1,62 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report
+  Version change: [none] → 1.0.0 (first ratification)
+  Modified principles: N/A (template placeholders replaced)
+  Added sections: None
+  Removed sections: None
+  Templates: plan-template.md ✅ (Constitution Check references constitution file - no change);
+    spec-template.md ✅ (no constitution-specific constraints);
+    tasks-template.md ✅ (task types compatible; tests OPTIONAL per template)
+  Follow-up TODOs: None
+-->
+
+# ng-smz Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Library-First
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+A biblioteca **ngx-smz-ui** é o núcleo do workspace. Funcionalidades e trabalho de qualidade (ex.: lint, refatoração) têm como escopo prioritário a lib. Aplicações consumidoras (ex.: **demos**) servem para validar uso e compatibilidade. Mudanças que afetem a lib devem ser validadas no contexto de pelo menos um consumidor em uso (conforme definido por feature ou spec).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Preserve Behavior (Lib Without Tests)
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+A lib **ngx-smz-ui** ainda não possui suíte de testes automatizados. Por isso, é obrigatório ter muito cuidado para não quebrar o comportamento existente.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- Todas as alterações na lib MUST preservar o comportamento observável atual, salvo quando a spec ou o plano definirem explicitamente mudança de comportamento.
+- Validação MUST ser feita via: build e execução de aplicações consumidoras (ex.: **demos**), smoke test manual quando aplicável, e revisão de código que confirme ausência de mudança de lógica.
+- Nenhuma alteração pode ser considerada concluída se houver risco de regressão sem validação por build/execução de consumidor ou revisão explícita.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Sem testes automatizados, a única garantia contra regressão é validação via consumidores reais e revisão cuidadosa; ignorar isso quebra a confiança na lib.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Public API Stability
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+A API pública e os contratos exportados da **ngx-smz-ui** não devem ser quebrados sem mudança de versão deliberada e plano de migração documentado. Assinaturas de funções, tipos exportados e parâmetros públicos MUST permanecer compatíveis com o uso atual pelos consumidores em escopo (ex.: app **demos**), exceto em releases major com documentação de breaking changes.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### IV. Simplicity and Maintainability
+
+Preferir soluções mínimas e fáceis de manter; evitar overengineering. O código MUST permanecer legível e simples de evoluir. Refatorações ou adições que aumentem complexidade sem necessidade explícita da spec devem ser evitadas. YAGNI aplica-se: não introduzir abstrações ou infraestrutura “para o futuro” sem justificativa.
+
+### V. Quality Gates
+
+- Lint e build do escopo afetado MUST passar antes de considerar a alteração concluída.
+- Onde existir suíte de testes, os testes MUST passar.
+- Para a lib **ngx-smz-ui** (sem testes automatizados), o gate de “não quebrar comportamento” é: build da lib OK, build e execução do app consumidor de referência (ex.: **demos**) OK, e revisão que ateste ausência de mudança de lógica quando aplicável.
+
+## Additional Constraints
+
+- Tecnologia: TypeScript/Angular (versão do workspace); ESLint para qualidade de código. Configuração de lint não deve ser relaxada para esconder problemas; o código deve ser adequado às regras.
+- Escopo de validação: qual app consumidor conta como referência (ex.: apenas **demos**) pode ser definido por spec ou clarificação; overview e playground podem ficar fora do escopo conforme decisão do time.
+
+## Development Workflow
+
+- Features seguem spec (spec.md) e plano (plan.md) quando existirem; clarificações e critérios de sucesso devem ser respeitados.
+- Alterações na **ngx-smz-ui** exigem validação via consumidor (build + execução) e revisão de código antes de merge, dado o princípio “Preserve Behavior (Lib Without Tests)”.
+- Execuções periódicas de lint (ex.: ao fim de batches ou tarefas) são recomendadas para acompanhar progresso e evitar regressões em iniciativas de correção de qualidade.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- Esta constituição tem precedência sobre práticas ad hoc quando houver conflito; exceções devem ser documentadas e justificadas.
+- Emendas exigem: documentação da mudança, versão atualizada (MAJOR/MINOR/PATCH conforme impacto), e data de última alteração.
+- Revisões de PR e planejamento de features devem verificar conformidade com os princípios; complexidade adicional deve ser justificada.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-04
