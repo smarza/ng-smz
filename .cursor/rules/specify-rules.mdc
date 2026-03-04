@@ -27,6 +27,7 @@ npm test; npm run lint
 TypeScript (versão do workspace Angular 21): Follow standard conventions
 
 ## Recent Changes
+- 221-fix-eslint-warnings: Added TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report)
 
 - 221-fix-eslint-warnings: Added TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report)
 

@@ -1,6 +1,6 @@
 # Tasks: Correção de Warnings ESLint no ngx-smz-ui
 
-**Input**: Design documents from `/specs/221-fix-eslint-warnings/`  
+**Input**: Design documents from `/specs/221-fix-eslint-warnings/`
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md
 
 **Tests**: Not requested in the feature specification; validation is via lint (zero problems), build, and demos app (constitution: preserve behavior when lib has no tests).
@@ -24,7 +24,7 @@
 
 **Purpose**: Establish baseline and verify tooling before any code changes
 
-- [ ] T001 Generate baseline lint report: run `npm run lint:smz-ui` and (optional) save output to `eslint-baseline.txt` at repo root for later comparison
+- [ ] T001 Generate baseline lint report: run `npm run lint:smz-ui` from repo root and (optional) save output to `eslint-baseline.txt` at repo root for later comparison
 - [ ] T002 Verify pre-change state: run `npm run lint:smz-ui` and `npm run build:demos` from repo root and confirm both complete (establishes that demos builds before corrections)
 
 ---
@@ -36,7 +36,7 @@
 **Checkpoint**: After this phase, run `npm run lint:smz-ui` to get new problem count; this count must only decrease in subsequent phases
 
 - [ ] T003 Apply ESLint auto-fix: run `npx eslint projects/ngx-smz-ui/src/**/*.ts --fix` from repo root; review diff across `projects/ngx-smz-ui/src` for unintended logic changes
-- [ ] T004 Run `npm run lint:smz-ui` and document the new problem count (periodic execution; baseline for remaining work)
+- [ ] T004 Run `npm run lint:smz-ui` from repo root and document the new problem count (periodic execution; baseline for remaining work)
 
 ---
 
@@ -44,14 +44,14 @@
 
 **Goal**: ESLint reports zero errors and zero warnings for ngx-smz-ui (SC-001).
 
-**Independent Test**: Run `npm run lint:smz-ui`; output must report zero problems.
+**Independent Test**: Run `npm run lint:smz-ui` from repo root; output must report zero problems.
 
-**Tip**: T005–T007 têm escopo amplo; pode-se dividir por subdiretório (ex.: `lib/builders`, `lib/modules`, `lib/state`, `lib/common`) e rodar `npm run lint:smz-ui` após cada batch.
+**Tip**: T005–T007 have broad scope; you may split by subdirectory (e.g. `lib/builders`, `lib/modules`, `lib/state`, `lib/common`) and run `npm run lint:smz-ui` after each batch.
 
 - [ ] T005 [US1] Fix all remaining **estilo** violations (indent, semi, brace-style, arrow-body-style, eqeqeq) in `projects/ngx-smz-ui/src`; run `npm run lint:smz-ui` after batch to verify count decreased
 - [ ] T006 [US1] Fix all remaining **tipagem** violations (@typescript-eslint/no-explicit-any, no-unsafe-*, explicit-module-boundary-types) in `projects/ngx-smz-ui/src`; preserve public API; run `npm run lint:smz-ui` after batch
 - [ ] T007 [US1] Fix all remaining **qualidade** violations (no-useless-constructor, no-shadow, no-unused-vars, no-console) in `projects/ngx-smz-ui/src`; run `npm run lint:smz-ui` after batch
-- [ ] T008 [US1] Run `npm run lint:smz-ui` and confirm zero errors and zero warnings (US1 checkpoint; SC-001)
+- [ ] T008 [US1] Run `npm run lint:smz-ui` from repo root and confirm zero errors and zero warnings (US1 checkpoint; SC-001)
 
 ---
 
@@ -81,8 +81,8 @@
 
 **Purpose**: Final validation and cleanup
 
-- [ ] T013 Run full quickstart validation: `npm run lint:smz-ui` (expect 0 problems), `npm run build:demos` (expect success); document result
-- [ ] T014 [P] Optional: Remove or archive `eslint-baseline.txt` if created in T001 (repo root)
+- [ ] T013 Run full quickstart validation: `npm run lint:smz-ui` from repo root (expect 0 problems), `npm run build:demos` (expect success); document result
+- [ ] T014 [P] Optional: Remove or archive `eslint-baseline.txt` at repo root if created in T001
 
 ---
 
@@ -111,7 +111,7 @@
 
 ### Parallel Opportunities
 
-- T001 and T002 can be run in sequence (T002 verifies commands; T001 captures baseline).
+- T001 and T002 run in sequence (T002 verifies commands; T001 captures baseline).
 - T009 and T010 are sequential (build lib then demos). T011 is manual after T010.
 - T014 is [P] (optional cleanup). T012 (US3 review) can overlap with Phase 6 after US2 is done.
 
@@ -138,5 +138,6 @@
 ### Notes
 
 - Run `npm run lint:smz-ui` at the end of each batch (plan: execuções periódicas) to track progress and avoid regressions.
+- Commit regularly by successful stage or by task (constitution VI. Regular Commits).
 - Do not change `.eslintrc.js` or relax rules; only change code in `projects/ngx-smz-ui/src`.
 - Overview and playground are out of scope; only **demos** is used for validation.

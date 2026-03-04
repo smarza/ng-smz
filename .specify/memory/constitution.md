@@ -1,12 +1,12 @@
 <!--
   Sync Impact Report
-  Version change: [none] → 1.0.0 (first ratification)
-  Modified principles: N/A (template placeholders replaced)
-  Added sections: None
+  Version change: 1.0.0 → 1.1.0 (new principle: Regular Commits)
+  Modified principles: None
+  Added sections: Core Principles — VI. Regular Commits
   Removed sections: None
-  Templates: plan-template.md ✅ (Constitution Check references constitution file - no change);
-    spec-template.md ✅ (no constitution-specific constraints);
-    tasks-template.md ✅ (task types compatible; tests OPTIONAL per template)
+  Templates: plan-template.md ✅ (Constitution Check unchanged);
+    spec-template.md ✅ (no change);
+    tasks-template.md ✅ (already has "Commit after each task or logical group" — aligned)
   Follow-up TODOs: None
 -->
 
@@ -42,6 +42,12 @@ Preferir soluções mínimas e fáceis de manter; evitar overengineering. O cód
 - Onde existir suíte de testes, os testes MUST passar.
 - Para a lib **ngx-smz-ui** (sem testes automatizados), o gate de “não quebrar comportamento” é: build da lib OK, build e execução do app consumidor de referência (ex.: **demos**) OK, e revisão que ateste ausência de mudança de lógica quando aplicável.
 
+### VI. Regular Commits
+
+Commits MUST ser realizados de forma regular durante o desenvolvimento. O ritmo pode ser por **etapas bem sucedidas** (ex.: após concluir uma fase ou checkpoint com build/lint OK) ou por **tarefas** (ex.: um commit por tarefa ou grupo lógico de tarefas). Evitar longos períodos sem commit; isso facilita revisão, rollback e rastreabilidade.
+
+**Rationale**: Histórico granular e frequente reduz risco de perda de trabalho, simplifica code review e mantém o repositório em estados consistentes e testáveis.
+
 ## Additional Constraints
 
 - Tecnologia: TypeScript/Angular (versão do workspace); ESLint para qualidade de código. Configuração de lint não deve ser relaxada para esconder problemas; o código deve ser adequado às regras.
@@ -51,6 +57,7 @@ Preferir soluções mínimas e fáceis de manter; evitar overengineering. O cód
 
 - Features seguem spec (spec.md) e plano (plan.md) quando existirem; clarificações e critérios de sucesso devem ser respeitados.
 - Alterações na **ngx-smz-ui** exigem validação via consumidor (build + execução) e revisão de código antes de merge, dado o princípio “Preserve Behavior (Lib Without Tests)”.
+- Commits devem ser feitos regularmente, por etapas bem sucedidas ou por tarefas (princípio “Regular Commits”).
 - Execuções periódicas de lint (ex.: ao fim de batches ou tarefas) são recomendadas para acompanhar progresso e evitar regressões em iniciativas de correção de qualidade.
 
 ## Governance
@@ -59,4 +66,4 @@ Preferir soluções mínimas e fáceis de manter; evitar overengineering. O cód
 - Emendas exigem: documentação da mudança, versão atualizada (MAJOR/MINOR/PATCH conforme impacto), e data de última alteração.
 - Revisões de PR e planejamento de features devem verificar conformidade com os princípios; complexidade adicional deve ser justificada.
 
-**Version**: 1.0.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-04
+**Version**: 1.1.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-04
