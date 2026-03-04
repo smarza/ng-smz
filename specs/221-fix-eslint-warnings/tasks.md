@@ -63,7 +63,7 @@
 
 - [ ] T009 [US2] Build ngx-smz-ui: run `npm run build-prod-smz-ui` from repo root; fix any build failures introduced by lint corrections
 - [ ] T010 [US2] Build demos app: run `npm run build:demos` from repo root; fix any failures attributable to lib changes
-- [ ] T011 [US2] Smoke-test demos: run `npm run start:demos` (e.g. http://localhost:4105) and verify app loads and key flows work (manual validation per constitution)
+- [ ] T011 [US2] Smoke-test demos: run `npm run start:demos` (e.g. http://localhost:4105); confirmar que a aplicação carrega (home) e pelo menos um fluxo principal funciona (ex.: navegação a um módulo ou tela de lista) — validação manual conforme constituição
 
 ---
 

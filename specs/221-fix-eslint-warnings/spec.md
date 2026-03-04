@@ -34,12 +34,12 @@ Como consumidor da lib ngx-smz-ui, quero que as correções de lint não alterem
 
 **Why this priority**: Quebrar a lib invalida o objetivo; deve ser garantido em paralelo ao P1.
 
-**Independent Test**: Testes existentes da lib e do projeto que consome a lib (**demos**) continuam passando após as alterações.
+**Independent Test**: Build da lib e do app consumidor (**demos**) concluem com sucesso; execução do demos e smoke manual confirmam que o comportamento observável permanece o mesmo. (A lib ngx-smz-ui não possui suíte de testes automatizados; validação é feita via build e execução do consumidor de referência.)
 
 **Acceptance Scenarios**:
 
-1. **Given** a suíte de testes do ngx-smz-ui, **When** as correções de ESLint forem aplicadas, **Then** todos os testes continuam passando.
-2. **Given** o projeto **demos** que consome a lib, **When** as correções forem aplicadas e a lib reconstruída, **Then** o comportamento observável permanece o mesmo.
+1. **Given** o build da lib ngx-smz-ui, **When** as correções de ESLint forem aplicadas, **Then** o build conclui com sucesso.
+2. **Given** o projeto **demos** que consome a lib, **When** as correções forem aplicadas e a lib reconstruída, **Then** o comportamento observável (validado por build e execução do demos) permanece o mesmo.
 
 ---
 
@@ -62,8 +62,8 @@ Como desenvolvedor que vai manter o código, quero que as correções sejam simp
 
 - Comparações com `==` que dependem de coerção (ex.: `value == null`) devem ser tratadas com cuidado ao aplicar `eqeqeq`; usar `===` com checagem explícita quando não houver intenção de coerção.
 - Tipagem de parâmetros/retornos em fronteiras de módulo (ex.: APIs públicas da lib): garantir que tipos expostos não quebrem assinaturas usadas por consumidores.
-- `console` em código de lib: remover ou substituir por mecanismo de logging configurável quando for debug; evitar deixar `console` em produção na lib.
-- Variáveis declaradas e não usadas (`no-unused-vars`): remover ou prefixar conforme convenção do projeto (ex.: `_unused`) quando for parâmetro obrigatório de interface.
+- `console` em código de lib: preferir remoção quando for apenas debug; quando for necessário logging, substituir por mecanismo configurável; evitar deixar `console` em produção na lib.
+- Variáveis declaradas e não usadas (`no-unused-vars`): remover quando possível; quando for parâmetro obrigatório de interface (não utilizável), usar prefixo `_` (ex.: `_unused`) conforme convenção do projeto.
 - Construtores vazios ou que apenas repassam `super`: remover quando a regra exigir, sem alterar a hierarquia de classes.
 
 ## Requirements *(mandatory)*
@@ -72,7 +72,7 @@ Como desenvolvedor que vai manter o código, quero que as correções sejam simp
 
 - **FR-001**: Todas as ocorrências reportadas pelo ESLint no escopo do ngx-smz-ui (erros e warnings) devem ser resolvidas de forma que o linter reporte zero problemas.
 - **FR-002**: Correções de estilo (indentação, ponto e vírgula, brace-style, arrow-body-style, etc.) devem seguir as regras configuradas do ESLint sem alterar a lógica do código.
-- **FR-003**: Uso de `any` e violações de tipo (@typescript-eslint/no-explicit-any, no-unsafe-assignment, no-unsafe-call, no-unsafe-member-access, no-unsafe-return) devem ser corrigidos com tipos adequados ou genéricos existentes, sem mudar comportamento nem assinaturas públicas da lib quando isso quebrar consumidores.
+- **FR-003**: Uso de `any` e violações de tipo (@typescript-eslint/no-explicit-any, no-unsafe-assignment, no-unsafe-call, no-unsafe-member-access, no-unsafe-return) devem ser corrigidos com tipos adequados ou genéricos existentes, sem mudar comportamento nem assinaturas públicas da lib quando isso quebrar consumidores. Preferir tipos já existentes na lib ou em Angular/TypeScript; criar tipo novo apenas quando estritamente necessário, com justificativa.
 - **FR-004**: Comparações devem usar estrita igualdade (`===`/`!==`) onde a regra eqeqeq exigir, exceto quando houver necessidade explícita de coerção documentada.
 - **FR-005**: Construtores inúteis (no-useless-constructor) devem ser removidos; exportações e hierarquia de classes devem ser preservadas.
 - **FR-006**: Retornos e parâmetros de funções em fronteira de módulo devem ter tipos explícitos quando a regra explicit-module-boundary-types exigir, sem alterar contratos públicos.
@@ -91,12 +91,13 @@ Como desenvolvedor que vai manter o código, quero que as correções sejam simp
 ### Measurable Outcomes
 
 - **SC-001**: Ao executar o linter no escopo do ngx-smz-ui, o número total de problemas (erros + warnings) reportados é zero.
-- **SC-002**: A suíte de testes do ngx-smz-ui mantém o mesmo resultado (todos passando) antes e depois das correções.
+- **SC-002**: O build da lib ngx-smz-ui conclui com sucesso antes e depois das correções. (A lib não possui suíte de testes automatizados; validação de comportamento é feita via build e execução do app **demos** — ver SC-003.)
 - **SC-003**: Nenhuma alteração quebra o build ou o uso da lib no projeto de exemplo **demos**, que depende do ngx-smz-ui (projetos overview e playground ficam fora do escopo desta validação).
-- **SC-004**: As alterações são revisáveis em tempo razoável (correções por categoria/arquivo, sem refators massivos desnecessários), indicando abordagem mantível e sem overengineering.
+- **SC-004**: As alterações são revisáveis em tempo razoável: correções por categoria de regra ou por arquivo, sem refators massivos desnecessários; cada batch ou fase deve ser revisável em uma passada de revisão, indicando abordagem mantível e sem overengineering.
 
 ## Assumptions
 
+- A lib ngx-smz-ui não possui suíte de testes automatizados; a validação de preservação de comportamento é feita via build da lib, build e execução do app **demos**, e revisão de código (conforme constituição do projeto).
 - O report de referência é o contido em `eslint-report.txt` (projeto ngx-smz-ui); o plano cobre todos os arquivos e regras ali listados.
 - A configuração do ESLint do projeto permanece a mesma; não se trata de relaxar regras para zerar o report, e sim de adequar o código.
 - Tipos e interfaces já existentes na lib ou no Angular/TypeScript podem ser reutilizados para substituir `any` onde fizer sentido; criação de tipos novos deve ser mínima e justificada.
