@@ -178,9 +178,9 @@ export function pad(str: string, len: number = 0, ch: string | number = ' '): st
   return str;
 }
 
-export function flatten(input: unknown[], index: number = 0): unknown[] {
+export function flatten<T>(input: unknown[], index: number = 0): T[] {
   if (index >= input.length) {
-    return input;
+    return input as T[];
   }
 
   if (isArray(input[index])) {
@@ -556,7 +556,7 @@ export class Wait {
 
   public debounce = (callback: () => void, time: number): void => {
     window.clearTimeout(this.debounceTimer);
-    this.debounceTimer = window.setTimeout(callback, time);
+    this.debounceTimer = window.setTimeout(callback, time) as unknown as ReturnType<typeof setTimeout>;
   };
 }
 

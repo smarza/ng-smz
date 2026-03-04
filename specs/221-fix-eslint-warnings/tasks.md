@@ -24,8 +24,8 @@
 
 **Purpose**: Establish baseline and verify tooling before any code changes
 
-- [ ] T001 Generate baseline lint report: run `npm run lint:smz-ui` from repo root and (optional) save output to `eslint-baseline.txt` at repo root for later comparison
-- [ ] T002 Verify pre-change state: run `npm run lint:smz-ui` and `npm run build:demos` from repo root and confirm both complete (establishes that demos builds before corrections)
+- [x] T001 Generate baseline lint report: run `npm run lint:smz-ui` from repo root and (optional) save output to `eslint-baseline.txt` at repo root for later comparison
+- [x] T002 Verify pre-change state: run `npm run lint:smz-ui` and `npm run build:demos` from repo root and confirm both complete (establishes that demos builds before corrections)
 
 ---
 
@@ -35,8 +35,8 @@
 
 **Checkpoint**: After this phase, run `npm run lint:smz-ui` to get new problem count; this count must only decrease in subsequent phases
 
-- [ ] T003 Apply ESLint auto-fix: run `npx eslint projects/ngx-smz-ui/src/**/*.ts --fix` from repo root; review diff across `projects/ngx-smz-ui/src` for unintended logic changes
-- [ ] T004 Run `npm run lint:smz-ui` from repo root and document the new problem count (periodic execution; baseline for remaining work)
+- [x] T003 Apply ESLint auto-fix: run `npx eslint projects/ngx-smz-ui/src/**/*.ts --fix` from repo root; review diff across `projects/ngx-smz-ui/src` for unintended logic changes
+- [x] T004 Run `npm run lint:smz-ui` from repo root and document the new problem count (periodic execution; baseline for remaining work)
 
 ---
 
@@ -48,10 +48,10 @@
 
 **Tip**: T005–T007 have broad scope; you may split by subdirectory (e.g. `lib/builders`, `lib/modules`, `lib/state`, `lib/common`) and run `npm run lint:smz-ui` after each batch.
 
-- [ ] T005 [US1] Fix all remaining **estilo** violations (indent, semi, brace-style, arrow-body-style, eqeqeq) in `projects/ngx-smz-ui/src`; run `npm run lint:smz-ui` after batch to verify count decreased
-- [ ] T006 [US1] Fix all remaining **tipagem** violations (@typescript-eslint/no-explicit-any, no-unsafe-*, explicit-module-boundary-types) in `projects/ngx-smz-ui/src`; preserve public API; run `npm run lint:smz-ui` after batch
-- [ ] T007 [US1] Fix all remaining **qualidade** violations (no-useless-constructor, no-shadow, no-unused-vars, no-console) in `projects/ngx-smz-ui/src`; run `npm run lint:smz-ui` after batch
-- [ ] T008 [US1] Run `npm run lint:smz-ui` from repo root and confirm zero errors and zero warnings (US1 checkpoint; SC-001)
+- [x] T005 [US1] Fix all remaining **estilo** violations (indent, semi, brace-style, arrow-body-style, eqeqeq) in `projects/ngx-smz-ui/src`; run `npm run lint:smz-ui` after batch to verify count decreased
+- [x] T006 [US1] Fix all remaining **tipagem** violations (@typescript-eslint/no-explicit-any, no-unsafe-*, explicit-module-boundary-types) in `projects/ngx-smz-ui/src`; preserve public API; run `npm run lint:smz-ui` after batch
+- [x] T007 [US1] Fix all remaining **qualidade** violations (no-useless-constructor, no-shadow, no-unused-vars, no-console) in `projects/ngx-smz-ui/src`; run `npm run lint:smz-ui` after batch
+- [x] T008 [US1] Run `npm run lint:smz-ui` from repo root and confirm zero errors and zero warnings (US1 checkpoint; SC-001)
 
 ---
 

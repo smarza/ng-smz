@@ -620,7 +620,7 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
     getValue: (form: UntypedFormGroup, input: SmzDropDownControl<any>, flattenResponse: boolean) => {
       // console.log('#####');
       // console.log('getValue', form, input, flattenResponse);
-      const value = form.get(input.propertyName).value;
+      const value: { id?: string, key?: string, data?: unknown }[] = form.get(input.propertyName).value;
       // console.log('value', value);
 
       if (isArray(value)) {
@@ -633,11 +633,11 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
           return mapResponseValue(input, value.map(x => x.key), flattenResponse);
         }
 
-        return mapResponseValue(input, value?.data, flattenResponse);
+        return mapResponseValue(input, value.map(x => x.data), flattenResponse);
       }
 
       // console.log('getValue SINGLE', value?.data);
-      return mapResponseValue(input, value?.data, flattenResponse);
+      return mapResponseValue(input, (value as { data?: unknown })?.data, flattenResponse);
     },
   },
 };
@@ -651,7 +651,7 @@ function mapResponseValue(input: SmzControlTypes, value: any, formFlattenRespons
 
   case 'IdOnly':
     if (isArray(value)) {
-      return { [input.propertyName]: value.map(x => x?.id ?? x) };
+      return { [input.propertyName]: value.map(x => (x as { id?: string })?.id ?? x) };
     }
     else {
       return { [input.propertyName]: value?.id ?? value };
@@ -660,8 +660,8 @@ function mapResponseValue(input: SmzControlTypes, value: any, formFlattenRespons
   case 'AppendIdSuffix':
     if (isArray(value)) {
       const suffix = 'Ids';
-      if (value.every(x => x.id != null)) {
-        return { [flatPropertyName(input.propertyName, suffix)]: value.map(x => x.id) };
+      if (value.every(x => (x as { id?: string })?.id != null)) {
+        return { [flatPropertyName(input.propertyName, suffix)]: value.map(x => (x as { id?: string })?.id ?? x) };
       }
 
       return { [flatPropertyName(input.propertyName, suffix)]: value };
