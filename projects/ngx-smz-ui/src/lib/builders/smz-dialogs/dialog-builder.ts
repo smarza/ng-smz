@@ -250,7 +250,8 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     return new SmzDialogFormBuilder(this, formFeatureItem);
   }
 
-  public component(component: ComponentDataBase | Record<string, unknown>): SmzDialogComponentBuilder<TResponse> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public component(component: ComponentDataBase | any): SmzDialogComponentBuilder<TResponse> {
     const compFeature: SmzDialogFeature = {
       type: 'component',
       data: { component: component as unknown as import('@angular/core').Type<unknown>, inputs: [], outputs: [] },

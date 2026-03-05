@@ -563,7 +563,8 @@ export class SmzColumnCollectionBuilder<TData> extends SmzBuilderUtilities<SmzCo
     return new SmzCurrencyColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
-  public dataTransform(field: string, header: string, callback: (data: unknown, row: unknown, index: number) => string, width: string = 'auto'): SmzDataTransformColumnBuilder<TData> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public dataTransform(field: string, header: string, callback: (data: any, row: TData, index: number) => string, width: string = 'auto'): SmzDataTransformColumnBuilder<TData> {
     return new SmzDataTransformColumnBuilder<TData>(this.tableRefBuilder, this, field, header, callback, width);
   }
 

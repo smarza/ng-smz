@@ -55,7 +55,7 @@ export class SmzCardsTextBuilder<TData, TBuilder, TViewData> extends SmzCardsBas
     return this;
   }
 
-  public transform(callback: (data: TData, row: unknown) => string, keyParamUnused: string = uuidv4()): SmzCardsTextBuilder<TData, TBuilder, TViewData> {
+  public transform(callback: (data: unknown, row: unknown) => string, keyParamUnused: string = uuidv4()): SmzCardsTextBuilder<TData, TBuilder, TViewData> {
     void keyParamUnused;
     if (this.iconConfigurations.length > 0) {
       throw Error('You can\'t call transform while using addIconConfiguration.');
@@ -195,7 +195,8 @@ export class SmzCardsImageBuilder<TData, TBuilder, TViewData> extends SmzCardsBa
     return this;
   }
 
-  public transform(callback: (item: TData, content: SmzCardsImageContent<TData>) => SmzCardsImageContent<TData>): SmzCardsImageBuilder<TData, TBuilder, TViewData> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public transform(callback: (item: any, content: SmzCardsImageContent<TData>) => SmzCardsImageContent<TData>): SmzCardsImageBuilder<TData, TBuilder, TViewData> {
     this.cardContent.transform.callback = callback;
     return this;
   }
