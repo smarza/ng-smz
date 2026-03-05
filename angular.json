@@ -342,6 +342,11 @@
               {
                 "glob": "**/*",
                 "input": "projects/demos/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "dist/ngx-smz-ui/resources",
+                "output": "/"
               }
             ],
             "styles": [

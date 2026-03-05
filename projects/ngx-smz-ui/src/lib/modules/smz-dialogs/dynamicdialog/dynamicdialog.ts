@@ -47,7 +47,7 @@ const hideAnimation = animation([
       @if (config.showHeader === false ? false: true) {
         <div class="p-dialog-header" [ngStyle]="config.headerStyle">
           <div class="p-dialog-title w-full" [innerHTML]="config.header | safeHtml"></div>
-          <div class="p-dialog-header-icons" [ngClass]="{ 'disable-a': dialogConfig.data._context.isGlobalDisabled }">
+          <div class="p-dialog-header-icons flex gap-3" [ngClass]="{ 'disable-a': dialogConfig.data._context.isGlobalDisabled }">
             @for (topbarButton of dialogConfig.data.topbarButtons; track topbarButton) {
               @if (topbarButton.visible) {
                 <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" (click)="topbarButton.onClick()" [pTooltip]="topbarButton.tooltip">
@@ -282,6 +282,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
   public restore(): void {
     this.minimized = false;
     this.onMinimize.emit({ minimized: this.minimized });
+    this.cd.detectChanges();
   }
 
   public minimize(): void {
