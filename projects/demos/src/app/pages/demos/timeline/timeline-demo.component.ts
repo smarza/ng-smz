@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
-import { NgxSmzTimelineModule, SmzTimelineState } from '@ngx-smz/core';
+import { SmzTimelineComponent, SmzTimelineState } from '@ngx-smz/core';
 import { TIMELINE_USE_CASES, TimelineUseCase } from './timeline-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { DemosTocService } from '../../../layout/demos-toc.service';
@@ -12,7 +12,7 @@ interface CachedTimelineUseCase {
 @Component({
   selector: 'app-timeline-demo',
   standalone: true,
-  imports: [NgxSmzTimelineModule, DemoCodeBlockComponent],
+  imports: [SmzTimelineComponent, DemoCodeBlockComponent],
   templateUrl: './timeline-demo.component.html',
   styleUrl: './timeline-demo.component.scss',
 })

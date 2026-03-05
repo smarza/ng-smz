@@ -33,8 +33,12 @@ export function mergeDeep(target: Record<string, unknown>, ...sources: Record<st
 }
 
 export function mergeClone(target: unknown, ...sources: unknown[]): Record<string, unknown> {
-  const parsedTarget = JSON.parse(JSON.stringify(target)) as Record<string, unknown>;
-  const parsedSources = sources.map((s: unknown) => JSON.parse(JSON.stringify(s)) as Record<string, unknown>);
+  const safeTarget = target != null ? target : {};
+  const parsedTarget = JSON.parse(JSON.stringify(safeTarget)) as Record<string, unknown>;
+  const parsedSources = sources.map((source: unknown) => {
+    const safeSource = source != null ? source : {};
+    return JSON.parse(JSON.stringify(safeSource)) as Record<string, unknown>;
+  });
   return mergeDeep(parsedTarget, ...parsedSources);
 }
 

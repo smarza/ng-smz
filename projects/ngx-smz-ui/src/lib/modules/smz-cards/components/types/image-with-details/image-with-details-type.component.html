@@ -10,7 +10,7 @@
           [maximize]="image.maximize"
           [openMaximized]="image.openMaximized"
           [placeholder]="'assets/images/placeholder.jpeg'"
-          [title]="image.title.isVisible ? image.title.getText(data) : null"
+          [title]="image.title.isVisible ? image.title.getText(data) : ''"
           [useServerPath]="image.useServerPath"
           [ngClass]="image.gridStyleClass"
           >
