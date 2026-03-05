@@ -94,7 +94,7 @@ function buildInfoTimeline(): SmzTimelineState<TimelineEvent> {
           .setStyles('bg-indigo-200 text-surface-50')
           .template
         .addInfo(nameof<TimelineEvent>('description'), 'Notes', 'bg-indigo-500')
-          .transform((description: string) => description?.substring(0, 40) + '...')
+          .transform((data: TimelineEvent, _row: unknown) => (data.description as string)?.substring(0, 40) + '...')
           .template
         .template
       .cards

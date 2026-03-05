@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzCalendarControl } from '../../models/control-types';
 
@@ -9,7 +10,7 @@ import { SmzCalendarControl } from '../../models/control-types';
 })
 export class CalendarComponent implements OnInit {
     @Input() public input: SmzCalendarControl;
-    @Input() public control: unknown;
+    @Input() public control: FormControl;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
 
     public ngOnInit(): void {

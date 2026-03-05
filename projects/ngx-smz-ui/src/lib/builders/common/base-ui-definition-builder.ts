@@ -1,5 +1,6 @@
 import { getSmzTemplate } from '../smz-forms/form-group-builder';
 import { InputConversionOptions } from '../smz-dialogs/dialog-input-conversion';
+import { SmzTemplate } from '../../common/models/templates';
 import { SmzControlTypes } from '../../modules/smz-forms/models/control-types';
 
 export class SmzBaseUiDefinitionBuilder<T> {
@@ -72,7 +73,7 @@ export class SmzBaseUiDefinitionBuilder<T> {
     colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): T {
 
     const template = getSmzTemplate(breakpoint, colType);
-    this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({propertyName: field, template });
+    this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({ propertyName: field, template: template as SmzTemplate });
 
     return this.that;
   }

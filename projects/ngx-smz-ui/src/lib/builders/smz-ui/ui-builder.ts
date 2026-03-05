@@ -279,7 +279,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
   }
 
   public setRbkUtilsConfigManually(config: Partial<NgxRbkUtilsConfig>): SmzUiBuilder {
-    this._state.rbkUtils = mergeClone(this._state.rbkUtils, config);
+    this._state.rbkUtils = mergeClone(this._state.rbkUtils, config) as unknown as NgxRbkUtilsConfig;
     return this.that;
   }
 

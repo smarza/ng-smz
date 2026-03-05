@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation, Input } from '@angular/core';
-import { AbstractControl } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzMaskControl } from '../../models/control-types';
 
@@ -11,6 +11,6 @@ import { SmzMaskControl } from '../../models/control-types';
 })
 export class InputMaskComponent {
   @Input() public input: SmzMaskControl;
-  @Input() public control: AbstractControl;
+  @Input() public control: FormControl;
   @Input() public behaviors: SmzFormsBehaviorsConfig;
 }

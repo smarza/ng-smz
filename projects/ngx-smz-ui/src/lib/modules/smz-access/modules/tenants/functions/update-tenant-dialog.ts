@@ -30,7 +30,7 @@ export function showUpdateTenantDialog(tenant: TenantDetails): void {
           .validators().required().input
           .group
         .form
-      .applyData(tenant)
+      .applyData(tenant as unknown as Record<string, unknown>)
       .dialog
     .buttons()
       .confirm()

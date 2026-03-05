@@ -127,11 +127,11 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
     }
 
     this.treeNodesRef?.forEach(node => {
-      applyToNodeAndChildren(node);
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     });
 
     this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
-      applyToNodeAndChildren(node);
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     }));
 
     return this.that;
@@ -154,11 +154,11 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
     }
 
     this.treeNodesRef?.forEach(node => {
-      applyToNodeAndChildren(node);
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     });
 
     this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
-      applyToNodeAndChildren(node);
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     }));
 
     return this.that;

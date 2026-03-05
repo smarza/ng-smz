@@ -82,7 +82,8 @@ export class SmzCellTableBuilder extends SmzDocumentBaseCellBuilder<SmzCellTable
   public setSource(selector?: (state: unknown) => unknown, items$?: Observable<unknown[]>, items?: unknown[]): SmzCellTableBuilder {
     if (selector !== null && selector !== undefined) {
       const store = GlobalInjector.instance.get(Store);
-      this.cellData.content.items$ = store.select(selector);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- model items$ is Observable<any[]>
+      this.cellData.content.items$ = store.select(selector) as Observable<any[]>;
     }
     else if (items$ !== null && items$ !== undefined) {
       this.cellData.content.items$ = items$;

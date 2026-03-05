@@ -61,8 +61,8 @@ export class SmzCardsSourceBuilder<TItem> {
       const store = GlobalInjector.instance.get(Store) as Store;
       const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors as { hasGroupOfClaimAccess: (claims: string[]) => unknown };
 
-      const isAllow = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.allowed)) as boolean;
-      const isBlocked = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.restricted)) as boolean;
+      const isAllow = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.allowed as string[]) as never) as boolean;
+      const isBlocked = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.restricted as string[]) as never) as boolean;
 
       if (!isBlocked && isAllow) {
 

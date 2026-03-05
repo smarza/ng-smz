@@ -1,7 +1,7 @@
 /* eslint-disable no-underscore-dangle -- SmzFileControl interface uses _clearMethod, _setFile, _cdf, _file, etc. */
 import { Component, Output, EventEmitter, Input, ChangeDetectorRef, OnInit } from '@angular/core';
 import { SmzFileControl } from '../../models/control-types';
-import { UntypedFormGroup } from '@angular/forms';
+import { FormControl, UntypedFormGroup } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { Message } from '../../../../modules/smz-toast/toast';
 import { Store } from '@ngxs/store';
@@ -19,7 +19,7 @@ import { generateGUID } from '../../../../common/utils/guid-generator';
 export class FileUploadComponent implements OnInit {
     @Input() public input: SmzFileControl;
     @Input() public form: UntypedFormGroup;
-    @Input() public control: unknown;
+    @Input() public control: FormControl;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
     @Output() public selectChange: EventEmitter<File[]> = new EventEmitter<File[]>();
     public errors: Message[] = [];
@@ -59,8 +59,8 @@ export class FileUploadComponent implements OnInit {
       this.store.dispatch(new ToastActions.Warning('Upload desabilitado'));
     }
 
-    public onInputFiles(event: Event & { srcElement?: HTMLInputElement }): void {
-      const fileList = event.srcElement?.files;
+    public onInputFiles(event: Event): void {
+      const fileList = (event.target as HTMLInputElement)?.files;
       const files: File[] = fileList ? Array.from(fileList) : [];
       this.onFilesDropped(files, true, true, this.cdf);
     }

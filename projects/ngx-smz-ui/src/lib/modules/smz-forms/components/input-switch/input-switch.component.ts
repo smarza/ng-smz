@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AbstractControl } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzSwitchControl } from '../../models/control-types';
 
@@ -11,6 +11,6 @@ import { SmzSwitchControl } from '../../models/control-types';
 })
 export class InputSwitchComponent {
   @Input() public input: SmzSwitchControl;
-  @Input() public control: AbstractControl;
+  @Input() public control: FormControl;
   @Input() public behaviors: SmzFormsBehaviorsConfig;
 }

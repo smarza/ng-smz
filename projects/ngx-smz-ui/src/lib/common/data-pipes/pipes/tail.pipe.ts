@@ -11,6 +11,6 @@ export class SmzTailPipe implements PipeTransform {
   public transform(input: unknown[], num?: number): unknown[];
 
   public transform(input: unknown, num: number = 0): unknown {
-    return getLastElements(input, num);
+    return getLastElements(input as unknown[], num);
   }
 }

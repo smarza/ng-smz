@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AbstractControl } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzTagAreaControl } from '../../models/control-types';
 
@@ -10,6 +10,6 @@ import { SmzTagAreaControl } from '../../models/control-types';
 })
 export class InputTagAreaComponent {
   @Input() public input: SmzTagAreaControl;
-  @Input() public control: AbstractControl;
+  @Input() public control: FormControl;
   @Input() public behaviors: SmzFormsBehaviorsConfig;
 }

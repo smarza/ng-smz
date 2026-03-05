@@ -180,7 +180,7 @@ export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBui
   public component(component: unknown): SmzCellComponentBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
     this.rowData.cells.push(cell);
-    const injectable: SmzInjectableComponent = { component, inputs: [], outputs: [], styleClass: 'w-full h-full' };
+    const injectable: SmzInjectableComponent = { component: component as import('@angular/core').Type<unknown>, inputs: [], outputs: [], styleClass: 'w-full h-full' };
     const item: SmzDocumentComponent = { type: SmzDocumentFeatureDefinitions.COMPONENT, content: { component: injectable }, flexWidth: 'col' };
     cell.data = item;
     return new SmzCellComponentBuilder(this, cell, item, this.documentBuilderRef);

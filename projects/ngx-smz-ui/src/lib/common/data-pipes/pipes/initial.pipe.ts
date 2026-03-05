@@ -11,6 +11,6 @@ export class SmzInitialPipe implements PipeTransform {
   public transform(input: unknown): unknown;
 
   public transform(input: unknown, num: number = 0): unknown[] {
-    return getFirstElements(input, num) as unknown[];
+    return getFirstElements(input as unknown[], num) as unknown[];
   }
 }

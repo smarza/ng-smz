@@ -14,7 +14,7 @@ export class GroupByPipe implements PipeTransform {
     const arr: Record<string, unknown[]> = {};
 
     for (const value of input as unknown[]) {
-      const field = getProperty(value, prop) as string;
+      const field = getProperty(value as Record<string, unknown>, prop) as string;
 
       if (isUndefined(arr[field])) {
         arr[field] = [];

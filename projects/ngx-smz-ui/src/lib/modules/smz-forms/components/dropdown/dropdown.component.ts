@@ -1,7 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { SmzDialogsVisibilityService } from '../../../smz-dialogs/services/smz-dialogs-visibility.service';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
-import { SmzDropDownControl } from '../../models/control-types';
+import { SmzCheckBoxControl, SmzDropDownControl } from '../../models/control-types';
 import { SmzFormsDropdownService } from '../../services/smz-forms-dropdown.service';
 import { SmzFormsVisibilityService } from '../../services/smz-forms-visibility.service';
 import { SelectChangeEvent } from 'primeng/select';
@@ -14,14 +15,14 @@ import { SelectChangeEvent } from 'primeng/select';
 export class DropdownComponent implements OnInit {
     @Input() public input: SmzDropDownControl<unknown>;
     @Input() public formId: string;
-    @Input() public control: unknown;
+    @Input() public control: FormControl;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
     constructor(public dropdownService: SmzFormsDropdownService, public formsVisibility: SmzFormsVisibilityService, public dialogVisibility: SmzDialogsVisibilityService) {
     }
 
     public ngOnInit(): void {
       this.dropdownService.registryDependsOnData(this.input, this.formId);
-      this.formsVisibility.registryDependsOnData(this.input, this.formId);
+      this.formsVisibility.registryDependsOnData(this.input as SmzCheckBoxControl, this.formId);
 
       if (this.input.defaultValue !== null && this.input.defaultValue !== undefined) {
         const option = this.input.options.find(x => x.id === this.input.defaultValue);
@@ -36,8 +37,8 @@ export class DropdownComponent implements OnInit {
 
     public emitChange(input: SmzDropDownControl<unknown>, formId: string, event: SelectChangeEvent): void {
       this.dropdownService.setValue(input, formId, event);
-      this.dialogVisibility.setValue(input, formId, event);
-      this.formsVisibility.setValue(input, formId, event);
+      this.dialogVisibility.setValue(input as SmzCheckBoxControl, formId, event);
+      this.formsVisibility.setValue(input as SmzCheckBoxControl, formId, event);
     }
 
 }

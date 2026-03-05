@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzCurrencyControl } from '../../models/control-types';
 
@@ -9,7 +10,7 @@ import { SmzCurrencyControl } from '../../models/control-types';
 })
 export class InputCurrencyComponent {
     @Input() public input: SmzCurrencyControl;
-    @Input() public control: unknown;
+    @Input() public control: FormControl;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
 
 }

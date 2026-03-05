@@ -30,7 +30,7 @@ export class LinearChartBuilder<TData> extends BaseChartBuilder<LinearChartBuild
 
   public setupDataset(datasetId: string): LinearDatasetBuilder<LinearChartBuilder<TData>, TData> {
 
-    const dataset = this.chartInstance.data.datasets.find((x: { id?: string }) => x['id'] === datasetId);
+    const dataset = this.chartInstance.data.datasets.find((x) => (x as { id?: string })['id'] === datasetId);
 
     if ((dataset === null || dataset === undefined) && this.chartInstance.data.datasets.length > 0) {
       throw new Error(`Unknown dataset: ${datasetId}`);

@@ -61,9 +61,9 @@
 
 **Independent Test**: Run `npm run build-prod-smz-ui` and `npm run lint:smz-ui` from repo root; build must complete with zero errors and lint must report zero problems.
 
-- [ ] T009 Run build and document errors: run `npm run build-prod-smz-ui` from repo root; capture and document current build errors (baseline for fixes)
-- [ ] T010 Fix build errors in `projects/ngx-smz-ui/src` in batches (e.g. by category: imports, types, modules); after each batch run `npm run build-prod-smz-ui` and `npm run lint:smz-ui` to verify progress and avoid regressions (FR-005)
-- [ ] T011 Run lint and confirm zero: run `npm run lint:smz-ui` from repo root and confirm zero errors and zero warnings (checkpoint for this phase)
+- [x] T009 Run build and document errors: run `npm run build-prod-smz-ui` from repo root; capture and document current build errors (baseline for fixes)
+- [x] T010 Fix build errors in `projects/ngx-smz-ui/src` in batches (e.g. by category: imports, types, modules); after each batch run `npm run build-prod-smz-ui` and `npm run lint:smz-ui` to verify progress and avoid regressions (FR-005)
+- [x] T011 Run lint and confirm zero: run `npm run lint:smz-ui` from repo root and confirm zero errors and zero warnings (checkpoint for this phase)
 
 ---
 
@@ -73,8 +73,8 @@
 
 **Independent Test**: Build ngx-smz-ui and demos; run demos app and verify key flows.
 
-- [ ] T012 [US2] Build ngx-smz-ui: run `npm run build-prod-smz-ui` from repo root; fix any build failures introduced by lint corrections
-- [ ] T013 [US2] Build demos app: run `npm run build:demos` from repo root; fix any failures attributable to lib changes
+- [x] T012 [US2] Build ngx-smz-ui: run `npm run build-prod-smz-ui` from repo root; fix any build failures introduced by lint corrections
+- [x] T013 [US2] Build demos app: run `npm run build:demos` from repo root; fix any failures attributable to lib changes
 - [ ] T014 [US2] Smoke-test demos: run `npm run start:demos` (e.g. http://localhost:4105); confirmar que a aplicação carrega (home) e pelo menos um fluxo principal funciona (ex.: navegação a um módulo ou tela de lista) — validação manual conforme constituição
 
 ---
@@ -85,7 +85,7 @@
 
 **Independent Test**: Code review of changed files: minimal types, no logic changes beyond what rules require.
 
-- [ ] T015 [US3] Review all changed files in `projects/ngx-smz-ui/src` for overengineering; ensure types are minimal (prefer existing types), no logic or structure changes beyond rule requirements (per FR-003, spec US3)
+- [x] T015 [US3] Review all changed files in `projects/ngx-smz-ui/src` for overengineering; ensure types are minimal (prefer existing types), no logic or structure changes beyond rule requirements (per FR-003, spec US3)
 
 ---
 
@@ -93,7 +93,7 @@
 
 **Purpose**: Final validation and cleanup
 
-- [ ] T016 Run full quickstart validation: `npm run lint:smz-ui` from repo root (expect 0 problems), `npm run build:demos` (expect success); document result
+- [x] T016 Run full quickstart validation: `npm run lint:smz-ui` from repo root (expect 0 problems), `npm run build:demos` (expect success); document result
 - [ ] T017 [P] Optional: Remove or archive `eslint-baseline.txt` at repo root if created in T001
 
 ---

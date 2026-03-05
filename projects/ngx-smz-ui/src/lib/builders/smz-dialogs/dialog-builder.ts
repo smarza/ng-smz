@@ -233,7 +233,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     if (form === null || form === undefined) {
       const formBuilder = new SmzFormBuilder(this);
       /* eslint-disable-next-line no-underscore-dangle -- SmzFormBuilder exposes _state */
-      formFeature.data = (formBuilder as { _state: SmzForm<TResponse> })._state;
+      formFeature.data = (formBuilder as unknown as { _state: SmzForm<TResponse> })._state;
       return formBuilder;
     }
     return new SmzFormBuilder(this, form);
@@ -253,7 +253,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
   public component(component: ComponentDataBase | Record<string, unknown>): SmzDialogComponentBuilder<TResponse> {
     const compFeature: SmzDialogFeature = {
       type: 'component',
-      data: { component, inputs: [], outputs: [] },
+      data: { component: component as unknown as import('@angular/core').Type<unknown>, inputs: [], outputs: [] },
     };
     this.dialogState.features.push(compFeature);
     return new SmzDialogComponentBuilder(this, compFeature);
@@ -301,7 +301,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     const tableData: { items$: Observable<unknown>; state: SmzTableState } = { items$, state };
     const tableFeature: SmzDialogFeature = {
       type: 'table',
-      data: tableData,
+      data: tableData as unknown as SmzDialogFeature['data'],
     };
     this.dialogState.features.push(tableFeature);
     return this;
@@ -310,7 +310,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
   public tableFeature(items$: Observable<unknown>): SmzDialogTableBuilder<TResponse> {
     const tableFeatureItem: SmzDialogFeature = {
       type: 'table',
-      data: { items$, state: null } as { items$: Observable<unknown>; state: SmzTableState | null },
+      data: { items$, state: null } as unknown as SmzDialogFeature['data'],
     };
 
     this.dialogState.features.push(tableFeatureItem);
@@ -322,7 +322,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     const docData: { state: SmzDocumentState } = { state };
     const docFeature: SmzDialogFeature = {
       type: 'document',
-      data: docData,
+      data: docData as unknown as SmzDialogFeature['data'],
     };
     this.dialogState.features.push(docFeature);
     return this;
@@ -383,7 +383,7 @@ export class SmzDialogFormBuilder<TResponse> {
   public form(): SmzFormBuilder<TResponse> {
     const formBuilder = new SmzFormBuilder(this.dialogBuilderRef);
     /* eslint-disable-next-line no-underscore-dangle -- SmzFormBuilder exposes _state */
-    this.feature.data = (formBuilder as { _state: SmzForm<TResponse> })._state;
+    this.feature.data = (formBuilder as unknown as { _state: SmzForm<TResponse> })._state;
     return formBuilder;
   }
 

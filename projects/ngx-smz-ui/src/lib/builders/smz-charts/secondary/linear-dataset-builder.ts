@@ -23,7 +23,7 @@ export class LinearDatasetBuilder<TFactory extends BaseChartBuilder<TFactory, TD
     const typeStr = DATASET_TYPE_MAP[type] ?? 'bar';
     for (const d of this.datasets) {
       if (d !== null && d !== undefined) {
-        (d as ChartDataset & { type?: string }).type = typeStr;
+        (d as ChartDataset & { type?: string }).type = typeStr as ChartDataset['type'];
       }
     }
     return this;

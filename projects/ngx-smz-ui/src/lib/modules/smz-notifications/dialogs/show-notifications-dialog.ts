@@ -17,7 +17,8 @@ export function showNotificationsDialog(): void {
     .openMaximized()
     .setMinHeight(80)
     .setContainerStyles('px-0 pt-2')
-    .component(NotificationsListComponent)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- builder accepts ComponentDataBase | Record; component class is Type
+    .component(NotificationsListComponent as any)
       .dialog
     .build()
   );

@@ -33,12 +33,12 @@ export class InputListInlineCrudComponent implements OnInit {
       validatorsPreset: { isRequired: true },
       advancedSettings: { validators: [MustBeUnique(this.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] },
       template: { large: { row: 'col-12' } },
-      defaultValue: this.defaultValue,
+      defaultValue: this.defaultValue as string | undefined,
     };
 
     const input = this.input.crud?.inputData != null ? {
       ...this.input.crud?.inputData,
-      defaultValue: this.defaultValue,
+      defaultValue: this.defaultValue as string | undefined,
       validatorsPreset: { isRequired: true },
       advancedSettings: this.input.crud.validateForUniqueValues ?
         { validators: [MustBeUnique(this.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] } :

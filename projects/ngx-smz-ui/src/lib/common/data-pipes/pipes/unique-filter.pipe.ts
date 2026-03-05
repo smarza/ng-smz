@@ -37,7 +37,7 @@ export class UniqueFilterPipe implements PipeTransform {
       // console.log(1);
       // retorna a lista contendo apenas a propriedade solicitada
 
-      const uniques = uniqBy(items.filter(i => Reflect.get(i, reMap) != null), args);
+      const uniques = uniqBy(items.filter(i => Reflect.get(i as object, reMap) != null), args);
       // console.log('uniques', uniques);
       const results = uniques.map(u => (Reflect.get(u, reMap)));
       // console.log('results', results);
@@ -49,7 +49,7 @@ export class UniqueFilterPipe implements PipeTransform {
     else if (reMap != null && isManyToMany) {
       // retorna a lista contendo apenas a propriedade solicitada
 
-      const mapped = items.map(u => (Reflect.get(u, reMap)));
+      const mapped = items.map(u => (Reflect.get(u as object, reMap)));
       // console.log('mapped', mapped);
       const flat = flatten(mapped);
 

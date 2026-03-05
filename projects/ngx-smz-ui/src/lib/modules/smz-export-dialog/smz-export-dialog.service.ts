@@ -106,7 +106,7 @@ export class SmzExportDialogService {
         .setSource(null, of(items))
         .for(data.columns,
           (x, item) =>
-            x.addColumn(item.field.replace(/\.+/g, ''), item.header)
+            x.addColumn((item as { field: string; header: string }).field.replace(/\.+/g, ''), (item as { field: string; header: string }).header)
               .table
         )
         .row

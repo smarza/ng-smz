@@ -54,7 +54,8 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
   }
 
   @HostListener('click', ['$event'])
-  public onClick(): void {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- HostListener passes event; signature required
+  public onClick(_event: Event): void {
 
     if (!this.maximize) {return ;}
 

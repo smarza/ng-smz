@@ -215,7 +215,7 @@ export class SmzTableContextPipe implements PipeTransform {
       hideableColumns: cloneDeep(hideableColumns),
       visibleColumns: cloneDeep(visibleColumns),
       frozenColumns: frozenColumns?.length === 0 ? null : cloneDeep(frozenColumns),
-      state: mergeDeep(state, inputState)
+      state: mergeDeep(state as unknown as Record<string, unknown>, inputState as unknown as Record<string, unknown>) as unknown as SmzTableState
     };
 
     context.state.frozen.isEnabled = frozenColumns?.length > 0;

@@ -136,7 +136,7 @@ export class LinearDateDataBuilder<TFactory extends BaseChartBuilder<TFactory, T
     if (cfg) {
       cfg.data = chartData;
     }
-    this.builderRef.chartInstance.data = chartData;
+    this.builderRef.chartInstance.data = chartData as unknown as typeof this.builderRef.chartInstance.data;
   }
 
   public get chart(): TFactory {

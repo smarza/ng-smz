@@ -12,7 +12,7 @@ export class SmzUiLayoutsBuilder extends SmzBuilderUtilities<SmzUiLayoutsBuilder
     super();
 
     if (config != null) {
-      this._builder._state.layouts = mergeClone(defaultSmzLayoutsConfig, config);
+      this._builder._state.layouts = mergeClone(defaultSmzLayoutsConfig, config) as unknown as SmzLayoutsConfig;
     }
   }
 

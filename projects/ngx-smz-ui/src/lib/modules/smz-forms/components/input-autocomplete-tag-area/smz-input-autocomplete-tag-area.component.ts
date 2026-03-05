@@ -15,8 +15,8 @@ import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomple
       <label class="smz__input_name" [innerHTML]="input.name"></label>
     }
     <div class="input_inner__wrapper" [id]="input.propertyName">
-      <textarea #inputArea id="inputArea" pInputTextarea smzSmartAutocompleteTag [formControl]="control" [options]="input.config.options" [rows]="input.textAreaRows" (tagTyped)="onTag($event)" class="col-12"></textarea>
-      <smz-validation-messages [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>
+      <textarea #inputArea id="inputArea" pInputTextarea smzSmartAutocompleteTag [formControl]="$any(control)" [options]="input.config.options" [rows]="input.textAreaRows" (tagTyped)="onTag($event)" class="col-12"></textarea>
+      <smz-validation-messages [input]="input" [control]="$any(control)" [behaviors]="behaviors"></smz-validation-messages>
     </div>
 
     <p-popover #overlay appendTo="body" [style]="{width: '450px'}" (onHide)="onHideOverlay()" styleClass="tag-overlay">
@@ -142,6 +142,7 @@ export class SmzInputAutocompleteTagArea implements OnDestroy {
           width: bouding.width,
           x: bouding.x,
           y: bouding.y,
+          toJSON: (): unknown => ({})
         }),
         parentNode: element.parentNode,
         contains: (): boolean => false
@@ -164,10 +165,9 @@ export class SmzInputAutocompleteTagArea implements OnDestroy {
     }
 
     public calc(inputElement: HTMLElement): { x: number; y: number } {
-      const {
-        selectionEnd
-      } = inputElement;
-      const { x, y } = this.getCursorXY(inputElement, selectionEnd);
+      const textArea = inputElement as HTMLTextAreaElement;
+      const selectionEnd = textArea.selectionEnd;
+      const { x, y } = this.getCursorXY(textArea, selectionEnd);
 
       // console.log('offsetLeft', offsetLeft);
       // console.log('offsetTop', offsetTop);

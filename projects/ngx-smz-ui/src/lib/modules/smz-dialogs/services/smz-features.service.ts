@@ -35,7 +35,9 @@ export class SmzFeaturesService {
               data._context.simpleResponse = {};
 
               for (const key of Object.keys(data._context.advancedResponse)) {
-                data._context.simpleResponse = { ...data._context.simpleResponse, ...data._context.advancedResponse[key] };
+                const simple = data._context.simpleResponse as Record<string, unknown>;
+                const advanced = data._context.advancedResponse[key] as Record<string, unknown>;
+                data._context.simpleResponse = { ...simple, ...advanced };
               }
 
               // data._context.simpleResponse = { ...data._context.simpleResponse, ...event.data };
@@ -99,7 +101,7 @@ export class SmzFeaturesService {
         break;
 
       case 'table': {
-        const tableData = feature.data as { items$: unknown; state: unknown };
+        const tableData = feature.data as unknown as { items$: unknown; state: unknown };
 
         data._context.injectables.push({
           component: TableContentComponent,
@@ -112,7 +114,7 @@ export class SmzFeaturesService {
       }
 
       case 'document': {
-        const documentData = feature.data as { state: unknown };
+        const documentData = feature.data as unknown as { state: unknown };
 
         data._context.injectables.push({
           component: DocumentContentComponent,

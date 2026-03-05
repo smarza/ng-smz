@@ -37,7 +37,7 @@ export class InjectComponentDirective implements AfterContentInit {
           .subscribe((event: unknown) => {
             if (this.appInjectComponent.type === 'component' && this.context.behaviors.includeComponentResponses) {
               this.includeObjectResponse(this.context.advancedResponse, this.appInjectComponent.component.name, output.output, event);
-              this.includeFlattedResponse(this.context.simpleResponse, output.output, event);
+              this.includeFlattedResponse(this.context.simpleResponse as Record<string, unknown>, output.output, event);
             }
 
             if (output.callback != null) {

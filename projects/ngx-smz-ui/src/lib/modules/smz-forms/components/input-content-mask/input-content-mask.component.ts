@@ -1,4 +1,5 @@
 import { Component, ViewEncapsulation, Input, ChangeDetectionStrategy } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzContentMaskControl } from '../../models/control-types';
 
@@ -11,7 +12,7 @@ import { SmzContentMaskControl } from '../../models/control-types';
 })
 export class InputContentMaskComponent {
     @Input() public input: SmzContentMaskControl;
-    @Input() public control: unknown;
+    @Input() public control: FormControl;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
 
 }

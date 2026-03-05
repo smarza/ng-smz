@@ -433,10 +433,10 @@ export function breakLinesForHtml(value: string): string {
   return value?.replace(/\n/g, '<br>');
 }
 
-export function removeElementFromArray(arr: Record<string, unknown>[], value: string, prop?: string): void {
+export function removeElementFromArray(arr: unknown[], value: string, prop?: string): void {
   const property = prop != null ? prop : 'id';
 
-  const index = arr.findIndex((i: Record<string, unknown>) => i[property] === value);
+  const index = arr.findIndex((i: unknown) => (i as Record<string, unknown>)[property] === value);
 
   if (index >= 0) {
     arr.splice(index, 1);

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { AbstractControl, UntypedFormGroup } from '@angular/forms';
+import { FormControl, UntypedFormGroup } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzNumberControl } from '../../models/control-types';
 
@@ -10,7 +10,7 @@ import { SmzNumberControl } from '../../models/control-types';
 })
 export class InputNumberComponent {
   @Input() public input: SmzNumberControl;
-  @Input() public control: AbstractControl;
+  @Input() public control: FormControl;
   @Input() public behaviors: SmzFormsBehaviorsConfig;
   @Input() public form: UntypedFormGroup;
 

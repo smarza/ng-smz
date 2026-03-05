@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { FormControl } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzCheckBoxGroupControl } from '../../models/control-types';
 
@@ -10,7 +11,7 @@ import { SmzCheckBoxGroupControl } from '../../models/control-types';
 })
 export class CheckBoxGroupComponent {
     @Input() public input: SmzCheckBoxGroupControl<unknown>;
-    @Input() public control: unknown;
+    @Input() public control: FormControl;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
 
 }

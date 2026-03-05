@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-console, no-underscore-dangle, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/explicit-member-accessibility, local-rules/no-unknown-member-access, max-len */
 import { ViewEncapsulation, Component, OnInit, AfterViewInit, OnDestroy, Input, Output, EventEmitter, OnChanges, SimpleChanges, ChangeDetectorRef, ChangeDetectionStrategy, signal, inject } from '@angular/core';
-import { UntypedFormBuilder, AbstractControlOptions } from '@angular/forms';
+import { FormControl, UntypedFormBuilder, AbstractControlOptions } from '@angular/forms';
 import { debounceTime, takeWhile } from 'rxjs/operators';
 import { InjectableDialogComponentInterface } from '../../../../common/modules/inject-content/models/injectable-dialog-component.interface';
 import { SmzControlType, SmzFileControl } from '../../models/control-types';
@@ -35,7 +35,9 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
     }
     return this.viewdata?.isValid && this.viewdata?.isCustomValidationValid;
   }
-  public getData<T>(): SmzFormsResponse<T> { return this.viewdata?.getData(); }
+  public getData<T extends Record<string, unknown>>(): SmzFormsResponse<T> { return this.viewdata?.getData<T>(); }
+
+  public getFormControl(propertyName: string): FormControl { return this.viewdata.form.controls[propertyName] as FormControl; }
     @Input() public config: SmzForm<any>;
     @Output() public statusChanges: EventEmitter<SmzFormsResponse<any>> = new EventEmitter<SmzFormsResponse<any>>();
     // Emite quando o valor inicial for diferente do atual

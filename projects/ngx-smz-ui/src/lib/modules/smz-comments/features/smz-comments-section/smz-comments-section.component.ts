@@ -49,7 +49,7 @@ export class SmzCommentsSectionComponent implements OnInit {
       title: 'Novo Comentário',
       features: [CommentsDialogs.getComment(this.state.focus)],
       callbacks: {
-        onConfirm: (data) => {
+        onConfirm: (data: { comment?: string }) => {
           const comment = data.comment;
 
           const creation: CreateComment = {

@@ -32,7 +32,7 @@ export class SmzFormViewdata {
   ) { }
 
   /** Retorna o objeto com os valores dos inputs; Esse objeto seguirá a nomemclatura do campo name de cada inputConfig */
-  public getData<T>(): SmzFormsResponse<T> {
+  public getData<T extends Record<string, unknown>>(): SmzFormsResponse<T> {
 
     if (this.config.isDebug) {
       console.log('--------------------------');
@@ -95,7 +95,7 @@ export class SmzFormViewdata {
                     console.log(`Splitting response by separator. Any inputs with name containing ${this.config.behaviors.nestedResponseKeySeparator} will be added as an object into the response data`, objectValue);
                   }
 
-                  response.data = deepMerge(response.data, objectValue);
+                  response.data = deepMerge(response.data, objectValue as T) as T;
 
                   applied = true;
                 }

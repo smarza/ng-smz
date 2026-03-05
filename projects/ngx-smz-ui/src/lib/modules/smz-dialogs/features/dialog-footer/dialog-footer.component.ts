@@ -8,6 +8,7 @@ import { SmzDialogsVisibilityService } from '../../services/smz-dialogs-visibili
 import { Actions, ofActionErrored, ofActionSuccessful, Store } from '@ngxs/store';
 import { Observable } from 'rxjs';
 import { catchError, take } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 import { FormGroupComponent } from '../../../smz-forms/features/form-group/form-group.component';
 import { SmzForm } from '../../../smz-forms/models/smz-forms';
 import { InjectComponentService } from '../../../../common/modules/inject-content/inject-component.service';
@@ -19,6 +20,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 interface DialogInjectableInstance {
   form?: unknown;
+  isValid?: boolean;
   blockUi?: () => void;
   unBlockUi?: () => void;
 }
@@ -234,7 +236,7 @@ export class DialogFooterComponent implements OnInit {
     }
 
     this.dialogConfig.data?._context?.injectables?.forEach((injectable) => {
-      const instance = injectable?.ref?.componentRef?.instance;
+      const instance = injectable?.ref?.componentRef?.instance as DialogInjectableInstance | undefined;
 
       if (instance?.form != null) {
         const formComponent = instance as FormGroupComponent;
@@ -262,7 +264,7 @@ export class DialogFooterComponent implements OnInit {
                     console.log('     >> dispatch catchError', err);
                   }
 
-                  const errors: string[] = CustomError.getErrorMessages((err as { error?: unknown }).error);
+                  const errors: string[] = CustomError.getErrorMessages((err as { error?: unknown }).error as Parameters<typeof CustomError.getErrorMessages>[0]);
 
                   if (GlobalInjector.config.debugMode) {
                     console.log('errors', err);
@@ -277,7 +279,7 @@ export class DialogFooterComponent implements OnInit {
                   this.cdf.markForCheck();
 
                   this.dialogConfig.data?._context?.injectables?.forEach((injectable) => {
-                    const instance = injectable?.ref?.componentRef?.instance;
+                    const instance = injectable?.ref?.componentRef?.instance as DialogInjectableInstance | undefined;
 
                     if (instance?.form != null) {
                       const formComponent = instance as FormGroupComponent;
@@ -288,7 +290,8 @@ export class DialogFooterComponent implements OnInit {
 
                   this.isAnyButtonExecutionInProgress = false;
 
-                  return err as unknown;
+                  // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- throwError rethrows err for downstream
+                  return throwError(() => err);
                 }))
                 .subscribe(() => {
 
@@ -368,7 +371,7 @@ export class DialogFooterComponent implements OnInit {
     this.cdf.markForCheck();
 
     this.actions$
-            .pipe(ofActionSuccessful(button?.blockUi?.successAction), takeUntilDestroyed(this.destroyRef), take(1))
+            .pipe(ofActionSuccessful(button?.blockUi?.successAction as Parameters<typeof ofActionSuccessful>[0]), takeUntilDestroyed(this.destroyRef), take(1))
             .subscribe(() => {
               if (this.dialogConfig.data?._context != null) {
                 this.dialogConfig.data._context.isGlobalDisabled = false;
@@ -382,7 +385,7 @@ export class DialogFooterComponent implements OnInit {
     if (button?.blockUi?.erroredAction != null) {
 
       this.actions$
-                .pipe(ofActionErrored(button.blockUi.erroredAction), takeUntilDestroyed(this.destroyRef), take(1))
+                .pipe(ofActionErrored(button.blockUi.erroredAction as Parameters<typeof ofActionErrored>[0]), takeUntilDestroyed(this.destroyRef), take(1))
                 .subscribe((err: unknown) => {
                   const errObj = err as { error?: unknown };
                   if (GlobalInjector.config.debugMode) {
@@ -390,7 +393,7 @@ export class DialogFooterComponent implements OnInit {
                   }
 
                   if (errObj.error != null) {
-                    const errors: string[] = CustomError.getErrorMessages(errObj.error);
+                    const errors: string[] = CustomError.getErrorMessages(errObj.error as Parameters<typeof CustomError.getErrorMessages>[0]);
 
                     if (GlobalInjector.config.debugMode) {
                       console.log('errors', err);
@@ -458,9 +461,9 @@ export class DialogFooterComponent implements OnInit {
 
         if (GlobalInjector.config.debugMode) console.log('           >> injectable isVisible', isVisible);
 
-        if (GlobalInjector.config.debugMode) console.log('           >> injectable componentRef isValid', injectable.ref?.componentRef?.instance?.isValid);
+        if (GlobalInjector.config.debugMode) console.log('           >> injectable componentRef isValid', (injectable.ref?.componentRef?.instance as DialogInjectableInstance | undefined)?.isValid);
 
-        if (isVisible && !injectable.ref?.componentRef?.instance?.isValid) {
+        if (isVisible && !(injectable.ref?.componentRef?.instance as DialogInjectableInstance | undefined)?.isValid) {
           isValid = false;
         }
       }
@@ -468,10 +471,10 @@ export class DialogFooterComponent implements OnInit {
 
         if (GlobalInjector.config.debugMode) {
           console.log('           >> instance', injectable.ref?.componentRef?.instance);
-          console.log('           >> injectable componentRef isValid', injectable.ref?.componentRef?.instance?.isValid);
+          console.log('           >> injectable componentRef isValid', (injectable.ref?.componentRef?.instance as DialogInjectableInstance | undefined)?.isValid);
         }
 
-        if (!injectable.ref?.componentRef?.instance?.isValid) {
+        if (!(injectable.ref?.componentRef?.instance as DialogInjectableInstance | undefined)?.isValid) {
           isValid = false;
         }
 
