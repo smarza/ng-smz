@@ -23,6 +23,7 @@ import { SmzCellComponentBuilder } from './content-cells/component';
 import { SmzInjectableComponent } from '../../common/modules/inject-content/models/injectable.model';
 import { SmzCellHiddenBreakBuilder } from './content-cells/hidden-break';
 import { generateGUID } from '../../common/utils/guid-generator';
+import { Type } from '@angular/core';
 
 export class SmzDocumentContentBuilder extends SmzBuilderUtilities<SmzDocumentContentBuilder> {
   protected override that = this;
@@ -180,7 +181,7 @@ export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBui
   public component(component: unknown): SmzCellComponentBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
     this.rowData.cells.push(cell);
-    const injectable: SmzInjectableComponent = { component: component as import('@angular/core').Type<unknown>, inputs: [], outputs: [], styleClass: 'w-full h-full' };
+    const injectable: SmzInjectableComponent = { component: component as unknown as Type<unknown>, inputs: [], outputs: [], styleClass: 'w-full h-full' };
     const item: SmzDocumentComponent = { type: SmzDocumentFeatureDefinitions.COMPONENT, content: { component: injectable }, flexWidth: 'col' };
     cell.data = item;
     return new SmzCellComponentBuilder(this, cell, item, this.documentBuilderRef);

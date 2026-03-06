@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, Signal, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { SmzAssistanceButtonPositions, SmzAssistancePositions } from '../../core/models/assistance';
+import { Assistance, SmzAssistanceButtonPositions, SmzAssistancePositions } from '../../core/models/assistance';
 import { SmzLoader, SmzLoaders } from '../../core/models/loaders';
 import { SmzContentTheme, SmzContentThemes } from '../../core/models/themes';
 import { LayoutUiActions } from '../../../../state/ui/layout/layout.actions';
@@ -22,7 +22,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class GlobalAssistanceComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
-  public assistance$ = inject(Store).select(LayoutUiSelectors.assistance);
+  public assistance: Signal<Assistance> = inject(Store).selectSignal(LayoutUiSelectors.assistance);
   public globalIsLoading: boolean;
   public timer: number | null;
   public contentThemes = SmzContentThemes;
@@ -32,18 +32,21 @@ export class GlobalAssistanceComponent implements OnInit {
   public toastPositions = SmzToastPositions;
   public assistancePositions = SmzAssistancePositions;
   public assistanceButtonPositions = SmzAssistanceButtonPositions;
+
   constructor(private store: Store, private cdr: ChangeDetectorRef) {
+    this.globalIsLoading = this.store.selectSnapshot(ApplicationSelectors.globalIsLoading);
 
     this.store
       .select(ApplicationSelectors.globalIsLoading)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((newValue) => {
         if (newValue !== this.globalIsLoading) {
-          this.globalIsLoading = newValue;
-          this.cdr.markForCheck();
+          setTimeout(() => {
+            this.globalIsLoading = newValue;
+            this.cdr.markForCheck();
+          }, 0);
         }
       });
-
   }
 
   public ngOnInit(): void {

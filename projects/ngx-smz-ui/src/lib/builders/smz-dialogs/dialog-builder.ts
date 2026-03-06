@@ -13,6 +13,7 @@ import { SmzPresetTypes } from '../../modules/smz-dialogs/models/smz-presets';
 import { SmzDialogOverlayPanelBuilder } from './dialog-overlay-panel-builder';
 import { SmzUiGuidesState } from '../../standalones/smz-ui-guides/models/smz-ui-guides-state';
 import { GlobalInjector } from '../../common/services/global-injector';
+import { Type } from '@angular/core';
 
 export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBuilder<TResponse>> {
   protected override that = this;
@@ -232,8 +233,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
 
     if (form === null || form === undefined) {
       const formBuilder = new SmzFormBuilder(this);
-      /* eslint-disable-next-line no-underscore-dangle -- SmzFormBuilder exposes _state */
-      formFeature.data = (formBuilder as unknown as { _state: SmzForm<TResponse> })._state;
+      formFeature.data = formBuilder.formState;
       return formBuilder;
     }
     return new SmzFormBuilder(this, form);
@@ -254,7 +254,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
   public component(component: ComponentDataBase | any): SmzDialogComponentBuilder<TResponse> {
     const compFeature: SmzDialogFeature = {
       type: 'component',
-      data: { component: component as unknown as import('@angular/core').Type<unknown>, inputs: [], outputs: [] },
+      data: { component: component as unknown as Type<unknown>, inputs: [], outputs: [] },
     };
     this.dialogState.features.push(compFeature);
     return new SmzDialogComponentBuilder(this, compFeature);
@@ -383,8 +383,7 @@ export class SmzDialogFormBuilder<TResponse> {
 
   public form(): SmzFormBuilder<TResponse> {
     const formBuilder = new SmzFormBuilder(this.dialogBuilderRef);
-    /* eslint-disable-next-line no-underscore-dangle -- SmzFormBuilder exposes _state */
-    this.feature.data = (formBuilder as unknown as { _state: SmzForm<TResponse> })._state;
+    this.feature.data = formBuilder.formState;
     return formBuilder;
   }
 

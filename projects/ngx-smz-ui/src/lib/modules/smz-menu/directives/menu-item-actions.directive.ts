@@ -17,7 +17,6 @@ export class SmzMenuItemActionsDirective {
 
     @HostListener('click', ['$event'])
     public onClick(event: any): void {
-      console.log('smzMenuItemAction clicked', this.item);
       if (this.item.disabled) {return ;}
 
       if (this.item.confirmable?.isCritical) {

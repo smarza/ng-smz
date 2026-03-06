@@ -9,7 +9,7 @@ export class SmzHeaderActionsBuilder<TColumn extends SmzBaseColumnBuilder<TColum
     super();
   }
 
-  public add(icon: string, callback: (item: unknown) => void): SmzContentActionIconBuilder<TColumn, TData> {
+  public add(icon: string, callback: (item: TData) => void): SmzContentActionIconBuilder<TColumn, TData> {
     this.parentRef.columnRef.showHeaderActions = true;
     return new SmzContentActionIconBuilder<TColumn, TData>(this.tableRef, this.parentRef.columnRef, this, icon, callback);
   }
@@ -27,7 +27,7 @@ export class SmzHeaderActionsBuilder<TColumn extends SmzBaseColumnBuilder<TColum
 export class SmzContentActionIconBuilder<TColumn extends SmzBaseColumnBuilder<TColumn, TData>, TData> {
   private actionRef: SmzTableContentAction;
 
-  constructor(protected tableRef: SmzTableBuilder<TData>, protected columnRef: SmzTableColumn, protected parentRef: SmzHeaderActionsBuilder<TColumn, TData>, icon: string, callback?: (item: unknown) => void) {
+  constructor(protected tableRef: SmzTableBuilder<TData>, protected columnRef: SmzTableColumn, protected parentRef: SmzHeaderActionsBuilder<TColumn, TData>, icon: string, callback?: (item: TData) => void) {
     this.actionRef = {
       icon,
       tooltip: null,
@@ -42,17 +42,17 @@ export class SmzContentActionIconBuilder<TColumn extends SmzBaseColumnBuilder<TC
     return this;
   }
 
-  public setTooltip(tooltip: (item: unknown) => string): SmzContentActionIconBuilder<TColumn, TData> {
+  public setTooltip(tooltip: (item: TData) => string): SmzContentActionIconBuilder<TColumn, TData> {
     this.actionRef.tooltip = tooltip;
     return this;
   }
 
-  public condition(condition: (item: unknown) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
+  public condition(condition: (item: TData) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
     this.actionRef.condition = condition;
     return this;
   }
 
-  public callback(callback: (item: unknown) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
+  public callback(callback: (item: TData) => boolean): SmzContentActionIconBuilder<TColumn, TData> {
 
     if (this.actionRef.callback !== null && this.actionRef.callback !== undefined) {
       throw Error('You already set the callback for this column action.');

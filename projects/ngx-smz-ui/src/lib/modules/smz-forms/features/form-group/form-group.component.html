@@ -24,7 +24,7 @@
             <div [ngClass]="group.styleClass ?? 'grid grid-nogutter flex-wrap items-start justify-start flex-gap-2'">
               @for (input of group.children; track input) {
                 @if (input.isVisible) {
-                  <div class="input__control__wrapper col" [ngClass]="input.template | setTemplateClasses : ['row'] : [input.styleClass, group.inputStyleClass]">
+                  <div class="input__control__wrapper col relative" [ngClass]="input.template | setTemplateClasses : ['row'] : [input.styleClass, group.inputStyleClass]">
                     <ng-container *ngTemplateOutlet="inputTemplate; context: { $implicit: input }"></ng-container>
                   </div>
                 }
