@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/layout",
-  "version": "21.0.0-alpha.2",
+  "version": "21.0.1",
   "peerDependencies": {
   },
   "dependencies": {

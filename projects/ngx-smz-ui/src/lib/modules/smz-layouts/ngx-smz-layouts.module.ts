@@ -2,10 +2,10 @@ import { DEFAULT_CURRENCY_CODE, LOCALE_ID, ModuleWithProviders, NgModule } from 
 import { CommonModule } from '@angular/common';
 import { NgxSmzLayoutsRoutingModule } from './ngx-smz-layouts-routing.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-
 import localePt from '@angular/common/locales/pt';
 import { registerLocaleData } from '@angular/common';
 import { NgxSmzRouterParamsModule } from '../smz-router-params/ngx-smz-router-params.module';
+import 'moment/locale/pt-br';
 import moment from 'moment';
 
 // Register the localization

@@ -3,17 +3,13 @@ import {BehaviorSubject, Observable} from 'rxjs';
 import {filter, map} from 'rxjs/operators';
 import { replaceNgOnInit } from './replace-ng-oninit';
 
-declare global {
-    interface Window {
-        ResizeObserver: any;
-    }
-}
-
 export interface ResizeObserver {
     observe(target: HTMLElement): void;
 
     disconnect(): void;
 }
+
+type ResizeObserverConstructor = new (callback: (entries: ResizeObserverEntry[]) => void) => ResizeObserver;
 
 interface Proto {
     ngOnInit(): void;
@@ -44,7 +40,8 @@ export function HostElement(...args: (string | HostElementConfig)[]): PropertyDe
       const updates = new BehaviorSubject<any>((args.length > 1 ? {} : null));
 
       setTimeout(() => {
-        observer = new window.ResizeObserver((entries: ResizeObserverEntry[]) => updates.next(entries));
+        const ResizeObserverCtor = (window as Window & { ResizeObserver: ResizeObserverConstructor }).ResizeObserver;
+        observer = new ResizeObserverCtor((entries: ResizeObserverEntry[]) => updates.next(entries));
         observer.observe(target);
       });
 

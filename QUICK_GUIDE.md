@@ -11,3 +11,8 @@
   "output": "/"
 }
 ```
+- [ ] In order to use the moment library with the correct locale, import the locale in the `app.config.ts` file:
+```typescript
+import 'moment/locale/pt-br';
+moment.locale('pt-br');
+```

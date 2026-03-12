@@ -28,7 +28,17 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
   [SmzControlType.CALENDAR]: {
     initialize: (input: SmzCalendarControl) => { },
     clear: (control: AbstractControl) => { control.patchValue(''); },
-    applyDefaultValue: (control: AbstractControl, input: SmzCalendarControl) => { control.patchValue(input.defaultValue); },
+    applyDefaultValue: (control: AbstractControl, input: SmzCalendarControl) => {
+      const rawValue = input.defaultValue;
+
+      if (rawValue == null) {
+        control.patchValue(null);
+        return;
+      }
+
+      const valueAsDate = rawValue instanceof Date ? rawValue : new Date(rawValue);
+      control.patchValue(valueAsDate);
+    },
     getValue: (form: UntypedFormGroup, input: SmzCalendarControl, flattenResponse: boolean) => {
       const value = form.get(input.propertyName).value;
 
