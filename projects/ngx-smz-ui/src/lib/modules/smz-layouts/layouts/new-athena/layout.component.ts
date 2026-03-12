@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectorRef, Component, ContentChildren, inject, Input, OnInit, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { Select, Store } from '@ngxs/store';
 import { PrimeTemplate, MenuItem } from 'primeng/api';
@@ -13,11 +14,11 @@ import { NewAthenaLayout } from './layout.config';
 import { SmzNotification } from '../../core/models/notifications';
 
 @Component({
-    selector: 'smz-ui-new-athena-layout',
-    templateUrl: './layout.component.html',
-    styleUrls: ['./layout.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-new-athena-layout',
+  templateUrl: './layout.component.html',
+  styleUrls: ['./layout.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class NewAthenaLayoutComponent implements OnInit, AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
@@ -41,19 +42,19 @@ export class NewAthenaLayoutComponent implements OnInit, AfterContentInit {
   public ngAfterContentInit() {
     this.templates.forEach((item) => {
       switch (item.getType()) {
-        case 'headerExtras':
-          this.headerExtrasLandscapeTemplate = item.template;
-          this.headerExtrasPortraitTemplate = item.template;
-          break;
-        case 'headerExtrasLandscape':
-          this.headerExtrasLandscapeTemplate = item.template;
-          break;
-        case 'headerExtrasPortrait':
-          this.headerExtrasPortraitTemplate = item.template;
-          break;
-        case 'footerExtras':
-          this.footerExtrasTemplate = item.template;
-          break;
+      case 'headerExtras':
+        this.headerExtrasLandscapeTemplate = item.template;
+        this.headerExtrasPortraitTemplate = item.template;
+        break;
+      case 'headerExtrasLandscape':
+        this.headerExtrasLandscapeTemplate = item.template;
+        break;
+      case 'headerExtrasPortrait':
+        this.headerExtrasPortraitTemplate = item.template;
+        break;
+      case 'footerExtras':
+        this.footerExtrasTemplate = item.template;
+        break;
       }
     });
   }

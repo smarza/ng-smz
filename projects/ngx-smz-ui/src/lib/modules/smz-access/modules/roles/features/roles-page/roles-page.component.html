@@ -14,7 +14,7 @@
             <!-- <div [innerHTML]="limitedClaims | prettyjson"></div> -->
             <ul class="list-disc">
               @for (claim of limitedClaims; track claim) {
-                <li class="">{{ claim.name }}</li>
+                <li class="">{{ $any(claim).name }}</li>
               }
               @if (item.claims.length > 3) {
                 <li>(...)</li>

@@ -1,15 +1,14 @@
 
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzSvgBuilder } from './svg-builder';
-import { SmzSvgPin, SmzSvgRoot, SmzSvgState } from '../../modules/smz-svg/models/smz-svg';
-import { SmzSvgPinBuilder, SmzSvgRootBuilder } from './svg-features';
+import { SmzSvgState } from '../../modules/smz-svg/models/smz-svg';
 
 export class SmzSvgDispatchBuilder extends SmzBuilderUtilities<SmzSvgDispatchBuilder> {
   protected override that = this;
-  constructor(private _svgBuilder: SmzSvgBuilder, private _state: SmzSvgState) {
+  constructor(private svgBuilderRef: SmzSvgBuilder, private svgStateRef: SmzSvgState) {
     super();
 
-    if (this._svgBuilder._state.isDebug) {
+    if (this.svgBuilderRef.svgState.isDebug) {
       // this._feature.container.styles += ' border-dashed border-2 border-violet-500';
     }
   }
@@ -20,6 +19,6 @@ export class SmzSvgDispatchBuilder extends SmzBuilderUtilities<SmzSvgDispatchBui
 
 
   public get svg(): SmzSvgBuilder {
-    return this._svgBuilder;
+    return this.svgBuilderRef;
   }
 }

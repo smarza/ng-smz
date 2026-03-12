@@ -6,6 +6,6 @@ export interface AppStateModel {
 }
 
 export const defaultState: AppStateModel = {
-    global: getGlobalInitialState(),
+  global: getGlobalInitialState(),
 };
 

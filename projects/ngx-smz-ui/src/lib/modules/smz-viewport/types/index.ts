@@ -1,4 +1,4 @@
-/*!
+/* !
  * @license
  * Copyright (c) 2020 Piotr Stępniewski <k3nsei.pl@gmail.com>
  *

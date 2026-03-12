@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, local-rules/no-unknown-member-access */
 import { Component, Input, ChangeDetectionStrategy, ChangeDetectorRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { TreeNode } from 'primeng/api';
@@ -8,8 +9,8 @@ import { CommentsDialogs } from './../../functions/comments.dialogs';
 import { CreateComment } from './../../models/create-comment';
 
 @Component({
-    selector: 'smz-comments',
-    template: `
+  selector: 'smz-comments',
+  template: `
   <!-- <mentionable-textarea [users]="users" class="w-full"></mentionable-textarea> -->
   @if (data.length > 0) {
     <p-tree [value]="data">
@@ -40,12 +41,12 @@ import { CreateComment } from './../../models/create-comment';
   } @else {
     <smz-icon-message [icon]="'far fa-comment'" [message]="state.locale.emptyMessage" [comment]="state.locale.firstMessage"></smz-icon-message>
   }
-  
+
   `,
-    styleUrls: ['./smz-comments.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Default,
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  styleUrls: ['./smz-comments.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Default,
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 
 export class SmzCommentsComponent {
@@ -57,15 +58,13 @@ export class SmzCommentsComponent {
 
   }
 
-  public showCreateDialog(parent: TreeNode<SmzCommentsDetails>): void
-  {
+  public showCreateDialog(parent: TreeNode<SmzCommentsDetails>): void {
     this.dialogs.open({
       presetId: SmzPresets.SimpleCrud,
       title: 'Novo Comentário',
       features: [CommentsDialogs.getComment(this.state.focus)],
       callbacks: {
-        onConfirm: (data) =>
-        {
+        onConfirm: (data: { comment?: string }) => {
           const comment = data.comment;
 
           const creation: CreateComment = {

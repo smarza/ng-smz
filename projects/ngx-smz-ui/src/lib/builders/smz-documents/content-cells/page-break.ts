@@ -6,8 +6,13 @@ import { SmzDocumentRowBuilder } from '../document-content';
 
 export class SmzCellPageBreakBuilder extends SmzDocumentBaseCellBuilder<SmzCellPageBreakBuilder> {
   protected override that = this;
-  constructor(public override _rowBuilder: SmzDocumentRowBuilder, public override _cell: SmzDocumentCell, public override _data: SmzDocumentPageBreak, public override _documentBuilder: SmzDocumentBuilder) {
-    super(_rowBuilder, _cell, _data, _documentBuilder);
+  constructor(
+    public override rowBuilderRef: SmzDocumentRowBuilder,
+    public override cellRef: SmzDocumentCell,
+    public override cellData: SmzDocumentPageBreak,
+    public override documentBuilderRef: SmzDocumentBuilder
+  ) {
+    super(rowBuilderRef, cellRef, cellData, documentBuilderRef);
   }
 
 }

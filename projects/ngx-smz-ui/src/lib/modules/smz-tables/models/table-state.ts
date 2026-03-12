@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { FilterMetadata } from 'primeng/api';
 import { Observable } from 'rxjs';
 import { SmzMenuItem } from '../../smz-menu/models/smz-menu-item';
 import { EditableChanges } from './editable-model';
-import { SmzTableCaptionButton, SmzTableColumn, SmzTableContextColumn } from "./table-column";
+import { SmzTableCaptionButton, SmzTableColumn, SmzTableContextColumn } from './table-column';
 import { WritableSignal } from '@angular/core';
 
 export interface SmzTableState {
@@ -197,7 +198,7 @@ export interface SmzTableState {
     /**
      * Defines if the toolbar is aligned to the left or to the right
      */
-    toolbarAlignment?: "start" | "end";
+    toolbarAlignment?: 'start' | 'end';
     /**
      * Create buttons in the catpion section
      */
@@ -449,7 +450,7 @@ export interface SmzTableState {
     /**
      *
      */
-    mode?: "single" | "multiple";
+    mode?: 'single' | 'multiple';
     /**
      *
      */

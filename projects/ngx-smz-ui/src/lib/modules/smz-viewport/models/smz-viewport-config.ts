@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/explicit-member-accessibility */
+/* eslint-disable @typescript-eslint/explicit-member-accessibility, no-underscore-dangle */
 
 import type { InViewportConfigCheckFn, InViewportConfigDirections, InViewportConfigOptions } from '../types';
 import {

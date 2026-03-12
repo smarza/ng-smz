@@ -24,7 +24,7 @@ import { SmzEnvironment } from '../../../config/config';
 @Injectable({ providedIn: 'root' })
 export class AuthorizationService extends BaseApiService {
   private readonly environment = inject(SmzEnvironment);
-  private endpoint = `/api/authorization`;
+  private endpoint = '/api/authorization';
 
   constructor(private http: HttpClient) {
     super();

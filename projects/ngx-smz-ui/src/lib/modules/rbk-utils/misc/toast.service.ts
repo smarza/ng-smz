@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable, NgZone, signal, WritableSignal } from '@angular/core';
 import { MessageService } from 'primeng/api';
 import { isWithinTime } from '../utils/utils';
@@ -25,8 +26,7 @@ export class ToastService {
         const cacheTime = (GlobalInjector.config.rbkUtils.toastConfig?.debounceDistinctDelay ?? 0) / 1000 / 60;
 
         // Verificar se não existe uma mensagem anterior ou se a mesma já pode ser emitida
-        if (this.lastUpdated == null || !isWithinTime(this.lastUpdated, cacheTime))
-        {
+        if (this.lastUpdated == null || !isWithinTime(this.lastUpdated, cacheTime)) {
           // Mensagem pode ser mostrada
           this.send(message);
         }
@@ -115,7 +115,7 @@ export class ToastService {
       { severity: 'error', detail: 'other' },
       { severity: 'error', detail: 'message' },
       { severity: 'error', detail: 'message' },
-    ]
+    ];
 
     let index = 0;
     const timer = setInterval(() => {

@@ -13,25 +13,25 @@ import { TreeItemsPipe } from './pipes/tree-items.pipe';
 import { NgVarModule } from '../../common/directives/ng-var/ng-var.module';
 
 @NgModule({
-    declarations: [
-      SmzTreeWithDetailsComponent,
-      TreeItemsPipe
-    ],
-    imports: [
-        CommonModule,
-        SharedModule,
-        ButtonModule,
-        FormsModule,
-        TooltipModule,
-        NgxSmzMenuModule,
-        NgxSmzTreesModule,
-        NgCloneModule,
-        NgxSmzUiBlockModule,
-        NgVarModule
-    ],
-    exports: [
-        SmzTreeWithDetailsComponent,
-        SharedModule
-    ],
+  declarations: [
+    SmzTreeWithDetailsComponent,
+    TreeItemsPipe
+  ],
+  imports: [
+    CommonModule,
+    SharedModule,
+    ButtonModule,
+    FormsModule,
+    TooltipModule,
+    NgxSmzMenuModule,
+    NgxSmzTreesModule,
+    NgCloneModule,
+    NgxSmzUiBlockModule,
+    NgVarModule
+  ],
+  exports: [
+    SmzTreeWithDetailsComponent,
+    SharedModule
+  ],
 })
 export class NgxSmzTreeWithDetailsModule { }

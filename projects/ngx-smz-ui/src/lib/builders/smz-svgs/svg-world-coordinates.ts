@@ -6,24 +6,24 @@ import { SmzSvgRefPoint } from '../../modules/smz-svg/models/world-coordinates';
 
 export class SmzSvgWorldCoordinatesBuilder extends SmzBuilderUtilities<SmzSvgWorldCoordinatesBuilder> {
   protected override that = this;
-  constructor(private _svgBuilder: SmzSvgBuilder, private _state: SmzSvgState) {
+  constructor(private svgBuilderRef: SmzSvgBuilder, private svgStateRef: SmzSvgState) {
     super();
 
-    _state.worldCoordinates.enabled = true;
+    svgStateRef.worldCoordinates.enabled = true;
   }
 
   public addRefPoint(point: SmzSvgRefPoint): SmzSvgWorldCoordinatesBuilder {
-    this._state.worldCoordinates.refPoints.push(point);
+    this.svgStateRef.worldCoordinates.refPoints.push(point);
     return this.that;
   }
 
   public get worldCoordinates(): SmzSvgBuilder {
 
-    if (this._state.worldCoordinates.refPoints.length !== 2) {
-      throw new Error(`You need to set two reference points to use world coordinates`);
+    if (this.svgStateRef.worldCoordinates.refPoints.length !== 2) {
+      throw new Error('You need to set two reference points to use world coordinates');
     }
 
-    return this._svgBuilder;
+    return this.svgBuilderRef;
   }
 
 }

@@ -7,7 +7,7 @@ import { SmzUiGuidesStepOverridesBuilder } from './step-overrides-builder';
 
 export class SmzUiGuidesBuilder extends SmzBuilderUtilities<SmzUiGuidesBuilder> {
   protected override that = this;
-  public _state: SmzUiGuidesState = {
+  public guidesState: SmzUiGuidesState = {
     context: {
       step: 1
     },
@@ -26,7 +26,7 @@ export class SmzUiGuidesBuilder extends SmzBuilderUtilities<SmzUiGuidesBuilder> 
     },
   };
 
-  public _defaultStep: SmzUiGuidesStep = {
+  public defaultStepRef: SmzUiGuidesStep = {
     number: 0,
     elementId: '',
     title: '',
@@ -66,53 +66,53 @@ export class SmzUiGuidesBuilder extends SmzBuilderUtilities<SmzUiGuidesBuilder> 
   }
 
   public setInitCallback(callback: (step: SmzUiGuidesStep) => void): SmzUiGuidesBuilder {
-    this._state.callbacks.init = callback;
+    this.guidesState.callbacks.init = callback;
     return this.that;
   }
 
   public setConcludedCallback(callback: (step: SmzUiGuidesStep) => void): SmzUiGuidesBuilder {
-    this._state.callbacks.concluded = callback;
+    this.guidesState.callbacks.concluded = callback;
     return this.that;
   }
 
   public setLocale(language: 'pt-BR' | 'en-US'): SmzUiGuidesBuilder {
 
     switch (language) {
-      case 'pt-BR':
-        this._state.locale = {
-          code: language,
-          previousButton: 'Voltar',
-          nextButton: 'Avançar',
-          concludeButton: 'Concluir'
-        };
+    case 'pt-BR':
+      this.guidesState.locale = {
+        code: language,
+        previousButton: 'Voltar',
+        nextButton: 'Avançar',
+        concludeButton: 'Concluir'
+      };
 
-        break;
+      break;
 
-      case 'en-US':
+    case 'en-US':
 
-        this._state.locale = {
-          code: language,
-          previousButton: 'Back',
-          nextButton: 'Next',
-          concludeButton: 'Finish'
-        };
+      this.guidesState.locale = {
+        code: language,
+        previousButton: 'Back',
+        nextButton: 'Next',
+        concludeButton: 'Finish'
+      };
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
 
     return this.that;
   }
 
   public allowBackNavigation(): SmzUiGuidesBuilder {
-    this._state.allowBackNavigation = true;
+    this.guidesState.allowBackNavigation = true;
     return this.that;
   }
 
   public showSummaryCount(): SmzUiGuidesBuilder {
-    this._state.showSummaryCount = true;
+    this.guidesState.showSummaryCount = true;
     return this.that;
   }
 
@@ -122,10 +122,10 @@ export class SmzUiGuidesBuilder extends SmzBuilderUtilities<SmzUiGuidesBuilder> 
 
   public build(): SmzUiGuidesState {
 
-    if (this._state.steps.length === 0) {
-      throw Error(`You can't build a guide without steps.`);
+    if (this.guidesState.steps.length === 0) {
+      throw Error('You can\'t build a guide without steps.');
     }
 
-    return this._state;
+    return this.guidesState;
   }
 }

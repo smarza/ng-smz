@@ -1,25 +1,25 @@
 import { ObjectUtils } from 'primeng/utils';
 
 export function GlobalFilter<T>(array: T[], search: string, propertyPaths: string[], matchMode: 'contain'): T[] {
+  const normalized = String(search);
+  const searchWords: string[] = (ObjectUtils.removeAccents(normalized) as string).toLocaleLowerCase().split(' ');
 
-  const searchWords: string[] = ObjectUtils.removeAccents(search.toString()).toLocaleLowerCase().split(' ');
+  const results: T[] = [];
 
-  const results = [];
-
-  array.forEach(item => {
+  array.forEach((item: T) => {
 
     let includeToResult = false;
 
-    propertyPaths.forEach(property => {
-      const value = ObjectUtils.resolveFieldData(item, property);
-      const match = searchWords.some(word => {
+    propertyPaths.forEach((property: string) => {
+      const value = ObjectUtils.resolveFieldData(item, property) as unknown;
+      const match = searchWords.some((word: string) => {
 
         switch (matchMode) {
-          case 'contain':
-            return FilterContains(value, word);
+        case 'contain':
+          return FilterContains(value, word);
 
-          default:
-            return false;
+        default:
+          return false;
         }
 
       });
@@ -37,7 +37,7 @@ export function GlobalFilter<T>(array: T[], search: string, propertyPaths: strin
   return results;
 }
 
-export function FilterContains(value: any, filter: any, filterLocale?: any): boolean {
+export function FilterContains(value: unknown, filter: unknown, filterLocale?: string): boolean {
   if (filter === undefined || filter === null || (typeof filter === 'string' && filter.trim() === '')) {
     return true;
   }
@@ -46,8 +46,8 @@ export function FilterContains(value: any, filter: any, filterLocale?: any): boo
     return false;
   }
 
-  const filterValue = filter; // ObjectUtils.removeAccents(filter.toString()).toLocaleLowerCase(filterLocale);
-  const stringValue = ObjectUtils.removeAccents(value.toString()).toLocaleLowerCase(filterLocale);
+  const filterValue = filter;
+  const stringValue = (ObjectUtils.removeAccents(String(value)) as string).toLocaleLowerCase(filterLocale);
 
-  return stringValue.indexOf(filterValue) !== -1;
+  return stringValue.indexOf(String(filterValue)) !== -1;
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, Component, ContentChildren, inject, Input, OnInit, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { Location } from '@angular/common';
@@ -11,14 +12,13 @@ import { SidebarState } from '../../../../core/models/sidebar-states';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
 
 @Component({
-    selector: 'smz-ui-hephaestus-topbar',
-    templateUrl: './topbar.component.html',
-    styleUrls: ['./topbar.component.scss'],
-    host: { 'class': 'z-10' },
-    standalone: false
+  selector: 'smz-ui-hephaestus-topbar',
+  templateUrl: './topbar.component.html',
+  styleUrls: ['./topbar.component.scss'],
+  host: { 'class': 'z-10' },
+  standalone: false
 })
-export class HephaestusTopbarComponent implements OnInit, AfterContentInit
-{
+export class HephaestusTopbarComponent implements OnInit, AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   @Input() public notifications: SmzNotification[];
   @Input() public profile: MenuItem[];
@@ -31,39 +31,31 @@ export class HephaestusTopbarComponent implements OnInit, AfterContentInit
   public showTenantSwitch = GlobalInjector.config.rbkUtils.authentication.allowTenantSwitching;
   constructor(private store: Store, private location: Location) { }
 
-  ngOnInit(): void
-  {
+  ngOnInit(): void {
 
   }
-  public ngAfterContentInit()
-  {
-    this.templates.forEach((item) =>
-    {
-      switch (item.getType())
-      {
-        case 'headerExtras':
-          this.headerExtrasTemplate = item.template;
-          break;
+  public ngAfterContentInit() {
+    this.templates.forEach((item) => {
+      switch (item.getType()) {
+      case 'headerExtras':
+        this.headerExtrasTemplate = item.template;
+        break;
       }
     });
   }
 
-  public show(): void
-  {
+  public show(): void {
     this.store.dispatch(new UiHephaestusActions.ShowSidebar);
   }
 
-  public hide(): void
-  {
+  public hide(): void {
     this.store.dispatch(new UiHephaestusActions.HideSidebar);
   }
 
-  public toggle(): void
-  {
+  public toggle(): void {
     const layout = this.store.selectSnapshot(UiHephaestusSelectors.layout);
 
-    if (layout.menu === MenuType.SLIM)
-    {
+    if (layout.menu === MenuType.SLIM) {
       this.store.dispatch(new UiHephaestusActions.ToggleMobileSidebar);
     }
     else {

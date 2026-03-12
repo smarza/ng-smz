@@ -1,17 +1,18 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { cloneDeep } from 'lodash-es';
 import { ObjectUtils } from 'primeng/utils';
 import { SmzCardsBaseContext } from './smz-base-context';
 
 export type SmzFlipCardStatus = 'front' | 'back';
-export type SmzFlipCardContextState = { key: string, status: SmzFlipCardStatus, timestamp: number };
-export type SmzFlipCardChanges = { hasChanged: boolean, previous: SmzFlipCardContextState, current: SmzFlipCardContextState, all: SmzFlipCardContextState[] };
+export interface SmzFlipCardContextState { key: string, status: SmzFlipCardStatus, timestamp: number }
+export interface SmzFlipCardChanges { hasChanged: boolean, previous: SmzFlipCardContextState, current: SmzFlipCardContextState, all: SmzFlipCardContextState[] }
 
 export class SmzFlipCardContext extends SmzCardsBaseContext {
   protected override state: SmzFlipCardContextState[] = [];
   public override propertyPath = 'id';
 
   // Quantidade de cartas que podem ficar viradas ao mesmo tempo. (-1 = sem restrição)
-  private maxFlipCardsAllowed: number = -1;
+  private maxFlipCardsAllowed = -1;
   public flipBehavior: 'toggle' | 'none' = 'none';
   public unselectBehavior: 'none' | 'at-least-one-flipped' = 'none';
   public initialData: { key: any, status: SmzFlipCardStatus }[] = [];
@@ -76,7 +77,7 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
       if (entity != null) {
         this.setFlipState(entity, item.status);
       }
-    })
+    });
 
   }
 
@@ -113,7 +114,7 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
       if (entity != null) {
         this.setFlipState(entity, item.status);
       }
-    })
+    });
 
   }
 
@@ -132,7 +133,7 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
         .forEach(card => this.setFlipState(card, 'front'));
     }
 
-    let previous = cloneDeep(entity);
+    const previous = cloneDeep(entity);
 
     if (entity.status == 'back') {
 

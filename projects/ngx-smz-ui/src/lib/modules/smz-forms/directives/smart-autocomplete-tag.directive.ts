@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len, @angular-eslint/directive-selector, @typescript-eslint/explicit-member-accessibility */
 import { NgModule, Directive, ElementRef, HostListener, Input, Output, EventEmitter, Optional, AfterViewInit, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { NgModel, NgControl } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -25,9 +26,9 @@ export interface SmzSmartAutocompleteTagOption {
 
 
 @Directive({
-    selector: '[smzSmartAutocompleteTag]',
-    host: {},
-    standalone: false
+  selector: '[smzSmartAutocompleteTag]',
+  host: {},
+  standalone: false
 })
 export class SmzSmartAutocompleteTagDirective implements OnInit, AfterViewInit, OnDestroy {
 
@@ -50,52 +51,52 @@ export class SmzSmartAutocompleteTagDirective implements OnInit, AfterViewInit, 
 
     @HostListener('input', ['$event'])
     onInput(e: Event) {
-        this.updateState(e);
+      this.updateState(e);
     }
 
     updateState(event: any) {
 
-        const value: string = event.target.value;
+      const value: string = event.target.value;
 
-        const element = this.el.nativeElement;
-        const position = element.selectionStart;
+      const element = this.el.nativeElement;
+      const position = element.selectionStart;
 
-        // console.log('startPosition', startPosition);
+      // console.log('startPosition', startPosition);
 
-        const tag = this.options?.find(o => {
+      const tag = this.options?.find(o => {
 
-            const guess = value.substring(position - o.key.length, position);
+        const guess = value.substring(position - o.key.length, position);
 
-            // console.log('------------');
-            // console.log('key', o.key);
-            // console.log('position', position);
-            // console.log('key.length', o.key.length);
-            // console.log('guess', guess);
+        // console.log('------------');
+        // console.log('key', o.key);
+        // console.log('position', position);
+        // console.log('key.length', o.key.length);
+        // console.log('guess', guess);
 
-            const result = guess === o.key;
+        const result = guess === o.key;
 
-            return result;
-        });
+        return result;
+      });
 
-        if (tag) {
-            this.tagTyped.emit({ tag, position });
-        }
+      if (tag) {
+        this.tagTyped.emit({ tag, position });
+      }
     }
 
     ngOnDestroy() {
-        if (this.ngModelSubscription) {
-            this.ngModelSubscription.unsubscribe();
-        }
+      if (this.ngModelSubscription) {
+        this.ngModelSubscription.unsubscribe();
+      }
 
-        if (this.ngControlSubscription) {
-            this.ngControlSubscription.unsubscribe();
-        }
+      if (this.ngControlSubscription) {
+        this.ngControlSubscription.unsubscribe();
+      }
     }
 }
 
 @NgModule({
-    imports: [CommonModule],
-    exports: [SmzSmartAutocompleteTagDirective],
-    declarations: [SmzSmartAutocompleteTagDirective]
+  imports: [CommonModule],
+  exports: [SmzSmartAutocompleteTagDirective],
+  declarations: [SmzSmartAutocompleteTagDirective]
 })
 export class SmzSmartAutocompleteTagModule { }

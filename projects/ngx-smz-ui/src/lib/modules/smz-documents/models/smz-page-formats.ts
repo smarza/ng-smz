@@ -34,12 +34,12 @@ export const SmzPageFormatsInPt = {
   c10: [79.37, 113.39],
   dl: [311.81, 623.62],
   letter: [612, 792],
-  "government-letter": [576, 756],
+  'government-letter': [576, 756],
   legal: [612, 1008],
-  "junior-legal": [576, 360],
+  'junior-legal': [576, 360],
   ledger: [1224, 792],
   tabloid: [792, 1224],
-  "credit-card": [153, 243]
+  'credit-card': [153, 243]
 };
 
 export type SmzDocumentPageFormats =

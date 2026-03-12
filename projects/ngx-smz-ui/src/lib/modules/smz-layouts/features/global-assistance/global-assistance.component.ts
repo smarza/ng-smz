@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, OnInit, Signal, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { SmzAssistanceButtonPositions, SmzAssistancePositions } from '../../core/models/assistance';
+import { Assistance, SmzAssistanceButtonPositions, SmzAssistancePositions } from '../../core/models/assistance';
 import { SmzLoader, SmzLoaders } from '../../core/models/loaders';
 import { SmzContentTheme, SmzContentThemes } from '../../core/models/themes';
 import { LayoutUiActions } from '../../../../state/ui/layout/layout.actions';
@@ -14,15 +14,15 @@ import { ToastActions } from '../../../../state/global/application/application.a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'smz-ui-global-assistance',
-    templateUrl: './global-assistance.component.html',
-    styleUrls: ['./global-assistance.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'smz-ui-global-assistance',
+  templateUrl: './global-assistance.component.html',
+  styleUrls: ['./global-assistance.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class GlobalAssistanceComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
-  public assistance$ = inject(Store).select(LayoutUiSelectors.assistance);
+  public assistance: Signal<Assistance> = inject(Store).selectSignal(LayoutUiSelectors.assistance);
   public globalIsLoading: boolean;
   public timer: number | null;
   public contentThemes = SmzContentThemes;
@@ -32,18 +32,21 @@ export class GlobalAssistanceComponent implements OnInit {
   public toastPositions = SmzToastPositions;
   public assistancePositions = SmzAssistancePositions;
   public assistanceButtonPositions = SmzAssistanceButtonPositions;
+
   constructor(private store: Store, private cdr: ChangeDetectorRef) {
+    this.globalIsLoading = this.store.selectSnapshot(ApplicationSelectors.globalIsLoading);
 
     this.store
       .select(ApplicationSelectors.globalIsLoading)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((newValue) => {
         if (newValue !== this.globalIsLoading) {
-          this.globalIsLoading = newValue;
-          this.cdr.markForCheck();
+          setTimeout(() => {
+            this.globalIsLoading = newValue;
+            this.cdr.markForCheck();
+          }, 0);
         }
       });
-
   }
 
   public ngOnInit(): void {
@@ -91,28 +94,28 @@ export class GlobalAssistanceComponent implements OnInit {
 
   public onShowToast(toast: SmzToast): void {
     switch (toast) {
-      case SmzToast.CUSTOM:
-        this.store.dispatch(new ToastActions.Custom({ }));
-        break;
+    case SmzToast.CUSTOM:
+      this.store.dispatch(new ToastActions.Custom({ }));
+      break;
 
-      case SmzToast.ERROR:
-        this.store.dispatch(new ToastActions.Error('Error Message', 'Error'));
-        break;
+    case SmzToast.ERROR:
+      this.store.dispatch(new ToastActions.Error('Error Message', 'Error'));
+      break;
 
-      case SmzToast.INFO:
-        this.store.dispatch(new ToastActions.Info('Info Message', 'Info'));
-        break;
+    case SmzToast.INFO:
+      this.store.dispatch(new ToastActions.Info('Info Message', 'Info'));
+      break;
 
-      case SmzToast.SUCCESS:
-        this.store.dispatch(new ToastActions.Success('Success Message', 'Success'));
-        break;
+    case SmzToast.SUCCESS:
+      this.store.dispatch(new ToastActions.Success('Success Message', 'Success'));
+      break;
 
-      case SmzToast.WARNING:
-        this.store.dispatch(new ToastActions.Warning('Warning Message', 'Warning'));
-        break;
+    case SmzToast.WARNING:
+      this.store.dispatch(new ToastActions.Warning('Warning Message', 'Warning'));
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
   }
 

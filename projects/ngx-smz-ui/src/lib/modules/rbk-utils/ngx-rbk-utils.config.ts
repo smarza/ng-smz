@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Store } from '@ngxs/store';
 import { SmzAuthorizationUserState } from '../smz-access/modules/users/models/smz-authorization-user-state';
 import { SmzDocumentConfig } from '../smz-documents/models/smz-document-config';
@@ -10,14 +11,14 @@ import { SmzUiLocale } from '../../state/database/ui-localization/ui-localizatio
 import { SmzMenuItem } from '../smz-menu/models/smz-menu-item';
 
 export class NgxRbkUtilsConfig {
-    public debugMode: boolean;
-    public applicationName: string;
-    public useTitleService?: boolean;
-    public diagnostics: {
+  public debugMode: boolean;
+  public applicationName: string;
+  public useTitleService?: boolean;
+  public diagnostics: {
         url: string;
         throttleTime: number;
     };
-    public notifications: {
+  public notifications: {
         url: string;
         updateMethod?: 'interval';
         updateRate?: number;
@@ -37,15 +38,15 @@ export class NgxRbkUtilsConfig {
             othersFormat: string;
         };
     };
-    public documents?: {
+  public documents?: {
         defaultStyles: SmzDocumentConfig;
     };
-    public uiDefinitions: {
+  public uiDefinitions: {
         isEnabled: boolean;
         url: string;
         httpBehavior: Partial<HttpBehaviorParameters>;
     };
-    public uiLocalization: {
+  public uiLocalization: {
         url: string;
         current: string;
         locales: SmzUiLocale[];
@@ -53,11 +54,11 @@ export class NgxRbkUtilsConfig {
         allowLocalizationSwitching: boolean;
         isEnabled: boolean;
     };
-    public state: {
+  public state: {
         database: { [name: string]: DatabaseStateParameters };
         feature: { [name: string]: DatabaseStateParameters };
     };
-    public authentication: {
+  public authentication: {
         localStoragePrefix: string;
         authenticatedRoot: string;
         nonAuthenticatedRoot: string;
@@ -93,10 +94,10 @@ export class NgxRbkUtilsConfig {
         accessTokenClaims?: { claimName: string; propertyName: string; type: 'string' | 'array' | 'boolean' }[];
         useWindowsAuthentication?: boolean;
     };
-    public httpBehaviors: {
+  public httpBehaviors: {
         defaultParameters: HttpBehaviorParameters;
     };
-    public toastConfig: {
+  public toastConfig: {
         severity: string;
         life: number;
         sticky: boolean;
@@ -107,11 +108,11 @@ export class NgxRbkUtilsConfig {
         infoTitle: string;
         debounceDistinctDelay: number;
     };
-    public dialogsConfig: {
+  public dialogsConfig: {
         errorDialogTitle: string;
         warningDialogTitle: string;
     };
-    public errorsConfig: {
+  public errorsConfig: {
         page: {
             title: string;
             message: string;
@@ -138,7 +139,7 @@ export class NgxRbkUtilsConfig {
         };
         callback?: (error: CustomError, store: Store) => void
     };
-    public authorization: {
+  public authorization: {
         navigationMenu: MenuCreation,
         profileMenu: MenuCreation[],
         allowMultipleRolesPerUser: boolean;
@@ -175,7 +176,7 @@ export class NgxRbkUtilsConfig {
             httpBehavior?: Partial<HttpBehaviorParameters>;
             isVisible?: boolean;
         }
-    }
+    };
 }
 
 export type RoleBehavior = 'single' | 'multiple';

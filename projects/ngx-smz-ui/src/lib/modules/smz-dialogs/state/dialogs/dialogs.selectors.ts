@@ -1,3 +1,2 @@
-export class DialogsSelectors
-{
+export class DialogsSelectors {
 }

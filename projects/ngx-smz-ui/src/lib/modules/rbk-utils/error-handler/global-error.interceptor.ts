@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ErrorHandler, Injectable, Injector } from '@angular/core';
 import { DiagnosticsService } from './diagnostic.service';
 import { Store } from '@ngxs/store';
@@ -15,8 +16,8 @@ export class GlobalErrorHandler implements ErrorHandler {
     const config = GlobalInjector.config;
 
     this.logSubscription = this.logSubject.pipe(
-        throttleTime(config.rbkUtils.diagnostics.throttleTime),
-        switchMap(data => this.actualHandleError(data))
+      throttleTime(config.rbkUtils.diagnostics.throttleTime),
+      switchMap(data => this.actualHandleError(data))
     ).subscribe();
   }
 
@@ -41,13 +42,14 @@ export class GlobalErrorHandler implements ErrorHandler {
     else {
       // Erro de Javascript
 
-        const javascriptErrorHandlingType = config.rbkUtils.errorsConfig.javascriptErrors?.errorHandlingType;
+      const javascriptErrorHandlingType = config.rbkUtils.errorsConfig.javascriptErrors?.errorHandlingType;
 
-        if (javascriptErrorHandlingType != null && javascriptErrorHandlingType != 'none') {
-          this.handleJavascriptError(error);
-        }
-        else {
-          if (isDiagnosticsEnabled) { {
+      if (javascriptErrorHandlingType != null && javascriptErrorHandlingType != 'none') {
+        this.handleJavascriptError(error);
+      }
+      else {
+        if (isDiagnosticsEnabled) {
+          {
             this.submitDiagnostic(error);
           }
         }
@@ -71,7 +73,7 @@ export class GlobalErrorHandler implements ErrorHandler {
 
     const message: string = error.message ? error.message : error.toString();
 
-    if (message.includes(`'localStorage' property from 'Window'`)) {
+    if (message.includes('\'localStorage\' property from \'Window\'')) {
       messages.push(...[
         'Certifique-se de que seu navegador está permitindo as atividades de cookies para este site.',
         '',
@@ -98,23 +100,23 @@ export class GlobalErrorHandler implements ErrorHandler {
     }
 
     switch (javascriptErrorHandlingType) {
-      case 'redirect':
+    case 'redirect':
 
-        if (username != null) {
-          setTimeout(() => {
-            store.dispatch(new Navigate([config.rbkUtils.errorsConfig.page.route]));
-          }, 0);
-        }
+      if (username != null) {
+        setTimeout(() => {
+          store.dispatch(new Navigate([config.rbkUtils.errorsConfig.page.route]));
+        }, 0);
+      }
 
-        break;
+      break;
 
-      case 'toast':
-          store.dispatch(new ToastActions.Error('Caso o erro persista, entre em contato com o administrador do sistema.', 'Occorreu um erro.'));
+    case 'toast':
+      store.dispatch(new ToastActions.Error('Caso o erro persista, entre em contato com o administrador do sistema.', 'Occorreu um erro.'));
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
   }
 

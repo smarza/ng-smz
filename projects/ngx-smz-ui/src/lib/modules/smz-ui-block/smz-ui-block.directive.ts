@@ -1,11 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector */
 import { Directive, ElementRef, OnInit, Input, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { SmzUiBlockService } from './smz-ui-block.service';
 import { generateGUID } from '../../common/utils/guid-generator';
 
 @Directive({
-    selector: '[smzUiBlock]',
-    host: {},
-    standalone: false
+  selector: '[smzUiBlock]',
+  host: {},
+  standalone: false
 })
 export class SmzUiBlockDirective implements OnInit, OnDestroy {
   public key: string = generateGUID();
@@ -16,9 +17,7 @@ export class SmzUiBlockDirective implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
 
-    this.component['getBlockableElement'] = (): HTMLElement => {
-      return this.el.nativeElement;
-    };
+    this.component['getBlockableElement'] = (): HTMLElement => this.el.nativeElement;
 
     this.component['block'] = this.service.add(this.key, this.component);
 

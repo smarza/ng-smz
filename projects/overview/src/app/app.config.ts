@@ -1,5 +1,4 @@
 import { ApplicationConfig, DEFAULT_CURRENCY_CODE, LOCALE_ID, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import ptBr from '@angular/common/locales/pt';
@@ -13,8 +12,8 @@ import { environment } from '../environments/environment';
 import { smzAthenaConfig } from '../globals/smz-layouts.config';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
 import { providePrimeNG } from 'primeng/config';
-import MyPreset from '../theme.preset';
 import Aura from '@primeuix/themes/aura';
+import 'moment/locale/pt-br';
 
 registerLocaleData(ptBr);
 moment.locale('pt-br');

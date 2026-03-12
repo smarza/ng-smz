@@ -5,60 +5,60 @@ import { SmzCardsTemplateBuilder } from '../template-builder';
 import { SmzCardsBaseTemplateBuilder } from './base-card-type.builder';
 
 export class SmzCardsInfoABuilder<TData, TBuilder> extends SmzCardsBaseTemplateBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>> {
-  private _bulletStyleClass: string;
-  constructor(protected override _builder: TBuilder, protected override _parent: SmzCardsTemplateBuilder<TData, TBuilder>, protected override _template: InfoATemplate<TData>) {
-    super(_builder, _parent, _template);
+  private bulletStyleClassPrivate: string | undefined;
+  constructor(protected override builderRef: TBuilder, protected override parentTemplateBuilder: SmzCardsTemplateBuilder<TData, TBuilder>, protected override templateData: InfoATemplate<TData>) {
+    super(builderRef, parentTemplateBuilder, templateData);
 
-    _template.type = SmzCardsTemplate.INFO_A;
-    _template.tags = [];
-    _template.infos = [];
-    _template.tagsContainerStyleClass = 'gap-2 mt-2';
-    _template.infosContainerStyleClass = ' mt-2 gap-3';
+    templateData.type = SmzCardsTemplate.INFO_A;
+    templateData.tags = [];
+    templateData.infos = [];
+    templateData.tagsContainerStyleClass = 'gap-2 mt-2';
+    templateData.infosContainerStyleClass = ' mt-2 gap-3';
   }
 
   public setTagsContainerStyleClass(styleClass: string): SmzCardsInfoABuilder<TData, TBuilder> {
-    this._template.tagsContainerStyleClass = styleClass;
+    this.templateData.tagsContainerStyleClass = styleClass;
     return this;
   }
 
   public setInfosContainerStyleClass(styleClass: string): SmzCardsInfoABuilder<TData, TBuilder> {
-    this._template.infosContainerStyleClass = styleClass;
+    this.templateData.infosContainerStyleClass = styleClass;
     return this;
   }
 
   public setVerticalBarStyles(verticalBarStyleClass: string): SmzCardsInfoABuilder<TData, TBuilder> {
-    this._template.verticalBarStyleClass = verticalBarStyleClass;
+    this.templateData.verticalBarStyleClass = verticalBarStyleClass;
     return this;
   }
 
   public setCardStyles(cardStyleClass: string): SmzCardsInfoABuilder<TData, TBuilder> {
-    this._template.cardStyleClass = cardStyleClass;
+    this.templateData.cardStyleClass = cardStyleClass;
     return this;
   }
 
   public setBulletsStyles(bulletStyleClass: string): SmzCardsInfoABuilder<TData, TBuilder> {
-    this._bulletStyleClass = bulletStyleClass;
+    this.bulletStyleClassPrivate = bulletStyleClass;
 
     return this;
   }
 
   public title(dataPath: string, caption: string = ''): SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>> {
-    this._template.title = {
+    this.templateData.title = {
       caption,
       content: {} as SmzCardsTextContent<TData>
-    }
-    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this._builder, this, this._template.title.content, dataPath);
+    };
+    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this.builderRef, this, this.templateData.title.content, dataPath);
   }
 
   public subTitle(dataPath: string): SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>> {
-    this._template.subTitle = {} as SmzCardsTextContent<TData>;
-    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this._builder, this, this._template.subTitle, dataPath);
+    this.templateData.subTitle = {} as SmzCardsTextContent<TData>;
+    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this.builderRef, this, this.templateData.subTitle, dataPath);
   }
 
   public addTag(dataPath: string): SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>> {
     const content = {} as SmzCardsTextContent<TData>;
-    this._template.tags.push(content);
-    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this._builder, this, content, dataPath);
+    this.templateData.tags.push(content);
+    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this.builderRef, this, content, dataPath);
   }
 
   public addInfo(dataPath: string, caption: string = '', bulletStyleClass?: string): SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>> {
@@ -66,24 +66,24 @@ export class SmzCardsInfoABuilder<TData, TBuilder> extends SmzCardsBaseTemplateB
       caption,
       bulletStyleClass,
       content: {} as SmzCardsTextContent<TData>
-    }
-    this._template.infos.push(info);
-    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this._builder, this, info.content, dataPath);
+    };
+    this.templateData.infos.push(info);
+    return new SmzCardsTextBuilder<TData, TBuilder, SmzCardsInfoABuilder<TData, TBuilder>>(this.builderRef, this, info.content, dataPath);
   }
 
   public override get template(): SmzCardsTemplateBuilder<TData, TBuilder> {
 
-    if (this._bulletStyleClass != null) {
-      if (this._template.infos.length === 0) {
+    if (this.bulletStyleClassPrivate !== null && this.bulletStyleClassPrivate !== undefined) {
+      if (this.templateData.infos.length === 0) {
         throw Error('[Smz Cards] You can\'t call \'setBullets\' because there is no info yet.');
       }
 
-      this._template.infos
-        .filter(x => x.bulletStyleClass == null)
-        .forEach(x => x.bulletStyleClass = this._bulletStyleClass);
+      this.templateData.infos
+        .filter((x: { bulletStyleClass?: string }) => x.bulletStyleClass === null || x.bulletStyleClass === undefined)
+        .forEach((x: { bulletStyleClass?: string }) => { x.bulletStyleClass = this.bulletStyleClassPrivate; });
     }
 
-    return this._parent;
+    return this.parentTemplateBuilder;
   }
 
 }

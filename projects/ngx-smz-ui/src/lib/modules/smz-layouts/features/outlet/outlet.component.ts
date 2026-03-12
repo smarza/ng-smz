@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, Component, ContentChildren, forwardRef, HostListener, inject, Input, OnInit, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { RouterDataListenerService } from '../../core/services/router-data-listener.service';
@@ -10,10 +11,10 @@ import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { UiLocalizationDbActions } from '../../../../state/database/ui-localization/ui-localization.actions';
 
 @Component({
-    selector: 'smz-ui-outlet',
-    templateUrl: './outlet.component.html',
-    styleUrls: ['./outlet.component.scss'],
-    standalone: false
+  selector: 'smz-ui-outlet',
+  templateUrl: './outlet.component.html',
+  styleUrls: ['./outlet.component.scss'],
+  standalone: false
 })
 export class OutletComponent implements OnInit, AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate> | undefined;
@@ -80,33 +81,33 @@ export class OutletComponent implements OnInit, AfterContentInit {
       .observe(breakpoints)
       .subscribe(result => {
 
-      if (result.matches) {
+        if (result.matches) {
 
-        console.group('--- breakpointObserver');
+          console.group('--- breakpointObserver');
 
-        breakpoints.forEach(breakpoint => {
-          if (this.breakpointObserver.isMatched(breakpoint)) {
+          breakpoints.forEach(breakpoint => {
+            if (this.breakpointObserver.isMatched(breakpoint)) {
             // this.store.dispatch(new ToastActions.Info(breakpoint));
-            console.log(breakpoint);
-          }
-        })
+              console.log(breakpoint);
+            }
+          });
 
-        console.groupEnd();
+          console.groupEnd();
 
-      }
-    });
+        }
+      });
   }
 
   public ngAfterContentInit() {
     this.templates.forEach((item) => {
       switch (item.getType()) {
-        case 'layout':
-          this.layoutTemplate = item.template;
-          break;
+      case 'layout':
+        this.layoutTemplate = item.template;
+        break;
 
-        case 'content':
-          this.contentTemplate = item.template;
-          break;
+      case 'content':
+        this.contentTemplate = item.template;
+        break;
       }
     });
   }

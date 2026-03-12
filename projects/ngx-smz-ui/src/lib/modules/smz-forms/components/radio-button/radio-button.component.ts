@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len */
+import { Component, Input, OnInit } from '@angular/core';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzRadioControl } from '../../models/control-types';
 import { SmzFormsVisibilityService } from '../../services/smz-forms-visibility.service';
@@ -6,30 +7,26 @@ import { SmzDialogsVisibilityService } from '../../../smz-dialogs/services/smz-d
 import { RadioButtonClickEvent } from 'primeng/radiobutton';
 
 @Component({
-    selector: 'smz-radio-button',
-    templateUrl: './radio-button.component.html',
-    host: { class: 'grid grid-nogutter' },
-    standalone: false
+  selector: 'smz-radio-button',
+  templateUrl: './radio-button.component.html',
+  host: { class: 'grid grid-nogutter' },
+  standalone: false
 })
-export class RadioButtonComponent
-{
+export class RadioButtonComponent implements OnInit {
     @Input() public input: SmzRadioControl<any>;
     @Input() public formId: string;
     @Input() public control: any;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
-    constructor(public formsService: SmzFormsVisibilityService, public dialogVisibility: SmzDialogsVisibilityService)
-    {
+    constructor(public formsService: SmzFormsVisibilityService, public dialogVisibility: SmzDialogsVisibilityService) {
     }
 
-    public ngOnInit(): void
-    {
-        this.formsService.registryDependsOnData(this.input, this.formId);
+    public ngOnInit(): void {
+      this.formsService.registryDependsOnData(this.input, this.formId);
     }
 
-    public emitChange(input: SmzRadioControl<any>, formId: string, event: RadioButtonClickEvent): void
-    {
-        this.formsService.setValue(input, formId, event);
-        this.dialogVisibility.setValue(input, formId, event);
+    public emitChange(input: SmzRadioControl<any>, formId: string, event: RadioButtonClickEvent): void {
+      this.formsService.setValue(input, formId, event);
+      this.dialogVisibility.setValue(input, formId, event);
     }
 
 }

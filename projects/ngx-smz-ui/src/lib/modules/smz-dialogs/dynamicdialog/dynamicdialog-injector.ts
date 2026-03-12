@@ -2,15 +2,21 @@ import { Injector, Type, InjectionToken } from '@angular/core';
 
 export class DynamicDialogInjector implements Injector {
 
-	constructor(private _parentInjector: Injector, private _additionalTokens: WeakMap<any, any>) { }
+  constructor(
+    private readonly parentInjector: Injector,
+    private readonly additionalTokens: WeakMap<object, unknown>
+  ) { }
 
-	get<T>(token: Type<T> | InjectionToken<T>, notFoundValue?: T, flags?: InjectionToken<T>): T;
-	get(token: any, notFoundValue?: any);
-	get(token: any, notFoundValue?: any, flags?: any) {
-		const value = this._additionalTokens.get(token);
+  public get<T>(token: Type<T> | InjectionToken<T>, notFoundValue?: T, flags?: InjectionToken<T>): T;
+  public get(token: unknown, notFoundValue?: unknown): unknown;
+  public get(token: unknown, notFoundValue?: unknown, flags?: unknown): unknown {
+    void flags;
+    const value = this.additionalTokens.get(token as object);
 
-		if (value) return value;
+    if (value !== undefined) {
+      return value;
+    }
 
-		return this._parentInjector.get<any>(token, notFoundValue);
-	}
+    return this.parentInjector.get(token as Type<unknown>, notFoundValue);
+  }
 }

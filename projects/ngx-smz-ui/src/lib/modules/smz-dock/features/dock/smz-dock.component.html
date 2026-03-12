@@ -1,6 +1,6 @@
-@if (dockService.dockItems != null) {
-  <p-dock [model]="dockService.dockItems" position="bottom" [ngClass]="{ 'hidden': dockService.dockItems.length === 0}">
-    <ng-template pTemplate="item" let-item>
+<div class="dock-window fixed bottom-0 left-0 right-0 z-50">
+  <p-dock [model]="dockService.dockItems()" position="bottom" [ngClass]="{ 'hidden': dockService.dockItems().length === 0 }">
+    <ng-template #item let-item>
       <div class="w-full relative cursor-pointer" (click)="execute(item)">
         <img [src]="item.icon" width="100%">
         @if (item.label != null) {
@@ -11,4 +11,4 @@
       </div>
     </ng-template>
   </p-dock>
-}
+</div>

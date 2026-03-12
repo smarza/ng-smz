@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { SmzCommentsState } from '../../modules/smz-comments/models/smz-comments-state';
 
 export class SmzCommentsBuilder {
@@ -40,37 +41,37 @@ export class SmzCommentsBuilder {
   public setLocale(language: 'pt-BR' | 'en-US'): SmzCommentsBuilder {
 
     switch (language) {
-      case 'pt-BR':
-        this._state.locale = {
-          code: language,
-          title: 'Comentários',
-          emptyMessage: 'Nenhum Comentário.',
-          refreshButton: 'ATUALIZAR',
-          createButton: 'NOVO',
-          updateMessage: 'Última atualização',
-          firstMessage: 'Seja o primeiro a fazer um comentário.',
-          answser: 'Responder'
-        };
+    case 'pt-BR':
+      this._state.locale = {
+        code: language,
+        title: 'Comentários',
+        emptyMessage: 'Nenhum Comentário.',
+        refreshButton: 'ATUALIZAR',
+        createButton: 'NOVO',
+        updateMessage: 'Última atualização',
+        firstMessage: 'Seja o primeiro a fazer um comentário.',
+        answser: 'Responder'
+      };
 
-        break;
+      break;
 
-      case 'en-US':
+    case 'en-US':
 
-        this._state.locale = {
-          code: language,
-          title: 'Comments',
-          emptyMessage: 'No comments.',
-          refreshButton: 'REFRESH',
-          createButton: 'NEW',
-          updateMessage: 'Last update',
-          firstMessage: 'Be the first to make a comment.',
-          answser: 'Answer'
-        };
+      this._state.locale = {
+        code: language,
+        title: 'Comments',
+        emptyMessage: 'No comments.',
+        refreshButton: 'REFRESH',
+        createButton: 'NEW',
+        updateMessage: 'Last update',
+        firstMessage: 'Be the first to make a comment.',
+        answser: 'Answer'
+      };
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
 
     return this;

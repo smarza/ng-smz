@@ -41,7 +41,7 @@ export class TenantsState {
             items: result,
           });
         })
-    );
+      );
   }
 
   @Action(TenantsActions.Create)
@@ -52,7 +52,7 @@ export class TenantsState {
           items: [ result, ...ctx.getState().items ]
         });
         const displayName = GlobalInjector.config.locale.authorization.tenant.displayName;
-        ctx.dispatch(new ToastActions.Success(`${displayName} criada com sucesso`))
+        ctx.dispatch(new ToastActions.Success(`${displayName} criada com sucesso`));
       })
     );
   }
@@ -65,7 +65,7 @@ export class TenantsState {
           items: replaceItem(ctx.getState().items, result)
         });
         const displayName = GlobalInjector.config.locale.authorization.tenant.displayName;
-        ctx.dispatch(new ToastActions.Success(`${displayName} atualizado com sucesso`))
+        ctx.dispatch(new ToastActions.Success(`${displayName} atualizado com sucesso`));
       })
     );
   }
@@ -78,7 +78,7 @@ export class TenantsState {
           items: [ ...ctx.getState().items.filter(x => x.alias !== action.alias) ]
         });
         const displayName = GlobalInjector.config.locale.authorization.tenant.displayName;
-        ctx.dispatch(new ToastActions.Success(`${displayName} excluído com sucesso`))
+        ctx.dispatch(new ToastActions.Success(`${displayName} excluído com sucesso`));
       })
     );
   }

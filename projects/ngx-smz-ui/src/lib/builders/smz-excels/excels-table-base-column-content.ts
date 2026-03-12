@@ -11,31 +11,30 @@ import { SmzExcelsTableColumnsBuilder } from './excels-table-columns';
 export class SmzExcelsTableColumnTextBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnTextBuilder> {
   protected override that = this;
 
-  constructor(protected _builder: SmzExcelsTableColumnsBuilder, protected _state: SmzExcelColumn) {
+  constructor(protected columnsBuilderRef: SmzExcelsTableColumnsBuilder, protected columnStateRef: SmzExcelColumn) {
     super();
 
-    this._state.dataType = SmzExcelDataDefinitions.Text;
+    this.columnStateRef.dataType = SmzExcelDataDefinitions.Text;
   }
 
   public setMaxWidthInPixels(maxWidth: number, resolution: number = undefined): SmzExcelsTableColumnTextBuilder {
-    this._state.maxWidth = getWidthInPoints(maxWidth, resolution);
+    this.columnStateRef.maxWidth = getWidthInPoints(maxWidth, resolution);
     return this.that;
   }
 
   public setMaxWidthInPoints(maxWidth: number): SmzExcelsTableColumnTextBuilder {
-    this._state.maxWidth = maxWidth;
+    this.columnStateRef.maxWidth = maxWidth;
     return this.that;
   }
 
-  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnTextBuilder
-  {
-    this._state.isMultilined = true;
-    this._state.newLineSeparator = overrideNewlineSeparator ?? this._builder._.workbookModel.globalColumnBehavior.newLineSeparator;
+  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnTextBuilder {
+    this.columnStateRef.isMultilined = true;
+    this.columnStateRef.newLineSeparator = overrideNewlineSeparator ?? this.columnsBuilderRef.excelStateRef.workbookModel.globalColumnBehavior.newLineSeparator;
     return this.that;
   }
 
   public get column(): SmzExcelsTableColumnsBuilder {
-    return this._builder;
+    return this.columnsBuilderRef;
   }
 
 }
@@ -43,36 +42,35 @@ export class SmzExcelsTableColumnTextBuilder extends SmzBuilderUtilities<SmzExce
 export class SmzExcelsTableColumnDateBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnDateBuilder> {
   protected override that = this;
 
-  constructor(protected _builder: SmzExcelsTableColumnsBuilder, protected _state: SmzExcelColumn) {
+  constructor(protected columnsBuilderRef: SmzExcelsTableColumnsBuilder, protected columnStateRef: SmzExcelColumn) {
     super();
 
-    this._state.dataType = SmzExcelDataDefinitions.DateTime;
+    this.columnStateRef.dataType = SmzExcelDataDefinitions.DateTime;
   }
 
   public setMaxWidthInPixels(maxWidth: number, resolution: number = undefined): SmzExcelsTableColumnDateBuilder {
-    this._state.maxWidth = getWidthInPoints(maxWidth, resolution);
+    this.columnStateRef.maxWidth = getWidthInPoints(maxWidth, resolution);
     return this.that;
   }
 
   public setMaxWidthInPoints(maxWidth: number): SmzExcelsTableColumnDateBuilder {
-    this._state.maxWidth = maxWidth;
+    this.columnStateRef.maxWidth = maxWidth;
     return this.that;
   }
 
   public setDateFormat(dataFormat: string): SmzExcelsTableColumnDateBuilder {
-    this._state.dataFormat = dataFormat;
+    this.columnStateRef.dataFormat = dataFormat;
     return this.that;
   }
 
-  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnDateBuilder
-  {
-    this._state.isMultilined = true;
-    this._state.newLineSeparator = overrideNewlineSeparator ?? this._builder._.workbookModel.globalColumnBehavior.newLineSeparator;
+  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnDateBuilder {
+    this.columnStateRef.isMultilined = true;
+    this.columnStateRef.newLineSeparator = overrideNewlineSeparator ?? this.columnsBuilderRef.excelStateRef.workbookModel.globalColumnBehavior.newLineSeparator;
     return this.that;
   }
 
   public get column(): SmzExcelsTableColumnsBuilder {
-    return this._builder;
+    return this.columnsBuilderRef;
   }
 
 }
@@ -80,31 +78,30 @@ export class SmzExcelsTableColumnDateBuilder extends SmzBuilderUtilities<SmzExce
 export class SmzExcelsTableColumnAutoDetectBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnAutoDetectBuilder> {
   protected override that = this;
 
-  constructor(protected _builder: SmzExcelsTableColumnsBuilder, protected _state: SmzExcelColumn) {
+  constructor(protected columnsBuilderRef: SmzExcelsTableColumnsBuilder, protected columnStateRef: SmzExcelColumn) {
     super();
 
-    this._state.dataType = SmzExcelDataDefinitions.AutoDetect;
+    this.columnStateRef.dataType = SmzExcelDataDefinitions.AutoDetect;
   }
 
   public setMaxWidthInPixels(maxWidth: number, resolution: number = undefined): SmzExcelsTableColumnAutoDetectBuilder {
-    this._state.maxWidth = getWidthInPoints(maxWidth, resolution);
+    this.columnStateRef.maxWidth = getWidthInPoints(maxWidth, resolution);
     return this.that;
   }
 
   public setMaxWidthInPoints(maxWidth: number): SmzExcelsTableColumnAutoDetectBuilder {
-    this._state.maxWidth = maxWidth;
+    this.columnStateRef.maxWidth = maxWidth;
     return this.that;
   }
 
-  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnAutoDetectBuilder
-  {
-    this._state.isMultilined = true;
-    this._state.newLineSeparator = overrideNewlineSeparator ?? this._builder._.workbookModel.globalColumnBehavior.newLineSeparator;
+  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnAutoDetectBuilder {
+    this.columnStateRef.isMultilined = true;
+    this.columnStateRef.newLineSeparator = overrideNewlineSeparator ?? this.columnsBuilderRef.excelStateRef.workbookModel.globalColumnBehavior.newLineSeparator;
     return this.that;
   }
 
   public get column(): SmzExcelsTableColumnsBuilder {
-    return this._builder;
+    return this.columnsBuilderRef;
   }
 
 }
@@ -112,11 +109,11 @@ export class SmzExcelsTableColumnAutoDetectBuilder extends SmzBuilderUtilities<S
 export class SmzExcelsTableColumnNumberBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnNumberBuilder> {
   protected override that = this;
 
-  constructor(protected _builder: SmzExcelsTableColumnsBuilder, protected _state: SmzExcelColumn) {
+  constructor(protected columnsBuilderRef: SmzExcelsTableColumnsBuilder, protected columnStateRef: SmzExcelColumn) {
     super();
 
-    this._state.dataType = SmzExcelDataDefinitions.Number;
-    this._state.dataFormat = null;
+    this.columnStateRef.dataType = SmzExcelDataDefinitions.Number;
+    this.columnStateRef.dataFormat = null;
   }
 
   public useCurrencyFormat(currencySymbol?: string): SmzExcelsTableColumnNumberBuilder {
@@ -124,53 +121,52 @@ export class SmzExcelsTableColumnNumberBuilder extends SmzBuilderUtilities<SmzEx
 
     const numberFormat = ' #,##0.00'; // Intl.NumberFormat(this.locale, { style: 'decimal', minimumFractionDigits: 2}).format(0);
 
-    this._state.dataFormat = `${currencySymbol ?? getCurrencySymbol(getLocaleCurrencyCode(locale), 'wide', locale)} ${numberFormat}`;
+    this.columnStateRef.dataFormat = `${currencySymbol ?? getCurrencySymbol(getLocaleCurrencyCode(locale), 'wide', locale)} ${numberFormat}`;
 
     return this.that;
   }
 
   public usePercentageFormat(): SmzExcelsTableColumnNumberBuilder {
-    this._state.dataFormat = '0.00 %';
+    this.columnStateRef.dataFormat = '0.00 %';
 
     return this.that;
   }
 
 
   public setCustomFormat(format: string): SmzExcelsTableColumnNumberBuilder {
-    this._state.dataFormat = format;
+    this.columnStateRef.dataFormat = format;
 
     return this.that;
   }
 
   public setMaxWidthInPixels(maxWidth: number, resolution: number = undefined): SmzExcelsTableColumnNumberBuilder {
-    this._state.maxWidth = getWidthInPoints(maxWidth, resolution);
+    this.columnStateRef.maxWidth = getWidthInPoints(maxWidth, resolution);
     return this.that;
   }
 
   public setMaxWidthInPoints(maxWidth: number): SmzExcelsTableColumnNumberBuilder {
-    this._state.maxWidth = maxWidth;
+    this.columnStateRef.maxWidth = maxWidth;
     return this.that;
   }
 
   public setFormat(format: string): SmzExcelsTableColumnNumberBuilder {
-    this._state.dataFormat = format;
+    this.columnStateRef.dataFormat = format;
     return this.that;
   }
 
   public useSubTotal(): SmzExcelsTableColumnNumberBuilder {
-    this._state.hasSubTotal = true;
+    this.columnStateRef.hasSubTotal = true;
     return this.that;
   }
 
-  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnNumberBuilder
-  {
-    this._state.isMultilined = true;
-    this._state.newLineSeparator = overrideNewlineSeparator ?? this._builder._.workbookModel.globalColumnBehavior.newLineSeparator;
+  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnNumberBuilder {
+    this.columnStateRef.isMultilined = true;
+    this.columnStateRef.newLineSeparator = overrideNewlineSeparator ?? this.columnsBuilderRef.excelStateRef.workbookModel.globalColumnBehavior.newLineSeparator;
     return this.that;
   }
 
   public get column(): SmzExcelsTableColumnsBuilder {
-    return this._builder;
+    return this.columnsBuilderRef;
   }
 
 }
@@ -178,31 +174,30 @@ export class SmzExcelsTableColumnNumberBuilder extends SmzBuilderUtilities<SmzEx
 export class SmzExcelsTableColumnHyperlinkBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnHyperlinkBuilder> {
   protected override that = this;
 
-  constructor(protected _builder: SmzExcelsTableColumnsBuilder, protected _state: SmzExcelColumn) {
+  constructor(protected columnsBuilderRef: SmzExcelsTableColumnsBuilder, protected columnStateRef: SmzExcelColumn) {
     super();
 
-    this._state.dataType = SmzExcelDataDefinitions.HyperLink;
+    this.columnStateRef.dataType = SmzExcelDataDefinitions.HyperLink;
   }
 
   public setMaxWidthInPixels(maxWidth: number, resolution: number = undefined): SmzExcelsTableColumnHyperlinkBuilder {
-    this._state.maxWidth = getWidthInPoints(maxWidth, resolution);
+    this.columnStateRef.maxWidth = getWidthInPoints(maxWidth, resolution);
     return this.that;
   }
 
   public setMaxWidthInPoints(maxWidth: number): SmzExcelsTableColumnHyperlinkBuilder {
-    this._state.maxWidth = maxWidth;
+    this.columnStateRef.maxWidth = maxWidth;
     return this.that;
   }
 
-  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnHyperlinkBuilder
-  {
-    this._state.isMultilined = true;
-    this._state.newLineSeparator = overrideNewlineSeparator ?? this._builder._.workbookModel.globalColumnBehavior.newLineSeparator;
+  public setAsMultilined(overrideNewlineSeparator?: string): SmzExcelsTableColumnHyperlinkBuilder {
+    this.columnStateRef.isMultilined = true;
+    this.columnStateRef.newLineSeparator = overrideNewlineSeparator ?? this.columnsBuilderRef.excelStateRef.workbookModel.globalColumnBehavior.newLineSeparator;
     return this.that;
   }
 
   public get column(): SmzExcelsTableColumnsBuilder {
-    return this._builder;
+    return this.columnsBuilderRef;
   }
 
 }

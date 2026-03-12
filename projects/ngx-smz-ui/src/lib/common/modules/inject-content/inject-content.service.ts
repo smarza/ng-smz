@@ -1,35 +1,20 @@
 import { ComponentRef, Injectable } from '@angular/core';
 
 @Injectable({
-    providedIn: 'root'
-  })
-export class InjectContentService
-{
-    // public componentRefs: Map<string, ComponentRef<any>> = new Map<string, ComponentRef<any>>();
-    public ref: any;
-    constructor()
-    {
+  providedIn: 'root'
+})
+export class InjectContentService {
+  public ref: ComponentRef<unknown> | null = null;
 
-    }
+  public setComponent(ref: ComponentRef<unknown>): void {
+    this.ref = ref;
+  }
 
-    public setComponent(ref: ComponentRef<any>): void
-    {
-        // console.log('InjectContentService size', this.componentRefs.size);
-        // this.componentRefs.set(key, ref);
-        this.ref = ref;
-    }
+  public deleteComponent(): void {
+    this.ref = null;
+  }
 
-    public deleteComponent(): void
-    {
-        // console.log('deleting', key, this.componentRefs);
-        // this.componentRefs.delete(key);
-        this.ref = null;
-    }
-
-    public getComponent(): any
-    {
-        return this.ref.instance;
-        // return this.componentRefs.get(key).instance;
-    }
-
+  public getComponent(): unknown {
+    return this.ref?.instance;
+  }
 }

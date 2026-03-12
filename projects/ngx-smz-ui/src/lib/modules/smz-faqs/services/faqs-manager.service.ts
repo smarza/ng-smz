@@ -8,37 +8,32 @@ import { SmzFaqsConfig } from '../smz-faqs.config';
 
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
-export class FaqsManagerService
-{
-    public dbData$: Observable<DbData<FaqDetails[]>>;
-    public currentTag: string;
-    constructor(private store: Store, public config: SmzFaqsConfig) { }
+export class FaqsManagerService {
+  public dbData$: Observable<DbData<FaqDetails[]>>;
+  public currentTag: string;
+  constructor(private store: Store, public config: SmzFaqsConfig) { }
 
-    public loadTag(): void
-    {
-        // LER DADOS
-        this.store.dispatch(new FaqsDbActions.LoadAll(this.currentTag));
+  public loadTag(): void {
+    // LER DADOS
+    this.store.dispatch(new FaqsDbActions.LoadAll(this.currentTag));
 
-        // ATUALIZAR SELECTOR DA LISTA
-        this.dbData$ = this.store.select(FaqsDbSelector.all(this.currentTag)) as Observable<DbData<FaqDetails[]>>;
-    }
+    // ATUALIZAR SELECTOR DA LISTA
+    this.dbData$ = this.store.select(FaqsDbSelector.all(this.currentTag)) as Observable<DbData<FaqDetails[]>>;
+  }
 
-    public create(data: FaqCreation): void
-    {
-        this.store.dispatch(new FaqsDbActions.Create(data));
-    }
+  public create(data: FaqCreation): void {
+    this.store.dispatch(new FaqsDbActions.Create(data));
+  }
 
-    public update(data: FaqUpdate): void
-    {
-        this.store.dispatch(new FaqsDbActions.Update(data));
-    }
+  public update(data: FaqUpdate): void {
+    this.store.dispatch(new FaqsDbActions.Update(data));
+  }
 
-    public delete(id: string): void
-    {
-        this.store.dispatch(new FaqsDbActions.Delete(id, this.currentTag));
-    }
+  public delete(id: string): void {
+    this.store.dispatch(new FaqsDbActions.Delete(id, this.currentTag));
+  }
 
 
 }

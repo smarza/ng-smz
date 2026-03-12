@@ -4,11 +4,11 @@ import { TableClearExtensionDirective } from './table-clear-extension.directive'
 import { InputClearExtensionDirective } from './input-clear-extension.directive';
 
 @NgModule({
-    imports: [
-        CommonModule
-    ],
-    declarations: [TableClearExtensionDirective, InputClearExtensionDirective],
-    exports: [TableClearExtensionDirective, InputClearExtensionDirective],
+  imports: [
+    CommonModule
+  ],
+  declarations: [TableClearExtensionDirective, InputClearExtensionDirective],
+  exports: [TableClearExtensionDirective, InputClearExtensionDirective],
 })
 
 export class RbkTableFilterClearDirectivesModule { }

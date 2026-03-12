@@ -1,37 +1,47 @@
 import { LayoutPosition } from 'chart.js';
 import { BaseChartBuilder } from '../base-chart-builder';
 
-export class LegendBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData>
-{
+interface ChartOptionsWithLegend {
+  plugins?: { legend?: { display?: boolean; position?: LayoutPosition } };
+}
 
-    constructor(private _builder: TFactory)
-    {
-        const opts = (this._builder as any)._chart?.config?.options ?? {};
-        if (opts.plugins == null) opts.plugins = {};
-        if (opts.plugins.legend == null) opts.plugins.legend = {};
-        opts.plugins.legend.display = true;
-    }
+export class LegendBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData> {
 
-    public align(align: 'start' | 'center' | 'end'): LegendBuilder<TFactory, TData> {
-        return this;
+  constructor(private builderRef: TFactory) {
+    const opts = (this.builderRef.chartInstance?.config?.options ?? {}) as ChartOptionsWithLegend;
+    if (opts.plugins === null || opts.plugins === undefined) {
+      (opts as { plugins?: Record<string, unknown> }).plugins = {};
     }
+    if (opts.plugins.legend === null || opts.plugins.legend === undefined) {
+      opts.plugins.legend = {};
+    }
+    opts.plugins.legend.display = true;
+  }
 
-    public at(position: LayoutPosition): LegendBuilder<TFactory, TData> {
-        const opts = (this._builder as any)._chart?.config?.options ?? {};
-        if (opts.plugins?.legend) opts.plugins.legend.position = position;
-        return this;
-    }
+  public align(alignParam: 'start' | 'center' | 'end'): LegendBuilder<TFactory, TData> {
+    void alignParam;
+    return this;
+  }
 
-    public title(title: string): LegendBuilder<TFactory, TData> {
-        return this;
+  public at(position: LayoutPosition): LegendBuilder<TFactory, TData> {
+    const opts = (this.builderRef.chartInstance?.config?.options ?? {}) as ChartOptionsWithLegend;
+    if (opts.plugins?.legend) {
+      opts.plugins.legend.position = position;
     }
+    return this;
+  }
 
-    public usePointStyles(): LegendBuilder<TFactory, TData> {
-        return this;
-    }
+  public title(titleParam: string): LegendBuilder<TFactory, TData> {
+    void titleParam;
+    return this;
+  }
 
-    public get chart(): TFactory {
-        return this._builder;
-    }
+  public usePointStyles(): LegendBuilder<TFactory, TData> {
+    return this;
+  }
+
+  public get chart(): TFactory {
+    return this.builderRef;
+  }
 
 }

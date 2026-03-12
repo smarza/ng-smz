@@ -1,16 +1,17 @@
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
 import { Directive, Input, NgModule, TemplateRef, ViewContainerRef } from '@angular/core';
 
 @Directive({
-    selector: '[customNgForOf]',
-    standalone: false
+  selector: '[customNgForOf]',
+  standalone: false
 })
 export class CustomNgForDirective {
   constructor(
-    private templateRef: TemplateRef<any>,
+    private templateRef: TemplateRef<{ $implicit: { type: string; value: unknown } }>,
     private viewContainer: ViewContainerRef
   ) { }
 
-  @Input() public set customNgForOf(context: any[]) {
+  @Input() public set customNgForOf(context: unknown[]) {
     this.viewContainer.clear();
     for (const item of context) {
       this.viewContainer.createEmbeddedView(
@@ -20,7 +21,7 @@ export class CustomNgForDirective {
     }
   }
 
-  private parseItem(item: unknown): any {
+  private parseItem(item: unknown): { type: string; value: unknown } {
     return {
       type: typeof item === 'string' ? 'string' : 'object',
       value: item

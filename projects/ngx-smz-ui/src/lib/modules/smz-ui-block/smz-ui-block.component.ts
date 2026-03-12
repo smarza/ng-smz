@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { SmzUiBlockService } from './smz-ui-block.service';
 
@@ -8,15 +9,15 @@ export interface SmzUiBlockConfig {
 }
 
 @Component({
-    selector: 'smz-ui-block',
-    template: `
+  selector: 'smz-ui-block',
+  template: `
   @for (block of service.blocks; track block) {
     <p-blockUI [target]="block.component" [blocked]="block.blocked">
       <i class="pi pi-lock" style="font-size: 2rem"></i>
     </p-blockUI>
   }
   `,
-    standalone: false
+  standalone: false
 })
 
 export class SmzUiBlockComponent implements OnInit {
@@ -25,7 +26,7 @@ export class SmzUiBlockComponent implements OnInit {
 
   ngOnInit() {
     this.service.onChanges.subscribe(() => {
-      this.cdf.markForCheck()
+      this.cdf.markForCheck();
     });
   }
 }

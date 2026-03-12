@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { RolesDetails } from '../../../../models/roles-details';
@@ -18,15 +19,15 @@ import { AuthClaimDefinitions } from '../../../../models/auth-claim-definitions'
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
 
 @Component({
-    selector: 'app-roles-page',
-    templateUrl: 'roles-page.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'app-roles-page',
+  templateUrl: 'roles-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
 export class RolesPageComponent implements OnInit {
   public roles$ = inject(Store).select(RolesSelectors.all);
   public tableState: SmzTableState = this.buildTableState();
-  public canCreateClaims = [AuthClaimDefinitions.MANAGE_APPLICATION_WIDE_ROLES, AuthClaimDefinitions.MANAGE_TENANT_SPECIFIC_ROLES]
+  public canCreateClaims = [AuthClaimDefinitions.MANAGE_APPLICATION_WIDE_ROLES, AuthClaimDefinitions.MANAGE_TENANT_SPECIFIC_ROLES];
   constructor(private store: Store, private dialogs: SmzDialogsService) { }
 
   public ngOnInit(): void {

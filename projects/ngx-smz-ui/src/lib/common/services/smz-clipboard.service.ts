@@ -8,11 +8,12 @@ import { SmzDialogsService } from '../../modules/smz-dialogs/services/smz-dialog
   providedIn: 'root'
 })
 export class SmzClipboardService {
-  clipboardText: string = '';
+  public clipboardText = '';
 
-  constructor(private dialogs: SmzDialogsService, private store: Store) { }
+  constructor(private dialogs: SmzDialogsService, private store: Store) {
+  }
 
-  public copy(val: string, notification: 'none' | 'dialog' | 'toast' = 'toast'){
+  public copy(val: string, notification: 'none' | 'dialog' | 'toast' = 'toast'): void {
     const selBox = document.createElement('textarea');
     selBox.style.position = 'fixed';
     selBox.style.left = '0';
@@ -34,7 +35,7 @@ export class SmzClipboardService {
           extraSmall: { row: 'col-10' },
           large: { row: 'col-4' },
           extraLarge: { row: 'col-3' },
-      }
+        }
       });
     }
     else if (notification === 'toast') {
@@ -44,16 +45,8 @@ export class SmzClipboardService {
 
   public async readFromClipboard(): Promise<string> {
     if (navigator.clipboard) {
-      try {
-        const text = await navigator.clipboard.readText();
-        return text;
-      } catch (err) {
-        console.error('Falha ao ler da área de transferência: ', err);
-        throw err;
-      }
-    } else {
-      console.warn('A API de área de transferência não é suportada neste navegador.');
-      return '';
+      return await navigator.clipboard.readText();
     }
+    return '';
   }
 }

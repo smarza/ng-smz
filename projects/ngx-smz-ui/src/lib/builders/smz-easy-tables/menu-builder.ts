@@ -7,7 +7,7 @@ import { SmzDocumentWidthTypes } from '../smz-documents/document-base-cell';
 import { SmzEasyTableBuilder } from './state-builder';
 
 export class SmzEasyMenuTableBuilder {
-  constructor(private _tableBuilder: SmzEasyTableBuilder, items: SmzMenuItem[] = []) {
+  constructor(private tableBuilderRef: SmzEasyTableBuilder, items: SmzMenuItem[] = []) {
 
     const key = uuidv4();
 
@@ -19,7 +19,7 @@ export class SmzEasyMenuTableBuilder {
 
     const header: SmzEasyTableHeader = { key, isVisible: true, label: '', widthClass: '', styleClass: '', sort: null, searchPath: '', sortPath: '' };
 
-    this._tableBuilder._tempMenu = {
+    this.tableBuilderRef.tempMenuRef = {
       header,
       column
     };
@@ -27,112 +27,119 @@ export class SmzEasyMenuTableBuilder {
   }
 
   public setHeader(header: string): SmzEasyMenuTableBuilder {
-    this._tableBuilder._tempMenu.header.label = header;
+    this.tableBuilderRef.tempMenuRef.header.label = header;
     return this;
   }
 
   public setWidth(widthClass: SmzDocumentWidthTypes): SmzEasyMenuTableBuilder {
-    this._tableBuilder._tempMenu.header.widthClass = widthClass;
+    this.tableBuilderRef.tempMenuRef.header.widthClass = widthClass;
     return this;
   }
 
   public setHeaderStyles(styleClass: string): SmzEasyMenuTableBuilder {
-    this._tableBuilder._tempMenu.header.styleClass = styleClass;
+    this.tableBuilderRef.tempMenuRef.header.styleClass = styleClass;
     return this;
   }
 
-  public useDynamic(callback: (row: any) => SmzMenuItem[]): SmzEasyMenuTableBuilder {
+  public useDynamic(callback: (row: unknown) => SmzMenuItem[]): SmzEasyMenuTableBuilder {
 
-    if ((this._tableBuilder._tempMenu.column?.content as SmzEasyTableActionContent)?.items != null && (this._tableBuilder._tempMenu.column?.content as SmzEasyTableActionContent)?.items.length > 0) {
+    const actionContent = this.tableBuilderRef.tempMenuRef.column?.content as SmzEasyTableActionContent | undefined;
+    if (actionContent?.items !== null && actionContent?.items !== undefined && actionContent.items.length > 0) {
       throw Error('[Smz Eazy Table] You can\'t call \'dynamicMenu\' if the menu items are already set.');
     }
 
-    (this._tableBuilder._tempMenu.column.content as SmzEasyTableActionContent).callback = callback;
-    (this._tableBuilder._tempMenu.column.content as SmzEasyTableActionContent).items = null;
+    (this.tableBuilderRef.tempMenuRef.column.content as SmzEasyTableActionContent).callback = callback;
+    (this.tableBuilderRef.tempMenuRef.column.content as SmzEasyTableActionContent).items = null;
 
     return this;
   }
 
   public item(label: string, icon: string = null, tooltip: string = null): SmzMenuItemEasyTableBuilder {
 
-    if ((this._tableBuilder._tempMenu.column?.content as SmzEasyTableActionContent)?.callback != null) {
+    if ((this.tableBuilderRef.tempMenuRef.column?.content as SmzEasyTableActionContent)?.callback !== null
+      && (this.tableBuilderRef.tempMenuRef.column?.content as SmzEasyTableActionContent)?.callback !== undefined) {
       throw Error('[Smz Eazy Table] You can\'t call \'item\' while using dynamic menu.');
     }
 
     const item: SmzMenuItem = { label, icon, tooltip, transforms: [], visible: true, disabled: false };
-    (this._tableBuilder._tempMenu.column.content as SmzEasyTableActionContent).items.push(item);
+    (this.tableBuilderRef.tempMenuRef.column.content as SmzEasyTableActionContent).items.push(item);
 
     return new SmzMenuItemEasyTableBuilder(this, null, item);
   }
 
   public separator(): SmzEasyMenuTableBuilder {
 
-    if ((this._tableBuilder._tempMenu.column?.content as SmzEasyTableActionContent)?.callback != null) {
+    if ((this.tableBuilderRef.tempMenuRef.column?.content as SmzEasyTableActionContent)?.callback !== null
+      && (this.tableBuilderRef.tempMenuRef.column?.content as SmzEasyTableActionContent)?.callback !== undefined) {
       throw Error('[Smz Eazy Table] You can\'t call \'separator\' while using dynamic menu.');
     }
 
-    (this._tableBuilder._tempMenu.column.content as SmzEasyTableActionContent).items.push({ separator: true });
+    (this.tableBuilderRef.tempMenuRef.column.content as SmzEasyTableActionContent).items.push({ separator: true });
     return this;
   }
 
   public get table(): SmzEasyTableBuilder {
-    return this._tableBuilder;
+    return this.tableBuilderRef;
   }
 
 }
 
 export class SmzMenuItemEasyTableBuilder {
-  constructor(private _menuBuilder: SmzEasyMenuTableBuilder, private _parent: SmzMenuItemEasyTableBuilder, private _item: SmzMenuItem) {
+  constructor(
+    private menuBuilderRef: SmzEasyMenuTableBuilder,
+    private parentRef: SmzMenuItemEasyTableBuilder,
+    private itemRef: SmzMenuItem
+  ) {
 
   }
 
   public addChild(label: string, icon: string = null): SmzMenuItemEasyTableBuilder {
-    if (this._item.items == null) {
-      this._item.items = [];
+    if (this.itemRef.items === null || this.itemRef.items === undefined) {
+      this.itemRef.items = [];
     }
     const item: SmzMenuItem = { label, icon, transforms: [] };
-    this._item.items.push(item);
+    this.itemRef.items.push(item);
 
-    return new SmzMenuItemEasyTableBuilder(this._menuBuilder, this, item);
+    return new SmzMenuItemEasyTableBuilder(this.menuBuilderRef, this, item);
   }
 
   public setCallback<T>(callback: (item: T) => void): SmzMenuItemEasyTableBuilder {
-    this._item.command = callback;
+    this.itemRef.command = callback;
     return this;
   }
 
   public setRedirect(paths: string[]): SmzMenuItemEasyTableBuilder {
-    this._item.routerLink = paths;
+    this.itemRef.routerLink = paths;
     return this;
   }
 
   public setVisibilityRule<T>(callback: (item: T) => boolean): SmzMenuItemEasyTableBuilder {
-    this._item.conditional = { condition: callback, property: 'visible' };
+    this.itemRef.conditional = { condition: callback, property: 'visible' };
     return this;
   }
 
   public setActivationRule<T>(callback: (item: T) => boolean): SmzMenuItemEasyTableBuilder {
-    this._item.conditional = { condition: callback, property: 'disabled' };
+    this.itemRef.conditional = { condition: callback, property: 'disabled' };
     return this;
   }
 
   public hide(): SmzMenuItemEasyTableBuilder {
-    this._item.visible = false;
+    this.itemRef.visible = false;
     return this;
   }
 
   public disable(): SmzMenuItemEasyTableBuilder {
-    this._item.disabled = true;
+    this.itemRef.disabled = true;
     return this;
   }
 
   public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuItemEasyTableBuilder {
-    this._item.transforms.push(callback);
+    this.itemRef.transforms.push(callback);
     return this;
   }
 
   public askForConfirmation(title: string, message: string): SmzMenuItemEasyTableBuilder {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: false
@@ -141,7 +148,7 @@ export class SmzMenuItemEasyTableBuilder {
   }
 
   public askForCriticalConfirmation(title: string, message: string): SmzMenuItemEasyTableBuilder {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: true
@@ -150,11 +157,11 @@ export class SmzMenuItemEasyTableBuilder {
   }
 
   public get menu(): SmzEasyMenuTableBuilder {
-    return this._menuBuilder;
+    return this.menuBuilderRef;
   }
 
   public applyChild(): SmzMenuItemEasyTableBuilder {
-    return this._parent;
+    return this.parentRef;
   }
 
 }

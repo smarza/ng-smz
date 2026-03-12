@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Selector, createSelector } from '@ngxs/store';
 import { UsersStateModel, UsersState } from './users.state';
 import { UserDetails } from '../../models/user-details';
@@ -20,9 +21,7 @@ export class UsersSelectors {
   }
 
   public static single(username: string) {
-    return createSelector([UsersState], (state: UsersStateModel) => {
-      return state.items.find(x => x.username === username);
-    });
+    return createSelector([UsersState], (state: UsersStateModel) => state.items.find(x => x.username === username));
   }
 
 }

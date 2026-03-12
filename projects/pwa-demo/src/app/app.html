@@ -1,0 +1,36 @@
+<div class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+  <header class="bg-slate-900 text-white px-4 py-4 shadow">
+    <h1 class="text-xl font-semibold m-0">PWA Demo</h1>
+    <p class="text-slate-300 text-sm mt-1 m-0">Angular + Tailwind + UI nativa</p>
+  </header>
+
+  <main class="flex-1 p-4 max-w-2xl w-full mx-auto">
+    <section class="bg-white rounded-lg shadow p-6 mb-6">
+      <router-outlet />
+    </section>
+
+    <section class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold mt-0 mb-3">Rotas</h2>
+      <nav class="flex flex-col gap-2">
+        <a
+          routerLink="/home"
+          routerLinkActive="bg-slate-100 font-medium"
+          class="block px-4 py-2 rounded border border-slate-200 hover:bg-slate-50 no-underline text-slate-700"
+        >
+          Início
+        </a>
+        <a
+          routerLink="/about"
+          routerLinkActive="bg-slate-100 font-medium"
+          class="block px-4 py-2 rounded border border-slate-200 hover:bg-slate-50 no-underline text-slate-700"
+        >
+          Sobre
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="bg-slate-800 text-slate-300 text-center py-3 text-sm">
+    PWA Demo — UI nativa
+  </footer>
+</div>

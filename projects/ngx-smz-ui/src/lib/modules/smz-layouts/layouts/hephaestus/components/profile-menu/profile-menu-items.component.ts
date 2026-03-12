@@ -1,11 +1,12 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from "@angular/core";
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/no-output-on-prefix */
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 
 @Component({
-    selector: "[smz-ui-hephaestus-profile-menu-items]",
-    host: { "(document:click)": "collapse($event)" },
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
+  selector: '[smz-ui-hephaestus-profile-menu-items]',
+  host: { '(document:click)': 'collapse($event)' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
     @for (item of items | isVisible; track item; let index = $index) {
       <li>
         <a menuItemAction [item]="item" [parent]="null" [breadcrumbs]="false" [tabindex]="index">
@@ -17,7 +18,7 @@ import { MenuItem } from 'primeng/api';
       </li>
     }
     `,
-    standalone: false
+  standalone: false
 })
 export class HephaestusProfileMenuItemsComponent implements OnInit, AfterViewInit {
 

@@ -20,7 +20,8 @@ export function showUpdateUserClaimsDialog(user: UserDetails): void {
     .setLayout('EXTRA_LARGE', 'col-8')
     .setLayout('MEDIUM', 'col-10')
     .setLayout('EXTRA_SMALL', 'col-12')
-    .component(UserClaimsComponent)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- builder accepts ComponentDataBase | Record; component class is Type
+    .component(UserClaimsComponent as any)
       .addInput('username', user.username)
       .addOutput('desassociateClaim', (claims: ClaimOverride[]): void => {
         const data: RemoveClaimsOverride = { username: user.username, claimIds: claims.map(x => x.claim.id) };

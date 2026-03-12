@@ -3,25 +3,23 @@ import { SmzCardsBuilder } from './state-builder';
 import { Observable } from 'rxjs';
 import { Store } from '@ngxs/store';
 import { GlobalInjector } from '../../common/services/global-injector';
-import { AuthenticationSelectors } from '../../state/global/authentication/authentication.selectors';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 
 export class SmzCardsSourcesBuilder<TItem> extends SmzBuilderUtilities<SmzCardsSourcesBuilder<TItem>> {
   protected override that = this;
-  constructor(private _builder: SmzCardsBuilder<TItem>) {
+  constructor(private cardsBuilderRef: SmzCardsBuilder<TItem>) {
     super();
-    if (this._builder._state.items$ != null) {
-      throw Error(`You can't call sources() after setSource().`);
+    if (this.cardsBuilderRef.cardsState.items$ !== null && this.cardsBuilderRef.cardsState.items$ !== undefined) {
+      throw Error('You can\'t call sources() after setSource().');
     }
   }
 
   public addSource(items$: Observable<TItem[]>, label: string): SmzCardsSourceBuilder<TItem> {
-    return new SmzCardsSourceBuilder<TItem>(this._builder, this, items$, label);
+    return new SmzCardsSourceBuilder<TItem>(this.cardsBuilderRef, this, items$, label);
   }
 
-  public get cards(): SmzCardsBuilder<any> {
-
-    return this._builder;
+  public get cards(): SmzCardsBuilder<TItem> {
+    return this.cardsBuilderRef;
   }
 }
 
@@ -30,16 +28,16 @@ export class SmzCardsSourceBuilder<TItem> {
   private allowed: string[] = [];
   private restricted: string[] = [];
 
-  constructor(protected _cardsBuilder: SmzCardsBuilder<TItem>, protected _sourcesBuilder: SmzCardsSourcesBuilder<TItem>, items$: Observable<TItem[]>, label: string) {
+  constructor(protected cardsBuilderRef: SmzCardsBuilder<TItem>, protected sourcesBuilderRef: SmzCardsSourcesBuilder<TItem>, items$: Observable<TItem[]>, label: string) {
     this.sourceData = {
       items$,
-      isDefault: this._cardsBuilder._state.sources.length === 0,
-      label: label,
+      isDefault: this.cardsBuilderRef.cardsState.sources.length === 0,
+      label,
     };
   }
 
   public setAsDefault(): SmzCardsSourceBuilder<TItem> {
-    this._cardsBuilder._state.sources.forEach(x => x.isDefault = false);
+    this.cardsBuilderRef.cardsState.sources.forEach((x: SmzCardsSource<TItem>) => { x.isDefault = false; });
     this.sourceData.isDefault = true;
     return this;
   }
@@ -57,37 +55,37 @@ export class SmzCardsSourceBuilder<TItem> {
   public get source(): SmzCardsSourcesBuilder<TItem> {
 
     if (this.allowed.length === 0 && this.restricted.length === 0) {
-      this._cardsBuilder._state.sources.push(this.sourceData);
+      this.cardsBuilderRef.cardsState.sources.push(this.sourceData);
     }
     else {
-      const store: Store = GlobalInjector.instance.get(Store);
-      const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors;
+      const store = GlobalInjector.instance.get(Store) as Store;
+      const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors as { hasGroupOfClaimAccess: (claims: string[]) => unknown };
 
-      const isAllow = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.allowed));
-      const isBlocked = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.restricted));
+      const isAllow = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.allowed as string[]) as never) as boolean;
+      const isBlocked = store.selectSnapshot(validationSelectors.hasGroupOfClaimAccess(this.restricted as string[]) as never) as boolean;
 
       if (!isBlocked && isAllow) {
 
-        if (this._cardsBuilder._state.isDebug) {
-          console.log('User has access');
-          console.log('allowed: ', this.allowed);
-          console.log('restricted', this.restricted);
+        if (this.cardsBuilderRef.cardsState.isDebug) {
+          // console.log('User has access');
+          // console.log('allowed: ', this.allowed);
+          // console.log('restricted', this.restricted);
         }
 
-        this._cardsBuilder._state.sources.push(this.sourceData);
+        this.cardsBuilderRef.cardsState.sources.push(this.sourceData);
       }
       else {
 
-        if (this._cardsBuilder._state.isDebug) {
-          console.log('User doesn\'t have access');
-          console.log('allowed: ', this.allowed);
-          console.log('restricted', this.restricted);
+        if (this.cardsBuilderRef.cardsState.isDebug) {
+          // console.log('User doesn\'t have access');
+          // console.log('allowed: ', this.allowed);
+          // console.log('restricted', this.restricted);
         }
 
       }
     }
 
-    return this._sourcesBuilder;
+    return this.sourcesBuilderRef;
   }
 
 }

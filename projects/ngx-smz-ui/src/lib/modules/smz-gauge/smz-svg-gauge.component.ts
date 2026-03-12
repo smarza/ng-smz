@@ -1,12 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len, @typescript-eslint/explicit-member-accessibility, @typescript-eslint/no-unused-vars, no-bitwise */
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { SmzGaugeThreshold } from './smz-gauge.types';
 
 @Component({
-    selector: 'app-svg-gauge',
-    imports: [CommonModule],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
+  selector: 'app-svg-gauge',
+  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
 
 <svg [attr.width]="size" [attr.height]="size" [attr.viewBox]="'0 0 ' + size + ' ' + size">
   <!-- Círculo de Fundo -->
@@ -83,36 +84,36 @@ import { SmzGaugeThreshold } from './smz-gauge.types';
 </svg>
 
 `,
-    styles: [
-        `
+  styles: [
+    `
 svg {
   display: block;
   margin: 0 auto;
 }
     `
-    ]
+  ]
 })
 export class SmzSvgGaugeComponent implements OnChanges {
-  @Input() title: string = 'Plano de Pintura';
-  @Input() min: number = 0;
-  @Input() max: number = 100;
-  @Input() value: number = 50;
-  @Input() unit: string = '';
+  @Input() title = 'Plano de Pintura';
+  @Input() min = 0;
+  @Input() max = 100;
+  @Input() value = 50;
+  @Input() unit = '';
   @Input() thresholds: SmzGaugeThreshold[] = [];
-  @Input() size: number = 200;
+  @Input() size = 200;
 
-  @Input() valuePipeFormat: string = '1.0-0';
-  @Input() valueFontWeight: string = 'bold';
-  @Input() valueFontColor: string = '#000000';
+  @Input() valuePipeFormat = '1.0-0';
+  @Input() valueFontWeight = 'bold';
+  @Input() valueFontColor = '#000000';
 
-  @Input() minMaxPipeFormat: string = '1.0-0';
-  @Input() minMaxFontWeight: string = 'bold';
-  @Input() minMaxFontColor: string = '#000000';
+  @Input() minMaxPipeFormat = '1.0-0';
+  @Input() minMaxFontWeight = 'bold';
+  @Input() minMaxFontColor = '#000000';
 
-  @Input() backgroundColor: string = '#e6e6e6';
+  @Input() backgroundColor = '#e6e6e6';
 
-  @Input() showMin: boolean = true;
-  @Input() showMax: boolean = true;
+  @Input() showMin = true;
+  @Input() showMax = true;
 
   public strokeWidth: number | undefined;
   public dashOffset: number | undefined;
@@ -121,7 +122,7 @@ export class SmzSvgGaugeComponent implements OnChanges {
   public dashArray: string | undefined;
   public transformBase: string | undefined;
   public transformProgress: string | undefined;
-  public currentColor: string = '#000000';
+  public currentColor = '#000000';
 
   ngOnChanges(changes: SimpleChanges): void {
     this.calculateGauge();

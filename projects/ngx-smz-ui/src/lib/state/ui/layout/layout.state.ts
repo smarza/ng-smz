@@ -5,6 +5,8 @@ import { Assistance } from '../../../modules/smz-layouts/core/models/assistance'
 import { LayoutState, LoaderData } from '../../../modules/smz-layouts/core/models/layout';
 import { LayoutUiActions } from './layout.actions';
 import { cloneDeep } from 'lodash-es';
+
+const cloneDeepTyped = cloneDeep as <T>(value: T) => T;
 import { ContentTheme, SmzContentTheme, SmzContentThemes } from '../../../modules/smz-layouts/core/models/themes';
 import { LogoResource } from '../../../modules/smz-layouts/core/models/logo';
 import { SmzToastData } from '../../../modules/smz-layouts/core/models/toasts';
@@ -112,13 +114,13 @@ export class LayoutUiState {
       const systemColor = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
       switch (systemColor) {
-        case 'dark':
-          content = config.layouts.themes.system.dark;
-          break;
+      case 'dark':
+        content = config.layouts.themes.system.dark;
+        break;
 
-        case 'light':
-          content = config.layouts.themes.system.light;
-          break;
+      case 'light':
+        content = config.layouts.themes.system.light;
+        break;
       }
     }
 
@@ -169,7 +171,7 @@ export class LayoutUiState {
 
   @Action(LayoutUiActions.ShowConfigAssistance)
   public onShowConfigAssistance(ctx: StateContext<UiStateModel>): void {
-    const assistance = cloneDeep(ctx.getState().assistance);
+    const assistance = cloneDeepTyped(ctx.getState().assistance);
     ctx.patchState({ assistance: { ...assistance, isVisible: true } });
   }
 
@@ -200,33 +202,30 @@ export class LayoutUiState {
 
   @Action(LayoutUiActions.MoveLayout)
   public onMoveLayout(ctx: StateContext<UiStateModel>, action: LayoutUiActions.MoveLayout): void {
-    const state = ctx.getState().state;
+    const layoutState = ctx.getState().state;
 
-    ctx.patchState({ state: { ...state, contentClass: action.data }});
+    ctx.patchState({ state: { ...layoutState, contentClass: action.data }});
 
   }
 
 
   @Action(LayoutUiActions.RestoreLayoutPosition)
   public onRestoreLayoutPosition(ctx: StateContext<UiStateModel>): void {
-    const state = ctx.getState().state;
+    const layoutState = ctx.getState().state;
 
-    ctx.patchState({ state: { ...state, contentClass: '' }});
+    ctx.patchState({ state: { ...layoutState, contentClass: '' }});
 
   }
 
   @Action(LayoutUiActions.SetLastUserMouseEvent)
   public onSetLastUserMouseEvent(ctx: StateContext<UiStateModel>, action: LayoutUiActions.SetLastUserMouseEvent): void {
-    const state = ctx.getState().state;
-
     ctx.patchState({ lastUserMouseEvent: action.data });
-
   }
 
   @Action(LayoutUiActions.NavigateBack)
   public onNavigateBack(ctx: StateContext<UiStateModel>): void {
+    void ctx;
     this.location.back();
-
   }
 
   @Action(LayoutUiActions.SetBreadcrumbs)
@@ -234,8 +233,8 @@ export class LayoutUiState {
     const data: BreadcrumbsData = {
       parent: { ...action.data.parent, command: undefined, items: undefined },
       item: { ...action.data.item, command: undefined, items: undefined },
-    }
-    ctx.patchState({ breadcrumbs: cloneDeep(data) });
+    };
+    ctx.patchState({ breadcrumbs: cloneDeepTyped(data) });
   }
 
   @Action(LayoutUiActions.ShowExportDialog)

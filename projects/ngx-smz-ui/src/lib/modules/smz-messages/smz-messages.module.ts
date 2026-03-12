@@ -6,16 +6,16 @@ import { SmzTagMessage } from './components/tag-message/tag-message.component';
 // export { SmzIconMessageComponent };
 
 @NgModule({
-    declarations: [
-        SmzIconMessageComponent,
-        SmzTagMessage
-    ],
-    imports: [
-        CommonModule
-    ],
-    exports: [
-        SmzIconMessageComponent,
-        SmzTagMessage
-    ]
+  declarations: [
+    SmzIconMessageComponent,
+    SmzTagMessage
+  ],
+  imports: [
+    CommonModule
+  ],
+  exports: [
+    SmzIconMessageComponent,
+    SmzTagMessage
+  ]
 })
 export class SmzMessagesModule { }

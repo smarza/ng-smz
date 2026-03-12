@@ -13,15 +13,15 @@ import { SelectModule } from 'primeng/select';
 
 
 @Component({
-    selector: 'smz-localization-switch',
-    imports: [CommonModule, SelectModule, FormsModule, SharedModule, SmzResponsiveComponent],
-    host: { class: 'h-full relative' },
-    styles: [
-        '.smz-localization-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
-    ],
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.Default,
-    template: `
+  selector: 'smz-localization-switch',
+  imports: [CommonModule, SelectModule, FormsModule, SharedModule, SmzResponsiveComponent],
+  host: { class: 'h-full relative' },
+  styles: [
+    '.smz-localization-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
+  ],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
+  template: `
   @if (showLocalizationSwitch) {
     <smz-responsive class="col grid grid-nogutter w-full items-center justify-start">
       <!-- LANDSCAPE -->

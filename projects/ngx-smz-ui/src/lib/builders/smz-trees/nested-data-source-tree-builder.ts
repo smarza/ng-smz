@@ -5,17 +5,17 @@ import { SmzDataSourceTreeBuilder } from './data-source-tree-builder';
 
 export class SmzNestedDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzNestedDataSourceTreeBuilder<TBuilder>> {
   protected override that = this;
-  private _nestedConfig: SmzTreeNestedData = null;
-  constructor(private _content: SmzTreeSourceTransform, private _dataSourceBuilder: SmzDataSourceTreeBuilder<TBuilder>, type: string) {
+  private nestedConfigRef: SmzTreeNestedData = null;
+  constructor(private contentRef: SmzTreeSourceTransform, private dataSourceBuilderRef: SmzDataSourceTreeBuilder<TBuilder>, type: string) {
     super();
 
-    this._nestedConfig = {
+    this.nestedConfigRef = {
       type,
       labelKey: 'name',
       valueKey: 'id',
       nodeOverridesConfig: {
         nodeOverrides: {},
-        conditionalSelection: () => undefined
+        conditionalSelection: (): undefined => undefined
       },
       group: {
         makeChildrenAsGroup: false,
@@ -24,7 +24,7 @@ export class SmzNestedDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilitie
         type: null,
         nodeOverridesConfig: {
           nodeOverrides: {},
-          conditionalSelection: () => undefined
+          conditionalSelection: (): undefined => undefined
         },
       },
       dataType: 'same',
@@ -42,7 +42,7 @@ export class SmzNestedDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilitie
       valueKey: 'id',
       nodeOverridesConfig: {
         nodeOverrides: {},
-        conditionalSelection: () => undefined
+        conditionalSelection: (): undefined => undefined
       },
       group: {
         makeChildrenAsGroup: false,
@@ -51,63 +51,61 @@ export class SmzNestedDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilitie
         type: null,
         nodeOverridesConfig: {
           nodeOverrides: {},
-          conditionalSelection: () => undefined
+          conditionalSelection: (): undefined => undefined
         },
       },
       dataType: 'same',
       children: []
     };
 
-    this._nestedConfig.children.push(child);
+    this.nestedConfigRef.children.push(child);
 
     return new SmzNestedChildTreeBuilder(this.that, child);
   }
 
   public makeAsGroup(label: string): SmzNestedGroupTreeBuilder<SmzNestedDataSourceTreeBuilder<TBuilder>> {
-    return new SmzNestedGroupTreeBuilder<SmzNestedDataSourceTreeBuilder<TBuilder>>(this.that, this._nestedConfig, label);
+    return new SmzNestedGroupTreeBuilder<SmzNestedDataSourceTreeBuilder<TBuilder>>(this.that, this.nestedConfigRef, label);
   }
 
   public setIcon(icon: string): SmzNestedDataSourceTreeBuilder<TBuilder> {
-    this._nestedConfig.nodeOverridesConfig.nodeOverrides.icon = icon;
+    this.nestedConfigRef.nodeOverridesConfig.nodeOverrides.icon = icon;
     return this.that;
   }
 
   public setType(type: string): SmzNestedDataSourceTreeBuilder<TBuilder> {
-    this._nestedConfig.type = type;
+    this.nestedConfigRef.type = type;
     return this.that;
   }
 
   public setDataAsSimpleNamedEntity(): SmzNestedDataSourceTreeBuilder<TBuilder> {
-    this._nestedConfig.dataType = 'simpleNamedEntity';
+    this.nestedConfigRef.dataType = 'simpleNamedEntity';
     return this.that;
   }
 
   public disableSelection(): SmzNestedDataSourceTreeBuilder<TBuilder> {
-    this._nestedConfig.nodeOverridesConfig.nodeOverrides.selectable = false;
+    this.nestedConfigRef.nodeOverridesConfig.nodeOverrides.selectable = false;
     return this.that;
   }
 
-  public conditionalSelection(callback: (item: any) => boolean): SmzNestedDataSourceTreeBuilder<TBuilder> {
-    this._nestedConfig.nodeOverridesConfig.conditionalSelection = callback;
+  public conditionalSelection(callback: (item: unknown) => boolean): SmzNestedDataSourceTreeBuilder<TBuilder> {
+    this.nestedConfigRef.nodeOverridesConfig.conditionalSelection = callback;
     return this.that;
   }
 
   public get dataSource(): SmzDataSourceTreeBuilder<TBuilder> {
 
-    if (this._nestedConfig != null) {
-      this._content.dataTransform = (items: any[]) => {
-        return createTreeFromNestedData(items, this._nestedConfig);
-      }
+    if (this.nestedConfigRef !== null && this.nestedConfigRef !== undefined) {
+      this.contentRef.dataTransform = (items: unknown[]): ReturnType<typeof createTreeFromNestedData> => createTreeFromNestedData(items, this.nestedConfigRef);
     }
 
-    return this._dataSourceBuilder;
+    return this.dataSourceBuilderRef;
   }
 
 }
 
 export class SmzNestedChildTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzNestedChildTreeBuilder<TBuilder>> {
   protected override that = this;
-  constructor(private _builder: TBuilder, private _nestedConfig: SmzTreeNestedData) {
+  constructor(private builderRef: TBuilder, private nestedConfigRef: SmzTreeNestedData) {
     super();
   }
 
@@ -120,7 +118,7 @@ export class SmzNestedChildTreeBuilder<TBuilder> extends SmzBuilderUtilities<Smz
       valueKey: 'id',
       nodeOverridesConfig: {
         nodeOverrides: {},
-        conditionalSelection: () => undefined
+        conditionalSelection: (): undefined => undefined
       },
       group: {
         makeChildrenAsGroup: false,
@@ -129,99 +127,99 @@ export class SmzNestedChildTreeBuilder<TBuilder> extends SmzBuilderUtilities<Smz
         type: null,
         nodeOverridesConfig: {
           nodeOverrides: {},
-          conditionalSelection: () => undefined
+          conditionalSelection: (): undefined => undefined
         },
       },
       dataType: 'same',
       children: []
     };
 
-    this._nestedConfig.children.push(child);
+    this.nestedConfigRef.children.push(child);
 
     return new SmzNestedChildTreeBuilder<SmzNestedChildTreeBuilder<TBuilder>>(this.that, child);
   }
 
   public makeAsGroup(label: string): SmzNestedGroupTreeBuilder<SmzNestedChildTreeBuilder<TBuilder>> {
-    return new SmzNestedGroupTreeBuilder<SmzNestedChildTreeBuilder<TBuilder>>(this.that, this._nestedConfig, label);
+    return new SmzNestedGroupTreeBuilder<SmzNestedChildTreeBuilder<TBuilder>>(this.that, this.nestedConfigRef, label);
   }
 
   public setDataAsSimpleNamedEntity(): SmzNestedChildTreeBuilder<TBuilder> {
-    this._nestedConfig.dataType = 'simpleNamedEntity';
+    this.nestedConfigRef.dataType = 'simpleNamedEntity';
     return this.that;
   }
 
   public removeParentPropertiesFromData(): SmzNestedChildTreeBuilder<TBuilder> {
-    this._nestedConfig.dataType = 'clean';
+    this.nestedConfigRef.dataType = 'clean';
     return this.that;
   }
 
   public setIcon(icon: string): SmzNestedChildTreeBuilder<TBuilder> {
-    this._nestedConfig.nodeOverridesConfig.nodeOverrides.icon = icon;
+    this.nestedConfigRef.nodeOverridesConfig.nodeOverrides.icon = icon;
     return this.that;
   }
 
   public setType(type: string): SmzNestedChildTreeBuilder<TBuilder> {
-    this._nestedConfig.type = type;
+    this.nestedConfigRef.type = type;
     return this.that;
   }
 
   public disableSelection(): SmzNestedChildTreeBuilder<TBuilder> {
-    this._nestedConfig.nodeOverridesConfig.nodeOverrides.selectable = false;
+    this.nestedConfigRef.nodeOverridesConfig.nodeOverrides.selectable = false;
     return this.that;
   }
 
-  public conditionalSelection(callback: (item: any) => boolean): SmzNestedChildTreeBuilder<TBuilder> {
-    this._nestedConfig.nodeOverridesConfig.conditionalSelection = callback;
+  public conditionalSelection(callback: (item: unknown) => boolean): SmzNestedChildTreeBuilder<TBuilder> {
+    this.nestedConfigRef.nodeOverridesConfig.conditionalSelection = callback;
     return this.that;
   }
 
   public get back(): TBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 
 }
 
 export class SmzNestedGroupTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzNestedGroupTreeBuilder<TBuilder>> {
   protected override that = this;
-  constructor(private _builder: TBuilder, private _nestedConfig: SmzTreeNestedData, private label: string) {
+  constructor(private builderRef: TBuilder, private nestedConfigRef: SmzTreeNestedData, private label: string) {
     super();
 
-    _nestedConfig.group.makeChildrenAsGroup = true;
-    this._nestedConfig.group.label = label;
+    nestedConfigRef.group.makeChildrenAsGroup = true;
+    this.nestedConfigRef.group.label = label;
   }
 
   public setKey(key: string): SmzNestedGroupTreeBuilder<TBuilder> {
-    this._nestedConfig.group.key = key;
+    this.nestedConfigRef.group.key = key;
     return this.that;
   }
 
   public setType(type: string): SmzNestedGroupTreeBuilder<TBuilder> {
-    this._nestedConfig.group.type = type;
+    this.nestedConfigRef.group.type = type;
     return this.that;
   }
 
   public setIcon(icon: string): SmzNestedGroupTreeBuilder<TBuilder> {
-    this._nestedConfig.group.nodeOverridesConfig.nodeOverrides.icon = icon;
+    this.nestedConfigRef.group.nodeOverridesConfig.nodeOverrides.icon = icon;
     return this.that;
   }
 
   public setDataAsSimpleNamedEntity(): SmzNestedGroupTreeBuilder<TBuilder> {
-    this._nestedConfig.dataType = 'simpleNamedEntity';
+    this.nestedConfigRef.dataType = 'simpleNamedEntity';
     return this.that;
   }
 
   public disableSelection(): SmzNestedGroupTreeBuilder<TBuilder> {
-    this._nestedConfig.group.nodeOverridesConfig.nodeOverrides.selectable = false;
+    this.nestedConfigRef.group.nodeOverridesConfig.nodeOverrides.selectable = false;
     return this.that;
   }
 
-  public conditionalSelection(callback: (item: any) => boolean): SmzNestedGroupTreeBuilder<TBuilder> {
-    this._nestedConfig.group.nodeOverridesConfig.conditionalSelection = callback;
+  public conditionalSelection(callback: (item: unknown) => boolean): SmzNestedGroupTreeBuilder<TBuilder> {
+    this.nestedConfigRef.group.nodeOverridesConfig.conditionalSelection = callback;
     return this.that;
   }
 
   public get child(): TBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 
 }

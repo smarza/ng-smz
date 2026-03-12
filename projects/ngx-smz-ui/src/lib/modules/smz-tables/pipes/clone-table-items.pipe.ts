@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Pipe, PipeTransform } from '@angular/core';
 import { SmzTableContext, SmzTableState } from '../models/table-state';
 import { cloneDeep, forEach } from 'lodash-es';
@@ -10,8 +11,8 @@ import { SmzTableContentPipe } from './table-content.pipe';
 import { ObjectUtils } from 'primeng/utils';
 
 @Pipe({
-    name: 'cloneTableItems',
-    standalone: false
+  name: 'cloneTableItems',
+  standalone: false
 })
 
 export class SmzCloneTableItemsPipe implements PipeTransform {
@@ -31,7 +32,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
       clonedItems = new Array<any>(context.state.initialState.skeleton.rows);
     }
     else {
-      clonedItems = cloneDeep(items)
+      clonedItems = cloneDeep(items);
 
       if (context.columns.some(x => x.content.type == SmzContentType.DATA_TRANSFORM)) {
         clonedItems = this.includeTransformedData(clonedItems, context);
@@ -108,11 +109,12 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
             return estimativeWidth;
           }
           else {
-            const size =  Number(x.width.replace('px', ''));
+            const size = Number(x.width.replace('px', ''));
             x.content.ngStyle = applyTableContentNgStyle(context.state, size);
             return size;
           }
-        } catch (error) {
+        }
+        catch (error) {
           console.warn(`Can't set the frozen width for ${x.field}`, error, x);
           return 600;
         }
@@ -154,7 +156,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
             Reflect.set(item, `_filterable_${column.field}`, filterableData);
 
             return item;
-          })
+          });
         }
 
         if (column.content.type === SmzContentType.CUSTOM) {
@@ -165,13 +167,13 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
               const itemResolved = ObjectUtils.resolveFieldData(item, column.field);
 
               // Filterable Data
-              const filterableData = columnContent.getFilterableData(itemResolved, item, index)
+              const filterableData = columnContent.getFilterableData(itemResolved, item, index);
 
               Reflect.set(item, `_filterable_${column.field}`, filterableData);
             }
 
             return item;
-          })
+          });
         }
 
         if (column.content.type === SmzContentType.ICON) {
@@ -182,18 +184,18 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
               const itemResolved = ObjectUtils.resolveFieldData(item, column.field);
 
               // Filterable Data
-              const filterableData = columnContent.getFilterableData(itemResolved, item, index)
+              const filterableData = columnContent.getFilterableData(itemResolved, item, index);
 
               Reflect.set(item, `_filterable_${column.field}`, filterableData);
             }
 
             return item;
-          })
+          });
         }
 
       });
 
-      return items;
+    return items;
   }
 
   private estimate(items: string[], header: string, hasDropdownSelector: boolean, hasColumnHideButton: boolean, isSortable: boolean, isFilterable: boolean, maxWidth: number, log: boolean): number {
@@ -218,7 +220,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
       const longestCount = this.measureText(longest, this.state.styles.columnsWidth.estimateFontBase) + paddingCompensation;
 
       if (log) {
-        console.log('-----------')
+        console.log('-----------');
         console.log(`${header} items`, items);
         console.log(`${header} longest => ${longest}`);
         console.log(`${header} headerButtonsCompensation => ${headerButtonsCompensation}`);
@@ -234,7 +236,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
           console.log(`${header} finalCount > maxWidth => ${longestCount > maxWidth}`);
           console.log(maxWidth != null && longestCount > maxWidth ? `${header} return ${maxWidth}px` : `${header} return ${longestCount}px`);
         }
-        console.log('-----------')
+        console.log('-----------');
       }
 
       if (longestCount === 0 || longestCount < min) {
@@ -244,7 +246,8 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
         return maxWidth != null && longestCount > maxWidth ? maxWidth : longestCount;
       }
 
-    } catch (error) {
+    }
+    catch (error) {
       console.warn(`Can't estimate width for ${header}`, error, items);
       return 99;
     }
@@ -253,7 +256,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
   private measureText(text: string, font: string): any {
     // setup canvas
     const canvas = document.createElement('canvas'),
-    ctx = canvas.getContext('2d');
+      ctx = canvas.getContext('2d');
 
     // define (pre-loaded) font:
     if (font != null) ctx.font = font;

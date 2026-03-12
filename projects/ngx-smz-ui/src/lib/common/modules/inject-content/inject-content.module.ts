@@ -5,9 +5,9 @@ import { InjectComponentDirective } from './inject-component.directive';
 import { GenericInjectComponentDirective } from './generic-inject-component.directive';
 
 @NgModule({
-    imports: [CommonModule],
-    declarations: [InjectContentDirective, InjectComponentDirective, GenericInjectComponentDirective],
-    exports: [InjectContentDirective, InjectComponentDirective, GenericInjectComponentDirective],
-    providers: []
+  imports: [CommonModule],
+  declarations: [InjectContentDirective, InjectComponentDirective, GenericInjectComponentDirective],
+  exports: [InjectContentDirective, InjectComponentDirective, GenericInjectComponentDirective],
+  providers: []
 })
 export class InjectContentAppModule { }

@@ -7,7 +7,7 @@ import { SmzEasyTablePaginatorBuilder } from './paginator-builder';
 import { SmzEasyTableOptimizationsBuilder } from './optimizations-builder';
 
 export class SmzEasyTableBuilder {
-  public _state: SmzEasyTableState = {
+  public tableState: SmzEasyTableState = {
     isDebug: false,
     title: {
       isVisible: false,
@@ -64,12 +64,12 @@ export class SmzEasyTableBuilder {
     }
   };
 
-  public _tempMenu: { column: SmzEasyTableBodyColumn, header: SmzEasyTableHeader } = null;
+  public tempMenuRef: { column: SmzEasyTableBodyColumn, header: SmzEasyTableHeader } = null;
 
   constructor(uiDefinitionName?: string) {
 
     if (uiDefinitionName) {
-      throw Error(`[Smz Eazy Table] Ui Definition integration is not implemented yet.`);
+      throw Error('[Smz Eazy Table] Ui Definition integration is not implemented yet.');
     }
 
     this.setLocale('pt-BR');
@@ -77,15 +77,15 @@ export class SmzEasyTableBuilder {
   }
 
   public setTitle(title: string): SmzEasyTableBuilder {
-    this._state.title.isVisible = true;
-    this._state.title.getText = () => title;
+    this.tableState.title.isVisible = true;
+    this.tableState.title.getText = (): string => title;
 
     return this;
   }
 
   public setDynamicTitle(callback: () => string): SmzEasyTableBuilder {
-    this._state.title.isVisible = true;
-    this._state.title.getText = callback;
+    this.tableState.title.isVisible = true;
+    this.tableState.title.getText = callback;
 
     return this;
   }
@@ -93,54 +93,54 @@ export class SmzEasyTableBuilder {
   public setLocale(language: 'pt-BR' | 'en-US'): SmzEasyTableBuilder {
 
     switch (language) {
-      case 'pt-BR':
-        this._state.locale = {
-          code: language,
-          globalSearch: {
-            placeholder: 'Pesquisa Global'
-          },
-          paginator: {
-            previous: 'Anterior',
-            next: 'Próximo',
-            showing: 'Mostrando',
-            to: 'a',
-            of: 'de',
-            results: 'Resultados',
-          },
-          emptyMessage: 'Lista Vazia',
-        };
+    case 'pt-BR':
+      this.tableState.locale = {
+        code: language,
+        globalSearch: {
+          placeholder: 'Pesquisa Global'
+        },
+        paginator: {
+          previous: 'Anterior',
+          next: 'Próximo',
+          showing: 'Mostrando',
+          to: 'a',
+          of: 'de',
+          results: 'Resultados',
+        },
+        emptyMessage: 'Lista Vazia',
+      };
 
-        break;
+      break;
 
-      case 'en-US':
+    case 'en-US':
 
-        this._state.locale = {
-          code: language,
-          globalSearch: {
-            placeholder: 'Global Search'
-          },
-          paginator: {
-            previous: 'Previous',
-            next: 'Next',
-            showing: 'Showing',
-            to: 'to',
-            of: 'of',
-            results: 'Results',
-          },
-          emptyMessage: 'Empty List',
-        };
+      this.tableState.locale = {
+        code: language,
+        globalSearch: {
+          placeholder: 'Global Search'
+        },
+        paginator: {
+          previous: 'Previous',
+          next: 'Next',
+          showing: 'Showing',
+          to: 'to',
+          of: 'of',
+          results: 'Results',
+        },
+        emptyMessage: 'Empty List',
+      };
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
 
     return this;
   }
 
   public setEmptyMessage(message: string): SmzEasyTableBuilder {
-    this._state.locale.emptyMessage = message;
+    this.tableState.locale.emptyMessage = message;
     return this;
   }
 
@@ -153,18 +153,21 @@ export class SmzEasyTableBuilder {
   }
 
   public setDataIdProperty(property: string): SmzEasyTableBuilder {
-    this._state.config.dataIdProperty = property;
+    this.tableState.config.dataIdProperty = property;
     return this;
   }
 
-  public setSize(size: 'small' | 'regular' | 'large'): SmzEasyTableBuilder {
-    throw Error(`[Smz Eazy Table] setSize is not implemented yet.`);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- reserved for future implementation
+  public setSize(_size: 'small' | 'regular' | 'large'): SmzEasyTableBuilder {
+    throw Error('[Smz Eazy Table] setSize is not implemented yet.');
     return this;
   }
 
   public menu(items?: SmzMenuItem[]): SmzEasyMenuTableBuilder {
 
-    if (this._tempMenu != null && (this._tempMenu.column?.content as SmzEasyTableActionContent)?.callback != null) {
+    if (this.tempMenuRef !== null && this.tempMenuRef !== undefined
+      && (this.tempMenuRef.column?.content as SmzEasyTableActionContent)?.callback !== null
+      && (this.tempMenuRef.column?.content as SmzEasyTableActionContent)?.callback !== undefined) {
       throw Error('[Smz Eazy Table] You can\'t call \'menu\' while using dynamic menu.');
     }
 
@@ -176,24 +179,25 @@ export class SmzEasyTableBuilder {
   }
 
   public debugMode(): SmzEasyTableBuilder {
-    this._state.isDebug = true;
+    this.tableState.isDebug = true;
     return this;
   }
 
   public build(): SmzEasyTableState {
 
-    this._state.desktop.head.visibleCount = this._state.desktop.head.headers.filter(x => x.isVisible).length;
+    this.tableState.desktop.head.visibleCount = this.tableState.desktop.head.headers.filter(x => x.isVisible).length;
 
-    if (this._tempMenu != null) {
+    if (this.tempMenuRef !== null && this.tempMenuRef !== undefined) {
 
-      this._state.desktop.head.headers.push(this._tempMenu.header);
-      this._state.desktop.body.columns.push(this._tempMenu.column);
+      this.tableState.desktop.head.headers.push(this.tempMenuRef.header);
+      this.tableState.desktop.body.columns.push(this.tempMenuRef.column);
     }
 
-    if (this._state.isDebug) {
-      console.log(this._state);
+    if (this.tableState.isDebug) {
+      // eslint-disable-next-line no-console -- debug only
+      console.log(this.tableState);
     }
 
-    return this._state;
+    return this.tableState;
   }
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Route, Router, Routes } from '@angular/router';
 import { GlobalInjector } from '../../common/services/global-injector';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
@@ -17,150 +18,150 @@ import { UI_LOCALIZATION_STATE_NAME, UiLocalizationDbState, getUiLocalizationIni
 import { UiLocalizationDbActions } from '../../state/database/ui-localization/ui-localization.actions';
 import { RbkDatabaseStateGuard } from './utils/state/database-state.guard';
 
-export function getUsersModule() { return UsersModule }
-export function getRolesModule() { return RolesModule }
-export function getClaimsModule() { return ClaimsModule }
-export function getTenantsModule() { return TenantsModule }
+export function getUsersModule() { return UsersModule; }
+export function getRolesModule() { return RolesModule; }
+export function getClaimsModule() { return ClaimsModule; }
+export function getTenantsModule() { return TenantsModule; }
 
 export function runAccessRoutesInitialization(router: Router) {
-    const config = GlobalInjector.config;
+  const config = GlobalInjector.config;
 
-    const newRoutes = [];
+  const newRoutes = [];
 
-    if (config.rbkUtils.authorization?.users?.isVisible) {
-        newRoutes.push({ path: USERS_PATH, loadChildren: getUsersModule });
+  if (config.rbkUtils.authorization?.users?.isVisible) {
+    newRoutes.push({ path: USERS_PATH, loadChildren: getUsersModule });
+  }
+
+  if (config.rbkUtils.authorization?.roles?.isVisible) {
+    newRoutes.push({ path: ROLES_PATH, loadChildren: getRolesModule });
+  }
+
+  if (config.rbkUtils.authorization?.claims?.isVisible) {
+    newRoutes.push({ path: CLAIMS_PATH, loadChildren: getClaimsModule });
+  }
+
+  if (config.rbkUtils.authorization?.tenants?.isVisible) {
+    newRoutes.push({ path: TENANTS_PATH, loadChildren: getTenantsModule });
+  }
+
+  if (newRoutes.length > 0) {
+
+    const appRoot = getRouteRoot(router.config);
+
+    if (appRoot != null) {
+
+      if (appRoot.children == null) {
+        appRoot.children = [];
+      }
+
+      if (appRoot.canActivate == null) {
+        appRoot.canActivate = [];
+      }
+
+      if (!appRoot.canActivate.includes(RbkDatabaseStateGuard)) {
+        appRoot.canActivate.push(RbkDatabaseStateGuard);
+      }
+
+      // publicar rotas dentro da rota com filhos.
+      appRoot.children.push(...newRoutes);
+      router.resetConfig([...router.config]);
     }
+    else {
 
-    if (config.rbkUtils.authorization?.roles?.isVisible) {
-        newRoutes.push({ path: ROLES_PATH, loadChildren: getRolesModule });
+      // publicar rotas na raiz.
+      console.warn('There is no path on the Project Route with the smzUiRoot definition. This can cause redirect issues. To solve, add a flag smzUiRoot: \'true\' on the data property of you main route; The one with HomeModule and UiDefinition Required. ');
+      router.resetConfig([{ path: '', children: newRoutes, data: { layout: { mode: 'full', contendPadding: '30em' },}, canActivate: [RbkAuthGuard, RbkDatabaseStateGuard], }, ...router.config]);
     }
-
-    if (config.rbkUtils.authorization?.claims?.isVisible) {
-        newRoutes.push({ path: CLAIMS_PATH, loadChildren: getClaimsModule });
-    }
-
-    if (config.rbkUtils.authorization?.tenants?.isVisible) {
-        newRoutes.push({ path: TENANTS_PATH, loadChildren: getTenantsModule });
-    }
-
-    if (newRoutes.length > 0) {
-
-        const appRoot = getRouteRoot(router.config);
-
-        if (appRoot != null) {
-
-            if (appRoot.children == null) {
-                appRoot.children = [];
-            }
-
-            if (appRoot.canActivate == null) {
-                appRoot.canActivate = [];
-            }
-
-            if (!appRoot.canActivate.includes(RbkDatabaseStateGuard)) {
-                appRoot.canActivate.push(RbkDatabaseStateGuard);
-            }
-
-            // publicar rotas dentro da rota com filhos.
-            appRoot.children.push(...newRoutes);
-            router.resetConfig([...router.config]);
-        }
-        else {
-
-            // publicar rotas na raiz.
-            console.warn(`There is no path on the Project Route with the smzUiRoot definition. This can cause redirect issues. To solve, add a flag smzUiRoot: 'true' on the data property of you main route; The one with HomeModule and UiDefinition Required. `);
-            router.resetConfig([{ path: '', children: newRoutes, data: { layout: { mode: 'full', contendPadding: '30em' },}, canActivate: [RbkAuthGuard, RbkDatabaseStateGuard], }, ...router.config]);
-        }
-    }
+  }
 }
 
 export function runRbkInitialization() {
 
-    const mainConfig: NgxSmzUiConfig = GlobalInjector.config;
-    const configuration = mainConfig.rbkUtils;
+  const mainConfig: NgxSmzUiConfig = GlobalInjector.config;
+  const configuration = mainConfig.rbkUtils;
 
-    configuration.state.database = { ...configuration.state.database };
-    configuration.state.feature = { ...configuration.state.feature };
+  configuration.state.database = { ...configuration.state.database };
+  configuration.state.feature = { ...configuration.state.feature };
 
-    if (FEATURE_STATES.length === 0) {
-        const states = [];
-        for (const stateName of Object.keys(configuration.state.feature)) {
-            states.push(configuration.state.feature[stateName].state);
+  if (FEATURE_STATES.length === 0) {
+    const states = [];
+    for (const stateName of Object.keys(configuration.state.feature)) {
+      states.push(configuration.state.feature[stateName].state);
 
-            // if ((configuration.state.feature[stateName].loadAction != null ||
-            //         configuration.state.feature[stateName].loadAction != null)) {
-            //     throw new Error(`Invalid state configuration for ` + stateName);
-            // }
-        }
-        FEATURE_STATES.push(...states);
+      // if ((configuration.state.feature[stateName].loadAction != null ||
+      //         configuration.state.feature[stateName].loadAction != null)) {
+      //     throw new Error(`Invalid state configuration for ` + stateName);
+      // }
+    }
+    FEATURE_STATES.push(...states);
+  }
+
+  if (DATABASE_STATES.length === 0) {
+    if (configuration.uiDefinitions?.isEnabled) {
+      const uiDefinitionsState: DatabaseStateParameters = {
+        state: UiDefinitionsDbState,
+        loadAction: UiDefinitionsDbActions.LoadAll,
+        clearFunction: getUiDefinitionsInitialState,
+        cacheTimeout: 999
+      };
+
+      configuration.state.database[UI_DEFINITIONS_STATE_NAME] = uiDefinitionsState;
     }
 
-    if (DATABASE_STATES.length === 0) {
-        if (configuration.uiDefinitions?.isEnabled) {
-            const uiDefinitionsState: DatabaseStateParameters = {
-                state: UiDefinitionsDbState,
-                loadAction: UiDefinitionsDbActions.LoadAll,
-                clearFunction: getUiDefinitionsInitialState,
-                cacheTimeout: 999
-            };
+    if (!isEmpty(configuration.uiLocalization?.url)) {
+      const uiLocalizationState: DatabaseStateParameters = {
+        state: UiLocalizationDbState,
+        loadAction: UiLocalizationDbActions.LoadAll,
+        clearFunction: getUiLocalizationInitialState,
+        cacheTimeout: 999
+      };
 
-            configuration.state.database[UI_DEFINITIONS_STATE_NAME] = uiDefinitionsState;
-        }
+      configuration.state.database[UI_LOCALIZATION_STATE_NAME] = uiLocalizationState;
+    }
 
-        if (!isEmpty(configuration.uiLocalization?.url)) {
-            const uiLocalizationState: DatabaseStateParameters = {
-                state: UiLocalizationDbState,
-                loadAction: UiLocalizationDbActions.LoadAll,
-                clearFunction: getUiLocalizationInitialState,
-                cacheTimeout: 999
-            };
+    const states = [];
+    const requiredActions = [];
+    for (const stateName of Object.keys(configuration.state.database)) {
+      states.push(configuration.state.database[stateName].state);
 
-            configuration.state.database[UI_LOCALIZATION_STATE_NAME] = uiLocalizationState;
-        }
-
-        const states = [];
-        const requiredActions = [];
-        for (const stateName of Object.keys(configuration.state.database)) {
-            states.push(configuration.state.database[stateName].state);
-
-            if ((configuration.state.database[stateName].loadAction != null &&
+      if ((configuration.state.database[stateName].loadAction != null &&
                 configuration.state.database[stateName].loadAction == null) ||
                 (configuration.state.database[stateName].loadAction == null &&
                     configuration.state.database[stateName].loadAction != null)) {
-                throw new Error(`Invalid state configuration for ` + stateName);
-            }
+        throw new Error('Invalid state configuration for ' + stateName);
+      }
 
-            if (configuration.state.database[stateName].loadAction != null) {
-                requiredActions.push(configuration.state.database[stateName].loadAction);
-                requiredActions.push(configuration.state.database[stateName].successAction);
-            }
-        }
-        DATABASE_STATES.push(...states);
-
-        if (requiredActions.length > 0) {
-            DATABASE_REQUIRED_ACTIONS.push(...requiredActions);
-        }
+      if (configuration.state.database[stateName].loadAction != null) {
+        requiredActions.push(configuration.state.database[stateName].loadAction);
+        requiredActions.push(configuration.state.database[stateName].successAction);
+      }
     }
+    DATABASE_STATES.push(...states);
 
-    GlobalInjector.config = mainConfig;
+    if (requiredActions.length > 0) {
+      DATABASE_REQUIRED_ACTIONS.push(...requiredActions);
+    }
+  }
+
+  GlobalInjector.config = mainConfig;
 }
 
 function getRouteRoot(routes: Routes): Route {
 
-    for (let index = 0; index < routes.length; index++) {
-        const route = routes[index];
-        if (route.data?.['smzUiRoot'] === true) {
-            return route;
-        }
-        else if (route.children?.length > 0) {
-            const root = getRouteRoot(route.children);
+  for (let index = 0; index < routes.length; index++) {
+    const route = routes[index];
+    if (route.data?.['smzUiRoot'] === true) {
+      return route;
+    }
+    else if (route.children?.length > 0) {
+      const root = getRouteRoot(route.children);
 
-            if (root) {
-                return root;
-            }
-        }
-
+      if (root) {
+        return root;
+      }
     }
 
-    return null;
+  }
+
+  return null;
 }

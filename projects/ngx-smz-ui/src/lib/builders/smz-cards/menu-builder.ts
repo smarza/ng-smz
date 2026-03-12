@@ -5,17 +5,17 @@ import { SmzCardsBuilder } from './state-builder';
 
 export class SmzCardsMenuBuilder<TData> {
   public items: SmzMenuItem[] = [];
-  constructor(private _cardsBuilder: SmzCardsBuilder<TData>, protected _action: SmzCardActions<TData>, items: SmzMenuItem[] = []) {
+  constructor(private cardsBuilderRef: SmzCardsBuilder<TData>, protected cardAction: SmzCardActions<TData>, items: SmzMenuItem[] = []) {
     this.items = items;
-    _action.callback = null;
+    cardAction.callback = null;
   }
 
   public useDynamic(callback: (row: TData) => SmzMenuItem[]): SmzCardsMenuBuilder<TData> {
-    this._action.callback = callback;
+    this.cardAction.callback = callback;
     return this;
   }
 
-  public item(label: string, icon: string = null, tooltip: string = null): SmzMenuItemCardsBuilder<TData> {
+  public item(label: string, icon: string | null = null, tooltip: string | null = null): SmzMenuItemCardsBuilder<TData> {
 
     const item: SmzMenuItem = { label, icon, tooltip, transforms: [], visible: true, disabled: false, confirmable: null };
     this.items.push(item);
@@ -30,87 +30,87 @@ export class SmzCardsMenuBuilder<TData> {
 
   public get cards(): SmzCardsBuilder<TData> {
 
-    if (this._action.callback == null) {
-      this._action.callback = () => this.items;
+    if (this.cardAction.callback === null || this.cardAction.callback === undefined) {
+      this.cardAction.callback = (): SmzMenuItem[] => this.items;
     }
 
-    return this._cardsBuilder;
+    return this.cardsBuilderRef;
   }
 
   public setButtonClass(style: string): SmzCardsMenuBuilder<TData> {
-    this._action.buttonClass = style;
+    this.cardAction.buttonClass = style;
     return this;
   }
 
   public setIcon(style: string): SmzCardsMenuBuilder<TData> {
-    this._action.icon = style;
+    this.cardAction.icon = style;
     return this;
   }
 
   public setStyleClass(style: string): SmzCardsMenuBuilder<TData> {
-    this._action.styleClass = style;
+    this.cardAction.styleClass = style;
     return this;
   }
 }
 
 export class SmzMenuItemCardsBuilder<TData> {
-  constructor(private _menuBuilder: SmzCardsMenuBuilder<TData>, private _parent: SmzMenuItemCardsBuilder<TData>, private _item: SmzMenuItem) {
+  constructor(private menuBuilderRef: SmzCardsMenuBuilder<TData>, private parentItemBuilder: SmzMenuItemCardsBuilder<TData> | null, private menuItem: SmzMenuItem) {
 
   }
 
-  public addChild(label: string, icon: string = null): SmzMenuItemCardsBuilder<TData> {
-    if (this._item.items == null) {
-      this._item.items = [];
+  public addChild(label: string, icon: string | null = null): SmzMenuItemCardsBuilder<TData> {
+    if (this.menuItem.items === null || this.menuItem.items === undefined) {
+      this.menuItem.items = [];
     }
     const item: SmzMenuItem = { label, icon, transforms: [], confirmable: null };
-    this._item.items.push(item);
+    this.menuItem.items.push(item);
 
-    return new SmzMenuItemCardsBuilder(this._menuBuilder, this, item);
+    return new SmzMenuItemCardsBuilder(this.menuBuilderRef, this, item);
   }
 
   public setCallback(callback: (item: TData) => void): SmzMenuItemCardsBuilder<TData> {
-    this._item.command = callback;
+    this.menuItem.command = callback;
     return this;
   }
 
   public setRedirect(paths: string[]): SmzMenuItemCardsBuilder<TData> {
-    this._item.routerLink = paths;
+    this.menuItem.routerLink = paths;
     return this;
   }
 
   public setVisibilityRule(callback: (item: TData) => boolean): SmzMenuItemCardsBuilder<TData> {
-    if (this._item.conditional?.condition != null) {
-      throw Error(`You can't call setVisibilityRule() while calling setActivationRule()`);
+    if (this.menuItem.conditional?.condition !== null && this.menuItem.conditional?.condition !== undefined) {
+      throw Error('You can\'t call setVisibilityRule() while calling setActivationRule()');
     }
-    this._item.conditional = { condition: callback, property: 'visible' };
+    this.menuItem.conditional = { condition: callback, property: 'visible' };
     return this;
   }
 
   public setActivationRule(callback: (item: TData) => boolean): SmzMenuItemCardsBuilder<TData> {
-    if (this._item.conditional?.condition != null) {
-      throw Error(`You can't call setActivationRule() while calling setVisibilityRule()`);
+    if (this.menuItem.conditional?.condition !== null && this.menuItem.conditional?.condition !== undefined) {
+      throw Error('You can\'t call setActivationRule() while calling setVisibilityRule()');
     }
-    this._item.conditional = { condition: callback, property: 'disabled' };
+    this.menuItem.conditional = { condition: callback, property: 'disabled' };
     return this;
   }
 
   public hide(): SmzMenuItemCardsBuilder<TData> {
-    this._item.visible = false;
+    this.menuItem.visible = false;
     return this;
   }
 
   public disable(): SmzMenuItemCardsBuilder<TData> {
-    this._item.disabled = true;
+    this.menuItem.disabled = true;
     return this;
   }
 
   public addTransformRule(callback: (item: TData) => Partial<MenuItem>): SmzMenuItemCardsBuilder<TData> {
-    this._item.transforms.push(callback);
+    this.menuItem.transforms.push(callback);
     return this;
   }
 
   public askForConfirmation(title: string, message: string): SmzMenuItemCardsBuilder<TData> {
-    this._item.confirmable = {
+    this.menuItem.confirmable = {
       title,
       message,
       isCritical: false
@@ -119,7 +119,7 @@ export class SmzMenuItemCardsBuilder<TData> {
   }
 
   public askForCriticalConfirmation(title: string, message: string): SmzMenuItemCardsBuilder<TData> {
-    this._item.confirmable = {
+    this.menuItem.confirmable = {
       title,
       message,
       isCritical: true
@@ -128,11 +128,11 @@ export class SmzMenuItemCardsBuilder<TData> {
   }
 
   public get menu(): SmzCardsMenuBuilder<TData> {
-    return this._menuBuilder;
+    return this.menuBuilderRef;
   }
 
-  public applyChild(): SmzMenuItemCardsBuilder<TData> {
-    return this._parent;
+  public applyChild(): SmzMenuItemCardsBuilder<TData> | null {
+    return this.parentItemBuilder;
   }
 
 }

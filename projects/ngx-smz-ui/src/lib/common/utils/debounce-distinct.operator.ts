@@ -1,48 +1,46 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- timer().subscribe and Message from primeng */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access -- Message.detail */
 import { Message } from 'primeng/api/message';
 import { Observable, Subscription, timer } from 'rxjs';
 
-export function debounceDistinctMessage(delay: number) {
-  return (source: Observable<Message>): Observable<Message> => {
-      return new Observable(subscriber => {
-          let hasValue = false;
-          let lastValue: Message | null = null;
-          let durationSub: Subscription = null;
+export function debounceDistinctMessage(delay: number): (source: Observable<Message>) => Observable<Message> {
+  return (source: Observable<Message>): Observable<Message> => new Observable(subscriber => {
+    let hasValue = false;
+    let lastValue: Message | null = null;
+    let durationSub: Subscription | null = null;
 
-          const emit = () => {
-              durationSub?.unsubscribe();
-              durationSub = null;
-              if (hasValue) {
-                  // We have a value! Free up memory first, then emit the value.
-                  hasValue = false;
-                  const value = lastValue!;
-                  lastValue = null;
-                  subscriber.next(value);
-              }
-          };
+    const emit = (): void => {
+      durationSub?.unsubscribe();
+      durationSub = null;
+      if (hasValue && lastValue != null) {
+        hasValue = false;
+        const toEmit = lastValue;
+        lastValue = null;
+        subscriber.next(toEmit);
+      }
+    };
 
-          return source.subscribe(
-              (value: Message) => {
-                  // new value received cancel timer
-                  durationSub?.unsubscribe();
-                  // emit lastValue if the value has changed
-                  if (hasValue && value?.detail !== lastValue?.detail) {
-                      const value = lastValue!;
-                      subscriber.next(value);
-                  }
-                  hasValue = true;
-                  lastValue = value;
-                  // restart timer
-                  durationSub = timer(delay).subscribe(() => {
-                      emit();
-                  });
-              },
-              error => {
-              },
-              () => {
-                  emit();
-                  subscriber.complete();
-                  lastValue = null;
-              });
-      });
-  }
+    return source.subscribe({
+      next(value: Message): void {
+        durationSub?.unsubscribe();
+        const lastDetail = lastValue?.detail;
+        const currentDetail = value?.detail;
+        if (hasValue && currentDetail !== lastDetail && lastValue != null) {
+          subscriber.next(lastValue);
+        }
+        hasValue = true;
+        lastValue = value;
+        durationSub = timer(delay).subscribe((): void => {
+          emit();
+        });
+      },
+      error(): void {
+      },
+      complete(): void {
+        emit();
+        subscriber.complete();
+        lastValue = null;
+      }
+    });
+  });
 }

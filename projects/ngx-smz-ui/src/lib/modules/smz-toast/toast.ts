@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/component-class-suffix, @angular-eslint/no-output-on-prefix, guard-for-in */
 import {NgModule,Component,Input,Output,OnInit,AfterViewInit,AfterContentInit,OnDestroy,ElementRef,ViewChild,EventEmitter,ContentChildren,QueryList,TemplateRef,ChangeDetectionStrategy, NgZone, ChangeDetectorRef, ViewEncapsulation, inject, AnimationCallbackEvent} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {PrimeTemplate,SharedModule} from 'primeng/api';
@@ -26,8 +27,8 @@ export interface Message {
 }
 
 @Component({
-    selector: 'p-toastItem',
-    template: `
+  selector: 'p-toastItem',
+  template: `
         <div #container [attr.id]="message.id" [class]="message.styleClass" [ngClass]="['p-toast-message-' + message.severity, 'p-toast-message']"
           [style.--show-transform]="showTransformOptions" [style.--show-transition]="showTransitionOptions"
           [style.--hide-transform]="hideTransformOptions" [style.--hide-transition]="hideTransitionOptions"
@@ -56,12 +57,12 @@ export interface Message {
           </div>
         </div>
         `,
-    encapsulation: ViewEncapsulation.None,
-    changeDetection: ChangeDetectionStrategy.Default,
-    host: {
-        'class': 'p-element'
-    },
-    standalone: false
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Default,
+  host: {
+    'class': 'p-element'
+  },
+  standalone: false
 })
 export class ToastItem implements AfterViewInit, OnDestroy {
 
@@ -79,7 +80,7 @@ export class ToastItem implements AfterViewInit, OnDestroy {
 
     @Input() hideTransitionOptions: string;
 
-    @Input() showProgress: boolean = true;
+    @Input() showProgress = true;
 
     @Output() onClose: EventEmitter<any> = new EventEmitter();
 
@@ -91,7 +92,7 @@ export class ToastItem implements AfterViewInit, OnDestroy {
 
     timeout: any;
     timeoutValue = 0;
-    progress: number = 0;
+    progress = 0;
     progressTimer;
     tick = 100;
     add = 0;
@@ -99,94 +100,94 @@ export class ToastItem implements AfterViewInit, OnDestroy {
     constructor(private zone: NgZone, public cdr: ChangeDetectorRef) {}
 
     ngAfterViewInit() {
-        this.enterStart.emit();
-        this.initTimeout();
+      this.enterStart.emit();
+      this.initTimeout();
 
-        this.tick = 150;
-        this.timeoutValue = this.message.life || 3000;
-        this.add = (100 * this.tick) / this.timeoutValue;
-        this.progress = this.add;
+      this.tick = 150;
+      this.timeoutValue = this.message.life || 3000;
+      this.add = (100 * this.tick) / this.timeoutValue;
+      this.progress = this.add;
     }
 
     onLeave(event: AnimationCallbackEvent) {
-        const el = this.containerViewChild?.nativeElement as HTMLElement;
-        if (!el) {
-            event.animationComplete();
-            return;
-        }
-        el.classList.add('toast-item-leave');
-        const onEnd = () => {
-            el.removeEventListener('animationend', onEnd);
-            event.animationComplete();
-            this.leaveDone.emit();
-        };
-        el.addEventListener('animationend', onEnd);
+      const el = this.containerViewChild?.nativeElement as HTMLElement;
+      if (!el) {
+        event.animationComplete();
+        return;
+      }
+      el.classList.add('toast-item-leave');
+      const onEnd = () => {
+        el.removeEventListener('animationend', onEnd);
+        event.animationComplete();
+        this.leaveDone.emit();
+      };
+      el.addEventListener('animationend', onEnd);
     }
 
     initTimeout() {
 
-        if (!this.message.sticky) {
-            this.zone.runOutsideAngular(() => {
-                this.timeout = setTimeout(() => {
-                }, this.timeoutValue);
-            });
+      if (!this.message.sticky) {
+        this.zone.runOutsideAngular(() => {
+          this.timeout = setTimeout(() => {
+          }, this.timeoutValue);
+        });
 
+        this.cdr.markForCheck();
+
+        this.progressTimer = setInterval(() => {
+          this.progress = this.progress + this.add;
+          this.cdr.markForCheck();
+          if (this.progress >= 100) {
+            this.progress = 100;
+            clearInterval(this.progressTimer);
             this.cdr.markForCheck();
 
-            this.progressTimer = setInterval(() => {
-                this.progress = this.progress + this.add;
-                this.cdr.markForCheck();
-                if (this.progress >= 100) {
-                    this.progress = 100;
-                    clearInterval(this.progressTimer);
-                    this.cdr.markForCheck();
-
-                    this.onClose.emit({
-                        index: this.index,
-                        message: this.message
-                    });
-                }
-            }, this.tick);
-        }
+            this.onClose.emit({
+              index: this.index,
+              message: this.message
+            });
+          }
+        }, this.tick);
+      }
     }
 
     clearTimeout() {
-        if (this.timeout) {
-            clearTimeout(this.timeout);
-            this.timeout = null;
-            clearInterval(this.progressTimer);
-            this.cdr.markForCheck();
-        }
+      if (this.timeout) {
+        clearTimeout(this.timeout);
+        this.timeout = null;
+        clearInterval(this.progressTimer);
+        this.cdr.markForCheck();
+      }
     }
 
     onMouseEnter() {
-        this.clearTimeout();
-        clearInterval(this.progressTimer);
+      this.clearTimeout();
+      clearInterval(this.progressTimer);
     }
 
     onMouseLeave() {
-        this.initTimeout();
+      this.initTimeout();
     }
 
     onCloseIconClick(event) {
-        this.clearTimeout();
+      this.clearTimeout();
 
-        this.onClose.emit({
-            index: this.index,
-            message: this.message
-        });
+      this.onClose.emit({
+        index: this.index,
+        message: this.message
+      });
 
-        event.preventDefault();
+      event.preventDefault();
     }
 
     ngOnDestroy() {
-        this.clearTimeout();
+      this.clearTimeout();
     }
 }
 
 @Component({
-    selector: 'p-toast',
-    template: `
+  selector: 'p-toast',
+  template: `
         <div #container [ngClass]="'p-toast p-component p-toast-' + position" [ngStyle]="style" [class]="styleClass">
           @for (msg of messages; track msg; let i = $index) {
             <p-toastItem [message]="msg" [index]="i" (onClose)="onMessageClose($event)"
@@ -196,41 +197,41 @@ export class ToastItem implements AfterViewInit, OnDestroy {
           }
         </div>
         `,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    styleUrls: ['./toast.css'],
-    host: {
-        'class': 'p-element'
-    },
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./toast.css'],
+  host: {
+    'class': 'p-element'
+  },
+  standalone: false
 })
-export class Toast implements OnInit,AfterContentInit,OnDestroy {
+export class Toast implements OnInit,AfterContentInit,OnDestroy, AfterViewInit {
 
-    private readonly primeConfig = inject(PrimeNG);
+  private readonly primeConfig = inject(PrimeNG);
 
     @Input() key: string;
 
-    @Input() autoZIndex: boolean = true;
+    @Input() autoZIndex = true;
 
-    @Input() baseZIndex: number = 0;
+    @Input() baseZIndex = 0;
 
     @Input() style: any;
 
     @Input() styleClass: string;
 
-    @Input() position: string = 'top-right';
+    @Input() position = 'top-right';
 
-    @Input() preventOpenDuplicates: boolean = false;
+    @Input() preventOpenDuplicates = false;
 
-    @Input() preventDuplicates: boolean = false;
+    @Input() preventDuplicates = false;
 
-    @Input() showTransformOptions: string = 'translateY(100%)';
+    @Input() showTransformOptions = 'translateY(100%)';
 
-    @Input() hideTransformOptions: string = 'translateY(-100%)';
+    @Input() hideTransformOptions = 'translateY(-100%)';
 
-    @Input() showTransitionOptions: string = '300ms ease-out';
+    @Input() showTransitionOptions = '300ms ease-out';
 
-    @Input() hideTransitionOptions: string = '250ms ease-in';
+    @Input() hideTransitionOptions = '250ms ease-in';
 
     @Input() breakpoints: any;
 
@@ -257,160 +258,158 @@ export class Toast implements OnInit,AfterContentInit,OnDestroy {
     id: string = UniqueComponentId();
 
     ngOnInit() {
-        this.messageSubscription = this.messageService.messageObserver.subscribe(messages => {
-            if (messages) {
-                if (messages instanceof Array) {
-                    const filteredMessages = messages.filter(m => this.canAdd(m));
-                    this.add(filteredMessages);
-                }
-                else if (this.canAdd(messages)) {
-                    this.add([messages]);
-                }
-            }
-        });
-
-        this.clearSubscription = this.messageService.clearObserver.subscribe(key => {
-            if (key) {
-                if (this.key === key) {
-                    this.messages = null;
-                }
-            }
-            else {
-                this.messages = null;
-            }
-
-            this.cd.markForCheck();
-        });
-    }
-
-    ngAfterViewInit() {
-        if (this.breakpoints) {
-            this.createStyle();
+      this.messageSubscription = this.messageService.messageObserver.subscribe(messages => {
+        if (messages) {
+          if (messages instanceof Array) {
+            const filteredMessages = messages.filter(m => this.canAdd(m));
+            this.add(filteredMessages);
+          }
+          else if (this.canAdd(messages)) {
+            this.add([messages]);
+          }
         }
-    }
+      });
 
-    add(messages: Message[]): void {
-        this.messages = this.messages ? [...this.messages, ...messages] : [...messages];
-
-        if (this.preventDuplicates) {
-            this.messagesArchieve = this.messagesArchieve ? [...this.messagesArchieve, ...messages] : [...messages];
+      this.clearSubscription = this.messageService.clearObserver.subscribe(key => {
+        if (key) {
+          if (this.key === key) {
+            this.messages = null;
+          }
+        }
+        else {
+          this.messages = null;
         }
 
         this.cd.markForCheck();
+      });
+    }
+
+    ngAfterViewInit() {
+      if (this.breakpoints) {
+        this.createStyle();
+      }
+    }
+
+    add(messages: Message[]): void {
+      this.messages = this.messages ? [...this.messages, ...messages] : [...messages];
+
+      if (this.preventDuplicates) {
+        this.messagesArchieve = this.messagesArchieve ? [...this.messagesArchieve, ...messages] : [...messages];
+      }
+
+      this.cd.markForCheck();
     }
 
     canAdd(message: Message): boolean {
-        let allow = this.key === message.key;
+      let allow = this.key === message.key;
 
-        if (allow && this.preventOpenDuplicates) {
-            allow = !this.containsMessage(this.messages, message);
-        }
+      if (allow && this.preventOpenDuplicates) {
+        allow = !this.containsMessage(this.messages, message);
+      }
 
-        if (allow && this.preventDuplicates) {
-            allow = !this.containsMessage(this.messagesArchieve, message);
-        }
+      if (allow && this.preventDuplicates) {
+        allow = !this.containsMessage(this.messagesArchieve, message);
+      }
 
-        return allow;
+      return allow;
     }
 
     containsMessage(collection: Message[], message: Message): boolean {
-        if (!collection) {
-            return false;
-        }
+      if (!collection) {
+        return false;
+      }
 
-        return collection.find(m => {
-           return ((m.summary === message.summary) && (m.detail == message.detail) && (m.severity === message.severity));
-        }) != null;
+      return collection.find(m => ((m.summary === message.summary) && (m.detail == message.detail) && (m.severity === message.severity))) != null;
     }
 
     ngAfterContentInit() {
-        this.templates.forEach((item) => {
-            switch(item.getType()) {
-                case 'message':
-                    this.template = item.template;
-                break;
+      this.templates.forEach((item) => {
+        switch(item.getType()) {
+        case 'message':
+          this.template = item.template;
+          break;
 
-                default:
-                    this.template = item.template;
-                break;
-            }
-        });
+        default:
+          this.template = item.template;
+          break;
+        }
+      });
     }
 
     onMessageClose(event) {
-        this.messages.splice(event.index, 1);
+      this.messages.splice(event.index, 1);
 
-        this.onClose.emit({
-            message: event.message
-        });
+      this.onClose.emit({
+        message: event.message
+      });
 
-        this.cd.detectChanges();
+      this.cd.detectChanges();
     }
 
     onAnimationStart() {
-        this.containerViewChild.nativeElement.setAttribute(this.id, '');
-        if (this.autoZIndex && this.containerViewChild.nativeElement.style.zIndex === '') {
-            ZIndexUtils.set('modal', this.containerViewChild.nativeElement, this.baseZIndex || this.primeConfig.zIndex.modal);
-        }
+      this.containerViewChild.nativeElement.setAttribute(this.id, '');
+      if (this.autoZIndex && this.containerViewChild.nativeElement.style.zIndex === '') {
+        ZIndexUtils.set('modal', this.containerViewChild.nativeElement, this.baseZIndex || this.primeConfig.zIndex.modal);
+      }
     }
 
     onAnimationEnd() {
-        if (this.autoZIndex && ObjectUtils.isEmpty(this.messages)) {
-            ZIndexUtils.clear(this.containerViewChild.nativeElement);
-        }
+      if (this.autoZIndex && ObjectUtils.isEmpty(this.messages)) {
+        ZIndexUtils.clear(this.containerViewChild.nativeElement);
+      }
     }
 
     createStyle() {
-        if (!this.styleElement) {
-            this.styleElement = document.createElement('style');
-            this.styleElement.type = 'text/css';
-            document.head.appendChild(this.styleElement);
-            let innerHTML = '';
-            for (let breakpoint in this.breakpoints) {
-                let breakpointStyle = '';
-                for (let styleProp in this.breakpoints[breakpoint]) {
-                    breakpointStyle += styleProp + ':' + this.breakpoints[breakpoint][styleProp] + ' !important;';
-                }
-                innerHTML += `
+      if (!this.styleElement) {
+        this.styleElement = document.createElement('style');
+        this.styleElement.type = 'text/css';
+        document.head.appendChild(this.styleElement);
+        let innerHTML = '';
+        for (const breakpoint in this.breakpoints) {
+          let breakpointStyle = '';
+          for (const styleProp in this.breakpoints[breakpoint]) {
+            breakpointStyle += styleProp + ':' + this.breakpoints[breakpoint][styleProp] + ' !important;';
+          }
+          innerHTML += `
                     @media screen and (max-width: ${breakpoint}) {
                         .p-toast[${this.id}] {
                            ${breakpointStyle}
                         }
                     }
-                `
-            }
-
-            this.styleElement.innerHTML = innerHTML;
+                `;
         }
+
+        this.styleElement.innerHTML = innerHTML;
+      }
     }
 
     destroyStyle() {
-        if (this.styleElement) {
-            document.head.removeChild(this.styleElement);
-            this.styleElement = null;
-        }
+      if (this.styleElement) {
+        document.head.removeChild(this.styleElement);
+        this.styleElement = null;
+      }
     }
 
     ngOnDestroy() {
-        if (this.messageSubscription) {
-            this.messageSubscription.unsubscribe();
-        }
+      if (this.messageSubscription) {
+        this.messageSubscription.unsubscribe();
+      }
 
-        if (this.containerViewChild && this.autoZIndex) {
-            ZIndexUtils.clear(this.containerViewChild.nativeElement);
-        }
+      if (this.containerViewChild && this.autoZIndex) {
+        ZIndexUtils.clear(this.containerViewChild.nativeElement);
+      }
 
-        if (this.clearSubscription) {
-            this.clearSubscription.unsubscribe();
-        }
+      if (this.clearSubscription) {
+        this.clearSubscription.unsubscribe();
+      }
 
-        this.destroyStyle();
+      this.destroyStyle();
     }
 }
 
 @NgModule({
-    imports: [CommonModule,RippleModule, ProgressBarModule],
-    exports: [Toast,SharedModule],
-    declarations: [Toast,ToastItem]
+  imports: [CommonModule,RippleModule, ProgressBarModule],
+  exports: [Toast,SharedModule],
+  declarations: [Toast,ToastItem]
 })
 export class SmzToastModule { }

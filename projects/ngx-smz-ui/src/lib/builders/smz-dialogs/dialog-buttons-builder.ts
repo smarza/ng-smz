@@ -9,38 +9,38 @@ import { SmzEnvironment } from '../../config';
 
 export class SmzDialogButtonsBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogButtonsBuilder<TResponse>> {
   protected override that = this;
-  constructor(public _dialogBuilder: SmzDialogBuilder<TResponse>) {
+  constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse>) {
     super();
   }
 
   public custom(name: string): SmzDialogCustomButtonBuilder<TResponse> {
     const button: SmzDialogCustomButton<TResponse> = { name, dependsOnValidation: false, closeDialog: false, tooltip: '', onClick: () => {} };
-    this._dialogBuilder._state.customButtons.push(button);
+    this.dialogBuilderRef.dialogState.customButtons.push(button);
     return new SmzDialogCustomButtonBuilder(this, button);
   }
 
   public showCustomFirst(): SmzDialogButtonsBuilder<TResponse> {
-    this._dialogBuilder._state.customButtonsOrder = 'first';
+    this.dialogBuilderRef.dialogState.customButtonsOrder = 'first';
     return this;
   }
 
   public confirm(name: string = null): SmzDialogConfirmButtonBuilder<TResponse> {
-    if(name != null) {
-      this._dialogBuilder._state.builtInButtons.confirmName = name;
+    if (name !== null && name !== undefined) {
+      this.dialogBuilderRef.dialogState.builtInButtons.confirmName = name;
     }
     return new SmzDialogConfirmButtonBuilder(this);
   }
 
   public cancel(name: string = null): SmzDialogCancelButtonBuilder<TResponse> {
-    if(name != null) {
-      this._dialogBuilder._state.builtInButtons.cancelName = name;
+    if (name !== null && name !== undefined) {
+      this.dialogBuilderRef.dialogState.builtInButtons.cancelName = name;
     }
     return new SmzDialogCancelButtonBuilder(this);
   }
 
   public ok(name: string = null): SmzDialogOkButtonBuilder<TResponse> {
-    if(name != null) {
-      this._dialogBuilder._state.builtInButtons.okName = name;
+    if (name !== null && name !== undefined) {
+      this.dialogBuilderRef.dialogState.builtInButtons.okName = name;
     }
     return new SmzDialogOkButtonBuilder(this);
   }
@@ -50,8 +50,8 @@ export class SmzDialogButtonsBuilder<TResponse> extends SmzBuilderUtilities<SmzD
   }
 
   public save(name: string = null): SmzDialogSaveButtonBuilder<TResponse> {
-    if(name != null) {
-      this._dialogBuilder._state.builtInButtons.saveName = name;
+    if (name !== null && name !== undefined) {
+      this.dialogBuilderRef.dialogState.builtInButtons.saveName = name;
     }
     return new SmzDialogSaveButtonBuilder(this);
   }
@@ -65,12 +65,12 @@ export class SmzDialogButtonsBuilder<TResponse> extends SmzBuilderUtilities<SmzD
   }
 
   public get dialog(): SmzDialogBuilder<TResponse> {
-    return this._dialogBuilder;
+    return this.dialogBuilderRef;
   }
 }
 
 export class SmzDialogCustomButtonBuilder<TResponse> {
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>, private button: SmzDialogCustomButton<TResponse>) {
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>, private button: SmzDialogCustomButton<TResponse>) {
   }
 
   public dependsOnValidation(): SmzDialogCustomButtonBuilder<TResponse> {
@@ -95,7 +95,7 @@ export class SmzDialogCustomButtonBuilder<TResponse> {
 
   public disable(): SmzDialogCustomButtonBuilder<TResponse> {
     this.button.disabled = true;
-    return this
+    return this;
   }
 
   public setClass(className: string): SmzDialogCustomButtonBuilder<TResponse> {
@@ -108,263 +108,261 @@ export class SmzDialogCustomButtonBuilder<TResponse> {
     return this;
   }
 
-  public blockUi(successAction: any, erroredAction: any): SmzDialogCustomButtonBuilder<TResponse> {
+  public blockUi(successAction: () => void, erroredAction: (error: unknown) => void): SmzDialogCustomButtonBuilder<TResponse> {
     this.button.blockUi = { successAction, erroredAction };
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    return this._dialogButtonsBuilder;
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogConfirmButtonBuilder<TResponse> {
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
-      this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showConfirmButton = true;
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showConfirmButton = true;
   }
 
   public hide(): SmzDialogConfirmButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showConfirmButton = false;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showConfirmButton = false;
     return this;
   }
 
   public dependsOnValidation(): SmzDialogConfirmButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.confirmDependsOnValidation = true;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.confirmDependsOnValidation = true;
     return this;
   }
 
   public setClass(className: string): SmzDialogConfirmButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.confirmClass = className;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.confirmClass = className;
     return this;
   }
 
   public callback(callback: (data: TResponse) => void): SmzDialogConfirmButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.callbacks.onConfirm = callback;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.callbacks.onConfirm = callback;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    return this._dialogButtonsBuilder;
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogCancelButtonBuilder<TResponse> {
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showCancelButton = true;
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showCancelButton = true;
   }
 
   public hide(): SmzDialogCancelButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showCancelButton = false;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showCancelButton = false;
     return this;
   }
 
   public setClass(className: string): SmzDialogCancelButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.cancelClass = className;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.cancelClass = className;
     return this;
   }
 
   public callback(callback: () => void): SmzDialogCancelButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.callbacks.onCancel = callback;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.callbacks.onCancel = callback;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    return this._dialogButtonsBuilder;
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogOkButtonBuilder<TResponse> {
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showOkButton = true;
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showOkButton = true;
   }
 
   public hide(): SmzDialogOkButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showOkButton = false;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showOkButton = false;
     return this;
   }
 
   public setClass(className: string): SmzDialogOkButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.okClass = className;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.okClass = className;
     return this;
   }
 
   public dependsOnValidation(): SmzDialogOkButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.okDependsOnValidation = true;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.okDependsOnValidation = true;
     return this;
   }
 
   public callback(callback: (data: TResponse) => void): SmzDialogOkButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.callbacks.onOk = callback;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.callbacks.onOk = callback;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    return this._dialogButtonsBuilder;
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogCloseButtonBuilder<TResponse> {
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showCloseButton = true;
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showCloseButton = true;
   }
 
   public hide(): SmzDialogCloseButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showCloseButton = false;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showCloseButton = false;
     return this;
   }
 
   public callback(callback: () => void): SmzDialogCloseButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.callbacks.onClose = callback;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.callbacks.onClose = callback;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    return this._dialogButtonsBuilder;
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogSaveButtonBuilder<TResponse> {
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
-    this._dialogButtonsBuilder._dialogBuilder._state.behaviors.showSaveButton = true;
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.behaviors.showSaveButton = true;
   }
 
   public setClass(className: string): SmzDialogSaveButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.saveClass = className;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.saveClass = className;
     return this;
   }
 
   public dependsOnValidation(): SmzDialogSaveButtonBuilder<TResponse> {
-    this._dialogButtonsBuilder._dialogBuilder._state.builtInButtons.saveDependsOnValidation = true;
+    this.dialogButtonsBuilderRef.dialogBuilderRef.dialogState.builtInButtons.saveDependsOnValidation = true;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    return this._dialogButtonsBuilder;
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogTopbarButtonBuilder<TResponse> {
-  private _button: SmzDialogTopbarButton = {
+  private buttonConfig: SmzDialogTopbarButton = {
     class: '',
     onClick: () => {},
     visible: true,
     tooltip: null
   };
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
 
   }
 
   public hide(): SmzDialogTopbarButtonBuilder<TResponse> {
-    this._button.visible = false;
+    this.buttonConfig.visible = false;
     return this;
   }
 
   public setCallback(callback: () => void): SmzDialogTopbarButtonBuilder<TResponse> {
-    this._button.onClick = callback;
+    this.buttonConfig.onClick = callback;
     return this;
   }
 
   public setIcon(icon: string): SmzDialogTopbarButtonBuilder<TResponse> {
-    this._button.class = `${icon} ${this._button.class}`;
+    this.buttonConfig.class = `${icon} ${this.buttonConfig.class}`;
     return this;
   }
 
   public setClass(styleClass: string): SmzDialogTopbarButtonBuilder<TResponse> {
-    this._button.class = `${styleClass} ${this._button.class}`;
+    this.buttonConfig.class = `${styleClass} ${this.buttonConfig.class}`;
     return this;
   }
 
   public setTooltip(tooltip: string): SmzDialogTopbarButtonBuilder<TResponse> {
-    this._button.tooltip = tooltip;
+    this.buttonConfig.tooltip = tooltip;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-    this._dialogButtonsBuilder.dialog._state.topbarButtons.push(this._button);
-    return this._dialogButtonsBuilder;
+    this.dialogButtonsBuilderRef.dialog.dialogState.topbarButtons.push(this.buttonConfig);
+    return this.dialogButtonsBuilderRef;
   }
 }
 
 export class SmzDialogHelpButtonBuilder<TResponse> {
-  private _button: SmzDialogTopbarButton = {
+  private buttonConfig: SmzDialogTopbarButton = {
     class: 'fa-solid fa-question',
     onClick: () => {},
     visible: true,
     tooltip: 'Ajuda'
   };
 
-  private _path: string = null;
-  private _data: string = null;
-  private _title = 'Ajuda';
+  private helpPath: string | null = null;
+  private helpData: string | null = null;
+  private helpTitle = 'Ajuda';
 
-  constructor(public _dialogButtonsBuilder: SmzDialogButtonsBuilder<TResponse>) {
-
+  constructor(public dialogButtonsBuilderRef: SmzDialogButtonsBuilder<TResponse>) {
   }
 
   public addSourceFromServer(path: string): SmzDialogHelpButtonBuilder<TResponse> {
-    this._path = `${inject(SmzEnvironment).serverUrl}/${path}`;
+    this.helpPath = `${inject(SmzEnvironment).serverUrl}/${path}`;
     return this;
   }
 
   public addSourceFromAssets(path: string): SmzDialogHelpButtonBuilder<TResponse> {
-    this._path = `assets/${path}`;
+    this.helpPath = `assets/${path}`;
     return this;
   }
 
   public addSourceFromCustomData(data: string): SmzDialogHelpButtonBuilder<TResponse> {
-    this._data = data
+    this.helpData = data;
     return this;
   }
 
   public setClass(styleClass: string): SmzDialogHelpButtonBuilder<TResponse> {
-    this._button.class = `${styleClass} ${this._button.class}`;
+    this.buttonConfig.class = `${styleClass} ${this.buttonConfig.class}`;
     return this;
   }
 
   public setTitle(title: string): SmzDialogHelpButtonBuilder<TResponse> {
-    this._title = title;
+    this.helpTitle = title;
     return this;
   }
 
   public setTooltip(tooltip: string): SmzDialogHelpButtonBuilder<TResponse> {
-    this._button.tooltip = tooltip;
+    this.buttonConfig.tooltip = tooltip;
     return this;
   }
 
   public get buttons(): SmzDialogButtonsBuilder<TResponse> {
-
-    this._button.onClick = () => {
+    this.buttonConfig.onClick = (): void => {
       const dialogs = GlobalInjector.instance.get(SmzDialogsService);
 
-      if(this._path !== null) {
+      if (this.helpPath !== null) {
         const http = GlobalInjector.instance.get(HttpClient);
-        http.get(this._path, { responseType: 'text'}).subscribe(data => {
+        http.get(this.helpPath, { responseType: 'text' }).subscribe((data: string) => {
           dialogs.open(new SmzDialogBuilder()
-          .setTitle(this._title)
+            .setTitle(this.helpTitle)
+            .allowMaximize()
+            .html([data])
+            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_LARGE', 'col-6')
+            .hideFooter()
+            .build());
+        });
+      }
+      else if (this.helpData !== null) {
+        dialogs.open(new SmzDialogBuilder()
+          .setTitle(this.helpTitle)
           .allowMaximize()
-          .html([data])
+          .html([this.helpData])
           .setLayout('EXTRA_SMALL', 'col-12')
           .setLayout('EXTRA_LARGE', 'col-6')
           .hideFooter()
           .build());
-        });
-      }
-      else if (this._data !== null) {
-        dialogs.open(new SmzDialogBuilder()
-        .setTitle(this._title)
-        .allowMaximize()
-        .html([this._data])
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-6')
-        .hideFooter()
-        .build());
       }
       else {
-        throw Error('No source added!');
+        throw new Error('No source added!');
       }
     };
 
-    this._dialogButtonsBuilder.dialog._state.topbarButtons.push(this._button);
-    return this._dialogButtonsBuilder;
+    this.dialogButtonsBuilderRef.dialog.dialogState.topbarButtons.push(this.buttonConfig);
+    return this.dialogButtonsBuilderRef;
   }
 }

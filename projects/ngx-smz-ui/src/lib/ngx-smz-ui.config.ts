@@ -12,21 +12,21 @@ export const SmzUiEnvironment = {
 };
 
 export class NgxSmzUiConfig {
-    public debugMode: boolean;
-    public legacyMode: boolean;
-    public rbkUtils: NgxRbkUtilsConfig;
-    public tables: SmzTablesConfig;
-    public dialogs: SmzDialogsConfig;
-    public layouts: SmzLayoutsConfig;
-    public locale: SmzLocaleConfig;
+  public debugMode: boolean;
+  public legacyMode: boolean;
+  public rbkUtils: NgxRbkUtilsConfig;
+  public tables: SmzTablesConfig;
+  public dialogs: SmzDialogsConfig;
+  public layouts: SmzLayoutsConfig;
+  public locale: SmzLocaleConfig;
 }
 
 export interface SmzLocaleConfig {
-    code: "pt-BR" | "en-US";
+    code: 'pt-BR' | 'en-US';
     authorization: {
         tenant: {
             displayName: string;
         }
     }
     translation: Translation;
-};
+}

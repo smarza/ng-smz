@@ -33,7 +33,7 @@ export function UpdateRoleClaimsDialog(role: RolesDetails): SmzDialog<UpdateRole
           .validators().required().input
           .group
         .form
-      .applyData(role)
+      .applyData(role as unknown as Record<string, unknown>)
       .dialog
     .buttons()
       .confirm()

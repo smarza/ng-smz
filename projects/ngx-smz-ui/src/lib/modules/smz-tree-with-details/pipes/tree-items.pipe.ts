@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Pipe, PipeTransform } from '@angular/core';
 import { TreeNode } from 'primeng/api';
 import { SmzTreeWithDetailsState } from '../models/tree-with-details-state';
 
 @Pipe({
-    name: 'treeItems',
-    standalone: false
+  name: 'treeItems',
+  standalone: false
 })
 
 export class TreeItemsPipe implements PipeTransform {
@@ -12,8 +13,7 @@ export class TreeItemsPipe implements PipeTransform {
 
     const keys: string[] = [];
 
-    if (tree == null)
-      return null;
+    if (tree == null) {return null;}
 
     tree.forEach(node => {
       const selectable = state.tree.allowAllNodesToBeClicked ? undefined :
@@ -26,7 +26,7 @@ export class TreeItemsPipe implements PipeTransform {
       if (node.children != null) {
         this.resolveNodes(node.children, state, keys);
       }
-    })
+    });
 
     if (state.context.selectedNode != null && !keys.includes(state.context.selectedNode.key)) {
       state.context.selectedNode = null;
@@ -47,6 +47,6 @@ export class TreeItemsPipe implements PipeTransform {
       if (node.children != null) {
         this.resolveNodes(node.children, state, keys);
       }
-    })
+    });
   }
 }

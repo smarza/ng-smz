@@ -13,11 +13,11 @@ import { UsersActions } from '../../../../state/users/users.actions';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'app-user-claims',
-    templateUrl: './user-claims.component.html',
-    styleUrls: ['./user-claims.component.scss'],
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+  selector: 'app-user-claims',
+  templateUrl: './user-claims.component.html',
+  styleUrls: ['./user-claims.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class UserClaimsComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
@@ -36,9 +36,9 @@ export class UserClaimsComponent implements OnInit {
       .select(UsersSelectors.single(this.username))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(user => {
-          this.user = user;
-          this.refreshViewData();
-        }
+        this.user = user;
+        this.refreshViewData();
+      }
       );
 
   }
@@ -58,13 +58,13 @@ export class UserClaimsComponent implements OnInit {
           .buttons
           .cancel('Bloquear')
           .callback((): void => {
-              const data: AddClaimsOverride = { username: this.username, claimIds: event.items.map(x => x.id), accessType: 0 };
-              this.store.dispatch(new UsersActions.AddClaimsOverride(data));
-            })
+            const data: AddClaimsOverride = { username: this.username, claimIds: event.items.map(x => x.id), accessType: 0 };
+            this.store.dispatch(new UsersActions.AddClaimsOverride(data));
+          })
             .setClass('p-button-danger')
           .buttons
           .close()
-            .callback((): void => { this.refreshViewData() })
+            .callback((): void => { this.refreshViewData(); })
           .buttons
         .dialog
       .build());
@@ -84,8 +84,6 @@ export class UserClaimsComponent implements OnInit {
 
     const claims = this.store.selectSnapshot(ClaimsSelectors.all);
 
-    this.claims = claims.filter(claim => {
-      return this.user?.claims.findIndex(u => u.id === claim.id) !== -1 ? false : true;
-    });
+    this.claims = claims.filter(claim => this.user?.claims.findIndex(u => u.id === claim.id) !== -1 ? false : true);
   }
 }

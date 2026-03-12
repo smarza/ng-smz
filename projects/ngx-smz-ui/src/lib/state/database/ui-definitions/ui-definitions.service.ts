@@ -8,15 +8,15 @@ import { SmzEnvironment } from '../../../config/config';
 
 @Injectable({providedIn: 'root'})
 export class UiDefinitionsService extends BaseApiService {
-    private readonly environment = inject(SmzEnvironment);
-    constructor(private http: HttpClient) {
-        super();
-    }
+  private readonly environment = inject(SmzEnvironment);
+  constructor(private http: HttpClient) {
+    super();
+  }
 
-    public all(): Observable<{[key: string]: FormDefinitionData}> {
-        const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.uiDefinitions.url}`;
-        return this.http.get<{[key: string]: FormDefinitionData}>(url,
-            this.generateDefaultHeaders(GlobalInjector.config.rbkUtils.uiDefinitions.httpBehavior));
-    }
+  public all(): Observable<{[key: string]: FormDefinitionData}> {
+    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.uiDefinitions.url}`;
+    return this.http.get<{[key: string]: FormDefinitionData}>(url,
+      this.generateDefaultHeaders(GlobalInjector.config.rbkUtils.uiDefinitions.httpBehavior));
+  }
 }
 

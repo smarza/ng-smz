@@ -9,24 +9,22 @@ export enum SmzTextPattern
     CLAIM_PATTERN = 4
 }
 
-export function executeTextPattern(value: string, pattern: SmzTextPattern): string
-{
-    switch (pattern)
-    {
-        case SmzTextPattern.CAPITALIZE_FIRST_LETTERS_FOR_WORDS_WITH_MORE_THAN_3_CHARS:
-            return capitalizeFirstLetter(value, 2);
+export function executeTextPattern(value: string, pattern: SmzTextPattern): string {
+  switch (pattern) {
+  case SmzTextPattern.CAPITALIZE_FIRST_LETTERS_FOR_WORDS_WITH_MORE_THAN_3_CHARS:
+    return capitalizeFirstLetter(value, 2);
 
-        case SmzTextPattern.LOWERCASE:
-            return value?.toLowerCase();
+  case SmzTextPattern.LOWERCASE:
+    return value?.toLowerCase();
 
-        case SmzTextPattern.CAPITALIZE:
-            return value?.toUpperCase();
+  case SmzTextPattern.CAPITALIZE:
+    return value?.toUpperCase();
 
-        case SmzTextPattern.CLAIM_PATTERN:
-            return capitalizeWithSlash(value);
+  case SmzTextPattern.CLAIM_PATTERN:
+    return capitalizeWithSlash(value);
 
-        default:
-            return value;
-    }
+  default:
+    return value;
+  }
 
 }

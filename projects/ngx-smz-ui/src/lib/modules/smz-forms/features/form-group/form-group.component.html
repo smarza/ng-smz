@@ -24,7 +24,7 @@
             <div [ngClass]="group.styleClass ?? 'grid grid-nogutter flex-wrap items-start justify-start flex-gap-2'">
               @for (input of group.children; track input) {
                 @if (input.isVisible) {
-                  <div class="input__control__wrapper col" [ngClass]="input.template | setTemplateClasses : ['row'] : [input.styleClass, group.inputStyleClass]">
+                  <div class="input__control__wrapper col relative" [ngClass]="input.template | setTemplateClasses : ['row'] : [input.styleClass, group.inputStyleClass]">
                     <ng-container *ngTemplateOutlet="inputTemplate; context: { $implicit: input }"></ng-container>
                   </div>
                 }
@@ -41,83 +41,83 @@
 <ng-template #inputTemplate let-input>
 
   @if (input.type == controlTypes.PASSWORD) {
-    <smz-input-password [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-password>
+    <smz-input-password [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-password>
   }
 
   @if (input.type == controlTypes.TEXT_MASK) {
-    <smz-input-mask [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-mask>
+    <smz-input-mask [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-mask>
   }
 
   @if (input.type == controlTypes.TEXT) {
-    <smz-input-text [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-text>
+    <smz-input-text [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-text>
   }
 
   @if (input.type == controlTypes.LIST) {
-    <smz-input-list [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-list>
+    <smz-input-list [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-list>
   }
 
   @if (input.type == controlTypes.NUMBER) {
-    <smz-input-number [input]="input" [form]="viewdata.form" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-number>
+    <smz-input-number [input]="input" [form]="viewdata.form" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-number>
   }
 
   @if (input.type == controlTypes.TEXT_AREA) {
-    <smz-input-text-area [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-text-area>
+    <smz-input-text-area [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-text-area>
   }
 
   @if (input.type == controlTypes.CONTENT_MASK) {
-    <smz-input-content-mask [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-content-mask>
+    <smz-input-content-mask [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-content-mask>
   }
 
   @if (input.type == controlTypes.TAG_AREA) {
-    <input-tag-area [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></input-tag-area>
+    <input-tag-area [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></input-tag-area>
   }
 
   @if (input.type == controlTypes.AUTOCOMPLETE_TAG_AREA) {
-    <smz-input-autocomplete-tag-area [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-autocomplete-tag-area>
+    <smz-input-autocomplete-tag-area [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-autocomplete-tag-area>
   }
 
   @if (input.type == controlTypes.RADIO) {
-    <smz-radio-button [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-radio-button>
+    <smz-radio-button [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-radio-button>
   }
 
   @if (input.type == controlTypes.SWITCH) {
-    <smz-input-switch [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-switch>
+    <smz-input-switch [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-switch>
   }
 
   @if (input.type == controlTypes.CHECKBOX) {
-    <smz-checkbox [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-checkbox>
+    <smz-checkbox [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-checkbox>
   }
 
   @if (input.type == controlTypes.CHECKBOX_GROUP) {
-    <smz-checkbox-group [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-checkbox-group>
+    <smz-checkbox-group [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-checkbox-group>
   }
 
   @if (input.type == controlTypes.CALENDAR) {
-    <smz-calendar [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-calendar>
+    <smz-calendar [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-calendar>
   }
 
   @if (input.type == controlTypes.DROPDOWN) {
-    <smz-dropdown [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-dropdown>
+    <smz-dropdown [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-dropdown>
   }
 
   @if (input.type == controlTypes.LINKED_DROPDOWN) {
-    <smz-linked-dropdown [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-linked-dropdown>
+    <smz-linked-dropdown [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-linked-dropdown>
   }
 
   @if (input.type == controlTypes.FILE) {
-    <smz-file-upload [input]="input" [control]="viewdata.form.controls[input.propertyName]" [form]="viewdata.form" [behaviors]="config.behaviors"></smz-file-upload>
+    <smz-file-upload [input]="input" [control]="getFormControl(input.propertyName)" [form]="viewdata.form" [behaviors]="config.behaviors"></smz-file-upload>
   }
 
   @if (input.type == controlTypes.CURRENCY) {
-    <smz-input-currency [input]="input" [control]="viewdata.form.controls[input.propertyName]" [behaviors]="config.behaviors"></smz-input-currency>
+    <smz-input-currency [input]="input" [control]="getFormControl(input.propertyName)" [behaviors]="config.behaviors"></smz-input-currency>
   }
 
   @if (input.type == controlTypes.MULTI_SELECT) {
-    <smz-multi-select [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-multi-select>
+    <smz-multi-select [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-multi-select>
   }
 
   @if (input.type == controlTypes.LINKED_MULTISELECT) {
-    <smz-linked-multi-select [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-linked-multi-select>
+    <smz-linked-multi-select [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-linked-multi-select>
   }
 
   @if (input.type == controlTypes.COLOR_PICKER) {
@@ -125,11 +125,11 @@
   }
 
   @if (input.type == controlTypes.TEXT_BUTTON) {
-    <smz-input-text-button [input]="input" [control]="viewdata.form.controls[input.propertyName]" [viewdata]="viewdata" [behaviors]="config.behaviors"></smz-input-text-button>
+    <smz-input-text-button [input]="input" [control]="getFormControl(input.propertyName)" [viewdata]="viewdata" [behaviors]="config.behaviors"></smz-input-text-button>
   }
 
   @if (input.type == controlTypes.TREE) {
-    <smz-input-tree [input]="input" [control]="viewdata.form.controls[input.propertyName]" [formId]="config.formId" [behaviors]="config.behaviors"></smz-input-tree>
+    <smz-input-tree [input]="input" [control]="getFormControl(input.propertyName)" [formId]="config.formId" [behaviors]="config.behaviors"></smz-input-tree>
   }
 
 </ng-template>

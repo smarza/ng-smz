@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule, Route, Router } from '@angular/router';
 import { MenuHelperService } from './core/services/menu-helper-service';
@@ -8,11 +9,11 @@ import { GlobalInjector } from '../../common/services/global-injector';
 import { SuperuserLoginModule } from './pages/superuser-login/superuser-login.module';
 import { DiagnosticsDataCollectModule } from './pages/diagnostics-data-collect/diagnostics-data-collect.module';
 
-export function getLoginModule() { return LoginModule }
-export function getSuperuserLoginModule() { return SuperuserLoginModule }
-export function getErrorModule() { return ErrorModule }
-export function getNotFoundModule() { return NotFoundModule }
-export function getDiagnosticsDataCollectModule() { return DiagnosticsDataCollectModule }
+export function getLoginModule() { return LoginModule; }
+export function getSuperuserLoginModule() { return SuperuserLoginModule; }
+export function getErrorModule() { return ErrorModule; }
+export function getNotFoundModule() { return NotFoundModule; }
+export function getDiagnosticsDataCollectModule() { return DiagnosticsDataCollectModule; }
 
 const routes: Routes = [
   { path: 'error', loadChildren: getErrorModule },
@@ -29,8 +30,7 @@ export const routerModuleForRootNgxSmzLayoutsModule = RouterModule.forRoot(route
 })
 export class NgxSmzLayoutsRoutingModule {
 
-  constructor(private router: Router, public menuService: MenuHelperService)
-  {
+  constructor(private router: Router, public menuService: MenuHelperService) {
     const newRoutes = [];
 
     const uiConfig = GlobalInjector.config;

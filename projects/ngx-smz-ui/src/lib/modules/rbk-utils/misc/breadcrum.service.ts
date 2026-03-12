@@ -5,11 +5,11 @@ import { Subject } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class BreadcrumbService {
 
-    private itemsSource = new Subject<MenuItem[]>();
+  private itemsSource = new Subject<MenuItem[]>();
 
-    public itemsHandler = this.itemsSource.asObservable();
+  public itemsHandler = this.itemsSource.asObservable();
 
-    public setItems(items: MenuItem[]): void {
-        this.itemsSource.next(items);
-    }
+  public setItems(items: MenuItem[]): void {
+    this.itemsSource.next(items);
+  }
 }

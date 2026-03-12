@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- EventEmitter from template */
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 
 import { ButtonModule } from 'primeng/button';
@@ -10,36 +11,36 @@ import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomple
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'smz-autocomplete-selector',
-    imports: [
+  selector: 'smz-autocomplete-selector',
+  imports: [
     ButtonModule,
     AutoCompleteModule,
     FormsModule
-],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
     <div class="col-12 px-0 grid grid-nogutter items-center justify-start gap-2">
       <p-autoComplete
         class="col"
         styleClass="w-full"
-    
+
         [(ngModel)]="option.selected"
         [suggestions]="suggestions"
         [dropdown]="true"
         [emptyMessage]="option.emptyMessage"
-    
+
         (completeMethod)="search($event)"
         (onClear)="onClear()"
         (onBlur)="handleSelection()"
         (onSelect)="onSelect()"
         (keydown)="handleKeyDown($event)">
-    
+
         <ng-template pTemplate="header">
           @if (option.dataSourceDisplayName != null) {
             <div class="text-blue-500 font-bold text-lg mx-5 mt-4 mb-0">{{ option.dataSourceDisplayName }}</div>
           }
         </ng-template>
-    
+
       </p-autoComplete>
     </div>
     `
@@ -147,11 +148,11 @@ export class SmzAutocompleteSelectorComponent implements OnInit, AfterViewInit {
     if (event.key === 'Enter') {
 
       if (this.allowCustomValues) {
-        this.onSelect()
+        this.onSelect();
       }
       else {
         if (this.suggestions.some(x => x === this.option.selected)) {
-          this.onSelect()
+          this.onSelect();
         }
         else {
           this.onClear();

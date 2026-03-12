@@ -4,41 +4,44 @@ import { SmzTimelineMarker, SmzTimelineView } from '../../modules/smz-timeline/m
 
 export class SmzTimelineViewBuilder<T> extends SmzBuilderUtilities<SmzTimelineViewBuilder<T>> {
   protected override that = this;
-  private _styles = {
+  private viewStylesRef = {
     timeline: '',
     event: ''
-  }
-  constructor(private _builder: SmzTimelineBuilder<T>, private _viewData: SmzTimelineView, private _layout: 'vertical' | 'horizontal') {
+  };
+  constructor(
+    private builderRef: SmzTimelineBuilder<T>,
+    private viewDataRef: SmzTimelineView,
+    private layoutRef: 'vertical' | 'horizontal'
+  ) {
     super();
-    this._viewData.layout = this._layout;
+    this.viewDataRef.layout = this.layoutRef;
   }
 
   public setLayout(layout: 'vertical' | 'horizontal'): SmzTimelineViewBuilder<T> {
-    this._viewData.layout = layout;
+    this.viewDataRef.layout = layout;
     return this;
   }
 
   public styleEvent(styleClass: string): SmzTimelineViewBuilder<T> {
-    this._viewData.styleClass.event = styleClass;
+    this.viewDataRef.styleClass.event = styleClass;
     return this;
   }
 
   public styleTimeline(styleClass: string): SmzTimelineViewBuilder<T> {
-    this._viewData.styleClass.timeline = styleClass;
+    this.viewDataRef.styleClass.timeline = styleClass;
     return this;
   }
 
   public addGap(gap: 2 | 4 | 6 | 8 | 10 | 12 = 8): SmzTimelineViewBuilder<T> {
-    const styles = 'mb-2 mb-4 mb-6 mb-8 mb-10 mb-12';
-    this._styles.event = ` mb-${gap} block `;
+    this.viewStylesRef.event = ` mb-${gap} block `;
     return this;
   }
 
   public setAlign(align: 'left' | 'right' | 'top' | 'botttom' | 'alternate'): SmzTimelineViewBuilder<T> {
-    this._viewData.align = align;
+    this.viewDataRef.align = align;
 
     if (align === 'alternate') {
-      this._styles.timeline = ' mobile-timeline ';
+      this.viewStylesRef.timeline = ' mobile-timeline ';
     }
 
     return this;
@@ -46,30 +49,30 @@ export class SmzTimelineViewBuilder<T> extends SmzBuilderUtilities<SmzTimelineVi
 
 
   public get timeline(): SmzTimelineBuilder<T> {
-    this._viewData.styleClass.event = this._viewData.styleClass.event + this._styles.event;
-    this._viewData.styleClass.timeline = this._viewData.styleClass.timeline + this._styles.timeline;
-    return this._builder;
+    this.viewDataRef.styleClass.event = this.viewDataRef.styleClass.event + this.viewStylesRef.event;
+    this.viewDataRef.styleClass.timeline = this.viewDataRef.styleClass.timeline + this.viewStylesRef.timeline;
+    return this.builderRef;
   }
 }
 
 export class SmzTimelineMarkerBuilder<T> extends SmzBuilderUtilities<SmzTimelineMarkerBuilder<T>> {
   protected override that = this;
-  constructor(private _builder: SmzTimelineBuilder<T>, private _markerData: SmzTimelineMarker) {
+  constructor(private builderRef: SmzTimelineBuilder<T>, private markerDataRef: SmzTimelineMarker) {
     super();
   }
 
   public style(styleClass: string): SmzTimelineMarkerBuilder<T> {
-    this._markerData.styleClass = styleClass;
+    this.markerDataRef.styleClass = styleClass;
     return this;
   }
 
   public setIcon(icon: string): SmzTimelineMarkerBuilder<T> {
-    this._markerData.icon = icon;
+    this.markerDataRef.icon = icon;
     return this;
   }
 
 
   public get timeline(): SmzTimelineBuilder<T> {
-    return this._builder;
+    return this.builderRef;
   }
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len */
 import { SmzControlType } from './control-types';
 import { AbstractControl } from '@angular/forms';
 import { SmzFormsAdvancedSettings } from './advanced';
@@ -27,7 +28,7 @@ export interface SmzFormsBaseControl
 
 export interface SmzFormsValidatorsPreset
 {
-    isRequired?: Boolean;
+    isRequired?: boolean;
     min?: number;
     max?: number;
     minLength?: number;

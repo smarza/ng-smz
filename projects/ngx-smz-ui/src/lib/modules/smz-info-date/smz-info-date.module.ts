@@ -5,14 +5,14 @@ import { SmzInfoDatePipe } from './smz-info-date.pipe';
 import { TooltipModule } from 'primeng/tooltip';
 
 @NgModule({
-    declarations: [
-        SmzInfoDateComponent,
-        SmzInfoDatePipe
-    ],
-    imports: [
-        CommonModule,
-        TooltipModule
-    ],
-    exports: [SmzInfoDateComponent]
+  declarations: [
+    SmzInfoDateComponent,
+    SmzInfoDatePipe
+  ],
+  imports: [
+    CommonModule,
+    TooltipModule
+  ],
+  exports: [SmzInfoDateComponent]
 })
 export class SmzInfoDateModule { }

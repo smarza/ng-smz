@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
@@ -5,9 +6,9 @@ import { TextareaModule } from 'primeng/textarea';
 import { ListboxModule } from 'primeng/listbox';
 
 @Component({
-    imports: [FormsModule, TextareaModule, ListboxModule],
-    selector: 'mentionable-textarea',
-    template: `
+  imports: [FormsModule, TextareaModule, ListboxModule],
+  selector: 'mentionable-textarea',
+  template: `
     <div class="w-full">
       <textarea pInputTextarea [(ngModel)]="commentText" (keyup)="onTextChange($event)" rows="5"></textarea>
       @if (filteredUsers.length > 0) {
@@ -19,15 +20,15 @@ import { ListboxModule } from 'primeng/listbox';
       }
     </div>
     `,
-    styles: [],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None
+  styles: [],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None
 })
 export class MentionableTextareaComponent {
   @Input() public users: string[] = [];
   @Output() public commentCreated = new EventEmitter<string>();
 
-  public commentText: string = '';
+  public commentText = '';
   public filteredUsers: string[] = [];
 
   constructor() {}
@@ -39,7 +40,8 @@ export class MentionableTextareaComponent {
     if (mentionMatch) {
       const mentionText = mentionMatch[1];
       this.filteredUsers = this.users.filter(user => user.toLowerCase().startsWith(mentionText.toLowerCase()));
-    } else {
+    }
+    else {
       this.filteredUsers = [];
     }
   }

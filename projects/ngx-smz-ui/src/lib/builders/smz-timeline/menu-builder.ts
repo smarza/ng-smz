@@ -5,13 +5,17 @@ import { SmzTimelineBuilder } from './state-builder';
 
 export class SmzTimelineMenuBuilder<T> {
   public items: SmzMenuItem[] = [];
-  constructor(private _cardsBuilder: SmzTimelineBuilder<T>, protected _action: SmzCardActions<T>, items: SmzMenuItem[] = []) {
+  constructor(
+    private cardsBuilderRef: SmzTimelineBuilder<T>,
+    protected actionRef: SmzCardActions<T>,
+    items: SmzMenuItem[] = []
+  ) {
     this.items = items;
-    _action.callback = null;
+    actionRef.callback = null;
   }
 
   public useDynamic(callback: (row: T) => SmzMenuItem[]): SmzTimelineMenuBuilder<T> {
-    this._action.callback = callback;
+    this.actionRef.callback = callback;
     return this;
   }
 
@@ -30,81 +34,85 @@ export class SmzTimelineMenuBuilder<T> {
 
   public get timeline(): SmzTimelineBuilder<T> {
 
-    if (this._action.callback == null) {
-      this._action.callback = () => this.items;
+    if (this.actionRef.callback === null || this.actionRef.callback === undefined) {
+      this.actionRef.callback = (): SmzMenuItem[] => this.items;
     }
 
-    return this._cardsBuilder;
+    return this.cardsBuilderRef;
   }
 
   public setButtonClass(style: string): SmzTimelineMenuBuilder<T> {
-    this._action.buttonClass = style;
+    this.actionRef.buttonClass = style;
     return this;
   }
 
   public setIcon(style: string): SmzTimelineMenuBuilder<T> {
-    this._action.icon = style;
+    this.actionRef.icon = style;
     return this;
   }
 
   public setStyleClass(style: string): SmzTimelineMenuBuilder<T> {
-    this._action.styleClass = style;
+    this.actionRef.styleClass = style;
     return this;
   }
 }
 
 export class SmzMenuItemCardsBuilder<T> {
-  constructor(private _menuBuilder: SmzTimelineMenuBuilder<T>, private _parent: SmzMenuItemCardsBuilder<T>, private _item: SmzMenuItem) {
+  constructor(
+    private menuBuilderRef: SmzTimelineMenuBuilder<T>,
+    private parentRef: SmzMenuItemCardsBuilder<T>,
+    private itemRef: SmzMenuItem
+  ) {
 
   }
 
   public addChild(label: string, icon: string = null): SmzMenuItemCardsBuilder<T> {
-    if (this._item.items == null) {
-      this._item.items = [];
+    if (this.itemRef.items === null || this.itemRef.items === undefined) {
+      this.itemRef.items = [];
     }
     const item: SmzMenuItem = { label, icon, transforms: [], confirmable: null };
-    this._item.items.push(item);
+    this.itemRef.items.push(item);
 
-    return new SmzMenuItemCardsBuilder(this._menuBuilder, this, item);
+    return new SmzMenuItemCardsBuilder(this.menuBuilderRef, this, item);
   }
 
   public setCallback(callback: (item: T) => void): SmzMenuItemCardsBuilder<T> {
-    this._item.command = callback;
+    this.itemRef.command = callback;
     return this;
   }
 
   public setRedirect(paths: string[]): SmzMenuItemCardsBuilder<T> {
-    this._item.routerLink = paths;
+    this.itemRef.routerLink = paths;
     return this;
   }
 
   public setVisibilityRule(callback: (item: T) => boolean): SmzMenuItemCardsBuilder<T> {
-    this._item.conditional = { condition: callback, property: 'visible' };
+    this.itemRef.conditional = { condition: callback, property: 'visible' };
     return this;
   }
 
   public setActivationRule(callback: (item: T) => boolean): SmzMenuItemCardsBuilder<T> {
-    this._item.conditional = { condition: callback, property: 'disabled' };
+    this.itemRef.conditional = { condition: callback, property: 'disabled' };
     return this;
   }
 
   public hide(): SmzMenuItemCardsBuilder<T> {
-    this._item.visible = false;
+    this.itemRef.visible = false;
     return this;
   }
 
   public disable(): SmzMenuItemCardsBuilder<T> {
-    this._item.disabled = true;
+    this.itemRef.disabled = true;
     return this;
   }
 
   public addTransformRule(callback: (item: T) => Partial<MenuItem>): SmzMenuItemCardsBuilder<T> {
-    this._item.transforms.push(callback);
+    this.itemRef.transforms.push(callback);
     return this;
   }
 
   public askForConfirmation(title: string, message: string): SmzMenuItemCardsBuilder<T> {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: false
@@ -113,7 +121,7 @@ export class SmzMenuItemCardsBuilder<T> {
   }
 
   public askForCriticalConfirmation(title: string, message: string): SmzMenuItemCardsBuilder<T> {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: true
@@ -122,11 +130,11 @@ export class SmzMenuItemCardsBuilder<T> {
   }
 
   public get menu(): SmzTimelineMenuBuilder<T> {
-    return this._menuBuilder;
+    return this.menuBuilderRef;
   }
 
   public applyChild(): SmzMenuItemCardsBuilder<T> {
-    return this._parent;
+    return this.parentRef;
   }
 
 }

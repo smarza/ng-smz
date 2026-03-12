@@ -1,13 +1,13 @@
-
-import { Component, Input, WritableSignal } from "@angular/core";
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, @typescript-eslint/explicit-member-accessibility, max-len */
+import { Component, Input, WritableSignal } from '@angular/core';
 import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
-    selector: 'smz-label',
-    standalone: true,
-    imports: [TooltipModule],
-    host: { class: 'flex flex-row gap-2' },
-    template: `
+  selector: 'smz-label',
+  standalone: true,
+  imports: [TooltipModule],
+  host: { class: 'flex flex-row gap-2' },
+  template: `
     @if(showLabel) {
       <label [for]="propertyName" [innerHTML]="text"></label>
       @if(warning != null) {
@@ -23,6 +23,6 @@ import { TooltipModule } from 'primeng/tooltip';
 export class LabelComponent {
     @Input() text: string;
     @Input() propertyName: string;
-    @Input() showLabel: boolean = true;
+    @Input() showLabel = true;
     @Input() warning?: WritableSignal<string | null>;
 }

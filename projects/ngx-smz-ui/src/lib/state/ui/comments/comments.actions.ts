@@ -5,27 +5,23 @@ import { CreateComment } from '../../../modules/smz-comments/models/create-comme
 
 export namespace CommentsUiActions
 {
-    export class LoadAll
-    {
-        public static readonly type = '[Comments API] Load All';
-        constructor(public orderId: string, public forceUpdate = false, public loaderOverride = false) { }
+    export class LoadAll {
+      public static readonly type = '[Comments API] Load All';
+      constructor(public orderId: string, public forceUpdate: boolean = false, public loaderOverride: boolean = false) { }
     }
 
-    export class LoadAllSuccess
-    {
-        public static readonly type = '[Comments API] Load All Success';
-        constructor(public orderId: string, public items: TreeNode<SmzCommentsDetails>[]) {}
+    export class LoadAllSuccess {
+      public static readonly type = '[Comments API] Load All Success';
+      constructor(public orderId: string, public items: TreeNode<SmzCommentsDetails>[]) {}
     }
 
-    export class Create
-    {
-        public static readonly type = '[Comments API] Create';
-        constructor(public creation: CreateComment, public loaderOverride = false) { }
+    export class Create {
+      public static readonly type = '[Comments API] Create';
+      constructor(public creation: CreateComment, public loaderOverride: boolean = false) { }
     }
 
-    export class CreateSuccess
-    {
-        public static readonly type = '[Comments API] Create Success';
-        constructor(public orderId: string, public items: TreeNode<SmzCommentsDetails>[]) {}
+    export class CreateSuccess {
+      public static readonly type = '[Comments API] Create Success';
+      constructor(public orderId: string, public items: TreeNode<SmzCommentsDetails>[]) {}
     }
 }

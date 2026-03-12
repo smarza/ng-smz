@@ -4,7 +4,7 @@ import { TreeNode } from 'primeng/api';
 import { Observable } from 'rxjs';
 
 export class SmzTreeWithDetailsBuilder {
-  public _state: SmzTreeWithDetailsState = {
+  public treeWithDetailsState: SmzTreeWithDetailsState = {
     isDebug: false,
     items$: null,
     tree: {
@@ -33,69 +33,69 @@ export class SmzTreeWithDetailsBuilder {
   }
 
   public setTree(treeState: SmzTreeState): SmzTreeWithDetailsBuilder {
-    this._state.tree.state = treeState;
+    this.treeWithDetailsState.tree.state = treeState;
     return this;
   }
 
-  public setSource(items$: Observable<any>): SmzTreeWithDetailsBuilder {
-    this._state.items$ = items$;
+  public setSource(items$: Observable<unknown>): SmzTreeWithDetailsBuilder {
+    this.treeWithDetailsState.items$ = items$;
     return this;
   }
 
   public addSelectableTypes(...types: string[]): SmzTreeWithDetailsBuilder {
 
     types.forEach(type => {
-      this._state.tree.selectableTypes.push(type);
+      this.treeWithDetailsState.tree.selectableTypes.push(type);
     });
 
     return this;
   }
 
   public allowAllNodesToBeClicked(): SmzTreeWithDetailsBuilder {
-    this._state.tree.allowAllNodesToBeClicked = true;
+    this.treeWithDetailsState.tree.allowAllNodesToBeClicked = true;
     return this;
   }
 
   public setSelectedNode(node: TreeNode): SmzTreeWithDetailsBuilder {
-    this._state.context.selectedNode = node;
+    this.treeWithDetailsState.context.selectedNode = node;
     return this;
   }
 
   public overrideTreeContainerStyles(styleClass: string): SmzTreeWithDetailsBuilder {
-    this._state.tree.styleClass = styleClass;
+    this.treeWithDetailsState.tree.styleClass = styleClass;
     return this;
   }
 
   public overridePageContainerStyles(styleClass: string): SmzTreeWithDetailsBuilder {
-    this._state.styleClass.content = styleClass;
+    this.treeWithDetailsState.styleClass.content = styleClass;
     return this;
   }
 
   public overrideDetailsContainerStyles(styleClass: string): SmzTreeWithDetailsBuilder {
-    this._state.layout.detailsStyleClass = styleClass;
+    this.treeWithDetailsState.layout.detailsStyleClass = styleClass;
     return this;
   }
 
   public setLocale(language: 'pt-BR' | 'en-US'): SmzTreeWithDetailsBuilder {
 
     switch (language) {
-      case 'pt-BR':
-        this._state.locale = {
-          code: language,
-        };
+    case 'pt-BR':
+      this.treeWithDetailsState.locale = {
+        code: language,
+      };
 
-        break;
+      break;
 
-      case 'en-US':
+    case 'en-US':
 
-        this._state.locale = {
-          code: language,
-        };
+      this.treeWithDetailsState.locale = {
+        code: language,
+      };
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
 
     return this;
@@ -103,20 +103,21 @@ export class SmzTreeWithDetailsBuilder {
 
 
   public debugMode(): SmzTreeWithDetailsBuilder {
-    this._state.isDebug = true;
+    this.treeWithDetailsState.isDebug = true;
     return this;
   }
 
   public build(): SmzTreeWithDetailsState {
 
-    if (this._state.tree == null) {
-      throw Error(`[Smz Tree With Details Builer] No tree state configured on SmzTreeWithDetailsState.`);
+    if (this.treeWithDetailsState.tree === null || this.treeWithDetailsState.tree === undefined) {
+      throw Error('[Smz Tree With Details Builer] No tree state configured on SmzTreeWithDetailsState.');
     }
 
-    if (this._state.isDebug) {
-      console.log(this._state);
+    if (this.treeWithDetailsState.isDebug) {
+      // eslint-disable-next-line no-console -- debug only
+      console.log(this.treeWithDetailsState);
     }
 
-    return this._state;
+    return this.treeWithDetailsState;
   }
 }

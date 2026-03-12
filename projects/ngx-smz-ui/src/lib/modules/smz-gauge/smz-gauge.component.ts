@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len, @typescript-eslint/explicit-member-accessibility, @typescript-eslint/no-useless-constructor, no-console */
 import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { SmzGaugeState } from './smz-gauge.types';
 import { CommonModule } from '@angular/common';
@@ -9,9 +10,9 @@ import { BehaviorSubject, debounceTime, merge, Subject, takeUntil, throttleTime 
  * pelo estado (`SmzGaugeState`). Este componente utiliza um Gauge SVG para visualização dos valores.
  */
 @Component({
-    selector: 'smz-ui-gauge',
-    imports: [CommonModule, SmzSvgGaugeComponent],
-    template: `
+  selector: 'smz-ui-gauge',
+  imports: [CommonModule, SmzSvgGaugeComponent],
+  template: `
   @if (state) {
     <div class="flex flex-col items-center justify-center gap-3">
       @if (state.showTitle) {
@@ -42,7 +43,7 @@ import { BehaviorSubject, debounceTime, merge, Subject, takeUntil, throttleTime 
     </div>
   }
   `,
-    styles: [`
+  styles: [`
     /* Estilos personalizados para o componente Gauge */
   `]
 })

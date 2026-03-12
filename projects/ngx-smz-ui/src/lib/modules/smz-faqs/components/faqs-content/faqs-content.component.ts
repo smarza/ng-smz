@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 import { FaqDetails, FaqCreation, FaqUpdate } from '../../models/faqs';
 import { FaqsForms } from '../../functions/faqs.forms';
@@ -9,75 +10,68 @@ import { FormGroupComponent } from '../../../smz-forms/features/form-group/form-
 import { Confirmable } from '../../../smz-dialogs/decorators/confirmable.decorator';
 
 @Component({
-    selector: 'smz-faqs-content',
-    templateUrl: './faqs-content.component.html',
-    styleUrls: ['./faqs-content.component.scss'],
-    standalone: false
+  selector: 'smz-faqs-content',
+  templateUrl: './faqs-content.component.html',
+  styleUrls: ['./faqs-content.component.scss'],
+  standalone: false
 })
-export class FaqsContentComponent implements OnInit
-{
+export class FaqsContentComponent implements OnInit {
     @Input() public items: FaqDetails[];
     public formConfig: SmzForm<never>;
     public hasUnsavedForm = false;
-    public keywords: string = '';
+    public keywords = '';
     constructor(public manager: FaqsManagerService, private cdf: ChangeDetectorRef, public dialogs: SmzDialogsService) { }
 
-    public ngOnInit(): void
-    {
-        this.setupForm();
+    public ngOnInit(): void {
+      this.setupForm();
     }
 
-    public setupForm(): void
-    {
-        this.formConfig = {
-            formId: 'faqs-content-form',
-            behaviors: { flattenResponse: true, avoidFocusOnLoad: true },
-            groups: [
-                FaqsForms.getFaqsFormGroup()
-            ],
-          };
+    public setupForm(): void {
+      this.formConfig = {
+        formId: 'faqs-content-form',
+        behaviors: { flattenResponse: true, avoidFocusOnLoad: true },
+        groups: [
+          FaqsForms.getFaqsFormGroup()
+        ],
+      };
 
-        this.hasUnsavedForm = false;
+      this.hasUnsavedForm = false;
 
-        this.cdf.markForCheck();
+      this.cdf.markForCheck();
     }
 
 
     @Confirmable('Confirma a criação desta pergunta/resposta ?', 'Aviso')
-    public create(formComponent: FormGroupComponent): void
-    {
-        const data = formComponent.viewdata.form.value;
+    public create(formComponent: FormGroupComponent): void {
+      const data = formComponent.viewdata.form.value;
 
-        const creation: FaqCreation = {
-            tag: this.manager.currentTag,
-            question: data.question,
-            answer: data.answer
-        };
+      const creation: FaqCreation = {
+        tag: this.manager.currentTag,
+        question: data.question,
+        answer: data.answer
+      };
 
-        formComponent.clearFormValues();
+      formComponent.clearFormValues();
 
-        this.manager.create(creation);
+      this.manager.create(creation);
     }
 
-    public update(item: FaqDetails): void
-    {
-        this.dialogs.open(FaqsDialogs.getDialog(item, (response: { question: string, answer: string }) =>
-        {
-            const update: FaqUpdate = {
-                id: item.id,
-                tag: this.manager.currentTag,
-                question: response.question,
-                answer: response.answer
-            };
+    public update(item: FaqDetails): void {
+      this.dialogs.open(FaqsDialogs.getDialog(item, (response: { question: string, answer: string }) => {
+        const update: FaqUpdate = {
+          id: item.id,
+          tag: this.manager.currentTag,
+          question: response.question,
+          answer: response.answer
+        };
 
-            this.manager.update(update);
-        }));
+        this.manager.update(update);
+      }));
     }
 
     @Confirmable('Deseja realmente excluir esta pergunta/resposta ?', 'Exclusão', true)
-    public delete(data: FaqDetails): void
-    {
-        this.manager.delete(data.id);
+    public delete(data: FaqDetails): void {
+      this.manager.delete(data.id);
     }
 
 }

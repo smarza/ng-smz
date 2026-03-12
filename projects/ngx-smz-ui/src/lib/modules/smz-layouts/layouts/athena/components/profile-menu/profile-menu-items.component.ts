@@ -1,10 +1,10 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 
 @Component({
-    selector: "[smz-ui-athena-profile-menu-items]",
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `
+  selector: '[smz-ui-athena-profile-menu-items]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
     @for (item of items | isVisible; track item; let index = $index) {
       <li [ngClass]="{ 'menuitem-active' : item.expanded }">
         @switch (item | hasChild) {
@@ -37,7 +37,7 @@ import { MenuItem } from 'primeng/api';
       </li>
     }
     `,
-    standalone: false
+  standalone: false
 })
 export class AthenaProfileMenuItemsComponent implements OnInit, AfterViewInit {
 
@@ -56,21 +56,17 @@ export class AthenaProfileMenuItemsComponent implements OnInit, AfterViewInit {
     }, 0);
   }
 
-  public toogleOnly(item: MenuItem, menu: MenuItem[]): void
-  {
+  public toogleOnly(item: MenuItem, menu: MenuItem[]): void {
     this.collapseAll(menu);
 
     item.expanded = !item.expanded;
     this.isAnyMenuExpanded = item.expanded;
   }
 
-  public collapseAll(menu: MenuItem[]): void
-  {
-    menu.forEach(x =>
-    {
+  public collapseAll(menu: MenuItem[]): void {
+    menu.forEach(x => {
       x.expanded = false;
-      if (x.items != null && x.items.length > 0)
-      {
+      if (x.items != null && x.items.length > 0) {
         this.collapseAll(x.items);
       }
     });

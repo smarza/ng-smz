@@ -29,7 +29,7 @@ export function UpdateRoleDialog(claim: RolesDetails): SmzDialog<RenameRole> {
           .validators().required().input
           .group
         .form
-      .applyData(claim)
+      .applyData(claim as unknown as Record<string, unknown>)
       .dialog
     .buttons()
       .confirm()

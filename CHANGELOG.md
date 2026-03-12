@@ -5,7 +5,7 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
 e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
-[21.0.0-alpha.3] - 2026-03-02
+[21.0.0-alpha.4] - 2026-03-05
 
 ### Alterado
 - **Form (smz-form-group):** outputs renomeados para maior clareza:

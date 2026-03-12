@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Observable, MonoTypeOperatorFunction} from 'rxjs';
 import {map} from 'rxjs/operators';
 
@@ -18,14 +19,14 @@ export interface SmzRouteConfig {
  * @returns {Observable<Data | Params>[]}
  */
 function extractRoute(parent: any, routeProperty: string, inherit = false): Observable<any> {
-    if (inherit) {
-        // Move up to the highest level
-        while (parent.firstChild) {
-            parent = parent.firstChild;
-        }
+  if (inherit) {
+    // Move up to the highest level
+    while (parent.firstChild) {
+      parent = parent.firstChild;
     }
+  }
 
-    return parent[routeProperty];
+  return parent[routeProperty];
 }
 
 /**
@@ -40,20 +41,20 @@ function extractRoute(parent: any, routeProperty: string, inherit = false): Obse
  */
 function extractValues(that: any, args: string[], stream$: Observable<any>): Observable<any> {
 
-    return stream$.pipe(
-        map(routeValues => {
-            const values = args.reduce((data, arg) => {
-                if (routeValues && routeValues[arg]) {
-                    data[arg] = routeValues[arg];
-                }
+  return stream$.pipe(
+    map(routeValues => {
+      const values = args.reduce((data, arg) => {
+        if (routeValues && routeValues[arg]) {
+          data[arg] = routeValues[arg];
+        }
 
-                return data;
-            }, {});
+        return data;
+      }, {});
 
-            const response = args.length === 1 ? values[args[0]] : values;
-            return { this: that, value: response };
-        }),
-    );
+      const response = args.length === 1 ? values[args[0]] : values;
+      return { this: that, value: response };
+    }),
+  );
 }
 
 /**
@@ -63,48 +64,49 @@ function extractValues(that: any, args: string[], stream$: Observable<any>): Obs
  * @returns {(...args: string | SmzRouteConfig[]) => PropertyDecorator}
  */
 function routeDecoratorFactory(routeProperty, args, extractor?): PropertyDecorator {
-    const config = (typeof args[args.length - 1] === "object" ? args.pop() : {}) as SmzRouteConfig;
+  const config = (typeof args[args.length - 1] === 'object' ? args.pop() : {}) as SmzRouteConfig;
 
-    return (prototype: { ngOnInit(): void }, key: string): void => {
-        if (!args.length) {
-            args = [key.replace(/\$$/, "")];
-        }
+  return (prototype: { ngOnInit(): void }, key: string): void => {
+    if (!args.length) {
+      args = [key.replace(/\$$/, '')];
+    }
 
-        replaceNgOnInit(prototype, function(): void {
-            // Finally we have the instance!!
-            if (!this.route) {
-                throw (new Error(`${this.constructor.name} uses a smzRoute @decorator without a 'route: ActivatedRoute' property`));
-            }
+    replaceNgOnInit(prototype, function(): void {
+      // Finally we have the instance!!
+      if (!this.route) {
+        throw (new Error(`${this.constructor.name} uses a smzRoute @decorator without a 'route: ActivatedRoute' property`));
+      }
 
-            let stream$ = extractor(this.route, routeProperty, config.inherit);
-            stream$ = extractValues(this, args, stream$);
+      let stream$ = extractor(this.route, routeProperty, config.inherit);
+      stream$ = extractValues(this, args, stream$);
 
-            if (config.pipe) {
-                stream$ = stream$.pipe(...config.pipe);
-            }
+      if (config.pipe) {
+        stream$ = stream$.pipe(...config.pipe);
+      }
 
-            if (config.observable === false) {
-                stream$.subscribe(data => {
-                    this[key] = data;
-                });
-            } else {
-                this[key] = stream$;
-            }
+      if (config.observable === false) {
+        stream$.subscribe(data => {
+          this[key] = data;
         });
-    };
+      }
+      else {
+        this[key] = stream$;
+      }
+    });
+  };
 }
 
 /*
 The factory is wrapped in a function for the AOT compiler
  */
 export function SmzRouteDatas(...args: (string | SmzRouteConfig)[]): PropertyDecorator {
-    return routeDecoratorFactory('data', args, extractRoute);
+  return routeDecoratorFactory('data', args, extractRoute);
 }
 
 export function SmzRouteParams(...args: (string | SmzRouteConfig)[]): PropertyDecorator {
-    return routeDecoratorFactory('params', args, extractRoute);
+  return routeDecoratorFactory('params', args, extractRoute);
 }
 
 export function SmzRouteQueryParams(...args: (string | SmzRouteConfig)[]): PropertyDecorator {
-    return routeDecoratorFactory('queryParams', args, route => route.queryParams);
+  return routeDecoratorFactory('queryParams', args, route => route.queryParams);
 }

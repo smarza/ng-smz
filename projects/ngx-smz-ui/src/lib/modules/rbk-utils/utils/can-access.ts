@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 
 import { Store } from '@ngxs/store';
 import { SmzPresets } from '../../smz-dialogs/models/smz-presets';
@@ -18,14 +19,11 @@ export function CanAccess(
   *
   * Define o método para mostrar a mensagem caso o usuário não possua acesso
   */
-  displayMethod?: 'dialog' | 'toast')
-{
-  return (target: Object, key: string | symbol, descriptor: PropertyDescriptor) =>
-  {
+  displayMethod?: 'dialog' | 'toast') {
+  return (target: object, key: string | symbol, descriptor: PropertyDescriptor) => {
     const original = descriptor.value;
 
-    descriptor.value = function (...args: never[])
-    {
+    descriptor.value = function (...args: never[]) {
       const dialogs = GlobalInjector.instance.get(SmzDialogsService);
       const store = GlobalInjector.instance.get(Store);
       const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors;
@@ -46,10 +44,7 @@ export function CanAccess(
             title: 'Acesso negado',
             features: [{ type: 'message', data: displayMessage }],
             callbacks: {
-              onClose: () =>
-              {
-                return null;
-              }
+              onClose: () => null
             },
             presetId: SmzPresets.Message,
           });

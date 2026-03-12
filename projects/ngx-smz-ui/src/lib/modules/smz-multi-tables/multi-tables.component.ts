@@ -1,11 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, Input, OnInit } from '@angular/core';
 import { SmzMultiTablesState, SmzMultiTablesTab } from './multi-tables.state';
 import { cloneDeep } from 'lodash-es';
 import { generateGUID } from '../../common/utils/guid-generator';
 
 @Component({
-    selector: 'smz-ui-multi-tables',
-    template: `
+  selector: 'smz-ui-multi-tables',
+  template: `
 @if (state != null) {
   <p-tabs [value]="0" [ngClass]="state.styleClass">
     <p-tablist>
@@ -33,7 +34,7 @@ import { generateGUID } from '../../common/utils/guid-generator';
   </p-tabs>
 }
 `,
-    standalone: false
+  standalone: false
 })
 
 export class SmzMultiTablesComponent implements OnInit {

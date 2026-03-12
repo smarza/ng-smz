@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @angular-eslint/directive-selector */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @angular-eslint/directive-selector */
 import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
@@ -22,8 +21,8 @@ import type { InViewportConfigOptions } from './types';
 export const InViewportMetadata = Symbol('InViewportMetadata');
 
 @Directive({
-    selector: '[smzViewport]',
-    standalone: false
+  selector: '[smzViewport]',
+  standalone: false
 })
 export class SmzViewportDirective implements AfterViewInit, OnDestroy {
   @Input('smzViewportOptions')

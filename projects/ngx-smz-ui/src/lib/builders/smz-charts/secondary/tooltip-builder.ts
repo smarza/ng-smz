@@ -1,43 +1,53 @@
 import { Color } from 'chart.js';
 import { BaseChartBuilder } from '../base-chart-builder';
 
-export class TooltipBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData>
-{
+interface ChartOptionsWithTooltip {
+  plugins?: { tooltip?: { enabled?: boolean } };
+}
 
-    constructor(private _builder: TFactory)
-    {
-        const opts = (this._builder as any)._chart?.config?.options ?? {};
-        if (opts.plugins == null) opts.plugins = {};
-        if (opts.plugins.tooltip == null) opts.plugins.tooltip = {};
-        opts.plugins.tooltip.enabled = true;
-    }
+export class TooltipBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData> {
 
-    public backgroundColor(color: Color): TooltipBuilder<TFactory, TData> {
-        return this;
+  constructor(private builderRef: TFactory) {
+    const opts = (this.builderRef.chartInstance?.config?.options ?? {}) as ChartOptionsWithTooltip;
+    if (opts.plugins === null || opts.plugins === undefined) {
+      (opts as { plugins?: Record<string, unknown> }).plugins = {};
     }
+    if (opts.plugins.tooltip === null || opts.plugins.tooltip === undefined) {
+      opts.plugins.tooltip = {};
+    }
+    opts.plugins.tooltip.enabled = true;
+  }
 
-    public useSeriesPointStyles(): TooltipBuilder<TFactory, TData> {
-        return this;
-    }
+  public backgroundColor(colorParam: Color): TooltipBuilder<TFactory, TData> {
+    void colorParam;
+    return this;
+  }
 
-    public cornerRadius(radius: number): TooltipBuilder<TFactory, TData> {
-        return this;
-    }
+  public useSeriesPointStyles(): TooltipBuilder<TFactory, TData> {
+    return this;
+  }
 
-    public atPointLocation(): TooltipBuilder<TFactory, TData> {
-        return this;
-    }
+  public cornerRadius(radiusParam: number): TooltipBuilder<TFactory, TData> {
+    void radiusParam;
+    return this;
+  }
 
-    public atVerticalAxis(): TooltipBuilder<TFactory, TData> {
-        return this;
-    }
+  public atPointLocation(): TooltipBuilder<TFactory, TData> {
+    return this;
+  }
 
-    public border(color: Color, width: number): TooltipBuilder<TFactory, TData> {
-        return this;
-    }
+  public atVerticalAxis(): TooltipBuilder<TFactory, TData> {
+    return this;
+  }
 
-    public get chart(): TFactory {
-        return this._builder;
-    }
+  public border(colorParam: Color, widthParam: number): TooltipBuilder<TFactory, TData> {
+    void colorParam;
+    void widthParam;
+    return this;
+  }
+
+  public get chart(): TFactory {
+    return this.builderRef;
+  }
 
 }

@@ -8,12 +8,12 @@ import {
   isUndefined,
 } from './pipe-helpers';
 
-// tslint:disable no-bitwise
 @Pipe({ name: 'filterBy', standalone: true })
 export class FilterByPipe implements PipeTransform {
-  transform<T>(input: T, props: Array<string>, search?: any, strict?: boolean): T;
-  transform(input: any[], props: Array<string>, search?: any, strict?: boolean): any[];
-  transform(input: any, props: Array<string>, search: any = '', strict: boolean = false): any {
+
+  public transform<T>(input: T, props: Array<string>, search?: unknown, strict?: boolean): T;
+  public transform(input: unknown[], props: Array<string>, search?: unknown, strict?: boolean): unknown[];
+  public transform(input: unknown, props: Array<string>, search: unknown = '', strict: boolean = false): unknown {
     if (
       !Array.isArray(input) ||
       (!Array.isArray(search) && !isString(search) && !isNumberFinite(search) && !isBoolean(search))
@@ -25,30 +25,25 @@ export class FilterByPipe implements PipeTransform {
       .toLowerCase()
       .split(',');
 
-    return input.filter(obj => {
-      return props.some(prop => {
-        return terms.some(term => {
-          const value = extractDeepPropertyByMapKey(obj, prop);
-          /* tslint:disable */
-          const { props, tail } = extractDeepPropertyByParentMapKey(obj, prop);
+    return input.filter((obj: unknown) => props.some((prop: string) => terms.some((term: string) => {
+      const value = extractDeepPropertyByMapKey(obj, prop);
+      const { props: pathParts, tail } = extractDeepPropertyByParentMapKey(obj, prop);
 
-          if (isUndefined(value) && !isUndefined(props) && Array.isArray(props)) {
-            return props.some(parent => {
-              const str = String(parent[tail]).toLowerCase();
+      if (isUndefined(value) && !isUndefined(pathParts) && Array.isArray(pathParts)) {
+        return pathParts.some((parent: unknown) => {
+          const str = String((parent as Record<string, unknown>)[tail]).toLowerCase();
 
-              return strict ? str === term : !!~str.indexOf(term);
-            });
-          }
-
-          if (isUndefined(value)) {
-            return false;
-          }
-
-          const strValue: string = String(value).toLowerCase();
-
-          return strict ? term === strValue : !!~strValue.indexOf(term);
+          return strict ? str === term : str.indexOf(term) !== -1;
         });
-      });
-    });
+      }
+
+      if (isUndefined(value)) {
+        return false;
+      }
+
+      const strValue: string = String(value).toLowerCase();
+
+      return strict ? term === strValue : strValue.indexOf(term) !== -1;
+    })));
   }
 }

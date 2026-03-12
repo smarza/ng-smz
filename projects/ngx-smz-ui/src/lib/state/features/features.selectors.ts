@@ -1,20 +1,20 @@
-import { createSelector, Store } from '@ngxs/store';
+import { createSelector } from '@ngxs/store';
 import { FeaturesState } from './features.state';
-import { GlobalInjector } from '../../common/services/global-injector';
+
+interface FeatureStateSlice {
+  lastUpdated?: unknown;
+}
 
 export class FeaturesSelectors {
-    public static areStatesInitialized(states: string[]): (state) => boolean {
-        const store: Store = GlobalInjector.instance.get(Store);
+  public static areStatesInitialized(states: string[]): (state: Record<string, FeatureStateSlice>) => boolean {
+    return createSelector([FeaturesState], (state: Record<string, FeatureStateSlice>): boolean => {
+      let allLoaded = true;
 
-        const selector = createSelector([FeaturesState], (state: any) => {
-            let allLoaded = true;
-
-            for (const stateName of states) {
-                allLoaded = allLoaded && state[stateName].lastUpdated != null;
-            }
-            return allLoaded;
-        });
-
-        return selector;
-    }
+      for (const stateName of states) {
+        const slice = state[stateName];
+        allLoaded = allLoaded && slice?.lastUpdated != null;
+      }
+      return allLoaded;
+    }) as (state: Record<string, FeatureStateSlice>) => boolean;
+  }
 }

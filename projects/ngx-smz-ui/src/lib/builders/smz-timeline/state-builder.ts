@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call -- cloneDeep */
 import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { Observable } from 'rxjs';
 import { SmzTimelineMarkerBuilder, SmzTimelineViewBuilder } from './template-builder';
@@ -8,7 +9,7 @@ import { SmzTimelineSourcesBuilder } from './source-builder';
 import { SmzTimelineMenuBuilder } from './menu-builder';
 
 export class SmzTimelineBuilder<T> {
-  public _state: SmzTimelineState<T> = {
+  public timelineState: SmzTimelineState<T> = {
     items$: null,
     sources: [],
     selectedSource: null,
@@ -54,7 +55,7 @@ export class SmzTimelineBuilder<T> {
   constructor(uiDefinitionName?: string) {
 
     if (uiDefinitionName) {
-      throw Error(`[SmzTimeline] Ui Definition integration is not implemented yet.`);
+      throw Error('[SmzTimeline] Ui Definition integration is not implemented yet.');
     }
 
     this.setLocale('pt-BR');
@@ -63,11 +64,11 @@ export class SmzTimelineBuilder<T> {
 
   public setSource(items$: Observable<T[]>): SmzTimelineBuilder<T> {
 
-    if (this._state.sources.length > 0) {
-      throw Error(`You can't call setSource() after sources().`);
+    if (this.timelineState.sources.length > 0) {
+      throw Error('You can\'t call setSource() after sources().');
     }
 
-    this._state.items$ = items$;
+    this.timelineState.items$ = items$;
     return this;
   }
 
@@ -76,27 +77,27 @@ export class SmzTimelineBuilder<T> {
   }
 
   public setTitle(title: string): SmzTimelineBuilder<T> {
-    this._state.title.isVisible = true;
-    this._state.title.getText = () => title;
+    this.timelineState.title.isVisible = true;
+    this.timelineState.title.getText = (): string => title;
 
     return this;
   }
 
   public template(): SmzCardsTemplateBuilder<T, SmzTimelineBuilder<T>> {
-    return new SmzCardsTemplateBuilder(this, this._state.template);
+    return new SmzCardsTemplateBuilder(this, this.timelineState.template);
   }
 
   public view(): SmzTimelineViewBuilder<T> {
-    return new SmzTimelineViewBuilder<T>(this, this._state.view, 'vertical');
+    return new SmzTimelineViewBuilder<T>(this, this.timelineState.view, 'vertical');
   }
 
   public marker(): SmzTimelineMarkerBuilder<T> {
-    return new SmzTimelineMarkerBuilder<T>(this, this._state.marker);
+    return new SmzTimelineMarkerBuilder<T>(this, this.timelineState.marker);
   }
 
   public setDynamicTitle(callback: () => string): SmzTimelineBuilder<T> {
-    this._state.title.isVisible = true;
-    this._state.title.getText = callback;
+    this.timelineState.title.isVisible = true;
+    this.timelineState.title.getText = callback;
 
     return this;
   }
@@ -104,78 +105,79 @@ export class SmzTimelineBuilder<T> {
   public setLocale(language: 'pt-BR' | 'en-US'): SmzTimelineBuilder<T> {
 
     switch (language) {
-      case 'pt-BR':
-        this._state.locale = {
-          code: language,
-          emptyMessage: 'Lista Vazia',
-        };
+    case 'pt-BR':
+      this.timelineState.locale = {
+        code: language,
+        emptyMessage: 'Lista Vazia',
+      };
 
-        break;
+      break;
 
-      case 'en-US':
+    case 'en-US':
 
-        this._state.locale = {
-          code: language,
-          emptyMessage: 'Empty List',
-        };
+      this.timelineState.locale = {
+        code: language,
+        emptyMessage: 'Empty List',
+      };
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
 
     return this;
   }
 
   public setEmptyMessage(message: string): SmzTimelineBuilder<T> {
-    this._state.locale.emptyMessage = message;
+    this.timelineState.locale.emptyMessage = message;
     return this;
   }
 
   public buttons(items?: SmzMenuItem[]): SmzTimelineMenuBuilder<T> {
 
-    if (this._state.buttons?.callback != null) {
+    if (this.timelineState.buttons?.callback !== null && this.timelineState.buttons?.callback !== undefined) {
       throw Error('[Smz Timeline] You can\'t call \'buttons\' because it is already set.');
     }
 
-    return new SmzTimelineMenuBuilder<T>(this, this._state.buttons, items);
+    return new SmzTimelineMenuBuilder<T>(this, this.timelineState.buttons, items);
   }
 
   public menu(items?: SmzMenuItem[]): SmzTimelineMenuBuilder<T> {
 
-    if (this._state.menu?.callback != null) {
+    if (this.timelineState.menu?.callback !== null && this.timelineState.menu?.callback !== undefined) {
       throw Error('[Smz Timeline] You can\'t call \'menu\' because it is already set.');
     }
 
-    return new SmzTimelineMenuBuilder<T>(this, this._state.menu, items);
+    return new SmzTimelineMenuBuilder<T>(this, this.timelineState.menu, items);
   }
 
   public debugMode(): SmzTimelineBuilder<T> {
-    this._state.isDebug = true;
+    this.timelineState.isDebug = true;
     return this;
   }
 
   public build(): SmzTimelineState<T> {
 
-    if (this._state.template.type == null) {
+    if (this.timelineState.template.type === null || this.timelineState.template.type === undefined) {
       throw Error('[Smz Timeline] You need to set a template.');
     }
 
-    if (this._state.sources.length > 0) {
-      const defaultSource = this._state.sources.some(x => x.isDefault) ? this._state.sources.find(x => x.isDefault) : this._state.sources[0];
-      this._state.selectedSource = defaultSource;
-      this._state.items$ = defaultSource.items$;
+    if (this.timelineState.sources.length > 0) {
+      const defaultSource = this.timelineState.sources.some(x => x.isDefault) ? this.timelineState.sources.find(x => x.isDefault) : this.timelineState.sources[0];
+      this.timelineState.selectedSource = defaultSource;
+      this.timelineState.items$ = defaultSource.items$;
     }
 
-    if (this._state.items$ == null) {
+    if (this.timelineState.items$ === null || this.timelineState.items$ === undefined) {
       throw Error('[Smz Timeline] You can\'t call \'build()\' without setting the source.');
     }
 
-    if (this._state.isDebug) {
-      console.log(cloneDeep(this._state));
+    if (this.timelineState.isDebug) {
+      // eslint-disable-next-line no-console -- debug only
+      console.log(cloneDeep(this.timelineState));
     }
 
-    return this._state;
+    return this.timelineState;
   }
 }

@@ -141,7 +141,7 @@ function buildInfoA(): SmzCardsState<CardItem> {
           .setStyles('bg-green-200 text-surface-50')
           .template
         .addInfo(nameof<CardItem>('description'), 'Notes', 'bg-blue-500')
-          .transform((description: string) => description?.substring(0, 30) + '...')
+          .transform((data: CardItem) => (data.description as string)?.substring(0, 30) + '...')
           .template
         .template
       .cards

@@ -15,18 +15,16 @@ export const ngxsModuleForFeatureUiNewAthenaLayoutState = NgxsModule.forFeature(
   exports: [
   ]
 })
-export class NewAthenaProviderModule
-{
-  public static forRoot(configuration: NewAthenaLayout): ModuleWithProviders<NewAthenaProviderModule>
-  {
-      return {
-          ngModule: NewAthenaProviderModule,
-          providers: [
-              {
-                  provide: NewAthenaLayout,
-                  useValue: mergeClone(defaultAthenaConfig, configuration)
-              }
-          ]
-      };
+export class NewAthenaProviderModule {
+  public static forRoot(configuration: NewAthenaLayout): ModuleWithProviders<NewAthenaProviderModule> {
+    return {
+      ngModule: NewAthenaProviderModule,
+      providers: [
+        {
+          provide: NewAthenaLayout,
+          useValue: mergeClone(defaultAthenaConfig, configuration)
+        }
+      ]
+    };
   }
 }

@@ -1,20 +1,20 @@
 import { Injectable } from '@angular/core';
 
-export type SmzEnvironmentConfigType = {
+export interface SmzEnvironmentConfigType {
     serverUrl: string;
     authenticationApi: string;
     baseHref: string;
     production: boolean;
-};
+}
 
 @Injectable({ providedIn: 'root' })
 export class SmzEnvironment {
 
-  public serverUrl: string = '';
-  public authenticationApi: string = '';
-  public baseHref: string = '';
-  public production: boolean = false;
-  setConfig(config: SmzEnvironmentConfigType): void {
+  public serverUrl = '';
+  public authenticationApi = '';
+  public baseHref = '';
+  public production = false;
+  public setConfig(config: SmzEnvironmentConfigType): void {
     const { serverUrl, authenticationApi, baseHref, production } = config || {};
 
     if (serverUrl) {

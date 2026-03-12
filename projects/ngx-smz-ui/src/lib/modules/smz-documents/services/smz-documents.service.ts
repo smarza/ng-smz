@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, no-var, no-case-declarations */
 import { ElementRef, Injectable } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { jsPDF, jsPDFOptions } from 'jspdf';
@@ -47,7 +48,7 @@ export class SmzDocumentsService {
     this.paperElement = paperElement;
   }
 
-  public generate(action: "open" | "print" | "download"): void {
+  public generate(action: 'open' | 'print' | 'download'): void {
     this.store.dispatch(new ApplicationActions.StartGlobalLoading());
 
     window.scrollTo(0, 0);
@@ -76,7 +77,7 @@ export class SmzDocumentsService {
   private generatePdf(action: 'open' | 'print' | 'download', element: ElementRef, state: SmzDocumentState): Promise<any> {
 
     if (state.isDebug) {
-      throw new Error(`You cannot download in debug mode.`);
+      throw new Error('You cannot download in debug mode.');
     }
 
     return new Promise((resolve) => {
@@ -84,9 +85,9 @@ export class SmzDocumentsService {
       setTimeout(() => {
 
         switch (state.renderer) {
-          case 'html2pdf':
-            // console.log('1 Document html2pdfOptions', state.export.html2pdfOptions);
-            const html2pdfData = html2pdf()
+        case 'html2pdf':
+          // console.log('1 Document html2pdfOptions', state.export.html2pdfOptions);
+          const html2pdfData = html2pdf()
               .from(element.nativeElement)
               .set(state.export.html2pdfOptions)
               .toPdf().get('pdf').then(function (pdf) {
@@ -95,66 +96,66 @@ export class SmzDocumentsService {
                   SmzJsPdfUtils.addPageNumbers(pdf, state);
                 }
 
-              })
+              });
 
-            switch (action) {
-              case 'open': {
-                html2pdfData.outputPdf()
+          switch (action) {
+          case 'open': {
+            html2pdfData.outputPdf()
                   .then((pdf) => {
                     const base64Pdf = btoa(pdf);
                     window.open(base64Pdf, '_blank');
                     resolve('Resolved');
                   });
 
-                break;
-              }
-              // case 'print': this.pdfMakeService.pdfMake.createPdf(document).print(); break;
-              case 'download': {
-                html2pdfData.save()
+            break;
+          }
+          // case 'print': this.pdfMakeService.pdfMake.createPdf(document).print(); break;
+          case 'download': {
+            html2pdfData.save()
                   .then(() => { resolve('Resolved'); });
 
-                break;
-              }
+            break;
+          }
+          }
+          break;
+
+        case 'jspdf':
+
+          // console.log('2 Document htmlOptions', state.export.htmlOptions);
+
+          const doc = new jsPDF(cloneDeep(state.export.jsPDFOptions));
+
+          doc.addFont('assets/fonts/Roboto-Thin.ttf', 'Thin', 'normal', 100);
+          doc.addFont('assets/fonts/Roboto-Light.ttf', 'Light', 'normal', 300);
+          doc.addFont('assets/fonts/Roboto-Regular.ttf', 'Roboto', 'normal', 400);
+          doc.addFont('assets/fonts/Roboto-Medium.ttf', 'Medium', 'normal', 500);
+          doc.addFont('assets/fonts/Roboto-Bold.ttf', 'Bold', 'normal', 700);
+
+          doc.html(element.nativeElement, cloneDeep(state.export.htmlOptions)).then(() => {
+
+            switch (action) {
+            case 'open': {
+              doc.output('dataurlnewwindow', { filename: `${this.filename}.pdf` });
+              resolve('Resolved');
+
+              break;
             }
-            break;
+            // case 'print': this.pdfMakeService.pdfMake.createPdf(document).print(); break;
+            case 'download': {
+              const saving = doc.save(`${this.filename}.pdf`, { returnPromise: true });
+              (saving as any).then(() => {
+                resolve('Resolved');
+              });
 
-          case 'jspdf':
+              break;
+            }
+            }
+          });
 
-            // console.log('2 Document htmlOptions', state.export.htmlOptions);
+          break;
 
-            const doc = new jsPDF(cloneDeep(state.export.jsPDFOptions));
-
-            doc.addFont('assets/fonts/Roboto-Thin.ttf', 'Thin', 'normal', 100);
-            doc.addFont('assets/fonts/Roboto-Light.ttf', 'Light', 'normal', 300);
-            doc.addFont('assets/fonts/Roboto-Regular.ttf', 'Roboto', 'normal', 400);
-            doc.addFont('assets/fonts/Roboto-Medium.ttf', 'Medium', 'normal', 500);
-            doc.addFont('assets/fonts/Roboto-Bold.ttf', 'Bold', 'normal', 700);
-
-            doc.html(element.nativeElement, cloneDeep(state.export.htmlOptions)).then(() => {
-
-              switch (action) {
-                case 'open': {
-                  doc.output('dataurlnewwindow', { filename: `${this.filename}.pdf` });
-                  resolve('Resolved');
-
-                  break;
-                }
-                // case 'print': this.pdfMakeService.pdfMake.createPdf(document).print(); break;
-                case 'download': {
-                  const saving = doc.save(`${this.filename}.pdf`, { returnPromise: true });
-                  (saving as any).then(() => {
-                    resolve('Resolved');
-                  });
-
-                  break;
-                }
-              }
-            });
-
-            break;
-
-          default:
-            break;
+        default:
+          break;
         }
 
       }, 0);
@@ -189,18 +190,18 @@ export class SmzDocumentsService {
 //     // jsPDF 1.4+ uses getWidth, <1.4 uses .width
 //     var pageSize = doc.internal.pageSize
 //     var pageHeight = pageSize.height ? pageSize.height : pageSize.getHeight()
-      //     doc.text(str, data.settings.margin.left, pageHeight - 10)
-      //   },
-      //   margin: { top: 30 },
-      // });
+//     doc.text(str, data.settings.margin.left, pageHeight - 10)
+//   },
+//   margin: { top: 30 },
+// });
 
-      // // Total page number plugin only available in jspdf v1.0+
-      // if (typeof doc.putTotalPages === 'function') {
-      //   doc.putTotalPages(totalPagesExp)
-      // }
+// // Total page number plugin only available in jspdf v1.0+
+// if (typeof doc.putTotalPages === 'function') {
+//   doc.putTotalPages(totalPagesExp)
+// }
 
-      // // Open PDF document in browser's new tab
-      // doc.output('dataurlnewwindow');
+// // Open PDF document in browser's new tab
+// doc.output('dataurlnewwindow');
 
-      // // Download PDF doc
-      // doc.save('table.pdf');
+// // Download PDF doc
+// doc.save('table.pdf');

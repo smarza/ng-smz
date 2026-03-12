@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { Observable } from 'rxjs';
@@ -9,10 +10,10 @@ import { SmzAuthorizationUsersTableBuilder } from '../../tables/users-table-stat
 import { SmzAuthorizationDeactivatedUsersTableBuilder } from '../../tables/deactivated-users-table-state';
 
 @Component({
-    selector: 'smz-ui-users-page',
-    templateUrl: './users-page.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'smz-ui-users-page',
+  templateUrl: './users-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
 export class UsersPageComponent {
 
@@ -30,7 +31,7 @@ export class UsersPageComponent {
       this.deactivatedTableState = this.uiConfig.rbkUtils.authorization.users.table.customBuilder().build();
 
       if (this.activatedTableState.emptyFeedback.isFeatured) {
-        throw Error(`You can't use a custom table with featured empty message. Please, call 'useTableEmptyMessage' method at the users custom table builder.`);
+        throw Error('You can\'t use a custom table with featured empty message. Please, call \'useTableEmptyMessage\' method at the users custom table builder.');
       }
 
       if (this.uiConfig.rbkUtils.authorization.users.table.useDefaultMenu) {
@@ -41,8 +42,7 @@ export class UsersPageComponent {
           this.activatedTableState.actions.menu.items = [ ...this.activatedTableState.actions.menu.items, ...defaultState.actions.menu.items ];
         }
 
-        if (this.activatedTableState.actions.customActions.columnWidth === 0)
-        {
+        if (this.activatedTableState.actions.customActions.columnWidth === 0) {
           this.activatedTableState.actions.customActions = defaultState.actions.customActions;
         }
 
@@ -52,8 +52,8 @@ export class UsersPageComponent {
       }
     }
     else {
-      this.activatedTableState  = SmzAuthorizationUsersTableBuilder().build();
-      this.deactivatedTableState  = SmzAuthorizationDeactivatedUsersTableBuilder().build();
+      this.activatedTableState = SmzAuthorizationUsersTableBuilder().build();
+      this.deactivatedTableState = SmzAuthorizationDeactivatedUsersTableBuilder().build();
     }
 
     this.tableState = this.activatedTableState;
@@ -77,18 +77,18 @@ export class UsersPageComponent {
 
   public handleViewOptionChange(event: 'activated' | 'deactivated'): void {
     switch (event) {
-      case 'activated':
-        this.users$ = this.store.select(UsersSelectors.activated);
-        this.tableState = { ...this.activatedTableState };
-        break;
-      case 'deactivated':
-        this.users$ = this.store.select(UsersSelectors.deactivated);
-        this.tableState = { ...this.deactivatedTableState };
-        break;
-      default:
-        this.users$ = this.store.select(UsersSelectors.all);
-        this.tableState = { ...this.activatedTableState };
-        break;
+    case 'activated':
+      this.users$ = this.store.select(UsersSelectors.activated);
+      this.tableState = { ...this.activatedTableState };
+      break;
+    case 'deactivated':
+      this.users$ = this.store.select(UsersSelectors.deactivated);
+      this.tableState = { ...this.deactivatedTableState };
+      break;
+    default:
+      this.users$ = this.store.select(UsersSelectors.all);
+      this.tableState = { ...this.activatedTableState };
+      break;
     }
 
     this.cdr.markForCheck();

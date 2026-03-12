@@ -1,40 +1,44 @@
-﻿import { BaseChartBuilder } from '../base-chart-builder';
+import { BaseChartBuilder } from '../base-chart-builder';
 import { GroupingType } from '../models/grouping-type';
 
-export class RadialDataBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData>
-{
+export class RadialDataBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData> {
 
-    constructor(private _builder: TFactory, public type: GroupingType)
-    {
+  constructor(private builderRef: TFactory, public type: GroupingType) {
+  }
 
-    }
+  public appendExtraData(converterParam: (x: TData) => unknown): RadialDataBuilder<TFactory, TData> {
+    void converterParam;
+    return this;
+  }
 
-    public appendExtraData(converter: (x: TData) => any): RadialDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public seriesFrom(seriesSelectorParam: (x: TData) => string): RadialDataBuilder<TFactory, TData> {
+    void seriesSelectorParam;
+    return this;
+  }
 
-    public seriesFrom(seriesSelector: (x: TData) => string): RadialDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public maximumSeries(valueParam: number, labelParam: string): RadialDataBuilder<TFactory, TData> {
+    void valueParam;
+    void labelParam;
+    return this;
+  }
 
-    public maximumSeries(value: number, label: string): RadialDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public take(valueParam: number): RadialDataBuilder<TFactory, TData> {
+    void valueParam;
+    return this;
+  }
 
-    public take(value: number): RadialDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public valueFrom(valueSelectorParam: (x: TData[]) => number): RadialDataBuilder<TFactory, TData> {
+    void valueSelectorParam;
+    return this;
+  }
 
-    public valueFrom(valueSelector: (x: TData[]) => number): RadialDataBuilder<TFactory, TData> {
-        return this;
-    }
+  public roundValues(decimalPlacesParam: number): RadialDataBuilder<TFactory, TData> {
+    void decimalPlacesParam;
+    return this;
+  }
 
-    public roundValues(decimalPlaces: number): RadialDataBuilder<TFactory, TData> {
-        return this;
-    }
-
-    public get chart(): TFactory {
-        return this._builder;
-    }
+  public get chart(): TFactory {
+    return this.builderRef;
+  }
 
 }

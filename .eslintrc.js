@@ -8,7 +8,14 @@ module.exports = {
     "parserOptions": {
         "sourceType": "module",
         "warnOnUnsupportedTypeScriptVersion": false,
-        "project": "./projects/demos/tsconfig.app.json",
+        "project": [
+            "./projects/demos/tsconfig.app.json",
+            "./projects/ngx-smz-ui/tsconfig.lib.json",
+            "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
+            "./projects/overview/tsconfig.app.json",
+            "./projects/playground/tsconfig.app.json",
+            "./projects/pwa-demo/tsconfig.app.json"
+        ],
         "tsconfigRootDir": __dirname
     },
     "ignorePatterns": [

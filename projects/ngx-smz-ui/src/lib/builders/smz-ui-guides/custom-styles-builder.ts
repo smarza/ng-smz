@@ -2,7 +2,7 @@ import { SmzUiGuideBaseStylesBuilder } from './base-styles-builder';
 import { SmzUiGuidesBuilder } from './ui-guides-builder';
 
 export class SmzUiGuidesCustomStylesBuilder {
-  constructor(private _builder: SmzUiGuidesBuilder) {
+  constructor(private builderRef: SmzUiGuidesBuilder) {
   }
 
   public overlay(): SmzUiGuidesOverlayStylesBuilder {
@@ -19,44 +19,44 @@ export class SmzUiGuidesCustomStylesBuilder {
 
   public get customStyles(): SmzUiGuidesBuilder {
 
-    return this._builder;
+    return this.builderRef;
   }
 
 }
 
 
 export class SmzUiGuidesOverlayStylesBuilder extends SmzUiGuideBaseStylesBuilder<SmzUiGuidesOverlayStylesBuilder, SmzUiGuidesCustomStylesBuilder> {
-  constructor(private _customBuilder: SmzUiGuidesCustomStylesBuilder) {
-    super(_customBuilder, _customBuilder.customStyles._state.styleClass.overlay);
+  constructor(private customBuilderRef: SmzUiGuidesCustomStylesBuilder) {
+    super(customBuilderRef, customBuilderRef.customStyles.guidesState.styleClass.overlay);
     this.that = this;
   }
 
   public get overlay(): SmzUiGuidesCustomStylesBuilder {
-    return this._customBuilder;
+    return this.customBuilderRef;
   }
 
 }
 
 export class SmzUiGuidesBlendStylesBuilder extends SmzUiGuideBaseStylesBuilder<SmzUiGuidesBlendStylesBuilder, SmzUiGuidesCustomStylesBuilder> {
-  constructor(private _customBuilder: SmzUiGuidesCustomStylesBuilder) {
-    super(_customBuilder, _customBuilder.customStyles._state.styleClass.blend);
+  constructor(private customBuilderRef: SmzUiGuidesCustomStylesBuilder) {
+    super(customBuilderRef, customBuilderRef.customStyles.guidesState.styleClass.blend);
     this.that = this;
   }
 
   public get blend(): SmzUiGuidesCustomStylesBuilder {
-    return this._customBuilder;
+    return this.customBuilderRef;
   }
 
 }
 
 export class SmzUiGuidesHighlightStylesBuilder extends SmzUiGuideBaseStylesBuilder<SmzUiGuidesHighlightStylesBuilder, SmzUiGuidesCustomStylesBuilder> {
-  constructor(private _customBuilder: SmzUiGuidesCustomStylesBuilder) {
-    super(_customBuilder, _customBuilder.customStyles._state.styleClass.highlight);
+  constructor(private customBuilderRef: SmzUiGuidesCustomStylesBuilder) {
+    super(customBuilderRef, customBuilderRef.customStyles.guidesState.styleClass.highlight);
     this.that = this;
   }
 
   public get highlight(): SmzUiGuidesCustomStylesBuilder {
-    return this._customBuilder;
+    return this.customBuilderRef;
   }
 
 }

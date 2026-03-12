@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/component-class-suffix, no-var, @angular-eslint/no-output-on-prefix */
 import {
   NgModule,
   Component,
@@ -15,36 +16,36 @@ import {
   ViewEncapsulation,
   ViewRef,
   inject,
-} from "@angular/core";
+} from '@angular/core';
 import {
   trigger,
   style,
   transition,
   animate,
   AnimationEvent,
-} from "@angular/animations";
-import { CommonModule } from "@angular/common";
-import { DomHandler, ConnectedOverlayScrollHandler } from "primeng/dom";
-import { MenuItem, OverlayService } from "primeng/api";
-import { ZIndexUtils } from "primeng/utils";
-import { RouterModule } from "@angular/router";
-import { RippleModule } from "primeng/ripple";
-import { TooltipModule } from "primeng/tooltip";
+} from '@angular/animations';
+import { CommonModule } from '@angular/common';
+import { DomHandler, ConnectedOverlayScrollHandler } from 'primeng/dom';
+import { MenuItem, OverlayService } from 'primeng/api';
+import { ZIndexUtils } from 'primeng/utils';
+import { RouterModule } from '@angular/router';
+import { RippleModule } from 'primeng/ripple';
+import { TooltipModule } from 'primeng/tooltip';
 import { SmzMenuItem } from '../models/smz-menu-item';
 import { ConfirmableFunction, CriticalConfirmableFunction } from '../../smz-dialogs/decorators/confirmable.decorator';
 import { PrimeNG } from 'primeng/config';
 
 @Component({
-    selector: "[smzMenuItemContent]",
-    encapsulation: ViewEncapsulation.None,
-    templateUrl: "./menu-item-content.html",
-    host: {
-        class: "p-element",
-    },
-    standalone: false
+  selector: '[smzMenuItemContent]',
+  encapsulation: ViewEncapsulation.None,
+  templateUrl: './menu-item-content.html',
+  host: {
+    class: 'p-element',
+  },
+  standalone: false
 })
 export class MenuItemContent {
-  @Input("smzMenuItemContent") item: MenuItem;
+  @Input('smzMenuItemContent') item: MenuItem;
 
   menu: Menu;
 
@@ -53,85 +54,87 @@ export class MenuItemContent {
   }
 
   onItemKeyDown(event) {
-    let listItem = event.currentTarget.parentElement;
+    const listItem = event.currentTarget.parentElement;
 
     switch (event.code) {
-      case "ArrowDown":
-        var nextItem = this.findNextItem(listItem);
-        if (nextItem) {
-          nextItem.children[0].focus();
-        }
+    case 'ArrowDown':
+      var nextItem = this.findNextItem(listItem);
+      if (nextItem) {
+        nextItem.children[0].focus();
+      }
 
-        event.preventDefault();
-        break;
+      event.preventDefault();
+      break;
 
-      case "ArrowUp":
-        var prevItem = this.findPrevItem(listItem);
-        if (prevItem) {
-          prevItem.children[0].focus();
-        }
+    case 'ArrowUp':
+      var prevItem = this.findPrevItem(listItem);
+      if (prevItem) {
+        prevItem.children[0].focus();
+      }
 
-        event.preventDefault();
-        break;
+      event.preventDefault();
+      break;
 
-      case "Space":
-      case "Enter":
-        if (listItem && !DomHandler.hasClass(listItem, "p-disabled")) {
-          listItem.children[0].click();
-        }
+    case 'Space':
+    case 'Enter':
+      if (listItem && !DomHandler.hasClass(listItem, 'p-disabled')) {
+        listItem.children[0].click();
+      }
 
-        event.preventDefault();
-        break;
+      event.preventDefault();
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
   }
 
   findNextItem(item) {
-    let nextItem = item.nextElementSibling;
+    const nextItem = item.nextElementSibling;
 
-    if (nextItem)
-      return DomHandler.hasClass(nextItem, "p-disabled") ||
-        !DomHandler.hasClass(nextItem, "p-menuitem")
+    if (nextItem) {
+      return DomHandler.hasClass(nextItem, 'p-disabled') ||
+        !DomHandler.hasClass(nextItem, 'p-menuitem')
         ? this.findNextItem(nextItem)
         : nextItem;
+    }
     else return null;
   }
 
   findPrevItem(item) {
-    let prevItem = item.previousElementSibling;
+    const prevItem = item.previousElementSibling;
 
-    if (prevItem)
-      return DomHandler.hasClass(prevItem, "p-disabled") ||
-        !DomHandler.hasClass(prevItem, "p-menuitem")
+    if (prevItem) {
+      return DomHandler.hasClass(prevItem, 'p-disabled') ||
+        !DomHandler.hasClass(prevItem, 'p-menuitem')
         ? this.findPrevItem(prevItem)
         : prevItem;
+    }
     else return null;
   }
 }
 
 @Component({
-    selector: "smz-menu-items",
-    templateUrl: "./menu.html",
-    animations: [
-        trigger("overlayAnimation", [
-            transition(":enter", [
-                style({ opacity: 0, transform: "scaleY(0.8)" }),
-                animate("{{showTransitionParams}}"),
-            ]),
-            transition(":leave", [
-                animate("{{hideTransitionParams}}", style({ opacity: 0 })),
-            ]),
-        ]),
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    styleUrls: ["./menu.css"],
-    host: {
-        class: "p-element",
-    },
-    standalone: false
+  selector: 'smz-menu-items',
+  templateUrl: './menu.html',
+  animations: [
+    trigger('overlayAnimation', [
+      transition(':enter', [
+        style({ opacity: 0, transform: 'scaleY(0.8)' }),
+        animate('{{showTransitionParams}}'),
+      ]),
+      transition(':leave', [
+        animate('{{hideTransitionParams}}', style({ opacity: 0 })),
+      ]),
+    ]),
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./menu.css'],
+  host: {
+    class: 'p-element',
+  },
+  standalone: false
 })
 export class Menu implements OnDestroy {
   private readonly primeConfig = inject(PrimeNG);
@@ -146,15 +149,15 @@ export class Menu implements OnDestroy {
 
   @Input() appendTo: any;
 
-  @Input() autoZIndex: boolean = true;
+  @Input() autoZIndex = true;
 
-  @Input() baseZIndex: number = 0;
+  @Input() baseZIndex = 0;
 
-  @Input() showTransitionOptions: string = ".12s cubic-bezier(0, 0, 0.2, 1)";
+  @Input() showTransitionOptions = '.12s cubic-bezier(0, 0, 0.2, 1)';
 
-  @Input() hideTransitionOptions: string = ".1s linear";
+  @Input() hideTransitionOptions = '.1s linear';
 
-  @ViewChild("container") containerViewChild: ElementRef;
+  @ViewChild('container') containerViewChild: ElementRef;
 
   @Output() onShow: EventEmitter<any> = new EventEmitter();
 
@@ -202,45 +205,44 @@ export class Menu implements OnDestroy {
 
   onOverlayAnimationStart(event: AnimationEvent) {
     switch (event.toState) {
-      case "visible":
-        if (this.popup) {
-          this.container = event.element;
-          this.moveOnTop();
-          this.onShow.emit({});
-          this.appendOverlay();
-          this.alignOverlay();
-          this.bindDocumentClickListener();
-          this.bindDocumentResizeListener();
-          this.bindScrollListener();
-        }
-        break;
+    case 'visible':
+      if (this.popup) {
+        this.container = event.element;
+        this.moveOnTop();
+        this.onShow.emit({});
+        this.appendOverlay();
+        this.alignOverlay();
+        this.bindDocumentClickListener();
+        this.bindDocumentResizeListener();
+        this.bindScrollListener();
+      }
+      break;
 
-      case "void":
-        this.onOverlayHide();
-        this.onHide.emit({});
-        break;
+    case 'void':
+      this.onOverlayHide();
+      this.onHide.emit({});
+      break;
     }
   }
 
   onOverlayAnimationEnd(event: AnimationEvent) {
     switch (event.toState) {
-      case "void":
-        if (this.autoZIndex) {
-          ZIndexUtils.clear(event.element);
-        }
-        break;
+    case 'void':
+      if (this.autoZIndex) {
+        ZIndexUtils.clear(event.element);
+      }
+      break;
     }
   }
 
   alignOverlay() {
-    if (this.relativeAlign)
-      DomHandler.relativePosition(this.container, this.target);
+    if (this.relativeAlign) {DomHandler.relativePosition(this.container, this.target);}
     else DomHandler.absolutePosition(this.container, this.target);
   }
 
   appendOverlay() {
     if (this.appendTo) {
-      if (this.appendTo === "body") document.body.appendChild(this.container);
+      if (this.appendTo === 'body') document.body.appendChild(this.container);
       else DomHandler.appendChild(this.container, this.appendTo);
     }
   }
@@ -254,7 +256,7 @@ export class Menu implements OnDestroy {
   moveOnTop() {
     if (this.autoZIndex) {
       ZIndexUtils.set(
-        "menu",
+        'menu',
         this.container,
         this.baseZIndex + this.primeConfig.zIndex.menu
       );
@@ -285,13 +287,13 @@ export class Menu implements OnDestroy {
     if (item.command) {
 
       if (item.confirmable?.isCritical) {
-        CriticalConfirmableFunction(item.confirmable.title, item.confirmable.message, () => { this.resolveCommand(this.rowData, item) })
+        CriticalConfirmableFunction(item.confirmable.title, item.confirmable.message, () => { this.resolveCommand(this.rowData, item); });
       }
       else if (item.confirmable != null && item.confirmable.isCritical === false) {
-        ConfirmableFunction(item.confirmable.title, item.confirmable.message, () => { this.resolveCommand(this.rowData, item) })
+        ConfirmableFunction(item.confirmable.title, item.confirmable.message, () => { this.resolveCommand(this.rowData, item); });
       }
       else {
-        this.resolveCommand(this.rowData, item)
+        this.resolveCommand(this.rowData, item);
       }
 
     }
@@ -306,11 +308,11 @@ export class Menu implements OnDestroy {
       // Caso o menu tenha uma função para remapear o data
       const mappedData = item.dataMap(data);
       item.command(mappedData);
-  }
-  else {
+    }
+    else {
       item.command(data);
+    }
   }
-}
 
   onOverlayClick(event) {
     if (this.popup) {
@@ -327,11 +329,11 @@ export class Menu implements OnDestroy {
     if (!this.documentClickListener) {
       const documentTarget: any = this.el
         ? this.el.nativeElement.ownerDocument
-        : "document";
+        : 'document';
 
       this.documentClickListener = this.renderer.listen(
         documentTarget,
-        "click",
+        'click',
         () => {
           if (!this.preventDocumentDefault) {
             this.hide();
@@ -352,12 +354,12 @@ export class Menu implements OnDestroy {
 
   bindDocumentResizeListener() {
     this.documentResizeListener = this.onWindowResize.bind(this);
-    window.addEventListener("resize", this.documentResizeListener);
+    window.addEventListener('resize', this.documentResizeListener);
   }
 
   unbindDocumentResizeListener() {
     if (this.documentResizeListener) {
-      window.removeEventListener("resize", this.documentResizeListener);
+      window.removeEventListener('resize', this.documentResizeListener);
       this.documentResizeListener = null;
     }
   }
@@ -412,7 +414,7 @@ export class Menu implements OnDestroy {
 
   hasSubMenu(): boolean {
     if (this.model) {
-      for (var item of this.model) {
+      for (const item of this.model) {
         if (item.items?.length > 0) {
           return true;
         }

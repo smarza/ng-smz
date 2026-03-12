@@ -1,0 +1,38 @@
+﻿---
+description: Project Development Guidelines
+globs: ["**/*"]
+alwaysApply: true
+---
+# ng-smz Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-03-04
+
+## Active Technologies
+- TypeScript ~5.9.3, Angular 21.x (workspace existente) + Angular CLI, ng-packagr, ESLint; build via `ng build ngx-smz-ui --configuration=production` (222-fix-ngx-smz-ui-build)
+- N/A (apenas artefatos de documentação e código fonte existente) (222-fix-ngx-smz-ui-build)
+
+- TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report) (221-fix-eslint-warnings)
+
+## Project Structure
+
+```text
+src/
+tests/
+```
+
+## Commands
+
+npm test; npm run lint
+
+## Code Style
+
+TypeScript (versão do workspace Angular 21): Follow standard conventions
+
+## Recent Changes
+- 222-fix-ngx-smz-ui-build: Added TypeScript ~5.9.3, Angular 21.x (workspace existente) + Angular CLI, ng-packagr, ESLint; build via `ng build ngx-smz-ui --configuration=production`
+- 221-fix-eslint-warnings: Added TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report)
+
+- 221-fix-eslint-warnings: Added TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report)
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->

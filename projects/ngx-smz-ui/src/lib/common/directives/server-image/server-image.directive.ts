@@ -1,3 +1,4 @@
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
 import { AfterViewInit, Directive, ElementRef, HostBinding, HostListener, inject, Input, NgModule, OnChanges, SimpleChanges } from '@angular/core';
 import { isEmpty } from '../../../builders/common/utils';
 import { SmzDialogsService } from '../../../modules/smz-dialogs/public-api';
@@ -5,16 +6,17 @@ import { SmzDialogBuilder } from '../../../builders/smz-dialogs/dialog-builder';
 import { SmzEnvironment } from '../../../config';
 
 @Directive({
-    selector: "img[serverImage]",
-    host: {
-        '(error)': 'updateUrl()',
-        '(load)': 'load()',
-        '[src]': 'src'
-    },
-    standalone: false
+  selector: 'img[serverImage]',
+  host: {
+    '(error)': 'updateUrl()',
+    '(load)': 'load()',
+    '[src]': 'src'
+  },
+  standalone: false
 })
 export class ServerImageDirective implements AfterViewInit, OnChanges {
   private readonly environment = inject(SmzEnvironment);
+
   @Input() public src: string;
   @Input() public path: string;
   @Input() public placeholder = 'assets/images/placeholder.jpeg';
@@ -23,8 +25,9 @@ export class ServerImageDirective implements AfterViewInit, OnChanges {
   @Input() public openMaximized = false;
   @Input() public title = '';
   @Input() public useServerPath = true;
-  @HostBinding('class') public className;
-  public currentSrc;
+  @HostBinding('class') public className: string;
+  public currentSrc: string;
+
   constructor(private el: ElementRef, private dialogs: SmzDialogsService) { }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -37,25 +40,25 @@ export class ServerImageDirective implements AfterViewInit, OnChanges {
     this.setupImage();
 
     if (this.maximize) {
-      this.el.nativeElement.classList.add('cursor-zoom-in');
+      (this.el.nativeElement as HTMLImageElement).classList.add('cursor-zoom-in');
     }
   }
 
-  public updateUrl() {
+  public updateUrl(): void {
     this.src = this.errorPlaceholder;
   }
 
-  public load(){
+  public load(): void {
     this.className = 'image-loaded';
   }
 
   @HostListener('click', ['$event'])
-    public onClick(event: any): void {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- event is used to open the dialog
+  public onClick(_event: Event): void {
 
-        if (!this.maximize)
-            return ;
+    if (!this.maximize) {return ;}
 
-        this.dialogs.open(new SmzDialogBuilder()
+    this.dialogs.open(new SmzDialogBuilder()
           .setTitle(this.title)
           .allowMaximize()
           .if(this.openMaximized)
@@ -67,45 +70,43 @@ export class ServerImageDirective implements AfterViewInit, OnChanges {
           .html([`<img src="${this.currentSrc}" class="w-full">`])
           .hideFooter()
           .build());
-    }
+  }
 
-  public setupImage() {
-
+  public setupImage(): void {
     const img = new Image();
 
     if (this.useServerPath && this.environment.serverUrl == null) {
-      throw Error("ServerPathPipe needs a property named 'serverUrl' on environment constant");
+      throw Error('ServerPathPipe needs a property named \'serverUrl\' on environment constant');
     }
 
     if (isEmpty(this.path)) {
       this.path = this.placeholder;
     }
-    else if (this.useServerPath){
-      let path = this.environment.serverUrl;
+    else if (this.useServerPath) {
+      const path = this.environment.serverUrl;
       const relativeUrl = this.path;
 
-      if (relativeUrl.startsWith("/")) {
+      if (relativeUrl.startsWith('/')) {
         this.path = `${path}${relativeUrl}`;
       }
       else {
         this.path = `${path}/${relativeUrl}`;
       }
-
     }
 
-    img.onload = (event) => {
+    img.onload = (): void => {
       this.setImage(this.path);
     };
 
-    img.onerror = () => {
+    img.onerror = (): void => {
       this.setImage(this.errorPlaceholder);
     };
 
     img.src = this.path;
   }
 
-  private setImage(src: string) {
-    this.el.nativeElement.setAttribute('src', src);
+  private setImage(src: string): void {
+    (this.el.nativeElement as HTMLImageElement).setAttribute('src', src);
     this.currentSrc = src;
   }
 

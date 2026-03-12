@@ -5,6 +5,6 @@ export enum SmzLoader {
     SQUARE = 'square',
 }
 export const SmzLoaders: SimpleEntity<SmzLoader>[] = [
-    { id: SmzLoader.CUBE, name: 'Loader Cube'},
-    { id: SmzLoader.SQUARE, name: 'Loader Square'},
+  { id: SmzLoader.CUBE, name: 'Loader Cube'},
+  { id: SmzLoader.SQUARE, name: 'Loader Square'},
 ];

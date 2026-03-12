@@ -4,21 +4,19 @@ import { AppStateModel } from '../../app.state';
 
 export class ApplicationSelectors {
     @Selector([ApplicationState])
-    public static globalIsLoading(state: ApplicationStateModel): boolean {
-        return state.globalIsLoading;
+  public static globalIsLoading(state: ApplicationStateModel): boolean {
+    return state.globalIsLoading;
+  }
+
+  @Selector([ApplicationState])
+    public static isWaitingRequest(tag: string): (state: AppStateModel) => boolean {
+      return createSelector([ApplicationState], (state: AppStateModel): boolean =>
+        state.global.application.localIsLoading.findIndex(x => x.toLowerCase() === tag) !== -1
+      ) as (state: AppStateModel) => boolean;
     }
 
     @Selector([ApplicationState])
-    public static isWaitingRequest(tag: string): any {
-        const selector = createSelector([ApplicationState], (state: AppStateModel) => {
-            return state.global.application.localIsLoading.findIndex(x => x.toLowerCase() === tag) !== -1;
-        });
-
-        return selector;
-    }
-
-    @Selector([ApplicationState])
-    public static logInfo(state: ApplicationStateModel): LogInfo {
-        return state.logInfo;
-    }
+  public static logInfo(state: ApplicationStateModel): LogInfo {
+    return state.logInfo;
+  }
 }

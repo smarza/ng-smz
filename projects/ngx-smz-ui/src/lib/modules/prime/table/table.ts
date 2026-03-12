@@ -1,32 +1,33 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @angular-eslint/component-class-suffix, @angular-eslint/no-output-on-prefix, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix, @angular-eslint/no-input-rename, @typescript-eslint/no-unsafe-function-type, brace-style, @typescript-eslint/no-unused-expressions, no-var, no-cond-assign */
 import { animate, AnimationEvent, style, transition, trigger } from '@angular/animations';
 import { CommonModule } from '@angular/common';
 import {
-    AfterContentInit,
-    AfterViewInit,
-    ChangeDetectionStrategy,
-    ChangeDetectorRef,
-    Component,
-    ContentChildren,
-    Directive,
-    ElementRef,
-    EventEmitter,
-    HostListener,
-    inject,
-    Injectable,
-    Input,
-    NgModule,
-    NgZone,
-    OnChanges,
-    OnDestroy,
-    OnInit,
-    Optional,
-    Output,
-    QueryList,
-    Renderer2,
-    SimpleChanges,
-    TemplateRef,
-    ViewChild,
-    ViewEncapsulation
+  AfterContentInit,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  ContentChildren,
+  Directive,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  inject,
+  Injectable,
+  Input,
+  NgModule,
+  NgZone,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  Optional,
+  Output,
+  QueryList,
+  Renderer2,
+  SimpleChanges,
+  TemplateRef,
+  ViewChild,
+  ViewEncapsulation
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BlockableUI, FilterMatchMode, FilterMetadata, FilterOperator, FilterService, OverlayService, PrimeTemplate, SelectItem, SharedModule, SortMeta, TableState, TranslationKeys } from 'primeng/api';
@@ -49,54 +50,54 @@ import { PrimeNG } from 'primeng/config';
 
 @Injectable()
 export class TableService {
-    private sortSource = new Subject<SortMeta | SortMeta[]>();
-    private selectionSource = new Subject();
-    private contextMenuSource = new Subject<any>();
-    private valueSource = new Subject<any>();
-    private totalRecordsSource = new Subject<any>();
-    private columnsSource = new Subject();
-    private resetSource = new Subject();
+  private sortSource = new Subject<SortMeta | SortMeta[]>();
+  private selectionSource = new Subject();
+  private contextMenuSource = new Subject<any>();
+  private valueSource = new Subject<any>();
+  private totalRecordsSource = new Subject<any>();
+  private columnsSource = new Subject();
+  private resetSource = new Subject();
 
-    sortSource$ = this.sortSource.asObservable();
-    selectionSource$ = this.selectionSource.asObservable();
-    contextMenuSource$ = this.contextMenuSource.asObservable();
-    valueSource$ = this.valueSource.asObservable();
-    totalRecordsSource$ = this.totalRecordsSource.asObservable();
-    columnsSource$ = this.columnsSource.asObservable();
-    resetSource$ = this.resetSource.asObservable();
+  sortSource$ = this.sortSource.asObservable();
+  selectionSource$ = this.selectionSource.asObservable();
+  contextMenuSource$ = this.contextMenuSource.asObservable();
+  valueSource$ = this.valueSource.asObservable();
+  totalRecordsSource$ = this.totalRecordsSource.asObservable();
+  columnsSource$ = this.columnsSource.asObservable();
+  resetSource$ = this.resetSource.asObservable();
 
-    onSort(sortMeta: SortMeta | SortMeta[]) {
-        this.sortSource.next(sortMeta);
-    }
+  onSort(sortMeta: SortMeta | SortMeta[]) {
+    this.sortSource.next(sortMeta);
+  }
 
-    onSelectionChange() {
-        this.selectionSource.next(null);
-    }
+  onSelectionChange() {
+    this.selectionSource.next(null);
+  }
 
-    onResetChange() {
-        this.resetSource.next(null);
-    }
+  onResetChange() {
+    this.resetSource.next(null);
+  }
 
-    onContextMenu(data: any) {
-        this.contextMenuSource.next(data);
-    }
+  onContextMenu(data: any) {
+    this.contextMenuSource.next(data);
+  }
 
-    onValueChange(value: any) {
-        this.valueSource.next(value);
-    }
+  onValueChange(value: any) {
+    this.valueSource.next(value);
+  }
 
-    onTotalRecordsChange(value: number) {
-        this.totalRecordsSource.next(value);
-    }
+  onTotalRecordsChange(value: number) {
+    this.totalRecordsSource.next(value);
+  }
 
-    onColumnsChange(columns: any[]) {
-        this.columnsSource.next(columns);
-    }
+  onColumnsChange(columns: any[]) {
+    this.columnsSource.next(columns);
+  }
 }
 
 @Component({
-    selector: 'p-table',
-    template: `
+  selector: 'p-table',
+  template: `
         <div
           #container
           [ngStyle]="style"
@@ -252,16 +253,16 @@ export class TableService {
           }
         </div>
         `,
-    providers: [TableService],
-    changeDetection: ChangeDetectionStrategy.Default,
-    encapsulation: ViewEncapsulation.None,
-    styleUrls: ['./table.css'],
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  providers: [TableService],
+  changeDetection: ChangeDetectionStrategy.Default,
+  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./table.css'],
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
-export class Table implements OnInit, AfterViewInit, AfterContentInit, BlockableUI, OnChanges {
+export class Table implements OnInit, AfterViewInit, AfterContentInit, BlockableUI, OnChanges, OnDestroy {
     @Input() frozenColumns: any[];
 
     @Input() frozenValue: any[];
@@ -276,19 +277,19 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Input() paginator: boolean;
 
-    @Input() pageLinks: number = 5;
+    @Input() pageLinks = 5;
 
     @Input() rowsPerPageOptions: any[];
 
-    @Input() alwaysShowPaginator: boolean = true;
+    @Input() alwaysShowPaginator = true;
 
-    @Input() paginatorPosition: string = 'bottom';
+    @Input() paginatorPosition = 'bottom';
 
     @Input() paginatorDropdownAppendTo: any;
 
-    @Input() paginatorDropdownScrollHeight: string = '200px';
+    @Input() paginatorDropdownScrollHeight = '200px';
 
-    @Input() currentPageReportTemplate: string = '{currentPage} of {totalPages}';
+    @Input() currentPageReportTemplate = '{currentPage} of {totalPages}';
 
     @Input() showCurrentPageReport: boolean;
 
@@ -296,15 +297,15 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Input() showJumpToPageInput: boolean;
 
-    @Input() showFirstLastIcon: boolean = true;
+    @Input() showFirstLastIcon = true;
 
-    @Input() showPageLinks: boolean = true;
+    @Input() showPageLinks = true;
 
-    @Input() defaultSortOrder: number = 1;
+    @Input() defaultSortOrder = 1;
 
     @Input() sortMode: 'single' | 'multiple' = 'single';
 
-    @Input() resetPageOnSort: boolean = true;
+    @Input() resetPageOnSort = true;
 
     @Input() selectionMode: string;
 
@@ -318,7 +319,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Output() contextMenuSelectionChange: EventEmitter<any> = new EventEmitter();
 
-    @Input() contextMenuSelectionMode: string = 'separate';
+    @Input() contextMenuSelectionMode = 'separate';
 
     @Input() dataKey: string;
 
@@ -328,21 +329,21 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Input() rowTrackBy: Function = (index: number, item: any) => item;
 
-    @Input() lazy: boolean = false;
+    @Input() lazy = false;
 
-    @Input() lazyLoadOnInit: boolean = true;
+    @Input() lazyLoadOnInit = true;
 
-    @Input() compareSelectionBy: string = 'deepEquals';
+    @Input() compareSelectionBy = 'deepEquals';
 
-    @Input() csvSeparator: string = ',';
+    @Input() csvSeparator = ',';
 
-    @Input() exportFilename: string = 'download';
+    @Input() exportFilename = 'download';
 
     @Input() filters: { [s: string]: FilterMetadata | FilterMetadata[] | undefined } = {};
 
     @Input() globalFilterFields: string[];
 
-    @Input() filterDelay: number = 300;
+    @Input() filterDelay = 300;
 
     @Input() filterLocale: string;
 
@@ -350,11 +351,11 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Input() editingRowKeys: { [s: string]: boolean } = {};
 
-    @Input() rowExpandMode: string = 'multiple';
+    @Input() rowExpandMode = 'multiple';
 
     @Input() scrollable: boolean;
 
-    @Input() scrollDirection: string = 'vertical';
+    @Input() scrollDirection = 'vertical';
 
     @Input() rowGroupMode: string;
 
@@ -366,39 +367,39 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Input() virtualScrollOptions: ScrollerOptions;
 
-    @Input() virtualScrollDelay: number = 250;
+    @Input() virtualScrollDelay = 250;
 
     @Input() frozenWidth: string;
 
     /* @deprecated */
     _responsive: boolean;
     @Input() get responsive(): boolean {
-        return this._responsive;
+      return this._responsive;
     }
     set responsive(val: boolean) {
-        this._responsive = val;
-        console.warn('responsive propery is deprecated as table is always responsive with scrollable behavior.');
+      this._responsive = val;
+      console.warn('responsive propery is deprecated as table is always responsive with scrollable behavior.');
     }
 
     @Input() contextMenu: any;
 
     @Input() resizableColumns: boolean;
 
-    @Input() columnResizeMode: string = 'fit';
+    @Input() columnResizeMode = 'fit';
 
     @Input() reorderableColumns: boolean;
 
     @Input() loading: boolean;
 
-    @Input() loadingIcon: string = 'pi pi-spinner';
+    @Input() loadingIcon = 'pi pi-spinner';
 
-    @Input() showLoader: boolean = true;
+    @Input() showLoader = true;
 
     @Input() rowHover: boolean;
 
     @Input() customSort: boolean;
 
-    @Input() showInitialSortBadge: boolean = true;
+    @Input() showInitialSortBadge = true;
 
     @Input() autoLayout: boolean;
 
@@ -408,17 +409,17 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     @Input() stateKey: string;
 
-    @Input() stateStorage: string = 'session';
+    @Input() stateStorage = 'session';
 
-    @Input() editMode: string = 'cell';
+    @Input() editMode = 'cell';
 
     @Input() groupRowsBy: any;
 
-    @Input() groupRowsByOrder: number = 1;
+    @Input() groupRowsByOrder = 1;
 
-    @Input() responsiveLayout: string = 'scroll';
+    @Input() responsiveLayout = 'scroll';
 
-    @Input() breakpoint: string = '960px';
+    @Input() breakpoint = '960px';
 
     @Output() onRowSelect: EventEmitter<any> = new EventEmitter();
 
@@ -483,22 +484,22 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
     @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
 
     /* @deprecated */
-    _virtualRowHeight: number = 28;
+    _virtualRowHeight = 28;
     @Input() get virtualRowHeight(): number {
-        return this._virtualRowHeight;
+      return this._virtualRowHeight;
     }
     set virtualRowHeight(val: number) {
-        this._virtualRowHeight = val;
-        console.warn('The virtualRowHeight property is deprecated, use virtualScrollItemSize property instead.');
+      this._virtualRowHeight = val;
+      console.warn('The virtualRowHeight property is deprecated, use virtualScrollItemSize property instead.');
     }
 
     _value: any[] = [];
 
     _columns: any[];
 
-    _totalRecords: number = 0;
+    _totalRecords = 0;
 
-    _first: number = 0;
+    _first = 0;
 
     _rows: number;
 
@@ -584,7 +585,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     _sortField: string;
 
-    _sortOrder: number = 1;
+    _sortOrder = 1;
 
     preventSelectionSetterPropagation: boolean;
 
@@ -618,7 +619,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 
     resizeColumnElement;
 
-    columnResizing: boolean = false;
+    columnResizing = false;
 
     rowGroupHeaderStyleObject: any = {};
 
@@ -632,1865 +633,1909 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
     constructor(public el: ElementRef, public zone: NgZone, public tableService: TableService, public cd: ChangeDetectorRef, public overlayService: OverlayService) {}
 
     ngOnInit() {
-        if (this.lazy && this.lazyLoadOnInit) {
-            if (!this.virtualScroll) {
-                this.onLazyLoad.emit(this.createLazyLoadMetadata());
-            }
-
-            if (this.restoringFilter) {
-                this.restoringFilter = false;
-            }
+      if (this.lazy && this.lazyLoadOnInit) {
+        if (!this.virtualScroll) {
+          this.onLazyLoad.emit(this.createLazyLoadMetadata());
         }
 
-        if (this.responsiveLayout === 'stack' && !this.scrollable) {
-            this.createResponsiveStyle();
+        if (this.restoringFilter) {
+          this.restoringFilter = false;
         }
+      }
 
-        this.initialized = true;
+      if (this.responsiveLayout === 'stack' && !this.scrollable) {
+        this.createResponsiveStyle();
+      }
+
+      this.initialized = true;
     }
 
     ngAfterContentInit() {
-        this.templates.forEach((item) => {
-            switch (item.getType()) {
-                case 'caption':
-                    this.captionTemplate = item.template;
-                    break;
+      this.templates.forEach((item) => {
+        switch (item.getType()) {
+        case 'caption':
+          this.captionTemplate = item.template;
+          break;
 
-                case 'header':
-                    this.headerTemplate = item.template;
-                    break;
+        case 'header':
+          this.headerTemplate = item.template;
+          break;
 
-                case 'headergrouped':
-                    this.headerGroupedTemplate = item.template;
-                    break;
+        case 'headergrouped':
+          this.headerGroupedTemplate = item.template;
+          break;
 
-                case 'body':
-                    this.bodyTemplate = item.template;
-                    break;
+        case 'body':
+          this.bodyTemplate = item.template;
+          break;
 
-                case 'loadingbody':
-                    this.loadingBodyTemplate = item.template;
-                    break;
+        case 'loadingbody':
+          this.loadingBodyTemplate = item.template;
+          break;
 
-                case 'footer':
-                    this.footerTemplate = item.template;
-                    break;
+        case 'footer':
+          this.footerTemplate = item.template;
+          break;
 
-                case 'footergrouped':
-                    this.footerGroupedTemplate = item.template;
-                    break;
+        case 'footergrouped':
+          this.footerGroupedTemplate = item.template;
+          break;
 
-                case 'summary':
-                    this.summaryTemplate = item.template;
-                    break;
+        case 'summary':
+          this.summaryTemplate = item.template;
+          break;
 
-                case 'colgroup':
-                    this.colGroupTemplate = item.template;
-                    break;
+        case 'colgroup':
+          this.colGroupTemplate = item.template;
+          break;
 
-                case 'rowexpansion':
-                    this.expandedRowTemplate = item.template;
-                    break;
+        case 'rowexpansion':
+          this.expandedRowTemplate = item.template;
+          break;
 
-                case 'groupheader':
-                    this.groupHeaderTemplate = item.template;
-                    break;
+        case 'groupheader':
+          this.groupHeaderTemplate = item.template;
+          break;
 
-                case 'rowspan':
-                    this.rowspanTemplate = item.template;
-                    break;
+        case 'rowspan':
+          this.rowspanTemplate = item.template;
+          break;
 
-                case 'groupfooter':
-                    this.groupFooterTemplate = item.template;
-                    break;
+        case 'groupfooter':
+          this.groupFooterTemplate = item.template;
+          break;
 
-                case 'frozenrows':
-                    this.frozenRowsTemplate = item.template;
-                    break;
+        case 'frozenrows':
+          this.frozenRowsTemplate = item.template;
+          break;
 
-                case 'frozenheader':
-                    this.frozenHeaderTemplate = item.template;
-                    break;
+        case 'frozenheader':
+          this.frozenHeaderTemplate = item.template;
+          break;
 
-                case 'frozenbody':
-                    this.frozenBodyTemplate = item.template;
-                    break;
+        case 'frozenbody':
+          this.frozenBodyTemplate = item.template;
+          break;
 
-                case 'frozenfooter':
-                    this.frozenFooterTemplate = item.template;
-                    break;
+        case 'frozenfooter':
+          this.frozenFooterTemplate = item.template;
+          break;
 
-                case 'frozencolgroup':
-                    this.frozenColGroupTemplate = item.template;
-                    break;
+        case 'frozencolgroup':
+          this.frozenColGroupTemplate = item.template;
+          break;
 
-                case 'frozenrowexpansion':
-                    this.frozenExpandedRowTemplate = item.template;
-                    break;
+        case 'frozenrowexpansion':
+          this.frozenExpandedRowTemplate = item.template;
+          break;
 
-                case 'emptymessage':
-                    this.emptyMessageTemplate = item.template;
-                    break;
+        case 'emptymessage':
+          this.emptyMessageTemplate = item.template;
+          break;
 
-                case 'paginatorleft':
-                    this.paginatorLeftTemplate = item.template;
-                    break;
+        case 'paginatorleft':
+          this.paginatorLeftTemplate = item.template;
+          break;
 
-                case 'paginatorright':
-                    this.paginatorRightTemplate = item.template;
-                    break;
+        case 'paginatorright':
+          this.paginatorRightTemplate = item.template;
+          break;
 
-                case 'paginatordropdownitem':
-                    this.paginatorDropdownItemTemplate = item.template;
-                    break;
-            }
-        });
+        case 'paginatordropdownitem':
+          this.paginatorDropdownItemTemplate = item.template;
+          break;
+        }
+      });
     }
 
     ngAfterViewInit() {
-        if (this.isStateful() && this.resizableColumns) {
-            this.restoreColumnWidths();
-        }
+      if (this.isStateful() && this.resizableColumns) {
+        this.restoreColumnWidths();
+      }
     }
 
     ngOnChanges(simpleChange: SimpleChanges) {
-        if (simpleChange['value']) {
-            if (this.isStateful() && !this.stateRestored) {
-                this.restoreState();
-            }
-
-            this._value = simpleChange['value'].currentValue;
-
-            if (!this.lazy) {
-                this.totalRecords = this._value ? this._value.length : 0;
-
-                if (this.sortMode == 'single' && (this.sortField || this.groupRowsBy)) this.sortSingle();
-                else if (this.sortMode == 'multiple' && (this.multiSortMeta || this.groupRowsBy)) this.sortMultiple();
-                else if (this.hasFilter())
-                    //sort already filters
-                    this._filter();
-            }
-
-            this.tableService.onValueChange(simpleChange['value'].currentValue);
+      if (simpleChange['value']) {
+        if (this.isStateful() && !this.stateRestored) {
+          this.restoreState();
         }
 
-        if (simpleChange['columns']) {
-            this._columns = simpleChange['columns'].currentValue;
-            this.tableService.onColumnsChange(simpleChange['columns'].currentValue);
+        this._value = simpleChange['value'].currentValue;
 
-            if (this._columns && this.isStateful() && this.reorderableColumns && !this.columnOrderStateRestored) {
-                this.restoreColumnOrder();
-            }
+        if (!this.lazy) {
+          this.totalRecords = this._value ? this._value.length : 0;
+
+          if (this.sortMode == 'single' && (this.sortField || this.groupRowsBy)) this.sortSingle();
+          else if (this.sortMode == 'multiple' && (this.multiSortMeta || this.groupRowsBy)) this.sortMultiple();
+          else if (this.hasFilter())
+          // sort already filters
+          {this._filter();}
         }
 
-        if (simpleChange['sortField']) {
-            this._sortField = simpleChange['sortField'].currentValue;
+        this.tableService.onValueChange(simpleChange['value'].currentValue);
+      }
 
-            //avoid triggering lazy load prior to lazy initialization at onInit
-            if (!this.lazy || this.initialized) {
-                if (this.sortMode === 'single') {
-                    this.sortSingle();
-                }
-            }
+      if (simpleChange['columns']) {
+        this._columns = simpleChange['columns'].currentValue;
+        this.tableService.onColumnsChange(simpleChange['columns'].currentValue);
+
+        if (this._columns && this.isStateful() && this.reorderableColumns && !this.columnOrderStateRestored) {
+          this.restoreColumnOrder();
         }
+      }
 
-        if (simpleChange['groupRowsBy']) {
-            //avoid triggering lazy load prior to lazy initialization at onInit
-            if (!this.lazy || this.initialized) {
-                if (this.sortMode === 'single') {
-                    this.sortSingle();
-                }
-            }
+      if (simpleChange['sortField']) {
+        this._sortField = simpleChange['sortField'].currentValue;
+
+        // avoid triggering lazy load prior to lazy initialization at onInit
+        if (!this.lazy || this.initialized) {
+          if (this.sortMode === 'single') {
+            this.sortSingle();
+          }
         }
+      }
 
-        if (simpleChange['sortOrder']) {
-            this._sortOrder = simpleChange['sortOrder'].currentValue;
-
-            //avoid triggering lazy load prior to lazy initialization at onInit
-            if (!this.lazy || this.initialized) {
-                if (this.sortMode === 'single') {
-                    this.sortSingle();
-                }
-            }
+      if (simpleChange['groupRowsBy']) {
+        // avoid triggering lazy load prior to lazy initialization at onInit
+        if (!this.lazy || this.initialized) {
+          if (this.sortMode === 'single') {
+            this.sortSingle();
+          }
         }
+      }
 
-        if (simpleChange['groupRowsByOrder']) {
-            //avoid triggering lazy load prior to lazy initialization at onInit
-            if (!this.lazy || this.initialized) {
-                if (this.sortMode === 'single') {
-                    this.sortSingle();
-                }
-            }
+      if (simpleChange['sortOrder']) {
+        this._sortOrder = simpleChange['sortOrder'].currentValue;
+
+        // avoid triggering lazy load prior to lazy initialization at onInit
+        if (!this.lazy || this.initialized) {
+          if (this.sortMode === 'single') {
+            this.sortSingle();
+          }
         }
+      }
 
-        if (simpleChange['multiSortMeta']) {
-            this._multiSortMeta = simpleChange['multiSortMeta'].currentValue;
-            if (this.sortMode === 'multiple' && (this.initialized || (!this.lazy && !this.virtualScroll))) {
-                this.sortMultiple();
-            }
+      if (simpleChange['groupRowsByOrder']) {
+        // avoid triggering lazy load prior to lazy initialization at onInit
+        if (!this.lazy || this.initialized) {
+          if (this.sortMode === 'single') {
+            this.sortSingle();
+          }
         }
+      }
 
-        if (simpleChange['selection']) {
-            this._selection = simpleChange['selection'].currentValue;
-
-            if (!this.preventSelectionSetterPropagation) {
-                this.updateSelectionKeys();
-                this.tableService.onSelectionChange();
-            }
-            this.preventSelectionSetterPropagation = false;
+      if (simpleChange['multiSortMeta']) {
+        this._multiSortMeta = simpleChange['multiSortMeta'].currentValue;
+        if (this.sortMode === 'multiple' && (this.initialized || (!this.lazy && !this.virtualScroll))) {
+          this.sortMultiple();
         }
+      }
 
-        if (simpleChange['selectAll']) {
-            this._selectAll = simpleChange['selectAll'].currentValue;
+      if (simpleChange['selection']) {
+        this._selection = simpleChange['selection'].currentValue;
 
-            if (!this.preventSelectionSetterPropagation) {
-                this.updateSelectionKeys();
-                this.tableService.onSelectionChange();
-
-                if (this.isStateful()) {
-                    this.saveState();
-                }
-            }
-            this.preventSelectionSetterPropagation = false;
+        if (!this.preventSelectionSetterPropagation) {
+          this.updateSelectionKeys();
+          this.tableService.onSelectionChange();
         }
+        this.preventSelectionSetterPropagation = false;
+      }
+
+      if (simpleChange['selectAll']) {
+        this._selectAll = simpleChange['selectAll'].currentValue;
+
+        if (!this.preventSelectionSetterPropagation) {
+          this.updateSelectionKeys();
+          this.tableService.onSelectionChange();
+
+          if (this.isStateful()) {
+            this.saveState();
+          }
+        }
+        this.preventSelectionSetterPropagation = false;
+      }
     }
 
     @Input() get value(): any[] {
-        return this._value;
+      return this._value;
     }
     set value(val: any[]) {
-        this._value = val;
+      this._value = val;
     }
 
     @Input() get columns(): any[] {
-        return this._columns;
+      return this._columns;
     }
     set columns(cols: any[]) {
-        this._columns = cols;
+      this._columns = cols;
     }
 
     @Input() get first(): number {
-        return this._first;
+      return this._first;
     }
     set first(val: number) {
-        this._first = val;
+      this._first = val;
     }
 
     @Input() get rows(): number {
-        return this._rows;
+      return this._rows;
     }
     set rows(val: number) {
-        this._rows = val;
+      this._rows = val;
     }
 
     @Input() get totalRecords(): number {
-        return this._totalRecords;
+      return this._totalRecords;
     }
     set totalRecords(val: number) {
-        this._totalRecords = val;
-        this.tableService.onTotalRecordsChange(this._totalRecords);
+      this._totalRecords = val;
+      this.tableService.onTotalRecordsChange(this._totalRecords);
     }
 
     @Input() get sortField(): string {
-        return this._sortField;
+      return this._sortField;
     }
 
     set sortField(val: string) {
-        this._sortField = val;
+      this._sortField = val;
     }
 
     @Input() get sortOrder(): number {
-        return this._sortOrder;
+      return this._sortOrder;
     }
     set sortOrder(val: number) {
-        this._sortOrder = val;
+      this._sortOrder = val;
     }
 
     @Input() get multiSortMeta(): SortMeta[] {
-        return this._multiSortMeta;
+      return this._multiSortMeta;
     }
 
     set multiSortMeta(val: SortMeta[]) {
-        this._multiSortMeta = val;
+      this._multiSortMeta = val;
     }
 
     @Input() get selection(): any {
-        return this._selection;
+      return this._selection;
     }
 
     set selection(val: any) {
-        this._selection = val;
+      this._selection = val;
     }
 
     @Input() get selectAll(): boolean | null {
-        return this._selection;
+      return this._selection;
     }
 
     set selectAll(val: boolean | null) {
-        this._selection = val;
+      this._selection = val;
     }
 
     get processedData() {
-        return this.filteredValue || this.value || [];
+      return this.filteredValue || this.value || [];
     }
 
     dataToRender(data) {
-        const _data = data || this.processedData;
+      const _data = data || this.processedData;
 
-        if (_data && this.paginator) {
-            const first = this.lazy ? 0 : this.first;
-            return _data.slice(first, first + this.rows);
-        }
+      if (_data && this.paginator) {
+        const first = this.lazy ? 0 : this.first;
+        return _data.slice(first, first + this.rows);
+      }
 
-        return _data;
+      return _data;
     }
 
     updateSelectionKeys() {
-        if (this.dataKey && this._selection) {
-            this.selectionKeys = {};
-            if (Array.isArray(this._selection)) {
-                for (let data of this._selection) {
-                    this.selectionKeys[String(ObjectUtils.resolveFieldData(data, this.dataKey))] = 1;
-                }
-            } else {
-                this.selectionKeys[String(ObjectUtils.resolveFieldData(this._selection, this.dataKey))] = 1;
-            }
+      if (this.dataKey && this._selection) {
+        this.selectionKeys = {};
+        if (Array.isArray(this._selection)) {
+          for (const data of this._selection) {
+            this.selectionKeys[String(ObjectUtils.resolveFieldData(data, this.dataKey))] = 1;
+          }
         }
+        else {
+          this.selectionKeys[String(ObjectUtils.resolveFieldData(this._selection, this.dataKey))] = 1;
+        }
+      }
     }
 
     onPageChange(event) {
-        this.first = event.first;
-        this.rows = event.rows;
+      this.first = event.first;
+      this.rows = event.rows;
 
-        this.onPage.emit({
-            first: this.first,
-            rows: this.rows
-        });
+      this.onPage.emit({
+        first: this.first,
+        rows: this.rows
+      });
 
-        if (this.lazy) {
-            this.onLazyLoad.emit(this.createLazyLoadMetadata());
-        }
+      if (this.lazy) {
+        this.onLazyLoad.emit(this.createLazyLoadMetadata());
+      }
 
-        this.firstChange.emit(this.first);
-        this.rowsChange.emit(this.rows);
-        this.tableService.onValueChange(this.value);
+      this.firstChange.emit(this.first);
+      this.rowsChange.emit(this.rows);
+      this.tableService.onValueChange(this.value);
 
-        if (this.isStateful()) {
-            this.saveState();
-        }
+      if (this.isStateful()) {
+        this.saveState();
+      }
 
-        this.anchorRowIndex = null;
+      this.anchorRowIndex = null;
 
-        if (this.scrollable) {
-            this.resetScrollTop();
-        }
+      if (this.scrollable) {
+        this.resetScrollTop();
+      }
     }
 
     sort(event) {
-        let originalEvent = event.originalEvent;
+      const originalEvent = event.originalEvent;
 
-        if (this.sortMode === 'single') {
-            this._sortOrder = this.sortField === event.field ? this.sortOrder * -1 : this.defaultSortOrder;
-            this._sortField = event.field;
+      if (this.sortMode === 'single') {
+        this._sortOrder = this.sortField === event.field ? this.sortOrder * -1 : this.defaultSortOrder;
+        this._sortField = event.field;
+
+        if (this.resetPageOnSort) {
+          this._first = 0;
+          this.firstChange.emit(this._first);
+
+          if (this.scrollable) {
+            this.resetScrollTop();
+          }
+        }
+
+        this.sortSingle();
+      }
+      if (this.sortMode === 'multiple') {
+        const metaKey = originalEvent.metaKey || originalEvent.ctrlKey;
+        const sortMeta = this.getSortMeta(event.field);
+
+        if (sortMeta) {
+          if (!metaKey) {
+            this._multiSortMeta = [{ field: event.field, order: sortMeta.order * -1 }];
 
             if (this.resetPageOnSort) {
-                this._first = 0;
-                this.firstChange.emit(this._first);
+              this._first = 0;
+              this.firstChange.emit(this._first);
 
-                if (this.scrollable) {
-                    this.resetScrollTop();
-                }
+              if (this.scrollable) {
+                this.resetScrollTop();
+              }
             }
-
-            this.sortSingle();
+          }
+          else {
+            sortMeta.order = sortMeta.order * -1;
+          }
         }
-        if (this.sortMode === 'multiple') {
-            let metaKey = originalEvent.metaKey || originalEvent.ctrlKey;
-            let sortMeta = this.getSortMeta(event.field);
+        else {
+          if (!metaKey || !this.multiSortMeta) {
+            this._multiSortMeta = [];
 
-            if (sortMeta) {
-                if (!metaKey) {
-                    this._multiSortMeta = [{ field: event.field, order: sortMeta.order * -1 }];
-
-                    if (this.resetPageOnSort) {
-                        this._first = 0;
-                        this.firstChange.emit(this._first);
-
-                        if (this.scrollable) {
-                            this.resetScrollTop();
-                        }
-                    }
-                } else {
-                    sortMeta.order = sortMeta.order * -1;
-                }
-            } else {
-                if (!metaKey || !this.multiSortMeta) {
-                    this._multiSortMeta = [];
-
-                    if (this.resetPageOnSort) {
-                        this._first = 0;
-                        this.firstChange.emit(this._first);
-                    }
-                }
-                this._multiSortMeta.push({ field: event.field, order: this.defaultSortOrder });
+            if (this.resetPageOnSort) {
+              this._first = 0;
+              this.firstChange.emit(this._first);
             }
-
-            this.sortMultiple();
+          }
+          this._multiSortMeta.push({ field: event.field, order: this.defaultSortOrder });
         }
 
-        if (this.isStateful()) {
-            this.saveState();
-        }
+        this.sortMultiple();
+      }
 
-        this.anchorRowIndex = null;
+      if (this.isStateful()) {
+        this.saveState();
+      }
+
+      this.anchorRowIndex = null;
     }
 
     sortSingle() {
-        let field = this.sortField || this.groupRowsBy;
-        let order = this.sortField ? this.sortOrder : this.groupRowsByOrder;
-        if (this.groupRowsBy && this.sortField && this.groupRowsBy !== this.sortField) {
-            this._multiSortMeta = [this.getGroupRowsMeta(), { field: this.sortField, order: this.sortOrder }];
-            this.sortMultiple();
-            return;
+      const field = this.sortField || this.groupRowsBy;
+      const order = this.sortField ? this.sortOrder : this.groupRowsByOrder;
+      if (this.groupRowsBy && this.sortField && this.groupRowsBy !== this.sortField) {
+        this._multiSortMeta = [this.getGroupRowsMeta(), { field: this.sortField, order: this.sortOrder }];
+        this.sortMultiple();
+        return;
+      }
+
+      if (field && order) {
+        if (this.restoringSort) {
+          this.restoringSort = false;
         }
 
-        if (field && order) {
-            if (this.restoringSort) {
-                this.restoringSort = false;
-            }
-
-            if (this.lazy) {
-                this.onLazyLoad.emit(this.createLazyLoadMetadata());
-            } else if (this.value) {
-                if (this.customSort) {
-                    this.sortFunction.emit({
-                        data: this.value,
-                        mode: this.sortMode,
-                        field: field,
-                        order: order
-                    });
-                } else {
-                    this.value.sort((data1, data2) => {
-                        let value1 = ObjectUtils.resolveFieldData(data1, field);
-                        let value2 = ObjectUtils.resolveFieldData(data2, field);
-                        let result = null;
-
-                        if (value1 == null && value2 != null) result = -1;
-                        else if (value1 != null && value2 == null) result = 1;
-                        else if (value1 == null && value2 == null) result = 0;
-                        else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2);
-                        else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
-
-                        return order * result;
-                    });
-
-                    this._value = [...this.value];
-                }
-
-                if (this.hasFilter()) {
-                    this._filter();
-                }
-            }
-
-            let sortMeta: SortMeta = {
-                field: field,
-                order: order
-            };
-
-            this.onSort.emit(sortMeta);
-            this.tableService.onSort(sortMeta);
+        if (this.lazy) {
+          this.onLazyLoad.emit(this.createLazyLoadMetadata());
         }
+        else if (this.value) {
+          if (this.customSort) {
+            this.sortFunction.emit({
+              data: this.value,
+              mode: this.sortMode,
+              field: field,
+              order: order
+            });
+          }
+          else {
+            this.value.sort((data1, data2) => {
+              const value1 = ObjectUtils.resolveFieldData(data1, field);
+              const value2 = ObjectUtils.resolveFieldData(data2, field);
+              let result = null;
+
+              if (value1 == null && value2 != null) result = -1;
+              else if (value1 != null && value2 == null) result = 1;
+              else if (value1 == null && value2 == null) result = 0;
+              else if (typeof value1 === 'string' && typeof value2 === 'string') result = value1.localeCompare(value2);
+              else result = value1 < value2 ? -1 : value1 > value2 ? 1 : 0;
+
+              return order * result;
+            });
+
+            this._value = [...this.value];
+          }
+
+          if (this.hasFilter()) {
+            this._filter();
+          }
+        }
+
+        const sortMeta: SortMeta = {
+          field: field,
+          order: order
+        };
+
+        this.onSort.emit(sortMeta);
+        this.tableService.onSort(sortMeta);
+      }
     }
 
     sortMultiple() {
-        if (this.groupRowsBy) {
-            if (!this._multiSortMeta) this._multiSortMeta = [this.getGroupRowsMeta()];
-            else if (this.multiSortMeta[0].field !== this.groupRowsBy) this._multiSortMeta = [this.getGroupRowsMeta(), ...this._multiSortMeta];
+      if (this.groupRowsBy) {
+        if (!this._multiSortMeta) this._multiSortMeta = [this.getGroupRowsMeta()];
+        else if (this.multiSortMeta[0].field !== this.groupRowsBy) this._multiSortMeta = [this.getGroupRowsMeta(), ...this._multiSortMeta];
+      }
+
+      if (this.multiSortMeta) {
+        if (this.lazy) {
+          this.onLazyLoad.emit(this.createLazyLoadMetadata());
         }
-
-        if (this.multiSortMeta) {
-            if (this.lazy) {
-                this.onLazyLoad.emit(this.createLazyLoadMetadata());
-            } else if (this.value) {
-                if (this.customSort) {
-                    this.sortFunction.emit({
-                        data: this.value,
-                        mode: this.sortMode,
-                        multiSortMeta: this.multiSortMeta
-                    });
-                } else {
-                    this.value.sort((data1, data2) => {
-                        return this.multisortField(data1, data2, this.multiSortMeta, 0);
-                    });
-
-                    this._value = [...this.value];
-                }
-
-                if (this.hasFilter()) {
-                    this._filter();
-                }
-            }
-
-            this.onSort.emit({
-                multisortmeta: this.multiSortMeta
+        else if (this.value) {
+          if (this.customSort) {
+            this.sortFunction.emit({
+              data: this.value,
+              mode: this.sortMode,
+              multiSortMeta: this.multiSortMeta
             });
-            this.tableService.onSort(this.multiSortMeta);
+          }
+          else {
+            this.value.sort((data1, data2) => this.multisortField(data1, data2, this.multiSortMeta, 0));
+
+            this._value = [...this.value];
+          }
+
+          if (this.hasFilter()) {
+            this._filter();
+          }
         }
+
+        this.onSort.emit({
+          multisortmeta: this.multiSortMeta
+        });
+        this.tableService.onSort(this.multiSortMeta);
+      }
     }
 
     multisortField(data1, data2, multiSortMeta, index) {
-        const value1 = ObjectUtils.resolveFieldData(data1, multiSortMeta[index].field);
-        const value2 = ObjectUtils.resolveFieldData(data2, multiSortMeta[index].field);
-        if (ObjectUtils.compare(value1, value2, this.filterLocale) === 0) {
-            return multiSortMeta.length - 1 > index ? this.multisortField(data1, data2, multiSortMeta, index + 1) : 0;
-        }
-        return this.compareValuesOnSort(value1, value2, multiSortMeta[index].order);
+      const value1 = ObjectUtils.resolveFieldData(data1, multiSortMeta[index].field);
+      const value2 = ObjectUtils.resolveFieldData(data2, multiSortMeta[index].field);
+      if (ObjectUtils.compare(value1, value2, this.filterLocale) === 0) {
+        return multiSortMeta.length - 1 > index ? this.multisortField(data1, data2, multiSortMeta, index + 1) : 0;
+      }
+      return this.compareValuesOnSort(value1, value2, multiSortMeta[index].order);
     }
 
     compareValuesOnSort(value1, value2, order) {
-        return ObjectUtils.sort(value1, value2, order, this.filterLocale, this.sortOrder);
+      return ObjectUtils.sort(value1, value2, order, this.filterLocale, this.sortOrder);
     }
 
     getSortMeta(field: string) {
-        if (this.multiSortMeta && this.multiSortMeta.length) {
-            for (let i = 0; i < this.multiSortMeta.length; i++) {
-                if (this.multiSortMeta[i].field === field) {
-                    return this.multiSortMeta[i];
-                }
-            }
+      if (this.multiSortMeta && this.multiSortMeta.length) {
+        for (let i = 0; i < this.multiSortMeta.length; i++) {
+          if (this.multiSortMeta[i].field === field) {
+            return this.multiSortMeta[i];
+          }
         }
+      }
 
-        return null;
+      return null;
     }
 
     isSorted(field: string) {
-        if (this.sortMode === 'multiple') {
-            let sorted = false;
-            if (this.multiSortMeta) {
-                for (let i = 0; i < this.multiSortMeta.length; i++) {
-                    if (this.multiSortMeta[i].field == field) {
-                        sorted = true;
-                        break;
-                    }
-                }
+      if (this.sortMode === 'multiple') {
+        let sorted = false;
+        if (this.multiSortMeta) {
+          for (let i = 0; i < this.multiSortMeta.length; i++) {
+            if (this.multiSortMeta[i].field == field) {
+              sorted = true;
+              break;
             }
-            return sorted;
+          }
         }
+        return sorted;
+      }
 
-        return this.sortField && this.sortField === field;
+      return this.sortField && this.sortField === field;
     }
 
     handleRowClick(event) {
-        let target = <HTMLElement>event.originalEvent.target;
-        let targetNode = target.nodeName;
-        let parentNode = target.parentElement && target.parentElement.nodeName;
-        if (targetNode == 'INPUT' || targetNode == 'BUTTON' || targetNode == 'A' || parentNode == 'INPUT' || parentNode == 'BUTTON' || parentNode == 'A' || DomHandler.hasClass(event.originalEvent.target, 'p-clickable')) {
+      const target = <HTMLElement>event.originalEvent.target;
+      const targetNode = target.nodeName;
+      const parentNode = target.parentElement && target.parentElement.nodeName;
+      if (targetNode == 'INPUT' || targetNode == 'BUTTON' || targetNode == 'A' || parentNode == 'INPUT' || parentNode == 'BUTTON' || parentNode == 'A' || DomHandler.hasClass(event.originalEvent.target, 'p-clickable')) {
+        return;
+      }
+
+      if (this.selectionMode) {
+        const rowData = event.rowData;
+        const rowIndex = event.rowIndex;
+
+        this.preventSelectionSetterPropagation = true;
+        if (this.isMultipleSelectionMode() && event.originalEvent.shiftKey && this.anchorRowIndex != null) {
+          DomHandler.clearSelection();
+          if (this.rangeRowIndex != null) {
+            this.clearSelectionRange(event.originalEvent);
+          }
+
+          this.rangeRowIndex = rowIndex;
+          this.selectRange(event.originalEvent, rowIndex);
+        }
+        else {
+          const selected = this.isSelected(rowData);
+
+          if (!selected && !this.isRowSelectable(rowData, rowIndex)) {
             return;
+          }
+
+          const metaSelection = this.rowTouched ? false : this.metaKeySelection;
+          const dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
+          this.anchorRowIndex = rowIndex;
+          this.rangeRowIndex = rowIndex;
+
+          if (metaSelection) {
+            const metaKey = event.originalEvent.metaKey || event.originalEvent.ctrlKey;
+
+            if (selected && metaKey) {
+              if (this.isSingleSelectionMode()) {
+                this._selection = null;
+                this.selectionKeys = {};
+                this.selectionChange.emit(null);
+              }
+              else {
+                const selectionIndex = this.findIndexInSelection(rowData);
+                this._selection = this.selection.filter((val, i) => i != selectionIndex);
+                this.selectionChange.emit(this.selection);
+                if (dataKeyValue) {
+                  delete this.selectionKeys[dataKeyValue];
+                }
+              }
+
+              this.onRowUnselect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row' });
+            }
+            else {
+              if (this.isSingleSelectionMode()) {
+                this._selection = rowData;
+                this.selectionChange.emit(rowData);
+                if (dataKeyValue) {
+                  this.selectionKeys = {};
+                  this.selectionKeys[dataKeyValue] = 1;
+                }
+              }
+              else if (this.isMultipleSelectionMode()) {
+                if (metaKey) {
+                  this._selection = this.selection || [];
+                }
+                else {
+                  this._selection = [];
+                  this.selectionKeys = {};
+                }
+
+                this._selection = [...this.selection, rowData];
+                this.selectionChange.emit(this.selection);
+                if (dataKeyValue) {
+                  this.selectionKeys[dataKeyValue] = 1;
+                }
+              }
+
+              this.onRowSelect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
+            }
+          }
+          else {
+            if (this.selectionMode === 'single') {
+              if (selected) {
+                this._selection = null;
+                this.selectionKeys = {};
+                this.selectionChange.emit(this.selection);
+                this.onRowUnselect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
+              }
+              else {
+                this._selection = rowData;
+                this.selectionChange.emit(this.selection);
+                this.onRowSelect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
+                if (dataKeyValue) {
+                  this.selectionKeys = {};
+                  this.selectionKeys[dataKeyValue] = 1;
+                }
+              }
+            }
+            else if (this.selectionMode === 'multiple') {
+              if (selected) {
+                const selectionIndex = this.findIndexInSelection(rowData);
+                this._selection = this.selection.filter((val, i) => i != selectionIndex);
+                this.selectionChange.emit(this.selection);
+                this.onRowUnselect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
+                if (dataKeyValue) {
+                  delete this.selectionKeys[dataKeyValue];
+                }
+              }
+              else {
+                this._selection = this.selection ? [...this.selection, rowData] : [rowData];
+                this.selectionChange.emit(this.selection);
+                this.onRowSelect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
+                if (dataKeyValue) {
+                  this.selectionKeys[dataKeyValue] = 1;
+                }
+              }
+            }
+          }
         }
 
-        if (this.selectionMode) {
-            let rowData = event.rowData;
-            let rowIndex = event.rowIndex;
+        this.tableService.onSelectionChange();
 
-            this.preventSelectionSetterPropagation = true;
-            if (this.isMultipleSelectionMode() && event.originalEvent.shiftKey && this.anchorRowIndex != null) {
-                DomHandler.clearSelection();
-                if (this.rangeRowIndex != null) {
-                    this.clearSelectionRange(event.originalEvent);
-                }
-
-                this.rangeRowIndex = rowIndex;
-                this.selectRange(event.originalEvent, rowIndex);
-            } else {
-                let selected = this.isSelected(rowData);
-
-                if (!selected && !this.isRowSelectable(rowData, rowIndex)) {
-                    return;
-                }
-
-                let metaSelection = this.rowTouched ? false : this.metaKeySelection;
-                let dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
-                this.anchorRowIndex = rowIndex;
-                this.rangeRowIndex = rowIndex;
-
-                if (metaSelection) {
-                    let metaKey = event.originalEvent.metaKey || event.originalEvent.ctrlKey;
-
-                    if (selected && metaKey) {
-                        if (this.isSingleSelectionMode()) {
-                            this._selection = null;
-                            this.selectionKeys = {};
-                            this.selectionChange.emit(null);
-                        } else {
-                            let selectionIndex = this.findIndexInSelection(rowData);
-                            this._selection = this.selection.filter((val, i) => i != selectionIndex);
-                            this.selectionChange.emit(this.selection);
-                            if (dataKeyValue) {
-                                delete this.selectionKeys[dataKeyValue];
-                            }
-                        }
-
-                        this.onRowUnselect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row' });
-                    } else {
-                        if (this.isSingleSelectionMode()) {
-                            this._selection = rowData;
-                            this.selectionChange.emit(rowData);
-                            if (dataKeyValue) {
-                                this.selectionKeys = {};
-                                this.selectionKeys[dataKeyValue] = 1;
-                            }
-                        } else if (this.isMultipleSelectionMode()) {
-                            if (metaKey) {
-                                this._selection = this.selection || [];
-                            } else {
-                                this._selection = [];
-                                this.selectionKeys = {};
-                            }
-
-                            this._selection = [...this.selection, rowData];
-                            this.selectionChange.emit(this.selection);
-                            if (dataKeyValue) {
-                                this.selectionKeys[dataKeyValue] = 1;
-                            }
-                        }
-
-                        this.onRowSelect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
-                    }
-                } else {
-                    if (this.selectionMode === 'single') {
-                        if (selected) {
-                            this._selection = null;
-                            this.selectionKeys = {};
-                            this.selectionChange.emit(this.selection);
-                            this.onRowUnselect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
-                        } else {
-                            this._selection = rowData;
-                            this.selectionChange.emit(this.selection);
-                            this.onRowSelect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
-                            if (dataKeyValue) {
-                                this.selectionKeys = {};
-                                this.selectionKeys[dataKeyValue] = 1;
-                            }
-                        }
-                    } else if (this.selectionMode === 'multiple') {
-                        if (selected) {
-                            let selectionIndex = this.findIndexInSelection(rowData);
-                            this._selection = this.selection.filter((val, i) => i != selectionIndex);
-                            this.selectionChange.emit(this.selection);
-                            this.onRowUnselect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
-                            if (dataKeyValue) {
-                                delete this.selectionKeys[dataKeyValue];
-                            }
-                        } else {
-                            this._selection = this.selection ? [...this.selection, rowData] : [rowData];
-                            this.selectionChange.emit(this.selection);
-                            this.onRowSelect.emit({ originalEvent: event.originalEvent, data: rowData, type: 'row', index: rowIndex });
-                            if (dataKeyValue) {
-                                this.selectionKeys[dataKeyValue] = 1;
-                            }
-                        }
-                    }
-                }
-            }
-
-            this.tableService.onSelectionChange();
-
-            if (this.isStateful()) {
-                this.saveState();
-            }
+        if (this.isStateful()) {
+          this.saveState();
         }
+      }
 
-        this.rowTouched = false;
+      this.rowTouched = false;
     }
 
     handleRowTouchEnd(event) {
-        this.rowTouched = true;
+      this.rowTouched = true;
     }
 
     handleRowRightClick(event) {
-        if (this.contextMenu) {
-            const rowData = event.rowData;
-            const rowIndex = event.rowIndex;
+      if (this.contextMenu) {
+        const rowData = event.rowData;
+        const rowIndex = event.rowIndex;
 
-            if (this.contextMenuSelectionMode === 'separate') {
-                this.contextMenuSelection = rowData;
-                this.contextMenuSelectionChange.emit(rowData);
-                this.onContextMenuSelect.emit({ originalEvent: event.originalEvent, data: rowData, index: event.rowIndex });
-                this.contextMenu.show(event.originalEvent);
-                this.tableService.onContextMenu(rowData);
-            } else if (this.contextMenuSelectionMode === 'joint') {
-                this.preventSelectionSetterPropagation = true;
-                let selected = this.isSelected(rowData);
-                let dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
-
-                if (!selected) {
-                    if (!this.isRowSelectable(rowData, rowIndex)) {
-                        return;
-                    }
-
-                    if (this.isSingleSelectionMode()) {
-                        this.selection = rowData;
-                        this.selectionChange.emit(rowData);
-
-                        if (dataKeyValue) {
-                            this.selectionKeys = {};
-                            this.selectionKeys[dataKeyValue] = 1;
-                        }
-                    } else if (this.isMultipleSelectionMode()) {
-                        this._selection = this.selection ? [...this.selection, rowData] : [rowData];
-                        this.selectionChange.emit(this.selection);
-
-                        if (dataKeyValue) {
-                            this.selectionKeys[dataKeyValue] = 1;
-                        }
-                    }
-                }
-
-                this.tableService.onSelectionChange();
-                this.contextMenu.show(event.originalEvent);
-                this.onContextMenuSelect.emit({ originalEvent: event, data: rowData, index: event.rowIndex });
-            }
+        if (this.contextMenuSelectionMode === 'separate') {
+          this.contextMenuSelection = rowData;
+          this.contextMenuSelectionChange.emit(rowData);
+          this.onContextMenuSelect.emit({ originalEvent: event.originalEvent, data: rowData, index: event.rowIndex });
+          this.contextMenu.show(event.originalEvent);
+          this.tableService.onContextMenu(rowData);
         }
+        else if (this.contextMenuSelectionMode === 'joint') {
+          this.preventSelectionSetterPropagation = true;
+          const selected = this.isSelected(rowData);
+          const dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
+
+          if (!selected) {
+            if (!this.isRowSelectable(rowData, rowIndex)) {
+              return;
+            }
+
+            if (this.isSingleSelectionMode()) {
+              this.selection = rowData;
+              this.selectionChange.emit(rowData);
+
+              if (dataKeyValue) {
+                this.selectionKeys = {};
+                this.selectionKeys[dataKeyValue] = 1;
+              }
+            }
+            else if (this.isMultipleSelectionMode()) {
+              this._selection = this.selection ? [...this.selection, rowData] : [rowData];
+              this.selectionChange.emit(this.selection);
+
+              if (dataKeyValue) {
+                this.selectionKeys[dataKeyValue] = 1;
+              }
+            }
+          }
+
+          this.tableService.onSelectionChange();
+          this.contextMenu.show(event.originalEvent);
+          this.onContextMenuSelect.emit({ originalEvent: event, data: rowData, index: event.rowIndex });
+        }
+      }
     }
 
     selectRange(event: MouseEvent, rowIndex: number) {
-        let rangeStart, rangeEnd;
+      let rangeStart, rangeEnd;
 
-        if (this.anchorRowIndex > rowIndex) {
-            rangeStart = rowIndex;
-            rangeEnd = this.anchorRowIndex;
-        } else if (this.anchorRowIndex < rowIndex) {
-            rangeStart = this.anchorRowIndex;
-            rangeEnd = rowIndex;
-        } else {
-            rangeStart = rowIndex;
-            rangeEnd = rowIndex;
+      if (this.anchorRowIndex > rowIndex) {
+        rangeStart = rowIndex;
+        rangeEnd = this.anchorRowIndex;
+      }
+      else if (this.anchorRowIndex < rowIndex) {
+        rangeStart = this.anchorRowIndex;
+        rangeEnd = rowIndex;
+      }
+      else {
+        rangeStart = rowIndex;
+        rangeEnd = rowIndex;
+      }
+
+      if (this.lazy && this.paginator) {
+        rangeStart -= this.first;
+        rangeEnd -= this.first;
+      }
+
+      const rangeRowsData = [];
+      for (let i = rangeStart; i <= rangeEnd; i++) {
+        const rangeRowData = this.filteredValue ? this.filteredValue[i] : this.value[i];
+        if (!this.isSelected(rangeRowData)) {
+          if (!this.isRowSelectable(rangeRowData, rowIndex)) {
+            continue;
+          }
+
+          rangeRowsData.push(rangeRowData);
+          this._selection = [...this.selection, rangeRowData];
+          const dataKeyValue: string = this.dataKey ? String(ObjectUtils.resolveFieldData(rangeRowData, this.dataKey)) : null;
+          if (dataKeyValue) {
+            this.selectionKeys[dataKeyValue] = 1;
+          }
         }
-
-        if (this.lazy && this.paginator) {
-            rangeStart -= this.first;
-            rangeEnd -= this.first;
-        }
-
-        let rangeRowsData = [];
-        for (let i = rangeStart; i <= rangeEnd; i++) {
-            let rangeRowData = this.filteredValue ? this.filteredValue[i] : this.value[i];
-            if (!this.isSelected(rangeRowData)) {
-                if (!this.isRowSelectable(rangeRowData, rowIndex)) {
-                    continue;
-                }
-
-                rangeRowsData.push(rangeRowData);
-                this._selection = [...this.selection, rangeRowData];
-                let dataKeyValue: string = this.dataKey ? String(ObjectUtils.resolveFieldData(rangeRowData, this.dataKey)) : null;
-                if (dataKeyValue) {
-                    this.selectionKeys[dataKeyValue] = 1;
-                }
-            }
-        }
-        this.selectionChange.emit(this.selection);
-        this.onRowSelect.emit({ originalEvent: event, data: rangeRowsData, type: 'row' });
+      }
+      this.selectionChange.emit(this.selection);
+      this.onRowSelect.emit({ originalEvent: event, data: rangeRowsData, type: 'row' });
     }
 
     clearSelectionRange(event: MouseEvent) {
-        let rangeStart, rangeEnd;
+      let rangeStart, rangeEnd;
 
-        if (this.rangeRowIndex > this.anchorRowIndex) {
-            rangeStart = this.anchorRowIndex;
-            rangeEnd = this.rangeRowIndex;
-        } else if (this.rangeRowIndex < this.anchorRowIndex) {
-            rangeStart = this.rangeRowIndex;
-            rangeEnd = this.anchorRowIndex;
-        } else {
-            rangeStart = this.rangeRowIndex;
-            rangeEnd = this.rangeRowIndex;
-        }
+      if (this.rangeRowIndex > this.anchorRowIndex) {
+        rangeStart = this.anchorRowIndex;
+        rangeEnd = this.rangeRowIndex;
+      }
+      else if (this.rangeRowIndex < this.anchorRowIndex) {
+        rangeStart = this.rangeRowIndex;
+        rangeEnd = this.anchorRowIndex;
+      }
+      else {
+        rangeStart = this.rangeRowIndex;
+        rangeEnd = this.rangeRowIndex;
+      }
 
-        for (let i = rangeStart; i <= rangeEnd; i++) {
-            let rangeRowData = this.value[i];
-            let selectionIndex = this.findIndexInSelection(rangeRowData);
-            this._selection = this.selection.filter((val, i) => i != selectionIndex);
-            let dataKeyValue: string = this.dataKey ? String(ObjectUtils.resolveFieldData(rangeRowData, this.dataKey)) : null;
-            if (dataKeyValue) {
-                delete this.selectionKeys[dataKeyValue];
-            }
-            this.onRowUnselect.emit({ originalEvent: event, data: rangeRowData, type: 'row' });
+      for (let i = rangeStart; i <= rangeEnd; i++) {
+        const rangeRowData = this.value[i];
+        const selectionIndex = this.findIndexInSelection(rangeRowData);
+        this._selection = this.selection.filter((val, i) => i != selectionIndex);
+        const dataKeyValue: string = this.dataKey ? String(ObjectUtils.resolveFieldData(rangeRowData, this.dataKey)) : null;
+        if (dataKeyValue) {
+          delete this.selectionKeys[dataKeyValue];
         }
+        this.onRowUnselect.emit({ originalEvent: event, data: rangeRowData, type: 'row' });
+      }
     }
 
     isSelected(rowData) {
-        if (rowData && this.selection) {
-            if (this.dataKey) {
-                return this.selectionKeys[ObjectUtils.resolveFieldData(rowData, this.dataKey)] !== undefined;
-            } else {
-                if (this.selection instanceof Array) return this.findIndexInSelection(rowData) > -1;
-                else return this.equals(rowData, this.selection);
-            }
+      if (rowData && this.selection) {
+        if (this.dataKey) {
+          return this.selectionKeys[ObjectUtils.resolveFieldData(rowData, this.dataKey)] !== undefined;
         }
+        else {
+          if (this.selection instanceof Array) return this.findIndexInSelection(rowData) > -1;
+          else return this.equals(rowData, this.selection);
+        }
+      }
 
-        return false;
+      return false;
     }
 
     findIndexInSelection(rowData: any) {
-        let index: number = -1;
-        if (this.selection && this.selection.length) {
-            for (let i = 0; i < this.selection.length; i++) {
-                if (this.equals(rowData, this.selection[i])) {
-                    index = i;
-                    break;
-                }
-            }
+      let index = -1;
+      if (this.selection && this.selection.length) {
+        for (let i = 0; i < this.selection.length; i++) {
+          if (this.equals(rowData, this.selection[i])) {
+            index = i;
+            break;
+          }
         }
+      }
 
-        return index;
+      return index;
     }
 
     isRowSelectable(data, index) {
-        if (this.rowSelectable && !this.rowSelectable({ data, index })) {
-            return false;
-        }
+      if (this.rowSelectable && !this.rowSelectable({ data, index })) {
+        return false;
+      }
 
-        return true;
+      return true;
     }
 
     toggleRowWithRadio(event: any, rowData: any) {
-        this.preventSelectionSetterPropagation = true;
+      this.preventSelectionSetterPropagation = true;
 
-        if (this.selection != rowData) {
-            if (!this.isRowSelectable(rowData, event.rowIndex)) {
-                return;
-            }
-
-            this._selection = rowData;
-            this.selectionChange.emit(this.selection);
-            this.onRowSelect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'radiobutton' });
-
-            if (this.dataKey) {
-                this.selectionKeys = {};
-                this.selectionKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] = 1;
-            }
-        } else {
-            this._selection = null;
-            this.selectionChange.emit(this.selection);
-            this.onRowUnselect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'radiobutton' });
+      if (this.selection != rowData) {
+        if (!this.isRowSelectable(rowData, event.rowIndex)) {
+          return;
         }
 
-        this.tableService.onSelectionChange();
+        this._selection = rowData;
+        this.selectionChange.emit(this.selection);
+        this.onRowSelect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'radiobutton' });
 
-        if (this.isStateful()) {
-            this.saveState();
+        if (this.dataKey) {
+          this.selectionKeys = {};
+          this.selectionKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] = 1;
         }
+      }
+      else {
+        this._selection = null;
+        this.selectionChange.emit(this.selection);
+        this.onRowUnselect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'radiobutton' });
+      }
+
+      this.tableService.onSelectionChange();
+
+      if (this.isStateful()) {
+        this.saveState();
+      }
     }
 
     toggleRowWithCheckbox(event, rowData: any) {
-        this.selection = this.selection || [];
-        let selected = this.isSelected(rowData);
-        let dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
-        this.preventSelectionSetterPropagation = true;
+      this.selection = this.selection || [];
+      const selected = this.isSelected(rowData);
+      const dataKeyValue = this.dataKey ? String(ObjectUtils.resolveFieldData(rowData, this.dataKey)) : null;
+      this.preventSelectionSetterPropagation = true;
 
-        if (selected) {
-            let selectionIndex = this.findIndexInSelection(rowData);
-            this._selection = this.selection.filter((val, i) => i != selectionIndex);
-            this.selectionChange.emit(this.selection);
-            this.onRowUnselect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'checkbox' });
-            if (dataKeyValue) {
-                delete this.selectionKeys[dataKeyValue];
-            }
-        } else {
-            if (!this.isRowSelectable(rowData, event.rowIndex)) {
-                return;
-            }
-
-            this._selection = this.selection ? [...this.selection, rowData] : [rowData];
-            this.selectionChange.emit(this.selection);
-            this.onRowSelect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'checkbox' });
-            if (dataKeyValue) {
-                this.selectionKeys[dataKeyValue] = 1;
-            }
+      if (selected) {
+        const selectionIndex = this.findIndexInSelection(rowData);
+        this._selection = this.selection.filter((val, i) => i != selectionIndex);
+        this.selectionChange.emit(this.selection);
+        this.onRowUnselect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'checkbox' });
+        if (dataKeyValue) {
+          delete this.selectionKeys[dataKeyValue];
+        }
+      }
+      else {
+        if (!this.isRowSelectable(rowData, event.rowIndex)) {
+          return;
         }
 
-        this.tableService.onSelectionChange();
-
-        if (this.isStateful()) {
-            this.saveState();
+        this._selection = this.selection ? [...this.selection, rowData] : [rowData];
+        this.selectionChange.emit(this.selection);
+        this.onRowSelect.emit({ originalEvent: event.originalEvent, index: event.rowIndex, data: rowData, type: 'checkbox' });
+        if (dataKeyValue) {
+          this.selectionKeys[dataKeyValue] = 1;
         }
+      }
+
+      this.tableService.onSelectionChange();
+
+      if (this.isStateful()) {
+        this.saveState();
+      }
     }
 
     toggleRowsWithCheckbox(event: Event, check: boolean) {
-        if (this._selectAll !== null) {
-            this.selectAllChange.emit({ originalEvent: event, checked: check });
-        } else {
-            const data = this.selectionPageOnly ? this.dataToRender(this.processedData) : this.processedData;
-            let selection = this.selectionPageOnly && this._selection ? this._selection.filter((s) => !data.some((d) => this.equals(s, d))) : [];
+      if (this._selectAll !== null) {
+        this.selectAllChange.emit({ originalEvent: event, checked: check });
+      }
+      else {
+        const data = this.selectionPageOnly ? this.dataToRender(this.processedData) : this.processedData;
+        let selection = this.selectionPageOnly && this._selection ? this._selection.filter((s) => !data.some((d) => this.equals(s, d))) : [];
 
-            if (check) {
-                selection = this.frozenValue ? [...selection, ...this.frozenValue, ...data] : [...selection, ...data];
-                selection = this.rowSelectable ? selection.filter((data, index) => this.rowSelectable({ data, index })) : selection;
-            }
-
-            this._selection = selection;
-            this.preventSelectionSetterPropagation = true;
-            this.updateSelectionKeys();
-            this.selectionChange.emit(this._selection);
-            this.tableService.onSelectionChange();
-            this.onHeaderCheckboxToggle.emit({ originalEvent: event, checked: check });
-
-            if (this.isStateful()) {
-                this.saveState();
-            }
+        if (check) {
+          selection = this.frozenValue ? [...selection, ...this.frozenValue, ...data] : [...selection, ...data];
+          selection = this.rowSelectable ? selection.filter((data, index) => this.rowSelectable({ data, index })) : selection;
         }
+
+        this._selection = selection;
+        this.preventSelectionSetterPropagation = true;
+        this.updateSelectionKeys();
+        this.selectionChange.emit(this._selection);
+        this.tableService.onSelectionChange();
+        this.onHeaderCheckboxToggle.emit({ originalEvent: event, checked: check });
+
+        if (this.isStateful()) {
+          this.saveState();
+        }
+      }
     }
 
     equals(data1, data2) {
-        return this.compareSelectionBy === 'equals' ? data1 === data2 : ObjectUtils.equals(data1, data2, this.dataKey);
+      return this.compareSelectionBy === 'equals' ? data1 === data2 : ObjectUtils.equals(data1, data2, this.dataKey);
     }
 
     /* Legacy Filtering for custom elements */
     filter(value: any, field: string, matchMode: string) {
-        if (this.filterTimeout) {
-            clearTimeout(this.filterTimeout);
-        }
-        if (!this.isFilterBlank(value)) {
-            this.filters[field] = { value: value, matchMode: matchMode };
-        } else if (this.filters[field]) {
-            delete this.filters[field];
-        }
+      if (this.filterTimeout) {
+        clearTimeout(this.filterTimeout);
+      }
+      if (!this.isFilterBlank(value)) {
+        this.filters[field] = { value: value, matchMode: matchMode };
+      }
+      else if (this.filters[field]) {
+        delete this.filters[field];
+      }
 
-        this.filterTimeout = setTimeout(() => {
-            this._filter();
-            this.filterTimeout = null;
-        }, this.filterDelay);
+      this.filterTimeout = setTimeout(() => {
+        this._filter();
+        this.filterTimeout = null;
+      }, this.filterDelay);
 
-        this.anchorRowIndex = null;
+      this.anchorRowIndex = null;
     }
 
     filterGlobal(value, matchMode) {
-        this.filter(value, 'global', matchMode);
+      this.filter(value, 'global', matchMode);
     }
 
     isFilterBlank(filter: any): boolean {
-        if (filter !== null && filter !== undefined) {
-            if ((typeof filter === 'string' && filter.trim().length == 0) || (filter instanceof Array && filter.length == 0)) return true;
-            else return false;
-        }
-        return true;
+      if (filter !== null && filter !== undefined) {
+        if ((typeof filter === 'string' && filter.trim().length == 0) || (filter instanceof Array && filter.length == 0)) return true;
+        else return false;
+      }
+      return true;
     }
 
     _filter() {
-        if (!this.restoringFilter) {
-            this.first = 0;
-            this.firstChange.emit(this.first);
+      if (!this.restoringFilter) {
+        this.first = 0;
+        this.firstChange.emit(this.first);
+      }
+
+      if (this.lazy) {
+        this.onLazyLoad.emit(this.createLazyLoadMetadata());
+      }
+      else {
+        if (!this.value) {
+          return;
         }
 
-        if (this.lazy) {
-            this.onLazyLoad.emit(this.createLazyLoadMetadata());
-        } else {
-            if (!this.value) {
-                return;
+        if (!this.hasFilter()) {
+          this.filteredValue = null;
+          if (this.paginator) {
+            this.totalRecords = this.value ? this.value.length : 0;
+          }
+        }
+        else {
+          let globalFilterFieldsArray;
+          if (this.filters['global']) {
+            if (!this.columns && !this.globalFilterFields) throw new Error('Global filtering requires dynamic columns or globalFilterFields to be defined.');
+            else globalFilterFieldsArray = this.globalFilterFields || this.columns;
+          }
+
+          this.filteredValue = [];
+
+          for (let i = 0; i < this.value.length; i++) {
+            let localMatch = true;
+            let globalMatch = false;
+            let localFiltered = false;
+
+            for (const prop in this.filters) {
+              if (this.filters.hasOwnProperty(prop) && prop !== 'global') {
+                localFiltered = true;
+                const filterField = prop;
+                const filterMeta = this.filters[filterField];
+
+                if (Array.isArray(filterMeta)) {
+                  for (const meta of filterMeta) {
+                    localMatch = this.executeLocalFilter(filterField, this.value[i], meta);
+
+                    if ((meta.operator === FilterOperator.OR && localMatch) || (meta.operator === FilterOperator.AND && !localMatch)) {
+                      break;
+                    }
+                  }
+                }
+                else {
+                  localMatch = this.executeLocalFilter(filterField, this.value[i], filterMeta);
+                }
+
+                if (!localMatch) {
+                  break;
+                }
+              }
             }
 
-            if (!this.hasFilter()) {
-                this.filteredValue = null;
-                if (this.paginator) {
-                    this.totalRecords = this.value ? this.value.length : 0;
+            if (this.filters['global'] && !globalMatch && globalFilterFieldsArray) {
+              for (let j = 0; j < globalFilterFieldsArray.length; j++) {
+
+                const globalFilterField: string = globalFilterFieldsArray[j].field || globalFilterFieldsArray[j];
+                const regex = /^_filterable_/;
+                let columnKey = globalFilterField.replace(regex, '');
+                let column: SmzTableContextColumn;
+                let filterFieldValuePath;
+
+                if (columnKey.includes(':')) {
+                  const [field, fieldValuePath] = columnKey.split(':');
+                  filterFieldValuePath = fieldValuePath;
+                  column = this.findColumnByKey(field);
+                  columnKey = field;
                 }
-            } else {
-                let globalFilterFieldsArray;
-                if (this.filters['global']) {
-                    if (!this.columns && !this.globalFilterFields) throw new Error('Global filtering requires dynamic columns or globalFilterFields to be defined.');
-                    else globalFilterFieldsArray = this.globalFilterFields || this.columns;
-                }
-
-                this.filteredValue = [];
-
-                for (let i = 0; i < this.value.length; i++) {
-                    let localMatch = true;
-                    let globalMatch = false;
-                    let localFiltered = false;
-
-                    for (let prop in this.filters) {
-                        if (this.filters.hasOwnProperty(prop) && prop !== 'global') {
-                            localFiltered = true;
-                            let filterField = prop;
-                            let filterMeta = this.filters[filterField];
-
-                            if (Array.isArray(filterMeta)) {
-                                for (let meta of filterMeta) {
-                                    localMatch = this.executeLocalFilter(filterField, this.value[i], meta);
-
-                                    if ((meta.operator === FilterOperator.OR && localMatch) || (meta.operator === FilterOperator.AND && !localMatch)) {
-                                        break;
-                                    }
-                                }
-                            } else {
-                                localMatch = this.executeLocalFilter(filterField, this.value[i], filterMeta);
-                            }
-
-                            if (!localMatch) {
-                                break;
-                            }
-                        }
-                    }
-
-                    if (this.filters['global'] && !globalMatch && globalFilterFieldsArray) {
-                        for (let j = 0; j < globalFilterFieldsArray.length; j++) {
-
-                            const globalFilterField: string = globalFilterFieldsArray[j].field || globalFilterFieldsArray[j];
-                            const regex = /^_filterable_/;
-                            let columnKey = globalFilterField.replace(regex, "");
-                            let column: SmzTableContextColumn;
-                            let filterFieldValuePath;
-
-                            if (columnKey.includes(':')) {
-                                const [field, fieldValuePath] = columnKey.split(':');
-                                filterFieldValuePath = fieldValuePath;
-                                column = this.findColumnByKey(field);
-                                columnKey = field;
-                            } else {
-                                column = this.findColumnByKey(columnKey);
-                            }
-
-                            if (!column) {
-                                continue;
-                            }
-
-                            const filterGlobal = <FilterMetadata>this.filters['global'];
-                            const matchMode = filterGlobal.matchMode;
-                            const value = this.value[i];
-
-                            let resolveFieldData;
-
-                            if (value[`_dom_${columnKey}`]) {
-                                resolveFieldData = value[`_dom_${columnKey}`];
-                            } else {
-                                resolveFieldData = ObjectUtils.resolveFieldData(value, filterFieldValuePath);
-                            }
-
-                            let cellSearchData = resolveFieldData;
-
-                            if (column.globalFilterDataType === 'array' && isArray(resolveFieldData)) {
-                                const dataPath = column.globalFilterArrayDataPath ?? 'name';
-                                cellSearchData = (resolveFieldData as any[]).map(x => ObjectUtils.resolveFieldData(x, dataPath)).join(' ');
-                            }
-
-                            const globalFilterValue = filterGlobal.value;
-
-                            globalMatch = this.filterService.filters[matchMode](
-                                cellSearchData,
-                                globalFilterValue,
-                                this.filterLocale
-                            );
-
-                            if (globalMatch) {
-                                break;
-                            }
-                        }
-                    }
-
-                    let matches: boolean;
-                    if (this.filters['global']) {
-                        matches = localFiltered ? localFiltered && localMatch && globalMatch : globalMatch;
-                    } else {
-                        matches = localFiltered && localMatch;
-                    }
-
-                    if (matches) {
-                        this.filteredValue.push(this.value[i]);
-                    }
+                else {
+                  column = this.findColumnByKey(columnKey);
                 }
 
-                if (this.filteredValue.length === this.value.length) {
-                    this.filteredValue = null;
+                if (!column) {
+                  continue;
                 }
 
-                if (this.paginator) {
-                    this.totalRecords = this.filteredValue ? this.filteredValue.length : this.value ? this.value.length : 0;
+                const filterGlobal = <FilterMetadata>this.filters['global'];
+                const matchMode = filterGlobal.matchMode;
+                const value = this.value[i];
+
+                let resolveFieldData;
+
+                if (value[`_dom_${columnKey}`]) {
+                  resolveFieldData = value[`_dom_${columnKey}`];
                 }
+                else {
+                  resolveFieldData = ObjectUtils.resolveFieldData(value, filterFieldValuePath);
+                }
+
+                let cellSearchData = resolveFieldData;
+
+                if (column.globalFilterDataType === 'array' && isArray(resolveFieldData)) {
+                  const dataPath = column.globalFilterArrayDataPath ?? 'name';
+                  cellSearchData = (resolveFieldData as any[]).map(x => ObjectUtils.resolveFieldData(x, dataPath)).join(' ');
+                }
+
+                const globalFilterValue = filterGlobal.value;
+
+                globalMatch = this.filterService.filters[matchMode](
+                  cellSearchData,
+                  globalFilterValue,
+                  this.filterLocale
+                );
+
+                if (globalMatch) {
+                  break;
+                }
+              }
             }
+
+            let matches: boolean;
+            if (this.filters['global']) {
+              matches = localFiltered ? localFiltered && localMatch && globalMatch : globalMatch;
+            }
+            else {
+              matches = localFiltered && localMatch;
+            }
+
+            if (matches) {
+              this.filteredValue.push(this.value[i]);
+            }
+          }
+
+          if (this.filteredValue.length === this.value.length) {
+            this.filteredValue = null;
+          }
+
+          if (this.paginator) {
+            this.totalRecords = this.filteredValue ? this.filteredValue.length : this.value ? this.value.length : 0;
+          }
         }
+      }
 
-        this.onFilter.emit({
-            filters: this.filters,
-            filteredValue: this.filteredValue || this.value
-        });
+      this.onFilter.emit({
+        filters: this.filters,
+        filteredValue: this.filteredValue || this.value
+      });
 
-        this.tableService.onValueChange(this.value);
+      this.tableService.onValueChange(this.value);
 
-        if (this.isStateful() && !this.restoringFilter) {
-            this.saveState();
-        }
+      if (this.isStateful() && !this.restoringFilter) {
+        this.saveState();
+      }
 
-        if (this.restoringFilter) {
-            this.restoringFilter = false;
-        }
+      if (this.restoringFilter) {
+        this.restoringFilter = false;
+      }
 
-        this.cd.markForCheck();
+      this.cd.markForCheck();
 
-        if (this.scrollable) {
-            this.resetScrollTop();
-        }
+      if (this.scrollable) {
+        this.resetScrollTop();
+      }
     }
 
     executeLocalFilter(field: string, rowData: any, filterMeta: FilterMetadata): boolean {
-        let filterValue = filterMeta.value;
-        let filterMatchMode = filterMeta.matchMode || FilterMatchMode.STARTS_WITH;
-        let dataFieldValue = ObjectUtils.resolveFieldData(rowData, field);
-        let filterConstraint = this.filterService.filters[filterMatchMode];
+      const filterValue = filterMeta.value;
+      const filterMatchMode = filterMeta.matchMode || FilterMatchMode.STARTS_WITH;
+      const dataFieldValue = ObjectUtils.resolveFieldData(rowData, field);
+      const filterConstraint = this.filterService.filters[filterMatchMode];
 
-        if (filterConstraint) {
-            return filterConstraint(dataFieldValue, filterValue, this.filterLocale);
-        }
+      if (filterConstraint) {
+        return filterConstraint(dataFieldValue, filterValue, this.filterLocale);
+      }
 
-        console.log('not found', filterMatchMode);
+      console.log('not found', filterMatchMode);
 
-        return true;
+      return true;
     }
 
     hasFilter() {
-        let empty = true;
-        for (let prop in this.filters) {
-            if (this.filters.hasOwnProperty(prop)) {
-                empty = false;
-                break;
-            }
+      let empty = true;
+      for (const prop in this.filters) {
+        if (this.filters.hasOwnProperty(prop)) {
+          empty = false;
+          break;
         }
+      }
 
-        return !empty;
+      return !empty;
     }
 
     createLazyLoadMetadata(): any {
-        return {
-            first: this.first,
-            rows: this.rows,
-            sortField: this.sortField,
-            sortOrder: this.sortOrder,
-            filters: this.filters,
-            globalFilter: this.filters && this.filters['global'] ? (<FilterMetadata>this.filters['global']).value : null,
-            multiSortMeta: this.multiSortMeta,
-            forceUpdate: () => this.cd.detectChanges()
-        };
+      return {
+        first: this.first,
+        rows: this.rows,
+        sortField: this.sortField,
+        sortOrder: this.sortOrder,
+        filters: this.filters,
+        globalFilter: this.filters && this.filters['global'] ? (<FilterMetadata>this.filters['global']).value : null,
+        multiSortMeta: this.multiSortMeta,
+        forceUpdate: () => this.cd.detectChanges()
+      };
     }
 
     public clear() {
-        this._sortField = null;
-        this._sortOrder = this.defaultSortOrder;
-        this._multiSortMeta = null;
-        this.tableService.onSort(null);
+      this._sortField = null;
+      this._sortOrder = this.defaultSortOrder;
+      this._multiSortMeta = null;
+      this.tableService.onSort(null);
 
-        if (this.filters['global']) {
-            (<FilterMetadata>this.filters['global']).value = null;
-        }
+      if (this.filters['global']) {
+        (<FilterMetadata>this.filters['global']).value = null;
+      }
 
-        this.filteredValue = null;
-        this.tableService.onResetChange();
+      this.filteredValue = null;
+      this.tableService.onResetChange();
 
-        this.first = 0;
-        this.firstChange.emit(this.first);
+      this.first = 0;
+      this.firstChange.emit(this.first);
 
-        if (this.lazy) {
-            this.onLazyLoad.emit(this.createLazyLoadMetadata());
-        } else {
-            this.totalRecords = this._value ? this._value.length : 0;
-        }
+      if (this.lazy) {
+        this.onLazyLoad.emit(this.createLazyLoadMetadata());
+      }
+      else {
+        this.totalRecords = this._value ? this._value.length : 0;
+      }
     }
 
     public reset() {
-        this.clear();
+      this.clear();
     }
 
     getExportHeader(column) {
-        return column[this.exportHeader] || column.header || column.field;
+      return column[this.exportHeader] || column.header || column.field;
     }
 
     public exportCSV(options?: any) {
-        let data;
-        let csv = '';
-        let columns = this.columns;
+      let data;
+      let csv = '';
+      const columns = this.columns;
 
-        if (options && options.selectionOnly) {
-            data = this.selection || [];
-        } else {
-            data = this.filteredValue || this.value;
+      if (options && options.selectionOnly) {
+        data = this.selection || [];
+      }
+      else {
+        data = this.filteredValue || this.value;
 
-            if (this.frozenValue) {
-                data = data ? [...this.frozenValue, ...data] : this.frozenValue;
-            }
+        if (this.frozenValue) {
+          data = data ? [...this.frozenValue, ...data] : this.frozenValue;
         }
+      }
 
-        //headers
+      // headers
+      for (let i = 0; i < columns.length; i++) {
+        const column = columns[i];
+        if (column.exportable !== false && column.field) {
+          csv += '"' + this.getExportHeader(column) + '"';
+
+          if (i < columns.length - 1) {
+            csv += this.csvSeparator;
+          }
+        }
+      }
+
+      // body
+      data.forEach((record, i) => {
+        csv += '\n';
         for (let i = 0; i < columns.length; i++) {
-            let column = columns[i];
-            if (column.exportable !== false && column.field) {
-                csv += '"' + this.getExportHeader(column) + '"';
+          const column = columns[i];
+          if (column.exportable !== false && column.field) {
+            let cellData = ObjectUtils.resolveFieldData(record, column.field);
 
-                if (i < columns.length - 1) {
-                    csv += this.csvSeparator;
-                }
+            if (cellData != null) {
+              if (this.exportFunction) {
+                cellData = this.exportFunction({
+                  data: cellData,
+                  field: column.field
+                });
+              }
+              else cellData = String(cellData).replace(/"/g, '""');
             }
-        }
+            else cellData = '';
 
-        //body
-        data.forEach((record, i) => {
-            csv += '\n';
-            for (let i = 0; i < columns.length; i++) {
-                let column = columns[i];
-                if (column.exportable !== false && column.field) {
-                    let cellData = ObjectUtils.resolveFieldData(record, column.field);
+            csv += '"' + cellData + '"';
 
-                    if (cellData != null) {
-                        if (this.exportFunction) {
-                            cellData = this.exportFunction({
-                                data: cellData,
-                                field: column.field
-                            });
-                        } else cellData = String(cellData).replace(/"/g, '""');
-                    } else cellData = '';
-
-                    csv += '"' + cellData + '"';
-
-                    if (i < columns.length - 1) {
-                        csv += this.csvSeparator;
-                    }
-                }
+            if (i < columns.length - 1) {
+              csv += this.csvSeparator;
             }
-        });
-
-        let blob = new Blob([csv], {
-            type: 'text/csv;charset=utf-8;'
-        });
-
-        let link = document.createElement('a');
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        if (link.download !== undefined) {
-            link.setAttribute('href', URL.createObjectURL(blob));
-            link.setAttribute('download', this.exportFilename + '.csv');
-            link.click();
-        } else {
-            csv = 'data:text/csv;charset=utf-8,' + csv;
-            window.open(encodeURI(csv));
+          }
         }
-        document.body.removeChild(link);
+      });
+
+      const blob = new Blob([csv], {
+        type: 'text/csv;charset=utf-8;'
+      });
+
+      const link = document.createElement('a');
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      if (link.download !== undefined) {
+        link.setAttribute('href', URL.createObjectURL(blob));
+        link.setAttribute('download', this.exportFilename + '.csv');
+        link.click();
+      }
+      else {
+        csv = 'data:text/csv;charset=utf-8,' + csv;
+        window.open(encodeURI(csv));
+      }
+      document.body.removeChild(link);
     }
 
     onLazyItemLoad(event) {
-        this.onLazyLoad.emit({
-            ...this.createLazyLoadMetadata(),
-            ...event,
-            rows: event.last - event.first
-        });
+      this.onLazyLoad.emit({
+        ...this.createLazyLoadMetadata(),
+        ...event,
+        rows: event.last - event.first
+      });
     }
 
     public resetScrollTop() {
-        if (this.virtualScroll) this.scrollToVirtualIndex(0);
-        else this.scrollTo({ top: 0 });
+      if (this.virtualScroll) this.scrollToVirtualIndex(0);
+      else this.scrollTo({ top: 0 });
     }
 
     public scrollToVirtualIndex(index: number) {
-        this.virtualScroll && this.scroller.scrollToIndex(index);
+      this.virtualScroll && this.scroller.scrollToIndex(index);
     }
 
     public scrollTo(options) {
-        if (this.virtualScroll) {
-            this.scroller.scrollTo(options);
-        } else if (this.wrapperViewChild && this.wrapperViewChild.nativeElement) {
-            if (this.wrapperViewChild.nativeElement.scrollTo) {
-                this.wrapperViewChild.nativeElement.scrollTo(options);
-            } else {
-                this.wrapperViewChild.nativeElement.scrollLeft = options.left;
-                this.wrapperViewChild.nativeElement.scrollTop = options.top;
-            }
+      if (this.virtualScroll) {
+        this.scroller.scrollTo(options);
+      }
+      else if (this.wrapperViewChild && this.wrapperViewChild.nativeElement) {
+        if (this.wrapperViewChild.nativeElement.scrollTo) {
+          this.wrapperViewChild.nativeElement.scrollTo(options);
         }
+        else {
+          this.wrapperViewChild.nativeElement.scrollLeft = options.left;
+          this.wrapperViewChild.nativeElement.scrollTop = options.top;
+        }
+      }
     }
 
     updateEditingCell(cell, data, field, index) {
-        this.editingCell = cell;
-        this.editingCellData = data;
-        this.editingCellField = field;
-        this.editingCellRowIndex = index;
-        this.bindDocumentEditListener();
+      this.editingCell = cell;
+      this.editingCellData = data;
+      this.editingCellField = field;
+      this.editingCellRowIndex = index;
+      this.bindDocumentEditListener();
     }
 
     isEditingCellValid() {
-        return this.editingCell && DomHandler.find(this.editingCell, '.ng-invalid.ng-dirty').length === 0;
+      return this.editingCell && DomHandler.find(this.editingCell, '.ng-invalid.ng-dirty').length === 0;
     }
 
     bindDocumentEditListener() {
-        if (!this.documentEditListener) {
-            this.documentEditListener = (event) => {
-                if (this.editingCell && !this.selfClick && this.isEditingCellValid()) {
-                    DomHandler.removeClass(this.editingCell, 'p-cell-editing');
-                    this.editingCell = null;
-                    this.onEditComplete.emit({ field: this.editingCellField, data: this.editingCellData, originalEvent: event, index: this.editingCellRowIndex });
-                    this.editingCellField = null;
-                    this.editingCellData = null;
-                    this.editingCellRowIndex = null;
-                    this.unbindDocumentEditListener();
-                    this.cd.markForCheck();
+      if (!this.documentEditListener) {
+        this.documentEditListener = (event) => {
+          if (this.editingCell && !this.selfClick && this.isEditingCellValid()) {
+            DomHandler.removeClass(this.editingCell, 'p-cell-editing');
+            this.editingCell = null;
+            this.onEditComplete.emit({ field: this.editingCellField, data: this.editingCellData, originalEvent: event, index: this.editingCellRowIndex });
+            this.editingCellField = null;
+            this.editingCellData = null;
+            this.editingCellRowIndex = null;
+            this.unbindDocumentEditListener();
+            this.cd.markForCheck();
 
-                    if (this.overlaySubscription) {
-                        this.overlaySubscription.unsubscribe();
-                    }
-                }
+            if (this.overlaySubscription) {
+              this.overlaySubscription.unsubscribe();
+            }
+          }
 
-                this.selfClick = false;
-            };
+          this.selfClick = false;
+        };
 
-            document.addEventListener('click', this.documentEditListener);
-        }
+        document.addEventListener('click', this.documentEditListener);
+      }
     }
 
     unbindDocumentEditListener() {
-        if (this.documentEditListener) {
-            document.removeEventListener('click', this.documentEditListener);
-            this.documentEditListener = null;
-        }
+      if (this.documentEditListener) {
+        document.removeEventListener('click', this.documentEditListener);
+        this.documentEditListener = null;
+      }
     }
 
     initRowEdit(rowData: any) {
-        let dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
-        this.editingRowKeys[dataKeyValue] = true;
+      const dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
+      this.editingRowKeys[dataKeyValue] = true;
     }
 
     saveRowEdit(rowData: any, rowElement: HTMLTableRowElement) {
-        if (DomHandler.find(rowElement, '.ng-invalid.ng-dirty').length === 0) {
-            let dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
-            delete this.editingRowKeys[dataKeyValue];
-        }
+      if (DomHandler.find(rowElement, '.ng-invalid.ng-dirty').length === 0) {
+        const dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
+        delete this.editingRowKeys[dataKeyValue];
+      }
     }
 
     cancelRowEdit(rowData: any) {
-        let dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
-        delete this.editingRowKeys[dataKeyValue];
+      const dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
+      delete this.editingRowKeys[dataKeyValue];
     }
 
     toggleRow(rowData: any, event?: Event) {
-        if (!this.dataKey) {
-            throw new Error('dataKey must be defined to use row expansion');
+      if (!this.dataKey) {
+        throw new Error('dataKey must be defined to use row expansion');
+      }
+
+      const dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
+
+      if (this.expandedRowKeys[dataKeyValue] != null) {
+        delete this.expandedRowKeys[dataKeyValue];
+        this.onRowCollapse.emit({
+          originalEvent: event,
+          data: rowData
+        });
+      }
+      else {
+        if (this.rowExpandMode === 'single') {
+          this.expandedRowKeys = {};
         }
 
-        let dataKeyValue = String(ObjectUtils.resolveFieldData(rowData, this.dataKey));
+        this.expandedRowKeys[dataKeyValue] = true;
+        this.onRowExpand.emit({
+          originalEvent: event,
+          data: rowData
+        });
+      }
 
-        if (this.expandedRowKeys[dataKeyValue] != null) {
-            delete this.expandedRowKeys[dataKeyValue];
-            this.onRowCollapse.emit({
-                originalEvent: event,
-                data: rowData
-            });
-        } else {
-            if (this.rowExpandMode === 'single') {
-                this.expandedRowKeys = {};
-            }
+      if (event) {
+        event.preventDefault();
+      }
 
-            this.expandedRowKeys[dataKeyValue] = true;
-            this.onRowExpand.emit({
-                originalEvent: event,
-                data: rowData
-            });
-        }
-
-        if (event) {
-            event.preventDefault();
-        }
-
-        if (this.isStateful()) {
-            this.saveState();
-        }
+      if (this.isStateful()) {
+        this.saveState();
+      }
     }
 
     isRowExpanded(rowData: any): boolean {
-        return this.expandedRowKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] === true;
+      return this.expandedRowKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] === true;
     }
 
     isRowEditing(rowData: any): boolean {
-        return this.editingRowKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] === true;
+      return this.editingRowKeys[String(ObjectUtils.resolveFieldData(rowData, this.dataKey))] === true;
     }
 
     isSingleSelectionMode() {
-        return this.selectionMode === 'single';
+      return this.selectionMode === 'single';
     }
 
     isMultipleSelectionMode() {
-        return this.selectionMode === 'multiple';
+      return this.selectionMode === 'multiple';
     }
 
     onColumnResizeBegin(event) {
-        let containerLeft = DomHandler.getOffset(this.containerViewChild.nativeElement).left;
-        this.resizeColumnElement = event.target.parentElement;
-        this.columnResizing = true;
-        this.lastResizerHelperX = event.pageX - containerLeft + this.containerViewChild.nativeElement.scrollLeft;
-        this.onColumnResize(event);
-        event.preventDefault();
+      const containerLeft = DomHandler.getOffset(this.containerViewChild.nativeElement).left;
+      this.resizeColumnElement = event.target.parentElement;
+      this.columnResizing = true;
+      this.lastResizerHelperX = event.pageX - containerLeft + this.containerViewChild.nativeElement.scrollLeft;
+      this.onColumnResize(event);
+      event.preventDefault();
     }
 
     onColumnResize(event) {
-        let containerLeft = DomHandler.getOffset(this.containerViewChild.nativeElement).left;
-        DomHandler.addClass(this.containerViewChild.nativeElement, 'p-unselectable-text');
-        this.resizeHelperViewChild.nativeElement.style.height = this.containerViewChild.nativeElement.offsetHeight + 'px';
-        this.resizeHelperViewChild.nativeElement.style.top = 0 + 'px';
-        this.resizeHelperViewChild.nativeElement.style.left = event.pageX - containerLeft + this.containerViewChild.nativeElement.scrollLeft + 'px';
+      const containerLeft = DomHandler.getOffset(this.containerViewChild.nativeElement).left;
+      DomHandler.addClass(this.containerViewChild.nativeElement, 'p-unselectable-text');
+      this.resizeHelperViewChild.nativeElement.style.height = this.containerViewChild.nativeElement.offsetHeight + 'px';
+      this.resizeHelperViewChild.nativeElement.style.top = 0 + 'px';
+      this.resizeHelperViewChild.nativeElement.style.left = event.pageX - containerLeft + this.containerViewChild.nativeElement.scrollLeft + 'px';
 
-        this.resizeHelperViewChild.nativeElement.style.display = 'block';
+      this.resizeHelperViewChild.nativeElement.style.display = 'block';
     }
 
     onColumnResizeEnd() {
-        let delta = this.resizeHelperViewChild.nativeElement.offsetLeft - this.lastResizerHelperX;
-        let columnWidth = this.resizeColumnElement.offsetWidth;
-        let newColumnWidth = columnWidth + delta;
-        let minWidth = this.resizeColumnElement.style.minWidth.replace(/[^\d.]/g, '') || 15;
+      const delta = this.resizeHelperViewChild.nativeElement.offsetLeft - this.lastResizerHelperX;
+      const columnWidth = this.resizeColumnElement.offsetWidth;
+      const newColumnWidth = columnWidth + delta;
+      const minWidth = this.resizeColumnElement.style.minWidth.replace(/[^\d.]/g, '') || 15;
 
-        if (newColumnWidth >= minWidth) {
-            if (this.columnResizeMode === 'fit') {
-                let nextColumn = this.resizeColumnElement.nextElementSibling;
-                let nextColumnWidth = nextColumn.offsetWidth - delta;
+      if (newColumnWidth >= minWidth) {
+        if (this.columnResizeMode === 'fit') {
+          const nextColumn = this.resizeColumnElement.nextElementSibling;
+          const nextColumnWidth = nextColumn.offsetWidth - delta;
 
-                if (newColumnWidth > 15 && nextColumnWidth > 15) {
-                    this.resizeTableCells(newColumnWidth, nextColumnWidth);
-                }
-            } else if (this.columnResizeMode === 'expand') {
-                let tableWidth = this.tableViewChild.nativeElement.offsetWidth + delta;
-                this.setResizeTableWidth(tableWidth + 'px');
-                this.resizeTableCells(newColumnWidth, null);
-            }
-
-            this.onColResize.emit({
-                element: this.resizeColumnElement,
-                delta: delta
-            });
-
-            if (this.isStateful()) {
-                this.saveState();
-            }
+          if (newColumnWidth > 15 && nextColumnWidth > 15) {
+            this.resizeTableCells(newColumnWidth, nextColumnWidth);
+          }
+        }
+        else if (this.columnResizeMode === 'expand') {
+          const tableWidth = this.tableViewChild.nativeElement.offsetWidth + delta;
+          this.setResizeTableWidth(tableWidth + 'px');
+          this.resizeTableCells(newColumnWidth, null);
         }
 
-        this.resizeHelperViewChild.nativeElement.style.display = 'none';
-        DomHandler.removeClass(this.containerViewChild.nativeElement, 'p-unselectable-text');
+        this.onColResize.emit({
+          element: this.resizeColumnElement,
+          delta: delta
+        });
+
+        if (this.isStateful()) {
+          this.saveState();
+        }
+      }
+
+      this.resizeHelperViewChild.nativeElement.style.display = 'none';
+      DomHandler.removeClass(this.containerViewChild.nativeElement, 'p-unselectable-text');
     }
 
     resizeTableCells(newColumnWidth, nextColumnWidth) {
-        let colIndex = DomHandler.index(this.resizeColumnElement);
-        let widths = [];
-        const tableHead = DomHandler.findSingle(this.containerViewChild.nativeElement, '.p-datatable-thead');
-        let headers = DomHandler.find(tableHead, 'tr > th');
-        headers.forEach((header) => widths.push(DomHandler.getOuterWidth(header)));
+      const colIndex = DomHandler.index(this.resizeColumnElement);
+      const widths = [];
+      const tableHead = DomHandler.findSingle(this.containerViewChild.nativeElement, '.p-datatable-thead');
+      const headers = DomHandler.find(tableHead, 'tr > th');
+      headers.forEach((header) => widths.push(DomHandler.getOuterWidth(header)));
 
-        this.destroyStyleElement();
-        this.createStyleElement();
+      this.destroyStyleElement();
+      this.createStyleElement();
 
-        let innerHTML = '';
-        widths.forEach((width, index) => {
-            let colWidth = index === colIndex ? newColumnWidth : nextColumnWidth && index === colIndex + 1 ? nextColumnWidth : width;
-            let style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important;`;
-            innerHTML += `
+      let innerHTML = '';
+      widths.forEach((width, index) => {
+        const colWidth = index === colIndex ? newColumnWidth : nextColumnWidth && index === colIndex + 1 ? nextColumnWidth : width;
+        const style = `width: ${colWidth}px !important; max-width: ${colWidth}px !important;`;
+        innerHTML += `
                 #${this.id}-table > .p-datatable-thead > tr > th:nth-child(${index + 1}),
                 #${this.id}-table > .p-datatable-tbody > tr > td:nth-child(${index + 1}),
                 #${this.id}-table > .p-datatable-tfoot > tr > td:nth-child(${index + 1}) {
                     ${style}
                 }
             `;
-        });
+      });
 
-        this.styleElement.innerHTML = innerHTML;
+      this.styleElement.innerHTML = innerHTML;
     }
 
     onColumnDragStart(event, columnElement) {
-        this.reorderIconWidth = DomHandler.getHiddenElementOuterWidth(this.reorderIndicatorUpViewChild.nativeElement);
-        this.reorderIconHeight = DomHandler.getHiddenElementOuterHeight(this.reorderIndicatorDownViewChild.nativeElement);
-        this.draggedColumn = columnElement;
-        event.dataTransfer.setData('text', 'b'); // For firefox
+      this.reorderIconWidth = DomHandler.getHiddenElementOuterWidth(this.reorderIndicatorUpViewChild.nativeElement);
+      this.reorderIconHeight = DomHandler.getHiddenElementOuterHeight(this.reorderIndicatorDownViewChild.nativeElement);
+      this.draggedColumn = columnElement;
+      event.dataTransfer.setData('text', 'b'); // For firefox
     }
 
     onColumnDragEnter(event, dropHeader) {
-        if (this.reorderableColumns && this.draggedColumn && dropHeader) {
-            event.preventDefault();
-            let containerOffset = DomHandler.getOffset(this.containerViewChild.nativeElement);
-            let dropHeaderOffset = DomHandler.getOffset(dropHeader);
+      if (this.reorderableColumns && this.draggedColumn && dropHeader) {
+        event.preventDefault();
+        const containerOffset = DomHandler.getOffset(this.containerViewChild.nativeElement);
+        const dropHeaderOffset = DomHandler.getOffset(dropHeader);
 
-            if (this.draggedColumn != dropHeader) {
-                let dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'preorderablecolumn');
-                let dropIndex = DomHandler.indexWithinGroup(dropHeader, 'preorderablecolumn');
-                let targetLeft = dropHeaderOffset.left - containerOffset.left;
-                let targetTop = containerOffset.top - dropHeaderOffset.top;
-                let columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2;
+        if (this.draggedColumn != dropHeader) {
+          const dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'preorderablecolumn');
+          const dropIndex = DomHandler.indexWithinGroup(dropHeader, 'preorderablecolumn');
+          const targetLeft = dropHeaderOffset.left - containerOffset.left;
+          const targetTop = containerOffset.top - dropHeaderOffset.top;
+          const columnCenter = dropHeaderOffset.left + dropHeader.offsetWidth / 2;
 
-                this.reorderIndicatorUpViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top - (this.reorderIconHeight - 1) + 'px';
-                this.reorderIndicatorDownViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight + 'px';
+          this.reorderIndicatorUpViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top - (this.reorderIconHeight - 1) + 'px';
+          this.reorderIndicatorDownViewChild.nativeElement.style.top = dropHeaderOffset.top - containerOffset.top + dropHeader.offsetHeight + 'px';
 
-                if (event.pageX > columnCenter) {
-                    this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(this.reorderIconWidth / 2) + 'px';
-                    this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(this.reorderIconWidth / 2) + 'px';
-                    this.dropPosition = 1;
-                } else {
-                    this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft - Math.ceil(this.reorderIconWidth / 2) + 'px';
-                    this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft - Math.ceil(this.reorderIconWidth / 2) + 'px';
-                    this.dropPosition = -1;
-                }
-                this.reorderIndicatorUpViewChild.nativeElement.style.display = 'block';
-                this.reorderIndicatorDownViewChild.nativeElement.style.display = 'block';
-            } else {
-                event.dataTransfer.dropEffect = 'none';
-            }
+          if (event.pageX > columnCenter) {
+            this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(this.reorderIconWidth / 2) + 'px';
+            this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft + dropHeader.offsetWidth - Math.ceil(this.reorderIconWidth / 2) + 'px';
+            this.dropPosition = 1;
+          }
+          else {
+            this.reorderIndicatorUpViewChild.nativeElement.style.left = targetLeft - Math.ceil(this.reorderIconWidth / 2) + 'px';
+            this.reorderIndicatorDownViewChild.nativeElement.style.left = targetLeft - Math.ceil(this.reorderIconWidth / 2) + 'px';
+            this.dropPosition = -1;
+          }
+          this.reorderIndicatorUpViewChild.nativeElement.style.display = 'block';
+          this.reorderIndicatorDownViewChild.nativeElement.style.display = 'block';
         }
+        else {
+          event.dataTransfer.dropEffect = 'none';
+        }
+      }
     }
 
     onColumnDragLeave(event) {
-        if (this.reorderableColumns && this.draggedColumn) {
-            event.preventDefault();
-        }
+      if (this.reorderableColumns && this.draggedColumn) {
+        event.preventDefault();
+      }
     }
 
     onColumnDrop(event, dropColumn) {
-        event.preventDefault();
-        if (this.draggedColumn) {
-            let dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'preorderablecolumn');
-            let dropIndex = DomHandler.indexWithinGroup(dropColumn, 'preorderablecolumn');
-            let allowDrop = dragIndex != dropIndex;
-            if (allowDrop && ((dropIndex - dragIndex == 1 && this.dropPosition === -1) || (dragIndex - dropIndex == 1 && this.dropPosition === 1))) {
-                allowDrop = false;
-            }
-
-            if (allowDrop && dropIndex < dragIndex && this.dropPosition === 1) {
-                dropIndex = dropIndex + 1;
-            }
-
-            if (allowDrop && dropIndex > dragIndex && this.dropPosition === -1) {
-                dropIndex = dropIndex - 1;
-            }
-
-            if (allowDrop) {
-                ObjectUtils.reorderArray(this.columns, dragIndex, dropIndex);
-
-                this.onColReorder.emit({
-                    dragIndex: dragIndex,
-                    dropIndex: dropIndex,
-                    columns: this.columns
-                });
-
-                if (this.isStateful()) {
-                    this.zone.runOutsideAngular(() => {
-                        setTimeout(() => {
-                            this.saveState();
-                        });
-                    });
-                }
-            }
-
-            this.reorderIndicatorUpViewChild.nativeElement.style.display = 'none';
-            this.reorderIndicatorDownViewChild.nativeElement.style.display = 'none';
-            this.draggedColumn.draggable = false;
-            this.draggedColumn = null;
-            this.dropPosition = null;
+      event.preventDefault();
+      if (this.draggedColumn) {
+        const dragIndex = DomHandler.indexWithinGroup(this.draggedColumn, 'preorderablecolumn');
+        let dropIndex = DomHandler.indexWithinGroup(dropColumn, 'preorderablecolumn');
+        let allowDrop = dragIndex != dropIndex;
+        if (allowDrop && ((dropIndex - dragIndex == 1 && this.dropPosition === -1) || (dragIndex - dropIndex == 1 && this.dropPosition === 1))) {
+          allowDrop = false;
         }
+
+        if (allowDrop && dropIndex < dragIndex && this.dropPosition === 1) {
+          dropIndex = dropIndex + 1;
+        }
+
+        if (allowDrop && dropIndex > dragIndex && this.dropPosition === -1) {
+          dropIndex = dropIndex - 1;
+        }
+
+        if (allowDrop) {
+          ObjectUtils.reorderArray(this.columns, dragIndex, dropIndex);
+
+          this.onColReorder.emit({
+            dragIndex: dragIndex,
+            dropIndex: dropIndex,
+            columns: this.columns
+          });
+
+          if (this.isStateful()) {
+            this.zone.runOutsideAngular(() => {
+              setTimeout(() => {
+                this.saveState();
+              });
+            });
+          }
+        }
+
+        this.reorderIndicatorUpViewChild.nativeElement.style.display = 'none';
+        this.reorderIndicatorDownViewChild.nativeElement.style.display = 'none';
+        this.draggedColumn.draggable = false;
+        this.draggedColumn = null;
+        this.dropPosition = null;
+      }
     }
 
     onRowDragStart(event, index) {
-        this.rowDragging = true;
-        this.draggedRowIndex = index;
-        event.dataTransfer.setData('text', 'b'); // For firefox
+      this.rowDragging = true;
+      this.draggedRowIndex = index;
+      event.dataTransfer.setData('text', 'b'); // For firefox
     }
 
     onRowDragOver(event, index, rowElement) {
-        if (this.rowDragging && this.draggedRowIndex !== index) {
-            let rowY = DomHandler.getOffset(rowElement).top + DomHandler.getWindowScrollTop();
-            let pageY = event.pageY;
-            let rowMidY = rowY + DomHandler.getOuterHeight(rowElement) / 2;
-            let prevRowElement = rowElement.previousElementSibling;
+      if (this.rowDragging && this.draggedRowIndex !== index) {
+        const rowY = DomHandler.getOffset(rowElement).top + DomHandler.getWindowScrollTop();
+        const pageY = event.pageY;
+        const rowMidY = rowY + DomHandler.getOuterHeight(rowElement) / 2;
+        const prevRowElement = rowElement.previousElementSibling;
 
-            if (pageY < rowMidY) {
-                DomHandler.removeClass(rowElement, 'p-datatable-dragpoint-bottom');
+        if (pageY < rowMidY) {
+          DomHandler.removeClass(rowElement, 'p-datatable-dragpoint-bottom');
 
-                this.droppedRowIndex = index;
-                if (prevRowElement) DomHandler.addClass(prevRowElement, 'p-datatable-dragpoint-bottom');
-                else DomHandler.addClass(rowElement, 'p-datatable-dragpoint-top');
-            } else {
-                if (prevRowElement) DomHandler.removeClass(prevRowElement, 'p-datatable-dragpoint-bottom');
-                else DomHandler.addClass(rowElement, 'p-datatable-dragpoint-top');
-
-                this.droppedRowIndex = index + 1;
-                DomHandler.addClass(rowElement, 'p-datatable-dragpoint-bottom');
-            }
+          this.droppedRowIndex = index;
+          if (prevRowElement) DomHandler.addClass(prevRowElement, 'p-datatable-dragpoint-bottom');
+          else DomHandler.addClass(rowElement, 'p-datatable-dragpoint-top');
         }
+        else {
+          if (prevRowElement) DomHandler.removeClass(prevRowElement, 'p-datatable-dragpoint-bottom');
+          else DomHandler.addClass(rowElement, 'p-datatable-dragpoint-top');
+
+          this.droppedRowIndex = index + 1;
+          DomHandler.addClass(rowElement, 'p-datatable-dragpoint-bottom');
+        }
+      }
     }
 
     onRowDragLeave(event, rowElement) {
-        let prevRowElement = rowElement.previousElementSibling;
-        if (prevRowElement) {
-            DomHandler.removeClass(prevRowElement, 'p-datatable-dragpoint-bottom');
-        }
+      const prevRowElement = rowElement.previousElementSibling;
+      if (prevRowElement) {
+        DomHandler.removeClass(prevRowElement, 'p-datatable-dragpoint-bottom');
+      }
 
-        DomHandler.removeClass(rowElement, 'p-datatable-dragpoint-bottom');
-        DomHandler.removeClass(rowElement, 'p-datatable-dragpoint-top');
+      DomHandler.removeClass(rowElement, 'p-datatable-dragpoint-bottom');
+      DomHandler.removeClass(rowElement, 'p-datatable-dragpoint-top');
     }
 
     onRowDragEnd(event) {
-        this.rowDragging = false;
-        this.draggedRowIndex = null;
-        this.droppedRowIndex = null;
+      this.rowDragging = false;
+      this.draggedRowIndex = null;
+      this.droppedRowIndex = null;
     }
 
     onRowDrop(event, rowElement) {
-        if (this.droppedRowIndex != null) {
-            let dropIndex = this.draggedRowIndex > this.droppedRowIndex ? this.droppedRowIndex : this.droppedRowIndex === 0 ? 0 : this.droppedRowIndex - 1;
-            ObjectUtils.reorderArray(this.value, this.draggedRowIndex, dropIndex);
+      if (this.droppedRowIndex != null) {
+        const dropIndex = this.draggedRowIndex > this.droppedRowIndex ? this.droppedRowIndex : this.droppedRowIndex === 0 ? 0 : this.droppedRowIndex - 1;
+        ObjectUtils.reorderArray(this.value, this.draggedRowIndex, dropIndex);
 
-            if (this.virtualScroll) {
-                // TODO: Check
-                this._value = [...this._value];
-            }
-
-            this.onRowReorder.emit({
-                dragIndex: this.draggedRowIndex,
-                dropIndex: dropIndex
-            });
+        if (this.virtualScroll) {
+          // TODO: Check
+          this._value = [...this._value];
         }
-        //cleanup
-        this.onRowDragLeave(event, rowElement);
-        this.onRowDragEnd(event);
+
+        this.onRowReorder.emit({
+          dragIndex: this.draggedRowIndex,
+          dropIndex: dropIndex
+        });
+      }
+      // cleanup
+      this.onRowDragLeave(event, rowElement);
+      this.onRowDragEnd(event);
     }
 
     isEmpty() {
-        let data = this.filteredValue || this.value;
-        return data == null || data.length == 0;
+      const data = this.filteredValue || this.value;
+      return data == null || data.length == 0;
     }
 
     getBlockableElement(): HTMLElement {
-        return this.el.nativeElement.children[0];
+      return this.el.nativeElement.children[0];
     }
 
     getStorage() {
-        switch (this.stateStorage) {
-            case 'local':
-                return window.localStorage;
+      switch (this.stateStorage) {
+      case 'local':
+        return window.localStorage;
 
-            case 'session':
-                return window.sessionStorage;
+      case 'session':
+        return window.sessionStorage;
 
-            default:
-                throw new Error(this.stateStorage + ' is not a valid value for the state storage, supported values are "local" and "session".');
-        }
+      default:
+        throw new Error(this.stateStorage + ' is not a valid value for the state storage, supported values are "local" and "session".');
+      }
     }
 
     isStateful() {
-        return this.stateKey != null;
+      return this.stateKey != null;
     }
 
     saveState() {
-        const storage = this.getStorage();
-        let state: TableState = {};
+      const storage = this.getStorage();
+      const state: TableState = {};
 
-        if (this.paginator) {
-            state.first = this.first;
-            state.rows = this.rows;
-        }
+      if (this.paginator) {
+        state.first = this.first;
+        state.rows = this.rows;
+      }
 
-        if (this.sortField) {
-            state.sortField = this.sortField;
-            state.sortOrder = this.sortOrder;
-        }
+      if (this.sortField) {
+        state.sortField = this.sortField;
+        state.sortOrder = this.sortOrder;
+      }
 
-        if (this.multiSortMeta) {
-            state.multiSortMeta = this.multiSortMeta;
-        }
+      if (this.multiSortMeta) {
+        state.multiSortMeta = this.multiSortMeta;
+      }
 
-        if (this.hasFilter()) {
-            state.filters = this.filters;
-        }
+      if (this.hasFilter()) {
+        state.filters = this.filters;
+      }
 
-        if (this.resizableColumns) {
-            this.saveColumnWidths(state);
-        }
+      if (this.resizableColumns) {
+        this.saveColumnWidths(state);
+      }
 
-        if (this.reorderableColumns) {
-            this.saveColumnOrder(state);
-        }
+      if (this.reorderableColumns) {
+        this.saveColumnOrder(state);
+      }
 
-        if (this.selection) {
-            state.selection = this.selection;
-        }
+      if (this.selection) {
+        state.selection = this.selection;
+      }
 
-        if (Object.keys(this.expandedRowKeys).length) {
-            state.expandedRowKeys = this.expandedRowKeys;
-        }
+      if (Object.keys(this.expandedRowKeys).length) {
+        state.expandedRowKeys = this.expandedRowKeys;
+      }
 
-        storage.setItem(this.stateKey, JSON.stringify(state));
-        this.onStateSave.emit(state);
+      storage.setItem(this.stateKey, JSON.stringify(state));
+      this.onStateSave.emit(state);
     }
 
     clearState() {
-        const storage = this.getStorage();
+      const storage = this.getStorage();
 
-        if (this.stateKey) {
-            storage.removeItem(this.stateKey);
-        }
+      if (this.stateKey) {
+        storage.removeItem(this.stateKey);
+      }
     }
 
     restoreState() {
-        const storage = this.getStorage();
-        const stateString = storage.getItem(this.stateKey);
-        const dateFormat = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z/;
-        const reviver = function (key, value) {
-            if (typeof value === 'string' && dateFormat.test(value)) {
-                return new Date(value);
-            }
-
-            return value;
-        };
-
-        if (stateString) {
-            let state: TableState = JSON.parse(stateString, reviver);
-
-            if (this.paginator) {
-                if (this.first !== undefined) {
-                    this.first = state.first;
-                    this.firstChange.emit(this.first);
-                }
-
-                if (this.rows !== undefined) {
-                    this.rows = state.rows;
-                    this.rowsChange.emit(this.rows);
-                }
-            }
-
-            if (state.sortField) {
-                this.restoringSort = true;
-                this._sortField = state.sortField;
-                this._sortOrder = state.sortOrder;
-            }
-
-            if (state.multiSortMeta) {
-                this.restoringSort = true;
-                this._multiSortMeta = state.multiSortMeta;
-            }
-
-            if (state.filters) {
-                this.restoringFilter = true;
-                this.filters = state.filters;
-            }
-
-            if (this.resizableColumns) {
-                this.columnWidthsState = state.columnWidths;
-                this.tableWidthState = state.tableWidth;
-            }
-
-            if (state.expandedRowKeys) {
-                this.expandedRowKeys = state.expandedRowKeys;
-            }
-
-            if (state.selection) {
-                Promise.resolve(null).then(() => this.selectionChange.emit(state.selection));
-            }
-
-            this.stateRestored = true;
-
-            this.onStateRestore.emit(state);
+      const storage = this.getStorage();
+      const stateString = storage.getItem(this.stateKey);
+      const dateFormat = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z/;
+      const reviver = function (key, value) {
+        if (typeof value === 'string' && dateFormat.test(value)) {
+          return new Date(value);
         }
+
+        return value;
+      };
+
+      if (stateString) {
+        const state: TableState = JSON.parse(stateString, reviver);
+
+        if (this.paginator) {
+          if (this.first !== undefined) {
+            this.first = state.first;
+            this.firstChange.emit(this.first);
+          }
+
+          if (this.rows !== undefined) {
+            this.rows = state.rows;
+            this.rowsChange.emit(this.rows);
+          }
+        }
+
+        if (state.sortField) {
+          this.restoringSort = true;
+          this._sortField = state.sortField;
+          this._sortOrder = state.sortOrder;
+        }
+
+        if (state.multiSortMeta) {
+          this.restoringSort = true;
+          this._multiSortMeta = state.multiSortMeta;
+        }
+
+        if (state.filters) {
+          this.restoringFilter = true;
+          this.filters = state.filters;
+        }
+
+        if (this.resizableColumns) {
+          this.columnWidthsState = state.columnWidths;
+          this.tableWidthState = state.tableWidth;
+        }
+
+        if (state.expandedRowKeys) {
+          this.expandedRowKeys = state.expandedRowKeys;
+        }
+
+        if (state.selection) {
+          Promise.resolve(null).then(() => this.selectionChange.emit(state.selection));
+        }
+
+        this.stateRestored = true;
+
+        this.onStateRestore.emit(state);
+      }
     }
 
     saveColumnWidths(state) {
-        let widths = [];
-        let headers = DomHandler.find(this.containerViewChild.nativeElement, '.p-datatable-thead > tr > th');
-        headers.forEach((header) => widths.push(DomHandler.getOuterWidth(header)));
-        state.columnWidths = widths.join(',');
+      const widths = [];
+      const headers = DomHandler.find(this.containerViewChild.nativeElement, '.p-datatable-thead > tr > th');
+      headers.forEach((header) => widths.push(DomHandler.getOuterWidth(header)));
+      state.columnWidths = widths.join(',');
 
-        if (this.columnResizeMode === 'expand') {
-            state.tableWidth = DomHandler.getOuterWidth(this.tableViewChild.nativeElement);
-        }
+      if (this.columnResizeMode === 'expand') {
+        state.tableWidth = DomHandler.getOuterWidth(this.tableViewChild.nativeElement);
+      }
     }
 
     setResizeTableWidth(width: string) {
-        this.tableViewChild.nativeElement.style.width = width;
-        this.tableViewChild.nativeElement.style.minWidth = width;
+      this.tableViewChild.nativeElement.style.width = width;
+      this.tableViewChild.nativeElement.style.minWidth = width;
     }
 
     restoreColumnWidths() {
-        if (this.columnWidthsState) {
-            let widths = this.columnWidthsState.split(',');
+      if (this.columnWidthsState) {
+        const widths = this.columnWidthsState.split(',');
 
-            if (this.columnResizeMode === 'expand' && this.tableWidthState) {
-                this.setResizeTableWidth(this.tableWidthState + 'px');
-            }
+        if (this.columnResizeMode === 'expand' && this.tableWidthState) {
+          this.setResizeTableWidth(this.tableWidthState + 'px');
+        }
 
-            if (ObjectUtils.isNotEmpty(widths)) {
-                this.createStyleElement();
+        if (ObjectUtils.isNotEmpty(widths)) {
+          this.createStyleElement();
 
-                let innerHTML = '';
-                widths.forEach((width, index) => {
-                    let style = `width: ${width}px !important; max-width: ${width}px !important`;
+          let innerHTML = '';
+          widths.forEach((width, index) => {
+            const style = `width: ${width}px !important; max-width: ${width}px !important`;
 
-                    innerHTML += `
+            innerHTML += `
                         #${this.id}-table > .p-datatable-thead > tr > th:nth-child(${index + 1}),
                         #${this.id}-table > .p-datatable-tbody > tr > td:nth-child(${index + 1}),
                         #${this.id}-table > .p-datatable-tfoot > tr > td:nth-child(${index + 1}) {
                             ${style}
                         }
                     `;
-                });
+          });
 
-                this.styleElement.innerHTML = innerHTML;
-            }
+          this.styleElement.innerHTML = innerHTML;
         }
+      }
     }
 
     saveColumnOrder(state) {
-        if (this.columns) {
-            let columnOrder: string[] = [];
-            this.columns.map((column) => {
-                columnOrder.push(column.field || column.key);
-            });
+      if (this.columns) {
+        const columnOrder: string[] = [];
+        this.columns.map((column) => {
+          columnOrder.push(column.field || column.key);
+        });
 
-            state.columnOrder = columnOrder;
-        }
+        state.columnOrder = columnOrder;
+      }
     }
 
     restoreColumnOrder() {
-        const storage = this.getStorage();
-        const stateString = storage.getItem(this.stateKey);
-        if (stateString) {
-            let state: TableState = JSON.parse(stateString);
-            let columnOrder = state.columnOrder;
-            if (columnOrder) {
-                let reorderedColumns = [];
+      const storage = this.getStorage();
+      const stateString = storage.getItem(this.stateKey);
+      if (stateString) {
+        const state: TableState = JSON.parse(stateString);
+        const columnOrder = state.columnOrder;
+        if (columnOrder) {
+          const reorderedColumns = [];
 
-                columnOrder.map((key) => {
-                    let col = this.findColumnByKey(key);
-                    if (col) {
-                        reorderedColumns.push(col);
-                    }
-                });
-                this.columnOrderStateRestored = true;
-                this.columns = reorderedColumns;
+          columnOrder.map((key) => {
+            const col = this.findColumnByKey(key);
+            if (col) {
+              reorderedColumns.push(col);
             }
+          });
+          this.columnOrderStateRestored = true;
+          this.columns = reorderedColumns;
         }
+      }
     }
 
     findColumnByKey(key) {
-        if (this.columns) {
-            for (let col of this.columns) {
-                if (col.key === key || col.field === key) return col;
-                else continue;
-            }
-        } else {
-            return null;
+      if (this.columns) {
+        for (const col of this.columns) {
+          if (col.key === key || col.field === key) return col;
+          else continue;
         }
+      }
+      else {
+        return null;
+      }
     }
 
     createStyleElement() {
-        this.styleElement = document.createElement('style');
-        this.styleElement.type = 'text/css';
-        document.head.appendChild(this.styleElement);
+      this.styleElement = document.createElement('style');
+      this.styleElement.type = 'text/css';
+      document.head.appendChild(this.styleElement);
     }
 
     getGroupRowsMeta() {
-        return { field: this.groupRowsBy, order: this.groupRowsByOrder };
+      return { field: this.groupRowsBy, order: this.groupRowsByOrder };
     }
 
     createResponsiveStyle() {
-        if (!this.responsiveStyleElement) {
-            this.responsiveStyleElement = document.createElement('style');
-            this.responsiveStyleElement.type = 'text/css';
-            document.head.appendChild(this.responsiveStyleElement);
+      if (!this.responsiveStyleElement) {
+        this.responsiveStyleElement = document.createElement('style');
+        this.responsiveStyleElement.type = 'text/css';
+        document.head.appendChild(this.responsiveStyleElement);
 
-            let innerHTML = `
+        const innerHTML = `
 @media screen and (max-width: ${this.breakpoint}) {
     #${this.id}-table > .p-datatable-thead > tr > th,
     #${this.id}-table > .p-datatable-tfoot > tr > td {
@@ -2519,37 +2564,37 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
 }
 `;
 
-            this.responsiveStyleElement.innerHTML = innerHTML;
-        }
+        this.responsiveStyleElement.innerHTML = innerHTML;
+      }
     }
 
     destroyResponsiveStyle() {
-        if (this.responsiveStyleElement) {
-            document.head.removeChild(this.responsiveStyleElement);
-            this.responsiveStyleElement = null;
-        }
+      if (this.responsiveStyleElement) {
+        document.head.removeChild(this.responsiveStyleElement);
+        this.responsiveStyleElement = null;
+      }
     }
 
     destroyStyleElement() {
-        if (this.styleElement) {
-            document.head.removeChild(this.styleElement);
-            this.styleElement = null;
-        }
+      if (this.styleElement) {
+        document.head.removeChild(this.styleElement);
+        this.styleElement = null;
+      }
     }
 
     ngOnDestroy() {
-        this.unbindDocumentEditListener();
-        this.editingCell = null;
-        this.initialized = null;
+      this.unbindDocumentEditListener();
+      this.editingCell = null;
+      this.initialized = null;
 
-        this.destroyStyleElement();
-        this.destroyResponsiveStyle();
+      this.destroyStyleElement();
+      this.destroyResponsiveStyle();
     }
 }
 
 @Component({
-    selector: '[pTableBody]',
-    template: `
+  selector: '[pTableBody]',
+  template: `
         @if (!dt.expandedRowTemplate) {
           @for (rowData of value; track $any(dt.rowTrackBy)(rowIndex, rowData); let rowIndex = $index) {
             @if (dt.groupHeaderTemplate && !dt.virtualScroll && dt.rowGroupMode === 'subheader' && shouldRenderRowGroupHeader(value, rowData, rowIndex)) {
@@ -2638,12 +2683,12 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, Blockable
           <ng-container *ngTemplateOutlet="dt.emptyMessageTemplate; context: { $implicit: columns, frozen: frozen }"></ng-container>
         }
         `,
-    changeDetection: ChangeDetectionStrategy.Default,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.Default,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class TableBody implements AfterViewInit, OnDestroy {
     @Input('pTableBody') columns: any[];
@@ -2651,17 +2696,17 @@ export class TableBody implements AfterViewInit, OnDestroy {
     @Input('pTableBodyTemplate') template: TemplateRef<any>;
 
     @Input() get value(): any[] {
-        return this._value;
+      return this._value;
     }
     set value(val: any[]) {
-        this._value = val;
-        if (this.frozenRows) {
-            this.updateFrozenRowStickyPosition();
-        }
+      this._value = val;
+      if (this.frozenRows) {
+        this.updateFrozenRowStickyPosition();
+      }
 
-        if (this.dt.scrollable && this.dt.rowGroupMode === 'subheader') {
-            this.updateFrozenRowGroupHeaderStickyPosition();
-        }
+      if (this.dt.scrollable && this.dt.rowGroupMode === 'subheader') {
+        this.updateFrozenRowGroupHeaderStickyPosition();
+      }
     }
 
     @Input() frozen: boolean;
@@ -2675,194 +2720,199 @@ export class TableBody implements AfterViewInit, OnDestroy {
     _value: any[];
 
     ngAfterViewInit() {
-        if (this.frozenRows) {
-            this.updateFrozenRowStickyPosition();
-        }
+      if (this.frozenRows) {
+        this.updateFrozenRowStickyPosition();
+      }
 
-        if (this.dt.scrollable && this.dt.rowGroupMode === 'subheader') {
-            this.updateFrozenRowGroupHeaderStickyPosition();
-        }
+      if (this.dt.scrollable && this.dt.rowGroupMode === 'subheader') {
+        this.updateFrozenRowGroupHeaderStickyPosition();
+      }
     }
 
     constructor(public dt: Table, public tableService: TableService, public cd: ChangeDetectorRef, public el: ElementRef) {
-        this.subscription = this.dt.tableService.valueSource$.subscribe(() => {
-            if (this.dt.virtualScroll) {
-                this.cd.detectChanges();
-            }
-        });
+      this.subscription = this.dt.tableService.valueSource$.subscribe(() => {
+        if (this.dt.virtualScroll) {
+          this.cd.detectChanges();
+        }
+      });
     }
 
     shouldRenderRowGroupHeader(value, rowData, i) {
-        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
-        let prevRowData = value[i - 1];
-        if (prevRowData) {
-            let previousRowFieldData = ObjectUtils.resolveFieldData(prevRowData, this.dt.groupRowsBy);
-            return currentRowFieldData !== previousRowFieldData;
-        } else {
-            return true;
-        }
+      const currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
+      const prevRowData = value[i - 1];
+      if (prevRowData) {
+        const previousRowFieldData = ObjectUtils.resolveFieldData(prevRowData, this.dt.groupRowsBy);
+        return currentRowFieldData !== previousRowFieldData;
+      }
+      else {
+        return true;
+      }
     }
 
     shouldRenderRowGroupFooter(value, rowData, i) {
-        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
-        let nextRowData = value[i + 1];
-        if (nextRowData) {
-            let nextRowFieldData = ObjectUtils.resolveFieldData(nextRowData, this.dt.groupRowsBy);
-            return currentRowFieldData !== nextRowFieldData;
-        } else {
-            return true;
-        }
+      const currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
+      const nextRowData = value[i + 1];
+      if (nextRowData) {
+        const nextRowFieldData = ObjectUtils.resolveFieldData(nextRowData, this.dt.groupRowsBy);
+        return currentRowFieldData !== nextRowFieldData;
+      }
+      else {
+        return true;
+      }
     }
 
     shouldRenderRowspan(value, rowData, i) {
-        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
-        let prevRowData = value[i - 1];
-        if (prevRowData) {
-            let previousRowFieldData = ObjectUtils.resolveFieldData(prevRowData, this.dt.groupRowsBy);
-            return currentRowFieldData !== previousRowFieldData;
-        } else {
-            return true;
-        }
+      const currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
+      const prevRowData = value[i - 1];
+      if (prevRowData) {
+        const previousRowFieldData = ObjectUtils.resolveFieldData(prevRowData, this.dt.groupRowsBy);
+        return currentRowFieldData !== previousRowFieldData;
+      }
+      else {
+        return true;
+      }
     }
 
     calculateRowGroupSize(value, rowData, index) {
-        let currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
-        let nextRowFieldData = currentRowFieldData;
-        let groupRowSpan = 0;
+      const currentRowFieldData = ObjectUtils.resolveFieldData(rowData, this.dt.groupRowsBy);
+      let nextRowFieldData = currentRowFieldData;
+      let groupRowSpan = 0;
 
-        while (currentRowFieldData === nextRowFieldData) {
-            groupRowSpan++;
-            let nextRowData = value[++index];
-            if (nextRowData) {
-                nextRowFieldData = ObjectUtils.resolveFieldData(nextRowData, this.dt.groupRowsBy);
-            } else {
-                break;
-            }
+      while (currentRowFieldData === nextRowFieldData) {
+        groupRowSpan++;
+        const nextRowData = value[++index];
+        if (nextRowData) {
+          nextRowFieldData = ObjectUtils.resolveFieldData(nextRowData, this.dt.groupRowsBy);
         }
+        else {
+          break;
+        }
+      }
 
-        return groupRowSpan === 1 ? null : groupRowSpan;
+      return groupRowSpan === 1 ? null : groupRowSpan;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 
     updateFrozenRowStickyPosition() {
-        this.el.nativeElement.style.top = DomHandler.getOuterHeight(this.el.nativeElement.previousElementSibling) + 'px';
+      this.el.nativeElement.style.top = DomHandler.getOuterHeight(this.el.nativeElement.previousElementSibling) + 'px';
     }
 
     updateFrozenRowGroupHeaderStickyPosition() {
-        if (this.el.nativeElement.previousElementSibling) {
-            let tableHeaderHeight = DomHandler.getOuterHeight(this.el.nativeElement.previousElementSibling);
-            this.dt.rowGroupHeaderStyleObject.top = tableHeaderHeight + 'px';
-        }
+      if (this.el.nativeElement.previousElementSibling) {
+        const tableHeaderHeight = DomHandler.getOuterHeight(this.el.nativeElement.previousElementSibling);
+        this.dt.rowGroupHeaderStyleObject.top = tableHeaderHeight + 'px';
+      }
     }
 
     getScrollerOption(option, options?) {
-        if (this.dt.virtualScroll) {
-            options = options || this.scrollerOptions;
-            return options ? options[option] : null;
-        }
+      if (this.dt.virtualScroll) {
+        options = options || this.scrollerOptions;
+        return options ? options[option] : null;
+      }
 
-        return null;
+      return null;
     }
 
     getRowIndex(rowIndex) {
-        const index = this.dt.paginator ? this.dt.first + rowIndex : rowIndex;
-        const getItemOptions = this.getScrollerOption('getItemOptions');
-        return getItemOptions ? getItemOptions(index).index : index;
+      const index = this.dt.paginator ? this.dt.first + rowIndex : rowIndex;
+      const getItemOptions = this.getScrollerOption('getItemOptions');
+      return getItemOptions ? getItemOptions(index).index : index;
     }
 }
 
 @Directive({
-    selector: '[pRowGroupHeader]',
-    host: {
-        class: 'p-rowgroup-header p-element',
-        '[style.top]': 'getFrozenRowGroupHeaderStickyPosition'
-    },
-    standalone: false
+  selector: '[pRowGroupHeader]',
+  host: {
+    class: 'p-rowgroup-header p-element',
+    '[style.top]': 'getFrozenRowGroupHeaderStickyPosition'
+  },
+  standalone: false
 })
 export class RowGroupHeader {
-    constructor(public dt: Table) {}
+  constructor(public dt: Table) {}
 
-    get getFrozenRowGroupHeaderStickyPosition() {
-        return this.dt.rowGroupHeaderStyleObject ? this.dt.rowGroupHeaderStyleObject.top : '';
-    }
+  get getFrozenRowGroupHeaderStickyPosition() {
+    return this.dt.rowGroupHeaderStyleObject ? this.dt.rowGroupHeaderStyleObject.top : '';
+  }
 }
 
 @Directive({
-    selector: '[pFrozenColumn]',
-    host: {
-        class: 'p-element',
-        '[class.p-frozen-column]': 'frozen'
-    },
-    standalone: false
+  selector: '[pFrozenColumn]',
+  host: {
+    class: 'p-element',
+    '[class.p-frozen-column]': 'frozen'
+  },
+  standalone: false
 })
 export class FrozenColumn implements AfterViewInit {
     @Input() get frozen(): boolean {
-        return this._frozen;
-    }
+    return this._frozen;
+  }
 
     set frozen(val: boolean) {
-        this._frozen = val;
-        this.updateStickyPosition();
+      this._frozen = val;
+      this.updateStickyPosition();
     }
 
-    @Input() alignFrozen: string = 'left';
+    @Input() alignFrozen = 'left';
 
     constructor(private el: ElementRef) {}
 
     ngAfterViewInit() {
-        setTimeout(() => {
-            this.updateStickyPosition();
-        }, 1000);
+      setTimeout(() => {
+        this.updateStickyPosition();
+      }, 1000);
     }
 
-    _frozen: boolean = true;
+    _frozen = true;
 
     updateStickyPosition() {
-        if (this._frozen) {
-            if (this.alignFrozen === 'right') {
-                let right = 0;
-                let next = this.el.nativeElement.nextElementSibling;
-                if (next) {
-                    right = DomHandler.getOuterWidth(next) + (parseFloat(next.style.right) || 0);
-                }
-                this.el.nativeElement.style.right = right + 'px';
-            } else {
-                let left = 0;
-                let prev = this.el.nativeElement.previousElementSibling;
-                if (prev) {
-                    left = DomHandler.getOuterWidth(prev) + (parseFloat(prev.style.left) || 0);
-                }
-                this.el.nativeElement.style.left = left + 'px';
-            }
-
-            let filterRow = this.el.nativeElement.parentElement.nextElementSibling;
-
-            if (filterRow) {
-                let index = DomHandler.index(this.el.nativeElement);
-                if (filterRow.children && filterRow.children[index]) {
-                    filterRow.children[index].style.left = this.el.nativeElement.style.left;
-                    filterRow.children[index].style.right = this.el.nativeElement.style.right;
-                }
-            }
+      if (this._frozen) {
+        if (this.alignFrozen === 'right') {
+          let right = 0;
+          const next = this.el.nativeElement.nextElementSibling;
+          if (next) {
+            right = DomHandler.getOuterWidth(next) + (parseFloat(next.style.right) || 0);
+          }
+          this.el.nativeElement.style.right = right + 'px';
         }
+        else {
+          let left = 0;
+          const prev = this.el.nativeElement.previousElementSibling;
+          if (prev) {
+            left = DomHandler.getOuterWidth(prev) + (parseFloat(prev.style.left) || 0);
+          }
+          this.el.nativeElement.style.left = left + 'px';
+        }
+
+        const filterRow = this.el.nativeElement.parentElement.nextElementSibling;
+
+        if (filterRow) {
+          const index = DomHandler.index(this.el.nativeElement);
+          if (filterRow.children && filterRow.children[index]) {
+            filterRow.children[index].style.left = this.el.nativeElement.style.left;
+            filterRow.children[index].style.right = this.el.nativeElement.style.right;
+          }
+        }
+      }
     }
 }
 @Directive({
-    selector: '[pSortableColumn]',
-    host: {
-        class: 'p-element',
-        '[class.p-sortable-column]': 'isEnabled()',
-        '[class.p-highlight]': 'sorted',
-        '[attr.tabindex]': 'isEnabled() ? "0" : null',
-        '[attr.role]': '"columnheader"',
-        '[attr.aria-sort]': 'sortOrder'
-    },
-    standalone: false
+  selector: '[pSortableColumn]',
+  host: {
+    class: 'p-element',
+    '[class.p-sortable-column]': 'isEnabled()',
+    '[class.p-highlight]': 'sorted',
+    '[attr.tabindex]': 'isEnabled() ? "0" : null',
+    '[attr.role]': '"columnheader"',
+    '[attr.aria-sort]': 'sortOrder'
+  },
+  standalone: false
 })
 export class SortableColumn implements OnInit, OnDestroy {
     @Input('pSortableColumn') field: string;
@@ -2876,71 +2926,71 @@ export class SortableColumn implements OnInit, OnDestroy {
     subscription: Subscription;
 
     constructor(public dt: Table) {
-        if (this.isEnabled()) {
-            this.subscription = this.dt.tableService.sortSource$.subscribe((sortMeta) => {
-                this.updateSortState();
-            });
-        }
+      if (this.isEnabled()) {
+        this.subscription = this.dt.tableService.sortSource$.subscribe((sortMeta) => {
+          this.updateSortState();
+        });
+      }
     }
 
     ngOnInit() {
-        if (this.isEnabled()) {
-            this.updateSortState();
-        }
+      if (this.isEnabled()) {
+        this.updateSortState();
+      }
     }
 
     updateSortState() {
-        this.sorted = this.dt.isSorted(this.field);
-        this.sortOrder = this.sorted ? (this.dt.sortOrder === 1 ? 'ascending' : 'descending') : 'none';
+      this.sorted = this.dt.isSorted(this.field);
+      this.sortOrder = this.sorted ? (this.dt.sortOrder === 1 ? 'ascending' : 'descending') : 'none';
     }
 
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent) {
-        if (this.isEnabled() && !this.isFilterElement(<HTMLElement>event.target)) {
-            this.updateSortState();
-            this.dt.sort({
-                originalEvent: event,
-                field: this.field
-            });
+      if (this.isEnabled() && !this.isFilterElement(<HTMLElement>event.target)) {
+        this.updateSortState();
+        this.dt.sort({
+          originalEvent: event,
+          field: this.field
+        });
 
-            DomHandler.clearSelection();
-        }
+        DomHandler.clearSelection();
+      }
     }
 
     @HostListener('keydown.enter', ['$event'])
     onEnterKey(event: Event) {
-        this.onClick(<MouseEvent>event);
+      this.onClick(<MouseEvent>event);
     }
 
     isEnabled() {
-        return this.pSortableColumnDisabled !== true;
+      return this.pSortableColumnDisabled !== true;
     }
 
     isFilterElement(element: HTMLElement) {
-        return DomHandler.hasClass(element, 'pi-filter-icon') || DomHandler.hasClass(element, 'p-column-filter-menu-button');
+      return DomHandler.hasClass(element, 'pi-filter-icon') || DomHandler.hasClass(element, 'p-column-filter-menu-button');
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Component({
-    selector: 'p-sortIcon',
-    template: `
+  selector: 'p-sortIcon',
+  template: `
         <i class="p-sortable-column-icon pi pi-fw" [ngClass]="{ 'pi-sort-amount-up-alt': sortOrder === 1, 'pi-sort-amount-down': sortOrder === -1, 'pi-sort-alt': sortOrder === 0 }"></i>
         @if (isMultiSorted()) {
           <span class="p-sortable-column-badge">{{ getBadgeValue() }}</span>
         }
         `,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class SortIcon implements OnInit, OnDestroy {
     @Input() field: string;
@@ -2950,73 +3000,74 @@ export class SortIcon implements OnInit, OnDestroy {
     sortOrder: number;
 
     constructor(public dt: Table, public cd: ChangeDetectorRef) {
-        this.subscription = this.dt.tableService.sortSource$.subscribe((sortMeta) => {
-            this.updateSortState();
-        });
+      this.subscription = this.dt.tableService.sortSource$.subscribe((sortMeta) => {
+        this.updateSortState();
+      });
     }
 
     ngOnInit() {
-        this.updateSortState();
+      this.updateSortState();
     }
 
     onClick(event) {
-        event.preventDefault();
+      event.preventDefault();
     }
 
     updateSortState() {
-        if (this.dt.sortMode === 'single') {
-            this.sortOrder = this.dt.isSorted(this.field) ? this.dt.sortOrder : 0;
-        } else if (this.dt.sortMode === 'multiple') {
-            let sortMeta = this.dt.getSortMeta(this.field);
-            this.sortOrder = sortMeta ? sortMeta.order : 0;
-        }
+      if (this.dt.sortMode === 'single') {
+        this.sortOrder = this.dt.isSorted(this.field) ? this.dt.sortOrder : 0;
+      }
+      else if (this.dt.sortMode === 'multiple') {
+        const sortMeta = this.dt.getSortMeta(this.field);
+        this.sortOrder = sortMeta ? sortMeta.order : 0;
+      }
 
-        this.cd.markForCheck();
+      this.cd.markForCheck();
     }
 
     getMultiSortMetaIndex() {
-        let multiSortMeta = this.dt._multiSortMeta;
-        let index = -1;
+      const multiSortMeta = this.dt._multiSortMeta;
+      let index = -1;
 
-        if (multiSortMeta && this.dt.sortMode === 'multiple' && (this.dt.showInitialSortBadge || multiSortMeta.length > 1)) {
-            for (let i = 0; i < multiSortMeta.length; i++) {
-                let meta = multiSortMeta[i];
-                if (meta.field === this.field || meta.field === this.field) {
-                    index = i;
-                    break;
-                }
-            }
+      if (multiSortMeta && this.dt.sortMode === 'multiple' && (this.dt.showInitialSortBadge || multiSortMeta.length > 1)) {
+        for (let i = 0; i < multiSortMeta.length; i++) {
+          const meta = multiSortMeta[i];
+          if (meta.field === this.field || meta.field === this.field) {
+            index = i;
+            break;
+          }
         }
+      }
 
-        return index;
+      return index;
     }
 
     getBadgeValue() {
-        let index = this.getMultiSortMetaIndex();
+      const index = this.getMultiSortMetaIndex();
 
-        return this.dt.groupRowsBy && index > -1 ? index : index + 1;
+      return this.dt.groupRowsBy && index > -1 ? index : index + 1;
     }
 
     isMultiSorted() {
-        return this.dt.sortMode === 'multiple' && this.getMultiSortMetaIndex() > -1;
+      return this.dt.sortMode === 'multiple' && this.getMultiSortMetaIndex() > -1;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Directive({
-    selector: '[pSelectableRow]',
-    host: {
-        class: 'p-element',
-        '[class.p-selectable-row]': 'isEnabled()',
-        '[class.p-highlight]': 'selected',
-        '[attr.tabindex]': 'isEnabled() ? 0 : undefined'
-    },
-    standalone: false
+  selector: '[pSelectableRow]',
+  host: {
+    class: 'p-element',
+    '[class.p-selectable-row]': 'isEnabled()',
+    '[class.p-highlight]': 'selected',
+    '[attr.tabindex]': 'isEnabled() ? 0 : undefined'
+  },
+  standalone: false
 })
 export class SelectableRow implements OnInit, OnDestroy {
     @Input('pSelectableRow') data: any;
@@ -3030,82 +3081,82 @@ export class SelectableRow implements OnInit, OnDestroy {
     subscription: Subscription;
 
     constructor(public dt: Table, public tableService: TableService) {
-        if (this.isEnabled()) {
-            this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
-                this.selected = this.dt.isSelected(this.data);
-            });
-        }
+      if (this.isEnabled()) {
+        this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
+          this.selected = this.dt.isSelected(this.data);
+        });
+      }
     }
 
     ngOnInit() {
-        if (this.isEnabled()) {
-            this.selected = this.dt.isSelected(this.data);
-        }
+      if (this.isEnabled()) {
+        this.selected = this.dt.isSelected(this.data);
+      }
     }
 
     @HostListener('click', ['$event'])
     onClick(event: Event) {
-        if (this.isEnabled()) {
-            this.dt.handleRowClick({
-                originalEvent: event,
-                rowData: this.data,
-                rowIndex: this.index
-            });
-        }
+      if (this.isEnabled()) {
+        this.dt.handleRowClick({
+          originalEvent: event,
+          rowData: this.data,
+          rowIndex: this.index
+        });
+      }
     }
 
     @HostListener('touchend', ['$event'])
     onTouchEnd(event: Event) {
-        if (this.isEnabled()) {
-            this.dt.handleRowTouchEnd(event);
-        }
+      if (this.isEnabled()) {
+        this.dt.handleRowTouchEnd(event);
+      }
     }
 
     @HostListener('keydown.arrowdown', ['$event'])
     onArrowDownKeyDown(event: Event) {
-        if (!this.isEnabled()) {
-            return;
-        }
+      if (!this.isEnabled()) {
+        return;
+      }
 
-        const row = <HTMLTableRowElement>event.currentTarget;
-        const nextRow = this.findNextSelectableRow(row);
+      const row = <HTMLTableRowElement>event.currentTarget;
+      const nextRow = this.findNextSelectableRow(row);
 
-        if (nextRow) {
-            nextRow.focus();
-        }
+      if (nextRow) {
+        nextRow.focus();
+      }
 
-        event.preventDefault();
+      event.preventDefault();
     }
 
     @HostListener('keydown.arrowup', ['$event'])
     onArrowUpKeyDown(event: Event) {
-        if (!this.isEnabled()) {
-            return;
-        }
+      if (!this.isEnabled()) {
+        return;
+      }
 
-        const row = <HTMLTableRowElement>event.currentTarget;
-        const prevRow = this.findPrevSelectableRow(row);
+      const row = <HTMLTableRowElement>event.currentTarget;
+      const prevRow = this.findPrevSelectableRow(row);
 
-        if (prevRow) {
-            prevRow.focus();
-        }
+      if (prevRow) {
+        prevRow.focus();
+      }
 
-        event.preventDefault();
+      event.preventDefault();
     }
 
     @HostListener('keydown.enter', ['$event'])
     @HostListener('keydown.shift.enter', ['$event'])
     @HostListener('keydown.meta.enter', ['$event'])
     onEnterKeyDown(event: Event) {
-        if (!this.isEnabled()) {
-            return;
-        }
+      if (!this.isEnabled()) {
+        return;
+      }
 
-        this.dt.handleRowClick({
-            originalEvent: event,
-            rowData: this.data,
-            rowIndex: this.index
-        });
+      this.dt.handleRowClick({
+        originalEvent: event,
+        rowData: this.data,
+        rowIndex: this.index
+      });
     }
 
     @HostListener('keydown.pagedown')
@@ -3113,57 +3164,59 @@ export class SelectableRow implements OnInit, OnDestroy {
     @HostListener('keydown.home')
     @HostListener('keydown.end')
     onPageDownKeyDown() {
-        if (this.dt.virtualScroll) {
-            this.dt.scroller.elementViewChild.nativeElement.focus();
-        }
+      if (this.dt.virtualScroll) {
+        this.dt.scroller.elementViewChild.nativeElement.focus();
+      }
     }
 
     @HostListener('keydown.space')
     onSpaceKeydown() {
-        if (this.dt.virtualScroll && !this.dt.editingCell) {
-            this.dt.scroller.elementViewChild.nativeElement.focus();
-        }
+      if (this.dt.virtualScroll && !this.dt.editingCell) {
+        this.dt.scroller.elementViewChild.nativeElement.focus();
+      }
     }
 
     findNextSelectableRow(row: HTMLTableRowElement): HTMLTableRowElement {
-        let nextRow = <HTMLTableRowElement>row.nextElementSibling;
-        if (nextRow) {
-            if (DomHandler.hasClass(nextRow, 'p-selectable-row')) return nextRow;
-            else return this.findNextSelectableRow(nextRow);
-        } else {
-            return null;
-        }
+      const nextRow = <HTMLTableRowElement>row.nextElementSibling;
+      if (nextRow) {
+        if (DomHandler.hasClass(nextRow, 'p-selectable-row')) return nextRow;
+        else return this.findNextSelectableRow(nextRow);
+      }
+      else {
+        return null;
+      }
     }
 
     findPrevSelectableRow(row: HTMLTableRowElement): HTMLTableRowElement {
-        let prevRow = <HTMLTableRowElement>row.previousElementSibling;
-        if (prevRow) {
-            if (DomHandler.hasClass(prevRow, 'p-selectable-row')) return prevRow;
-            else return this.findPrevSelectableRow(prevRow);
-        } else {
-            return null;
-        }
+      const prevRow = <HTMLTableRowElement>row.previousElementSibling;
+      if (prevRow) {
+        if (DomHandler.hasClass(prevRow, 'p-selectable-row')) return prevRow;
+        else return this.findPrevSelectableRow(prevRow);
+      }
+      else {
+        return null;
+      }
     }
 
     isEnabled() {
-        return this.pSelectableRowDisabled !== true;
+      return this.pSelectableRowDisabled !== true;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Directive({
-    selector: '[pSelectableRowDblClick]',
-    host: {
-        class: 'p-element',
-        '[class.p-selectable-row]': 'isEnabled()',
-        '[class.p-highlight]': 'selected'
-    },
-    standalone: false
+  selector: '[pSelectableRowDblClick]',
+  host: {
+    class: 'p-element',
+    '[class.p-selectable-row]': 'isEnabled()',
+    '[class.p-highlight]': 'selected'
+  },
+  standalone: false
 })
 export class SelectableRowDblClick implements OnInit, OnDestroy {
     @Input('pSelectableRowDblClick') data: any;
@@ -3177,51 +3230,51 @@ export class SelectableRowDblClick implements OnInit, OnDestroy {
     subscription: Subscription;
 
     constructor(public dt: Table, public tableService: TableService) {
-        if (this.isEnabled()) {
-            this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
-                this.selected = this.dt.isSelected(this.data);
-            });
-        }
+      if (this.isEnabled()) {
+        this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
+          this.selected = this.dt.isSelected(this.data);
+        });
+      }
     }
 
     ngOnInit() {
-        if (this.isEnabled()) {
-            this.selected = this.dt.isSelected(this.data);
-        }
+      if (this.isEnabled()) {
+        this.selected = this.dt.isSelected(this.data);
+      }
     }
 
     @HostListener('dblclick', ['$event'])
     onClick(event: Event) {
-        if (this.isEnabled()) {
-            this.dt.handleRowClick({
-                originalEvent: event,
-                rowData: this.data,
-                rowIndex: this.index
-            });
-        }
+      if (this.isEnabled()) {
+        this.dt.handleRowClick({
+          originalEvent: event,
+          rowData: this.data,
+          rowIndex: this.index
+        });
+      }
     }
 
     isEnabled() {
-        return this.pSelectableRowDisabled !== true;
+      return this.pSelectableRowDisabled !== true;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Directive({
-    selector: '[pContextMenuRow]',
-    host: {
-        class: 'p-element',
-        '[class.p-highlight-contextmenu]': 'selected',
-        '[attr.tabindex]': 'isEnabled() ? 0 : undefined'
-    },
-    standalone: false
+  selector: '[pContextMenuRow]',
+  host: {
+    class: 'p-element',
+    '[class.p-highlight-contextmenu]': 'selected',
+    '[attr.tabindex]': 'isEnabled() ? 0 : undefined'
+  },
+  standalone: false
 })
-export class ContextMenuRow {
+export class ContextMenuRow implements OnDestroy {
     @Input('pContextMenuRow') data: any;
 
     @Input('pContextMenuRowIndex') index: number;
@@ -3233,44 +3286,44 @@ export class ContextMenuRow {
     subscription: Subscription;
 
     constructor(public dt: Table, public tableService: TableService, private el: ElementRef) {
-        if (this.isEnabled()) {
-            this.subscription = this.dt.tableService.contextMenuSource$.subscribe((data) => {
-                this.selected = this.dt.equals(this.data, data);
-            });
-        }
+      if (this.isEnabled()) {
+        this.subscription = this.dt.tableService.contextMenuSource$.subscribe((data) => {
+          this.selected = this.dt.equals(this.data, data);
+        });
+      }
     }
 
     @HostListener('contextmenu', ['$event'])
     onContextMenu(event: Event) {
-        if (this.isEnabled()) {
-            this.dt.handleRowRightClick({
-                originalEvent: event,
-                rowData: this.data,
-                rowIndex: this.index
-            });
+      if (this.isEnabled()) {
+        this.dt.handleRowRightClick({
+          originalEvent: event,
+          rowData: this.data,
+          rowIndex: this.index
+        });
 
-            this.el.nativeElement.focus();
-            event.preventDefault();
-        }
+        this.el.nativeElement.focus();
+        event.preventDefault();
+      }
     }
 
     isEnabled() {
-        return this.pContextMenuRowDisabled !== true;
+      return this.pContextMenuRowDisabled !== true;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Directive({
-    selector: '[pRowToggler]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pRowToggler]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class RowToggler {
     @Input('pRowToggler') data: any;
@@ -3281,23 +3334,23 @@ export class RowToggler {
 
     @HostListener('click', ['$event'])
     onClick(event: Event) {
-        if (this.isEnabled()) {
-            this.dt.toggleRow(this.data, event);
-            event.preventDefault();
-        }
+      if (this.isEnabled()) {
+        this.dt.toggleRow(this.data, event);
+        event.preventDefault();
+      }
     }
 
     isEnabled() {
-        return this.pRowTogglerDisabled !== true;
+      return this.pRowTogglerDisabled !== true;
     }
 }
 
 @Directive({
-    selector: '[pResizableColumn]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pResizableColumn]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class ResizableColumn implements AfterViewInit, OnDestroy {
     @Input() pResizableColumnDisabled: boolean;
@@ -3313,76 +3366,76 @@ export class ResizableColumn implements AfterViewInit, OnDestroy {
     constructor(public dt: Table, public el: ElementRef, public zone: NgZone) {}
 
     ngAfterViewInit() {
-        if (this.isEnabled()) {
-            DomHandler.addClass(this.el.nativeElement, 'p-resizable-column');
-            this.resizer = document.createElement('span');
-            this.resizer.className = 'p-column-resizer';
-            this.el.nativeElement.appendChild(this.resizer);
+      if (this.isEnabled()) {
+        DomHandler.addClass(this.el.nativeElement, 'p-resizable-column');
+        this.resizer = document.createElement('span');
+        this.resizer.className = 'p-column-resizer';
+        this.el.nativeElement.appendChild(this.resizer);
 
-            this.zone.runOutsideAngular(() => {
-                this.resizerMouseDownListener = this.onMouseDown.bind(this);
-                this.resizer.addEventListener('mousedown', this.resizerMouseDownListener);
-            });
-        }
+        this.zone.runOutsideAngular(() => {
+          this.resizerMouseDownListener = this.onMouseDown.bind(this);
+          this.resizer.addEventListener('mousedown', this.resizerMouseDownListener);
+        });
+      }
     }
 
     bindDocumentEvents() {
-        this.zone.runOutsideAngular(() => {
-            this.documentMouseMoveListener = this.onDocumentMouseMove.bind(this);
-            document.addEventListener('mousemove', this.documentMouseMoveListener);
+      this.zone.runOutsideAngular(() => {
+        this.documentMouseMoveListener = this.onDocumentMouseMove.bind(this);
+        document.addEventListener('mousemove', this.documentMouseMoveListener);
 
-            this.documentMouseUpListener = this.onDocumentMouseUp.bind(this);
-            document.addEventListener('mouseup', this.documentMouseUpListener);
-        });
+        this.documentMouseUpListener = this.onDocumentMouseUp.bind(this);
+        document.addEventListener('mouseup', this.documentMouseUpListener);
+      });
     }
 
     unbindDocumentEvents() {
-        if (this.documentMouseMoveListener) {
-            document.removeEventListener('mousemove', this.documentMouseMoveListener);
-            this.documentMouseMoveListener = null;
-        }
+      if (this.documentMouseMoveListener) {
+        document.removeEventListener('mousemove', this.documentMouseMoveListener);
+        this.documentMouseMoveListener = null;
+      }
 
-        if (this.documentMouseUpListener) {
-            document.removeEventListener('mouseup', this.documentMouseUpListener);
-            this.documentMouseUpListener = null;
-        }
+      if (this.documentMouseUpListener) {
+        document.removeEventListener('mouseup', this.documentMouseUpListener);
+        this.documentMouseUpListener = null;
+      }
     }
 
     onMouseDown(event: MouseEvent) {
-        if (event.which === 1) {
-            this.dt.onColumnResizeBegin(event);
-            this.bindDocumentEvents();
-        }
+      if (event.which === 1) {
+        this.dt.onColumnResizeBegin(event);
+        this.bindDocumentEvents();
+      }
     }
 
     onDocumentMouseMove(event: MouseEvent) {
-        this.dt.onColumnResize(event);
+      this.dt.onColumnResize(event);
     }
 
     onDocumentMouseUp(event: MouseEvent) {
-        this.dt.onColumnResizeEnd();
-        this.unbindDocumentEvents();
+      this.dt.onColumnResizeEnd();
+      this.unbindDocumentEvents();
     }
 
     isEnabled() {
-        return this.pResizableColumnDisabled !== true;
+      return this.pResizableColumnDisabled !== true;
     }
 
     ngOnDestroy() {
-        if (this.resizerMouseDownListener) {
-            this.resizer.removeEventListener('mousedown', this.resizerMouseDownListener);
-        }
+      if (this.resizerMouseDownListener) {
+        this.resizer.removeEventListener('mousedown', this.resizerMouseDownListener);
+      }
 
-        this.unbindDocumentEvents();
+      this.unbindDocumentEvents();
     }
 }
 
 @Directive({
-    selector: '[pReorderableColumn]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pReorderableColumn]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class ReorderableColumn implements AfterViewInit, OnDestroy {
     @Input() pReorderableColumnDisabled: boolean;
@@ -3400,100 +3453,100 @@ export class ReorderableColumn implements AfterViewInit, OnDestroy {
     constructor(public dt: Table, public el: ElementRef, public zone: NgZone) {}
 
     ngAfterViewInit() {
-        if (this.isEnabled()) {
-            this.bindEvents();
-        }
+      if (this.isEnabled()) {
+        this.bindEvents();
+      }
     }
 
     bindEvents() {
-        this.zone.runOutsideAngular(() => {
-            this.mouseDownListener = this.onMouseDown.bind(this);
-            this.el.nativeElement.addEventListener('mousedown', this.mouseDownListener);
+      this.zone.runOutsideAngular(() => {
+        this.mouseDownListener = this.onMouseDown.bind(this);
+        this.el.nativeElement.addEventListener('mousedown', this.mouseDownListener);
 
-            this.dragStartListener = this.onDragStart.bind(this);
-            this.el.nativeElement.addEventListener('dragstart', this.dragStartListener);
+        this.dragStartListener = this.onDragStart.bind(this);
+        this.el.nativeElement.addEventListener('dragstart', this.dragStartListener);
 
-            this.dragOverListener = this.onDragOver.bind(this);
-            this.el.nativeElement.addEventListener('dragover', this.dragOverListener);
+        this.dragOverListener = this.onDragOver.bind(this);
+        this.el.nativeElement.addEventListener('dragover', this.dragOverListener);
 
-            this.dragEnterListener = this.onDragEnter.bind(this);
-            this.el.nativeElement.addEventListener('dragenter', this.dragEnterListener);
+        this.dragEnterListener = this.onDragEnter.bind(this);
+        this.el.nativeElement.addEventListener('dragenter', this.dragEnterListener);
 
-            this.dragLeaveListener = this.onDragLeave.bind(this);
-            this.el.nativeElement.addEventListener('dragleave', this.dragLeaveListener);
-        });
+        this.dragLeaveListener = this.onDragLeave.bind(this);
+        this.el.nativeElement.addEventListener('dragleave', this.dragLeaveListener);
+      });
     }
 
     unbindEvents() {
-        if (this.mouseDownListener) {
-            this.el.nativeElement.removeEventListener('mousedown', this.mouseDownListener);
-            this.mouseDownListener = null;
-        }
+      if (this.mouseDownListener) {
+        this.el.nativeElement.removeEventListener('mousedown', this.mouseDownListener);
+        this.mouseDownListener = null;
+      }
 
-        if (this.dragOverListener) {
-            this.el.nativeElement.removeEventListener('dragover', this.dragOverListener);
-            this.dragOverListener = null;
-        }
+      if (this.dragOverListener) {
+        this.el.nativeElement.removeEventListener('dragover', this.dragOverListener);
+        this.dragOverListener = null;
+      }
 
-        if (this.dragStartListener) {
-            this.el.nativeElement.removeEventListener('dragstart', this.dragStartListener);
-            this.dragStartListener = null;
-        }
+      if (this.dragStartListener) {
+        this.el.nativeElement.removeEventListener('dragstart', this.dragStartListener);
+        this.dragStartListener = null;
+      }
 
-        if (this.dragEnterListener) {
-            this.el.nativeElement.removeEventListener('dragenter', this.dragEnterListener);
-            this.dragEnterListener = null;
-        }
+      if (this.dragEnterListener) {
+        this.el.nativeElement.removeEventListener('dragenter', this.dragEnterListener);
+        this.dragEnterListener = null;
+      }
 
-        if (this.dragLeaveListener) {
-            this.el.nativeElement.removeEventListener('dragleave', this.dragLeaveListener);
-            this.dragLeaveListener = null;
-        }
+      if (this.dragLeaveListener) {
+        this.el.nativeElement.removeEventListener('dragleave', this.dragLeaveListener);
+        this.dragLeaveListener = null;
+      }
     }
 
     onMouseDown(event) {
-        if (event.target.nodeName === 'INPUT' || event.target.nodeName === 'TEXTAREA' || DomHandler.hasClass(event.target, 'p-column-resizer')) this.el.nativeElement.draggable = false;
-        else this.el.nativeElement.draggable = true;
+      if (event.target.nodeName === 'INPUT' || event.target.nodeName === 'TEXTAREA' || DomHandler.hasClass(event.target, 'p-column-resizer')) this.el.nativeElement.draggable = false;
+      else this.el.nativeElement.draggable = true;
     }
 
     onDragStart(event) {
-        this.dt.onColumnDragStart(event, this.el.nativeElement);
+      this.dt.onColumnDragStart(event, this.el.nativeElement);
     }
 
     onDragOver(event) {
-        event.preventDefault();
+      event.preventDefault();
     }
 
     onDragEnter(event) {
-        this.dt.onColumnDragEnter(event, this.el.nativeElement);
+      this.dt.onColumnDragEnter(event, this.el.nativeElement);
     }
 
     onDragLeave(event) {
-        this.dt.onColumnDragLeave(event);
+      this.dt.onColumnDragLeave(event);
     }
 
     @HostListener('drop', ['$event'])
     onDrop(event) {
-        if (this.isEnabled()) {
-            this.dt.onColumnDrop(event, this.el.nativeElement);
-        }
+      if (this.isEnabled()) {
+        this.dt.onColumnDrop(event, this.el.nativeElement);
+      }
     }
 
     isEnabled() {
-        return this.pReorderableColumnDisabled !== true;
+      return this.pReorderableColumnDisabled !== true;
     }
 
     ngOnDestroy() {
-        this.unbindEvents();
+      this.unbindEvents();
     }
 }
 
 @Directive({
-    selector: '[pEditableColumn]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pEditableColumn]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class EditableColumn implements AfterViewInit, OnDestroy {
     @Input('pEditableColumn') data: any;
@@ -3511,313 +3564,320 @@ export class EditableColumn implements AfterViewInit, OnDestroy {
     constructor(public dt: Table, public el: ElementRef, public zone: NgZone) {}
 
     ngAfterViewInit() {
-        if (this.isEnabled()) {
-            DomHandler.addClass(this.el.nativeElement, 'p-editable-column');
-        }
+      if (this.isEnabled()) {
+        DomHandler.addClass(this.el.nativeElement, 'p-editable-column');
+      }
     }
 
     @HostListener('click', ['$event'])
     onClick(event: MouseEvent) {
-        if (this.isEnabled()) {
-            this.dt.selfClick = true;
+      if (this.isEnabled()) {
+        this.dt.selfClick = true;
 
-            if (this.dt.editingCell) {
-                if (this.dt.editingCell !== this.el.nativeElement) {
-                    if (!this.dt.isEditingCellValid()) {
-                        return;
-                    }
-
-                    this.closeEditingCell(true, event);
-                    this.openCell();
-                }
-            } else {
-                this.openCell();
+        if (this.dt.editingCell) {
+          if (this.dt.editingCell !== this.el.nativeElement) {
+            if (!this.dt.isEditingCellValid()) {
+              return;
             }
+
+            this.closeEditingCell(true, event);
+            this.openCell();
+          }
         }
+        else {
+          this.openCell();
+        }
+      }
     }
 
     openCell() {
-        this.dt.updateEditingCell(this.el.nativeElement, this.data, this.field, this.rowIndex);
-        DomHandler.addClass(this.el.nativeElement, 'p-cell-editing');
-        this.dt.onEditInit.emit({ field: this.field, data: this.data, index: this.rowIndex });
-        this.zone.runOutsideAngular(() => {
-            setTimeout(() => {
-                let focusCellSelector = this.pFocusCellSelector || 'input, textarea, select';
-                let focusableElement = DomHandler.findSingle(this.el.nativeElement, focusCellSelector);
+      this.dt.updateEditingCell(this.el.nativeElement, this.data, this.field, this.rowIndex);
+      DomHandler.addClass(this.el.nativeElement, 'p-cell-editing');
+      this.dt.onEditInit.emit({ field: this.field, data: this.data, index: this.rowIndex });
+      this.zone.runOutsideAngular(() => {
+        setTimeout(() => {
+          const focusCellSelector = this.pFocusCellSelector || 'input, textarea, select';
+          const focusableElement = DomHandler.findSingle(this.el.nativeElement, focusCellSelector);
 
-                if (focusableElement) {
-                    focusableElement.focus();
-                }
-            }, 50);
-        });
+          if (focusableElement) {
+            focusableElement.focus();
+          }
+        }, 50);
+      });
 
-        this.overlayEventListener = (e) => {
-            if (this.el && this.el.nativeElement.contains(e.target)) {
-                this.dt.selfClick = true;
-            }
-        };
+      this.overlayEventListener = (e) => {
+        if (this.el && this.el.nativeElement.contains(e.target)) {
+          this.dt.selfClick = true;
+        }
+      };
 
-        this.dt.overlaySubscription = this.dt.overlayService.clickObservable.subscribe(this.overlayEventListener);
+      this.dt.overlaySubscription = this.dt.overlayService.clickObservable.subscribe(this.overlayEventListener);
     }
 
     closeEditingCell(completed, event) {
-        if (completed) {
-            this.dt.onEditComplete.emit({ field: this.dt.editingCellField, data: this.data, originalEvent: event, index: this.dt.editingCellRowIndex });
-        } else {
-            this.dt.onEditCancel.emit({ field: this.dt.editingCellField, data: this.dt.editingCellData, originalEvent: event, index: this.dt.editingCellRowIndex });
+      if (completed) {
+        this.dt.onEditComplete.emit({ field: this.dt.editingCellField, data: this.data, originalEvent: event, index: this.dt.editingCellRowIndex });
+      }
+      else {
+        this.dt.onEditCancel.emit({ field: this.dt.editingCellField, data: this.dt.editingCellData, originalEvent: event, index: this.dt.editingCellRowIndex });
 
-            this.dt.value.forEach((element) => {
-                if (element[this.dt.editingCellField] === this.data) {
-                    element[this.dt.editingCellField] = this.dt.editingCellData;
-                }
-            });
-        }
+        this.dt.value.forEach((element) => {
+          if (element[this.dt.editingCellField] === this.data) {
+            element[this.dt.editingCellField] = this.dt.editingCellData;
+          }
+        });
+      }
 
-        DomHandler.removeClass(this.dt.editingCell, 'p-cell-editing');
-        this.dt.editingCell = null;
-        this.dt.editingCellData = null;
-        this.dt.editingCellField = null;
-        this.dt.unbindDocumentEditListener();
+      DomHandler.removeClass(this.dt.editingCell, 'p-cell-editing');
+      this.dt.editingCell = null;
+      this.dt.editingCellData = null;
+      this.dt.editingCellField = null;
+      this.dt.unbindDocumentEditListener();
 
-        if (this.dt.overlaySubscription) {
-            this.dt.overlaySubscription.unsubscribe();
-        }
+      if (this.dt.overlaySubscription) {
+        this.dt.overlaySubscription.unsubscribe();
+      }
     }
 
     @HostListener('keydown.enter', ['$event'])
     onEnterKeyDown(event: Event) {
-        if (this.isEnabled()) {
-            if (this.dt.isEditingCellValid()) {
-                this.closeEditingCell(true, event);
-            }
-
-            event.preventDefault();
+      if (this.isEnabled()) {
+        if (this.dt.isEditingCellValid()) {
+          this.closeEditingCell(true, event);
         }
+
+        event.preventDefault();
+      }
     }
 
     @HostListener('keydown.tab', ['$event'])
     onTabKeyDown(event: Event) {
-        if (this.isEnabled()) {
-            if (this.dt.isEditingCellValid()) {
-                this.closeEditingCell(true, event);
-            }
-
-            event.preventDefault();
+      if (this.isEnabled()) {
+        if (this.dt.isEditingCellValid()) {
+          this.closeEditingCell(true, event);
         }
+
+        event.preventDefault();
+      }
     }
 
     @HostListener('keydown.escape', ['$event'])
     onEscapeKeyDown(event: Event) {
-        if (this.isEnabled()) {
-            if (this.dt.isEditingCellValid()) {
-                this.closeEditingCell(false, event);
-            }
-
-            event.preventDefault();
+      if (this.isEnabled()) {
+        if (this.dt.isEditingCellValid()) {
+          this.closeEditingCell(false, event);
         }
+
+        event.preventDefault();
+      }
     }
 
     @HostListener('keydown.tab', ['$event'])
     @HostListener('keydown.shift.tab', ['$event'])
     @HostListener('keydown.meta.tab', ['$event'])
     onShiftKeyDown(event: Event) {
-        if (this.isEnabled()) {
-            if ((<KeyboardEvent>event).shiftKey) this.moveToPreviousCell(<KeyboardEvent>event);
-            else {
-                this.moveToNextCell(<KeyboardEvent>event);
-            }
+      if (this.isEnabled()) {
+        if ((<KeyboardEvent>event).shiftKey) this.moveToPreviousCell(<KeyboardEvent>event);
+        else {
+          this.moveToNextCell(<KeyboardEvent>event);
         }
+      }
     }
     @HostListener('keydown.arrowdown', ['$event'])
     onArrowDown(event: Event) {
-        if (this.isEnabled()) {
-            let currentCell = this.findCell((<KeyboardEvent>event).target);
-            if (currentCell) {
-                let cellIndex = DomHandler.index(currentCell);
-                let targetCell = this.findNextEditableColumnByIndex(currentCell, cellIndex);
+      if (this.isEnabled()) {
+        const currentCell = this.findCell((<KeyboardEvent>event).target);
+        if (currentCell) {
+          const cellIndex = DomHandler.index(currentCell);
+          const targetCell = this.findNextEditableColumnByIndex(currentCell, cellIndex);
 
-                if (targetCell) {
-                    if (this.dt.isEditingCellValid()) {
-                        this.closeEditingCell(true, event);
-                    }
-
-                    DomHandler.invokeElementMethod(event.target, 'blur');
-                    DomHandler.invokeElementMethod(targetCell, 'click');
-                }
-
-                event.preventDefault();
+          if (targetCell) {
+            if (this.dt.isEditingCellValid()) {
+              this.closeEditingCell(true, event);
             }
+
+            DomHandler.invokeElementMethod(event.target, 'blur');
+            DomHandler.invokeElementMethod(targetCell, 'click');
+          }
+
+          event.preventDefault();
         }
+      }
     }
 
     @HostListener('keydown.arrowup', ['$event'])
     onArrowUp(event: Event) {
-        if (this.isEnabled()) {
-            let currentCell = this.findCell(event.target);
-            if (currentCell) {
-                let cellIndex = DomHandler.index(currentCell);
-                let targetCell = this.findPrevEditableColumnByIndex(currentCell, cellIndex);
+      if (this.isEnabled()) {
+        const currentCell = this.findCell(event.target);
+        if (currentCell) {
+          const cellIndex = DomHandler.index(currentCell);
+          const targetCell = this.findPrevEditableColumnByIndex(currentCell, cellIndex);
 
-                if (targetCell) {
-                    if (this.dt.isEditingCellValid()) {
-                        this.closeEditingCell(true, event);
-                    }
-
-                    DomHandler.invokeElementMethod(event.target, 'blur');
-                    DomHandler.invokeElementMethod(targetCell, 'click');
-                }
-
-                event.preventDefault();
+          if (targetCell) {
+            if (this.dt.isEditingCellValid()) {
+              this.closeEditingCell(true, event);
             }
+
+            DomHandler.invokeElementMethod(event.target, 'blur');
+            DomHandler.invokeElementMethod(targetCell, 'click');
+          }
+
+          event.preventDefault();
         }
+      }
     }
 
     @HostListener('keydown.arrowleft', ['$event'])
     onArrowLeft(event: Event) {
-        if (this.isEnabled()) {
-            this.moveToPreviousCell(<KeyboardEvent>event);
-        }
+      if (this.isEnabled()) {
+        this.moveToPreviousCell(<KeyboardEvent>event);
+      }
     }
 
     @HostListener('keydown.arrowright', ['$event'])
     onArrowRight(event: Event) {
-        if (this.isEnabled()) {
-            this.moveToNextCell(<KeyboardEvent>event);
-        }
+      if (this.isEnabled()) {
+        this.moveToNextCell(<KeyboardEvent>event);
+      }
     }
 
     findCell(element) {
-        if (element) {
-            let cell = element;
-            while (cell && !DomHandler.hasClass(cell, 'p-cell-editing')) {
-                cell = cell.parentElement;
-            }
-
-            return cell;
-        } else {
-            return null;
+      if (element) {
+        let cell = element;
+        while (cell && !DomHandler.hasClass(cell, 'p-cell-editing')) {
+          cell = cell.parentElement;
         }
+
+        return cell;
+      }
+      else {
+        return null;
+      }
     }
 
     moveToPreviousCell(event: KeyboardEvent) {
-        let currentCell = this.findCell(event.target);
-        if (currentCell) {
-            let targetCell = this.findPreviousEditableColumn(currentCell);
+      const currentCell = this.findCell(event.target);
+      if (currentCell) {
+        const targetCell = this.findPreviousEditableColumn(currentCell);
 
-            if (targetCell) {
-                if (this.dt.isEditingCellValid()) {
-                    this.closeEditingCell(true, event);
-                }
+        if (targetCell) {
+          if (this.dt.isEditingCellValid()) {
+            this.closeEditingCell(true, event);
+          }
 
-                DomHandler.invokeElementMethod(event.target, 'blur');
-                DomHandler.invokeElementMethod(targetCell, 'click');
-                event.preventDefault();
-            }
+          DomHandler.invokeElementMethod(event.target, 'blur');
+          DomHandler.invokeElementMethod(targetCell, 'click');
+          event.preventDefault();
         }
+      }
     }
 
     moveToNextCell(event: KeyboardEvent) {
-        let currentCell = this.findCell(event.target);
-        if (currentCell) {
-            let targetCell = this.findNextEditableColumn(currentCell);
+      const currentCell = this.findCell(event.target);
+      if (currentCell) {
+        const targetCell = this.findNextEditableColumn(currentCell);
 
-            if (targetCell) {
-                if (this.dt.isEditingCellValid()) {
-                    this.closeEditingCell(true, event);
-                }
+        if (targetCell) {
+          if (this.dt.isEditingCellValid()) {
+            this.closeEditingCell(true, event);
+          }
 
-                DomHandler.invokeElementMethod(event.target, 'blur');
-                DomHandler.invokeElementMethod(targetCell, 'click');
-                event.preventDefault();
-            }
+          DomHandler.invokeElementMethod(event.target, 'blur');
+          DomHandler.invokeElementMethod(targetCell, 'click');
+          event.preventDefault();
         }
+      }
     }
 
     findPreviousEditableColumn(cell: Element) {
-        let prevCell = cell.previousElementSibling;
+      let prevCell = cell.previousElementSibling;
 
-        if (!prevCell) {
-            let previousRow = cell.parentElement.previousElementSibling;
-            if (previousRow) {
-                prevCell = previousRow.lastElementChild;
-            }
+      if (!prevCell) {
+        const previousRow = cell.parentElement.previousElementSibling;
+        if (previousRow) {
+          prevCell = previousRow.lastElementChild;
         }
+      }
 
-        if (prevCell) {
-            if (DomHandler.hasClass(prevCell, 'p-editable-column')) return prevCell;
-            else return this.findPreviousEditableColumn(prevCell);
-        } else {
-            return null;
-        }
+      if (prevCell) {
+        if (DomHandler.hasClass(prevCell, 'p-editable-column')) return prevCell;
+        else return this.findPreviousEditableColumn(prevCell);
+      }
+      else {
+        return null;
+      }
     }
 
     findNextEditableColumn(cell: Element) {
-        let nextCell = cell.nextElementSibling;
+      let nextCell = cell.nextElementSibling;
 
-        if (!nextCell) {
-            let nextRow = cell.parentElement.nextElementSibling;
-            if (nextRow) {
-                nextCell = nextRow.firstElementChild;
-            }
+      if (!nextCell) {
+        const nextRow = cell.parentElement.nextElementSibling;
+        if (nextRow) {
+          nextCell = nextRow.firstElementChild;
         }
+      }
 
-        if (nextCell) {
-            if (DomHandler.hasClass(nextCell, 'p-editable-column')) return nextCell;
-            else return this.findNextEditableColumn(nextCell);
-        } else {
-            return null;
-        }
+      if (nextCell) {
+        if (DomHandler.hasClass(nextCell, 'p-editable-column')) return nextCell;
+        else return this.findNextEditableColumn(nextCell);
+      }
+      else {
+        return null;
+      }
     }
 
     findNextEditableColumnByIndex(cell: Element, index: number) {
-        let nextRow = cell.parentElement.nextElementSibling;
+      const nextRow = cell.parentElement.nextElementSibling;
 
-        if (nextRow) {
-            let nextCell = nextRow.children[index];
+      if (nextRow) {
+        const nextCell = nextRow.children[index];
 
-            if (nextCell && DomHandler.hasClass(nextCell, 'p-editable-column')) {
-                return nextCell;
-            }
-
-            return null;
-        } else {
-            return null;
+        if (nextCell && DomHandler.hasClass(nextCell, 'p-editable-column')) {
+          return nextCell;
         }
+
+        return null;
+      }
+      else {
+        return null;
+      }
     }
 
     findPrevEditableColumnByIndex(cell: Element, index: number) {
-        let prevRow = cell.parentElement.previousElementSibling;
+      const prevRow = cell.parentElement.previousElementSibling;
 
-        if (prevRow) {
-            let prevCell = prevRow.children[index];
+      if (prevRow) {
+        const prevCell = prevRow.children[index];
 
-            if (prevCell && DomHandler.hasClass(prevCell, 'p-editable-column')) {
-                return prevCell;
-            }
-
-            return null;
-        } else {
-            return null;
+        if (prevCell && DomHandler.hasClass(prevCell, 'p-editable-column')) {
+          return prevCell;
         }
+
+        return null;
+      }
+      else {
+        return null;
+      }
     }
 
     isEnabled() {
-        return this.pEditableColumnDisabled !== true;
+      return this.pEditableColumnDisabled !== true;
     }
 
     ngOnDestroy() {
-        if (this.dt.overlaySubscription) {
-            this.dt.overlaySubscription.unsubscribe();
-        }
+      if (this.dt.overlaySubscription) {
+        this.dt.overlaySubscription.unsubscribe();
+      }
     }
 }
 
 @Directive({
-    selector: '[pEditableRow]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pEditableRow]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class EditableRow {
     @Input('pEditableRow') data: any;
@@ -3827,64 +3887,64 @@ export class EditableRow {
     constructor(public el: ElementRef) {}
 
     isEnabled() {
-        return this.pEditableRowDisabled !== true;
+      return this.pEditableRowDisabled !== true;
     }
 }
 
 @Directive({
-    selector: '[pInitEditableRow]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pInitEditableRow]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class InitEditableRow {
-    constructor(public dt: Table, public editableRow: EditableRow) {}
+  constructor(public dt: Table, public editableRow: EditableRow) {}
 
     @HostListener('click', ['$event'])
-    onClick(event: Event) {
-        this.dt.initRowEdit(this.editableRow.data);
-        event.preventDefault();
-    }
+  onClick(event: Event) {
+    this.dt.initRowEdit(this.editableRow.data);
+    event.preventDefault();
+  }
 }
 
 @Directive({
-    selector: '[pSaveEditableRow]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pSaveEditableRow]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class SaveEditableRow {
-    constructor(public dt: Table, public editableRow: EditableRow) {}
+  constructor(public dt: Table, public editableRow: EditableRow) {}
 
     @HostListener('click', ['$event'])
-    onClick(event: Event) {
-        this.dt.saveRowEdit(this.editableRow.data, this.editableRow.el.nativeElement);
-        event.preventDefault();
-    }
+  onClick(event: Event) {
+    this.dt.saveRowEdit(this.editableRow.data, this.editableRow.el.nativeElement);
+    event.preventDefault();
+  }
 }
 
 @Directive({
-    selector: '[pCancelEditableRow]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pCancelEditableRow]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class CancelEditableRow {
-    constructor(public dt: Table, public editableRow: EditableRow) {}
+  constructor(public dt: Table, public editableRow: EditableRow) {}
 
     @HostListener('click', ['$event'])
-    onClick(event: Event) {
-        this.dt.cancelRowEdit(this.editableRow.data);
-        event.preventDefault();
-    }
+  onClick(event: Event) {
+    this.dt.cancelRowEdit(this.editableRow.data);
+    event.preventDefault();
+  }
 }
 
 @Component({
-    selector: 'p-cellEditor',
-    template: `
+  selector: 'p-cellEditor',
+  template: `
         @if (editing) {
           <ng-container *ngTemplateOutlet="inputTemplate"></ng-container>
         }
@@ -3892,11 +3952,11 @@ export class CancelEditableRow {
           <ng-container *ngTemplateOutlet="outputTemplate"></ng-container>
         }
         `,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class CellEditor implements AfterContentInit {
     @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
@@ -3908,27 +3968,27 @@ export class CellEditor implements AfterContentInit {
     constructor(public dt: Table, @Optional() public editableColumn: EditableColumn, @Optional() public editableRow: EditableRow) {}
 
     ngAfterContentInit() {
-        this.templates.forEach((item) => {
-            switch (item.getType()) {
-                case 'input':
-                    this.inputTemplate = item.template;
-                    break;
+      this.templates.forEach((item) => {
+        switch (item.getType()) {
+        case 'input':
+          this.inputTemplate = item.template;
+          break;
 
-                case 'output':
-                    this.outputTemplate = item.template;
-                    break;
-            }
-        });
+        case 'output':
+          this.outputTemplate = item.template;
+          break;
+        }
+      });
     }
 
     get editing(): boolean {
-        return (this.dt.editingCell && this.editableColumn && this.dt.editingCell === this.editableColumn.el.nativeElement) || (this.editableRow && this.dt.editMode === 'row' && this.dt.isRowEditing(this.editableRow.data));
+      return (this.dt.editingCell && this.editableColumn && this.dt.editingCell === this.editableColumn.el.nativeElement) || (this.editableRow && this.dt.editMode === 'row' && this.dt.isRowEditing(this.editableRow.data));
     }
 }
 
 @Component({
-    selector: 'p-tableRadioButton',
-    template: `
+  selector: 'p-tableRadioButton',
+  template: `
         <div class="p-radiobutton p-component" [ngClass]="{ 'p-radiobutton-focused': focused, 'p-radiobutton-disabled': disabled }" (click)="onClick($event)">
             <div class="p-hidden-accessible">
                 <input type="radio" [attr.id]="inputId" [attr.name]="name" [checked]="checked" (focus)="onFocus()" (blur)="onBlur()" [disabled]="disabled" [attr.aria-label]="ariaLabel" />
@@ -3938,14 +3998,14 @@ export class CellEditor implements AfterContentInit {
             </div>
         </div>
     `,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
-export class TableRadioButton {
+export class TableRadioButton implements OnInit, OnDestroy {
     @Input() disabled: boolean;
 
     @Input() value: any;
@@ -3965,47 +4025,47 @@ export class TableRadioButton {
     subscription: Subscription;
 
     constructor(public dt: Table, public tableService: TableService, public cd: ChangeDetectorRef) {
-        this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
-            this.checked = this.dt.isSelected(this.value);
-            this.cd.markForCheck();
-        });
+      this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
+        this.checked = this.dt.isSelected(this.value);
+        this.cd.markForCheck();
+      });
     }
 
     ngOnInit() {
-        this.checked = this.dt.isSelected(this.value);
+      this.checked = this.dt.isSelected(this.value);
     }
 
     onClick(event: Event) {
-        if (!this.disabled) {
-            this.dt.toggleRowWithRadio(
-                {
-                    originalEvent: event,
-                    rowIndex: this.index
-                },
-                this.value
-            );
-        }
-        DomHandler.clearSelection();
+      if (!this.disabled) {
+        this.dt.toggleRowWithRadio(
+          {
+            originalEvent: event,
+            rowIndex: this.index
+          },
+          this.value
+        );
+      }
+      DomHandler.clearSelection();
     }
 
     onFocus() {
-        this.focused = true;
+      this.focused = true;
     }
 
     onBlur() {
-        this.focused = false;
+      this.focused = false;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Component({
-    selector: 'p-tableCheckbox',
-    template: `
+  selector: 'p-tableCheckbox',
+  template: `
         <div class="p-checkbox p-component" [ngClass]="{ 'p-checkbox-focused': focused, 'p-checkbox-disabled': disabled }" (click)="onClick($event)">
             <div class="p-hidden-accessible">
                 <input type="checkbox" [attr.id]="inputId" [attr.name]="name" [checked]="checked" (focus)="onFocus()" (blur)="onBlur()" [disabled]="disabled" [attr.required]="required" [attr.aria-label]="ariaLabel" />
@@ -4015,14 +4075,14 @@ export class TableRadioButton {
             </div>
         </div>
     `,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
-export class TableCheckbox {
+export class TableCheckbox implements OnInit, OnDestroy {
     @Input() disabled: boolean;
 
     @Input() value: any;
@@ -4044,47 +4104,47 @@ export class TableCheckbox {
     subscription: Subscription;
 
     constructor(public dt: Table, public tableService: TableService, public cd: ChangeDetectorRef) {
-        this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
-            this.checked = this.dt.isSelected(this.value);
-            this.cd.markForCheck();
-        });
+      this.subscription = this.dt.tableService.selectionSource$.subscribe(() => {
+        this.checked = this.dt.isSelected(this.value);
+        this.cd.markForCheck();
+      });
     }
 
     ngOnInit() {
-        this.checked = this.dt.isSelected(this.value);
+      this.checked = this.dt.isSelected(this.value);
     }
 
     onClick(event: Event) {
-        if (!this.disabled) {
-            this.dt.toggleRowWithCheckbox(
-                {
-                    originalEvent: event,
-                    rowIndex: this.index
-                },
-                this.value
-            );
-        }
-        DomHandler.clearSelection();
+      if (!this.disabled) {
+        this.dt.toggleRowWithCheckbox(
+          {
+            originalEvent: event,
+            rowIndex: this.index
+          },
+          this.value
+        );
+      }
+      DomHandler.clearSelection();
     }
 
     onFocus() {
-        this.focused = true;
+      this.focused = true;
     }
 
     onBlur() {
-        this.focused = false;
+      this.focused = false;
     }
 
     ngOnDestroy() {
-        if (this.subscription) {
-            this.subscription.unsubscribe();
-        }
+      if (this.subscription) {
+        this.subscription.unsubscribe();
+      }
     }
 }
 
 @Component({
-    selector: 'p-tableHeaderCheckbox',
-    template: `
+  selector: 'p-tableHeaderCheckbox',
+  template: `
         <div class="p-checkbox p-component" [ngClass]="{ 'p-checkbox-focused': focused, 'p-checkbox-disabled': isDisabled() }" (click)="onClick($event)">
             <div class="p-hidden-accessible">
                 <input #cb type="checkbox" [attr.id]="inputId" [attr.name]="name" [checked]="checked" (focus)="onFocus()" (blur)="onBlur()" [disabled]="isDisabled()" [attr.aria-label]="ariaLabel" />
@@ -4094,14 +4154,14 @@ export class TableCheckbox {
             </div>
         </div>
     `,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
-export class TableHeaderCheckbox {
+export class TableHeaderCheckbox implements OnInit, OnDestroy {
     @Input() disabled: boolean;
 
     @Input() inputId: string;
@@ -4119,72 +4179,73 @@ export class TableHeaderCheckbox {
     valueChangeSubscription: Subscription;
 
     constructor(public dt: Table, public tableService: TableService, public cd: ChangeDetectorRef) {
-        this.valueChangeSubscription = this.dt.tableService.valueSource$.subscribe(() => {
-            this.checked = this.updateCheckedState();
-        });
+      this.valueChangeSubscription = this.dt.tableService.valueSource$.subscribe(() => {
+        this.checked = this.updateCheckedState();
+      });
 
-        this.selectionChangeSubscription = this.dt.tableService.selectionSource$.subscribe(() => {
-            this.checked = this.updateCheckedState();
-        });
+      this.selectionChangeSubscription = this.dt.tableService.selectionSource$.subscribe(() => {
+        this.checked = this.updateCheckedState();
+      });
     }
 
     ngOnInit() {
-        this.checked = this.updateCheckedState();
+      this.checked = this.updateCheckedState();
     }
 
     onClick(event: Event) {
-        if (!this.disabled) {
-            if (this.dt.value && this.dt.value.length > 0) {
-                this.dt.toggleRowsWithCheckbox(event, !this.checked);
-            }
+      if (!this.disabled) {
+        if (this.dt.value && this.dt.value.length > 0) {
+          this.dt.toggleRowsWithCheckbox(event, !this.checked);
         }
+      }
 
-        DomHandler.clearSelection();
+      DomHandler.clearSelection();
     }
 
     onFocus() {
-        this.focused = true;
+      this.focused = true;
     }
 
     onBlur() {
-        this.focused = false;
+      this.focused = false;
     }
 
     isDisabled() {
-        return this.disabled || !this.dt.value || !this.dt.value.length;
+      return this.disabled || !this.dt.value || !this.dt.value.length;
     }
 
     ngOnDestroy() {
-        if (this.selectionChangeSubscription) {
-            this.selectionChangeSubscription.unsubscribe();
-        }
+      if (this.selectionChangeSubscription) {
+        this.selectionChangeSubscription.unsubscribe();
+      }
 
-        if (this.valueChangeSubscription) {
-            this.valueChangeSubscription.unsubscribe();
-        }
+      if (this.valueChangeSubscription) {
+        this.valueChangeSubscription.unsubscribe();
+      }
     }
 
     updateCheckedState() {
-        this.cd.markForCheck();
+      this.cd.markForCheck();
 
-        if (this.dt._selectAll !== null) {
-            return this.dt._selectAll;
-        } else {
-            const data = this.dt.selectionPageOnly ? this.dt.dataToRender(this.dt.processedData) : this.dt.processedData;
-            const val = this.dt.frozenValue ? [...this.dt.frozenValue, ...data] : data;
-            const selectableVal = this.dt.rowSelectable ? val.filter((data, index) => this.dt.rowSelectable({ data, index })) : val;
+      if (this.dt._selectAll !== null) {
+        return this.dt._selectAll;
+      }
+      else {
+        const data = this.dt.selectionPageOnly ? this.dt.dataToRender(this.dt.processedData) : this.dt.processedData;
+        const val = this.dt.frozenValue ? [...this.dt.frozenValue, ...data] : data;
+        const selectableVal = this.dt.rowSelectable ? val.filter((data, index) => this.dt.rowSelectable({ data, index })) : val;
 
-            return ObjectUtils.isNotEmpty(selectableVal) && ObjectUtils.isNotEmpty(this.dt.selection) && selectableVal.every((v) => this.dt.selection.some((s) => this.dt.equals(v, s)));
-        }
+        return ObjectUtils.isNotEmpty(selectableVal) && ObjectUtils.isNotEmpty(this.dt.selection) && selectableVal.every((v) => this.dt.selection.some((s) => this.dt.equals(v, s)));
+      }
     }
 }
 
 @Directive({
-    selector: '[pReorderableRowHandle]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pReorderableRowHandle]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class ReorderableRowHandle implements AfterViewInit {
     @Input('pReorderableRowHandle') index: number;
@@ -4192,18 +4253,18 @@ export class ReorderableRowHandle implements AfterViewInit {
     constructor(public el: ElementRef) {}
 
     ngAfterViewInit() {
-        DomHandler.addClass(this.el.nativeElement, 'p-datatable-reorderablerow-handle');
+      DomHandler.addClass(this.el.nativeElement, 'p-datatable-reorderablerow-handle');
     }
 }
 
 @Directive({
-    selector: '[pReorderableRow]',
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  selector: '[pReorderableRow]',
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
-export class ReorderableRow implements AfterViewInit {
+export class ReorderableRow implements AfterViewInit, OnDestroy {
     @Input('pReorderableRow') index: number;
 
     @Input() pReorderableRowDisabled: boolean;
@@ -4223,102 +4284,102 @@ export class ReorderableRow implements AfterViewInit {
     constructor(public dt: Table, public el: ElementRef, public zone: NgZone) {}
 
     ngAfterViewInit() {
-        if (this.isEnabled()) {
-            this.el.nativeElement.droppable = true;
-            this.bindEvents();
-        }
+      if (this.isEnabled()) {
+        this.el.nativeElement.droppable = true;
+        this.bindEvents();
+      }
     }
 
     bindEvents() {
-        this.zone.runOutsideAngular(() => {
-            this.mouseDownListener = this.onMouseDown.bind(this);
-            this.el.nativeElement.addEventListener('mousedown', this.mouseDownListener);
+      this.zone.runOutsideAngular(() => {
+        this.mouseDownListener = this.onMouseDown.bind(this);
+        this.el.nativeElement.addEventListener('mousedown', this.mouseDownListener);
 
-            this.dragStartListener = this.onDragStart.bind(this);
-            this.el.nativeElement.addEventListener('dragstart', this.dragStartListener);
+        this.dragStartListener = this.onDragStart.bind(this);
+        this.el.nativeElement.addEventListener('dragstart', this.dragStartListener);
 
-            this.dragEndListener = this.onDragEnd.bind(this);
-            this.el.nativeElement.addEventListener('dragend', this.dragEndListener);
+        this.dragEndListener = this.onDragEnd.bind(this);
+        this.el.nativeElement.addEventListener('dragend', this.dragEndListener);
 
-            this.dragOverListener = this.onDragOver.bind(this);
-            this.el.nativeElement.addEventListener('dragover', this.dragOverListener);
+        this.dragOverListener = this.onDragOver.bind(this);
+        this.el.nativeElement.addEventListener('dragover', this.dragOverListener);
 
-            this.dragLeaveListener = this.onDragLeave.bind(this);
-            this.el.nativeElement.addEventListener('dragleave', this.dragLeaveListener);
-        });
+        this.dragLeaveListener = this.onDragLeave.bind(this);
+        this.el.nativeElement.addEventListener('dragleave', this.dragLeaveListener);
+      });
     }
 
     unbindEvents() {
-        if (this.mouseDownListener) {
-            this.el.nativeElement.removeEventListener('mousedown', this.mouseDownListener);
-            this.mouseDownListener = null;
-        }
+      if (this.mouseDownListener) {
+        this.el.nativeElement.removeEventListener('mousedown', this.mouseDownListener);
+        this.mouseDownListener = null;
+      }
 
-        if (this.dragStartListener) {
-            this.el.nativeElement.removeEventListener('dragstart', this.dragStartListener);
-            this.dragStartListener = null;
-        }
+      if (this.dragStartListener) {
+        this.el.nativeElement.removeEventListener('dragstart', this.dragStartListener);
+        this.dragStartListener = null;
+      }
 
-        if (this.dragEndListener) {
-            this.el.nativeElement.removeEventListener('dragend', this.dragEndListener);
-            this.dragEndListener = null;
-        }
+      if (this.dragEndListener) {
+        this.el.nativeElement.removeEventListener('dragend', this.dragEndListener);
+        this.dragEndListener = null;
+      }
 
-        if (this.dragOverListener) {
-            this.el.nativeElement.removeEventListener('dragover', this.dragOverListener);
-            this.dragOverListener = null;
-        }
+      if (this.dragOverListener) {
+        this.el.nativeElement.removeEventListener('dragover', this.dragOverListener);
+        this.dragOverListener = null;
+      }
 
-        if (this.dragLeaveListener) {
-            this.el.nativeElement.removeEventListener('dragleave', this.dragLeaveListener);
-            this.dragLeaveListener = null;
-        }
+      if (this.dragLeaveListener) {
+        this.el.nativeElement.removeEventListener('dragleave', this.dragLeaveListener);
+        this.dragLeaveListener = null;
+      }
     }
 
     onMouseDown(event) {
-        if (DomHandler.hasClass(event.target, 'p-datatable-reorderablerow-handle')) this.el.nativeElement.draggable = true;
-        else this.el.nativeElement.draggable = false;
+      if (DomHandler.hasClass(event.target, 'p-datatable-reorderablerow-handle')) this.el.nativeElement.draggable = true;
+      else this.el.nativeElement.draggable = false;
     }
 
     onDragStart(event) {
-        this.dt.onRowDragStart(event, this.index);
+      this.dt.onRowDragStart(event, this.index);
     }
 
     onDragEnd(event) {
-        this.dt.onRowDragEnd(event);
-        this.el.nativeElement.draggable = false;
+      this.dt.onRowDragEnd(event);
+      this.el.nativeElement.draggable = false;
     }
 
     onDragOver(event) {
-        this.dt.onRowDragOver(event, this.index, this.el.nativeElement);
-        event.preventDefault();
+      this.dt.onRowDragOver(event, this.index, this.el.nativeElement);
+      event.preventDefault();
     }
 
     onDragLeave(event) {
-        this.dt.onRowDragLeave(event, this.el.nativeElement);
+      this.dt.onRowDragLeave(event, this.el.nativeElement);
     }
 
     isEnabled() {
-        return this.pReorderableRowDisabled !== true;
+      return this.pReorderableRowDisabled !== true;
     }
 
     @HostListener('drop', ['$event'])
     onDrop(event) {
-        if (this.isEnabled() && this.dt.rowDragging) {
-            this.dt.onRowDrop(event, this.el.nativeElement);
-        }
+      if (this.isEnabled() && this.dt.rowDragging) {
+        this.dt.onRowDrop(event, this.el.nativeElement);
+      }
 
-        event.preventDefault();
+      event.preventDefault();
     }
 
     ngOnDestroy() {
-        this.unbindEvents();
+      this.unbindEvents();
     }
 }
 
 @Component({
-    selector: 'p-columnFilter',
-    template: `
+  selector: 'p-columnFilter',
+  template: `
         <div class="p-column-filter" [ngClass]="{ 'p-column-filter-row': display === 'row', 'p-column-filter-menu': display === 'menu' }">
           @if (display === 'row') {
             <p-columnFilterFormElement
@@ -4456,43 +4517,43 @@ export class ReorderableRow implements AfterViewInit {
           }
         </div>
         `,
-    animations: [trigger('overlayAnimation', [transition(':enter', [style({ opacity: 0, transform: 'scaleY(0.8)' }), animate('.12s cubic-bezier(0, 0, 0.2, 1)')]), transition(':leave', [animate('.1s linear', style({ opacity: 0 }))])])],
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  animations: [trigger('overlayAnimation', [transition(':enter', [style({ opacity: 0, transform: 'scaleY(0.8)' }), animate('.12s cubic-bezier(0, 0, 0.2, 1)')]), transition(':leave', [animate('.1s linear', style({ opacity: 0 }))])])],
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
-export class ColumnFilter implements AfterContentInit {
+export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
     @Input() field: string;
 
-    @Input() type: string = 'text';
+    @Input() type = 'text';
 
-    @Input() display: string = 'row';
+    @Input() display = 'row';
 
-    @Input() showMenu: boolean = true;
+    @Input() showMenu = true;
 
     @Input() matchMode: string;
 
     @Input() operator: string = FilterOperator.AND;
 
-    @Input() showOperator: boolean = true;
+    @Input() showOperator = true;
 
-    @Input() showClearButton: boolean = true;
+    @Input() showClearButton = true;
 
-    @Input() showApplyButton: boolean = true;
+    @Input() showApplyButton = true;
 
-    @Input() showMatchModes: boolean = true;
+    @Input() showMatchModes = true;
 
-    @Input() showAddButton: boolean = true;
+    @Input() showAddButton = true;
 
-    @Input() hideOnClear: boolean = false;
+    @Input() hideOnClear = false;
 
     @Input() placeholder: string;
 
     @Input() matchModeOptions: SelectItem[];
 
-    @Input() maxConstraints: number = 2;
+    @Input() maxConstraints = 2;
 
     @Input() minFractionDigits: number;
 
@@ -4510,11 +4571,11 @@ export class ColumnFilter implements AfterContentInit {
 
     @Input() currencyDisplay: string;
 
-    @Input() useGrouping: boolean = true;
+    @Input() useGrouping = true;
 
-    @Input() showButtons: boolean = true;
+    @Input() showButtons = true;
 
-    @Input() showTime: boolean = false;
+    @Input() showTime = false;
 
     @ViewChild('icon') icon: ElementRef;
 
@@ -4553,295 +4614,295 @@ export class ColumnFilter implements AfterContentInit {
     overlayEventListener;
 
     ngOnInit() {
-        if (!this.dt.filters[this.field]) {
-            this.initFieldFilterConstraint();
-        }
+      if (!this.dt.filters[this.field]) {
+        this.initFieldFilterConstraint();
+      }
 
-        this.translationSubscription = this.config.translationObserver.subscribe(() => {
-            this.generateMatchModeOptions();
-            this.generateOperatorOptions();
-        });
-
-        this.resetSubscription = this.dt.tableService.resetSource$.subscribe(() => {
-            this.initFieldFilterConstraint();
-        });
-
+      this.translationSubscription = this.config.translationObserver.subscribe(() => {
         this.generateMatchModeOptions();
         this.generateOperatorOptions();
+      });
+
+      this.resetSubscription = this.dt.tableService.resetSource$.subscribe(() => {
+        this.initFieldFilterConstraint();
+      });
+
+      this.generateMatchModeOptions();
+      this.generateOperatorOptions();
     }
 
     generateMatchModeOptions() {
-        this.matchModes =
+      this.matchModes =
             this.matchModeOptions ||
-            this.config.filterMatchModeOptions[this.type]?.map((key) => {
-                return { label: this.config.getTranslation(key), value: key };
-            });
+            this.config.filterMatchModeOptions[this.type]?.map((key) => ({ label: this.config.getTranslation(key), value: key }));
     }
 
     generateOperatorOptions() {
-        this.operatorOptions = [
-            { label: this.config.getTranslation(TranslationKeys.MATCH_ALL), value: FilterOperator.AND },
-            { label: this.config.getTranslation(TranslationKeys.MATCH_ANY), value: FilterOperator.OR }
-        ];
+      this.operatorOptions = [
+        { label: this.config.getTranslation(TranslationKeys.MATCH_ALL), value: FilterOperator.AND },
+        { label: this.config.getTranslation(TranslationKeys.MATCH_ANY), value: FilterOperator.OR }
+      ];
     }
 
     ngAfterContentInit() {
-        this.templates.forEach((item) => {
-            switch (item.getType()) {
-                case 'header':
-                    this.headerTemplate = item.template;
-                    break;
+      this.templates.forEach((item) => {
+        switch (item.getType()) {
+        case 'header':
+          this.headerTemplate = item.template;
+          break;
 
-                case 'filter':
-                    this.filterTemplate = item.template;
-                    break;
+        case 'filter':
+          this.filterTemplate = item.template;
+          break;
 
-                case 'footer':
-                    this.footerTemplate = item.template;
-                    break;
+        case 'footer':
+          this.footerTemplate = item.template;
+          break;
 
-                default:
-                    this.filterTemplate = item.template;
-                    break;
-            }
-        });
+        default:
+          this.filterTemplate = item.template;
+          break;
+        }
+      });
     }
 
     initFieldFilterConstraint() {
-        let defaultMatchMode = this.getDefaultMatchMode();
-        this.dt.filters[this.field] = this.display == 'row' ? { value: null, matchMode: defaultMatchMode } : [{ value: null, matchMode: defaultMatchMode, operator: this.operator }];
+      const defaultMatchMode = this.getDefaultMatchMode();
+      this.dt.filters[this.field] = this.display == 'row' ? { value: null, matchMode: defaultMatchMode } : [{ value: null, matchMode: defaultMatchMode, operator: this.operator }];
     }
 
     onMenuMatchModeChange(value: any, filterMeta: FilterMetadata) {
-        filterMeta.matchMode = value;
+      filterMeta.matchMode = value;
 
-        if (!this.showApplyButton) {
-            this.dt._filter();
-        }
+      if (!this.showApplyButton) {
+        this.dt._filter();
+      }
     }
 
     onRowMatchModeChange(matchMode: string) {
-        (<FilterMetadata>this.dt.filters[this.field]).matchMode = matchMode;
-        this.dt._filter();
-        this.hide();
+      (<FilterMetadata>this.dt.filters[this.field]).matchMode = matchMode;
+      this.dt._filter();
+      this.hide();
     }
 
     onRowMatchModeKeyDown(event: KeyboardEvent) {
-        let item = <HTMLLIElement>event.target;
+      const item = <HTMLLIElement>event.target;
 
-        switch (event.key) {
-            case 'ArrowDown':
-                var nextItem = this.findNextItem(item);
-                if (nextItem) {
-                    item.removeAttribute('tabindex');
-                    nextItem.tabIndex = '0';
-                    nextItem.focus();
-                }
-
-                event.preventDefault();
-                break;
-
-            case 'ArrowUp':
-                var prevItem = this.findPrevItem(item);
-                if (prevItem) {
-                    item.removeAttribute('tabindex');
-                    prevItem.tabIndex = '0';
-                    prevItem.focus();
-                }
-
-                event.preventDefault();
-                break;
+      switch (event.key) {
+      case 'ArrowDown':
+        var nextItem = this.findNextItem(item);
+        if (nextItem) {
+          item.removeAttribute('tabindex');
+          nextItem.tabIndex = '0';
+          nextItem.focus();
         }
+
+        event.preventDefault();
+        break;
+
+      case 'ArrowUp':
+        var prevItem = this.findPrevItem(item);
+        if (prevItem) {
+          item.removeAttribute('tabindex');
+          prevItem.tabIndex = '0';
+          prevItem.focus();
+        }
+
+        event.preventDefault();
+        break;
+      }
     }
 
     onRowClearItemClick() {
-        this.clearFilter();
-        this.hide();
+      this.clearFilter();
+      this.hide();
     }
 
     isRowMatchModeSelected(matchMode: string) {
-        return (<FilterMetadata>this.dt.filters[this.field]).matchMode === matchMode;
+      return (<FilterMetadata>this.dt.filters[this.field]).matchMode === matchMode;
     }
 
     addConstraint() {
-        (<FilterMetadata[]>this.dt.filters[this.field]).push({ value: null, matchMode: this.getDefaultMatchMode(), operator: this.getDefaultOperator() });
+      (<FilterMetadata[]>this.dt.filters[this.field]).push({ value: null, matchMode: this.getDefaultMatchMode(), operator: this.getDefaultOperator() });
     }
 
     removeConstraint(filterMeta: FilterMetadata) {
-        this.dt.filters[this.field] = (<FilterMetadata[]>this.dt.filters[this.field]).filter((meta) => meta !== filterMeta);
-        this.dt._filter();
+      this.dt.filters[this.field] = (<FilterMetadata[]>this.dt.filters[this.field]).filter((meta) => meta !== filterMeta);
+      this.dt._filter();
     }
 
     onOperatorChange(value) {
-        (<FilterMetadata[]>this.dt.filters[this.field]).forEach((filterMeta) => {
-            filterMeta.operator = value;
-            this.operator = value;
-        });
+      (<FilterMetadata[]>this.dt.filters[this.field]).forEach((filterMeta) => {
+        filterMeta.operator = value;
+        this.operator = value;
+      });
 
-        if (!this.showApplyButton) {
-            this.dt._filter();
-        }
+      if (!this.showApplyButton) {
+        this.dt._filter();
+      }
     }
 
     toggleMenu() {
-        this.overlayVisible = !this.overlayVisible;
+      this.overlayVisible = !this.overlayVisible;
     }
 
     onToggleButtonKeyDown(event: KeyboardEvent) {
-        switch (event.key) {
-            case 'Escape':
-            case 'Tab':
-                this.overlayVisible = false;
-                break;
+      switch (event.key) {
+      case 'Escape':
+      case 'Tab':
+        this.overlayVisible = false;
+        break;
 
-            case 'ArrowDown':
-                if (this.overlayVisible) {
-                    let focusable = DomHandler.getFocusableElements(this.overlay);
-                    if (focusable) {
-                        focusable[0].focus();
-                    }
-                    event.preventDefault();
-                } else if (event.altKey) {
-                    this.overlayVisible = true;
-                    event.preventDefault();
-                }
-                break;
+      case 'ArrowDown':
+        if (this.overlayVisible) {
+          const focusable = DomHandler.getFocusableElements(this.overlay);
+          if (focusable) {
+            focusable[0].focus();
+          }
+          event.preventDefault();
         }
+        else if (event.altKey) {
+          this.overlayVisible = true;
+          event.preventDefault();
+        }
+        break;
+      }
     }
 
     onEscape() {
-        this.overlayVisible = false;
-        this.icon.nativeElement.focus();
+      this.overlayVisible = false;
+      this.icon.nativeElement.focus();
     }
 
     findNextItem(item: HTMLLIElement) {
-        let nextItem = <HTMLLIElement>item.nextElementSibling;
+      const nextItem = <HTMLLIElement>item.nextElementSibling;
 
-        if (nextItem) return DomHandler.hasClass(nextItem, 'p-column-filter-separator') ? this.findNextItem(nextItem) : nextItem;
-        else return item.parentElement.firstElementChild;
+      if (nextItem) return DomHandler.hasClass(nextItem, 'p-column-filter-separator') ? this.findNextItem(nextItem) : nextItem;
+      else return item.parentElement.firstElementChild;
     }
 
     findPrevItem(item: HTMLLIElement) {
-        let prevItem = <HTMLLIElement>item.previousElementSibling;
+      const prevItem = <HTMLLIElement>item.previousElementSibling;
 
-        if (prevItem) return DomHandler.hasClass(prevItem, 'p-column-filter-separator') ? this.findPrevItem(prevItem) : prevItem;
-        else return item.parentElement.lastElementChild;
+      if (prevItem) return DomHandler.hasClass(prevItem, 'p-column-filter-separator') ? this.findPrevItem(prevItem) : prevItem;
+      else return item.parentElement.lastElementChild;
     }
 
     onContentClick() {
-        this.selfClick = true;
+      this.selfClick = true;
     }
 
     onOverlayAnimationStart(event: AnimationEvent) {
-        switch (event.toState) {
-            case 'visible':
-                this.overlay = event.element;
-                document.body.appendChild(this.overlay);
-                ZIndexUtils.set('overlay', this.overlay, this.config.zIndex.overlay);
-                DomHandler.absolutePosition(this.overlay, this.icon.nativeElement);
-                this.bindDocumentClickListener();
-                this.bindDocumentResizeListener();
-                this.bindScrollListener();
+      switch (event.toState) {
+      case 'visible':
+        this.overlay = event.element;
+        document.body.appendChild(this.overlay);
+        ZIndexUtils.set('overlay', this.overlay, this.config.zIndex.overlay);
+        DomHandler.absolutePosition(this.overlay, this.icon.nativeElement);
+        this.bindDocumentClickListener();
+        this.bindDocumentResizeListener();
+        this.bindScrollListener();
 
-                this.overlayEventListener = (e) => {
-                    if (this.overlay && this.overlay.contains(e.target)) {
-                        this.selfClick = true;
-                    }
-                };
+        this.overlayEventListener = (e) => {
+          if (this.overlay && this.overlay.contains(e.target)) {
+            this.selfClick = true;
+          }
+        };
 
-                this.overlaySubscription = this.overlayService.clickObservable.subscribe(this.overlayEventListener);
-                break;
+        this.overlaySubscription = this.overlayService.clickObservable.subscribe(this.overlayEventListener);
+        break;
 
-            case 'void':
-                this.onOverlayHide();
+      case 'void':
+        this.onOverlayHide();
 
-                if (this.overlaySubscription) {
-                    this.overlaySubscription.unsubscribe();
-                }
-                break;
+        if (this.overlaySubscription) {
+          this.overlaySubscription.unsubscribe();
         }
+        break;
+      }
     }
 
     onOverlayAnimationEnd(event: AnimationEvent) {
-        switch (event.toState) {
-            case 'void':
-                ZIndexUtils.clear(event.element);
-                break;
-        }
+      switch (event.toState) {
+      case 'void':
+        ZIndexUtils.clear(event.element);
+        break;
+      }
     }
 
     getDefaultMatchMode(): string {
-        if (this.matchMode) {
-            return this.matchMode;
-        } else {
-            if (this.type === 'text') return FilterMatchMode.STARTS_WITH;
-            else if (this.type === 'numeric') return FilterMatchMode.EQUALS;
-            else if (this.type === 'date') return FilterMatchMode.DATE_IS;
-            else return FilterMatchMode.CONTAINS;
-        }
+      if (this.matchMode) {
+        return this.matchMode;
+      }
+      else {
+        if (this.type === 'text') return FilterMatchMode.STARTS_WITH;
+        else if (this.type === 'numeric') return FilterMatchMode.EQUALS;
+        else if (this.type === 'date') return FilterMatchMode.DATE_IS;
+        else return FilterMatchMode.CONTAINS;
+      }
     }
 
     getDefaultOperator(): string {
-        return this.dt.filters ? (<FilterMetadata[]>this.dt.filters[this.field])[0].operator : this.operator;
+      return this.dt.filters ? (<FilterMetadata[]>this.dt.filters[this.field])[0].operator : this.operator;
     }
 
     hasRowFilter() {
-        return this.dt.filters[this.field] && !this.dt.isFilterBlank((<FilterMetadata>this.dt.filters[this.field]).value);
+      return this.dt.filters[this.field] && !this.dt.isFilterBlank((<FilterMetadata>this.dt.filters[this.field]).value);
     }
 
     get fieldConstraints(): FilterMetadata[] {
-        return this.dt.filters ? <FilterMetadata[]>this.dt.filters[this.field] : null;
+      return this.dt.filters ? <FilterMetadata[]>this.dt.filters[this.field] : null;
     }
 
     get showRemoveIcon(): boolean {
-        return this.fieldConstraints ? this.fieldConstraints.length > 1 : false;
+      return this.fieldConstraints ? this.fieldConstraints.length > 1 : false;
     }
 
     get showMenuButton(): boolean {
-        return this.showMenu && (this.display === 'row' ? this.type !== 'boolean' : true);
+      return this.showMenu && (this.display === 'row' ? this.type !== 'boolean' : true);
     }
 
     get isShowOperator(): boolean {
-        return this.showOperator && this.type !== 'boolean';
+      return this.showOperator && this.type !== 'boolean';
     }
 
     get isShowAddConstraint(): boolean {
-        return this.showAddButton && this.type !== 'boolean' && this.fieldConstraints && this.fieldConstraints.length < this.maxConstraints;
+      return this.showAddButton && this.type !== 'boolean' && this.fieldConstraints && this.fieldConstraints.length < this.maxConstraints;
     }
 
     get applyButtonLabel(): string {
-        return this.config.getTranslation(TranslationKeys.APPLY);
+      return this.config.getTranslation(TranslationKeys.APPLY);
     }
 
     get clearButtonLabel(): string {
-        return this.config.getTranslation(TranslationKeys.CLEAR);
+      return this.config.getTranslation(TranslationKeys.CLEAR);
     }
 
     get addRuleButtonLabel(): string {
-        return this.config.getTranslation(TranslationKeys.ADD_RULE);
+      return this.config.getTranslation(TranslationKeys.ADD_RULE);
     }
 
     get removeRuleButtonLabel(): string {
-        return this.config.getTranslation(TranslationKeys.REMOVE_RULE);
+      return this.config.getTranslation(TranslationKeys.REMOVE_RULE);
     }
 
     get noFilterLabel(): string {
-        return this.config.getTranslation(TranslationKeys.NO_FILTER);
+      return this.config.getTranslation(TranslationKeys.NO_FILTER);
     }
 
     hasFilter(): boolean {
-        let fieldFilter = this.dt.filters[this.field];
-        if (fieldFilter) {
-            if (Array.isArray(fieldFilter)) return !this.dt.isFilterBlank((<FilterMetadata[]>fieldFilter)[0].value);
-            else return !this.dt.isFilterBlank(fieldFilter.value);
-        }
+      const fieldFilter = this.dt.filters[this.field];
+      if (fieldFilter) {
+        if (Array.isArray(fieldFilter)) return !this.dt.isFilterBlank((<FilterMetadata[]>fieldFilter)[0].value);
+        else return !this.dt.isFilterBlank(fieldFilter.value);
+      }
 
-        return false;
+      return false;
     }
 
     isOutsideClicked(event): boolean {
-        return !(
-            this.overlay.isSameNode(event.target) ||
+      return !(
+        this.overlay.isSameNode(event.target) ||
             this.overlay.contains(event.target) ||
             this.icon.nativeElement.isSameNode(event.target) ||
             this.icon.nativeElement.contains(event.target) ||
@@ -4849,111 +4910,111 @@ export class ColumnFilter implements AfterContentInit {
             DomHandler.hasClass(event.target.parentElement, 'p-column-filter-add-button') ||
             DomHandler.hasClass(event.target, 'p-column-filter-remove-button') ||
             DomHandler.hasClass(event.target.parentElement, 'p-column-filter-remove-button')
-        );
+      );
     }
 
     bindDocumentClickListener() {
-        if (!this.documentClickListener) {
-            const documentTarget: any = this.el ? this.el.nativeElement.ownerDocument : 'document';
+      if (!this.documentClickListener) {
+        const documentTarget: any = this.el ? this.el.nativeElement.ownerDocument : 'document';
 
-            this.documentClickListener = this.renderer.listen(documentTarget, 'click', (event) => {
-                if (this.overlayVisible && !this.selfClick && this.isOutsideClicked(event)) {
-                    this.hide();
-                }
+        this.documentClickListener = this.renderer.listen(documentTarget, 'click', (event) => {
+          if (this.overlayVisible && !this.selfClick && this.isOutsideClicked(event)) {
+            this.hide();
+          }
 
-                this.selfClick = false;
-            });
-        }
+          this.selfClick = false;
+        });
+      }
     }
 
     unbindDocumentClickListener() {
-        if (this.documentClickListener) {
-            this.documentClickListener();
-            this.documentClickListener = null;
-            this.selfClick = false;
-        }
+      if (this.documentClickListener) {
+        this.documentClickListener();
+        this.documentClickListener = null;
+        this.selfClick = false;
+      }
     }
 
     bindDocumentResizeListener() {
-        this.documentResizeListener = () => {
-            if (this.overlayVisible && !DomHandler.isTouchDevice()) {
-                this.hide();
-            }
-        };
-        window.addEventListener('resize', this.documentResizeListener);
+      this.documentResizeListener = () => {
+        if (this.overlayVisible && !DomHandler.isTouchDevice()) {
+          this.hide();
+        }
+      };
+      window.addEventListener('resize', this.documentResizeListener);
     }
 
     unbindDocumentResizeListener() {
-        if (this.documentResizeListener) {
-            window.removeEventListener('resize', this.documentResizeListener);
-            this.documentResizeListener = null;
-        }
+      if (this.documentResizeListener) {
+        window.removeEventListener('resize', this.documentResizeListener);
+        this.documentResizeListener = null;
+      }
     }
 
     bindScrollListener() {
-        if (!this.scrollHandler) {
-            this.scrollHandler = new ConnectedOverlayScrollHandler(this.icon.nativeElement, () => {
-                if (this.overlayVisible) {
-                    this.hide();
-                }
-            });
-        }
+      if (!this.scrollHandler) {
+        this.scrollHandler = new ConnectedOverlayScrollHandler(this.icon.nativeElement, () => {
+          if (this.overlayVisible) {
+            this.hide();
+          }
+        });
+      }
 
-        this.scrollHandler.bindScrollListener();
+      this.scrollHandler.bindScrollListener();
     }
 
     unbindScrollListener() {
-        if (this.scrollHandler) {
-            this.scrollHandler.unbindScrollListener();
-        }
+      if (this.scrollHandler) {
+        this.scrollHandler.unbindScrollListener();
+      }
     }
 
     hide() {
-        this.overlayVisible = false;
+      this.overlayVisible = false;
     }
 
     onOverlayHide() {
-        this.unbindDocumentClickListener();
-        this.unbindDocumentResizeListener();
-        this.unbindScrollListener();
-        this.overlay = null;
+      this.unbindDocumentClickListener();
+      this.unbindDocumentResizeListener();
+      this.unbindScrollListener();
+      this.overlay = null;
     }
 
     clearFilter() {
-        this.initFieldFilterConstraint();
-        this.dt._filter();
-        if (this.hideOnClear) this.hide();
+      this.initFieldFilterConstraint();
+      this.dt._filter();
+      if (this.hideOnClear) this.hide();
     }
 
     applyFilter() {
-        this.dt._filter();
-        this.hide();
+      this.dt._filter();
+      this.hide();
     }
 
     ngOnDestroy() {
-        if (this.overlay) {
-            this.el.nativeElement.appendChild(this.overlay);
-            ZIndexUtils.clear(this.overlay);
-            this.onOverlayHide();
-        }
+      if (this.overlay) {
+        this.el.nativeElement.appendChild(this.overlay);
+        ZIndexUtils.clear(this.overlay);
+        this.onOverlayHide();
+      }
 
-        if (this.translationSubscription) {
-            this.translationSubscription.unsubscribe();
-        }
+      if (this.translationSubscription) {
+        this.translationSubscription.unsubscribe();
+      }
 
-        if (this.resetSubscription) {
-            this.resetSubscription.unsubscribe();
-        }
+      if (this.resetSubscription) {
+        this.resetSubscription.unsubscribe();
+      }
 
-        if (this.overlaySubscription) {
-            this.overlaySubscription.unsubscribe();
-        }
+      if (this.overlaySubscription) {
+        this.overlaySubscription.unsubscribe();
+      }
     }
 }
 
 @Component({
-    selector: 'p-columnFilterFormElement',
-    template: `
+  selector: 'p-columnFilterFormElement',
+  template: `
         @if (filterTemplate) {
           <ng-container
                 *ngTemplateOutlet="
@@ -5011,11 +5072,11 @@ export class ColumnFilter implements AfterContentInit {
           }
         }
         `,
-    encapsulation: ViewEncapsulation.None,
-    host: {
-        class: 'p-element'
-    },
-    standalone: false
+  encapsulation: ViewEncapsulation.None,
+  host: {
+    class: 'p-element'
+  },
+  standalone: false
 })
 export class ColumnFilterFormElement implements OnInit {
     @Input() field: string;
@@ -5044,16 +5105,16 @@ export class ColumnFilterFormElement implements OnInit {
 
     @Input() currencyDisplay: string;
 
-    @Input() useGrouping: boolean = true;
+    @Input() useGrouping = true;
 
-    @Input() showTime: boolean = false;
+    @Input() showTime = false;
 
     @Input() get showButtons(): boolean {
-        return this.colFilter.showButtons;
+      return this.colFilter.showButtons;
     }
 
     set showButtons(val: boolean) {
-        this.colFilter.showButtons = val;
+      this.colFilter.showButtons = val;
     }
 
     filterCallback: Function;
@@ -5061,35 +5122,35 @@ export class ColumnFilterFormElement implements OnInit {
     constructor(public dt: Table, private colFilter: ColumnFilter) {}
 
     ngOnInit() {
-        this.filterCallback = (value) => {
-            this.filterConstraint.value = value;
-            this.dt._filter();
-        };
+      this.filterCallback = (value) => {
+        this.filterConstraint.value = value;
+        this.dt._filter();
+      };
     }
 
     onModelChange(value: any) {
-        this.filterConstraint.value = value;
+      this.filterConstraint.value = value;
 
-        if (this.type === 'boolean' || value === '') {
-            this.dt._filter();
-        }
+      if (this.type === 'boolean' || value === '') {
+        this.dt._filter();
+      }
     }
 
     onTextInputEnterKeyDown(event: KeyboardEvent) {
-        this.dt._filter();
-        event.preventDefault();
+      this.dt._filter();
+      event.preventDefault();
     }
 
     onNumericInputKeyDown(event: KeyboardEvent) {
-        if (event.key === 'Enter') {
-            this.dt._filter();
-            event.preventDefault();
-        }
+      if (event.key === 'Enter') {
+        this.dt._filter();
+        event.preventDefault();
+      }
     }
 }
 
 @NgModule({
-    imports: [
+  imports: [
     CommonModule,
     PaginatorModule,
     InputTextModule,
@@ -5101,61 +5162,61 @@ export class ColumnFilterFormElement implements OnInit {
     DatePickerModule,
     InputNumberModule,
     ScrollerModule
-    ],
-    exports: [
-        Table,
-        SharedModule,
-        SortableColumn,
-        FrozenColumn,
-        RowGroupHeader,
-        SelectableRow,
-        RowToggler,
-        ContextMenuRow,
-        ResizableColumn,
-        ReorderableColumn,
-        EditableColumn,
-        CellEditor,
-        SortIcon,
-        TableRadioButton,
-        TableCheckbox,
-        TableHeaderCheckbox,
-        ReorderableRowHandle,
-        ReorderableRow,
-        SelectableRowDblClick,
-        EditableRow,
-        InitEditableRow,
-        SaveEditableRow,
-        CancelEditableRow,
-        ColumnFilter,
-        ColumnFilterFormElement,
-        ScrollerModule
-    ],
-    declarations: [
-        Table,
-        SortableColumn,
-        FrozenColumn,
-        RowGroupHeader,
-        SelectableRow,
-        RowToggler,
-        ContextMenuRow,
-        ResizableColumn,
-        ReorderableColumn,
-        EditableColumn,
-        CellEditor,
-        TableBody,
-        SortIcon,
-        TableRadioButton,
-        TableCheckbox,
-        TableHeaderCheckbox,
-        ReorderableRowHandle,
-        ReorderableRow,
-        SelectableRowDblClick,
-        EditableRow,
-        InitEditableRow,
-        SaveEditableRow,
-        CancelEditableRow,
-        ColumnFilter,
-        ColumnFilterFormElement
-    ]
+  ],
+  exports: [
+    Table,
+    SharedModule,
+    SortableColumn,
+    FrozenColumn,
+    RowGroupHeader,
+    SelectableRow,
+    RowToggler,
+    ContextMenuRow,
+    ResizableColumn,
+    ReorderableColumn,
+    EditableColumn,
+    CellEditor,
+    SortIcon,
+    TableRadioButton,
+    TableCheckbox,
+    TableHeaderCheckbox,
+    ReorderableRowHandle,
+    ReorderableRow,
+    SelectableRowDblClick,
+    EditableRow,
+    InitEditableRow,
+    SaveEditableRow,
+    CancelEditableRow,
+    ColumnFilter,
+    ColumnFilterFormElement,
+    ScrollerModule
+  ],
+  declarations: [
+    Table,
+    SortableColumn,
+    FrozenColumn,
+    RowGroupHeader,
+    SelectableRow,
+    RowToggler,
+    ContextMenuRow,
+    ResizableColumn,
+    ReorderableColumn,
+    EditableColumn,
+    CellEditor,
+    TableBody,
+    SortIcon,
+    TableRadioButton,
+    TableCheckbox,
+    TableHeaderCheckbox,
+    ReorderableRowHandle,
+    ReorderableRow,
+    SelectableRowDblClick,
+    EditableRow,
+    InitEditableRow,
+    SaveEditableRow,
+    CancelEditableRow,
+    ColumnFilter,
+    ColumnFilterFormElement
+  ]
 })
 export class TableModule {}

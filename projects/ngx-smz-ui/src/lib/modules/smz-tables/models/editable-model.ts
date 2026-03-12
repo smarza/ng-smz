@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { isSimpleNamedEntity } from '../../../common/utils/utils';
 import { UntypedFormGroup } from '@angular/forms';
 
@@ -40,27 +41,26 @@ export interface EditableSaveEvent
 
 export function flattenMapResults(data: any, changes: EditableChanges<any>) {
 
-    // console.log('defaultMapResults');
-    // console.log('data', data);
-    // console.log('change', change);
+  // console.log('defaultMapResults');
+  // console.log('data', data);
+  // console.log('change', change);
 
-    const result = {};
+  const result = {};
 
-    const after = data;
+  const after = data;
 
-    for (let key of Object.keys(after))
-    {
+  for (const key of Object.keys(after)) {
 
-        const isSimpleNamed = isSimpleNamedEntity(after[key]);
+    const isSimpleNamed = isSimpleNamedEntity(after[key]);
 
-        if (isSimpleNamed) {
-            result[`${key}Id`] = after[key].id;
-        }
-        else {
-            result[key] = after[key];
-        }
-
+    if (isSimpleNamed) {
+      result[`${key}Id`] = after[key].id;
+    }
+    else {
+      result[key] = after[key];
     }
 
-    return { id: data.id, ...result };
-};
+  }
+
+  return { id: data.id, ...result };
+}

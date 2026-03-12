@@ -1,40 +1,40 @@
-import { SmzExcelColorDefinitions, SmzExcelFontDefinitions } from '../../modules/smz-excels/models/smz-excel-definitions';
+import { SmzExcelFontDefinitions } from '../../modules/smz-excels/models/smz-excel-definitions';
 import { SmzExcelWatermarkSheet } from '../../modules/smz-excels/models/smz-excel-table';
 import { SmzExcelsBuilder } from './excels-builder';
 
 export class SmzExcelsDraftBuilder {
 
-  constructor(private _builder: SmzExcelsBuilder, private _state: SmzExcelWatermarkSheet) {
+  constructor(private builderRef: SmzExcelsBuilder, private draftStateRef: SmzExcelWatermarkSheet) {
 
   }
 
   // public setOpacity(opacity: number): SmzExcelsDraftBuilder {
-  //   this._state.alpha = opacity;
+  //   this.draftStateRef.alpha = opacity;
   //   return this;
   // }
 
   public setColor(hexColor: string): SmzExcelsDraftBuilder {
-    this._state.fontColor = hexColor;
+    this.draftStateRef.fontColor = hexColor;
     return this;
   }
 
   public setFont(font: SmzExcelFontDefinitions): SmzExcelsDraftBuilder {
-    this._state.font = font;
+    this.draftStateRef.font = font;
     return this;
   }
 
   public setRotationAngle(rotationAngle: number): SmzExcelsDraftBuilder {
-    this._state.rotationAngle = rotationAngle;
+    this.draftStateRef.rotationAngle = rotationAngle;
     return this;
   }
 
   public setFontSize(fontSize: number): SmzExcelsDraftBuilder {
-    this._state.fontSize = fontSize;
+    this.draftStateRef.fontSize = fontSize;
     return this;
   }
 
 
   public get excels(): SmzExcelsBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 }

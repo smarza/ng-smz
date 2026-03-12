@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @typescript-eslint/no-this-alias, no-case-declarations */
 import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
 import { SmzSVGWrapper, SvgZoomEvent } from './models/smz-svg-wrapper';
 import { SmzSvgState, SmzSvgPin, SmzSvgRoot, SmzSvgTooltipData, SmzSvgFeature, SmzSvgBaseFeature } from './models/smz-svg';
@@ -13,10 +14,10 @@ import { toDecimal, Wait } from '../../common/utils/utils';
 import { SmzSvgWorldCoordinates } from './models/world-coordinates';
 
 @Component({
-    selector: 'smz-svg',
-    templateUrl: 'smz-svg.component.html',
-    changeDetection: ChangeDetectionStrategy.Default,
-    standalone: false
+  selector: 'smz-svg',
+  templateUrl: 'smz-svg.component.html',
+  changeDetection: ChangeDetectionStrategy.Default,
+  standalone: false
 })
 
 export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
@@ -25,7 +26,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   public pins: SmzSvgPin[] = [];
   public draw: SmzSVGWrapper;
   public tooltipContent = '-';
-  public isPanning: boolean = false;
+  public isPanning = false;
   public hasViewInit = false;
   public worldCoordinates: SmzSvgWorldCoordinates;
 
@@ -149,8 +150,8 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
 
   private setupDispatchListeners(): void {
     let isFirst = true;
-    this.state.dispatch.zoomToId.pipe(filter(x => x != null)).subscribe((event) => { this.zoomToId(event.elementId, event.zoom) });
-    this.state.dispatch.zoomToPosition.pipe(filter(x => x != null)).subscribe((event) => { this.zoomToPosition(event.x, event.y, event.zoom) });
+    this.state.dispatch.zoomToId.pipe(filter(x => x != null)).subscribe((event) => { this.zoomToId(event.elementId, event.zoom); });
+    this.state.dispatch.zoomToPosition.pipe(filter(x => x != null)).subscribe((event) => { this.zoomToPosition(event.x, event.y, event.zoom); });
     this.state.dispatch.draw.pipe(filter(x => x != null)).subscribe((event) => { event.callback(this.draw); });
     this.state.dispatch.reset.subscribe(() => {
       if (!isFirst) {
@@ -213,8 +214,9 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
         this.adjustPinScale2();
       }, this.state.performance.animationTime);
 
-    } catch (error) {
-      console.log(`Cant't execute zoomToId Event`, elementId, error);
+    }
+    catch (error) {
+      console.log('Cant\'t execute zoomToId Event', elementId, error);
     }
 
   }
@@ -222,7 +224,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   public zoomToPosition(x: number, y: number, factor: number): void {
     try {
 
-      const newViewBox = this.applyZoomFactor(x, y, this.state.container.width / 4,  this.state.container.height / 4, factor);
+      const newViewBox = this.applyZoomFactor(x, y, this.state.container.width / 4, this.state.container.height / 4, factor);
 
       this.draw.animate(this.state.performance.animationTime).viewbox(newViewBox.x, newViewBox.y, newViewBox.width, newViewBox.height);
 
@@ -230,8 +232,9 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
         this.adjustPinScale2();
       }, this.state.performance.animationTime);
 
-    } catch (error) {
-      console.log(`Cant't execute zoomToPosition Event`, x, y, error);
+    }
+    catch (error) {
+      console.log('Cant\'t execute zoomToPosition Event', x, y, error);
     }
 
   }
@@ -247,14 +250,14 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   private applyZoomFactor(x: number, y: number, width: number, height: number, factor: number): { x: number, y: number, width: number, height: number } {
     factor = this.normalizeFactor(factor);
 
-    const w =  width * factor;
-    const h =  height * factor;
+    const w = width * factor;
+    const h = height * factor;
 
     if (factor > 1) {
-      return { x: x - ((w - width) / 2), y: y - ((h - height) / 2), width: w, height: h }
+      return { x: x - ((w - width) / 2), y: y - ((h - height) / 2), width: w, height: h };
     }
     else {
-      return { x: x + ((width - w) / 2), y: y + ((height - h) / 2), width: w, height: h }
+      return { x: x + ((width - w) / 2), y: y + ((height - h) / 2), width: w, height: h };
     }
 
   }
@@ -266,7 +269,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   }
 
   public recursive(ids: string[], element: Element): void {
-    let children = element.children();
+    const children = element.children();
 
     children?.forEach(child => {
       ids.push(child.id());
@@ -274,7 +277,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
       if (child.children()?.length > 0) {
         this.recursive(ids, child);
       }
-    })
+    });
 
   }
 
@@ -332,8 +335,8 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
 
     if (feature.highlight?.enabled) {
       svg
-        .mouseover(function (this: SmzSVGWrapper, event) { this.fill({ color: feature.highlight.color }) })
-        .mouseout(function (this: SmzSVGWrapper) { this.fill({ color: feature.color }) });
+        .mouseover(function (this: SmzSVGWrapper, event) { this.fill({ color: feature.highlight.color }); })
+        .mouseout(function (this: SmzSVGWrapper) { this.fill({ color: feature.color }); });
     }
 
     if (feature.click?.enabled) {
@@ -451,18 +454,18 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
         const elements = this.draw.find(`#PIN_${pin.id}`);
 
         if (elements.length === 0) {
-          throw new Error(`You cannot return a null element at the setDynamicPosition Callback.`);
+          throw new Error('You cannot return a null element at the setDynamicPosition Callback.');
         }
 
         elements.each(element => {
-            pin._element = element;
-            this.updateChildrenIds(pin);
-            this.setupFeature(pin, pin._element as SmzSVGWrapper);
-          });
+          pin._element = element;
+          this.updateChildrenIds(pin);
+          this.setupFeature(pin, pin._element as SmzSVGWrapper);
+        });
 
       }
       else {
-        const svg = this.draw.svg(pin.svgData)
+        const svg = this.draw.svg(pin.svgData);
         svg.node.lastElementChild.setAttribute('id', `PIN_${pin.id}`);
 
         this.draw
@@ -476,32 +479,32 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
               .fill({ color: pin.color, opacity: 1 })
               .size(pin.width);
 
-              switch (pin.anchor) {
-                case 'root':
-                  element.center(startX + pin.position.x, startY + pin.position.y);
-                  break;
+            switch (pin.anchor) {
+            case 'root':
+              element.center(startX + pin.position.x, startY + pin.position.y);
+              break;
 
-                case 'world':
-                  const worldPosition = this.worldCoordinates.convert(pin.position.x, pin.position.y);
+            case 'world':
+              const worldPosition = this.worldCoordinates.convert(pin.position.x, pin.position.y);
 
-                  if (this.state.isDebug) {
-                    console.log(`------- Anchor World for pin ${pin.id}`);
-                    console.log('worldCoordinates', this.worldCoordinates);
-                    console.log('worldPosition', worldPosition);
-                    console.log(`------- end pin`);
-                  }
-
-                  element.center(worldPosition.x, worldPosition.y);
-                  break;
-
-                case 'container':
-                  element.center(pin.position.x, pin.position.y);
-                  break;
+              if (this.state.isDebug) {
+                console.log(`------- Anchor World for pin ${pin.id}`);
+                console.log('worldCoordinates', this.worldCoordinates);
+                console.log('worldPosition', worldPosition);
+                console.log('------- end pin');
               }
 
-            this.setupFeature(pin, element as SmzSVGWrapper);
+              element.center(worldPosition.x, worldPosition.y);
+              break;
+
+            case 'container':
+              element.center(pin.position.x, pin.position.y);
+              break;
             }
-          )
+
+            this.setupFeature(pin, element as SmzSVGWrapper);
+          }
+          );
       }
 
     });
@@ -549,7 +552,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
           that.hide();
         }
       })
-      ;
+    ;
   }
 
   public buildGrid(): void {
@@ -632,13 +635,13 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
         element.size(width);
 
         switch (pin.anchor) {
-          case 'root':
-            element.center(startX + pin.position.x, startY + pin.position.y);
-            break;
+        case 'root':
+          element.center(startX + pin.position.x, startY + pin.position.y);
+          break;
 
-          case 'container':
-            element.center(pin.position.x, pin.position.y);
-            break;
+        case 'container':
+          element.center(pin.position.x, pin.position.y);
+          break;
         }
 
       });
@@ -654,7 +657,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
 
     if (viewbox.w === 0) {
       if (this.state.isDebug) {
-        console.log(`**** Can't adjust pin scale because viewbox width is zero` );
+        console.log('**** Can\'t adjust pin scale because viewbox width is zero' );
       }
       return;
     }
@@ -708,27 +711,27 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
         let [ centerX, centerY ] = [ pin.position.x, pin.position.y ];
 
         switch (pin.anchor) {
-          case 'root':
-            centerX = startX + pin.position.x;
-            centerY = startY + pin.position.y;
-            break;
+        case 'root':
+          centerX = startX + pin.position.x;
+          centerY = startY + pin.position.y;
+          break;
 
-          case 'container':
-            centerX = pin.position.x;
-            centerY = pin.position.y;
-            break;
+        case 'container':
+          centerX = pin.position.x;
+          centerY = pin.position.y;
+          break;
 
-          case 'world':
-            const worldPosition = this.worldCoordinates.convert(pin.position.x, pin.position.y);
-            centerX = worldPosition.x;
-            centerY = worldPosition.y;
-            break;
+        case 'world':
+          const worldPosition = this.worldCoordinates.convert(pin.position.x, pin.position.y);
+          centerX = worldPosition.x;
+          centerY = worldPosition.y;
+          break;
 
-            default:
-              if (this.state.isDebug) {
-                console.log(`**** Can't resize because pin anchor is a unkown type.` );
-              }
-              break;
+        default:
+          if (this.state.isDebug) {
+            console.log('**** Can\'t resize because pin anchor is a unkown type.' );
+          }
+          break;
         }
 
         element

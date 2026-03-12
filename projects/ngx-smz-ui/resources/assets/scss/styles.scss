@@ -39,12 +39,11 @@
 /* OVERLAY DO PRIME */
 @import "./overlay-panel/overlay-panel.scss";
 
-
 /* FOI FEITO UM OVERRIDE DO PRIME GRID ORIGINAL PARA ADICIONAR !IMPORTANT */
 @import './prime-grid/grid';
 
 /* PRIME ICONS */
-// @import "primeicons/primeicons.css";
+@import "primeicons/primeicons.css";
 
 /* ANIMATIONS */
 // @import "hover.css/css/hover-min.css";

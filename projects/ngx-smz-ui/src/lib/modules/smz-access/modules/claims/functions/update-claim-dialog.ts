@@ -27,7 +27,7 @@ export function UpdateClaimDialog(claim: ClaimDetails): SmzDialog<UpdateClaim> {
           .validators().required().input
           .group
         .form
-      .applyData(claim)
+      .applyData(claim as unknown as Record<string, unknown>)
       .dialog
     .buttons()
       .confirm()

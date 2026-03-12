@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, max-len, @angular-eslint/directive-selector, @typescript-eslint/explicit-member-accessibility */
 import {
   Directive,
   Output,
@@ -7,8 +8,8 @@ import {
 } from '@angular/core';
 
 @Directive({
-    selector: '[SmzDragDrop]',
-    standalone: false
+  selector: '[SmzDragDrop]',
+  standalone: false
 })
 export class FileDragDropDirective {
   @HostBinding('class.file_drag-drop_fileover') fileOver: boolean;
@@ -33,7 +34,7 @@ export class FileDragDropDirective {
     evt.preventDefault();
     evt.stopPropagation();
     this.fileOver = false;
-    let files = evt.dataTransfer.files;
+    const files = evt.dataTransfer.files;
     if (files.length > 0) {
       this.fileDropped.emit(files);
     }

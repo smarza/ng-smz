@@ -21,9 +21,28 @@ export interface DialogUseCaseSection {
 function openHeaderWithTitle(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .debugMode()
       .setTitle('Header With Title Demo')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
+      .form()
+        .debugMode()
+        .group()
+          .setLayout('EXTRA_SMALL', 'col-12')
+          .text('name', 'Nome')
+            .disable()
+            .validators()
+              .required()
+              .input
+            .group
+          .file('data', 'Planilha')
+            .acceptXlsx()
+            .maxDisplayName(40)
+            .validators().required()
+            .input
+            .group
+          .form
+        .dialog
       .build()
   );
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectionStrategy, Component, ContentChildren, inject, Input, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MenuItem, PrimeTemplate } from 'primeng/api';
@@ -9,14 +10,13 @@ import { MenuType } from '../../../../core/models/menu-types';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
 
 @Component({
-    selector: 'smz-ui-athena-topbar',
-    templateUrl: './topbar.component.html',
-    styleUrls: ['./topbar.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'smz-ui-athena-topbar',
+  templateUrl: './topbar.component.html',
+  styleUrls: ['./topbar.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
-export class AthenaTopbarComponent implements AfterContentInit
-{
+export class AthenaTopbarComponent implements AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   public topbarTitle$ = inject(Store).select(LayoutUiSelectors.topbarTitle);
   public appLogo$ = inject(Store).select(LayoutUiSelectors.appContentLogo);
@@ -29,31 +29,25 @@ export class AthenaTopbarComponent implements AfterContentInit
 
   constructor(private store: Store) { }
 
-  public ngAfterContentInit()
-  {
-    this.templates.forEach((item) =>
-    {
-      switch (item.getType())
-      {
-        case 'headerExtras':
-          this.headerExtrasTemplate = item.template;
-          break;
+  public ngAfterContentInit() {
+    this.templates.forEach((item) => {
+      switch (item.getType()) {
+      case 'headerExtras':
+        this.headerExtrasTemplate = item.template;
+        break;
       }
     });
   }
 
-  public show(): void
-  {
+  public show(): void {
     this.store.dispatch(new UiAthenaActions.ShowSidebar);
   }
 
-  public hide(): void
-  {
+  public hide(): void {
     this.store.dispatch(new UiAthenaActions.HideSidebar);
   }
 
-  public toggle(): void
-  {
+  public toggle(): void {
     this.store.dispatch(new UiAthenaActions.ToggleSidebar);
   }
 

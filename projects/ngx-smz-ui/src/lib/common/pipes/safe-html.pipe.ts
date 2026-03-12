@@ -1,35 +1,34 @@
 import { NgModule, Pipe, PipeTransform } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml, SafeResourceUrl } from '@angular/platform-browser';
 
 @Pipe({
-    name: 'safeHtml',
-    standalone: false
+  name: 'safeHtml',
+  standalone: false
 })
-export class SafeHtmlPipe implements PipeTransform
-{
-    constructor(private sanitizer: DomSanitizer) { }
-    transform(data)
-    {
-        return this.sanitizer.bypassSecurityTrustHtml(data);
-    }
+export class SafeHtmlPipe implements PipeTransform {
+  constructor(private sanitizer: DomSanitizer) {
+  }
+
+  public transform(data: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(data);
+  }
 }
 
-
 @Pipe({
-    name: 'safeUrl',
-    standalone: false
+  name: 'safeUrl',
+  standalone: false
 })
-export class SafeUrlPipe implements PipeTransform
-{
-    constructor(private sanitizer: DomSanitizer) { }
-    transform(url)
-    {
-        return this.sanitizer.bypassSecurityTrustResourceUrl(url);
-    }
+export class SafeUrlPipe implements PipeTransform {
+  constructor(private sanitizer: DomSanitizer) {
+  }
+
+  public transform(url: string): SafeResourceUrl {
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
+  }
 }
 
 @NgModule({
-    declarations: [SafeHtmlPipe, SafeUrlPipe],
-    exports: [SafeHtmlPipe, SafeUrlPipe],
-  })
-  export class SafeContentPipeModule {}
+  declarations: [SafeHtmlPipe, SafeUrlPipe],
+  exports: [SafeHtmlPipe, SafeUrlPipe],
+})
+export class SafeContentPipeModule {}

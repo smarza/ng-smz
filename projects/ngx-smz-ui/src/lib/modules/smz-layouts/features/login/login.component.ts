@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, HostBinding, Input, OnInit, ChangeDetectionStrategy, TemplateRef, ContentChildren, QueryList, AfterContentInit, forwardRef, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { LayoutUiSelectors } from '../../../../state/ui/layout/layout.selectors';
@@ -8,10 +9,10 @@ import { SmzLoginBuilder } from '../../../../builders/smz-login/state-builder';
 import { PrimeTemplate } from 'primeng/api';
 
 @Component({
-    selector: 'smz-ui-login',
-    templateUrl: './login.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'smz-ui-login',
+  templateUrl: './login.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
 export class SmzLoginComponent implements OnInit, AfterContentInit {
   @ContentChildren(forwardRef(() => PrimeTemplate)) templates: QueryList<PrimeTemplate>;
@@ -22,7 +23,7 @@ export class SmzLoginComponent implements OnInit, AfterContentInit {
 
   constructor(private store: Store) { }
 
-  @HostBinding('class') get colorClass() { return `${this.state.styleClass.background} ${this.baseClass}`; };
+  @HostBinding('class') get colorClass() { return `${this.state.styleClass.background} ${this.baseClass}`; }
 
   public buildState(): SmzLoginState<unknown, unknown> {
     return new SmzLoginBuilder()
@@ -46,9 +47,9 @@ export class SmzLoginComponent implements OnInit, AfterContentInit {
     this.templates.forEach((item) => {
       switch (item.getType()) {
 
-        case 'extra':
-          this.extraTemplate = item.template;
-          break;
+      case 'extra':
+        this.extraTemplate = item.template;
+        break;
       }
     });
   }

@@ -1,6 +1,5 @@
-export class SmzTablesConfig
-{
-    public export: {
+export class SmzTablesConfig {
+  public export: {
         absoluteApiUrl: string;
         requestLimit: number;
     };

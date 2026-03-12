@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { DatabaseActions } from '../../../../state/database/database.actions';
@@ -10,10 +11,10 @@ import startsWith from 'lodash-es/startsWith';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 
 @Component({
-    selector: 'smz-ui-error',
-    templateUrl: './error.component.html',
-    styleUrls: ['./error.component.scss'],
-    standalone: false
+  selector: 'smz-ui-error',
+  templateUrl: './error.component.html',
+  styleUrls: ['./error.component.scss'],
+  standalone: false
 })
 export class ErrorComponent implements OnInit {
   public uiConfig = GlobalInjector.config;
@@ -58,16 +59,16 @@ export class ErrorComponent implements OnInit {
     }
 
     switch (GlobalInjector.config.rbkUtils.errorsConfig.clearBehaviors.localStorage) {
-      case 'appPrefix':
-        forIn(window.localStorage, (value: string, objKey: string) => {
-          if (true === startsWith(objKey, GlobalInjector.config.rbkUtils.authentication.localStoragePrefix)) {
-              window.localStorage.removeItem(objKey);
-          }
+    case 'appPrefix':
+      forIn(window.localStorage, (value: string, objKey: string) => {
+        if (true === startsWith(objKey, GlobalInjector.config.rbkUtils.authentication.localStoragePrefix)) {
+          window.localStorage.removeItem(objKey);
+        }
       });
-        break;
-      case 'none':
+      break;
+    case 'none':
 
-        break;
+      break;
     }
 
     if (GlobalInjector.config.rbkUtils.errorsConfig.clearBehaviors.navigationHistory) {

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { InjectableType, ɵDirectiveType, ɵComponentType } from '@angular/core';
 import { Subject } from 'rxjs';
 
@@ -22,7 +23,8 @@ export const DECORATOR_APPLIED: unique symbol = Symbol('__decoratorApplied');
 export function getSymbol<T>(destroyMethodName?: keyof T): symbol {
   if (typeof destroyMethodName === 'string') {
     return Symbol(`__destroy__${destroyMethodName}`);
-  } else {
+  }
+  else {
     return DESTROY;
   }
 }

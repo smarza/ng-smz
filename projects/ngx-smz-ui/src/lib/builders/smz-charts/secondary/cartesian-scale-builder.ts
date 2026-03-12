@@ -1,56 +1,55 @@
-﻿import { LinearScaleOptions } from 'chart.js';
+import { LinearScaleOptions } from 'chart.js';
 import { BaseChartBuilder } from '../base-chart-builder';
 import { AxisOverflowDirection } from '../models/axis-overflow-direction';
 import { AxisOverflowType } from '../models/axis-overflow-type';
 import { AxisPosition } from '../models/axis-position';
 import { CartesianTitleBuilder } from './cartesian-title-builder';
-import { DatasetBuilder } from './dataset-builder';
 
-export class CartesianScaleBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData>
-{
+export class CartesianScaleBuilder<TFactory extends BaseChartBuilder<TFactory, TData>, TData> {
 
-    constructor(builder: TFactory, public scale: LinearScaleOptions)
-    {
-    }
+  constructor(builderParam: TFactory, public scale: LinearScaleOptions) {
+    void builderParam;
+  }
 
-    public stacked(): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public stacked(): CartesianScaleBuilder<TFactory, TData> {
+    return this;
+  }
 
-    public hideGridlines(): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public hideGridlines(): CartesianScaleBuilder<TFactory, TData> {
+    return this;
+  }
 
-    public at(position: AxisPosition): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public at(positionParam: AxisPosition): CartesianScaleBuilder<TFactory, TData> {
+    void positionParam;
+    return this;
+  }
 
-    public title(label: string): CartesianTitleBuilder<TFactory, TData>
-    {
-        return new CartesianTitleBuilder(this, this.scale);
-    }
+  public title(labelParam: string): CartesianTitleBuilder<TFactory, TData> {
+    void labelParam;
+    return new CartesianTitleBuilder(this, this.scale);
+  }
 
-    public range(min?: number, max?: number): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public range(minParam?: number, maxParam?: number): CartesianScaleBuilder<TFactory, TData> {
+    void minParam;
+    void maxParam;
+    return this;
+  }
 
-    public stepSize(size: number): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public stepSize(sizeParam: number): CartesianScaleBuilder<TFactory, TData> {
+    void sizeParam;
+    return this;
+  }
 
-    public setYAxisOverflow(type: AxisOverflowType, direction: AxisOverflowDirection, value: number): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public setYAxisOverflow(typeParam: AxisOverflowType, directionParam: AxisOverflowDirection, valueParam: number): CartesianScaleBuilder<TFactory, TData> {
+    void typeParam;
+    void directionParam;
+    void valueParam;
+    return this;
+  }
 
-    public autoSkip(padding?: number): CartesianScaleBuilder<TFactory, TData>
-    {
-        return this;
-    }
+  public autoSkip(paddingParam?: number): CartesianScaleBuilder<TFactory, TData> {
+    void paddingParam;
+    return this;
+  }
 
 }

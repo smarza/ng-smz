@@ -4,31 +4,28 @@ import { NgModule } from '@angular/core';
 import { mergeClone } from '../utils/deep-merge';
 
 @Pipe({
-    name: 'mergeClone',
-    standalone: false
+  name: 'mergeClone',
+  standalone: false
 })
 
 @Injectable()
-export class MergeClonePipe implements PipeTransform
-{
-    constructor()
-    {
+export class MergeClonePipe implements PipeTransform {
 
+  public transform<T>(data: T | null, defaultData: T): T | null {
+    if (data == null) {
+      return data;
     }
-    public transform(data: any, defaultData: any): any
-    {
-        if (data == null) return data;
 
-        return mergeClone(defaultData, data);
-    }
+    return mergeClone(defaultData, data) as T;
+  }
 
 }
 
 @NgModule({
-    imports: [
-      CommonModule
-    ],
-    declarations: [MergeClonePipe],
-    exports: [MergeClonePipe],
-  })
-  export class MergeClonePipeModule { }
+  imports: [
+    CommonModule
+  ],
+  declarations: [MergeClonePipe],
+  exports: [MergeClonePipe],
+})
+export class MergeClonePipeModule { }

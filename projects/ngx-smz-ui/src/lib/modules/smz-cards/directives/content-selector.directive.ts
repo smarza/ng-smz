@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector */
 import { AfterViewInit, Directive, ElementRef, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { ObjectUtils } from 'primeng/utils';
 import { SmzCardsContentType, SmzCardsContentTypes } from '../models/smz-cards-contents';
 
 @Directive({
-    selector: "div[contentSelector]",
-    standalone: false
+  selector: 'div[contentSelector]',
+  standalone: false
 })
 export class SmzCardsContentSelectorDirective implements AfterViewInit, OnChanges {
 
@@ -29,19 +30,19 @@ export class SmzCardsContentSelectorDirective implements AfterViewInit, OnChange
     let value = this.getValue(this.data, content.dataPath);
 
     switch (content.type) {
-      case SmzCardsContentType.TEXT:
-        if (content.callback != null) {
-          value =  content.callback(value, this.data);
-        }
+    case SmzCardsContentType.TEXT:
+      if (content.callback != null) {
+        value = content.callback(value, this.data);
+      }
 
-        if (content.maxLength != null && value.length > content.maxLength) {
-          value = `${value.slice(0, content.maxLength - 1)}${content.shortenSuffix}`;
-        }
+      if (content.maxLength != null && value.length > content.maxLength) {
+        value = `${value.slice(0, content.maxLength - 1)}${content.shortenSuffix}`;
+      }
 
-        break;
+      break;
 
-      default:
-        break;
+    default:
+      break;
     }
 
     this.setInnerHtml(value);

@@ -1,10 +1,9 @@
-export class SmzFaqsConfig
-{
-    public databaseCacheTimeout: number;
-    public creationClaim: string;
-    public endpoint: string;
+export class SmzFaqsConfig {
+  public databaseCacheTimeout: number;
+  public creationClaim: string;
+  public endpoint: string;
 
-    public placeholders: {
+  public placeholders: {
         /** Como posso ajuda-lo ? */
         searchTitle: string;
         /** Digite palavras-chave para buscar respostas */
@@ -21,13 +20,13 @@ export class SmzFaqsConfig
         supportMessage: string;
         /** Refine sua busca e tente novamente. */
         noSearchResultsMessage: string;
-    }
+    };
 
-    public layouts: {
+  public layouts: {
         positions: {
             'top': string;
             'middle': string;
             'bottom': string;
         }
-    }
+    };
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ActivatedRouteSnapshot, RouteReuseStrategy, DetachedRouteHandle, UrlSegment } from '@angular/router';
 
 export interface ReusableRouteConfig {
@@ -19,8 +20,7 @@ export class CachedRouteReuseStrategy implements RouteReuseStrategy {
     // console.log('store');
     const id = this.createIdentifier(route);
     if (route.data['cacheStrategy']?.isReusable) {
-      if (handle != null)
-      {
+      if (handle != null) {
         this.handlers[id] = handle;
       }
 
@@ -35,15 +35,15 @@ export class CachedRouteReuseStrategy implements RouteReuseStrategy {
             instance.onLeaving();
           }
         }
-        else
-        {
+        else {
           // console.log('-----onArriving');
           if (instance.onArriving != null) {
             instance.onArriving();
           }
         }
 
-      } catch (error) {
+      }
+      catch (error) {
         console.warn('CachedRouteReuseStrategy didnt found the Handler');
       }
     }

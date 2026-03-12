@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { RouterParamsActions } from './state/router-params/router-params.actions';
 import { Store } from '@ngxs/store';
@@ -33,16 +34,17 @@ export function routerParamsDispatch(action: any, route: ActivatedRoute, propert
       else {
         store.dispatch(new action(Reflect.get(data, property)));
       }
-    } catch (error) {
+    }
+    catch (error) {
       console.error('Error trying to dispatch routerParamsDispatch events', action, data, property);
     }
   });
 }
 
 export function mapParamsToObject<T>(params: ParamMap): T {
-  let result = {} as T;
+  const result = {} as T;
 
-  for (let key of params.keys) {
+  for (const key of params.keys) {
     const value = params.get(key);
 
     if (key.includes('Array') || value.includes(',')) {
@@ -53,9 +55,7 @@ export function mapParamsToObject<T>(params: ParamMap): T {
       }
       else {
         const values = value.split(',');
-        result[key] = values.map(x => {
-          return (isNumeric(x)) ? Number(x) : x;
-        });
+        result[key] = values.map(x => (isNumeric(x)) ? Number(x) : x);
       }
     }
     else if (value === 'null') {

@@ -1,3 +1,5 @@
+/* eslint-disable @angular-eslint/directive-selector -- legacy selector */
+/* eslint-disable no-console -- image load debugging */
 import { AfterViewInit, Directive, ElementRef, HostBinding, HostListener, inject, Input, NgModule, OnChanges, SimpleChanges } from '@angular/core';
 import { isEmpty } from '../../../builders/common/utils';
 import { SmzDialogsService } from '../../../modules/smz-dialogs/public-api';
@@ -5,16 +7,17 @@ import { SmzDialogBuilder } from '../../../builders/smz-dialogs/dialog-builder';
 import { SmzEnvironment } from '../../../config';
 
 @Directive({
-    selector: "img[serverImageToBase64]",
-    host: {
-        '(error)': 'updateUrl()',
-        '(load)': 'load()',
-        '[src]': 'src'
-    },
-    standalone: false
+  selector: 'img[serverImageToBase64]',
+  host: {
+    '(error)': 'updateUrl()',
+    '(load)': 'load()',
+    '[src]': 'src'
+  },
+  standalone: false
 })
 export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
   private readonly environment = inject(SmzEnvironment);
+
   @Input() public src: string;
   @Input() public path: string;
   @Input() public placeholder = 'assets/images/placeholder.jpeg';
@@ -23,8 +26,9 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
   @Input() public openMaximized = false;
   @Input() public title = '';
   @Input() public useServerPath = true;
-  @HostBinding('class') public className;
-  public currentSrc;
+  @HostBinding('class') public className: string;
+  public currentSrc: string;
+
   constructor(private el: ElementRef, private dialogs: SmzDialogsService) { }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -37,25 +41,25 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
     this.setupImage();
 
     if (this.maximize) {
-      this.el.nativeElement.classList.add('cursor-zoom-in');
+      (this.el.nativeElement as HTMLImageElement).classList.add('cursor-zoom-in');
     }
   }
 
-  public updateUrl() {
+  public updateUrl(): void {
     this.src = this.errorPlaceholder;
   }
 
-  public load(){
+  public load(): void {
     this.className = 'image-loaded';
   }
 
   @HostListener('click', ['$event'])
-    public onClick(event: any): void {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- HostListener passes event; signature required
+  public onClick(_event: Event): void {
 
-      if (!this.maximize)
-          return ;
+    if (!this.maximize) {return ;}
 
-      this.dialogs.open(new SmzDialogBuilder()
+    this.dialogs.open(new SmzDialogBuilder()
         .setTitle(this.title)
         .allowMaximize()
         .if(this.openMaximized)
@@ -69,22 +73,21 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
         .build());
   }
 
-  public setupImage() {
-
+  public setupImage(): void {
     const img = new Image();
 
     if (this.useServerPath && this.environment.serverUrl == null) {
-      throw Error("ServerPathPipe needs a property named 'serverUrl' on environment constant");
+      throw Error('ServerPathPipe needs a property named \'serverUrl\' on environment constant');
     }
 
     if (isEmpty(this.path)) {
       this.path = this.placeholder;
     }
-    else if (this.useServerPath){
-      let path = this.environment.serverUrl;
+    else if (this.useServerPath) {
+      const path = this.environment.serverUrl;
       const relativeUrl = this.path;
 
-      if (relativeUrl.startsWith("/")) {
+      if (relativeUrl.startsWith('/')) {
         this.path = `${path}${relativeUrl}`;
       }
       else {
@@ -92,30 +95,29 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
       }
     }
 
-    img.onload = (event) => {
-      console.log('image onload', event);
+    img.onload = (): void => {
       this.setImage(this.path);
     };
 
-    img.onerror = () => {
+    img.onerror = (): void => {
       this.setImage(this.errorPlaceholder);
     };
 
-    this.toDataURL(this.path, (base64) => {
-      console.log('toDataURL base64', base64);
-    })
+    this.toDataURL(this.path, (): void => {
+      // optional: use base64 result
+    });
 
     img.src = this.path;
   }
 
-  private toDataURL(url, callback) {
-    var xhr = new XMLHttpRequest();
+  private toDataURL(url: string, callback: (result: string | ArrayBuffer | null) => void): void {
+    const xhr = new XMLHttpRequest();
 
-    xhr.onload = function () {
-      var reader = new FileReader();
-      reader.onloadend = function () {
+    xhr.onload = function (): void {
+      const reader = new FileReader();
+      reader.onloadend = function (): void {
         callback(reader.result);
-      }
+      };
       reader.readAsDataURL(xhr.response);
     };
 
@@ -126,8 +128,8 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
     xhr.send();
   }
 
-  private setImage(src: string) {
-    this.el.nativeElement.setAttribute('src', src);
+  private setImage(src: string): void {
+    (this.el.nativeElement as HTMLImageElement).setAttribute('src', src);
     this.currentSrc = src;
   }
 

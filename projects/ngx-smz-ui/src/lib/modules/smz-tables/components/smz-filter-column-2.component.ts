@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, AfterViewInit, ChangeDetectorRef, Component, ContentChildren, ElementRef, Input, QueryList, Renderer2, TemplateRef, ViewChild } from '@angular/core';
 import { PrimeTemplate } from 'primeng/api';
 import { ColumnFilter } from '../../prime/table/table';
 
 @Component({
-    selector: 'smz-column-filter-2',
-    template: `
+  selector: 'smz-column-filter-2',
+  template: `
     <p-columnFilter
       [currency]="currency"
       [display]="display"
@@ -14,35 +15,35 @@ import { ColumnFilter } from '../../prime/table/table';
       [showMatchModes]="showMatchModes"
       [showOperator]="showOperator"
       [type]="type">
-    
+
       @if (headerTemplate) {
         <ng-template pTemplate="header">
           <ng-container *ngTemplateOutlet="headerTemplate"></ng-container>
         </ng-template>
       }
-    
+
       @if (filterTemplate) {
         <ng-template pTemplate="filter" let-value let-filter="filterCallback">
           <ng-container *ngTemplateOutlet="filterTemplate; context: { $implicit: value, filter: filter }"></ng-container>
         </ng-template>
       }
-    
+
     </p-columnFilter>
     `,
-    standalone: false
+  standalone: false
 })
 
 export class SmzColumnFilter2Component implements AfterContentInit, AfterViewInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   @ViewChild(ColumnFilter) public columnFilter: ColumnFilter;
   @Input() public currency: string;
-  @Input() public display: string = 'menu';
+  @Input() public display = 'menu';
   @Input() public field: string;
   @Input() public matchMode: string;
   @Input() public showAddButton = true;
   @Input() public showMatchModes = true;
   @Input() public showOperator = true;
-  @Input() public type: string = 'text';
+  @Input() public type = 'text';
   public documentClickListener: any;
   public headerTemplate: TemplateRef<any>;
   public filterTemplate: TemplateRef<any>;
@@ -54,13 +55,13 @@ export class SmzColumnFilter2Component implements AfterContentInit, AfterViewIni
     this.templates.forEach((item) => {
       switch (item.getType()) {
 
-        case 'header':
-          this.headerTemplate = item.template;
-          break;
+      case 'header':
+        this.headerTemplate = item.template;
+        break;
 
-        case 'filter':
-          this.filterTemplate = item.template;
-          break;
+      case 'filter':
+        this.filterTemplate = item.template;
+        break;
       }
     });
 

@@ -6,19 +6,19 @@ import { RbkCanAccessAnyPipe } from './can-access-any.pipe';
 
 
 @NgModule({
-    imports: [
-        CommonModule
-    ],
-    exports: [
-        RbkClaimGuardDirective,
-        RbkCanAccessPipe,
-        RbkCanAccessAnyPipe
-    ],
-    declarations: [
-        RbkClaimGuardDirective,
-        RbkCanAccessPipe,
-        RbkCanAccessAnyPipe
-    ],
-    providers: [],
+  imports: [
+    CommonModule
+  ],
+  exports: [
+    RbkClaimGuardDirective,
+    RbkCanAccessPipe,
+    RbkCanAccessAnyPipe
+  ],
+  declarations: [
+    RbkClaimGuardDirective,
+    RbkCanAccessPipe,
+    RbkCanAccessAnyPipe
+  ],
+  providers: [],
 })
 export class RbkAccessControlModule { }

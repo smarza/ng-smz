@@ -6,40 +6,40 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
   protected override that = this;
   private isParent = false;
 
-  constructor(private _builder: TBuilder, private _parentData: ParentEntity<string, SmzTreeNode<any>>[], private _treeNodes: SmzTreeNode<any>[]) {
+  constructor(private builderRef: TBuilder, private parentDataRef: ParentEntity<string, SmzTreeNode<unknown>>[], private treeNodesRef: SmzTreeNode<unknown>[]) {
     super();
 
-    if (this._parentData == null && this._treeNodes == null) {
-      throw Error("You can't have a tree utilities without having a parent data nor a tree node data (See: SmzTreeNodeUtilityBuilder)");
+    if ((this.parentDataRef === null || this.parentDataRef === undefined) && (this.treeNodesRef === null || this.treeNodesRef === undefined)) {
+      throw Error('You can\'t have a tree utilities without having a parent data nor a tree node data (See: SmzTreeNodeUtilityBuilder)');
     }
 
-    if (_parentData != null) {
+    if (parentDataRef !== null && parentDataRef !== undefined) {
       this.isParent = true;
     }
 
   }
 
   public resetStylesClassForAllTypes(): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, null, 'styleClass', ''));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'styleClass', '')));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, null, 'styleClass', ''));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'styleClass', '')));
     return this.that;
   }
 
   public addToolTipForAllTypes(message: string): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, null, 'tooltip', message));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'tooltip', message)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, null, 'tooltip', message));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'tooltip', message)));
     return this.that;
   }
 
   public addToolTip(type: string, message: string): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, type, 'tooltip', message));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'tooltip', message)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, type, 'tooltip', message));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'tooltip', message)));
     return this.that;
   }
 
   public addIcon(type: string, icon: string): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, type, 'icon', icon));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'icon', icon)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, type, 'icon', icon));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'icon', icon)));
     return this.that;
   }
 
@@ -52,7 +52,7 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
   }
 
   public enableSelection(type: string, applyStyles?: boolean): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => {
+    this.treeNodesRef?.forEach(node => {
 
       updateTreeNodeProperty(node, type, 'selectable', true);
 
@@ -62,7 +62,7 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
 
     });
 
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => {
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
 
       updateTreeNodeProperty(node, type, 'selectable', true);
 
@@ -70,7 +70,7 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
         updateTreeNodeProperty(node, type, 'styleClass', 'selectable-treenode');
       }
 
-      }
+    }
     ));
 
     return this.that;
@@ -78,10 +78,10 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
 
   public conditionalSelection(callback: (node: SmzTreeNode<unknown>) => boolean | undefined, applyStyles?: boolean): SmzTreeNodeUtilityBuilder<TBuilder> {
 
-    function applyToNodeAndChildren(node) {
+    function applyToNodeAndChildren(node: SmzTreeNode<unknown>): void {
       const selectable = callback(node);
 
-      if (selectable != undefined) {
+      if (selectable !== undefined) {
         if (selectable) {
           updateTreeNodeProperty(node, null, 'selectable', true);
 
@@ -104,11 +104,11 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
       }
     }
 
-    this._treeNodes?.forEach(node => {
+    this.treeNodesRef?.forEach(node => {
       applyToNodeAndChildren(node);
     });
 
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => {
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
       applyToNodeAndChildren(node);
     }));
 
@@ -117,8 +117,8 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
 
   public forEach<TNodeData>(callback: (node: SmzTreeNode<TNodeData>) => void): SmzTreeNodeUtilityBuilder<TBuilder> {
 
-    function applyToNodeAndChildren(node) {
-      callback(node)
+    function applyToNodeAndChildren(node: SmzTreeNode<TNodeData>): void {
+      callback(node);
 
       if (node.children && node.children.length > 0) {
         node.children.forEach(childNode =>
@@ -126,12 +126,12 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
       }
     }
 
-    this._treeNodes?.forEach(node => {
-      applyToNodeAndChildren(node);
+    this.treeNodesRef?.forEach(node => {
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     });
 
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => {
-      applyToNodeAndChildren(node);
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     }));
 
     return this.that;
@@ -139,34 +139,33 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
 
   public forEachType<TNodeData>(type: string, callback: (node: SmzTreeNode<TNodeData>) => void): SmzTreeNodeUtilityBuilder<TBuilder> {
 
-    function applyToNodeAndChildren(node: SmzTreeNode<TNodeData>) {
+    function applyToNodeAndChildren(node: SmzTreeNode<TNodeData>): void {
 
       if (node.type === type) {
         callback(node);
       }
 
       if (node.children && node.children.length > 0) {
-        node.children.forEach(childNode =>
-          {
-            applyToNodeAndChildren(childNode);
-          }
+        node.children.forEach(childNode => {
+          applyToNodeAndChildren(childNode);
+        }
         );
       }
     }
 
-    this._treeNodes?.forEach(node => {
-      applyToNodeAndChildren(node);
+    this.treeNodesRef?.forEach(node => {
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     });
 
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => {
-      applyToNodeAndChildren(node);
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
+      applyToNodeAndChildren(node as SmzTreeNode<TNodeData>);
     }));
 
     return this.that;
   }
 
   public disableSelection(type: string, applyStyles?: boolean): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => {
+    this.treeNodesRef?.forEach(node => {
 
       updateTreeNodeProperty(node, type, 'selectable', false);
 
@@ -176,7 +175,7 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
 
     });
 
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => {
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => {
 
       updateTreeNodeProperty(node, type, 'selectable', false);
 
@@ -184,58 +183,58 @@ export class SmzTreeNodeUtilityBuilder<TBuilder> extends SmzBuilderUtilities<Smz
         updateTreeNodeProperty(node, type, 'styleClass', 'not-selectable-treenode');
       }
 
-      }
+    }
     ));
 
     return this.that;
   }
 
   public addStylesClass(type: string, styleClass: string): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, type, 'styleClass', styleClass));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'styleClass', styleClass)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, type, 'styleClass', styleClass));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'styleClass', styleClass)));
     return this.that;
   }
 
   public expandAll(): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, null, 'expand', true));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'expand', true)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, null, 'expand', true));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'expand', true)));
     return this.that;
   }
 
   public collapseAll(): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, null, 'expand', false));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'expand', false)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, null, 'expand', false));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, null, 'expand', false)));
     return this.that;
   }
 
   public expand(type: string): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, type, 'expand', true));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'expand', true)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, type, 'expand', true));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'expand', true)));
     return this.that;
   }
 
   public collapse(type: string): SmzTreeNodeUtilityBuilder<TBuilder> {
-    this._treeNodes?.forEach(node => updateTreeNodeProperty(node, type, 'expand', false));
-    this._parentData?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'expand', false)));
+    this.treeNodesRef?.forEach(node => updateTreeNodeProperty(node, type, 'expand', false));
+    this.parentDataRef?.forEach(parentData => parentData.data?.forEach(node => updateTreeNodeProperty(node, type, 'expand', false)));
     return this.that;
   }
 
   public get tree(): TBuilder {
-    return this._builder;
+    return this.builderRef;
   }
 
 }
 
-function updateTreeNodeProperty(node: SmzTreeNode<unknown>, targetType: string, propertyName: string, newValue: any): void {
+function updateTreeNodeProperty(node: SmzTreeNode<unknown>, targetType: string | null, propertyName: string, newValue: unknown): void {
   // Verifica se o tipo do nodo atual corresponde ao tipo alvo
-  if (targetType == null || node.type === targetType) {
-      // Se sim, atualiza a propriedade desejada com o novo valor
-      node[propertyName] = newValue;
+  if (targetType === null || targetType === undefined || node.type === targetType) {
+    // Se sim, atualiza a propriedade desejada com o novo valor
+    node[propertyName] = newValue;
   }
 
   // Se o nodo atual tem filhos, continua a busca recursivamente
   if (node.children && node.children.length > 0) {
-      node.children.forEach(childNode =>
-          updateTreeNodeProperty(childNode, targetType, propertyName, newValue));
+    node.children.forEach(childNode =>
+      updateTreeNodeProperty(childNode, targetType, propertyName, newValue));
   }
 }

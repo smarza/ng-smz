@@ -4,80 +4,81 @@ import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 
 export class SmzMenuBuilder extends SmzBuilderUtilities<SmzMenuBuilder> {
   protected override that = this;
-  private _items: SmzMenuItem[] = [];
-  constructor() {
-    super();
-  }
+  private itemsRef: SmzMenuItem[] = [];
 
   public item(label: string, icon: string = null, tooltip: string = null): SmzMenuItemBuilder {
     const item: SmzMenuItem = { label, icon, tooltip, transforms: [], visible: true, disabled: false };
-    this._items.push(item);
+    this.itemsRef.push(item);
     return new SmzMenuItemBuilder(this, null, item);
   }
 
   public separator(): SmzMenuBuilder {
-    this._items.push({ separator: true });
+    this.itemsRef.push({ separator: true });
     return this;
   }
 
   public build(): SmzMenuItem[] {
-    return this._items;
+    return this.itemsRef;
   }
 
 }
 
 export class SmzMenuItemBuilder {
-  constructor(private _menuBuilder: SmzMenuBuilder, private _parent: SmzMenuItemBuilder, private _item: SmzMenuItem) {
+  constructor(
+    private menuBuilderRef: SmzMenuBuilder,
+    private parentRef: SmzMenuItemBuilder,
+    private itemRef: SmzMenuItem
+  ) {
 
   }
 
   public addChild(label: string, icon: string = null): SmzMenuItemBuilder {
-    if (this._item.items == null) {
-      this._item.items = [];
+    if (this.itemRef.items === null || this.itemRef.items === undefined) {
+      this.itemRef.items = [];
     }
     const item: SmzMenuItem = { label, icon, transforms: [] };
-    this._item.items.push(item);
+    this.itemRef.items.push(item);
 
-    return new SmzMenuItemBuilder(this._menuBuilder, this, item);
+    return new SmzMenuItemBuilder(this.menuBuilderRef, this, item);
   }
 
   public setCallback<T>(callback: (item: T) => void): SmzMenuItemBuilder {
-    this._item.command = callback;
+    this.itemRef.command = callback;
     return this;
   }
 
   public setRedirect(paths: string[]): SmzMenuItemBuilder {
-    this._item.routerLink = paths;
+    this.itemRef.routerLink = paths;
     return this;
   }
 
   public setVisibilityRule<T>(callback: (item: T) => boolean): SmzMenuItemBuilder {
-    this._item.conditional = { condition: callback, property: 'visible' };
+    this.itemRef.conditional = { condition: callback, property: 'visible' };
     return this;
   }
 
   public setActivationRule<T>(callback: (item: T) => boolean): SmzMenuItemBuilder {
-    this._item.conditional = { condition: callback, property: 'disabled' };
+    this.itemRef.conditional = { condition: callback, property: 'disabled' };
     return this;
   }
 
   public hide(): SmzMenuItemBuilder {
-    this._item.visible = false;
+    this.itemRef.visible = false;
     return this;
   }
 
   public disable(): SmzMenuItemBuilder {
-    this._item.disabled = true;
+    this.itemRef.disabled = true;
     return this;
   }
 
   public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuItemBuilder {
-    this._item.transforms.push(callback);
+    this.itemRef.transforms.push(callback);
     return this;
   }
 
   public askForConfirmation(title: string, message: string): SmzMenuItemBuilder {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: false
@@ -86,7 +87,7 @@ export class SmzMenuItemBuilder {
   }
 
   public askForCriticalConfirmation(title: string, message: string): SmzMenuItemBuilder {
-    this._item.confirmable = {
+    this.itemRef.confirmable = {
       title,
       message,
       isCritical: true
@@ -95,11 +96,11 @@ export class SmzMenuItemBuilder {
   }
 
   public get menu(): SmzMenuBuilder {
-    return this._menuBuilder;
+    return this.menuBuilderRef;
   }
 
   public applyChild(): SmzMenuItemBuilder {
-    return this._parent;
+    return this.parentRef;
   }
 
 }

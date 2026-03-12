@@ -5,23 +5,28 @@ import { FormDefinitionData, FormGroupConfig } from '../../../builders/smz-dialo
 
 // @dynamic
 export class UiDefinitionsDbSelectors {
-    public static single(entity: string, mode: string): (state: UiDefinitionsDbStateModel) => FormGroupConfig[] {
-        return createSelector([UiDefinitionsDbState], (state: UiDefinitionsDbStateModel) => {
-            if (mode === 'create') {
-                return cloneDeep(state.data[entity].create);
-            }
-            else if (mode === 'update') {
-                return cloneDeep(state.data[entity].update);
-            }
-            else {
-                throw new Error('The only allowed options for "mode" are \'create\' or \'update\'');
-            }
-        });
-    }
+  public static single(entity: string, mode: string): (state: UiDefinitionsDbStateModel) => FormGroupConfig[] {
+    return createSelector([UiDefinitionsDbState], (state: UiDefinitionsDbStateModel): FormGroupConfig[] => {
+      const entityData = state.data?.[entity];
+      if (entityData == null) {
+        return [];
+      }
+      if (mode === 'create') {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- cloneDeep from lodash-es
+        return cloneDeep(entityData.create) as FormGroupConfig[];
+      }
+      if (mode === 'update') {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- cloneDeep from lodash-es
+        return cloneDeep(entityData.update) as FormGroupConfig[];
+      }
+      throw new Error('The only allowed options for "mode" are \'create\' or \'update\'');
+    }) as (state: UiDefinitionsDbStateModel) => FormGroupConfig[];
+  }
 
-    @Selector([UiDefinitionsDbState])
-    public static data(state: UiDefinitionsDbStateModel): {[key: string]: FormDefinitionData} {
-      return cloneDeep(state.data);
-    }
+  @Selector([UiDefinitionsDbState])
+  public static data(state: UiDefinitionsDbStateModel): Record<string, FormDefinitionData> {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- cloneDeep from lodash-es
+    return cloneDeep(state.data) as Record<string, FormDefinitionData>;
+  }
 
 }
