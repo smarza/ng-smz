@@ -182,6 +182,7 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
           const runCustomFunctionsOnLoad = this.config.behaviors?.runCustomFunctionsOnLoad ?? false;
 
           let isStatusChangesEmitted = false;
+          let data = null;
 
           // Esse if garante a execução do custom behaviour na primeira inicialização, já que com o adiamento feito no status changes abaixo,
           // ele não passa mais por la
@@ -192,21 +193,23 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
           else {
             if (!this.config.behaviors?.skipEmitChangesOnLoad) {
               isStatusChangesEmitted = true;
-              this.statusChanges.emit(this.getData());
+              data = this.getData();
+              this.statusChanges.emit(data);
             }
           }
 
           if (this.config.behaviors?.emitAllOutputsOnLoad) {
-            setTimeout(() => {
-              const data = this.getData();
 
-              this.initialStateChanged.emit(data);
-              this.previousStateChanged.emit(data);
+            if (data == null) {
+              data = this.getData();
+            }
 
-              if (!isStatusChangesEmitted) {
-                this.statusChanges.emit(data);
-              }
-            }, 0);
+            this.initialStateChanged.emit(data);
+            this.previousStateChanged.emit(data);
+
+            if (!isStatusChangesEmitted) {
+              this.statusChanges.emit(data);
+            }
           }
 
           this.callVisibilityFunctions();

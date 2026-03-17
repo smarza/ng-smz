@@ -5,6 +5,12 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
 e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
+
+[21.0.5] - 2026-03-17
+
+### Corrigido
+- Versão estável do pacote @ngx-smz/core.
+
 [21.0.3] - 2026-03-17
 
 ### Corrigido
