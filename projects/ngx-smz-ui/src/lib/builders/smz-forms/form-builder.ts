@@ -74,6 +74,11 @@ export class SmzFormBuilder<TResponse> {
     return this;
   }
 
+  public emitAllOutputsOnLoad(): SmzFormBuilder<TResponse> {
+    this.formState.behaviors.emitAllOutputsOnLoad = true;
+    return this;
+  }
+
   public setCustomBehavior(callback: (data: SmzFormsResponse<TResponse>, config: SmzForm<TResponse>, form: UntypedFormGroup, outputEvents: Record<string, unknown>) => void): SmzFormBuilder<TResponse> {
     this.formState.functions.customBehavior = callback;
     return this;

@@ -181,7 +181,10 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
           const runCustomFunctionsOnLoad = this.config.behaviors?.runCustomFunctionsOnLoad ?? false;
 
-          // Esse if garante a execução do custom behaviour na primiera inicialização, já que com o adiamento feito no status changes abaixo,
+          let isStatusChangesEmitted = false;
+          let data = null;
+
+          // Esse if garante a execução do custom behaviour na primeira inicialização, já que com o adiamento feito no status changes abaixo,
           // ele não passa mais por la
           if (runCustomFunctionsOnLoad) {
             this.checkCustomFunctions();
@@ -189,7 +192,23 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
           }
           else {
             if (!this.config.behaviors?.skipEmitChangesOnLoad) {
-              this.statusChanges.emit(this.getData());
+              isStatusChangesEmitted = true;
+              data = this.getData();
+              this.statusChanges.emit(data);
+            }
+          }
+
+          if (this.config.behaviors?.emitAllOutputsOnLoad) {
+
+            if (data == null) {
+              data = this.getData();
+            }
+
+            this.initialStateChanged.emit(data);
+            this.previousStateChanged.emit(data);
+
+            if (!isStatusChangesEmitted) {
+              this.statusChanges.emit(data);
             }
           }
 

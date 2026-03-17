@@ -10,6 +10,7 @@ export interface SmzFormsBehaviorsConfig
     skipFunctionAfterNextEmit?: boolean;
     skipEmitChangesOnLoad?: boolean;
     runStatusChangesOnConfigUpdate?: boolean;
+    emitAllOutputsOnLoad?: boolean;
 
     // Flatten the response.
     // If true, the response will be try to return the id value of the item.

@@ -5,6 +5,11 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
 e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
+[21.0.2] - 2026-03-17
+
+### Adicionado
+- Nova propriedade `emitAllOutputsOnLoad` no builder do formulário para emitir todos os outputs na primeira inicialização.
+
 [21.0.0-alpha.4] - 2026-03-05
 
 ### Alterado
