@@ -9,12 +9,12 @@ module.exports = {
         "sourceType": "module",
         "warnOnUnsupportedTypeScriptVersion": false,
         "project": [
-            "./projects/demos/tsconfig.app.json",
+            "./projects/demos/tsconfig.app.eslint.json",
             "./projects/ngx-smz-ui/tsconfig.lib.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
-            "./projects/overview/tsconfig.app.json",
-            "./projects/playground/tsconfig.app.json",
-            "./projects/pwa-demo/tsconfig.app.json"
+            "./projects/overview/tsconfig.app.eslint.json",
+            "./projects/playground/tsconfig.app.eslint.json",
+            "./projects/pwa-demo/tsconfig.app.eslint.json"
         ],
         "tsconfigRootDir": __dirname
     },

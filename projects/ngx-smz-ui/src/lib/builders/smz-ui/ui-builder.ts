@@ -166,6 +166,8 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
           useWindowsAuthentication: false,
           mockedUserId: null
         },
+        useCustomErrorMessages: false,
+        extractErrorMessageCallback: (error: unknown) => [],
       },
       toastConfig: {
         severity: 'success',

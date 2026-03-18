@@ -4,7 +4,6 @@ import { SmzContentTheme } from '../models/themes';
 import { SmzLayoutsConfig } from './smz-layouts.config';
 
 export const defaultSmzLayoutsConfig: SmzLayoutsConfig = {
-
   debugMode: true,
   appLogo: {
     horizontal: { dark: '', light: '' },

@@ -14,7 +14,22 @@ export class CustomError {
 
   public static getErrorMessages(error: RbkApiErrorMessageTypes): string[] {
 
-    const isDebugMode = GlobalInjector.config.debugMode;
+    const config = GlobalInjector.config;
+    const isDebugMode = config.debugMode;
+
+    if (config.rbkUtils.httpBehaviors.useCustomErrorMessages) {
+
+      const errorMessages = config.rbkUtils.httpBehaviors.extractErrorMessageCallback(error);
+
+      if(isDebugMode) {
+        console.log('>> useCustomErrorMessages is true');
+        console.log('>> api error response', error);
+        console.log('>> extracted error messages', errorMessages);
+      }
+
+      return errorMessages;
+    }
+
     const results: string[] = [];
 
     if(isDebugMode) {

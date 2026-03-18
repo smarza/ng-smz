@@ -5,6 +5,15 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
 e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
+[21.1.0] - 2026-03-18
+
+### Adicionado
+- Nova função `useErrorHandlingAsDialog()` no builder do http behaviors para usar o tratamento de erros como dialog.
+- Nova função `useRfc9110ProblemDetails()` no builder do http behaviors para usar o tratamento de erros como rfc9110 problem details.
+- Nova função `useCustomProblemDetails(extractor: (error: unknown) => string[])` no builder do http behaviors para usar um extractor customizado para o tratamento de erros.
+
+### Alterado
+- useErrorToastNotifications foi renomeada para useErrorHandlingAsToast.
 
 [21.0.5] - 2026-03-17
 

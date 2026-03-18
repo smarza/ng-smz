@@ -11,6 +11,7 @@ import { routes } from './app.routes';
 import { UiBuilder } from './globals/smz-ui-config-builder';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
+import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -27,7 +28,8 @@ export const appConfig: ApplicationConfig = {
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
     importProvidersFrom(
       NgxSmzUiModule.forRoot(UiBuilder),
-      NgxsModule.forRoot(buildState(), { developmentMode: true })
+      NgxsModule.forRoot(buildState(), { developmentMode: true }),
+      NgxsRouterPluginModule.forRoot(),
     ),
     {
       provide: HIGHLIGHT_OPTIONS,

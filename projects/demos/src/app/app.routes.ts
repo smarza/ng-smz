@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 import { DemosLayoutComponent } from './layout/demos-layout.component';
-import { HomeComponent } from './pages/home/home.component';
+import { TempComponent } from './pages/temp/temp.component';
 
 export const routes: Routes = [
   {
     path: '',
     component: DemosLayoutComponent,
     children: [
-      { path: '', component: HomeComponent },
+      { path: '', component: TempComponent },
       {
         path: 'chart',
         loadComponent: () =>

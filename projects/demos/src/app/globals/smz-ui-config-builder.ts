@@ -3,6 +3,10 @@ import { smzDialogsConfig } from './smz-config';
 import { smzLayoutsConfig } from './smz-layouts.config';
 
 export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
+  .httpBehaviors()
+    .useErrorHandlingAsToast()
+    .useRfc9110ProblemDetails()
+    .builder
   .setApplicationName('Demos')
   .setDialogsConfigManually(smzDialogsConfig)
   .disableDiagnostics()

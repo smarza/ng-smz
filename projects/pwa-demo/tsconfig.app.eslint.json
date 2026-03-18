@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "paths": {
+      "@ngx-smz/core": [
+        "../ngx-smz-ui/src/public-api.ts"
+      ],
+      "@ngx-smz/layout": [
+        "../ngx-smz-ui-layout/src/public-api.ts"
+      ]
+    }
+  }
+}
