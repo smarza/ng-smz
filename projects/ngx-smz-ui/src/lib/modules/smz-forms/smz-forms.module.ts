@@ -200,7 +200,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     InputListBatchCrudComponent,
     InputTextButtonComponent,
     FormSubmitComponent,
-    GetCurrentMultiselectOptionsPipe
+    GetCurrentMultiselectOptionsPipe,
   ],
   exports: [
     CalendarComponent,

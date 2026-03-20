@@ -4,7 +4,9 @@
         [text]="input.name"
         [propertyName]="input.propertyName"
         [showLabel]="input.showLabel || input.hideLabel != true"
-        [warning]="input.warning">
+        [warning]="input.warning?.()"
+        [help]="input.tooltip?.()"
+    [popover]="input.popover?.()">
     </smz-label>
     <div class="col-12 flex justify-start items-center gap-1 flex-gap-1">
         <p-checkbox

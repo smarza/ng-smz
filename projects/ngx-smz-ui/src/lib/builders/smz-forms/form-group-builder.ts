@@ -27,6 +27,12 @@ import { SmzTreeNode } from '../../modules/smz-trees/models/tree-node';
 import { SmzFormsRepositoryService } from '../../modules/smz-forms/services/smz-forms-repository.service';
 import { SmzSmartTagData } from '../../modules/smz-forms/directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagOption } from '../../modules/smz-forms/directives/smart-autocomplete-tag.directive';
+import { signal } from '@angular/core';
+import { SmzFormCustomTooltipBuilder } from './smz-form-custom-tooltip-builder';
+import { SmzFormPopoverBuilder } from './smz-form-popover-builder';
+import { SmzFormTooltipHelpBuilder } from './smz-form-tooltip-help-builder';
+
+export { SmzFormCustomTooltipBuilder, SmzFormPopoverBuilder, SmzFormTooltipHelpBuilder };
 
 export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormGroupBuilder<TResponse>> {
   protected override that = this;
@@ -849,6 +855,24 @@ export class SmzFormInputBuilder<TInput, TResponse> {
   public overrideResponseFormat(format: 'AppendIdSuffix' | 'IdOnly' | 'Raw'): TInput {
     this.inputRef.advancedSettings.overrideResponseFormat = format;
     return this.that;
+  }
+
+  public withWarning(warning: (formValues: any) => string | null, styleClass: string = 'fa-solid fa-exclamation-triangle text-red-500', position: 'top' | 'bottom' | 'left' | 'right' = 'top'): TInput {
+    this.inputRef.warningFunction = warning;
+    this.inputRef.warning = signal({ value: null, styleClass, position });
+    return this.that;
+  }
+
+  public withHelp(message: string): SmzFormTooltipHelpBuilder<TInput, TResponse> {
+    return new SmzFormTooltipHelpBuilder(this.that, this.inputRef, message);
+  }
+
+  public withCustomTooltip(message: string): SmzFormCustomTooltipBuilder<TInput, TResponse> {
+    return new SmzFormCustomTooltipBuilder(this.that, this.inputRef, message);
+  }
+
+  public withPopover(content: string): SmzFormPopoverBuilder<TInput, TResponse> {
+    return new SmzFormPopoverBuilder(this.that, this.inputRef, content);
   }
 
   public setVisibilityCondition(inputDependencyName: string, reversed: boolean, conditions?: unknown[]): TInput {
@@ -1847,11 +1871,6 @@ export class SmzFormInputValidatorBuilder<TInput, TResponse> {
       ...inputRef.advancedSettings
     };
 
-  }
-
-  public withWarning(warning: (formValues: any) => string | null): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this.inputRef.warningFunction = warning;
-    return this;
   }
 
   public required(): SmzFormInputValidatorBuilder<TInput, TResponse> {
