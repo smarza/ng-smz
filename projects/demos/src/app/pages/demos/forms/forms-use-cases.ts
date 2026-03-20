@@ -449,9 +449,11 @@ function buildText(): FormConfig {
       .setLayout('EXTRA_SMALL', 'col-12')
 
       .text('input1', 'I\'m not required')
+        .withPopover('This is a <span class="text-red-500">popover</span> content')
         .group
 
       .text('input2', 'I\'m required', 'sample')
+        .withHelp('This is a help message')
         .validators()
           .required()
           .input

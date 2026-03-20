@@ -27,6 +27,7 @@ import { SmzTreeNode } from '../../modules/smz-trees/models/tree-node';
 import { SmzFormsRepositoryService } from '../../modules/smz-forms/services/smz-forms-repository.service';
 import { SmzSmartTagData } from '../../modules/smz-forms/directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagOption } from '../../modules/smz-forms/directives/smart-autocomplete-tag.directive';
+import { signal } from '@angular/core';
 
 export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormGroupBuilder<TResponse>> {
   protected override that = this;
@@ -848,6 +849,27 @@ export class SmzFormInputBuilder<TInput, TResponse> {
 
   public overrideResponseFormat(format: 'AppendIdSuffix' | 'IdOnly' | 'Raw'): TInput {
     this.inputRef.advancedSettings.overrideResponseFormat = format;
+    return this.that;
+  }
+
+  public withWarning(warning: (formValues: any) => string | null, styleClass: string = 'fa-solid fa-exclamation-triangle text-red-500', position: 'top' | 'bottom' | 'left' | 'right' = 'top'): TInput {
+    this.inputRef.warningFunction = warning;
+    this.inputRef.warning = signal({ value: null, styleClass, position });
+    return this.that;
+  }
+
+  public withHelp(message: string, styleClass: string = 'text-blue-500', position: 'top' | 'bottom' | 'left' | 'right' = 'top'): TInput {
+    this.inputRef.tooltip = signal({ value: message, styleClass: `fa-solid fa-circle-question ${styleClass}`, position });
+    return this.that;
+  }
+
+  public withCustomTooltip(message: string, styleClass: string, position: 'top' | 'bottom' | 'left' | 'right'): TInput {
+    this.inputRef.tooltip = signal({ value: message, styleClass, position });
+    return this.that;
+  }
+
+  public withPopover(content: string, buttonIcon: string = 'fa-regular fa-circle-question', buttonStyleClass: string = 'p-button-primary'): TInput {
+    this.inputRef.popover = signal({ content, buttonIcon, buttonStyleClass });
     return this.that;
   }
 
@@ -1847,11 +1869,6 @@ export class SmzFormInputValidatorBuilder<TInput, TResponse> {
       ...inputRef.advancedSettings
     };
 
-  }
-
-  public withWarning(warning: (formValues: any) => string | null): SmzFormInputValidatorBuilder<TInput, TResponse> {
-    this.inputRef.warningFunction = warning;
-    return this;
   }
 
   public required(): SmzFormInputValidatorBuilder<TInput, TResponse> {

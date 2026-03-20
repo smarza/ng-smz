@@ -4,7 +4,9 @@
         [text]="input.name"
         [propertyName]="input.propertyName"
         [showLabel]="input.hideLabel != true"
-        [warning]="input.warning">
+        [warning]="input.warning?.()"
+        [help]="input.tooltip?.()"
+    [popover]="input.popover?.()">
     </smz-label>
 
     <p-toggleswitch

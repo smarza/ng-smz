@@ -4,6 +4,8 @@ import { AbstractControl } from '@angular/forms';
 import { SmzFormsAdvancedSettings } from './advanced';
 import { SmzTemplate } from '../../../common/models/templates';
 import { WritableSignal } from '@angular/core';
+import { LabelTooltip } from './label-tooltip';
+import { LabelPopover } from './label-popover';
 
 export interface SmzFormsBaseControl
 {
@@ -18,7 +20,9 @@ export interface SmzFormsBaseControl
     visibilityDependsOn?: { propertyName: string, reversed: boolean, formId?: string, condition?: any, conditions?: any[] };
     visibilityFunction?: (formValues: any) => boolean;
     warningFunction?: (formValues: any) => string | null;
-    warning?: WritableSignal<string | null>;
+    warning?: WritableSignal<LabelTooltip | null>;
+    tooltip?: WritableSignal<LabelTooltip | null>;
+    popover?: WritableSignal<LabelPopover | null>;
     dataDependency?: { propertyName: string, condition: 'some' | 'none', matchValues: any[], callback: (control: SmzFormsBaseControl) => void }[]
     _inputFormControl?: AbstractControl;
     styleClass?: string;

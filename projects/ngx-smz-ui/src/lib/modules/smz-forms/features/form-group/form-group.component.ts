@@ -311,10 +311,7 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
           this.logger.log(`warningFunction returned ${warning}`);
 
           if (input.warning != null) {
-            input.warning.set(warning);
-          }
-          else {
-            input.warning = signal(warning);
+            input.warning.update((prev) => ({ ...prev, value: warning }));
           }
         }
       }
