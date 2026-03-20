@@ -28,6 +28,11 @@ import { SmzFormsRepositoryService } from '../../modules/smz-forms/services/smz-
 import { SmzSmartTagData } from '../../modules/smz-forms/directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagOption } from '../../modules/smz-forms/directives/smart-autocomplete-tag.directive';
 import { signal } from '@angular/core';
+import { SmzFormCustomTooltipBuilder } from './smz-form-custom-tooltip-builder';
+import { SmzFormPopoverBuilder } from './smz-form-popover-builder';
+import { SmzFormTooltipHelpBuilder } from './smz-form-tooltip-help-builder';
+
+export { SmzFormCustomTooltipBuilder, SmzFormPopoverBuilder, SmzFormTooltipHelpBuilder };
 
 export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormGroupBuilder<TResponse>> {
   protected override that = this;
@@ -858,19 +863,16 @@ export class SmzFormInputBuilder<TInput, TResponse> {
     return this.that;
   }
 
-  public withHelp(message: string, styleClass: string = 'text-blue-500', position: 'top' | 'bottom' | 'left' | 'right' = 'top'): TInput {
-    this.inputRef.tooltip = signal({ value: message, styleClass: `fa-solid fa-circle-question ${styleClass}`, position });
-    return this.that;
+  public withHelp(message: string): SmzFormTooltipHelpBuilder<TInput, TResponse> {
+    return new SmzFormTooltipHelpBuilder(this.that, this.inputRef, message);
   }
 
-  public withCustomTooltip(message: string, styleClass: string, position: 'top' | 'bottom' | 'left' | 'right'): TInput {
-    this.inputRef.tooltip = signal({ value: message, styleClass, position });
-    return this.that;
+  public withCustomTooltip(message: string): SmzFormCustomTooltipBuilder<TInput, TResponse> {
+    return new SmzFormCustomTooltipBuilder(this.that, this.inputRef, message);
   }
 
-  public withPopover(content: string, buttonIcon: string = 'fa-regular fa-circle-question', buttonStyleClass: string = 'p-button-primary'): TInput {
-    this.inputRef.popover = signal({ content, buttonIcon, buttonStyleClass });
-    return this.that;
+  public withPopover(content: string): SmzFormPopoverBuilder<TInput, TResponse> {
+    return new SmzFormPopoverBuilder(this.that, this.inputRef, content);
   }
 
   public setVisibilityCondition(inputDependencyName: string, reversed: boolean, conditions?: unknown[]): TInput {

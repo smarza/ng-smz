@@ -449,14 +449,47 @@ function buildText(): FormConfig {
       .setLayout('EXTRA_SMALL', 'col-12')
 
       .text('input1', 'I\'m not required')
-        .withPopover('This is a <span class="text-red-500">popover</span> content')
         .group
 
       .text('input2', 'I\'m required', 'sample')
-        .withHelp('This is a help message')
         .validators()
           .required()
           .input
+        .group
+
+      .form
+    .build();
+}
+
+function buildLabelHelpTooltipPopover(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .text('fieldWithHelp', 'With help (defaults)')
+        .withHelp('Default question icon and blue hint class; position top.')
+        .input
+        .group
+
+      .text('fieldWithHelpStyled', 'With help (customized)')
+        .withHelp('You can override style class and tooltip position.')
+          .withStyleClass('text-amber-600')
+          .withPosition('right')
+        .input
+        .group
+
+      .text('fieldCustomTooltip', 'Custom tooltip')
+        .withCustomTooltip('Full control over icon CSS classes.')
+          .withStyleClass('fa-solid fa-circle-info text-emerald-600')
+          .withPosition('bottom')
+        .input
+        .group
+
+      .text('fieldPopover', 'With popover')
+        .withPopover('Popover accepts <strong>HTML</strong> content.')
+          .withButtonIcon('fa-regular fa-circle-question')
+          .withButtonStyleClass('p-button-secondary')
+        .input
         .group
 
       .form
@@ -878,6 +911,33 @@ const SNIPPET_TEXT = `new SmzFormBuilder<any>()
     .form
   .build();`;
 
+const SNIPPET_LABEL_HELP_TOOLTIP_POPOVER = `new SmzFormBuilder<any>()
+  .group()
+    .text('fieldWithHelp', 'With help (defaults)')
+      .withHelp('Default question icon and blue hint class.')
+      .input
+      .group
+    .text('fieldWithHelpStyled', 'With help (customized)')
+      .withHelp('Override style class and position.')
+        .withStyleClass('text-amber-600')
+        .withPosition('right')
+      .input
+      .group
+    .text('fieldCustomTooltip', 'Custom tooltip')
+      .withCustomTooltip('Full control over icon classes.')
+        .withStyleClass('fa-solid fa-circle-info text-emerald-600')
+        .withPosition('bottom')
+      .input
+      .group
+    .text('fieldPopover', 'With popover')
+      .withPopover('HTML <strong>content</strong>.')
+        .withButtonIcon('fa-regular fa-circle-question')
+        .withButtonStyleClass('p-button-secondary')
+      .input
+      .group
+    .form
+  .build();`;
+
 const SNIPPET_TEXT_BUTTON = `new SmzFormBuilder<any>()
   .showMultipleErrorsMessages()
   .group('Chave correta: access')
@@ -1072,6 +1132,12 @@ export const FORMS_USE_CASES: FormUseCase[] = [
     title: 'Text',
     getConfig: buildText,
     snippet: SNIPPET_TEXT,
+  },
+  {
+    id: 'label-help-tooltip-popover',
+    title: 'Help, custom tooltip & popover',
+    getConfig: buildLabelHelpTooltipPopover,
+    snippet: SNIPPET_LABEL_HELP_TOOLTIP_POPOVER,
   },
   {
     id: 'text-button',

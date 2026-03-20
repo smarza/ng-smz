@@ -5,6 +5,13 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
 e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
+[21.1.1] - 2026-03-20
+
+### Adicionado
+- Nova função `withHelp(message: string)` no builder do formulário para adicionar um help tooltip.
+- Nova função `withCustomTooltip(message: string)` no builder do formulário para adicionar um custom tooltip.
+- Nova função `withPopover(content: string)` no builder do formulário para adicionar um popover.
+
 [21.1.0] - 2026-03-18
 
 ### Adicionado
