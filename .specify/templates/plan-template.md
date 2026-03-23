@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Align with `.specify/memory/constitution.md` (ng-smz). Typical gates:
+
+- **Library-first**: If the change touches **@ngx-smz/core** or **@ngx-smz/layout**, scope and validation include those packages and a consumer app (e.g. **demos**) when behavior or public API changes.
+- **ESLint**: Zero warnings/errors on affected TypeScript; no rule relaxations to hide issues.
+- **TypeScript style**: Explicit `public`/`private`/`protected`, explicit return types, braced `if`/`else`, minimal public API, comments only where non-obvious.
+- **Docs**: Public API additions/changes have short, human-readable documentation.
+- **Tests**: New or changed behavior covered by **Vitest** (unit); user journeys by **Playwright** (E2E) when applicable. Note any legacy exemption in Complexity Tracking.
+- **CHANGELOG**: User-visible **@ngx-smz/core** / **@ngx-smz/layout** updates reflected in root `CHANGELOG.md` (concise, objective).
+- **Commits**: Regular commits per successful stage or task group.
 
 ## Project Structure
 

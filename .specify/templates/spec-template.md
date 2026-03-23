@@ -5,6 +5,10 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+## Engineering alignment *(workspace)*
+
+When implementation affects **@ngx-smz/core**, **@ngx-smz/layout**, or shared workspace TypeScript, specifications and acceptance criteria MUST remain consistent with `.specify/memory/constitution.md`: ESLint zero warnings, TypeScript visibility/return-type/bracing rules, **Vitest** for unit tests, **Playwright** for E2E, public API documentation, and **CHANGELOG.md** updates for user-visible library changes.
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

@@ -1,12 +1,23 @@
 <!--
   Sync Impact Report
-  Version change: 1.0.0 → 1.1.0 (new principle: Regular Commits)
-  Modified principles: None
-  Added sections: Core Principles — VI. Regular Commits
-  Removed sections: None
-  Templates: plan-template.md ✅ (Constitution Check unchanged);
-    spec-template.md ✅ (no change);
-    tasks-template.md ✅ (already has "Commit after each task or logical group" — aligned)
+  Version change: 1.1.0 → 2.0.0 (MAJOR: testing discipline redefined; TypeScript/style
+    and changelog rules added; removed “lib without tests” exception)
+  Modified principles:
+    - II. Preserve Behavior (Lib Without Tests) → removed (superseded by V. Automated Testing)
+    - V. Quality Gates → expanded (zero ESLint warnings; Vitest/Playwright)
+    - Additional Constraints → merged into principles and workflow
+  Added sections/principles:
+    - II. ESLint Alignment and Zero Warnings
+    - III. TypeScript Style and API Surface
+    - IV. Documentation of Public API
+    - V. Automated Testing (Vitest, Playwright)
+    - VIII. Changelog for Published Packages
+  Renumbered: former III–IV → VI–VII; former V–VI split/expanded into VIII–X.
+  Templates:
+    plan-template.md ✅ (Constitution Check gates updated)
+    spec-template.md ✅ (engineering / test alignment note)
+    tasks-template.md ✅ (tests mandatory for lib work; Vitest/Playwright)
+    .cursor/commands/*.md ✅ (no outdated agent-specific refs found)
   Follow-up TODOs: None
 -->
 
@@ -16,54 +27,79 @@
 
 ### I. Library-First
 
-A biblioteca **ngx-smz-ui** é o núcleo do workspace. Funcionalidades e trabalho de qualidade (ex.: lint, refatoração) têm como escopo prioritário a lib. Aplicações consumidoras (ex.: **demos**) servem para validar uso e compatibilidade. Mudanças que afetem a lib devem ser validadas no contexto de pelo menos um consumidor em uso (conforme definido por feature ou spec).
+The published libraries **@ngx-smz/core** (source: `projects/ngx-smz-ui`) and **@ngx-smz/layout** (source: `projects/ngx-smz-ui-layout`) are the primary quality scope of the workspace. Work MUST prioritize correctness, API clarity, and maintainability in those packages. Consumer applications (e.g. **demos**) MUST be used to validate integration and compatibility when a change affects library behavior or contracts, unless a feature spec explicitly narrows validation scope.
 
-### II. Preserve Behavior (Lib Without Tests)
+### II. ESLint Alignment and Zero Warnings
 
-A lib **ngx-smz-ui** ainda não possui suíte de testes automatizados. Por isso, é obrigatório ter muito cuidado para não quebrar o comportamento existente.
+All TypeScript code in scope MUST comply with the workspace ESLint configuration. The policy is **zero warnings**: no suppressed or ignored violations to merge known problems. ESLint rules are not relaxed to hide defects; code MUST be changed to satisfy rules. “Clean code” here means readable, intention-revealing structure that passes lint with no warnings.
 
-- Todas as alterações na lib MUST preservar o comportamento observável atual, salvo quando a spec ou o plano definirem explicitamente mudança de comportamento.
-- Validação MUST ser feita via: build e execução de aplicações consumidoras (ex.: **demos**), smoke test manual quando aplicável, e revisão de código que confirme ausência de mudança de lógica.
-- Nenhuma alteração pode ser considerada concluída se houver risco de regressão sem validação por build/execução de consumidor ou revisão explícita.
+**Rationale**: A single warning policy keeps quality visible and prevents gradual erosion of standards.
 
-**Rationale**: Sem testes automatizados, a única garantia contra regressão é validação via consumidores reais e revisão cuidadosa; ignorar isso quebra a confiança na lib.
+### III. TypeScript Style and API Surface
 
-### III. Public API Stability
+- **Access modifiers**: Class members and methods MUST use explicit `public`, `private`, or `protected`. Default visibility is not relied upon.
+- **Return types**: Functions and methods MUST declare explicit return types (including `void` where applicable).
+- **Control flow**: Every `if`, `else if`, and `else` MUST use braced bodies (no single-line unbraced conditionals).
+- **Comments**: Comments MUST appear only where they add non-obvious value (e.g. invariants, non-trivial algorithms, public contract nuances). Obvious code MUST NOT be commented.
+- **Visibility by default**: Methods and fields MUST be `private` or `protected` unless there is a clear need to expose them as part of the public API. The public surface MUST stay minimal.
 
-A API pública e os contratos exportados da **ngx-smz-ui** não devem ser quebrados sem mudança de versão deliberada e plano de migração documentado. Assinaturas de funções, tipos exportados e parâmetros públicos MUST permanecer compatíveis com o uso atual pelos consumidores em escopo (ex.: app **demos**), exceto em releases major com documentação de breaking changes.
+**Rationale**: Explicit modifiers and return types improve refactoring safety and API clarity; braces and minimal public API reduce bugs and accidental coupling.
 
-### IV. Simplicity and Maintainability
+### IV. Documentation of Public API
 
-Preferir soluções mínimas e fáceis de manter; evitar overengineering. O código MUST permanecer legível e simples de evoluir. Refatorações ou adições que aumentem complexidade sem necessidade explícita da spec devem ser evitadas. YAGNI aplica-se: não introduzir abstrações ou infraestrutura “para o futuro” sem justificativa.
+Every **public** method, property, or exported function that is part of the library’s supported API MUST have concise documentation written for humans: short, clear sentences (JSDoc or equivalent as used in the repo). Private and protected members do not require doc comments unless they encode non-obvious behavior worth preserving for maintainers.
 
-### V. Quality Gates
+### V. Automated Testing
 
-- Lint e build do escopo afetado MUST passar antes de considerar a alteração concluída.
-- Onde existir suíte de testes, os testes MUST passar.
-- Para a lib **ngx-smz-ui** (sem testes automatizados), o gate de “não quebrar comportamento” é: build da lib OK, build e execução do app consumidor de referência (ex.: **demos**) OK, e revisão que ateste ausência de mudança de lógica quando aplicável.
+- **Unit tests** MUST use **Vitest** for new and maintained test code in this workspace, unless a legacy area is explicitly exempted in a plan with justification and migration path.
+- **End-to-end tests** MUST use **Playwright** for E2E coverage.
 
-### VI. Regular Commits
+Regressions in **@ngx-smz/core** and **@ngx-smz/layout** MUST be prevented by appropriate unit tests (and E2E when validating user-facing flows), in addition to build and consumer validation where applicable.
 
-Commits MUST ser realizados de forma regular durante o desenvolvimento. O ritmo pode ser por **etapas bem sucedidas** (ex.: após concluir uma fase ou checkpoint com build/lint OK) ou por **tarefas** (ex.: um commit por tarefa ou grupo lógico de tarefas). Evitar longos períodos sem commit; isso facilita revisão, rollback e rastreabilidade.
+**Rationale**: Replacing reliance on “no test suite” with mandated tools gives repeatable guarantees and aligns with the zero-warning and clean-code principles.
 
-**Rationale**: Histórico granular e frequente reduz risco de perda de trabalho, simplifica code review e mantém o repositório em estados consistentes e testáveis.
+### VI. Public API Stability
+
+Public exports and contracts of **@ngx-smz/core** and **@ngx-smz/layout** MUST NOT break without a deliberate version and migration story. Function signatures, exported types, and public parameters MUST remain compatible with current consumer usage in scope (e.g. **demos**), except in major releases with documented breaking changes.
+
+### VII. Simplicity and Maintainability
+
+Prefer minimal solutions that are easy to maintain; avoid unnecessary abstraction. Code MUST stay readable and evolvable. Refactors or additions that increase complexity without explicit spec need MUST be avoided. YAGNI applies: no speculative infrastructure.
+
+### VIII. Changelog for Published Packages
+
+The repository root **CHANGELOG.md** MUST stay current with the latest additions, changes, and fixes affecting **@ngx-smz/core** and **@ngx-smz/layout**. Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When both packages ship in the same release line, the changelog MUST make it clear what applies to which package where it differs.
+
+### IX. Regular Commits
+
+Commits MUST be made regularly during development: after successful stages (build/lint/tests as applicable) or per task or logical group of tasks. Long periods without commits are avoided to support review, rollback, and traceability.
+
+### X. Quality Gates
+
+Before work is considered complete:
+
+- ESLint on the affected scope MUST report **zero problems** (errors and warnings).
+- TypeScript build for affected projects MUST succeed.
+- Relevant **Vitest** and **Playwright** suites MUST pass when tests exist for the change.
+- Changes to **@ngx-smz/core** or **@ngx-smz/layout** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
+- Library changes MUST be validated via at least one consumer build/run (e.g. **demos**) when behavior or public API is touched, unless the spec documents a narrower validation.
 
 ## Additional Constraints
 
-- Tecnologia: TypeScript/Angular (versão do workspace); ESLint para qualidade de código. Configuração de lint não deve ser relaxada para esconder problemas; o código deve ser adequado às regras.
-- Escopo de validação: qual app consumidor conta como referência (ex.: apenas **demos**) pode ser definido por spec ou clarificação; overview e playground podem ficar fora do escopo conforme decisão do time.
+- **Stack**: TypeScript and Angular at workspace versions; ESLint as configured; unit testing with Vitest; E2E with Playwright.
+- **Validation scope**: Which consumer app counts as reference (e.g. **demos** only) MAY be specified per feature spec or plan; **overview** and **playground** MAY be excluded by team decision if documented.
 
 ## Development Workflow
 
-- Features seguem spec (spec.md) e plano (plan.md) quando existirem; clarificações e critérios de sucesso devem ser respeitados.
-- Alterações na **ngx-smz-ui** exigem validação via consumidor (build + execução) e revisão de código antes de merge, dado o princípio “Preserve Behavior (Lib Without Tests)”.
-- Commits devem ser feitos regularmente, por etapas bem sucedidas ou por tarefas (princípio “Regular Commits”).
-- Execuções periódicas de lint (ex.: ao fim de batches ou tarefas) são recomendadas para acompanhar progresso e evitar regressões em iniciativas de correção de qualidade.
+- Features follow `spec.md` and `plan.md` when present; success criteria and clarifications MUST be respected.
+- Plans MUST record Constitution Check gates before design work proceeds (see plan template).
+- Library work MUST comply with Principles II through X as applicable to the change before merge.
+- Commits follow Principle IX.
 
 ## Governance
 
-- Esta constituição tem precedência sobre práticas ad hoc quando houver conflito; exceções devem ser documentadas e justificadas.
-- Emendas exigem: documentação da mudança, versão atualizada (MAJOR/MINOR/PATCH conforme impacto), e data de última alteração.
-- Revisões de PR e planejamento de features devem verificar conformidade com os princípios; complexidade adicional deve ser justificada.
+- This constitution takes precedence over ad hoc practice when they conflict; exceptions MUST be documented and justified (e.g. in plan Complexity Tracking).
+- Amendments require: documented change, semantic version bump of this document (MAJOR for incompatible principle removal/redefinition; MINOR for new material guidance; PATCH for wording only), and updated **Last Amended** date.
+- PR review and feature planning MUST verify compliance; added complexity MUST be justified.
 
-**Version**: 1.1.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-04
+**Version**: 2.0.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-23
