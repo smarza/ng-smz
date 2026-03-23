@@ -9,6 +9,7 @@ module.exports = {
         "sourceType": "module",
         "warnOnUnsupportedTypeScriptVersion": false,
         "project": [
+            "./e2e/tsconfig.eslint.json",
             "./projects/demos/tsconfig.app.eslint.json",
             "./projects/ngx-smz-ui/tsconfig.lib.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
@@ -176,5 +177,16 @@ module.exports = {
                 ]
             }
         ]
-    }
+    },
+    "overrides": [
+        {
+            "files": ["e2e/**/*.ts"],
+            "rules": {
+                "@typescript-eslint/no-unsafe-assignment": "off",
+                "@typescript-eslint/no-unsafe-member-access": "off",
+                "@typescript-eslint/no-unsafe-call": "off",
+                "@typescript-eslint/no-unsafe-return": "off"
+            }
+        }
+    ]
 };

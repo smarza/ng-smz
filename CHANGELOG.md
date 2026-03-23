@@ -5,6 +5,11 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
 e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
+[Unreleased]
+
+### Adicionado
+- Suíte E2E com Playwright para o app **demos** (`e2e/`), scripts `e2e` / `e2e:ci`, e workflow de CI em `.github/workflows/e2e-demos.yml` (Chromium, cenários offline-safe).
+
 [21.1.1] - 2026-03-20
 
 ### Adicionado

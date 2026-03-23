@@ -1,0 +1,67 @@
+# Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios per specs/223-playwright-demo-e2e).
+# Green runs: HTML report is optional to retain; failed runs upload traces/screenshots under test-results/.
+
+name: E2E Demos (Playwright)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'projects/demos/**'
+      - 'projects/ngx-smz-ui/**'
+      - 'projects/ngx-smz-ui-layout/**'
+      - 'e2e/**'
+      - 'playwright.config.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/e2e-demos.yml'
+  pull_request:
+    paths:
+      - 'projects/demos/**'
+      - 'projects/ngx-smz-ui/**'
+      - 'projects/ngx-smz-ui-layout/**'
+      - 'e2e/**'
+      - 'playwright.config.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/e2e-demos.yml'
+
+jobs:
+  e2e-demos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium
+
+      - name: Run E2E (CI)
+        run: pnpm run e2e:ci
+
+      - name: Upload Playwright report and test results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-failure
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn

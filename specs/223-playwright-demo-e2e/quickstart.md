@@ -4,19 +4,21 @@ Prerequisites: **Node** compatible with Angular 21, **pnpm** (workspace package 
 
 ## One-time setup
 
-1. Install Playwright browsers (Chromium for merge parity):
+1. Install Playwright browsers (Chromium for merge parity with CI):
 
    ```bash
    pnpm exec playwright install chromium
    ```
 
-2. After `playwright.config.ts` and scripts exist (from implementation tasks):
+2. Run the suite (starts **demos** via Playwright `webServer` unless a dev server is already up):
 
    ```bash
    pnpm run e2e
    ```
 
-   This should start **demos** (or rely on `webServer` in config) and run tests against `http://localhost:4105` (or the configured `baseURL`).
+   Tests use **`baseURL`** `http://localhost:4105` and the **`start:demos`** script (`ng serve --project demos --port 4105 --no-hmr`) as defined in root `playwright.config.ts` and `package.json`.
+
+   With `reuseExistingServer: true` when `CI` is unset, you can run `pnpm run start:demos` in another terminal and reuse it.
 
 ## Local development loop
 
@@ -26,27 +28,30 @@ Prerequisites: **Node** compatible with Angular 21, **pnpm** (workspace package 
    pnpm run start:demos
    ```
 
-2. With `reuseExistingServer: true` when `CI` is unset, Playwright can attach to an already-running server—see config in `playwright.config.ts`.
-
-3. Debug a single test:
+2. Debug a single test file:
 
    ```bash
-   pnpm exec playwright test e2e/path/to.spec.ts --debug
+   pnpm exec playwright test e2e/forms/mvp-forms.spec.ts --debug
    ```
 
 ## CI parity
 
-- Set `CI=true` so retries and reporters match merge-blocking behavior.
-- Use the same command as GitHub Actions (documented in `package.json` as `e2e:ci` when added).
+Use the same entry point as GitHub Actions (`/.github/workflows/e2e-demos.yml`):
+
+```bash
+pnpm run e2e:ci
+```
+
+This sets `CI=true` (via `cross-env`) so retries and trace/screenshot behavior match the merge gate.
 
 ## Where to add scenarios
 
-- Tests: `e2e/` (exact layout from implementation).
-- Demo routes/use cases: `projects/demos/src/...` (e.g. forms use-case catalog).
-- Naming: follow `contracts/e2e-scenario-contract.md`.
+- Tests: `e2e/` (see `e2e/README.md`)
+- Demo routes/use cases: `projects/demos/src/app/pages/demos/forms/` (e.g. `forms-use-cases.ts`)
+- Naming: `specs/223-playwright-demo-e2e/contracts/e2e-scenario-contract.md`
 
 ## Troubleshooting
 
-- **Port in use**: Stop other serves on **4105** or change `baseURL` + `start:demos` port consistently.
-- **Flakes**: Prefer `expect(locator).toBeVisible()` and role-based locators; avoid `waitForTimeout` except as last resort.
-- **Trace**: Open Playwright HTML report from `playwright-report/` after a failed local run.
+- **Port in use**: Stop other processes on **4105** or change `baseURL` in `playwright.config.ts` and `start:demos` port together.
+- **Flakes**: Prefer `expect(locator).toBeVisible()` and role-based locators; avoid `waitForTimeout` except as a last resort.
+- **Trace**: After a failed run, open the HTML report under `playwright-report/` or inspect `test-results/`.

@@ -1,6 +1,7 @@
 {
   "name": "ngx-smz-ui-workspace",
   "version": "0.0.0",
+  "_playwrightSetup": "One-time browsers: pnpm exec playwright install chromium",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -20,7 +21,11 @@
     "windows:delete-node-modules": "npx rimraf ./**/node_modules",
     "lint:smz-ui": "npx eslint projects/ngx-smz-ui/src/**/*.ts",
     "lint:smz-ui-layout": "npx eslint projects/ngx-smz-ui-layout/src/**/*.ts",
-    "lint:demos": "npx eslint projects/demos/src/**/*.ts"
+    "lint:demos": "npx eslint projects/demos/src/**/*.ts",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:ci": "cross-env CI=true playwright test",
+    "lint:e2e": "npx eslint e2e/**/*.ts"
   },
   "private": true,
   "dependencies": {
@@ -80,7 +85,9 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "ng-packagr": "^21.1.0",
     "tailwindcss": "^3.4.17",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "@playwright/test": "^1.51.0",
+    "cross-env": "^7.0.3"
   },
   "packageManager": "pnpm@10.26.1+sha512.664074abc367d2c9324fdc18037097ce0a8f126034160f709928e9e9f95d98714347044e5c3164d65bd5da6c59c6be362b107546292a8eecb7999196e5ce58fa"
 }

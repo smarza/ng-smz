@@ -29,8 +29,8 @@ description: "Task list for Playwright E2E demos (223-playwright-demo-e2e)"
 
 **Purpose**: Dependencies and folder layout for Playwright
 
-- [ ] T001 Add devDependency `@playwright/test` (workspace version aligned with Node) in `F:\Repositories\Lib\ng-smz\package.json`
-- [ ] T002 Create folder layout `F:\Repositories\Lib\ng-smz\e2e\forms\` and `F:\Repositories\Lib\ng-smz\e2e\helpers\`
+- [X] T001 Add devDependency `@playwright/test` (workspace version aligned with Node) in `F:\Repositories\Lib\ng-smz\package.json`
+- [X] T002 Create folder layout `F:\Repositories\Lib\ng-smz\e2e\forms\` and `F:\Repositories\Lib\ng-smz\e2e\helpers\`
 
 ---
 
@@ -40,9 +40,9 @@ description: "Task list for Playwright E2E demos (223-playwright-demo-e2e)"
 
 **⚠️ CRITICAL**: No user story work should merge until this phase is complete (config + scripts runnable).
 
-- [ ] T003 Create `F:\Repositories\Lib\ng-smz\playwright.config.ts` with `webServer` running demos (e.g. `pnpm run start:demos`), `baseURL` `http://localhost:4105`, single **Chromium** project, `retries` for CI, `trace`/`screenshot` on failure, `reuseExistingServer` for local dev per [research.md](./research.md)
-- [ ] T004 [P] Append Playwright output paths (`test-results/`, `playwright-report/`, `blob-report/`, `.cache/playwright`) to `F:\Repositories\Lib\ng-smz\.gitignore`
-- [ ] T005 [P] Add root scripts `e2e` and `e2e:ci` (sets `CI=true`) and document `playwright install chromium` in script comments in `F:\Repositories\Lib\ng-smz\package.json`
+- [X] T003 Create `F:\Repositories\Lib\ng-smz\playwright.config.ts` with `webServer` running demos (e.g. `pnpm run start:demos`), `baseURL` `http://localhost:4105`, single **Chromium** project, `retries` for CI, `trace`/`screenshot` on failure, `reuseExistingServer` for local dev per [research.md](./research.md)
+- [X] T004 [P] Append Playwright output paths (`test-results/`, `playwright-report/`, `blob-report/`, `.cache/playwright`) to `F:\Repositories\Lib\ng-smz\.gitignore`
+- [X] T005 [P] Add root scripts `e2e` and `e2e:ci` (sets `CI=true`) and document `playwright install chromium` in script comments in `F:\Repositories\Lib\ng-smz\package.json`
 - [ ] T006 Add `lint:e2e` script and ESLint glob for `e2e/**/*.ts` in `F:\Repositories\Lib\ng-smz\package.json` and extend `F:\Repositories\Lib\ng-smz\.eslintrc.js` with rules appropriate for Playwright test files (no new warnings)
 
 **Checkpoint**: `pnpm exec playwright test` runs (may be empty or smoke); `pnpm run lint:e2e` passes
@@ -55,9 +55,9 @@ description: "Task list for Playwright E2E demos (223-playwright-demo-e2e)"
 
 **Independent Test**: Run `pnpm run e2e`; each scenario in MVP scope passes or fails deterministically; intentional regression fails a specific test with actionable output.
 
-- [ ] T007 [US1] Add `F:\Repositories\Lib\ng-smz\e2e\helpers\demos-forms-navigation.ts` exporting typed helpers to open the forms demo area and select use cases by route or UI (align with actual routes in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\`)
-- [ ] T008 [US1] Add minimal `data-testid` (or strengthen roles/labels) only where needed on demos forms pages under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\forms\` per [contracts/e2e-scenario-contract.md](./contracts/e2e-scenario-contract.md) (no **@ngx-smz/core** public API change)
-- [ ] T009 [US1] Implement `F:\Repositories\Lib\ng-smz\e2e\forms\mvp-forms.spec.ts` with **at least five** `test(...)` blocks covering distinct builder/UI behaviors (visibility, validation, multiselect/checkbox interactions, layout/group smoke, etc.), all **offline-safe** (FR-011), using helpers from `F:\Repositories\Lib\ng-smz\e2e\helpers\demos-forms-navigation.ts`
+- [X] T007 [US1] Add `F:\Repositories\Lib\ng-smz\e2e\helpers\demos-forms-navigation.ts` exporting typed helpers to open the forms demo area and select use cases by route or UI (align with actual routes in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\`)
+- [X] T008 [US1] Add minimal `data-testid` (or strengthen roles/labels) only where needed on demos forms pages under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\forms\` per [contracts/e2e-scenario-contract.md](./contracts/e2e-scenario-contract.md) (no **@ngx-smz/core** public API change)
+- [X] T009 [US1] Implement `F:\Repositories\Lib\ng-smz\e2e\forms\mvp-forms.spec.ts` with **at least five** `test(...)` blocks covering distinct builder/UI behaviors (visibility, validation, multiselect/checkbox interactions, layout/group smoke, etc.), all **offline-safe** (FR-011), using helpers from `F:\Repositories\Lib\ng-smz\e2e\helpers\demos-forms-navigation.ts`
 
 **Checkpoint**: `pnpm run e2e` completes; MVP suite meets SC-001 and SC-002 targets; `pnpm run lint:e2e` is clean
 
@@ -69,9 +69,9 @@ description: "Task list for Playwright E2E demos (223-playwright-demo-e2e)"
 
 **Independent Test**: New contributor follows `e2e/README.md` and feature `quickstart.md`; PR touching `projects/demos` runs workflow; failed CI run has downloadable artifacts.
 
-- [ ] T010 [US2] Create `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` implementing [contracts/ci-merge-gate-contract.md](./contracts/ci-merge-gate-contract.md) (pnpm install, `playwright install chromium`, `e2e:ci`, upload `playwright-report/` and `test-results/` on failure, path filters + `push` to `main` safeguard)
-- [ ] T011 [P] [US2] Update `F:\Repositories\Lib\ng-smz\specs\223-playwright-demo-e2e\quickstart.md` to match final scripts, ports, and CI parity commands
-- [ ] T012 [P] [US2] Add `F:\Repositories\Lib\ng-smz\e2e\README.md` describing how to run, debug (`--debug`), and extend scenarios (links to contracts folder)
+- [X] T010 [US2] Create `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` implementing [contracts/ci-merge-gate-contract.md](./contracts/ci-merge-gate-contract.md) (pnpm install, `playwright install chromium`, `e2e:ci`, upload `playwright-report/` and `test-results/` on failure, path filters + `push` to `main` safeguard)
+- [X] T011 [P] [US2] Update `F:\Repositories\Lib\ng-smz\specs\223-playwright-demo-e2e\quickstart.md` to match final scripts, ports, and CI parity commands
+- [X] T012 [P] [US2] Add `F:\Repositories\Lib\ng-smz\e2e\README.md` describing how to run, debug (`--debug`), and extend scenarios (links to contracts folder)
 
 **Checkpoint**: CI workflow file valid; documentation matches repository commands; artifact upload defined on failure
 
@@ -83,8 +83,8 @@ description: "Task list for Playwright E2E demos (223-playwright-demo-e2e)"
 
 **Independent Test**: Reviewers can read backlog and map each MVP test to a builder capability and use-case id.
 
-- [ ] T013 [US3] Add `F:\Repositories\Lib\ng-smz\e2e\SCENARIO_MAP.md` listing each MVP `test` title, `useCaseId`/route, and builder capabilities exercised (per [data-model.md](./data-model.md))
-- [ ] T014 [US3] Add `F:\Repositories\Lib\ng-smz\e2e\BACKLOG.md` with remaining demo use cases / routes not yet covered by E2E, ordered by priority for future tasks
+- [X] T013 [US3] Add `F:\Repositories\Lib\ng-smz\e2e\SCENARIO_MAP.md` listing each MVP `test` title, `useCaseId`/route, and builder capabilities exercised (per [data-model.md](./data-model.md))
+- [X] T014 [US3] Add `F:\Repositories\Lib\ng-smz\e2e\BACKLOG.md` with remaining demo use cases / routes not yet covered by E2E, ordered by priority for future tasks
 
 **Checkpoint**: SC-005 satisfied by maintained backlog file; naming conventions referenced for future specs
 
@@ -95,7 +95,7 @@ description: "Task list for Playwright E2E demos (223-playwright-demo-e2e)"
 **Purpose**: Quality gates and repo hygiene
 
 - [ ] T015 [P] Add or skip a concise **CHANGELOG.md** entry in `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for the E2E harness (tooling-only) per plan constitution note
-- [ ] T016 Run `pnpm run lint:e2e` and `pnpm run lint:demos` (if demos TS changed) and fix any warnings in touched files under `F:\Repositories\Lib\ng-smz\e2e\` and `F:\Repositories\Lib\ng-smz\projects\demos\`
+- [X] T016 Run `pnpm run lint:e2e` and `pnpm run lint:demos` (if demos TS changed) and fix any warnings in touched files under `F:\Repositories\Lib\ng-smz\e2e\` and `F:\Repositories\Lib\ng-smz\projects\demos\`
 
 ---
 

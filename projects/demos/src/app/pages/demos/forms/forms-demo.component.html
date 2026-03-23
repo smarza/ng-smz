@@ -6,7 +6,10 @@
 
 @for (useCase of useCases; track useCase.id) {
 
-  <section class="demos-demo-section">
+  <section
+    class="demos-demo-section"
+    [attr.data-testid]="'demo-forms-' + useCase.id"
+  >
     <h2 id="{{ useCase.id }}">{{ useCase.title }}</h2>
 
     <div class="demos-demo-section__example">
