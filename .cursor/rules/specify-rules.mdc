@@ -10,6 +10,8 @@ Auto-generated from all feature plans. Last updated: 2026-03-04
 ## Active Technologies
 - TypeScript ~5.9.3, Angular 21.x (workspace existente) + Angular CLI, ng-packagr, ESLint; build via `ng build ngx-smz-ui --configuration=production` (222-fix-ngx-smz-ui-build)
 - N/A (apenas artefatos de documentação e código fonte existente) (222-fix-ngx-smz-ui-build)
+- TypeScript ~5.9, Angular ^21.1.x (workspace) + Angular CLI (`@angular/cli`, `@angular/build`), **@playwright/test** (to add), existing **demos** app consuming **@ngx-smz/core** / **@ngx-smz/layout** (223-playwright-demo-e2e)
+- N/A (E2E state is ephemeral; traces/screenshots as CI artifacts) (223-playwright-demo-e2e)
 
 - TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report) (221-fix-eslint-warnings)
 
@@ -29,10 +31,10 @@ npm test; npm run lint
 TypeScript (versão do workspace Angular 21): Follow standard conventions
 
 ## Recent Changes
+- 223-playwright-demo-e2e: Added TypeScript ~5.9, Angular ^21.1.x (workspace) + Angular CLI (`@angular/cli`, `@angular/build`), **@playwright/test** (to add), existing **demos** app consuming **@ngx-smz/core** / **@ngx-smz/layout**
 - 222-fix-ngx-smz-ui-build: Added TypeScript ~5.9.3, Angular 21.x (workspace existente) + Angular CLI, ng-packagr, ESLint; build via `ng build ngx-smz-ui --configuration=production`
 - 221-fix-eslint-warnings: Added TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report)
 
-- 221-fix-eslint-warnings: Added TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report)
 
 <!-- MANUAL ADDITIONS START -->
 <!-- MANUAL ADDITIONS END -->
