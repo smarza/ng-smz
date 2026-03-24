@@ -36,10 +36,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Pnpm version: single source of truth is root package.json "packageManager". Do not set pnpm/action-setup "version" here (conflicts with packageManager).
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - name: Setup Node
         uses: actions/setup-node@v4
