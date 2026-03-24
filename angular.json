@@ -69,6 +69,38 @@
         }
       }
     },
+    "ngx-smz-json-render": {
+      "projectType": "library",
+      "root": "projects/ngx-smz-json-render",
+      "sourceRoot": "projects/ngx-smz-json-render/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-smz-json-render/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-smz-json-render/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-smz-json-render/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-smz-json-render/tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "ngx-smz-json-render:build:development",
+            "runnerConfig": "projects/ngx-smz-json-render/vitest.config.ts"
+          }
+        }
+      }
+    },
     "playground": {
       "projectType": "application",
       "schematics": {

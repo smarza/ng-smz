@@ -21,11 +21,11 @@
 
 **Purpose**: Register the new Angular library project and workspace wiring.
 
-- [ ] T001 Create library skeleton `projects/ngx-smz-json-render/` with `ng-package.json`, `tsconfig.lib.json`, `tsconfig.spec.json`, and `src/public-api.ts` per [plan.md](./plan.md)
-- [ ] T002 Register project `ngx-smz-json-render` in `f:\Repositories\Lib\ng-smz\angular.json` with `@angular/build:ng-packagr` build targets (development + production)
-- [ ] T003 [P] Add path mapping `@ngx-smz/json-render` → `dist/ngx-smz-json-render` in `f:\Repositories\Lib\ng-smz\tsconfig.json`
-- [ ] T004 [P] Set `package.json` `name` to `@ngx-smz/json-render` under `projects/ngx-smz-json-render/package.json` with `peerDependencies` on `@angular/core`, `@angular/forms`, `@ngx-smz/core` (align versions with root `f:\Repositories\Lib\ng-smz\package.json`)
-- [ ] T005 Add **minimal Vitest bootstrap** before any `*.spec.ts` runs: `vitest.config.ts` (repo root or `projects/ngx-smz-json-render/`), install **vitest** + **@angular/build** test integration as needed, and add an npm/pnpm script (e.g. `test:json-render`) in `f:\Repositories\Lib\ng-smz\package.json` targeting `projects/ngx-smz-json-render/src/**/*.spec.ts`
+- [X] T001 Create library skeleton `projects/ngx-smz-json-render/` with `ng-package.json`, `tsconfig.lib.json`, `tsconfig.spec.json`, and `src/public-api.ts` per [plan.md](./plan.md)
+- [X] T002 Register project `ngx-smz-json-render` in `f:\Repositories\Lib\ng-smz\angular.json` with `@angular/build:ng-packagr` build targets (development + production)
+- [X] T003 [P] Add path mapping `@ngx-smz/json-render` → `dist/ngx-smz-json-render` in `f:\Repositories\Lib\ng-smz\tsconfig.json`
+- [X] T004 [P] Set `package.json` `name` to `@ngx-smz/json-render` under `projects/ngx-smz-json-render/package.json` with `peerDependencies` on `@angular/core`, `@angular/forms`, `@ngx-smz/core` (align versions with root `f:\Repositories\Lib\ng-smz\package.json`)
+- [X] T005 Add **minimal Vitest bootstrap** before any `*.spec.ts` runs: `vitest.config.ts` (repo root or `projects/ngx-smz-json-render/`), install **vitest** + **@angular/build** test integration as needed, and add an npm/pnpm script (e.g. `test:json-render`) in `f:\Repositories\Lib\ng-smz\package.json` targeting `projects/ngx-smz-json-render/src/**/*.spec.ts`
 
 ---
 

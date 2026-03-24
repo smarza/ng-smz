@@ -16,6 +16,8 @@
     "build": "ng build",
     "build-watch:smz-ui": "ng build ngx-smz-ui --watch --configuration development",
     "build-watch:smz-ui-layout": "ng build ngx-smz-ui-layout --watch --configuration development",
+    "build-watch:json-render": "ng build ngx-smz-json-render --watch --configuration development",
+    "test:json-render": "ng test ngx-smz-json-render --watch=false",
     "build-prod-smz-ui": "ng build ngx-smz-ui --configuration=production",
     "build-prod-smz-ui-layout": "ng build ngx-smz-ui-layout --configuration=production",
     "windows:delete-node-modules": "npx rimraf ./**/node_modules",
@@ -87,7 +89,9 @@
     "tailwindcss": "^3.4.17",
     "typescript": "~5.9.3",
     "@playwright/test": "^1.51.0",
-    "cross-env": "^7.0.3"
+    "cross-env": "^7.0.3",
+    "jsdom": "^26.0.0",
+    "vitest": "^4.0.8"
   },
   "packageManager": "pnpm@10.26.1+sha512.664074abc367d2c9324fdc18037097ce0a8f126034160f709928e9e9f95d98714347044e5c3164d65bd5da6c59c6be362b107546292a8eecb7999196e5ce58fa"
 }
