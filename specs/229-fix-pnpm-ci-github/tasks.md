@@ -23,9 +23,9 @@ description: "Task list for Fix CI pnpm version conflict"
 
 **Purpose**: Align on scope and baseline repository state before edits.
 
-- [ ] T001 Read scope and acceptance criteria in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\spec.md` and implementation summary in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\plan.md`
+- [x] T001 Read scope and acceptance criteria in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\spec.md` and implementation summary in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\plan.md`
 
-- [ ] T002 [P] Read decisions in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\research.md` and rules in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\contracts\e2e-pnpm-setup-contract.md`
+- [x] T002 [P] Read decisions in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\research.md` and rules in `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\contracts\e2e-pnpm-setup-contract.md`
 
 ---
 
@@ -35,7 +35,7 @@ description: "Task list for Fix CI pnpm version conflict"
 
 **⚠️ CRITICAL**: Complete before editing `e2e-demos.yml` for production correctness.
 
-- [ ] T003 Search `F:\Repositories\Lib\ng-smz-02\.github\workflows\` for `pnpm/action-setup` and record whether any workflow besides `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` sets `with.version` conflicting with `F:\Repositories\Lib\ng-smz-02\package.json` `packageManager`
+- [x] T003 Search `F:\Repositories\Lib\ng-smz-02\.github\workflows\` for `pnpm/action-setup` and record whether any workflow besides `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` sets `with.version` conflicting with `F:\Repositories\Lib\ng-smz-02\package.json` `packageManager`
 
 **Checkpoint**: Baseline understood—only `e2e-demos.yml` needs change for this feature (per plan), or additional files are listed for follow-up.
 
@@ -49,11 +49,11 @@ description: "Task list for Fix CI pnpm version conflict"
 
 ### Implementation for User Story 1
 
-- [ ] T004 [US1] Edit `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml`: remove the conflicting `version` input from the **Setup pnpm** step (`pnpm/action-setup@v4`) so root `packageManager` in `F:\Repositories\Lib\ng-smz-02\package.json` is the sole pin (omit empty `with:` if applicable)
+- [x] T004 [US1] Edit `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml`: remove the conflicting `version` input from the **Setup pnpm** step (`pnpm/action-setup@v4`) so root `packageManager` in `F:\Repositories\Lib\ng-smz-02\package.json` is the sole pin (omit empty `with:` if applicable)
 
-- [ ] T005 [US1] From repository root `F:\Repositories\Lib\ng-smz-02\`, run local smoke per `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\quickstart.md` section 2 (`pnpm install --frozen-lockfile`, then optional `pnpm exec playwright install chromium` and `pnpm run e2e:ci` if time permits)
+- [x] T005 [US1] From repository root `F:\Repositories\Lib\ng-smz-02\`, run local smoke per `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\quickstart.md` section 2 (`pnpm install --frozen-lockfile`, then optional `pnpm exec playwright install chromium` and `pnpm run e2e:ci` if time permits)
 
-- [ ] T006 [US1] Push branch and verify in GitHub Actions that workflow **E2E Demos (Playwright)** job `e2e-demos` passes **Setup pnpm** on at least one run (PR or `workflow_dispatch` per permissions)
+- [x] T006 [US1] Push branch and verify in GitHub Actions that workflow **E2E Demos (Playwright)** job `e2e-demos` passes **Setup pnpm** on at least one run (PR or `workflow_dispatch` per permissions)
 
 **Checkpoint**: User Story 1 satisfied—merge-blocking E2E job can run again past pnpm setup.
 
@@ -67,9 +67,9 @@ description: "Task list for Fix CI pnpm version conflict"
 
 ### Implementation for User Story 2
 
-- [ ] T007 [US2] Add a brief maintainer comment on the **Setup pnpm** step in `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` stating pnpm follows root `F:\Repositories\Lib\ng-smz-02\package.json` `packageManager` (per `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\contracts\e2e-pnpm-setup-contract.md` PV-003)
+- [x] T007 [US2] Add a brief maintainer comment on the **Setup pnpm** step in `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` stating pnpm follows root `F:\Repositories\Lib\ng-smz-02\package.json` `packageManager` (per `F:\Repositories\Lib\ng-smz-02\specs\229-fix-pnpm-ci-github\contracts\e2e-pnpm-setup-contract.md` PV-003)
 
-- [ ] T008 [US2] Verify `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` contains no `version` key under `pnpm/action-setup` that conflicts with `F:\Repositories\Lib\ng-smz-02\package.json` `packageManager` (acceptance review for US2)
+- [x] T008 [US2] Verify `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` contains no `version` key under `pnpm/action-setup` that conflicts with `F:\Repositories\Lib\ng-smz-02\package.json` `packageManager` (acceptance review for US2)
 
 **Checkpoint**: User Story 2 satisfied—documented single source of truth for future bumps.
 
@@ -79,7 +79,7 @@ description: "Task list for Fix CI pnpm version conflict"
 
 **Purpose**: Align related docs and close the loop.
 
-- [ ] T009 Confirm install/browser/test commands in `F:\Repositories\Lib\ng-smz-02\specs\223-playwright-demo-e2e\contracts\ci-merge-gate-contract.md` still match steps in `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` after edits (update contract only if drift found)
+- [x] T009 Confirm install/browser/test commands in `F:\Repositories\Lib\ng-smz-02\specs\223-playwright-demo-e2e\contracts\ci-merge-gate-contract.md` still match steps in `F:\Repositories\Lib\ng-smz-02\.github\workflows\e2e-demos.yml` after edits (update contract only if drift found)
 
 ---
 
