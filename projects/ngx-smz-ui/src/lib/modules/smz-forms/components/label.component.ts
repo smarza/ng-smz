@@ -16,7 +16,7 @@ import { ButtonModule } from 'primeng/button';
     @if(showLabel) {
       <label [for]="propertyName" [innerHTML]="text"></label>
 
-      @if(warning != null) {
+      @if(warning != null && warning.value != null) {
         <i class="ml-2" [ngClass]="warning.styleClass" [pTooltip]="warning.value" [tooltipPosition]="warning.position"></i>
       }
 

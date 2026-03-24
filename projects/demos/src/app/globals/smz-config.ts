@@ -34,7 +34,7 @@ export const smzDialogsConfig: SmzDialogsConfig = {
       flattenResponse: true,
       runCustomFunctionsOnLoad: false,
       skipFunctionAfterNextEmit: false,
-      showErrorsMethod: 'pristine',
+      showErrorsMethod: 'touched',
     },
     validators: { isRequired: true },
     validationMessages: [

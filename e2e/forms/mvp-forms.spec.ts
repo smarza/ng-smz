@@ -1,8 +1,10 @@
 /**
  * MVP forms E2E (demos /forms).
  *
- * useCaseIds covered: visibility-condition, text, checkbox, checkbox-group, multiselect, all-inputs
- * Capabilities: visibilityFunction, required validators, multiselect, checkbox / checkbox-group, layout smoke
+ * useCaseIds covered: visibility-condition, text, checkbox, checkbox-group, multiselect, all-inputs,
+ *   label-help-tooltip-popover
+ * Capabilities: visibilityFunction, required validators, multiselect, checkbox / checkbox-group, layout smoke,
+ *   label help tooltip, custom tooltip, popover, conditional tooltip
  */
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -11,6 +13,10 @@ import {
   getDemoFormsUseCaseTestId,
   navigateToFormsUseCase,
 } from '../helpers/demos-forms-navigation';
+
+function getSmzLabelHostForField(section: Locator, fieldId: string): Locator {
+  return section.locator(`label[for="${fieldId}"]`).locator('xpath=ancestor::smz-label');
+}
 
 async function selectPrimeMultiselectOptions(
   page: Page,
@@ -100,5 +106,63 @@ test.describe('MVP forms (demos)', () => {
     await expect(section.locator('#info_input1')).toBeVisible();
     await expect(section.locator('#info_input3')).toBeVisible();
     await expect(section.getByText('Date', { exact: false }).first()).toBeVisible();
+  });
+
+  test.describe('label-help-tooltip-popover', () => {
+    test.beforeEach(async ({ page }) => {
+      await navigateToFormsUseCase(page, 'label-help-tooltip-popover');
+    });
+
+    test('withHelp: hovering the help icon shows the tooltip text', async ({ page }) => {
+      const section = page.getByTestId(getDemoFormsUseCaseTestId('label-help-tooltip-popover'));
+      const labelHost = getSmzLabelHostForField(section, 'fieldWithHelp');
+
+      await labelHost.locator('i.fa-circle-question').first().hover();
+
+      await expect(page.getByRole('tooltip')).toContainText(
+        'Default question icon and blue hint class; position top.',
+      );
+    });
+
+    test('withCustomTooltip: hovering the custom icon shows the tooltip text', async ({ page }) => {
+      const section = page.getByTestId(getDemoFormsUseCaseTestId('label-help-tooltip-popover'));
+      const labelHost = getSmzLabelHostForField(section, 'fieldCustomTooltip');
+
+      await labelHost.locator('i.fa-circle-info').hover();
+
+      await expect(page.getByRole('tooltip')).toContainText('Full control over icon CSS classes.');
+    });
+
+    test('withPopover: clicking the popover button shows HTML content in a dialog', async ({ page }) => {
+      const section = page.getByTestId(getDemoFormsUseCaseTestId('label-help-tooltip-popover'));
+      const labelHost = getSmzLabelHostForField(section, 'fieldPopover');
+
+      await labelHost.getByRole('button').click();
+
+      const dialog = page.getByRole('dialog');
+
+      await expect(dialog).toBeVisible();
+      await expect(dialog).toContainText('Popover accepts');
+      await expect(dialog.locator('strong')).toHaveText('HTML');
+    });
+
+    test('withConditionalTooltip: icon and tooltip appear only when the condition is met', async ({
+      page,
+    }) => {
+      const section = page.getByTestId(getDemoFormsUseCaseTestId('label-help-tooltip-popover'));
+      const labelHost = getSmzLabelHostForField(section, 'fieldConditionalTooltip');
+      const conditionalInput = section.locator('#fieldConditionalTooltip');
+
+      await expect(labelHost.locator('i.fa-exclamation-triangle')).toHaveCount(0);
+
+      await conditionalInput.fill('show');
+
+      const warningIcon = labelHost.locator('i.fa-exclamation-triangle');
+
+      await expect(warningIcon).toBeVisible();
+      await warningIcon.hover();
+
+      await expect(page.getByRole('tooltip')).toContainText('Tooltip when the condition is met.');
+    });
   });
 });

@@ -468,28 +468,35 @@ function buildLabelHelpTooltipPopover(): FormConfig {
 
       .text('fieldWithHelp', 'With help (defaults)')
         .withHelp('Default question icon and blue hint class; position top.')
-        .input
+          .input
         .group
 
       .text('fieldWithHelpStyled', 'With help (customized)')
         .withHelp('You can override style class and tooltip position.')
           .withStyleClass('text-amber-600')
           .withPosition('right')
-        .input
+          .input
         .group
 
       .text('fieldCustomTooltip', 'Custom tooltip')
         .withCustomTooltip('Full control over icon CSS classes.')
           .withStyleClass('fa-solid fa-circle-info text-emerald-600')
           .withPosition('bottom')
-        .input
+          .input
         .group
 
       .text('fieldPopover', 'With popover')
         .withPopover('Popover accepts <strong>HTML</strong> content.')
           .withButtonIcon('fa-regular fa-circle-question')
           .withButtonStyleClass('p-button-secondary')
-        .input
+          .input
+        .group
+
+      .text('fieldConditionalTooltip', 'Conditional tooltip (type "show" to reveal)')
+        .withConditionalTooltip((formValues: { fieldConditionalTooltip: string }) => formValues.fieldConditionalTooltip === 'show' ? 'Tooltip when the condition is met.' : null)
+          .withStyleClass('fa-solid fa-exclamation-triangle text-purple-500')
+          .withPosition('top')
+          .input
         .group
 
       .form
@@ -915,25 +922,31 @@ const SNIPPET_LABEL_HELP_TOOLTIP_POPOVER = `new SmzFormBuilder<any>()
   .group()
     .text('fieldWithHelp', 'With help (defaults)')
       .withHelp('Default question icon and blue hint class.')
-      .input
+        .input
       .group
     .text('fieldWithHelpStyled', 'With help (customized)')
       .withHelp('Override style class and position.')
         .withStyleClass('text-amber-600')
         .withPosition('right')
-      .input
+        .input
       .group
     .text('fieldCustomTooltip', 'Custom tooltip')
       .withCustomTooltip('Full control over icon classes.')
         .withStyleClass('fa-solid fa-circle-info text-emerald-600')
         .withPosition('bottom')
-      .input
+        .input
       .group
     .text('fieldPopover', 'With popover')
       .withPopover('HTML <strong>content</strong>.')
         .withButtonIcon('fa-regular fa-circle-question')
         .withButtonStyleClass('p-button-secondary')
-      .input
+        .input
+      .group
+    .text('fieldConditionalTooltip', 'Conditional tooltip (type "show" to reveal)')
+      .withConditionalTooltip((formValues: { fieldConditionalTooltip: string }) => formValues.fieldConditionalTooltip === 'show' ? 'Tooltip when the condition is met.' : null)
+        .withStyleClass('fa-solid fa-exclamation-triangle text-purple-500')
+        .withPosition('top')
+        .input
       .group
     .form
   .build();`;
