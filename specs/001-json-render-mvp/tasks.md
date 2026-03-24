@@ -33,7 +33,7 @@
 
 **Purpose**: Shared **types** and **spec validation** required before any renderer UI can be correct. **No user story work until this phase completes.**
 
-**⚠️ CRITICAL**: User Story phases depend on validation utilities and exported types. **T006–T011** require **T005** (Vitest runnable).
+**⚠️ CRITICAL**: User Story phases depend on validation utilities and exported types. **T006–T011** require **T005** (Vitest runnable). **T039** (incremental ESLint) runs after **T011** and before Phase 3.
 
 - [ ] T006 Add `SmzJsonRenderSpec`, `SmzNode`, `SmzNodeType` union in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\types\json-render-spec.types.ts`
 - [ ] T007 [P] Add `SmzRendererActionEvent`, `SmzSubmitActionEvent`, `SmzNavigateActionEvent`, `SmzSpecificationValidationIssue` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\types\json-render-events.types.ts`
@@ -41,6 +41,7 @@
 - [ ] T009 Implement full `validateSpec(spec: SmzJsonRenderSpec): SmzSpecificationValidationIssue[]` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` covering **FR-010** (root, unique ids, known types, required props, submit formId, navigate `to`)
 - [ ] T010 [P] Vitest unit tests for `validateNavigateTarget` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\navigate-target.spec.ts`
 - [ ] T011 [P] Vitest unit tests for `validateSpec` happy path + one error per major code in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.spec.ts`
+- [ ] T039 [P] Run ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` (scope: files added in **T006–T011**); fix issues before Phase 3
 
 **Checkpoint**: Types + validators build and unit-test green — renderer implementation can start.
 
@@ -52,17 +53,19 @@
 
 **Independent Test**: Demos page shows full structure **with working inputs** from fixture JSON; changing bound spec updates labels; invalid second spec yields `specificationInvalid` and no “success” chrome.
 
+**Optional (recommended)**: After **T019**, run ESLint with zero warnings on `projects/ngx-smz-json-render/src/**/*.ts` touched in **T012–T019** before starting **T023–T024**.
+
 ### Implementation for User Story 1
 
 - [ ] T012 [P] [US1] Add `SmzRenderContext` interface and factory in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\render-context\smz-render-context.ts`
 - [ ] T013 [P] [US1] Add `SmzNodeRegistry` (type → render strategy) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\registry\node-registry.ts`
 - [ ] T014 [US1] Implement layout/content node templates for `smz.page`, `smz.centered-container`, `smz.stack`, `smz.card`, `smz.heading`, `smz.text` under `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\layout\`
-- [ ] T015 [US1] Implement `FormGroup` + `FormControl` factory from `smz.form` subtree with **required**, **email**, **minLength**, **maxLength** in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.ts`
+- [ ] T015 [US1] Implement `FormGroup` + `FormControl` factory from `smz.form` subtree with **required**, **email**, **minLength**, **maxLength** in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.ts`; for **`smz.field.checkbox`** (remember-me), apply optional **`defaultValue`** (`boolean`) from the field props per [data-model.md](./data-model.md) (**FR-006**)
 - [ ] T016 [US1] Bind `smz.field.email` / `password` / `checkbox` to SMZ form controls (via **@ngx-smz/core** `smz-form-group` / `SmzFormBuilder` patterns) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\fields\`
 - [ ] T017 [US1] Implement `smz.form` container + `smz.button` / `smz.link` node hosts (wire **clicks** to internal handlers that will emit **`action`** in **US2**) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\` — **no** PrimeNG in `public-api.ts` (**FR-004**)
 - [ ] T018 [US1] Implement `SmzJsonRendererComponent` with `spec` input, `specificationInvalid` output, `ngOnChanges`/`effect` re-validation, valid vs invalid templates in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts` + `.html` + `.scss`
 - [ ] T019 [US1] Export public API (component + types) with JSDoc in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\public-api.ts`
-- [ ] T020 [US1] Add reference login JSON fixture `f:\Repositories\Lib\ng-smz\projects\demos\src\assets\json-render\login-spec.json` (or colocated TS constant under `f:\Repositories\Lib\ng-smz\projects\demos\src\app\`)
+- [ ] T020 [US1] Add reference login JSON fixture `f:\Repositories\Lib\ng-smz\projects\demos\src\assets\json-render\login-spec.json` (or colocated TS constant under `f:\Repositories\Lib\ng-smz\projects\demos\src\app\`) including **remember-me** `smz.field.checkbox` with a **declarative `defaultValue`** (e.g. `true` in one variant) to prove **FR-006**
 - [ ] T021 [US1] Add demos feature route + page component that binds `[spec]` and logs `specificationInvalid` in `f:\Repositories\Lib\ng-smz\projects\demos\src\app\` (routing module / standalone routes per existing demos style)
 - [ ] T022 [US1] Configure `projects/demos/tsconfig` to resolve `@ngx-smz/json-render` from `dist` and document build order in task notes (depends on `dist/ngx-smz-json-render` from `ng build`)
 
@@ -85,12 +88,12 @@
 
 ### Implementation for User Story 2
 
-- [ ] T025 [US2] Wire `smz.button` submit and `smz.link` navigate to emit `SmzRendererActionEvent` on `SmzJsonRendererComponent` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts`
+- [ ] T025 [US2] Wire `smz.button` submit and `smz.link` navigate to emit `SmzRendererActionEvent` on `SmzJsonRendererComponent` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts`; for **submit**, set `valid`, **`dirty`**, and **`touched`** on `SmzSubmitActionEvent` from the target `FormGroup` (or documented equivalent) per [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §3 (**FR-008**)
 - [ ] T026 [US2] Show field-level validation feedback for invalid submit attempts per **FR-008** / spec acceptance in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\fields\` and template
 
 ### Tests for User Story 2
 
-- [ ] T027 [P] [US2] Vitest unit tests for validator edge cases / `getRawValue` mapping in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.spec.ts`
+- [ ] T027 [P] [US2] Vitest unit tests for validator edge cases / `getRawValue` mapping in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.spec.ts`; assert **`dirty`**, **`touched`**, and **`valid`** on submit payloads match `FormGroup` state for representative paths (pristine vs dirty, untouched vs touched)
 - [ ] T028 [P] [US2] Playwright E2E submit + navigate + invalid submit + **assert exactly one `action` payload per submit/link click** ( **SC-004** ) in `f:\Repositories\Lib\ng-smz\e2e\json-render-actions.spec.ts`
 - [ ] T029 [P] [US2] Playwright E2E keyboard-only traversal in `f:\Repositories\Lib\ng-smz\e2e\json-render-keyboard.spec.ts`
 
@@ -125,7 +128,7 @@
 
 - [ ] T033 [P] Optional: extend Vitest (coverage thresholds, CI script) for `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.spec.ts` in `f:\Repositories\Lib\ng-smz\vitest.config.ts` and `f:\Repositories\Lib\ng-smz\package.json` if not already satisfied by **T005**
 - [ ] T034 Add `@ngx-smz/json-render` initial release entry to `f:\Repositories\Lib\ng-smz\CHANGELOG.md` per [plan.md](./plan.md)
-- [ ] T035 [P] Run ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` and extend `f:\Repositories\Lib\ng-smz\package.json` lint script if needed
+- [ ] T035 [P] Final full-scope ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` (and any other touched integration paths per team scope) and extend `f:\Repositories\Lib\ng-smz\package.json` lint script if needed — complements incremental **T039** and optional post-**T019** lint
 - [ ] T036 Record **manual / out-of-band** verification for **SC-002** (usability or structured walkthrough: ≥90% first-attempt success) using a short checklist in `f:\Repositories\Lib\ng-smz\specs\001-json-render-mvp\` or team wiki — **not** automated CI
 - [ ] T037 Record **stakeholder sign-off** for **SC-005** (MVP does not claim **FR-013** out-of-scope items) — **not** automated CI
 - [ ] T038 Verify dev workflow end-to-end per [quickstart.md](./quickstart.md) (build core → json-render → serve demos) and fix gaps in `f:\Repositories\Lib\ng-smz\specs\001-json-render-mvp\quickstart.md` if scripts differ
@@ -139,7 +142,7 @@
 | Phase | Depends on |
 |-------|------------|
 | Phase 1 Setup | — |
-| Phase 2 Foundational | Phase 1 (including **T005** Vitest before **T010–T011**) |
+| Phase 2 Foundational | Phase 1 (including **T005** Vitest before **T010–T011**); **T039** incremental ESLint after **T011** |
 | Phase 3 US1 | Phase 2 |
 | Phase 4 US2 | Phase 3 (**T025–T026** need **T017** + **T018**) |
 | Phase 5 US3 | Phase 2 (validators); Phase 3 (component harness) |
@@ -153,12 +156,13 @@
 | **US2** | US1 (forms + component + node hosts) |
 | **US3** | Foundational validators + `SmzJsonRendererComponent` |
 
-**Linear order**: **T001→T038** for a single developer; **T023–T024** after **T012–T022**.
+**Linear order**: **T001→T011** → **T039** → **T012→T038** for a single developer; **T023–T024** after **T012–T022**.
 
 ### Parallel opportunities
 
 - **T003** and **T004** after **T001**
 - **T007**, **T008**, **T010** after **T006** started
+- **T039** after **T011** (Phase 2 ESLint checkpoint)
 - **T023** parallel with **T024** after **T022**
 - **T027**–**T029** parallel with each other after **T025–T026** (US2 implementation) complete
 - **T031** parallel with **T032** after **T030** (validation codes) completes
@@ -181,7 +185,7 @@ pnpm exec playwright test e2e/json-render-keyboard.spec.ts
 
 ### MVP first (User Story 1)
 
-1. Complete Phase 1–2 (Setup + Foundational, including **T005** Vitest).
+1. Complete Phase 1–2 (Setup + Foundational, including **T005** Vitest and **T039** incremental ESLint after **T011**).
 2. Complete Phase 3 (US1) through **T022** — demos show **interactive** login from JSON; then **T023–T024**.
 3. **Stop and validate** against US1 **Independent Test** in [spec.md](./spec.md).
 
@@ -201,18 +205,13 @@ pnpm exec playwright test e2e/json-render-keyboard.spec.ts
 
 | Metric | Value |
 |--------|--------|
-| **Total tasks** | **38** (T001–T038) |
+| **Total tasks** | **39** (**T001–T011**, **T039**, **T012–T038**) |
 | **Phase 1** | 5 (includes **T005** Vitest bootstrap) |
-| **Phase 2** | 6 |
+| **Phase 2** | 7 (includes **T039** incremental ESLint after **T011**) |
 | **Phase 3 US1** | 13 (incl. 2 tests + 11 impl; **interactive fields**, option B) |
 | **Phase 4 US2** | 5 (incl. 3 tests + 2 impl) |
 | **Phase 5 US3** | 3 (incl. 2 tests + 1 impl) |
 | **Phase 6 Polish** | 6 (incl. **T036**–**T037** manual SC-002 / SC-005) |
-| **Parallel-friendly [P]** | 16 tasks |
+| **Parallel-friendly [P]** | 17 tasks (includes **T039**) |
 
-**Format validation**: All tasks use `- [ ]`, sequential **T###** IDs, file paths in descriptions, **[Story]** labels on Phases 3–5 only, **[P]** only where parallelizable.
-</think>
-Fixing Phase 4: placing implementation (T025–T026) before tests (T027–T029).
-
-<｜tool▁calls▁begin｜><｜tool▁call▁begin｜>
-StrReplace
+**Format validation**: All tasks use `- [ ]`, **T###** IDs (note **T039** is an incremental ESLint checkpoint **after T011** and **before T012**), file paths in descriptions, **[Story]** labels on Phases 3–5 only, **[P]** only where parallelizable.

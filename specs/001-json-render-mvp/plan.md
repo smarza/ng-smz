@@ -17,7 +17,7 @@ Introduce a new **publishable Angular library** **`@ngx-smz/json-render`** that 
 **Target Platform**: Modern evergreen browsers (same as other SMZ apps); **no SSR** for the renderer (spec **FR-013**)  
 **Project Type**: Angular CLI monorepo — **new secondary publishable library** + **demos** integration  
 **Performance Goals**: First interactive login screen after valid spec under **~1 s** on a dev machine (non-binding; regressions caught qualitatively); no spec size targets beyond MVP single-page login  
-**Constraints**: Invalid specs never silent-fail (**FR-011**); `navigate` targets app-relative only (**FR-009**); runtime spec swap re-validates (**FR-015**); ESLint **zero warnings** on affected code  
+**Constraints**: Invalid specs never silent-fail (**FR-011**); `navigate` targets **app-relative paths** with concrete shape per [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §5 (**FR-009**); runtime spec swap re-validates (**FR-015**); ESLint **zero warnings** on affected code (incremental passes during implementation; final full-scope gate in [tasks.md](./tasks.md))  
 **Scale/Scope**: One node catalog (~14 types), one reference composition (login), single package (**FR-012**)
 
 ## Constitution Check
@@ -25,7 +25,7 @@ Introduce a new **publishable Angular library** **`@ngx-smz/json-render`** that 
 *GATE: Passed before Phase 0 research. Re-checked after Phase 1 design.*
 
 - **Library-first**: New package **`@ngx-smz/json-render`** is a published library; **demos** (or agreed consumer) MUST build against `dist` and validate integration when behavior or public API changes. Changes to **@ngx-smz/core** are avoided unless a shared abstraction is required; any such change needs Vitest/E2E/CHANGELOG per scope.
-- **ESLint**: All new/edited TypeScript in `projects/ngx-smz-json-render`, `projects/demos` (integration), and shared config paths MUST pass with **zero warnings**.
+- **ESLint**: All new/edited TypeScript in `projects/ngx-smz-json-render`, `projects/demos` (integration), and shared config paths MUST pass with **zero warnings**. Run ESLint on touched `json-render` paths after foundational work and after major renderer milestones where practical; the feature **tasks** include an early checkpoint plus a final full-scope lint before release hygiene.
 - **TypeScript style**: Explicit modifiers, explicit return types, braced conditionals, minimal public API, JSDoc on **public** exports.
 - **Docs**: Public exports (component, main types, validation errors) documented per Principle IV.
 - **Tests**: **Vitest** for validators, spec parsing, registry, form factory; **Playwright** for login flow, keyboard checks (**SC-006**), spec swap (**SC-007**) when E2E is in scope for this feature.

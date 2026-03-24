@@ -39,7 +39,7 @@ Union of string literals (illustrative):
 | `smz.heading` | `title` (string) | Optional `subtitle`. |
 | `smz.text` | — | Body copy per planning. |
 | `smz.form` | `formId` (string) | **Referenced by submit** actions. |
-| `smz.field.*` | `name`, `label` | Optional `placeholder`, `validators`, `defaultValue` (checkbox). |
+| `smz.field.*` | `name`, `label` | Optional `placeholder`, `validators`. For **`smz.field.checkbox`**, optional **`defaultValue`** (`boolean`) sets the control’s initial checked state (**FR-006** declarable default); omit or `false` means unchecked unless the spec says otherwise. |
 | `smz.button` | `label`, `action` | `action.type === 'submit'` requires `formId` matching a form. |
 | `smz.link` | `label`, `action` | `action.type === 'navigate'` requires **`to`** (app-relative). |
 
@@ -52,7 +52,7 @@ Union of string literals (illustrative):
 | `minLength` | `number` | Validators.minLength(n) |
 | `maxLength` | `number` | Validators.maxLength(n) |
 
-Reference login defaults (**FR-006**): email — required + email; password — required; remember-me optional boolean.
+Reference login defaults (**FR-006**): email — required + email; password — required; remember-me optional boolean with initial checked state from optional **`defaultValue`** on the checkbox field when present.
 
 ## 5. Actions (declarative)
 
@@ -68,7 +68,7 @@ Reference login defaults (**FR-006**): email — required + email; password — 
 | Field | Type | Required |
 |-------|------|----------|
 | `type` | `'navigate'` | Yes |
-| `to` | `string` | Yes — **app-relative path only** (**FR-009**). |
+| `to` | `string` | Yes — **app-relative path only** (**FR-009**); MUST match [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §5 (non-empty, starts with `/`, not `//`, no dangerous schemes). |
 
 ## 6. Runtime entities (Angular)
 
