@@ -26,6 +26,8 @@ As an application developer, I want to supply a single declarative screen specif
 
 **Why this priority**: This is the MVP’s proof of value: end-to-end declarative rendering for the reference login scenario.
 
+**Scope note**: User Story 1 includes **interactive** email, password, and “remember me” controls bound to **Reactive Forms** with declarative validators (**FR-005**). Emitting **`action`** events (submit/navigation) to the host is **User Story 2**.
+
 **Independent Test**: Given a valid specification document for the login composition, embedding the renderer shows the expected structure and labels; **replacing** the specification at runtime re-validates and updates the UI or surfaces validation errors **without** requiring the host to destroy and recreate the renderer.
 
 **Acceptance Scenarios**:
