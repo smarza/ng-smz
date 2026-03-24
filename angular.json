@@ -97,6 +97,21 @@
             "runner": "vitest",
             "buildTarget": "ngx-smz-json-render:build:development",
             "runnerConfig": "projects/ngx-smz-json-render/vitest.config.ts"
+          },
+          "configurations": {
+            "ci": {
+              "watch": false,
+              "coverage": true,
+              "coverageInclude": ["src/lib/**/*.ts"],
+              "coverageExclude": ["**/*.spec.ts"],
+              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageThresholds": {
+                "statements": 54,
+                "branches": 48,
+                "functions": 52,
+                "lines": 55
+              }
+            }
           }
         }
       }

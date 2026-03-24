@@ -8,11 +8,10 @@
 ## Build order (local)
 
 1. **@ngx-smz/core**:  
-   `npx ng build ngx-smz-ui --configuration development`
+   `pnpm exec ng build ngx-smz-ui --configuration development`
 
-2. **@ngx-smz/json-render** (after scaffold exists):  
-   `npx ng build ngx-smz-json-render --configuration development`  
-   *(exact project name follows `angular.json` entry from implementation tasks)*
+2. **@ngx-smz/json-render**:  
+   `pnpm exec ng build ngx-smz-json-render --configuration development`
 
 3. **demos** (integration):  
    `pnpm run start:demos`  
@@ -24,17 +23,17 @@ If **`@ngx-smz/layout`** is not needed for json-render, skip its build unless de
 
 - Terminal A: `pnpm run build-watch:smz-ui`  
 - Terminal B: `pnpm run build-watch:smz-ui-layout` **only if** required by demos changes  
-- Terminal C: `ng build <json-render-project> --watch --configuration development` once the library exists  
+- Terminal C: `pnpm run build-watch:json-render`  
 - Terminal D: `pnpm run start:demos`
 
-## Running tests (once wired)
+## Running tests
 
-- **Vitest** (library unit): command will be documented in `package.json` after tasks (e.g. `pnpm exec vitest run projects/ngx-smz-json-render`).
-- **Playwright** (E2E): `pnpm run e2e` or scoped project per `playwright.config.ts`.
+- **Unit (Vitest via Angular CLI)**: `pnpm run test:json-render` (single run). CI-style run with coverage thresholds and Cobertura: `pnpm run test:json-render:ci` (uses `angular.json` target `ngx-smz-json-render:test:ci`).
+- **Playwright** (E2E): `pnpm run e2e` or `pnpm run e2e:ci` per `playwright.config.ts`.
 
 ## Lint
 
-- Library sources: extend eslint command scope to `projects/ngx-smz-json-render/src/**/*.ts` when the folder exists (tasks).
+- Library sources: `pnpm run lint:json-render` (`projects/ngx-smz-json-render/src/**/*.ts`).
 
 ## Where to read contracts
 

@@ -4,5 +4,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     passWithNoTests: false,
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**/*.ts'],
+      exclude: ['**/*.spec.ts'],
+      reportsDirectory: '../../coverage/ngx-smz-json-render',
+    },
   },
 });

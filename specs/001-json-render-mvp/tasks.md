@@ -126,12 +126,12 @@
 
 **Purpose**: Documentation, changelog, lint, optional Vitest hardening, manual success-criteria checks, quickstart verification.
 
-- [ ] T033 [P] Optional: extend Vitest (coverage thresholds, CI script) for `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.spec.ts` in `f:\Repositories\Lib\ng-smz\vitest.config.ts` and `f:\Repositories\Lib\ng-smz\package.json` if not already satisfied by **T005**
-- [ ] T034 Add `@ngx-smz/json-render` initial release entry to `f:\Repositories\Lib\ng-smz\CHANGELOG.md` per [plan.md](./plan.md)
-- [ ] T035 [P] Final full-scope ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` (and any other touched integration paths per team scope) and extend `f:\Repositories\Lib\ng-smz\package.json` lint script if needed — complements incremental **T039** and optional post-**T019** lint
-- [ ] T036 Record **manual / out-of-band** verification for **SC-002** (usability or structured walkthrough: ≥90% first-attempt success) using a short checklist in `f:\Repositories\Lib\ng-smz\specs\001-json-render-mvp\` or team wiki — **not** automated CI
-- [ ] T037 Record **stakeholder sign-off** for **SC-005** (MVP does not claim **FR-013** out-of-scope items) — **not** automated CI
-- [ ] T038 Verify dev workflow end-to-end per [quickstart.md](./quickstart.md) (build core → json-render → serve demos) and fix gaps in `f:\Repositories\Lib\ng-smz\specs\001-json-render-mvp\quickstart.md` if scripts differ
+- [X] T033 [P] Optional: extend Vitest (coverage thresholds, CI script) for `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.spec.ts` in `f:\Repositories\Lib\ng-smz\vitest.config.ts` and `f:\Repositories\Lib\ng-smz\package.json` if not already satisfied by **T005**
+- [X] T034 Add `@ngx-smz/json-render` initial release entry to `f:\Repositories\Lib\ng-smz\CHANGELOG.md` per [plan.md](./plan.md)
+- [X] T035 [P] Final full-scope ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` (and any other touched integration paths per team scope) and extend `f:\Repositories\Lib\ng-smz\package.json` lint script if needed — complements incremental **T039** and optional post-**T019** lint
+- [X] T036 Record **manual / out-of-band** verification for **SC-002** (usability or structured walkthrough: ≥90% first-attempt success) using a short checklist in `f:\Repositories\Lib\ng-smz\specs\001-json-render-mvp\` or team wiki — **not** automated CI
+- [X] T037 Record **stakeholder sign-off** for **SC-005** (MVP does not claim **FR-013** out-of-scope items) — **not** automated CI
+- [X] T038 Verify dev workflow end-to-end per [quickstart.md](./quickstart.md) (build core → json-render → serve demos) and fix gaps in `f:\Repositories\Lib\ng-smz\specs\001-json-render-mvp\quickstart.md` if scripts differ
 
 ---
 
