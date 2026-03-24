@@ -21,6 +21,7 @@ import type {
   SmzRendererActionEvent,
   SmzSpecificationValidationIssue,
 } from '../types/json-render-events.types';
+import { normalizeSmzJsonRenderSpecInput } from '../import/json-render-dev-to-smz';
 import type { SmzJsonRenderSpec, SmzNode } from '../types/json-render-spec.types';
 import { validateSpec } from '../validation/validate-spec';
 
@@ -43,8 +44,9 @@ export class SmzJsonRendererComponent {
 
   /**
    * Declarative screen document; may be replaced at runtime (FR-015).
+   * Accepts a native {@link SmzJsonRenderSpec} or a json-render.dev **elements** document (`root` id + `elements`).
    */
-  public readonly spec = input.required<SmzJsonRenderSpec>();
+  public readonly spec = input.required<unknown>();
 
   /**
    * Emits whenever the current `spec` fails validation (FR-011) or clears to `[]` when valid.
@@ -56,7 +58,13 @@ export class SmzJsonRendererComponent {
    */
   public readonly action = output<SmzRendererActionEvent>();
 
-  protected readonly validationIssues = computed((): SmzSpecificationValidationIssue[] => validateSpec(this.spec()));
+  protected readonly normalizedSpec = computed((): SmzJsonRenderSpec =>
+    normalizeSmzJsonRenderSpecInput(this.spec()),
+  );
+
+  protected readonly validationIssues = computed((): SmzSpecificationValidationIssue[] =>
+    validateSpec(this.normalizedSpec()),
+  );
 
   protected readonly renderContext = computed(() => {
     const issues = this.validationIssues();
@@ -65,7 +73,7 @@ export class SmzJsonRendererComponent {
       return undefined;
     }
 
-    const root = this.spec().root;
+    const root = this.normalizedSpec().root;
     const forms = collectFormModelsFromSpecRoot(root);
 
     return createSmzRenderContext({
@@ -104,7 +112,7 @@ export class SmzJsonRendererComponent {
       let liveFormGroup = this.resolveLiveFormGroup(formId, forms);
 
       if (liveFormGroup === undefined) {
-        const formNode = findFormNodeByFormId(this.spec().root, formId);
+        const formNode = findFormNodeByFormId(this.normalizedSpec().root, formId);
 
         if (formNode !== undefined) {
           liveFormGroup = createFormGroupFromFormSubtree(formNode);

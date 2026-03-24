@@ -24,6 +24,11 @@ export type {
 export { validateNavigateTarget } from './lib/validation/navigate-target';
 export { validateSpec } from './lib/validation/validate-spec';
 
+export {
+  isNativeSmzJsonRenderSpec,
+  normalizeSmzJsonRenderSpecInput,
+} from './lib/import/json-render-dev-to-smz';
+
 /**
  * Root component: binds a declarative {@link SmzJsonRenderSpec}, emits `action` (submit/navigate), and
  * `specificationInvalid` when validation fails.

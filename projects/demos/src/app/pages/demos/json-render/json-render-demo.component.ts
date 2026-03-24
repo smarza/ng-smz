@@ -21,7 +21,8 @@ export class JsonRenderDemoComponent {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly activeSpec = signal<SmzJsonRenderSpec | undefined>(undefined);
+  /** Raw JSON: native {@link SmzJsonRenderSpec} or json-render.dev `elements` export. */
+  protected readonly activeSpec = signal<unknown | undefined>(undefined);
 
   protected readonly lastValidationIssues = signal<SmzSpecificationValidationIssue[]>([]);
 
@@ -63,7 +64,7 @@ export class JsonRenderDemoComponent {
 
   private loadLoginFixture(): void {
     this.httpClient
-      .get<SmzJsonRenderSpec>('/assets/json-render/login-spec.json')
+      .get<unknown>('/assets/json-render/login-spec-playground.json')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((spec) => {
         this.activeSpec.set(spec);

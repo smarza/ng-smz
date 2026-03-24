@@ -1,7 +1,7 @@
 @if (validationIssues().length === 0) {
   @if (renderContext(); as context) {
     <div class="smz-json-renderer" data-testid="smz-json-renderer-valid">
-      <smz-json-node-host [node]="spec().root" [context]="context"></smz-json-node-host>
+      <smz-json-node-host [node]="normalizedSpec().root" [context]="context"></smz-json-node-host>
     </div>
   }
 }
