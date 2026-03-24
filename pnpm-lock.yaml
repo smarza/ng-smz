@@ -65,6 +65,9 @@ importers:
       chart.js:
         specifier: ^3.8.0
         version: 3.9.1
+      highlight.js:
+        specifier: ^11.11.1
+        version: 11.11.1
       hover.css:
         specifier: ^2.3.2
         version: 2.3.2
