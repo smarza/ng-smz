@@ -35,13 +35,13 @@
 
 **⚠️ CRITICAL**: User Story phases depend on validation utilities and exported types. **T006–T011** require **T005** (Vitest runnable). **T039** (incremental ESLint) runs after **T011** and before Phase 3.
 
-- [ ] T006 Add `SmzJsonRenderSpec`, `SmzNode`, `SmzNodeType` union in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\types\json-render-spec.types.ts`
-- [ ] T007 [P] Add `SmzRendererActionEvent`, `SmzSubmitActionEvent`, `SmzNavigateActionEvent`, `SmzSpecificationValidationIssue` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\types\json-render-events.types.ts`
-- [ ] T008 [P] Add `validateNavigateTarget(to: string)` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\navigate-target.ts` per [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §5
-- [ ] T009 Implement full `validateSpec(spec: SmzJsonRenderSpec): SmzSpecificationValidationIssue[]` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` covering **FR-010** (root, unique ids, known types, required props, submit formId, navigate `to`)
-- [ ] T010 [P] Vitest unit tests for `validateNavigateTarget` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\navigate-target.spec.ts`
-- [ ] T011 [P] Vitest unit tests for `validateSpec` happy path + one error per major code in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.spec.ts`
-- [ ] T039 [P] Run ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` (scope: files added in **T006–T011**); fix issues before Phase 3
+- [X] T006 Add `SmzJsonRenderSpec`, `SmzNode`, `SmzNodeType` union in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\types\json-render-spec.types.ts`
+- [X] T007 [P] Add `SmzRendererActionEvent`, `SmzSubmitActionEvent`, `SmzNavigateActionEvent`, `SmzSpecificationValidationIssue` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\types\json-render-events.types.ts`
+- [X] T008 [P] Add `validateNavigateTarget(to: string)` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\navigate-target.ts` per [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §5
+- [X] T009 Implement full `validateSpec(spec: unknown): SmzSpecificationValidationIssue[]` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` covering **FR-010** (root, unique ids, known types, required props, submit formId, navigate `to`)
+- [X] T010 [P] Vitest unit tests for `validateNavigateTarget` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\navigate-target.spec.ts`
+- [X] T011 [P] Vitest unit tests for `validateSpec` happy path + one error per major code in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.spec.ts`
+- [X] T039 [P] Run ESLint with zero warnings on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\**\*.ts` (scope: files added in **T006–T011**); fix issues before Phase 3
 
 **Checkpoint**: Types + validators build and unit-test green — renderer implementation can start.
 
