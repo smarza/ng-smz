@@ -88,14 +88,14 @@
 
 ### Implementation for User Story 2
 
-- [ ] T025 [US2] Wire `smz.button` submit and `smz.link` navigate to emit `SmzRendererActionEvent` on `SmzJsonRendererComponent` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts`; for **submit**, set `valid`, **`dirty`**, and **`touched`** on `SmzSubmitActionEvent` from the target `FormGroup` (or documented equivalent) per [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §3 (**FR-008**)
-- [ ] T026 [US2] Show field-level validation feedback for invalid submit attempts per **FR-008** / spec acceptance in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\fields\` and template
+- [X] T025 [US2] Wire `smz.button` submit and `smz.link` navigate to emit `SmzRendererActionEvent` on `SmzJsonRendererComponent` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts`; for **submit**, set `valid`, **`dirty`**, and **`touched`** on `SmzSubmitActionEvent` from the target `FormGroup` (or documented equivalent) per [contracts/json-render-public-api.md](./contracts/json-render-public-api.md) §3 (**FR-008**)
+- [X] T026 [US2] Show field-level validation feedback for invalid submit attempts per **FR-008** / spec acceptance in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\fields\` and template
 
 ### Tests for User Story 2
 
-- [ ] T027 [P] [US2] Vitest unit tests for validator edge cases / `getRawValue` mapping in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.spec.ts`; assert **`dirty`**, **`touched`**, and **`valid`** on submit payloads match `FormGroup` state for representative paths (pristine vs dirty, untouched vs touched)
-- [ ] T028 [P] [US2] Playwright E2E submit + navigate + invalid submit + **assert exactly one `action` payload per submit/link click** ( **SC-004** ) in `f:\Repositories\Lib\ng-smz\e2e\json-render-actions.spec.ts`
-- [ ] T029 [P] [US2] Playwright E2E keyboard-only traversal in `f:\Repositories\Lib\ng-smz\e2e\json-render-keyboard.spec.ts`
+- [X] T027 [P] [US2] Vitest unit tests for validator edge cases / `getRawValue` mapping in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.spec.ts`; assert **`dirty`**, **`touched`**, and **`valid`** on submit payloads match `FormGroup` state for representative paths (pristine vs dirty, untouched vs touched)
+- [X] T028 [P] [US2] Playwright E2E submit + navigate + invalid submit + **assert exactly one `action` payload per submit/link click** ( **SC-004** ) in `f:\Repositories\Lib\ng-smz\e2e\json-render-actions.spec.ts`
+- [X] T029 [P] [US2] Playwright E2E keyboard-only traversal in `f:\Repositories\Lib\ng-smz\e2e\json-render-keyboard.spec.ts`
 
 **Checkpoint**: Host receives structured submit and navigate events; E2E green including **SC-004** checks.
 

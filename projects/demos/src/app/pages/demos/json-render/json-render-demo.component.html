@@ -19,8 +19,11 @@
   @if (activeSpec(); as spec) {
     <smz-json-renderer
       [spec]="spec"
+      (action)="onAction($event)"
       (specificationInvalid)="onSpecificationInvalid($event)"
     ></smz-json-renderer>
+
+    <pre class="sr-only" data-testid="json-render-action-log" aria-hidden="true">{{ actionLogJson() }}</pre>
   } @else {
     <p class="json-render-demo__loading">Loading specification…</p>
   }

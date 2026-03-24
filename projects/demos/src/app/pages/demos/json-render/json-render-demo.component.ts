@@ -1,7 +1,11 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import type { SmzJsonRenderSpec, SmzSpecificationValidationIssue } from '@ngx-smz/json-render';
+import type {
+  SmzJsonRenderSpec,
+  SmzRendererActionEvent,
+  SmzSpecificationValidationIssue,
+} from '@ngx-smz/json-render';
 import { SmzJsonRendererComponent } from '@ngx-smz/json-render';
 
 @Component({
@@ -21,6 +25,10 @@ export class JsonRenderDemoComponent {
 
   protected readonly lastValidationIssues = signal<SmzSpecificationValidationIssue[]>([]);
 
+  protected readonly actionLog = signal<SmzRendererActionEvent[]>([]);
+
+  protected readonly actionLogJson = computed(() => JSON.stringify(this.actionLog()));
+
   protected readonly useInvalidToggle = signal(false);
 
   constructor() {
@@ -32,6 +40,13 @@ export class JsonRenderDemoComponent {
 
     // eslint-disable-next-line no-console -- demo host observability (US1)
     console.log('specificationInvalid', issues);
+  }
+
+  protected onAction(event: SmzRendererActionEvent): void {
+    const previousItems = this.actionLog() as SmzRendererActionEvent[];
+    const nextItems: SmzRendererActionEvent[] = previousItems.concat(event);
+
+    this.actionLog.set(nextItems);
   }
 
   protected toggleInvalidSpec(): void {
