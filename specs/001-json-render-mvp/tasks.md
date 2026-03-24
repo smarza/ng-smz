@@ -111,12 +111,12 @@
 
 ### Implementation for User Story 3
 
-- [ ] T030 [US3] Align validation `code` strings with contract and ensure messages include `nodeId` where possible in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts`
+- [X] T030 [US3] Align validation `code` strings with contract and ensure messages include `nodeId` where possible in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts`
 
 ### Tests for User Story 3
 
-- [ ] T031 [P] [US3] Vitest table-driven `validateSpec` cases for each invalid category in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.invalid.spec.ts`
-- [ ] T032 [US3] Vitest component tests: each invalid fixture emits non-empty `specificationInvalid` and does not show success UI in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.invalid.spec.ts`
+- [X] T031 [P] [US3] Vitest table-driven `validateSpec` cases for each invalid category in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.invalid.spec.ts`
+- [X] T032 [US3] Vitest component tests: each invalid fixture emits non-empty `specificationInvalid` and does not show success UI in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.invalid.spec.ts`
 
 **Checkpoint**: US3 acceptance scenarios covered by automated tests.
 

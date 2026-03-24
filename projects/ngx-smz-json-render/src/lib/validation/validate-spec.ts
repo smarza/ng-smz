@@ -3,6 +3,24 @@ import { isSmzNodeType } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
 import { validateNavigateTarget } from './navigate-target';
 
+/**
+ * Stable `issue.code` values aligned with the public API contract (machine-readable codes) and SC-003.
+ *
+ * Document-level (no `nodeId`): `INVALID_SPEC_SHAPE`, `MISSING_VERSION`, `MISSING_ROOT`, `MISSING_NODE_ID`.
+ * Node-level: `DUPLICATE_NODE_ID`, `UNKNOWN_NODE_TYPE`, `MISSING_REQUIRED_PROP`, `INVALID_ACTION`, `FORM_NOT_FOUND`, `INVALID_NAVIGATE_TARGET`.
+ */
+
+/**
+ * Appends `(nodeId: "...")` when the message does not already reference that id (FR-011 diagnosable context).
+ */
+function messageForNode(baseMessage: string, nodeId: string): string {
+  if (baseMessage.includes(`"${nodeId}"`) || baseMessage.includes(`'${nodeId}'`)) {
+    return baseMessage;
+  }
+
+  return `${baseMessage} (nodeId: "${nodeId}")`;
+}
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -75,7 +93,7 @@ function validateRequiredProps(
     if (title === undefined || title === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: 'Node of type smz.heading requires a non-empty string props.title.',
+        message: messageForNode('Node of type smz.heading requires a non-empty string props.title.', nodeId),
         nodeId,
       });
     }
@@ -89,7 +107,7 @@ function validateRequiredProps(
     if (formId === undefined || formId === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: 'Node of type smz.form requires a non-empty string props.formId.',
+        message: messageForNode('Node of type smz.form requires a non-empty string props.formId.', nodeId),
         nodeId,
       });
     }
@@ -106,7 +124,7 @@ function validateRequiredProps(
     if (name === undefined || name === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: `Node of type ${node.type} requires a non-empty string props.name.`,
+        message: messageForNode(`Node of type ${node.type} requires a non-empty string props.name.`, nodeId),
         nodeId,
       });
     }
@@ -114,7 +132,7 @@ function validateRequiredProps(
     if (label === undefined || label === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: `Node of type ${node.type} requires a non-empty string props.label.`,
+        message: messageForNode(`Node of type ${node.type} requires a non-empty string props.label.`, nodeId),
         nodeId,
       });
     }
@@ -128,7 +146,7 @@ function validateRequiredProps(
     if (label === undefined || label === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: 'Node of type smz.button requires a non-empty string props.label.',
+        message: messageForNode('Node of type smz.button requires a non-empty string props.label.', nodeId),
         nodeId,
       });
     }
@@ -138,7 +156,7 @@ function validateRequiredProps(
     if (!isPlainObject(action)) {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: 'Node of type smz.button requires an object props.action.',
+        message: messageForNode('Node of type smz.button requires an object props.action.', nodeId),
         nodeId,
       });
 
@@ -148,7 +166,7 @@ function validateRequiredProps(
     if (action['type'] !== 'submit') {
       issues.push({
         code: 'INVALID_ACTION',
-        message: 'Node of type smz.button requires props.action.type to be "submit".',
+        message: messageForNode('Node of type smz.button requires props.action.type to be "submit".', nodeId),
         nodeId,
       });
 
@@ -161,7 +179,7 @@ function validateRequiredProps(
       if (formId === undefined || formId === '') {
         issues.push({
           code: 'MISSING_REQUIRED_PROP',
-          message: 'Submit action requires a non-empty string action.formId.',
+          message: messageForNode('Submit action requires a non-empty string action.formId.', nodeId),
           nodeId,
         });
       }
@@ -176,7 +194,7 @@ function validateRequiredProps(
     if (label === undefined || label === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: 'Node of type smz.link requires a non-empty string props.label.',
+        message: messageForNode('Node of type smz.link requires a non-empty string props.label.', nodeId),
         nodeId,
       });
     }
@@ -186,7 +204,7 @@ function validateRequiredProps(
     if (!isPlainObject(action)) {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: 'Node of type smz.link requires an object props.action.',
+        message: messageForNode('Node of type smz.link requires an object props.action.', nodeId),
         nodeId,
       });
 
@@ -196,7 +214,7 @@ function validateRequiredProps(
     if (action['type'] !== 'navigate') {
       issues.push({
         code: 'INVALID_ACTION',
-        message: 'Node of type smz.link requires props.action.type to be "navigate".',
+        message: messageForNode('Node of type smz.link requires props.action.type to be "navigate".', nodeId),
         nodeId,
       });
 
@@ -209,7 +227,7 @@ function validateRequiredProps(
       if (typeof to !== 'string') {
         issues.push({
           code: 'MISSING_REQUIRED_PROP',
-          message: 'Navigate action requires a string action.to.',
+          message: messageForNode('Navigate action requires a string action.to.', nodeId),
           nodeId,
         });
       }
@@ -248,7 +266,10 @@ function validateActionsAgainstForms(
   if (!formIds.has(formId)) {
     issues.push({
       code: 'FORM_NOT_FOUND',
-      message: `Submit action references formId "${formId}", but no smz.form declares that formId.`,
+      message: messageForNode(
+        `Submit action references formId "${formId}", but no smz.form declares that formId.`,
+        node.id,
+      ),
       nodeId: node.id,
     });
   }
@@ -277,7 +298,7 @@ function validateNavigateActions(node: SmzNode, issues: SmzSpecificationValidati
   if (navigateIssue !== null) {
     issues.push({
       code: navigateIssue.code,
-      message: navigateIssue.message,
+      message: messageForNode(navigateIssue.message, node.id),
       nodeId: node.id,
     });
   }
@@ -366,7 +387,10 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     if (typeof node.type !== 'string' || !isSmzNodeType(node.type)) {
       issues.push({
         code: 'UNKNOWN_NODE_TYPE',
-        message: `Unknown node type "${String((node as { type?: unknown }).type)}".`,
+        message: messageForNode(
+          `Unknown node type "${String((node as { type?: unknown }).type)}".`,
+          node.id,
+        ),
         nodeId: node.id,
       });
     }
@@ -374,7 +398,7 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     if (node.props !== undefined && !isPlainObject(node.props as unknown)) {
       issues.push({
         code: 'INVALID_SPEC_SHAPE',
-        message: 'Node props, when present, must be a plain object.',
+        message: messageForNode('Node props, when present, must be a plain object.', node.id),
         nodeId: node.id,
       });
     }
@@ -382,7 +406,7 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     if (node.children !== undefined && !Array.isArray(node.children)) {
       issues.push({
         code: 'INVALID_SPEC_SHAPE',
-        message: 'Node children, when present, must be an array.',
+        message: messageForNode('Node children, when present, must be an array.', node.id),
         nodeId: node.id,
       });
     }
