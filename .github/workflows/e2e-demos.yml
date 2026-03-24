@@ -49,6 +49,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Demos resolve @ngx-smz/* via tsconfig paths to dist/ (see root tsconfig.json); fresh CI has no dist until libraries are built.
+      - name: Build workspace libraries for demos path mappings
+        run: |
+          pnpm exec ng build ngx-smz-ui --configuration development
+          pnpm exec ng build ngx-smz-ui-layout --configuration development
+
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium
 
