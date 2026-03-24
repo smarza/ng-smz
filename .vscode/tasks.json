@@ -9,14 +9,14 @@
       "group": "build"
     },
     {
-      "label": "Run Overview",
+      "label": "Run Demos",
       "dependsOrder": "sequence",
-      "dependsOn": ["Build smz-ui", "Build smz-ui-layout", "Start: Overview"]
+      "dependsOn": ["Build smz-ui", "Build smz-ui-layout", "Build smz-json-render", "Start: Demos"]
     },
     {
-      "label": "Start: Overview",
+      "label": "Start: Demos",
       "type": "npm",
-      "script": "start:overview",
+      "script": "start:demos",
       "group": "none",
       "isBackground": true,
       "options": {
@@ -31,19 +31,36 @@
       }
     },
     {
-      "label": "Run Demos",
-      "dependsOrder": "sequence",
-      "dependsOn": ["Build smz-ui", "Build smz-ui-layout", "Start: Demos"]
-    },
-    {
-      "label": "Start: Demos",
+      "label": "Build smz-json-render",
       "type": "npm",
-      "script": "start:demos",
-      "group": "none",
+      "script": "build-watch:json-render",
+      "group": "build",
       "isBackground": true,
       "options": {
         "statusbar": {
           "hide": true
+        }
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "source": "ts",
+        "pattern": {
+          "regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Compiling\\.\\.\\.$"
+          },
+          "endsPattern": {
+            "regexp": "Compilation complete.*"
+          }
         }
       },
       "presentation": {

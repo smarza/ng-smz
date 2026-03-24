@@ -377,6 +377,11 @@
               },
               {
                 "glob": "**/*",
+                "input": "projects/demos/src/assets",
+                "output": "/assets"
+              },
+              {
+                "glob": "**/*",
                 "input": "dist/ngx-smz-ui/resources",
                 "output": "/"
               }

@@ -58,3 +58,13 @@ export interface SmzNavigateActionDefinition {
 }
 
 export type SmzActionDefinition = SmzSubmitActionDefinition | SmzNavigateActionDefinition;
+
+/**
+ * Declarative validators attached to field props (see data-model.md §4).
+ */
+export interface SmzValidatorsConfig {
+  required?: boolean;
+  email?: boolean;
+  minLength?: number;
+  maxLength?: number;
+}

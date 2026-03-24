@@ -57,22 +57,22 @@
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Add `SmzRenderContext` interface and factory in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\render-context\smz-render-context.ts`
-- [ ] T013 [P] [US1] Add `SmzNodeRegistry` (type → render strategy) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\registry\node-registry.ts`
-- [ ] T014 [US1] Implement layout/content node templates for `smz.page`, `smz.centered-container`, `smz.stack`, `smz.card`, `smz.heading`, `smz.text` under `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\layout\`
-- [ ] T015 [US1] Implement `FormGroup` + `FormControl` factory from `smz.form` subtree with **required**, **email**, **minLength**, **maxLength** in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.ts`; for **`smz.field.checkbox`** (remember-me), apply optional **`defaultValue`** (`boolean`) from the field props per [data-model.md](./data-model.md) (**FR-006**)
-- [ ] T016 [US1] Bind `smz.field.email` / `password` / `checkbox` to SMZ form controls (via **@ngx-smz/core** `smz-form-group` / `SmzFormBuilder` patterns) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\fields\`
-- [ ] T017 [US1] Implement `smz.form` container + `smz.button` / `smz.link` node hosts (wire **clicks** to internal handlers that will emit **`action`** in **US2**) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\` — **no** PrimeNG in `public-api.ts` (**FR-004**)
-- [ ] T018 [US1] Implement `SmzJsonRendererComponent` with `spec` input, `specificationInvalid` output, `ngOnChanges`/`effect` re-validation, valid vs invalid templates in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts` + `.html` + `.scss`
-- [ ] T019 [US1] Export public API (component + types) with JSDoc in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\public-api.ts`
-- [ ] T020 [US1] Add reference login JSON fixture `f:\Repositories\Lib\ng-smz\projects\demos\src\assets\json-render\login-spec.json` (or colocated TS constant under `f:\Repositories\Lib\ng-smz\projects\demos\src\app\`) including **remember-me** `smz.field.checkbox` with a **declarative `defaultValue`** (e.g. `true` in one variant) to prove **FR-006**
-- [ ] T021 [US1] Add demos feature route + page component that binds `[spec]` and logs `specificationInvalid` in `f:\Repositories\Lib\ng-smz\projects\demos\src\app\` (routing module / standalone routes per existing demos style)
-- [ ] T022 [US1] Configure `projects/demos/tsconfig` to resolve `@ngx-smz/json-render` from `dist` and document build order in task notes (depends on `dist/ngx-smz-json-render` from `ng build`)
+- [X] T012 [P] [US1] Add `SmzRenderContext` interface and factory in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\render-context\smz-render-context.ts`
+- [X] T013 [P] [US1] Add `SmzNodeRegistry` (type → render strategy) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\registry\node-registry.ts`
+- [X] T014 [US1] Implement layout/content node templates for `smz.page`, `smz.centered-container`, `smz.stack`, `smz.card`, `smz.heading`, `smz.text` under `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\layout\`
+- [X] T015 [US1] Implement `FormGroup` + `FormControl` factory from `smz.form` subtree with **required**, **email**, **minLength**, **maxLength** in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\forms\form-factory.ts`; for **`smz.field.checkbox`** (remember-me), apply optional **`defaultValue`** (`boolean`) from the field props per [data-model.md](./data-model.md) (**FR-006**)
+- [X] T016 [US1] Bind `smz.field.email` / `password` / `checkbox` to SMZ form controls (via **@ngx-smz/core** `smz-form-group` / `SmzFormBuilder` patterns) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\fields\`
+- [X] T017 [US1] Implement `smz.form` container + `smz.button` / `smz.link` node hosts (wire **clicks** to internal handlers that will emit **`action`** in **US2**) in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\nodes\` — **no** PrimeNG in `public-api.ts` (**FR-004**)
+- [X] T018 [US1] Implement `SmzJsonRendererComponent` with `spec` input, `specificationInvalid` output, `ngOnChanges`/`effect` re-validation, valid vs invalid templates in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.ts` + `.html` + `.scss`
+- [X] T019 [US1] Export public API (component + types) with JSDoc in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\public-api.ts`
+- [X] T020 [US1] Add reference login JSON fixture `f:\Repositories\Lib\ng-smz\projects\demos\src\assets\json-render\login-spec.json` (or colocated TS constant under `f:\Repositories\Lib\ng-smz\projects\demos\src\app\`) including **remember-me** `smz.field.checkbox` with a **declarative `defaultValue`** (e.g. `true` in one variant) to prove **FR-006**
+- [X] T021 [US1] Add demos feature route + page component that binds `[spec]` and logs `specificationInvalid` in `f:\Repositories\Lib\ng-smz\projects\demos\src\app\` (routing module / standalone routes per existing demos style)
+- [X] T022 [US1] Configure `projects/demos/tsconfig` to resolve `@ngx-smz/json-render` from `dist` and document build order in task notes (depends on `dist/ngx-smz-json-render` from `ng build`); **note**: `projects/demos/tsconfig.app.json` extends `tsconfig.json` which already maps `@ngx-smz/json-render` → `dist/ngx-smz-json-render`; build order: `ng build ngx-smz-ui --configuration development` then `ng build ngx-smz-json-render --configuration development` before `ng build demos` / `npm run start:demos`.
 
 ### Tests for User Story 1
 
-- [ ] T023 [P] [US1] Vitest component test: valid spec renders container **and** bound fields in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.spec.ts`
-- [ ] T024 [US1] Playwright E2E: visible login structure + label swap in `f:\Repositories\Lib\ng-smz\e2e\json-render-login-layout.spec.ts` (target route under `f:\Repositories\Lib\ng-smz\projects\demos\`)
+- [X] T023 [P] [US1] Vitest component test: valid spec renders container **and** bound fields in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\json-renderer\smz-json-renderer.component.spec.ts`
+- [X] T024 [US1] Playwright E2E: visible login structure + label swap in `f:\Repositories\Lib\ng-smz\e2e\json-render-login-layout.spec.ts` (target route under `f:\Repositories\Lib\ng-smz\projects\demos\`)
 
 **Checkpoint**: US1 demo renders **interactive** login chrome; invalid spec path testable via host toggle.
 

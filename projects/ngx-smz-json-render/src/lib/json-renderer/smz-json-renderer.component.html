@@ -1,0 +1,22 @@
+@if (validationIssues().length === 0) {
+  @if (renderContext(); as context) {
+    <div class="smz-json-renderer" data-testid="smz-json-renderer-valid">
+      <smz-json-node-host [node]="spec().root" [context]="context"></smz-json-node-host>
+    </div>
+  }
+}
+@else {
+  <div
+    class="smz-json-renderer smz-json-renderer--invalid"
+    data-testid="smz-json-renderer-invalid"
+    role="alert"
+  >
+    <p class="font-medium">Specification invalid</p>
+
+    <ul class="mt-2 list-disc pl-5 text-sm">
+      @for (issue of validationIssues(); track issue.message) {
+        <li>{{ issue.message }}</li>
+      }
+    </ul>
+  </div>
+}
