@@ -15,16 +15,20 @@ Map normative protocol capabilities to **`@ngx-smz/ui-render`** support status a
 | Document `version` | Specs | Supported | Validated by `@ngx-smz/ui-spec`; renderer consumes normalized documents. |
 | Flat `root` + `elements` tree | Spec anatomy | Supported | Converted via `normalizeSmzJsonRenderSpecInput` (`@ngx-smz/json-render`) to SMZ nodes. |
 | Nested element tree | Workspace MVP / examples | Supported | Native all-`smz.*` trees render directly; protocol vocabulary (`Page`, `Card`, `Stack`, …) maps in `map-nested-specification-to-smz-tree.ts`. |
-| State model / `$state` | Data binding | Partial | Checkbox default from `$bindState` in nested protocol conversion only; full binding matrix → **US3b** / matrix rows. |
+| State model / `$state` | Data binding | Partial | Initial values for **`$bindState`** on nested **Input** / **Checkbox** via document `state`; live one-way sync from host → spec is a **host** responsibility. |
 | Repeat / lists | Data binding | Not supported | Explicit catalog failure when present in unsupported form (extend matrix when implemented). |
-| One-way bindings | Data binding | Partial | SMZ login-style literals; expression resolution beyond MVP → **US3b**. |
-| Two-way bindings | Data binding | Not supported | **US3b** (matrix). |
-| Computed / expressions | Expressions | Partial | Validated by ui-spec; renderer does not evaluate all expression forms in UI yet → **US3b** for parity. |
-| Visibility | Visibility | Not supported | **US3b** / future row (explicit failure if required by matrix). |
-| Watchers | Watchers | Not supported | **US3b** / future row. |
+| One-way bindings | Data binding | Partial | Literals and **`$state`**-backed defaults where mapped; full expression evaluation → future milestones. |
+| Two-way bindings | Data binding | Partial | **`$bindState`** on **Input** `value` and **Checkbox** `checked` → **`stateBindingChange`** host patches + reactive forms (**US3b**). |
+| Computed / expressions | Expressions | Partial | Validated by ui-spec; renderer does not evaluate all expression forms in UI yet → future parity. |
+| Visibility | Visibility | Not supported | Future row (explicit failure if required by matrix). |
+| Watchers | Watchers | Not supported | Future row. |
 | Validation (declarative) | Validation | Supported | SMZ form + declarative validators on fields (login reference). |
-| Actions (user + watch-driven) | Actions | Partial | Submit + navigate actions for `smz.button` / `smz.link` on reference screen; full matrix → **US3b**. |
+| Actions (user + watch-driven) | Actions | Partial | **Submit** + **navigate** for **`smz.button`** / **`smz.link`**; watch-driven actions not implemented. |
 | Streaming partial specs | Streaming | **Excluded** (**A-005**) | Not in mandatory contract |
+
+### Keyboard / focus (**FR-018**, **SC-007**)
+
+For supported **demos** routes that use the same SMZ field + button composition as **`json-render`**, primary flows are **keyboard-operable** in manual checks (Tab order reaches submit and link; Enter activates). Automated coverage: Playwright **`e2e/ui-spec-ui-render-keyboard.spec.ts`** (when **demos** is available in E2E). No WCAG conformance claim; best-effort only.
 
 ## Change log
 
@@ -32,3 +36,4 @@ Map normative protocol capabilities to **`@ngx-smz/ui-render`** support status a
 |------|--------|
 | 2026-03-25 | Initial skeleton for Phase 2 (**T008**) |
 | 2026-03-25 | Phase 5 (**T029**): filled support column for implemented catalog + renderer path; nested protocol mapping and flat dev conversion documented. |
+| 2026-03-25 | Phase 6 (**US3b**): two-way **`$bindState`** forwarding via **`stateBindingChange`**; host integration doc; keyboard E2E note. |

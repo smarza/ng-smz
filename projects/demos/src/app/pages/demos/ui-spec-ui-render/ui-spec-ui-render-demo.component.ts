@@ -58,6 +58,11 @@ export class UiSpecUiRenderDemoComponent {
     this.actionLog.set(nextItems);
   }
 
+  protected onStateBindingChange(event: unknown): void {
+    // eslint-disable-next-line no-console -- demo host observability (US3b)
+    console.log('stateBindingChange', event);
+  }
+
   private loadLoginFixtureFromAssets(): void {
     this.httpClient
       .get<unknown>('/assets/ui-spec/login-spec-playground.json')

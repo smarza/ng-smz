@@ -92,4 +92,28 @@ describe('createFormGroupFromFormSubtree', () => {
 
     expect(group.get('rememberMe')?.value).toBe(true);
   });
+
+  it('uses declarative defaultValue for email when building controls', () => {
+    const node: SmzNode = {
+      id: 'login-form',
+      type: 'smz.form',
+      props: { formId: 'login-form' },
+      children: [
+        {
+          id: 'email',
+          type: 'smz.field.email',
+          props: {
+            name: 'email',
+            label: 'Email',
+            defaultValue: 'initial@example.com',
+            validators: { required: true, email: true },
+          },
+        },
+      ],
+    };
+
+    const group = createFormGroupFromFormSubtree(node);
+
+    expect(group.get('email')?.value).toBe('initial@example.com');
+  });
 });

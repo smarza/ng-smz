@@ -207,7 +207,9 @@ function buildFormControlsRecord(formNode: SmzNode): Record<string, FormControl<
       }
 
       const validators = createAngularValidatorsFromDeclarative(readDeclarativeValidators(props));
-      controls[name] = new FormControl<string>('', { nonNullable: false, validators });
+      const defaultRaw = props['defaultValue'];
+      const initial = typeof defaultRaw === 'string' ? defaultRaw : '';
+      controls[name] = new FormControl<string>(initial, { nonNullable: false, validators });
       break;
     }
 

@@ -23,6 +23,13 @@ export { convertValidatedUiSpecificationToSmzJsonRenderSpec } from './lib/catalo
 
 export { isSupportedUiRenderKind } from './lib/catalog/supported-ui-render-kinds';
 
+export type {
+  UiRenderStateBindingDescriptor,
+  UiRenderStateBindingPatchEvent,
+} from './lib/integration/ui-render-state-binding.types';
+
+export { wireUiRenderStateBindingSubscriptions } from './lib/integration/wire-ui-render-state-binding-subscriptions';
+
 export { UiDeclarativeRendererComponent } from './lib/renderer/ui-declarative-renderer.component';
 
 /**

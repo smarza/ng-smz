@@ -9,7 +9,7 @@
   </header>
 
   <div class="ui-spec-ui-render-demo__columns">
-    <div class="ui-spec-ui-render-demo__column">
+    <div class="ui-spec-ui-render-demo__column" data-testid="ui-spec-ui-render-column-json">
       <h2 class="ui-spec-ui-render-demo__column-title">Static JSON (assets)</h2>
 
       @if (specificationFromJsonAsset(); as jsonSpecification) {
@@ -17,6 +17,7 @@
           [spec]="jsonSpecification"
           (hostOutcome)="onHostOutcomeFromJson($event)"
           (action)="onAction($event)"
+          (stateBindingChange)="onStateBindingChange($event)"
         ></ngx-smz-ui-declarative-renderer>
       }
       @else {
@@ -26,13 +27,14 @@
       <pre class="ui-spec-ui-render-demo__outcome" aria-label="Last host outcome JSON">{{ lastHostOutcomeJson() }}</pre>
     </div>
 
-    <div class="ui-spec-ui-render-demo__column">
+    <div class="ui-spec-ui-render-demo__column" data-testid="ui-spec-ui-render-column-builder">
       <h2 class="ui-spec-ui-render-demo__column-title">Fluent Build() output</h2>
 
       <ngx-smz-ui-declarative-renderer
         [spec]="specificationFromDocumentBuilder()"
         (hostOutcome)="onHostOutcomeFromBuilder($event)"
         (action)="onAction($event)"
+        (stateBindingChange)="onStateBindingChange($event)"
       ></ngx-smz-ui-declarative-renderer>
 
       <pre class="ui-spec-ui-render-demo__outcome" aria-label="Last host outcome JSON from Build">{{ lastHostOutcomeFromBuilderJson() }}</pre>
@@ -42,6 +44,10 @@
   <section class="ui-spec-ui-render-demo__actions" aria-label="Action log">
     <h2 class="ui-spec-ui-render-demo__column-title">Action log</h2>
 
-    <pre class="ui-spec-ui-render-demo__outcome">{{ actionLogJson() }}</pre>
+    <pre
+      class="ui-spec-ui-render-demo__outcome"
+      data-testid="ui-spec-ui-render-action-log"
+      aria-label="Action log JSON"
+    >{{ actionLogJson() }}</pre>
   </section>
 </section>

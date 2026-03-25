@@ -124,14 +124,14 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 3b
 
-- [ ] T031 [P] [US3b] Add Vitest integration tests under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\bindings-actions.spec.ts` for supported bindings/actions
-- [ ] T032 [P] [US3b] Add or extend Playwright spec under `F:\Repositories\Lib\ng-smz\e2e\` for keyboard primary flow on the **demos** route introduced in **T030** when available (**SC-007**), or document manual keyboard checklist in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md`
+- [X] T031 [P] [US3b] Add Vitest integration tests under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\bindings-actions.spec.ts` for supported bindings/actions
+- [X] T032 [P] [US3b] Add or extend Playwright spec under `F:\Repositories\Lib\ng-smz\e2e\` for keyboard primary flow on the **demos** route introduced in **T030** when available (**SC-007**), or document manual keyboard checklist in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md`
 
 ### Implementation for User Story 3b
 
-- [ ] T033 [US3b] Document host integration (state, dispatch, NGXS patterns) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\docs\host-integration.md` (**FR-015**)
-- [ ] T034 [US3b] Implement binding and action wiring for matrix-supported features in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` and related `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\`
-- [ ] T035 [US3b] Log any **core** gaps encountered in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\core-capability-gap-log.md` with decisions (**FR-016**, **SC-006**)
+- [X] T033 [US3b] Document host integration (state, dispatch, NGXS patterns) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\docs\host-integration.md` (**FR-015**)
+- [X] T034 [US3b] Implement binding and action wiring for matrix-supported features in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` and related `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\`
+- [X] T035 [US3b] Log any **core** gaps encountered in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\core-capability-gap-log.md` with decisions (**FR-016**, **SC-006**)
 
 ---
 

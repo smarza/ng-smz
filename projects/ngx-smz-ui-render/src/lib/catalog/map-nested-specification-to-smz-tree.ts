@@ -181,7 +181,7 @@ function mapStack(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   };
 }
 
-function mapInput(node: JsonRenderNestedElementNode): SmzNode {
+function mapInput(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   const props = node.props ?? {};
   const inputType = props['type'];
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
@@ -189,6 +189,19 @@ function mapInput(node: JsonRenderNestedElementNode): SmzNode {
   const placeholder = typeof props['placeholder'] === 'string' ? props['placeholder'] : undefined;
   const validators = checksToValidators(props['checks']);
   const smzType = inputType === 'password' ? 'smz.field.password' : 'smz.field.email';
+  const valueProp = props['value'];
+  let defaultValue: string | undefined;
+  let bindingStatePath: string | undefined;
+
+  if (typeof valueProp === 'string') {
+    defaultValue = valueProp;
+  }
+  else if (isPlainObject(valueProp) && typeof valueProp['$bindState'] === 'string') {
+    bindingStatePath = valueProp['$bindState'];
+    const initial = readStateAtPath(state, bindingStatePath);
+
+    defaultValue = typeof initial === 'string' ? initial : '';
+  }
 
   return {
     id: node.id,
@@ -198,6 +211,8 @@ function mapInput(node: JsonRenderNestedElementNode): SmzNode {
       label,
       ...(placeholder !== undefined ? { placeholder } : {}),
       ...(validators !== undefined ? { validators } : {}),
+      ...(defaultValue !== undefined ? { defaultValue } : {}),
+      ...(bindingStatePath !== undefined ? { bindingStatePath } : {}),
     },
   };
 }
@@ -217,6 +232,9 @@ function mapCheckbox(node: JsonRenderNestedElementNode, state: unknown): SmzNode
     }
   }
 
+  const bindingStatePath =
+    isPlainObject(checkedBind) && typeof checkedBind['$bindState'] === 'string' ? checkedBind['$bindState'] : undefined;
+
   return {
     id: node.id,
     type: 'smz.field.checkbox',
@@ -224,6 +242,7 @@ function mapCheckbox(node: JsonRenderNestedElementNode, state: unknown): SmzNode
       name,
       label,
       defaultValue,
+      ...(bindingStatePath !== undefined ? { bindingStatePath } : {}),
     },
   };
 }
@@ -286,7 +305,7 @@ export function mapNestedSpecificationNodeToSmzNode(node: JsonRenderNestedElemen
     return mapStack(node, state);
   }
   case 'Input': {
-    return mapInput(node);
+    return mapInput(node, state);
   }
   case 'Checkbox': {
     return mapCheckbox(node, state);

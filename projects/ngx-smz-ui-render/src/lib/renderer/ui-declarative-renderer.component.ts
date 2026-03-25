@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -23,6 +24,9 @@ import {
 } from '@ngx-smz/json-render';
 
 import { convertValidatedUiSpecificationToSmzJsonRenderSpec } from '../catalog/convert-validated-ui-specification-to-smz-spec';
+import { collectBindingDescriptorsFromSmzRoot } from '../integration/collect-binding-descriptors-from-smz-spec';
+import type { UiRenderStateBindingPatchEvent } from '../integration/ui-render-state-binding.types';
+import { wireUiRenderStateBindingSubscriptions } from '../integration/wire-ui-render-state-binding-subscriptions';
 import type { UiRenderHostOutcome } from '../host-channel/ui-render-host-outcome.types';
 import { resolveUiRenderSpecificationHostOutcome } from '../specification-input/resolve-ui-render-specification-host-outcome';
 import type { UiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
@@ -43,6 +47,8 @@ import { normalizeUiRenderSpecificationInput } from '../specification-input/ui-r
 export class UiDeclarativeRendererComponent {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
 
+  private readonly destroyRef = inject(DestroyRef);
+
   /**
    * Declarative screen document; may be replaced at runtime (**FR-014**).
    */
@@ -57,6 +63,11 @@ export class UiDeclarativeRendererComponent {
    * Emits structured submit or navigate actions from SMZ controls.
    */
   public readonly action = output<SmzRendererActionEvent>();
+
+  /**
+   * Emits patches for `{ "$bindState": "/path" }` fields so the host can update NGXS or other state (**US3b**).
+   */
+  public readonly stateBindingChange = output<UiRenderStateBindingPatchEvent>();
 
   protected readonly renderModel = computed(() => {
     const raw = this.spec();
@@ -116,6 +127,35 @@ export class UiDeclarativeRendererComponent {
   constructor() {
     effect(() => {
       this.hostOutcome.emit(this.renderModel().outcome);
+    });
+
+    let releaseBindingSubscriptions: (() => void) | undefined;
+
+    effect(() => {
+      releaseBindingSubscriptions?.();
+      releaseBindingSubscriptions = undefined;
+
+      const model = this.renderModel();
+
+      if (model.outcome.status !== 'specification_valid' || model.smzSpec === undefined) {
+        return;
+      }
+
+      const bindings = collectBindingDescriptorsFromSmzRoot(model.smzSpec.root);
+
+      if (bindings.length === 0) {
+        return;
+      }
+
+      const forms = collectFormModelsFromSpecRoot(model.smzSpec.root);
+
+      releaseBindingSubscriptions = wireUiRenderStateBindingSubscriptions(forms, bindings, (event) => {
+        this.stateBindingChange.emit(event);
+      });
+    });
+
+    this.destroyRef.onDestroy(() => {
+      releaseBindingSubscriptions?.();
     });
   }
 
