@@ -158,8 +158,8 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Implementation for User Story 5
 
-- [ ] T040 [US5] Finalize end-to-end workflow in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` with final package names, build order, and **demos** entry points
-- [ ] T041 [US5] Add consumer-focused README section in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\README.md` linking to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md`
+- [X] T040 [US5] Finalize end-to-end workflow in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` with final package names, build order, and **demos** entry points
+- [X] T041 [US5] Add consumer-focused README section in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\README.md` linking to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md`
 
 ---
 
