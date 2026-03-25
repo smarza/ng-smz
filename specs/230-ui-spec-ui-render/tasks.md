@@ -58,15 +58,15 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 1
 
-- [ ] T013 [P] [US1] Add Vitest suite `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-ui-specification.us1.spec.ts` using a playground-shaped JSON fixture
-- [ ] T014 [P] [US1] Add Vitest suite `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\ui-render-input.us1.spec.ts` asserting JSON vs `Build()` outputs are treated as one canonical input type
+- [X] T013 [P] [US1] Add Vitest suite `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-ui-specification.us1.spec.ts` using a playground-shaped JSON fixture
+- [X] T014 [P] [US1] Add Vitest suite `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\ui-render-input.us1.spec.ts` asserting JSON vs `Build()` outputs are treated as one canonical input type
 
 ### Implementation for User Story 1
 
-- [ ] T015 [US1] Add reference fixture JSON (e.g. playground login) under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\testing\fixtures\` (or shared test assets path documented in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\README.md`)
-- [ ] T016 [US1] Expose a single canonical **specification input** type/API in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\` consumed by the declarative renderer (**FR-011**)
-- [ ] T017 [US1] Route validation failures through host-observable structured outputs in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\` (no false success UI for invalid specs—**FR-010**)
-- [ ] T018 [US1] Update interchangeability notes in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\README.md` and cross-link `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\ui-spec-protocol.md`
+- [X] T015 [US1] Add reference fixture JSON (e.g. playground login) under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\testing\fixtures\` (or shared test assets path documented in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\README.md`)
+- [X] T016 [US1] Expose a single canonical **specification input** type/API in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\` consumed by the declarative renderer (**FR-011**)
+- [X] T017 [US1] Route validation failures through host-observable structured outputs in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\` (no false success UI for invalid specs—**FR-010**)
+- [X] T018 [US1] Update interchangeability notes in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\README.md` and cross-link `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\ui-spec-protocol.md`
 
 **Checkpoint**: US1 acceptance scenarios 1–2 satisfied for the chosen reference fixture; scenario 3 pending full builders (**US2**).
 

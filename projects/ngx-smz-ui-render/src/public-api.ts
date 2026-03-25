@@ -11,6 +11,12 @@ export type {
 
 export { uiRenderHostOutcomeFromValidationIssues } from './lib/host-channel/ui-render-host-outcome.types';
 
+export type { UiRenderSpecificationInput } from './lib/specification-input/ui-render-specification-input';
+
+export { normalizeUiRenderSpecificationInput } from './lib/specification-input/ui-render-specification-input';
+
+export { resolveUiRenderSpecificationHostOutcome } from './lib/specification-input/resolve-ui-render-specification-host-outcome';
+
 /**
  * Published package version (npm).
  */
