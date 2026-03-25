@@ -1,5 +1,17 @@
 # AGENTS.md
 
+## Cursor Agent skills (`@ngx-smz/ui-spec`)
+
+Canonical skill definitions live under **`projects/ngx-smz-ui-spec/docs/references/skills/*/SKILL.md`** (for example `spec-generation` and `builder-code`).
+
+Cursor loads project skills only from **`.cursor/skills/`**. To point that folder at the canonical docs without duplicating files in Git, run once per clone (or after pulling skill changes):
+
+```bash
+npm run cursor:skills
+```
+
+This creates directory links from `.cursor/skills/<skill-name>/` to the matching folder under `projects/ngx-smz-ui-spec/docs/references/skills/`. The `.cursor/skills/` tree is gitignored because links are machine-local.
+
 ## Cursor Cloud specific instructions
 
 ### Project overview

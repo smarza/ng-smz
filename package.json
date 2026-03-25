@@ -37,7 +37,8 @@
     "e2e": "playwright test",
     "e2e:ui": "playwright test --ui",
     "e2e:ci": "cross-env CI=true playwright test",
-    "lint:e2e": "npx eslint e2e/**/*.ts"
+    "lint:e2e": "npx eslint e2e/**/*.ts",
+    "cursor:skills": "node scripts/ensure-cursor-ui-spec-skills.mjs"
   },
   "private": true,
   "dependencies": {
