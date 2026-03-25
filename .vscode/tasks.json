@@ -11,7 +11,7 @@
     {
       "label": "Run Demos",
       "dependsOrder": "sequence",
-      "dependsOn": ["Build smz-ui", "Build smz-ui-layout", "Build smz-json-render", "Start: Demos"]
+      "dependsOn": ["Build smz-ui", "Build smz-ui-layout", "Build ui-spec", "Build smz-json-render", "Build ui-render", "Start: Demos"]
     },
     {
       "label": "Start: Demos",
@@ -34,6 +34,84 @@
       "label": "Build smz-json-render",
       "type": "npm",
       "script": "build-watch:json-render",
+      "group": "build",
+      "isBackground": true,
+      "options": {
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "source": "ts",
+        "pattern": {
+          "regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Compiling\\.\\.\\.$"
+          },
+          "endsPattern": {
+            "regexp": "Compilation complete.*"
+          }
+        }
+      },
+      "presentation": {
+        "group": "groupA",
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Build ui-spec",
+      "type": "npm",
+      "script": "build-watch:ui-spec",
+      "group": "build",
+      "isBackground": true,
+      "options": {
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "problemMatcher": {
+        "owner": "typescript",
+        "source": "ts",
+        "pattern": {
+          "regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "Compiling\\.\\.\\.$"
+          },
+          "endsPattern": {
+            "regexp": "Compilation complete.*"
+          }
+        }
+      },
+      "presentation": {
+        "group": "groupA",
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Build ui-render",
+      "type": "npm",
+      "script": "build-watch:ui-render",
       "group": "build",
       "isBackground": true,
       "options": {
