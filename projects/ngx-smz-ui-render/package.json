@@ -3,7 +3,8 @@
   "version": "0.0.1",
   "peerDependencies": {
     "@angular/core": "^21.1.3",
-    "@ngx-smz/core": ">=21.0.0"
+    "@ngx-smz/core": ">=21.0.0",
+    "@ngx-smz/ui-spec": ">=0.0.1"
   },
   "dependencies": {
     "tslib": "^2.3.0"

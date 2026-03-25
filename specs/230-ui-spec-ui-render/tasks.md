@@ -41,12 +41,12 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 **Checkpoint**: `ng build ngx-smz-ui-spec`, `ng build ngx-smz-ui-render` (after `ng build ngx-smz-ui`), and Vitest entrypoints succeed.
 
-- [ ] T007 Implement initial `public-api.ts` exports for `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\public-api.ts`
-- [ ] T008 Create versioned **protocol coverage matrix** skeleton at `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` (**FR-012**)
-- [ ] T009 [P] Create **core capability gap log** skeleton at `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\core-capability-gap-log.md` (**FR-016**)
-- [ ] T010 Implement first-pass specification validation entry point in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` aligned with `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\docs\json-render-documentation.md`
-- [ ] T011 Define structured validation/render outcome types for hosts in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\` matching `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\renderer-host-channel.md` (**FR-010**)
-- [ ] T012 Add Vitest configuration and `angular.json` test targets for `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\vitest.config.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\vitest.config.ts` (follow `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\vitest.config.ts` patterns)
+- [X] T007 Implement initial `public-api.ts` exports for `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\public-api.ts`
+- [X] T008 Create versioned **protocol coverage matrix** skeleton at `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` (**FR-012**)
+- [X] T009 [P] Create **core capability gap log** skeleton at `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\core-capability-gap-log.md` (**FR-016**)
+- [X] T010 Implement first-pass specification validation entry point in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` aligned with `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\docs\json-render-documentation.md`
+- [X] T011 Define structured validation/render outcome types for hosts in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\` matching `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\renderer-host-channel.md` (**FR-010**)
+- [X] T012 Add Vitest configuration and `angular.json` test targets for `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\vitest.config.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\vitest.config.ts` (follow `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\vitest.config.ts` patterns)
 
 ---
 
