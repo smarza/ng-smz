@@ -143,10 +143,10 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Implementation for User Story 4
 
-- [ ] T036 [P] [US4] Add Cursor **spec-generation** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\spec-generation\` (canonical copy; document in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` and `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md`)
-- [ ] T037 [P] [US4] Add Cursor **builder-code** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\builder-code\` (same canonical base as T036)
-- [ ] T038 [P] [US4] Add GitHub Copilot instruction/prompt files under `F:\Repositories\Lib\ng-smz\.github\` (e.g. instructions or copilot prompts) mirroring T036–T037 behavior
-- [ ] T039 [US4] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md` listing Cursor vs Copilot packaging and intentional differences only where required (**User Story 4** acceptance 4)
+- [X] T036 [P] [US4] Add Cursor **spec-generation** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\spec-generation\` (canonical copy; document in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` and `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md`)
+- [X] T037 [P] [US4] Add Cursor **builder-code** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\builder-code\` (same canonical base as T036)
+- [X] T038 [P] [US4] Add GitHub Copilot instruction/prompt files under `F:\Repositories\Lib\ng-smz\.github\` (e.g. instructions or copilot prompts) mirroring T036–T037 behavior
+- [X] T039 [US4] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md` listing Cursor vs Copilot packaging and intentional differences only where required (**User Story 4** acceptance 4)
 
 ---
 

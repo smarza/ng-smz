@@ -54,6 +54,11 @@ CI: when adding new path-mapped packages consumed by **demos**, update **`.githu
 
 Use repository-published **Cursor** and **GitHub Copilot** skill artifacts (**FR-007**): one skill for **spec generation**, one for **builder code**—same rules, platform-specific packaging only when required.
 
+| Platform | Spec generation | Builder code | Parity notes |
+|----------|-------------------|--------------|--------------|
+| **Cursor** (SKILL-style) | `projects/ngx-smz-ui-spec/docs/references/skills/spec-generation/SKILL.md` | `projects/ngx-smz-ui-spec/docs/references/skills/builder-code/SKILL.md` | Shared rules: `projects/ngx-smz-ui-spec/docs/references/skills/_shared/protocol-rules.md` |
+| **GitHub Copilot** | `.github/copilot-instructions.md` (section **Spec generation**); `.github/prompts/ui-spec-spec-generation.prompt.md` | `.github/copilot-instructions.md` (section **Builder code**); `.github/prompts/ui-spec-builder-code.prompt.md` | `specs/230-ui-spec-ui-render/skills-parity.md` |
+
 ---
 
 ## Where to look next
@@ -64,3 +69,4 @@ Use repository-published **Cursor** and **GitHub Copilot** skill artifacts (**FR
 | Entities & rules | `data-model.md` |
 | Design decisions | `research.md` |
 | Implementation tasks | `tasks.md` (from `/speckit.tasks`, not created by `/speckit.plan`) |
+| Cursor vs Copilot skills | `skills-parity.md` |
