@@ -1,22 +1,24 @@
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
 
-interface NestedElementNode {
-  readonly id: string;
-  readonly type: string;
-  readonly props?: Record<string, unknown>;
-  readonly children?: unknown[];
-}
+import {
+  collectFormIdsFromFlatElements,
+  collectFormIdsFromNestedNodes,
+  type ProtocolNestedElementNode,
+  validateOptionalDocumentState,
+  validateProtocolFieldsOnFlatElement,
+  validateProtocolFieldsOnNestedNode,
+} from './validate-json-render-protocol';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function collectNestedNodesDepthFirst(node: unknown, out: NestedElementNode[]): void {
+function collectNestedNodesDepthFirst(node: unknown, out: ProtocolNestedElementNode[]): void {
   if (!isPlainObject(node)) {
     throw new Error('Invalid node');
   }
 
-  out.push(node as unknown as NestedElementNode);
+  out.push(node as unknown as ProtocolNestedElementNode);
 
   const children = node['children'];
 
@@ -35,7 +37,7 @@ function collectNestedNodesDepthFirst(node: unknown, out: NestedElementNode[]): 
 
 function validateNestedSpecification(root: Record<string, unknown>): UiSpecificationValidationIssue[] {
   const issues: UiSpecificationValidationIssue[] = [];
-  const flat: NestedElementNode[] = [];
+  const flat: ProtocolNestedElementNode[] = [];
 
   try {
     collectNestedNodesDepthFirst(root, flat);
@@ -95,6 +97,20 @@ function validateNestedSpecification(root: Record<string, unknown>): UiSpecifica
         nodeId: node.id,
       });
     }
+  }
+
+  const formIds = collectFormIdsFromNestedNodes(flat);
+
+  for (const node of flat) {
+    if (typeof node.id !== 'string' || node.id === '') {
+      continue;
+    }
+
+    if (typeof node.type !== 'string' || node.type === '') {
+      continue;
+    }
+
+    validateProtocolFieldsOnNestedNode(node, formIds, issues);
   }
 
   return issues;
@@ -215,13 +231,24 @@ function validateFlatSpecification(spec: Record<string, unknown>): UiSpecificati
 
   visitElementId(rootId);
 
+  const formIds = collectFormIdsFromFlatElements(elementsMap);
+
+  for (const elementId of Object.keys(elementsMap)) {
+    const element = elementsMap[elementId];
+
+    if (!isPlainObject(element)) {
+      continue;
+    }
+
+    validateProtocolFieldsOnFlatElement(element, elementId, formIds, issues);
+  }
+
   return issues;
 }
 
 /**
- * First-pass structural validation for a UI specification value aligned with the normative json-render
- * documentation: supports **nested** root objects (children as nested nodes) and **flat** `root` id +
- * `elements` map shapes. Catalog-specific rules are layered in later phases.
+ * Structural and protocol validation for json-render-shaped UI specifications (**FR-013**): nested roots,
+ * flat `root` + `elements`, expressions in props, repeat/visible/watch, and submit/form references.
  */
 export function validateUiSpecification(spec: unknown): UiSpecificationValidationIssue[] {
   if (!isPlainObject(spec)) {
@@ -249,6 +276,10 @@ export function validateUiSpecification(spec: unknown): UiSpecificationValidatio
     });
 
     return issues;
+  }
+
+  if (spec['state'] !== undefined) {
+    validateOptionalDocumentState(spec['state'], issues);
   }
 
   const rootValue = spec['root'];

@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "root": {
+    "id": "a",
+    "type": "Text",
+    "props": {
+      "label": { "$state": 123 }
+    }
+  }
+}

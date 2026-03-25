@@ -14,3 +14,9 @@ Shared sample specifications for Vitest live under:
 `projects/ngx-smz-ui-spec/src/testing/fixtures/`
 
 The **login** nested-tree sample (`login-spec-playground.json`) matches the demos asset `projects/demos/src/assets/json-render/login-spec.json` and is used for User Story 1 interchange tests.
+
+Curated **negative** JSON lives under `projects/ngx-smz-ui-spec/src/testing/negative-fixtures/` for structured validation error coverage (**SC-003**).
+
+## Builders
+
+Fluent **`JsonRenderNestedElementBuilder`** and **`UiSpecificationDocumentBuilder`** produce nested documents with reactive **`Build()`** (`Signal`) outputs—interchangeable with conformant JSON at the renderer boundary. See `src/lib/builders/`.

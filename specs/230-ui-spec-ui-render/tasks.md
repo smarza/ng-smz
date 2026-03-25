@@ -80,15 +80,15 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 2
 
-- [ ] T019 [P] [US2] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` for builder vs JSON semantic equivalence on representative trees
+- [X] T019 [P] [US2] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` for builder vs JSON semantic equivalence on representative trees
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Implement protocol TypeScript models under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\types\` covering the normative document surface
-- [ ] T021 [US2] Extend validators under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` to cover full protocol constructs (state, expressions, repeat, bindings, visibility, watchers, validation, actions—per **FR-013**)
-- [ ] T022 [US2] Implement fluent builders with reactive `Build()` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\` (see `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\research.md`)
-- [ ] T023 [US2] Finalize `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` exports and run a manual audit that **no SMZ catalog names** leak on public symbols (**FR-004**)
-- [ ] T024 [P] [US2] Add curated negative JSON fixtures under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\testing\negative-fixtures\` and Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\negative-validation.spec.ts` asserting **structured** errors for malformed tree, unknown kinds, and invalid action targets (**SC-003**)
+- [X] T020 [P] [US2] Implement protocol TypeScript models under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\types\` covering the normative document surface
+- [X] T021 [US2] Extend validators under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` to cover full protocol constructs (state, expressions, repeat, bindings, visibility, watchers, validation, actions—per **FR-013**)
+- [X] T022 [US2] Implement fluent builders with reactive `Build()` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\` (see `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\research.md`)
+- [X] T023 [US2] Finalize `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` exports and run a manual audit that **no SMZ catalog names** leak on public symbols (**FR-004**)
+- [X] T024 [P] [US2] Add curated negative JSON fixtures under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\testing\negative-fixtures\` and Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\negative-validation.spec.ts` asserting **structured** errors for malformed tree, unknown kinds, and invalid action targets (**SC-003**)
 
 **Checkpoint**: **US1** scenario 3 achievable (JSON vs `Build()` indistinguishable at renderer boundary).
 
