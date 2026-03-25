@@ -1,0 +1,381 @@
+{
+  "version": "0.1.0",
+  "root": {
+    "id": "shopping-cart-checkout-page",
+    "type": "smz.page",
+    "props": {
+      "title": "Shopping cart"
+    },
+    "children": [
+      {
+        "id": "shopping-cart-checkout-layout",
+        "type": "smz.centered-container",
+        "children": [
+          {
+            "id": "shopping-cart-checkout-main-stack",
+            "type": "smz.stack",
+            "children": [
+              {
+                "id": "shopping-cart-checkout-intro-heading",
+                "type": "smz.heading",
+                "props": {
+                  "title": "Checkout",
+                  "subtitle": "Four steps: review your cart, confirm shipping, review payment, then place your order."
+                }
+              },
+              {
+                "id": "shopping-cart-checkout-step-indicator-row",
+                "type": "smz.row",
+                "props": {
+                  "gap": "sm",
+                  "align": "center"
+                },
+                "children": [
+                  {
+                    "id": "shopping-cart-checkout-step-tag-cart",
+                    "type": "smz.tag",
+                    "props": {
+                      "label": "1 · Cart",
+                      "tone": "info"
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-checkout-step-tag-shipping",
+                    "type": "smz.tag",
+                    "props": {
+                      "label": "2 · Shipping",
+                      "tone": "neutral"
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-checkout-step-tag-payment",
+                    "type": "smz.tag",
+                    "props": {
+                      "label": "3 · Payment",
+                      "tone": "neutral"
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-checkout-step-tag-confirm",
+                    "type": "smz.tag",
+                    "props": {
+                      "label": "4 · Confirm",
+                      "tone": "neutral"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shopping-cart-step-1-card",
+                "type": "smz.card",
+                "props": {
+                  "width": "lg"
+                },
+                "children": [
+                  {
+                    "id": "shopping-cart-step-1-heading",
+                    "type": "smz.heading",
+                    "props": {
+                      "title": "Step 1 — Your cart",
+                      "subtitle": "Review quantities before you continue."
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-1-item-a-row",
+                    "type": "smz.row",
+                    "props": {
+                      "gap": "md",
+                      "align": "stretch"
+                    },
+                    "children": [
+                      {
+                        "id": "shopping-cart-step-1-item-a-label",
+                        "type": "smz.text",
+                        "props": {
+                          "variant": "body",
+                          "text": "Canvas backpack — midnight blue · Qty 1",
+                          "flexGrow": true
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-1-item-a-price",
+                        "type": "smz.tag",
+                        "props": {
+                          "label": "$89.00",
+                          "tone": "neutral"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "shopping-cart-step-1-item-b-row",
+                    "type": "smz.row",
+                    "props": {
+                      "gap": "md",
+                      "align": "stretch"
+                    },
+                    "children": [
+                      {
+                        "id": "shopping-cart-step-1-item-b-label",
+                        "type": "smz.text",
+                        "props": {
+                          "variant": "body",
+                          "text": "Stainless water bottle — 750 ml · Qty 2",
+                          "flexGrow": true
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-1-item-b-price",
+                        "type": "smz.tag",
+                        "props": {
+                          "label": "$38.00",
+                          "tone": "neutral"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "shopping-cart-step-1-summary-row",
+                    "type": "smz.row",
+                    "props": {
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": [
+                      {
+                        "id": "shopping-cart-step-1-subtotal-tag",
+                        "type": "smz.tag",
+                        "props": {
+                          "label": "Subtotal $127.00",
+                          "tone": "info"
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-1-shipping-tag",
+                        "type": "smz.tag",
+                        "props": {
+                          "label": "Shipping estimate $8.50",
+                          "tone": "warning"
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-1-total-tag",
+                        "type": "smz.tag",
+                        "props": {
+                          "label": "Estimated total $135.50",
+                          "tone": "success"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "shopping-cart-step-1-actions-row",
+                    "type": "smz.row",
+                    "props": {
+                      "gap": "md",
+                      "align": "center"
+                    },
+                    "children": [
+                      {
+                        "id": "shopping-cart-step-1-back-to-shop-link",
+                        "type": "smz.link",
+                        "props": {
+                          "label": "Back to shop",
+                          "action": {
+                            "type": "navigate",
+                            "to": "/shop"
+                          }
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-1-continue-link",
+                        "type": "smz.link",
+                        "props": {
+                          "label": "Continue to shipping",
+                          "action": {
+                            "type": "navigate",
+                            "to": "/checkout/shipping"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "shopping-cart-step-2-card",
+                "type": "smz.card",
+                "props": {
+                  "width": "lg"
+                },
+                "children": [
+                  {
+                    "id": "shopping-cart-step-2-heading",
+                    "type": "smz.heading",
+                    "props": {
+                      "title": "Step 2 — Shipping",
+                      "subtitle": "We will send order updates to your contact email."
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-2-form",
+                    "type": "smz.form",
+                    "props": {
+                      "formId": "checkout-shipping-form"
+                    },
+                    "children": [
+                      {
+                        "id": "shopping-cart-step-2-contact-email",
+                        "type": "smz.field.email",
+                        "props": {
+                          "name": "contactEmail",
+                          "label": "Contact email",
+                          "placeholder": "you@example.com",
+                          "validators": {
+                            "required": true,
+                            "email": true
+                          }
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-2-gift-checkbox",
+                        "type": "smz.field.checkbox",
+                        "props": {
+                          "name": "orderIsGift",
+                          "label": "This order is a gift (hide prices on packing slip)",
+                          "defaultValue": false
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-2-save-shipping-button",
+                        "type": "smz.button",
+                        "props": {
+                          "label": "Save shipping details",
+                          "variant": "primary",
+                          "action": {
+                            "type": "submit",
+                            "formId": "checkout-shipping-form"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "shopping-cart-step-2-continue-payment-link",
+                    "type": "smz.link",
+                    "props": {
+                      "label": "Continue to payment",
+                      "action": {
+                        "type": "navigate",
+                        "to": "/checkout/payment"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shopping-cart-step-3-card",
+                "type": "smz.card",
+                "props": {
+                  "width": "lg"
+                },
+                "children": [
+                  {
+                    "id": "shopping-cart-step-3-heading",
+                    "type": "smz.heading",
+                    "props": {
+                      "title": "Step 3 — Payment",
+                      "subtitle": "Card entry is handled by your payment provider in the full app."
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-3-body",
+                    "type": "smz.text",
+                    "props": {
+                      "variant": "body",
+                      "text": "Saved card ending in 4242 · Visa · Expires 09 / 28"
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-3-muted",
+                    "type": "smz.text",
+                    "props": {
+                      "variant": "muted",
+                      "text": "The MVP catalog exposes only email, password, and checkbox fields in forms; a production checkout would mount card fields here or embed a wallet button."
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-3-continue-review-link",
+                    "type": "smz.link",
+                    "props": {
+                      "label": "Continue to review",
+                      "action": {
+                        "type": "navigate",
+                        "to": "/checkout/review"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "shopping-cart-step-4-card",
+                "type": "smz.card",
+                "props": {
+                  "width": "lg"
+                },
+                "children": [
+                  {
+                    "id": "shopping-cart-step-4-heading",
+                    "type": "smz.heading",
+                    "props": {
+                      "title": "Step 4 — Review and place order",
+                      "subtitle": "Confirm you agree to the store policies before submitting."
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-4-summary-text",
+                    "type": "smz.text",
+                    "props": {
+                      "variant": "emphasis",
+                      "text": "You are about to place one order for an estimated total of $135.50."
+                    }
+                  },
+                  {
+                    "id": "shopping-cart-step-4-form",
+                    "type": "smz.form",
+                    "props": {
+                      "formId": "checkout-place-order-form"
+                    },
+                    "children": [
+                      {
+                        "id": "shopping-cart-step-4-terms-checkbox",
+                        "type": "smz.field.checkbox",
+                        "props": {
+                          "name": "acceptedTerms",
+                          "label": "I agree to the terms of sale, shipping policy, and returns policy",
+                          "defaultValue": false
+                        }
+                      },
+                      {
+                        "id": "shopping-cart-step-4-place-order-button",
+                        "type": "smz.button",
+                        "props": {
+                          "label": "Place order",
+                          "variant": "primary",
+                          "action": {
+                            "type": "submit",
+                            "formId": "checkout-place-order-form"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
