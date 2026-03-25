@@ -28,8 +28,16 @@
   </div>
 }
 
+@case ('smz.row') {
+  <div [class]="rowClassList()" [attr.data-testid]="'smz-json-node-row-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
 @case ('smz.card') {
-  <div [class]="cardClass" [attr.data-testid]="'smz-json-node-card-' + node().id">
+  <div [class]="cardClassList()" [attr.data-testid]="'smz-json-node-card-' + node().id">
     @for (child of node().children ?? []; track child.id) {
       <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
     }
@@ -51,13 +59,27 @@
 }
 
 @case ('smz.text') {
-  <p [class]="textBodyClass" [attr.data-testid]="'smz-json-text-' + node().id">
+  <p [class]="textParagraphClass()" [attr.data-testid]="'smz-json-text-' + node().id">
     {{ textBody() }}
   </p>
 
   @for (child of node().children ?? []; track child.id) {
     <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
   }
+}
+
+@case ('smz.tag') {
+  <span
+    [class]="tagClassList()"
+    [attr.data-testid]="'smz-json-tag-' + node().id"
+    role="status"
+  >
+    @if (tagIcon(); as iconGlyph) {
+      <span class="select-none" aria-hidden="true">{{ iconGlyph }}</span>
+    }
+
+    <span class="min-w-0 break-words leading-snug">{{ tagLabel() }}</span>
+  </span>
 }
 
 @case ('smz.form') {

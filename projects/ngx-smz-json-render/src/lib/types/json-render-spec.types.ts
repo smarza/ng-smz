@@ -6,9 +6,11 @@ export type SmzNodeType =
   | 'smz.page'
   | 'smz.centered-container'
   | 'smz.stack'
+  | 'smz.row'
   | 'smz.card'
   | 'smz.heading'
   | 'smz.text'
+  | 'smz.tag'
   | 'smz.form'
   | 'smz.field.email'
   | 'smz.field.password'
@@ -20,9 +22,11 @@ export const SMZ_KNOWN_NODE_TYPES: readonly SmzNodeType[] = [
   'smz.page',
   'smz.centered-container',
   'smz.stack',
+  'smz.row',
   'smz.card',
   'smz.heading',
   'smz.text',
+  'smz.tag',
   'smz.form',
   'smz.field.email',
   'smz.field.password',

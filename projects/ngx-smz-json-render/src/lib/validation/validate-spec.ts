@@ -85,6 +85,111 @@ function validateRequiredProps(
     break;
   }
 
+  case 'smz.card': {
+    const width = props['width'];
+
+    if (width !== undefined && width !== 'md' && width !== 'lg') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type smz.card expects props.width to be "md" or "lg" when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    break;
+  }
+
+  case 'smz.text': {
+    const variant = props['variant'];
+
+    if (
+      variant !== undefined &&
+      variant !== 'body' &&
+      variant !== 'muted' &&
+      variant !== 'emphasis' &&
+      variant !== 'danger' &&
+      variant !== 'meta'
+    ) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type smz.text expects props.variant to be one of body, muted, emphasis, danger, or meta when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    break;
+  }
+
+  case 'smz.tag': {
+    const tagLabel = getStringProp(props, 'label');
+
+    if (tagLabel === undefined || tagLabel === '') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode('Node of type smz.tag requires a non-empty string props.label.', nodeId),
+        nodeId,
+      });
+    }
+
+    const tone = props['tone'];
+
+    if (
+      tone !== undefined &&
+      tone !== 'neutral' &&
+      tone !== 'info' &&
+      tone !== 'warning' &&
+      tone !== 'danger' &&
+      tone !== 'success'
+    ) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type smz.tag expects props.tone to be neutral, info, warning, danger, or success when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    break;
+  }
+
+  case 'smz.row': {
+    const gap = props['gap'];
+
+    if (gap !== undefined && gap !== 'sm' && gap !== 'md' && gap !== 'lg') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type smz.row expects props.gap to be "sm", "md", or "lg" when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const align = props['align'];
+
+    if (align !== undefined && align !== 'start' && align !== 'center' && align !== 'stretch') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type smz.row expects props.align to be "start", "center", or "stretch" when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    break;
+  }
+
   case 'smz.form': {
     const formId = getStringProp(props, 'formId');
 

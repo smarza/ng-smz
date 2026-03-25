@@ -7,11 +7,20 @@ import type { SmzNode } from '../types/json-render-spec.types';
 import { isDeclarativeFieldNodeType } from './fields/field-node-types';
 import {
   smzJsonCardHostClass,
+  smzJsonCardWideHostClass,
   smzJsonCenteredContainerHostClass,
   smzJsonHeadingHostClass,
   smzJsonPageHostClass,
+  smzJsonRowAlignClass,
+  smzJsonRowGapClass,
+  smzJsonRowHostClass,
   smzJsonStackHostClass,
-  smzJsonTextHostClass,
+  smzJsonTagToneClassList,
+  smzJsonTextBodyClass,
+  smzJsonTextDangerClass,
+  smzJsonTextEmphasisClass,
+  smzJsonTextMetaClass,
+  smzJsonTextMutedClass,
 } from './layout/layout-host-classes';
 
 @Component({
@@ -37,11 +46,72 @@ export class SmzJsonNodeHostComponent {
 
   protected readonly stackClass = smzJsonStackHostClass;
 
-  protected readonly cardClass = smzJsonCardHostClass;
-
   protected readonly headingClass = smzJsonHeadingHostClass;
 
-  protected readonly textBodyClass = smzJsonTextHostClass;
+  protected readonly cardClassList = computed((): string => {
+    const width = this.node().props?.['width'];
+
+    if (width === 'lg') {
+      return smzJsonCardWideHostClass;
+    }
+
+    return smzJsonCardHostClass;
+  });
+
+  protected readonly rowClassList = computed((): string => {
+    const gap = smzJsonRowGapClass(this.node().props?.['gap']);
+    const align = smzJsonRowAlignClass(this.node().props?.['align']);
+
+    return `${smzJsonRowHostClass} ${gap} ${align}`;
+  });
+
+  protected readonly tagLabel = computed((): string => {
+    const label = this.node().props?.['label'];
+
+    if (typeof label === 'string') {
+      return label;
+    }
+
+    return '';
+  });
+
+  protected readonly tagIcon = computed((): string | undefined => {
+    const icon = this.node().props?.['icon'];
+
+    if (typeof icon !== 'string' || icon === '') {
+      return undefined;
+    }
+
+    return icon;
+  });
+
+  protected readonly tagClassList = computed((): string => smzJsonTagToneClassList(this.node().props?.['tone']));
+
+  protected readonly textParagraphClass = computed((): string => {
+    const props = this.node().props ?? {};
+    const variant = props['variant'];
+    const flexGrow = props['flexGrow'] === true;
+    let base = smzJsonTextBodyClass;
+
+    if (variant === 'muted') {
+      base = smzJsonTextMutedClass;
+    }
+    else if (variant === 'emphasis') {
+      base = smzJsonTextEmphasisClass;
+    }
+    else if (variant === 'danger') {
+      base = smzJsonTextDangerClass;
+    }
+    else if (variant === 'meta') {
+      base = smzJsonTextMetaClass;
+    }
+
+    if (flexGrow) {
+      return `${base} min-w-0 flex-1`;
+    }
+
+    return base;
+  });
 
   protected readonly pageTitle = computed((): string | undefined => {
     const title = this.node().props?.['title'];
