@@ -46,3 +46,10 @@ export {
   createAngularValidatorsFromDeclarative,
   createFormGroupFromFormSubtree,
 } from './lib/forms/form-factory';
+
+export { SmzJsonNodeHostComponent } from './lib/nodes/smz-json-node-host.component';
+
+export { collectFormModelsFromSpecRoot } from './lib/spec/collect-form-models';
+export type { CollectedFormModels } from './lib/spec/collect-form-models';
+
+export { applySubmitAttemptValidationFeedback } from './lib/nodes/fields/submit-validation-feedback';

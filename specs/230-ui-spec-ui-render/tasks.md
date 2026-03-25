@@ -102,15 +102,15 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 3
 
-- [ ] T025 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\unsupported-kind.spec.ts` for explicit failure payloads
-- [ ] T026 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\spec-replace.spec.ts` for runtime specification replacement behavior
+- [X] T025 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\unsupported-kind.spec.ts` for explicit failure payloads
+- [X] T026 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\spec-replace.spec.ts` for runtime specification replacement behavior
 
 ### Implementation for User Story 3
 
-- [ ] T027 [US3] Implement SMZ **catalog mapping** (protocol kind → core component/props) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\`
-- [ ] T028 [US3] Implement the main declarative renderer in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` using validated `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` types
-- [ ] T029 [US3] Update `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` with support status for implemented capabilities (**SC-005**)
-- [ ] T030 [US3] Add a **demos** sample route under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\` (new feature folder as needed) that renders the same reference screen from **(1)** playground-style JSON and **(2)** equivalent `Build()` output through **`@ngx-smz/ui-render`**, enabling **FR-009** / **SC-001** side-by-side review
+- [X] T027 [US3] Implement SMZ **catalog mapping** (protocol kind → core component/props) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\`
+- [X] T028 [US3] Implement the main declarative renderer in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` using validated `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` types
+- [X] T029 [US3] Update `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` with support status for implemented capabilities (**SC-005**)
+- [X] T030 [US3] Add a **demos** sample route under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\` (new feature folder as needed) that renders the same reference screen from **(1)** playground-style JSON and **(2)** equivalent `Build()` output through **`@ngx-smz/ui-render`**, enabling **FR-009** / **SC-001** side-by-side review
 
 **Checkpoint**: **FR-009** demonstrable parity is implemented in **demos** via **T030** (playground JSON + builder path).
 

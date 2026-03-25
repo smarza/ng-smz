@@ -1,0 +1,217 @@
+import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+} from '@angular/core';
+import type { FormGroup } from '@angular/forms';
+import {
+  applySubmitAttemptValidationFeedback,
+  collectFormModelsFromSpecRoot,
+  createFormGroupFromFormSubtree,
+  createSmzRenderContext,
+  type CollectedFormModels,
+  type SmzJsonRenderSpec,
+  type SmzNode,
+  type SmzRendererActionEvent,
+  SmzJsonNodeHostComponent,
+} from '@ngx-smz/json-render';
+
+import { convertValidatedUiSpecificationToSmzJsonRenderSpec } from '../catalog/convert-validated-ui-specification-to-smz-spec';
+import type { UiRenderHostOutcome } from '../host-channel/ui-render-host-outcome.types';
+import { resolveUiRenderSpecificationHostOutcome } from '../specification-input/resolve-ui-render-specification-host-outcome';
+import type { UiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
+import { normalizeUiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
+
+/**
+ * Declarative renderer: validates with `@ngx-smz/ui-spec`, maps supported protocol kinds to SMZ (`@ngx-smz/core`),
+ * and surfaces outcomes on the host channel (**FR-005**, **FR-010**, **FR-014**).
+ */
+@Component({
+  selector: 'ngx-smz-ui-declarative-renderer',
+  standalone: true,
+  imports: [CommonModule, SmzJsonNodeHostComponent],
+  templateUrl: './ui-declarative-renderer.component.html',
+  styleUrl: './ui-declarative-renderer.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UiDeclarativeRendererComponent {
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+
+  /**
+   * Declarative screen document; may be replaced at runtime (**FR-014**).
+   */
+  public readonly spec = input.required<UiRenderSpecificationInput>();
+
+  /**
+   * Emits validation, catalog, and conversion outcomes for host observability (**FR-010**).
+   */
+  public readonly hostOutcome = output<UiRenderHostOutcome>();
+
+  /**
+   * Emits structured submit or navigate actions from SMZ controls.
+   */
+  public readonly action = output<SmzRendererActionEvent>();
+
+  protected readonly renderModel = computed(() => {
+    const raw = this.spec();
+    const outcome = resolveUiRenderSpecificationHostOutcome(raw);
+
+    if (outcome.status !== 'specification_valid') {
+      return { outcome, smzSpec: undefined as SmzJsonRenderSpec | undefined };
+    }
+
+    const normalized = normalizeUiRenderSpecificationInput(raw);
+    const smzSpec = convertValidatedUiSpecificationToSmzJsonRenderSpec(normalized);
+
+    return { outcome, smzSpec };
+  });
+
+  protected readonly invalidSpecificationIssues = computed(() => {
+    const outcome = this.renderModel().outcome;
+
+    if (outcome.status === 'specification_invalid') {
+      return outcome.issues;
+    }
+
+    return [];
+  });
+
+  protected readonly unsupportedCatalogIssues = computed(() => {
+    const outcome = this.renderModel().outcome;
+
+    if (outcome.status === 'render_unsupported') {
+      return outcome.issues;
+    }
+
+    return [];
+  });
+
+  protected readonly renderContext = computed(() => {
+    const model = this.renderModel();
+
+    if (model.outcome.status !== 'specification_valid' || model.smzSpec === undefined) {
+      return undefined;
+    }
+
+    const forms = collectFormModelsFromSpecRoot(model.smzSpec.root);
+
+    return createSmzRenderContext({
+      smzFormByFormId: forms.smzFormByFormId,
+      reactiveFormByFormId: forms.reactiveFormByFormId,
+      onButtonNodeActivate: (node) => {
+        this.emitSubmitActionForButton(node, forms);
+      },
+      onLinkNodeActivate: (node) => {
+        this.emitNavigateActionForLink(node);
+      },
+    });
+  });
+
+  constructor() {
+    effect(() => {
+      this.hostOutcome.emit(this.renderModel().outcome);
+    });
+  }
+
+  private emitSubmitActionForButton(node: SmzNode, forms: CollectedFormModels): void {
+    const action = node.props?.['action'];
+
+    if (!isPlainObject(action) || action['type'] !== 'submit') {
+      return;
+    }
+
+    const formId = typeof action['formId'] === 'string' ? action['formId'] : '';
+
+    if (formId === '') {
+      return;
+    }
+
+    queueMicrotask(() => {
+      let liveFormGroup = this.resolveLiveFormGroup(formId, forms);
+
+      if (liveFormGroup === undefined) {
+        const model = this.renderModel().smzSpec;
+
+        if (model !== undefined) {
+          const formNode = findFormNodeByFormId(model.root, formId);
+
+          if (formNode !== undefined) {
+            liveFormGroup = createFormGroupFromFormSubtree(formNode);
+          }
+        }
+      }
+
+      if (liveFormGroup === undefined) {
+        return;
+      }
+
+      applySubmitAttemptValidationFeedback(liveFormGroup);
+      this.changeDetectorRef.markForCheck();
+
+      this.action.emit({
+        type: 'submit',
+        formId,
+        value: liveFormGroup.getRawValue() as Record<string, unknown>,
+        valid: liveFormGroup.valid,
+        dirty: liveFormGroup.dirty,
+        touched: liveFormGroup.touched,
+      });
+    });
+  }
+
+  private emitNavigateActionForLink(node: SmzNode): void {
+    const action = node.props?.['action'];
+
+    if (!isPlainObject(action) || action['type'] !== 'navigate') {
+      return;
+    }
+
+    const to = action['to'];
+
+    if (typeof to !== 'string' || to === '') {
+      return;
+    }
+
+    this.action.emit({
+      type: 'navigate',
+      to,
+    });
+  }
+
+  private resolveLiveFormGroup(formId: string, forms: CollectedFormModels): FormGroup | undefined {
+    const smzForm = forms.smzFormByFormId.get(formId);
+    const fromSmzContext = smzForm?.context?.form;
+
+    if (fromSmzContext != null) {
+      return fromSmzContext as FormGroup;
+    }
+
+    return forms.reactiveFormByFormId.get(formId);
+  }
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function findFormNodeByFormId(root: SmzNode, formId: string): SmzNode | undefined {
+  if (root.type === 'smz.form' && root.props?.['formId'] === formId) {
+    return root;
+  }
+
+  for (const child of root.children ?? []) {
+    const found = findFormNodeByFormId(child, formId);
+
+    if (found !== undefined) {
+      return found;
+    }
+  }
+
+  return undefined;
+}

@@ -9,6 +9,9 @@
       "@ngx-smz/core": [
         "../ngx-smz-ui/src/public-api.ts"
       ],
+      "@ngx-smz/json-render": [
+        "../ngx-smz-json-render/src/public-api.ts"
+      ],
       "@ngx-smz/ui-spec": [
         "../ngx-smz-ui-spec/src/public-api.ts"
       ]

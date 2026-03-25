@@ -1,0 +1,47 @@
+<section class="ui-spec-ui-render-demo">
+  <header class="ui-spec-ui-render-demo__header">
+    <h1 class="ui-spec-ui-render-demo__title">UI spec + UI render</h1>
+
+    <p class="ui-spec-ui-render-demo__lede">
+      Playground-style JSON and equivalent <code>Build()</code> output render through
+      <code>&#64;ngx-smz/ui-render</code> for parity review (FR-009).
+    </p>
+  </header>
+
+  <div class="ui-spec-ui-render-demo__columns">
+    <div class="ui-spec-ui-render-demo__column">
+      <h2 class="ui-spec-ui-render-demo__column-title">Static JSON (assets)</h2>
+
+      @if (specificationFromJsonAsset(); as jsonSpecification) {
+        <ngx-smz-ui-declarative-renderer
+          [spec]="jsonSpecification"
+          (hostOutcome)="onHostOutcomeFromJson($event)"
+          (action)="onAction($event)"
+        ></ngx-smz-ui-declarative-renderer>
+      }
+      @else {
+        <p>Loading specification…</p>
+      }
+
+      <pre class="ui-spec-ui-render-demo__outcome" aria-label="Last host outcome JSON">{{ lastHostOutcomeJson() }}</pre>
+    </div>
+
+    <div class="ui-spec-ui-render-demo__column">
+      <h2 class="ui-spec-ui-render-demo__column-title">Fluent Build() output</h2>
+
+      <ngx-smz-ui-declarative-renderer
+        [spec]="specificationFromDocumentBuilder()"
+        (hostOutcome)="onHostOutcomeFromBuilder($event)"
+        (action)="onAction($event)"
+      ></ngx-smz-ui-declarative-renderer>
+
+      <pre class="ui-spec-ui-render-demo__outcome" aria-label="Last host outcome JSON from Build">{{ lastHostOutcomeFromBuilderJson() }}</pre>
+    </div>
+  </div>
+
+  <section class="ui-spec-ui-render-demo__actions" aria-label="Action log">
+    <h2 class="ui-spec-ui-render-demo__column-title">Action log</h2>
+
+    <pre class="ui-spec-ui-render-demo__outcome">{{ actionLogJson() }}</pre>
+  </section>
+</section>

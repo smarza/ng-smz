@@ -17,6 +17,14 @@ export { normalizeUiRenderSpecificationInput } from './lib/specification-input/u
 
 export { resolveUiRenderSpecificationHostOutcome } from './lib/specification-input/resolve-ui-render-specification-host-outcome';
 
+export { collectUnsupportedCatalogKindIssues } from './lib/catalog/collect-unsupported-kind-issues';
+
+export { convertValidatedUiSpecificationToSmzJsonRenderSpec } from './lib/catalog/convert-validated-ui-specification-to-smz-spec';
+
+export { isSupportedUiRenderKind } from './lib/catalog/supported-ui-render-kinds';
+
+export { UiDeclarativeRendererComponent } from './lib/renderer/ui-declarative-renderer.component';
+
 /**
  * Published package version (npm).
  */
