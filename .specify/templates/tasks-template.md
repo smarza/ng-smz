@@ -8,7 +8,9 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: For work on **@ngx-smz/core**, **@ngx-smz/layout**, or workspace TypeScript quality, include **Vitest** unit tasks and **Playwright** E2E tasks when user journeys or regressions require them (see constitution). For features explicitly scoped with no code changes, test tasks may be omitted.
+**Tests**: For work on **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/json-render**, or workspace TypeScript quality, include **Vitest** unit tasks and **Playwright** E2E tasks when user journeys or regressions require them (see constitution). For features explicitly scoped with no code changes, test tasks may be omitted.
+
+**CI**: If a feature adds or changes path-mapped library consumption by **demos**, include tasks to update **`.github/workflows/e2e-demos.yml`** (pre-build + `paths:`) per constitution Principle XI.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 

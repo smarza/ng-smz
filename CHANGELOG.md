@@ -8,6 +8,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 [Unreleased]
 
 ### Adicionado
+- Biblioteca **`@ngx-smz/json-render`**: renderização declarativa do cenário de login de referência a partir de especificação JSON (nós SMZ), formulários reativos com validadores MVP, canal `specificationInvalid` para specs inválidas, e emissão de ações `submit` / `navigate` para o host; integração de demonstração no app **demos** (rota json-render). Testes unitários com Vitest e E2E com Playwright conforme a feature `001-json-render-mvp`.
 - Suíte E2E com Playwright para o app **demos** (`e2e/`), scripts `e2e` / `e2e:ci`, e workflow de CI em `.github/workflows/e2e-demos.yml` (Chromium, cenários offline-safe).
 
 [21.1.1] - 2026-03-20

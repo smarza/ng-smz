@@ -20,6 +20,7 @@
     "paths": {
       "@ngx-smz/core": ["./dist/ngx-smz-ui"],
       "@ngx-smz/layout": ["./dist/ngx-smz-ui-layout"],
+      "@ngx-smz/json-render": ["./dist/ngx-smz-json-render"],
       "@components/*": ["./projects/cronos/src/app/ui/components/*"],
       "@environments/*": ["./projects/cronos/src/environments/*"],
       "@features/*": ["./projects/cronos/src/app/ui/features/*"],

@@ -12,6 +12,7 @@ on:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
+      - 'projects/ngx-smz-json-render/**'
       - 'e2e/**'
       - 'playwright.config.ts'
       - 'package.json'
@@ -22,6 +23,7 @@ on:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
+      - 'projects/ngx-smz-json-render/**'
       - 'e2e/**'
       - 'playwright.config.ts'
       - 'package.json'
@@ -49,11 +51,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Demos resolve @ngx-smz/* via tsconfig paths to dist/ (see root tsconfig.json); fresh CI has no dist until libraries are built.
+      # Demos resolve @ngx-smz/* via tsconfig paths to dist/ (root tsconfig.json). Fresh CI has no dist until libraries are built.
+      # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
       - name: Build workspace libraries for demos path mappings
         run: |
           pnpm exec ng build ngx-smz-ui --configuration development
           pnpm exec ng build ngx-smz-ui-layout --configuration development
+          pnpm exec ng build ngx-smz-json-render --configuration development
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium

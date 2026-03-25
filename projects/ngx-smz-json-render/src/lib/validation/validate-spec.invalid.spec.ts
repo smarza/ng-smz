@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+
+import { validateSpec } from './validate-spec';
+
+/**
+ * Table-driven coverage for SC-003 invalid categories (distinct codes, diagnosable messages).
+ */
+describe('validateSpec invalid categories (SC-003)', () => {
+  const cases = [
+    {
+      category: 'duplicate node id',
+      spec: {
+        version: '0.1.0',
+        root: {
+          id: 'dup',
+          type: 'smz.page',
+          children: [{ id: 'dup', type: 'smz.text' }],
+        },
+      },
+      expectedCode: 'DUPLICATE_NODE_ID',
+      expectedNodeId: 'dup',
+    },
+    {
+      category: 'unknown node type',
+      spec: {
+        version: '0.1.0',
+        root: { id: 'x', type: 'smz.not-in-catalog' },
+      },
+      expectedCode: 'UNKNOWN_NODE_TYPE',
+      expectedNodeId: 'x',
+    },
+    {
+      category: 'missing required property',
+      spec: {
+        version: '0.1.0',
+        root: {
+          id: 'h',
+          type: 'smz.heading',
+          props: {},
+        },
+      },
+      expectedCode: 'MISSING_REQUIRED_PROP',
+      expectedNodeId: 'h',
+    },
+    {
+      category: 'submit references unknown form (bad formId / FORM_NOT_FOUND)',
+      spec: {
+        version: '0.1.0',
+        root: {
+          id: 'b',
+          type: 'smz.button',
+          props: {
+            label: 'Go',
+            action: { type: 'submit', formId: 'no-such-form' },
+          },
+        },
+      },
+      expectedCode: 'FORM_NOT_FOUND',
+      expectedNodeId: 'b',
+    },
+    {
+      category: 'invalid navigate target',
+      spec: {
+        version: '0.1.0',
+        root: {
+          id: 'l',
+          type: 'smz.link',
+          props: {
+            label: 'External',
+            action: { type: 'navigate', to: 'https://evil.com' },
+          },
+        },
+      },
+      expectedCode: 'INVALID_NAVIGATE_TARGET',
+      expectedNodeId: 'l',
+    },
+  ] as const;
+
+  it.each(cases)(
+    'emits $expectedCode for $category',
+    ({ spec, expectedCode, expectedNodeId }) => {
+      const issues = validateSpec(spec);
+
+      expect(issues.length).toBeGreaterThan(0);
+      expect(issues.some((issue) => issue.code === expectedCode)).toBe(true);
+      expect(issues.some((issue) => issue.nodeId === expectedNodeId)).toBe(true);
+      expect(issues.every((issue) => typeof issue.message === 'string' && issue.message.length > 0)).toBe(
+        true,
+      );
+    },
+  );
+});

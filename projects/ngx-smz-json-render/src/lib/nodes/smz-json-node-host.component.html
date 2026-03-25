@@ -1,0 +1,111 @@
+@switch (node().type) {
+
+@case ('smz.page') {
+  <div [class]="pageClass" [attr.data-testid]="'smz-json-node-page-' + node().id">
+    @if (pageTitle(); as title) {
+      <h1 class="sr-only">{{ title }}</h1>
+    }
+
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('smz.centered-container') {
+  <div [class]="centeredClass" [attr.data-testid]="'smz-json-node-centered-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('smz.stack') {
+  <div [class]="stackClass" [attr.data-testid]="'smz-json-node-stack-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('smz.card') {
+  <div [class]="cardClass" [attr.data-testid]="'smz-json-node-card-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('smz.heading') {
+  <header [class]="headingClass" [attr.data-testid]="'smz-json-heading-' + node().id">
+    <h2 class="text-xl font-semibold text-slate-900">{{ headingTitle() }}</h2>
+
+    @if (headingSubtitle(); as sub) {
+      <p class="mt-1 text-sm text-slate-600">{{ sub }}</p>
+    }
+  </header>
+
+  @for (child of node().children ?? []; track child.id) {
+    <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+  }
+}
+
+@case ('smz.text') {
+  <p [class]="textBodyClass" [attr.data-testid]="'smz-json-text-' + node().id">
+    {{ textBody() }}
+  </p>
+
+  @for (child of node().children ?? []; track child.id) {
+    <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+  }
+}
+
+@case ('smz.form') {
+  @if (smzFormConfig(); as formConfig) {
+    <div class="smz-json-form-host flex flex-col gap-4" [attr.data-testid]="'smz-json-form-' + formIdValue()">
+      <smz-form-group [config]="formConfig"></smz-form-group>
+
+      <div class="flex flex-col gap-3">
+        @for (child of node().children ?? []; track child.id) {
+          @if (child.type === 'smz.button' || child.type === 'smz.link') {
+            <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+          }
+        }
+      </div>
+    </div>
+  }
+}
+
+@case ('smz.button') {
+  <button
+    type="button"
+    [class]="buttonClassList()"
+    [attr.data-testid]="'smz-json-button-' + node().id"
+    (click)="onButtonClick()"
+  >
+    {{ buttonLabel() }}
+  </button>
+}
+
+@case ('smz.link') {
+  <button
+    type="button"
+    class="smz-json-link"
+    [attr.data-testid]="'smz-json-link-' + node().id"
+    (click)="onLinkClick()"
+  >
+    {{ linkLabel() }}
+  </button>
+}
+
+@default {
+  @if (isFieldNodeType()) {
+  }
+  @else {
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  }
+}
+
+}
