@@ -26,12 +26,12 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 **Purpose**: Create Angular library projects and workspace wiring for **`@ngx-smz/ui-spec`** and **`@ngx-smz/ui-render`**.
 
-- [ ] T001 Create `projects/ngx-smz-ui-spec/` and `projects/ngx-smz-ui-render/` library layouts (`ng-package.json`, `tsconfig.lib.json`, `tsconfig.lib.prod.json`, `tsconfig.spec.json`, `src/public-api.ts`) per `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\plan.md`
-- [ ] T002 Register `ngx-smz-ui-spec` and `ngx-smz-ui-render` projects in `F:\Repositories\Lib\ng-smz\angular.json` (build, test, lint targets mirroring `ngx-smz-json-render`)
-- [ ] T003 [P] Add `@ngx-smz/ui-spec` and `@ngx-smz/ui-render` entries to `paths` in `F:\Repositories\Lib\ng-smz\tsconfig.json` pointing to `./dist/ngx-smz-ui-spec` and `./dist/ngx-smz-ui-render`
-- [ ] T004 [P] Set `name`, `version`, and `peerDependencies` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\package.json` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\package.json` (ui-render peers: `@ngx-smz/core`, `@angular/core`; ui-spec: no `@ngx-smz/*` per **FR-004**)
-- [ ] T005 Add `build`, `test`, and `lint` npm scripts for the new libraries in `F:\Repositories\Lib\ng-smz\package.json` (mirror `ngx-smz-json-render` script patterns)
-- [ ] T006 [P] Add ESLint invocation scripts for `projects/ngx-smz-ui-spec/src/**/*.ts` and `projects/ngx-smz-ui-render/src/**/*.ts` in `F:\Repositories\Lib\ng-smz\package.json`
+- [X] T001 Create `projects/ngx-smz-ui-spec/` and `projects/ngx-smz-ui-render/` library layouts (`ng-package.json`, `tsconfig.lib.json`, `tsconfig.lib.prod.json`, `tsconfig.spec.json`, `src/public-api.ts`) per `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\plan.md`
+- [X] T002 Register `ngx-smz-ui-spec` and `ngx-smz-ui-render` projects in `F:\Repositories\Lib\ng-smz\angular.json` (build, test, lint targets mirroring `ngx-smz-json-render`)
+- [X] T003 [P] Add `@ngx-smz/ui-spec` and `@ngx-smz/ui-render` entries to `paths` in `F:\Repositories\Lib\ng-smz\tsconfig.json` pointing to `./dist/ngx-smz-ui-spec` and `./dist/ngx-smz-ui-render`
+- [X] T004 [P] Set `name`, `version`, and `peerDependencies` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\package.json` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\package.json` (ui-render peers: `@ngx-smz/core`, `@angular/core`; ui-spec: no `@ngx-smz/*` per **FR-004**)
+- [X] T005 Add `build`, `test`, and `lint` npm scripts for the new libraries in `F:\Repositories\Lib\ng-smz\package.json` (mirror `ngx-smz-json-render` script patterns)
+- [X] T006 [P] Add ESLint invocation scripts for `projects/ngx-smz-ui-spec/src/**/*.ts` and `projects/ngx-smz-ui-render/src/**/*.ts` in `F:\Repositories\Lib\ng-smz\package.json`
 
 ---
 

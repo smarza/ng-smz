@@ -116,6 +116,100 @@
         }
       }
     },
+    "ngx-smz-ui-spec": {
+      "projectType": "library",
+      "root": "projects/ngx-smz-ui-spec",
+      "sourceRoot": "projects/ngx-smz-ui-spec/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-smz-ui-spec/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-smz-ui-spec/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-smz-ui-spec/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-smz-ui-spec/tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "ngx-smz-ui-spec:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-spec/vitest.config.ts"
+          },
+          "configurations": {
+            "ci": {
+              "watch": false,
+              "coverage": true,
+              "coverageInclude": ["src/lib/**/*.ts"],
+              "coverageExclude": ["**/*.spec.ts"],
+              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageThresholds": {
+                "statements": 0,
+                "branches": 0,
+                "functions": 0,
+                "lines": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "ngx-smz-ui-render": {
+      "projectType": "library",
+      "root": "projects/ngx-smz-ui-render",
+      "sourceRoot": "projects/ngx-smz-ui-render/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-smz-ui-render/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-smz-ui-render/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-smz-ui-render/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-smz-ui-render/tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "ngx-smz-ui-render:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-render/vitest.config.ts"
+          },
+          "configurations": {
+            "ci": {
+              "watch": false,
+              "coverage": true,
+              "coverageInclude": ["src/lib/**/*.ts"],
+              "coverageExclude": ["**/*.spec.ts"],
+              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageThresholds": {
+                "statements": 0,
+                "branches": 0,
+                "functions": 0,
+                "lines": 0
+              }
+            }
+          }
+        }
+      }
+    },
     "playground": {
       "projectType": "application",
       "schematics": {
