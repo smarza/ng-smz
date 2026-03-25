@@ -36,9 +36,9 @@
 - **Measurable SC**: Pass. Includes percentages, time bounds, completeness checks, and **matrix completeness** (**SC-005**).
 - **Technology-agnostic SC**: Pass. Success criteria describe outcomes; **SC-002** names **Cursor** and **GitHub Copilot** only as **delivery channels** for the same workflow (acceptable product scope, not implementation stack).
 - **Acceptance scenarios**: Pass. Each user story has Given/When/Then acceptance scenarios (**User Story 3b** covers interactivity and NGXS alignment).
-- **Edge cases**: Pass. Protocol drift (**ui-spec** first), **renderer lags spec** (matrix + explicit failure), invalid specs, mixed sources, **dual skill formats (Cursor vs GitHub Copilot)** covered.
-- **Bounded scope**: Pass. **Incremental `ui-render`** with **full `ui-spec`** (**A-003**), supported catalog, explicit failures for unsupported constructs (**FR-014**).
-- **Dependencies/assumptions**: Pass. **Assumptions** section (including **A-004**, **A-005**, **A-006** core change discipline) and **Key Entities** (including **Platform skill bundle**, **Protocol coverage matrix**, **Core capability gap log**); engineering alignment references constitution and **core** scope note.
+- **Edge cases**: Pass. Protocol drift (**ui-spec** first), **renderer lags spec** (matrix + explicit failure), invalid specs, mixed sources, **dual skill formats (Cursor vs GitHub Copilot)**, **localization** (literals now, **i18n** roadmap) covered.
+- **Bounded scope**: Pass. **Incremental `ui-render`** with **full `ui-spec`** (**A-003**), supported catalog, explicit failures for unsupported constructs (**FR-014**), **FR-017–FR-019** trust/a11y/i18n scope.
+- **Dependencies/assumptions**: Pass. **Assumptions** section (including **A-004**–**A-009**, **i18n** and **observability** roadmaps) and **Key Entities** (including **Platform skill bundle**, **Protocol coverage matrix**, **Core capability gap log**); engineering alignment references constitution and **core** scope note.
 
 ## Feature Readiness
 
@@ -49,9 +49,9 @@
 
 **Validation notes (2026-03-25)**:
 
-- **FR ↔ acceptance**: Pass. Primary flows (protocol parity, **full** builders, rendering—including **FR-011** interchangeable JSON vs. `Build()` input, **FR-012–FR-016** matrix/interactivity/NGXS/**core gap log**, skills, consumer workflow) map to User Stories 1–5, **3b**, and FR-001–FR-016.
+- **FR ↔ acceptance**: Pass. Primary flows (protocol parity, **full** builders, rendering—including **FR-011** interchangeable JSON vs. `Build()` input, **FR-012–FR-021** matrix/interactivity/NGXS/**core gap log**/trust/a11y/i18n/performance/observability scope, skills, consumer workflow) map to User Stories 1–5, **3b**, and FR-001–FR-021.
 - **Primary flows**: Pass. P1 stories cover protocol interchangeability, **100% ui-spec**, ui-render mapping, **production interactivity**.
-- **SC alignment**: Pass. SC-001 supports FR-009; SC-003 supports FR-010; SC-002 supports FR-008; SC-004 supports end-user usability; **SC-005 supports FR-012**; **SC-006 supports FR-016**.
+- **SC alignment**: Pass. SC-001 supports FR-009; SC-003 supports FR-010; SC-002 supports FR-008; SC-004 supports end-user usability; **SC-005 supports FR-012**; **SC-006 supports FR-016**; **SC-007 supports FR-018**; **SC-008 supports FR-020**.
 - **Specification purity**: Pass. No algorithms, storage, or class-level design in the spec body.
 
 ## Notes
