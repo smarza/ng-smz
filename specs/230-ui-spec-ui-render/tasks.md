@@ -167,13 +167,13 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 **Purpose**: Migration, CI, changelog, roadmap notes, quality gates.
 
-- [ ] T042 [P] Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` (and related imports) to delegate to or align with `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` per **A-002** (preserve public API or document breaking changes)
-- [ ] T043 Update `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` pre-build steps and `paths:` when `F:\Repositories\Lib\ng-smz\projects\demos\` imports `@ngx-smz/ui-spec` or `@ngx-smz/ui-render`
-- [ ] T044 [P] Update `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for user-visible **ui-spec** / **ui-render** (and **json-render** migration if applicable); **link** to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` when renderer support changes (**SC-005**)
-- [ ] T045 [P] Add roadmap tracking lines for **i18n** (**A-008**) and **observability hooks** (**A-009**) in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` or `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\roadmap-notes.md`
-- [ ] T046 [P] Add concise **JSDoc** (or repo-standard doc comments) on every **public** export from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\public-api.ts` and other publicly exported symbols per `.specify/memory/constitution.md` Principle IV
-- [ ] T047 [P] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\performance-and-review.md` documenting the qualitative **FR-020** bar, optional numeric budgets for CI/benchmarks (not spec caps), and an **SC-008** stakeholder responsiveness review checklist for matrix-supported demos
-- [ ] T048 Run ESLint on new library paths with zero warnings; fix issues in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\` per constitution Principle II (**complete after T046 JSDoc pass where applicable**)
+- [X] T042 [P] Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` (and related imports) to delegate to or align with `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` per **A-002** (preserve public API or document breaking changes)
+- [X] T043 Update `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` pre-build steps and `paths:` when `F:\Repositories\Lib\ng-smz\projects\demos\` imports `@ngx-smz/ui-spec` or `@ngx-smz/ui-render`
+- [X] T044 [P] Update `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for user-visible **ui-spec** / **ui-render** (and **json-render** migration if applicable); **link** to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` when renderer support changes (**SC-005**)
+- [X] T045 [P] Add roadmap tracking lines for **i18n** (**A-008**) and **observability hooks** (**A-009**) in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` or `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\roadmap-notes.md`
+- [X] T046 [P] Add concise **JSDoc** (or repo-standard doc comments) on every **public** export from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\public-api.ts` and other publicly exported symbols per `.specify/memory/constitution.md` Principle IV
+- [X] T047 [P] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\performance-and-review.md` documenting the qualitative **FR-020** bar, optional numeric budgets for CI/benchmarks (not spec caps), and an **SC-008** stakeholder responsiveness review checklist for matrix-supported demos
+- [X] T048 Run ESLint on new library paths with zero warnings; fix issues in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\` per constitution Principle II (**complete after T046 JSDoc pass where applicable**)
 
 ---
 

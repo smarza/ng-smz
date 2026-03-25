@@ -1,3 +1,5 @@
+import { validateUiSpecification } from '@ngx-smz/ui-spec';
+
 import type { SmzNode } from '../types/json-render-spec.types';
 import { isSmzNodeType } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
@@ -59,24 +61,6 @@ function collectNodesDepthFirst(node: unknown, out: SmzNode[]): void {
   for (const child of children) {
     collectNodesDepthFirst(child, out);
   }
-}
-
-function collectFormIds(nodes: SmzNode[]): Set<string> {
-  const formIds = new Set<string>();
-
-  for (const node of nodes) {
-    if (node.type !== 'smz.form') {
-      continue;
-    }
-
-    const formId = getStringProp(node.props, 'formId');
-
-    if (formId !== undefined && formId !== '') {
-      formIds.add(formId);
-    }
-  }
-
-  return formIds;
 }
 
 function validateRequiredProps(
@@ -241,40 +225,6 @@ function validateRequiredProps(
   }
 }
 
-function validateActionsAgainstForms(
-  node: SmzNode,
-  formIds: Set<string>,
-  issues: SmzSpecificationValidationIssue[],
-): void {
-  if (node.type !== 'smz.button') {
-    return;
-  }
-
-  const props = node.props ?? {};
-  const action = props['action'];
-
-  if (!isPlainObject(action) || action['type'] !== 'submit') {
-    return;
-  }
-
-  const formId = getStringProp(action, 'formId');
-
-  if (formId === undefined || formId === '') {
-    return;
-  }
-
-  if (!formIds.has(formId)) {
-    issues.push({
-      code: 'FORM_NOT_FOUND',
-      message: messageForNode(
-        `Submit action references formId "${formId}", but no smz.form declares that formId.`,
-        node.id,
-      ),
-      nodeId: node.id,
-    });
-  }
-}
-
 function validateNavigateActions(node: SmzNode, issues: SmzSpecificationValidationIssue[]): void {
   if (node.type !== 'smz.link') {
     return;
@@ -304,13 +254,34 @@ function validateNavigateActions(node: SmzNode, issues: SmzSpecificationValidati
   }
 }
 
+function mapUiSpecificationIssuesToSmzIssues(
+  issues: ReadonlyArray<{ readonly code: string; readonly message: string; readonly nodeId?: string }>,
+): SmzSpecificationValidationIssue[] {
+  const out: SmzSpecificationValidationIssue[] = [];
+
+  for (const issue of issues) {
+    const entry: SmzSpecificationValidationIssue = {
+      code: issue.code,
+      message: issue.message,
+    };
+
+    if (issue.nodeId !== undefined) {
+      entry.nodeId = issue.nodeId;
+    }
+
+    out.push(entry);
+  }
+
+  return out;
+}
+
 /**
- * Validates a JSON render specification (FR-010): root, unique ids, known types, required props,
- * submit form references, and navigate targets.
+ * Validates a JSON render specification (FR-010): delegates structural and protocol checks to
+ * **`@ngx-smz/ui-spec`** (`validateUiSpecification`, **A-002**), then applies **SMZ catalog** rules
+ * (known `smz.*` kinds, required props, navigate target policy). Nested **`root`** object only—flat
+ * `root` + `elements` specs are rejected here; use **`validateUiSpecification`** directly for full protocol.
  */
 export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
-  const issues: SmzSpecificationValidationIssue[] = [];
-
   if (!isPlainObject(spec)) {
     return [
       {
@@ -320,31 +291,25 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     ];
   }
 
-  if (typeof spec['version'] !== 'string' || spec['version'] === '') {
-    issues.push({
-      code: 'MISSING_VERSION',
-      message: 'Specification must include a non-empty string version.',
-    });
+  if (typeof spec['root'] === 'string') {
+    return [
+      {
+        code: 'INVALID_SPEC_SHAPE',
+        message: 'Specification root must be an object.',
+      },
+    ];
   }
 
-  if (spec['root'] === undefined || spec['root'] === null) {
-    issues.push({
-      code: 'MISSING_ROOT',
-      message: 'Specification must include a root node.',
-    });
+  const protocolIssues = mapUiSpecificationIssuesToSmzIssues(validateUiSpecification(spec));
 
-    return issues;
+  if (spec['root'] === undefined || spec['root'] === null) {
+    return protocolIssues;
   }
 
   const root = spec['root'];
 
   if (!isPlainObject(root)) {
-    issues.push({
-      code: 'INVALID_SPEC_SHAPE',
-      message: 'Specification root must be an object.',
-    });
-
-    return issues;
+    return protocolIssues;
   }
 
   const flat: SmzNode[] = [];
@@ -353,39 +318,18 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     collectNodesDepthFirst(root, flat);
   }
   catch {
-    issues.push({
-      code: 'INVALID_SPEC_SHAPE',
-      message: 'Specification tree could not be traversed (invalid children structure).',
-    });
-
-    return issues;
+    return protocolIssues;
   }
 
-  const seenIds = new Map<string, string>();
+  const smzIssues: SmzSpecificationValidationIssue[] = [];
 
   for (const node of flat) {
     if (typeof node.id !== 'string' || node.id === '') {
-      issues.push({
-        code: 'MISSING_NODE_ID',
-        message: 'Every node must have a non-empty string id.',
-      });
-
       continue;
     }
 
-    if (seenIds.has(node.id)) {
-      issues.push({
-        code: 'DUPLICATE_NODE_ID',
-        message: `Duplicate node id "${node.id}".`,
-        nodeId: node.id,
-      });
-    }
-    else {
-      seenIds.set(node.id, node.id);
-    }
-
     if (typeof node.type !== 'string' || !isSmzNodeType(node.type)) {
-      issues.push({
+      smzIssues.push({
         code: 'UNKNOWN_NODE_TYPE',
         message: messageForNode(
           `Unknown node type "${String((node as { type?: unknown }).type)}".`,
@@ -394,36 +338,17 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
         nodeId: node.id,
       });
     }
-
-    if (node.props !== undefined && !isPlainObject(node.props as unknown)) {
-      issues.push({
-        code: 'INVALID_SPEC_SHAPE',
-        message: messageForNode('Node props, when present, must be a plain object.', node.id),
-        nodeId: node.id,
-      });
-    }
-
-    if (node.children !== undefined && !Array.isArray(node.children)) {
-      issues.push({
-        code: 'INVALID_SPEC_SHAPE',
-        message: messageForNode('Node children, when present, must be an array.', node.id),
-        nodeId: node.id,
-      });
-    }
   }
 
   const knownNodes = flat.filter((n) => typeof n.type === 'string' && isSmzNodeType(n.type));
 
   for (const node of knownNodes) {
-    validateRequiredProps(node as SmzNode, issues);
+    validateRequiredProps(node as SmzNode, smzIssues);
   }
-
-  const formIds = collectFormIds(knownNodes as SmzNode[]);
 
   for (const node of knownNodes) {
-    validateActionsAgainstForms(node as SmzNode, formIds, issues);
-    validateNavigateActions(node as SmzNode, issues);
+    validateNavigateActions(node as SmzNode, smzIssues);
   }
 
-  return issues;
+  return [...protocolIssues, ...smzIssues];
 }

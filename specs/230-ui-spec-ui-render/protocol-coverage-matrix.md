@@ -30,6 +30,15 @@ Map normative protocol capabilities to **`@ngx-smz/ui-render`** support status a
 
 For supported **demos** routes that use the same SMZ field + button composition as **`json-render`**, primary flows are **keyboard-operable** in manual checks (Tab order reaches submit and link; Enter activates). Automated coverage: Playwright **`e2e/ui-spec-ui-render-keyboard.spec.ts`** (when **demos** is available in E2E). No WCAG conformance claim; best-effort only.
 
+## Roadmap (tracked, not matrix rows)
+
+Capabilities **out of scope** for the initial **`ui-render`** obligation but **explicitly tracked** for planning:
+
+| Topic | Spec | Notes |
+|-------|------|--------|
+| **Internationalization** | **A-008**, **FR-019** | Host-controlled literals and state today; first-class message-key resolution in renderer deferred. See **`roadmap-notes.md`**. |
+| **Observability hooks** | **A-009**, **FR-021** | Beyond **FR-010** structured validation/failure visibility; optional timings/metrics/tracing TBD. See **`roadmap-notes.md`**. |
+
 ## Change log
 
 | Date | Change |
@@ -37,3 +46,4 @@ For supported **demos** routes that use the same SMZ field + button composition 
 | 2026-03-25 | Initial skeleton for Phase 2 (**T008**) |
 | 2026-03-25 | Phase 5 (**T029**): filled support column for implemented catalog + renderer path; nested protocol mapping and flat dev conversion documented. |
 | 2026-03-25 | Phase 6 (**US3b**): two-way **`$bindState`** forwarding via **`stateBindingChange`**; host integration doc; keyboard E2E note. |
+| 2026-03-25 | Phase 9: roadmap lines for **i18n** (**A-008**) and **observability** (**A-009**); **`roadmap-notes.md`**. |

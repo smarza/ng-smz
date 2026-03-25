@@ -12,6 +12,8 @@ on:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
+      - 'projects/ngx-smz-ui-spec/**'
+      - 'projects/ngx-smz-ui-render/**'
       - 'projects/ngx-smz-json-render/**'
       - 'e2e/**'
       - 'playwright.config.ts'
@@ -23,6 +25,8 @@ on:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
+      - 'projects/ngx-smz-ui-spec/**'
+      - 'projects/ngx-smz-ui-render/**'
       - 'projects/ngx-smz-json-render/**'
       - 'e2e/**'
       - 'playwright.config.ts'
@@ -57,7 +61,9 @@ jobs:
         run: |
           pnpm exec ng build ngx-smz-ui --configuration development
           pnpm exec ng build ngx-smz-ui-layout --configuration development
+          pnpm exec ng build ngx-smz-ui-spec --configuration development
           pnpm exec ng build ngx-smz-json-render --configuration development
+          pnpm exec ng build ngx-smz-ui-render --configuration development
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium

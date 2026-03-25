@@ -8,8 +8,13 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 [Unreleased]
 
 ### Adicionado
+- Bibliotecas **`@ngx-smz/ui-spec`** (contratos e validação json-render alinhados a `projects/ngx-smz-json-render/docs/json-render-documentation.md`, builders com `Build()` reativo) e **`@ngx-smz/ui-render`** (mapeamento de protocolo para **`@ngx-smz/core`**, canal estruturado para o host). Matriz de cobertura: [`specs/230-ui-spec-ui-render/protocol-coverage-matrix.md`](specs/230-ui-spec-ui-render/protocol-coverage-matrix.md).
+- Documentação de consumo: [`specs/230-ui-spec-ui-render/quickstart.md`](specs/230-ui-spec-ui-render/quickstart.md); skills Cursor/Copilot em `projects/ngx-smz-ui-spec/docs/references/skills/` e `.github/copilot-instructions.md`.
 - Biblioteca **`@ngx-smz/json-render`**: renderização declarativa do cenário de login de referência a partir de especificação JSON (nós SMZ), formulários reativos com validadores MVP, canal `specificationInvalid` para specs inválidas, e emissão de ações `submit` / `navigate` para o host; integração de demonstração no app **demos** (rota json-render). Testes unitários com Vitest e E2E com Playwright conforme a feature `001-json-render-mvp`.
 - Suíte E2E com Playwright para o app **demos** (`e2e/`), scripts `e2e` / `e2e:ci`, e workflow de CI em `.github/workflows/e2e-demos.yml` (Chromium, cenários offline-safe).
+
+### Alterado
+- **`@ngx-smz/json-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
 [21.1.1] - 2026-03-20
 
