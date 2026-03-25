@@ -21,5 +21,8 @@
     "typescript.format.placeOpenBraceOnNewLineForControlBlocks": false,
     "typescript.updateImportsOnFileMove.enabled": "never",
     "dart.updateImportsOnRename": false,
-    "javascript.updateImportsOnFileMove.enabled": "never"
+    "javascript.updateImportsOnFileMove.enabled": "never",
+    "markdown.styles": [
+        ".vscode/markdown-light-preview.css"
+      ]
 }
