@@ -14,6 +14,8 @@ Auto-generated from all feature plans. Last updated: 2026-03-04
 - N/A (E2E state is ephemeral; traces/screenshots as CI artifacts) (223-playwright-demo-e2e)
 - TypeScript ~5.9.3, Angular ^21.1.x (workspace) + `@angular/core`, `@angular/forms`, `@angular/common`; **peer** `@ngx-smz/core` (workspace builds to `dist/ngx-smz-ui`); ng-packagr for the new library (001-json-render-mvp)
 - N/A (in-memory spec and `FormGroup` state only) (001-json-render-mvp)
+- TypeScript / Angular workspace (Node 22 in CI per workflow); change scope is YAML + existing root `package.json` metadata only. + pnpm 10.26.1 (pinned via root `packageManager`); GitHub Actions `pnpm/action-setup@v4`, `actions/setup-node@v4`, `actions/checkout@v4`. (229-fix-pnpm-ci-github)
+- N/A (no data stores). (229-fix-pnpm-ci-github)
 
 - TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report) (221-fix-eslint-warnings)
 
@@ -34,6 +36,7 @@ TypeScript (versão do workspace Angular 21): Follow standard conventions
 
 ## Recent Changes
 - 001-json-render-mvp: Added TypeScript ~5.9.3, Angular ^21.1.x (workspace) + `@angular/core`, `@angular/forms`, `@angular/common`; **peer** `@ngx-smz/core` (workspace builds to `dist/ngx-smz-ui`); ng-packagr for the new library
+- 229-fix-pnpm-ci-github: Added TypeScript / Angular workspace (Node 22 in CI per workflow); change scope is YAML + existing root `package.json` metadata only. + pnpm 10.26.1 (pinned via root `packageManager`); GitHub Actions `pnpm/action-setup@v4`, `actions/setup-node@v4`, `actions/checkout@v4`.
 - 223-playwright-demo-e2e: Added TypeScript ~5.9, Angular ^21.1.x (workspace) + Angular CLI (`@angular/cli`, `@angular/build`), **@playwright/test** (to add), existing **demos** app consuming **@ngx-smz/core** / **@ngx-smz/layout**
 - 222-fix-ngx-smz-ui-build: Added TypeScript ~5.9.3, Angular 21.x (workspace existente) + Angular CLI, ng-packagr, ESLint; build via `ng build ngx-smz-ui --configuration=production`
 
