@@ -19,6 +19,8 @@
 
 When implementation affects **`@ngx-smz/ui-spec`**, **`@ngx-smz/ui-render`**, **`@ngx-smz/core`**, the existing **`@ngx-smz/json-render`** MVP, **`@ngx-smz/layout`**, or shared workspace TypeScript, specifications and acceptance criteria MUST remain consistent with `.specify/memory/constitution.md`: ESLint zero warnings, TypeScript visibility/return-type/bracing rules, **Vitest** for unit tests, **Playwright** for E2E where user-facing flows are validated, public API documentation, **CHANGELOG.md** updates for user-visible library changes, and CI/path-mapping updates when **demos** or E2E depends on new `dist/` builds (Principle XI).
 
+For the purposes of **Principles I (Library-First), V (Automated Testing—regression prevention), VI (Public API Stability), and VIII (Changelog)** in `.specify/memory/constitution.md`, **`@ngx-smz/ui-spec`** and **`@ngx-smz/ui-render`** are treated as **published workspace libraries** subject to the same expectations as **@ngx-smz/core**, **@ngx-smz/layout**, and **@ngx-smz/json-render** until the constitution text is amended to list them explicitly.
+
 **Scope note (`@ngx-smz/core`)**: This feature’s **primary deliverables** are **`ui-spec`** and **`ui-render`**. Changes to **`@ngx-smz/core`** are **discouraged** as part of the same effort when they would introduce **breaking** or wide API churn (**A-006**). Gaps in **core** discovered during **`ui-render`** work MUST still be **identified, decided, and logged** so **future** **core** versions can be planned (**FR-016**).
 
 ## Alignment with json-render concepts *(schema, catalog, bindings, actions)*

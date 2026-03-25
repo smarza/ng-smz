@@ -88,6 +88,7 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 - [ ] T021 [US2] Extend validators under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` to cover full protocol constructs (state, expressions, repeat, bindings, visibility, watchers, validation, actions—per **FR-013**)
 - [ ] T022 [US2] Implement fluent builders with reactive `Build()` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\` (see `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\research.md`)
 - [ ] T023 [US2] Finalize `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` exports and run a manual audit that **no SMZ catalog names** leak on public symbols (**FR-004**)
+- [ ] T024 [P] [US2] Add curated negative JSON fixtures under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\testing\negative-fixtures\` and Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\negative-validation.spec.ts` asserting **structured** errors for malformed tree, unknown kinds, and invalid action targets (**SC-003**)
 
 **Checkpoint**: **US1** scenario 3 achievable (JSON vs `Build()` indistinguishable at renderer boundary).
 
@@ -101,16 +102,17 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\unsupported-kind.spec.ts` for explicit failure payloads
-- [ ] T025 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\spec-replace.spec.ts` for runtime specification replacement behavior
+- [ ] T025 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\unsupported-kind.spec.ts` for explicit failure payloads
+- [ ] T026 [P] [US3] Add Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\spec-replace.spec.ts` for runtime specification replacement behavior
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Implement SMZ **catalog mapping** (protocol kind → core component/props) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\`
-- [ ] T027 [US3] Implement the main declarative renderer in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` using validated `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` types
-- [ ] T028 [US3] Update `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` with support status for implemented capabilities (**SC-005**)
+- [ ] T027 [US3] Implement SMZ **catalog mapping** (protocol kind → core component/props) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\catalog\`
+- [ ] T028 [US3] Implement the main declarative renderer in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` using validated `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` types
+- [ ] T029 [US3] Update `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` with support status for implemented capabilities (**SC-005**)
+- [ ] T030 [US3] Add a **demos** sample route under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\` (new feature folder as needed) that renders the same reference screen from **(1)** playground-style JSON and **(2)** equivalent `Build()` output through **`@ngx-smz/ui-render`**, enabling **FR-009** / **SC-001** side-by-side review
 
-**Checkpoint**: **FR-009** demonstrable parity (playground sample + builder sample) can be validated in **demos** once wired.
+**Checkpoint**: **FR-009** demonstrable parity is implemented in **demos** via **T030** (playground JSON + builder path).
 
 ---
 
@@ -122,14 +124,14 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 3b
 
-- [ ] T029 [P] [US3b] Add Vitest integration tests under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\bindings-actions.spec.ts` for supported bindings/actions
-- [ ] T030 [P] [US3b] Add or extend Playwright spec under `F:\Repositories\Lib\ng-smz\e2e\` for keyboard primary flow on a **demos** route once available (**SC-007**), or document manual keyboard checklist in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md`
+- [ ] T031 [P] [US3b] Add Vitest integration tests under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\bindings-actions.spec.ts` for supported bindings/actions
+- [ ] T032 [P] [US3b] Add or extend Playwright spec under `F:\Repositories\Lib\ng-smz\e2e\` for keyboard primary flow on the **demos** route introduced in **T030** when available (**SC-007**), or document manual keyboard checklist in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md`
 
 ### Implementation for User Story 3b
 
-- [ ] T031 [US3b] Document host integration (state, dispatch, NGXS patterns) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\docs\host-integration.md` (**FR-015**)
-- [ ] T032 [US3b] Implement binding and action wiring for matrix-supported features in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` and related `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\`
-- [ ] T033 [US3b] Log any **core** gaps encountered in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\core-capability-gap-log.md` with decisions (**FR-016**, **SC-006**)
+- [ ] T033 [US3b] Document host integration (state, dispatch, NGXS patterns) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\docs\host-integration.md` (**FR-015**)
+- [ ] T034 [US3b] Implement binding and action wiring for matrix-supported features in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\renderer\` and related `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\lib\integration\`
+- [ ] T035 [US3b] Log any **core** gaps encountered in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\core-capability-gap-log.md` with decisions (**FR-016**, **SC-006**)
 
 ---
 
@@ -141,10 +143,10 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Implementation for User Story 4
 
-- [ ] T034 [P] [US4] Add Cursor **spec-generation** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\` (or `.cursor/skills\` if that matches repo convention—choose one and document in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md`)
-- [ ] T035 [P] [US4] Add Cursor **builder-code** skill alongside the spec skill in the same base directory as T034
-- [ ] T036 [P] [US4] Add GitHub Copilot instruction/prompt files under `F:\Repositories\Lib\ng-smz\.github\` (e.g. instructions or copilot prompts) mirroring T034–T035 behavior
-- [ ] T037 [US4] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md` listing Cursor vs Copilot packaging and intentional differences only where required (**User Story 4** acceptance 4)
+- [ ] T036 [P] [US4] Add Cursor **spec-generation** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\spec-generation\` (canonical copy; document in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` and `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md`)
+- [ ] T037 [P] [US4] Add Cursor **builder-code** skill under `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\builder-code\` (same canonical base as T036)
+- [ ] T038 [P] [US4] Add GitHub Copilot instruction/prompt files under `F:\Repositories\Lib\ng-smz\.github\` (e.g. instructions or copilot prompts) mirroring T036–T037 behavior
+- [ ] T039 [US4] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\skills-parity.md` listing Cursor vs Copilot packaging and intentional differences only where required (**User Story 4** acceptance 4)
 
 ---
 
@@ -156,8 +158,8 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Implementation for User Story 5
 
-- [ ] T038 [US5] Finalize end-to-end workflow in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` with final package names, build order, and **demos** entry points
-- [ ] T039 [US5] Add consumer-focused README section in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\README.md` linking to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md`
+- [ ] T040 [US5] Finalize end-to-end workflow in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` with final package names, build order, and **demos** entry points
+- [ ] T041 [US5] Add consumer-focused README section in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\README.md` linking to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md`
 
 ---
 
@@ -165,11 +167,13 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 **Purpose**: Migration, CI, changelog, roadmap notes, quality gates.
 
-- [ ] T040 [P] Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` (and related imports) to delegate to or align with `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` per **A-002** (preserve public API or document breaking changes)
-- [ ] T041 Update `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` pre-build steps and `paths:` when `F:\Repositories\Lib\ng-smz\projects\demos\` imports `@ngx-smz/ui-spec` or `@ngx-smz/ui-render`
-- [ ] T042 [P] Update `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for user-visible **ui-spec** / **ui-render** (and **json-render** migration if applicable)
-- [ ] T043 [P] Add roadmap tracking lines for **i18n** (**A-008**) and **observability hooks** (**A-009**) in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` or `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\roadmap-notes.md`
-- [ ] T044 Run ESLint on new library paths with zero warnings; fix issues in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\` per constitution Principle II
+- [ ] T042 [P] Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-json-render\src\lib\validation\validate-spec.ts` (and related imports) to delegate to or align with `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\` per **A-002** (preserve public API or document breaking changes)
+- [ ] T043 Update `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` pre-build steps and `paths:` when `F:\Repositories\Lib\ng-smz\projects\demos\` imports `@ngx-smz/ui-spec` or `@ngx-smz/ui-render`
+- [ ] T044 [P] Update `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for user-visible **ui-spec** / **ui-render** (and **json-render** migration if applicable); **link** to `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` when renderer support changes (**SC-005**)
+- [ ] T045 [P] Add roadmap tracking lines for **i18n** (**A-008**) and **observability hooks** (**A-009**) in `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\protocol-coverage-matrix.md` or `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\roadmap-notes.md`
+- [ ] T046 [P] Add concise **JSDoc** (or repo-standard doc comments) on every **public** export from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\src\public-api.ts` and other publicly exported symbols per `.specify/memory/constitution.md` Principle IV
+- [ ] T047 [P] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\performance-and-review.md` documenting the qualitative **FR-020** bar, optional numeric budgets for CI/benchmarks (not spec caps), and an **SC-008** stakeholder responsiveness review checklist for matrix-supported demos
+- [ ] T048 Run ESLint on new library paths with zero warnings; fix issues in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\` per constitution Principle II (**complete after T046 JSDoc pass where applicable**)
 
 ---
 
@@ -203,20 +207,20 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 - **Phase 1**: T003, T004, T006 in parallel after T001–T002 planning.
 - **Phase 2**: T009 in parallel with T007–T008.
 - **US1**: T013–T014 parallel; T015–T017 sequential recommended after T010–T011.
-- **US2**: T020 parallel with parts of T021; T019 parallel after T022.
-- **US3**: T024–T025 parallel; T026–T027 sequential.
-- **US3b**: T029–T030 parallel.
-- **US4**: T034–T036 parallel.
-- **Phase 9**: T042–T043 parallel after functional merge.
+- **US2**: T020 parallel with parts of T021; T019 parallel after T022; **T024** after T021–T023.
+- **US3**: T025–T026 parallel; T027–T028 sequential; **T030** after renderer ready.
+- **US3b**: T031–T032 parallel.
+- **US4**: T036–T038 parallel.
+- **Phase 9**: T044–T047 parallel after functional merge (before **T048** ESLint).
 
 ---
 
 ## Parallel example: User Story 3
 
 ```text
-# Run in parallel after T026–T027 land:
-Task T024: Vitest unsupported-kind in projects/ngx-smz-ui-render/src/lib/catalog/unsupported-kind.spec.ts
-Task T025: Vitest spec-replace in projects/ngx-smz-ui-render/src/lib/renderer/spec-replace.spec.ts
+# Run in parallel after T027–T028 land:
+Task T025: Vitest unsupported-kind in projects/ngx-smz-ui-render/src/lib/catalog/unsupported-kind.spec.ts
+Task T026: Vitest spec-replace in projects/ngx-smz-ui-render/src/lib/renderer/spec-replace.spec.ts
 ```
 
 ---
@@ -225,9 +229,9 @@ Task T025: Vitest spec-replace in projects/ngx-smz-ui-render/src/lib/renderer/sp
 
 ```text
 # Run in parallel:
-Task T034: Cursor spec-generation skill under projects/ngx-smz-ui-spec/docs/references/skills/
-Task T035: Cursor builder-code skill under projects/ngx-smz-ui-spec/docs/references/skills/
-Task T036: Copilot instructions under .github/
+Task T036: Cursor spec-generation skill under projects/ngx-smz-ui-spec/docs/references/skills/spec-generation/
+Task T037: Cursor builder-code skill under projects/ngx-smz-ui-spec/docs/references/skills/builder-code/
+Task T038: Copilot instructions under .github/
 ```
 
 ---
@@ -261,23 +265,23 @@ Task T036: Copilot instructions under .github/
 
 | Metric | Value |
 |--------|------:|
-| **Total tasks** | 44 |
+| **Total tasks** | 48 |
 | **Phase 1** | 6 |
 | **Phase 2** | 6 |
 | **US1** | 6 (incl. 2 test tasks) |
-| **US2** | 5 (incl. 1 test task) |
-| **US3** | 5 (incl. 2 test tasks) |
+| **US2** | 6 (incl. 2 test tasks) |
+| **US3** | 6 (incl. 2 test tasks; incl. **T030** demos parity) |
 | **US3b** | 5 (incl. 2 test tasks) |
 | **US4** | 4 |
 | **US5** | 2 |
-| **Polish** | 5 |
+| **Polish** | 7 |
 
 ### Task count per user story (implementation + tests)
 
 | Story | Tasks |
 |-------|------:|
 | US1 | 6 |
-| US2 | 5 |
+| US2 | 6 |
 | US3 | 5 |
 | US3b | 5 |
 | US4 | 4 |
@@ -285,7 +289,7 @@ Task T036: Copilot instructions under .github/
 
 ### Format validation
 
-- All 44 tasks use the checklist format `- [ ] Tnnn …` with **sequential IDs T001–T044**.
+- All 48 tasks use the checklist format `- [ ] Tnnn …` with **sequential IDs T001–T048**.
 - **[P]** only appears where tasks are parallel-safe.
 - **[US#]** or **[US3b]** appears on every user-story phase task; omitted only on Setup, Foundational, and Polish phases per rules.
 - Each task includes at least one **absolute or repo-root-relative** file path under `F:\Repositories\Lib\ng-smz\`.
@@ -295,5 +299,5 @@ Task T036: Copilot instructions under .github/
 ## Notes
 
 - Prefer **TDD** where noted: add failing Vitest tests before implementation when practical.
-- **demos** routes and exact Playwright file names may be created in **US3**/**US3b**; adjust T030/T041 paths if the repo uses different **e2e** filenames.
+- **demos** routes and exact Playwright file names may be created in **US3** (**T030**) / **US3b**; adjust **T032** / **T043** paths if the repo uses different **e2e** filenames.
 - **Core** changes: avoid unless necessary (**A-006**); use `core-capability-gap-log.md` first.
