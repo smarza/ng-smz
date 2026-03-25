@@ -64,7 +64,7 @@ export class JsonRenderDemoComponent {
 
   private loadLoginFixture(): void {
     this.httpClient
-      .get<unknown>('/assets/json-render/login-spec-playground.json')
+      .get<unknown>('/assets/json-render/login-spec.json')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((spec) => {
         this.activeSpec.set(spec);
