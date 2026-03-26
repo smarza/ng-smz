@@ -3,69 +3,69 @@
   "root": "suppliers-card",
   "elements": {
     "suppliers-card": {
-      "type": "smz.card",
+      "type": "Card",
       "children": ["suppliers-heading", "suppliers-stack"]
     },
     "suppliers-heading": {
-      "type": "smz.heading",
+      "type": "Heading",
       "props": {
         "title": "Suppliers",
         "subtitle": "Partners with status tags"
       }
     },
     "suppliers-stack": {
-      "type": "smz.stack",
+      "type": "Stack",
       "children": ["supplier-row-1", "supplier-row-2", "supplier-row-3"]
     },
     "supplier-row-1": {
-      "type": "smz.row",
+      "type": "Row",
       "props": { "gap": "md", "align": "center" },
       "children": ["supplier-1-name", "supplier-1-tag-a", "supplier-1-tag-b"]
     },
     "supplier-1-name": {
-      "type": "smz.text",
+      "type": "Text",
       "props": { "text": "Acme Logistics", "variant": "emphasis", "flexGrow": true }
     },
     "supplier-1-tag-a": {
-      "type": "smz.tag",
+      "type": "Tag",
       "props": { "label": "ISO certified", "tone": "success", "icon": "✓" }
     },
     "supplier-1-tag-b": {
-      "type": "smz.tag",
+      "type": "Tag",
       "props": { "label": "Priority", "tone": "info", "icon": "★" }
     },
     "supplier-row-2": {
-      "type": "smz.row",
+      "type": "Row",
       "props": { "gap": "md", "align": "center" },
       "children": ["supplier-2-name", "supplier-2-tag-a", "supplier-2-tag-b"]
     },
     "supplier-2-name": {
-      "type": "smz.text",
+      "type": "Text",
       "props": { "text": "Northwind Traders", "variant": "body", "flexGrow": true }
     },
     "supplier-2-tag-a": {
-      "type": "smz.tag",
+      "type": "Tag",
       "props": { "label": "Review", "tone": "warning", "icon": "!" }
     },
     "supplier-2-tag-b": {
-      "type": "smz.tag",
+      "type": "Tag",
       "props": { "label": "EU", "tone": "neutral", "icon": "◆" }
     },
     "supplier-row-3": {
-      "type": "smz.row",
+      "type": "Row",
       "props": { "gap": "md", "align": "center" },
       "children": ["supplier-3-name", "supplier-3-tag-a", "supplier-3-tag-b"]
     },
     "supplier-3-name": {
-      "type": "smz.text",
+      "type": "Text",
       "props": { "text": "Contoso Foods", "variant": "body", "flexGrow": true }
     },
     "supplier-3-tag-a": {
-      "type": "smz.tag",
+      "type": "Tag",
       "props": { "label": "Blocked", "tone": "danger", "icon": "✕" }
     },
     "supplier-3-tag-b": {
-      "type": "smz.tag",
+      "type": "Tag",
       "props": { "label": "New", "tone": "success", "icon": "●" }
     }
   }

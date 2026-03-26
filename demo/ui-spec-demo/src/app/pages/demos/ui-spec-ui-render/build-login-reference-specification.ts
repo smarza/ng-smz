@@ -4,21 +4,22 @@ import { createJsonRenderElement, createUiSpecificationDocumentBuilder } from '@
  * Fluent {@link Build()} output semantically matching `assets/ui-spec/login-spec-playground.json` (**FR-009**).
  */
 export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknown {
-  const card = createJsonRenderElement('login-card', 'smz.card');
-  const heading = createJsonRenderElement('login-heading', 'smz.heading');
+  const card = createJsonRenderElement('login-card', 'Card');
+  const heading = createJsonRenderElement('login-heading', 'Heading');
 
   heading.setProps({
     title: 'Welcome back with Fluent Builder',
     subtitle: 'Sign in to continue',
   });
 
-  const form = createJsonRenderElement('login-form', 'smz.form');
+  const form = createJsonRenderElement('login-form', 'Form');
 
   form.setProps({ formId: 'login-form' });
 
-  const email = createJsonRenderElement('email', 'smz.field.email');
+  const email = createJsonRenderElement('email', 'Input');
 
   email.setProps({
+    type: 'email',
     name: 'email',
     label: 'Email',
     placeholder: 'you@example.com',
@@ -28,9 +29,10 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
     },
   });
 
-  const password = createJsonRenderElement('password', 'smz.field.password');
+  const password = createJsonRenderElement('password', 'Input');
 
   password.setProps({
+    type: 'password',
     name: 'password',
     label: 'Password',
     placeholder: 'Enter your password',
@@ -39,7 +41,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
     },
   });
 
-  const rememberMe = createJsonRenderElement('rememberMe', 'smz.field.checkbox');
+  const rememberMe = createJsonRenderElement('rememberMe', 'Checkbox');
 
   rememberMe.setProps({
     name: 'rememberMe',
@@ -47,7 +49,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
     defaultValue: true,
   });
 
-  const submit = createJsonRenderElement('submit', 'smz.button');
+  const submit = createJsonRenderElement('submit', 'Button');
 
   submit.setProps({
     label: 'Sign in',
@@ -58,7 +60,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
     },
   });
 
-  const forgotPassword = createJsonRenderElement('forgot-password', 'smz.link');
+  const forgotPassword = createJsonRenderElement('forgot-password', 'Link');
 
   forgotPassword.setProps({
     label: 'Forgot password?',
@@ -95,13 +97,13 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
  * Fluent {@link Build()} output semantically matching `assets/ui-spec/api-validation-errors-spec.json`.
  */
 export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBuilder(): unknown {
-  const page = createJsonRenderElement('api-validation-errors-page', 'smz.page');
+  const page = createJsonRenderElement('api-validation-errors-page', 'Page');
 
   page.setProps({ title: 'Validation errors' });
 
-  const container = createJsonRenderElement('api-validation-errors-layout', 'smz.centered-container');
-  const card = createJsonRenderElement('api-validation-errors-card', 'smz.card');
-  const heading = createJsonRenderElement('api-validation-errors-heading', 'smz.heading');
+  const container = createJsonRenderElement('api-validation-errors-layout', 'CenteredContainer');
+  const card = createJsonRenderElement('api-validation-errors-card', 'Card');
+  const heading = createJsonRenderElement('api-validation-errors-heading', 'Heading');
 
   heading.setProps({
     title: 'The API left you a punch list',
@@ -111,19 +113,19 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
 
   card.setProps({ width: 'lg' });
 
-  const statusRow = createJsonRenderElement('api-validation-status-row', 'smz.row');
+  const statusRow = createJsonRenderElement('api-validation-status-row', 'Row');
 
   statusRow.setProps({ gap: 'sm', align: 'center' });
 
-  const tagHttp = createJsonRenderElement('api-validation-tag-http', 'smz.tag');
+  const tagHttp = createJsonRenderElement('api-validation-tag-http', 'Tag');
 
   tagHttp.setProps({ icon: '🌐', label: 'HTTP 422', tone: 'info' });
 
-  const tagEntity = createJsonRenderElement('api-validation-tag-entity', 'smz.tag');
+  const tagEntity = createJsonRenderElement('api-validation-tag-entity', 'Tag');
 
   tagEntity.setProps({ label: 'Unprocessable Entity', tone: 'neutral' });
 
-  const tagCount = createJsonRenderElement('api-validation-tag-count', 'smz.tag');
+  const tagCount = createJsonRenderElement('api-validation-tag-count', 'Tag');
 
   tagCount.setProps({ icon: '⛔', label: '3 blocking issues', tone: 'warning' });
 
@@ -131,7 +133,7 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
   statusRow.appendChild(tagEntity);
   statusRow.appendChild(tagCount);
 
-  const intro = createJsonRenderElement('api-validation-errors-intro', 'smz.text');
+  const intro = createJsonRenderElement('api-validation-errors-intro', 'Text');
 
   intro.setProps({
     variant: 'muted',
@@ -139,31 +141,31 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
       'Think of this as a polite bouncer: authentication is fine, but a few fields still need to match what the contract promises before we persist anything.',
   });
 
-  const sectionLabel = createJsonRenderElement('api-validation-errors-section-label', 'smz.text');
+  const sectionLabel = createJsonRenderElement('api-validation-errors-section-label', 'Text');
 
   sectionLabel.setProps({
     variant: 'emphasis',
     text: 'What to fix (newest first)',
   });
 
-  const errorBlock1 = createJsonRenderElement('api-validation-error-block-1', 'smz.stack');
-  const error1Tags = createJsonRenderElement('api-validation-error-1-tags', 'smz.row');
+  const errorBlock1 = createJsonRenderElement('api-validation-error-block-1', 'Stack');
+  const error1Tags = createJsonRenderElement('api-validation-error-1-tags', 'Row');
 
   error1Tags.setProps({ gap: 'sm', align: 'center' });
 
-  const error1TagPath = createJsonRenderElement('api-validation-error-1-icon', 'smz.tag');
+  const error1TagPath = createJsonRenderElement('api-validation-error-1-icon', 'Tag');
 
   error1TagPath.setProps({ icon: '✉️', label: 'billing/contactEmail', tone: 'info' });
 
-  const error1TagCode = createJsonRenderElement('api-validation-error-1-code', 'smz.tag');
+  const error1TagCode = createJsonRenderElement('api-validation-error-1-code', 'Tag');
 
   error1TagCode.setProps({ label: 'BAD_FORMAT', tone: 'danger' });
 
-  const error1TagSeverity = createJsonRenderElement('api-validation-error-1-severity', 'smz.tag');
+  const error1TagSeverity = createJsonRenderElement('api-validation-error-1-severity', 'Tag');
 
   error1TagSeverity.setProps({ label: 'field', tone: 'warning' });
 
-  const error1Message = createJsonRenderElement('api-validation-error-1-message', 'smz.text');
+  const error1Message = createJsonRenderElement('api-validation-error-1-message', 'Text');
 
   error1Message.setProps({
     variant: 'danger',
@@ -177,24 +179,24 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
   errorBlock1.appendChild(error1Tags);
   errorBlock1.appendChild(error1Message);
 
-  const errorBlock2 = createJsonRenderElement('api-validation-error-block-2', 'smz.stack');
-  const error2Tags = createJsonRenderElement('api-validation-error-2-tags', 'smz.row');
+  const errorBlock2 = createJsonRenderElement('api-validation-error-block-2', 'Stack');
+  const error2Tags = createJsonRenderElement('api-validation-error-2-tags', 'Row');
 
   error2Tags.setProps({ gap: 'sm', align: 'center' });
 
-  const error2TagPath = createJsonRenderElement('api-validation-error-2-icon', 'smz.tag');
+  const error2TagPath = createJsonRenderElement('api-validation-error-2-icon', 'Tag');
 
   error2TagPath.setProps({ icon: '👤', label: 'profile/age', tone: 'info' });
 
-  const error2TagCode = createJsonRenderElement('api-validation-error-2-code', 'smz.tag');
+  const error2TagCode = createJsonRenderElement('api-validation-error-2-code', 'Tag');
 
   error2TagCode.setProps({ label: 'MIN_AGE_FOR_PRO', tone: 'neutral' });
 
-  const error2TagSeverity = createJsonRenderElement('api-validation-error-2-severity', 'smz.tag');
+  const error2TagSeverity = createJsonRenderElement('api-validation-error-2-severity', 'Tag');
 
   error2TagSeverity.setProps({ label: 'rule', tone: 'warning' });
 
-  const error2Message = createJsonRenderElement('api-validation-error-2-message', 'smz.text');
+  const error2Message = createJsonRenderElement('api-validation-error-2-message', 'Text');
 
   error2Message.setProps({
     variant: 'danger',
@@ -208,24 +210,24 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
   errorBlock2.appendChild(error2Tags);
   errorBlock2.appendChild(error2Message);
 
-  const errorBlock3 = createJsonRenderElement('api-validation-error-block-3', 'smz.stack');
-  const error3Tags = createJsonRenderElement('api-validation-error-3-tags', 'smz.row');
+  const errorBlock3 = createJsonRenderElement('api-validation-error-block-3', 'Stack');
+  const error3Tags = createJsonRenderElement('api-validation-error-3-tags', 'Row');
 
   error3Tags.setProps({ gap: 'sm', align: 'center' });
 
-  const error3TagPath = createJsonRenderElement('api-validation-error-3-icon', 'smz.tag');
+  const error3TagPath = createJsonRenderElement('api-validation-error-3-icon', 'Tag');
 
   error3TagPath.setProps({ icon: '📦', label: 'items[0].quantity', tone: 'info' });
 
-  const error3TagCode = createJsonRenderElement('api-validation-error-3-code', 'smz.tag');
+  const error3TagCode = createJsonRenderElement('api-validation-error-3-code', 'Tag');
 
   error3TagCode.setProps({ label: 'INSUFFICIENT_STOCK', tone: 'danger' });
 
-  const error3TagSeverity = createJsonRenderElement('api-validation-error-3-severity', 'smz.tag');
+  const error3TagSeverity = createJsonRenderElement('api-validation-error-3-severity', 'Tag');
 
   error3TagSeverity.setProps({ label: 'inventory', tone: 'neutral' });
 
-  const error3Message = createJsonRenderElement('api-validation-error-3-message', 'smz.text');
+  const error3Message = createJsonRenderElement('api-validation-error-3-message', 'Text');
 
   error3Message.setProps({
     variant: 'danger',
@@ -239,33 +241,33 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
   errorBlock3.appendChild(error3Tags);
   errorBlock3.appendChild(error3Message);
 
-  const metaRow = createJsonRenderElement('api-validation-errors-meta-row', 'smz.row');
+  const metaRow = createJsonRenderElement('api-validation-errors-meta-row', 'Row');
 
   metaRow.setProps({ gap: 'sm', align: 'center' });
 
-  const metaCorrelation = createJsonRenderElement('api-validation-meta-correlation', 'smz.tag');
+  const metaCorrelation = createJsonRenderElement('api-validation-meta-correlation', 'Tag');
 
   metaCorrelation.setProps({ icon: '🧾', label: '8f3c1d9e…b1a901', tone: 'neutral' });
 
-  const metaVerb = createJsonRenderElement('api-validation-meta-verb', 'smz.tag');
+  const metaVerb = createJsonRenderElement('api-validation-meta-verb', 'Tag');
 
   metaVerb.setProps({ label: 'POST /api/v2/orders', tone: 'info' });
 
   metaRow.appendChild(metaCorrelation);
   metaRow.appendChild(metaVerb);
 
-  const metaCaption = createJsonRenderElement('api-validation-errors-meta-caption', 'smz.text');
+  const metaCaption = createJsonRenderElement('api-validation-errors-meta-caption', 'Text');
 
   metaCaption.setProps({
     variant: 'meta',
     text: 'Share the correlation id with support if you need help untangling server-side rules.',
   });
 
-  const linkRow = createJsonRenderElement('api-validation-errors-link-row', 'smz.row');
+  const linkRow = createJsonRenderElement('api-validation-errors-link-row', 'Row');
 
   linkRow.setProps({ gap: 'md', align: 'center' });
 
-  const linkBack = createJsonRenderElement('api-validation-errors-link-back', 'smz.link');
+  const linkBack = createJsonRenderElement('api-validation-errors-link-back', 'Link');
 
   linkBack.setProps({
     label: 'Back to the editor with my draft',
@@ -275,7 +277,7 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
     },
   });
 
-  const linkDocs = createJsonRenderElement('api-validation-errors-link-docs', 'smz.link');
+  const linkDocs = createJsonRenderElement('api-validation-errors-link-docs', 'Link');
 
   linkDocs.setProps({
     label: 'How validation errors work',
@@ -288,7 +290,7 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
   linkRow.appendChild(linkBack);
   linkRow.appendChild(linkDocs);
 
-  const stack = createJsonRenderElement('api-validation-errors-stack', 'smz.stack');
+  const stack = createJsonRenderElement('api-validation-errors-stack', 'Stack');
 
   stack.appendChild(statusRow);
   stack.appendChild(intro);

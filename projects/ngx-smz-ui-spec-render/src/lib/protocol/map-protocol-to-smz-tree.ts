@@ -21,6 +21,8 @@ const FIELD_NODE_TYPES: ReadonlySet<string> = new Set([
   'smz.field.checkbox',
 ]);
 
+const SMZ_TEXT_VARIANTS: ReadonlySet<string> = new Set(['body', 'muted', 'emphasis', 'danger', 'meta']);
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -81,6 +83,20 @@ function mapStackProps(raw: Record<string, unknown> | undefined): Record<string,
   }
 
   return { ...raw };
+}
+
+function mapGenericPassthrough(node: ProtocolNestedNode, state: unknown, smzType: SmzNode['type']): SmzNode {
+  const mappedChildren = (node.children ?? []).map((child) =>
+    mapNestedSpecificationNodeToSmzNode(child, state),
+  );
+  const props = node.props;
+
+  return {
+    id: node.id,
+    type: smzType,
+    ...(props !== undefined && Object.keys(props).length > 0 ? { props: { ...props } } : {}),
+    ...(mappedChildren.length > 0 ? { children: mappedChildren } : {}),
+  };
 }
 
 function mapNativeNestedToSmzNode(node: ProtocolNestedNode, state: unknown): SmzNode {
@@ -197,7 +213,9 @@ function mapInput(node: ProtocolNestedNode, state: unknown): SmzNode {
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
   const label = typeof props['label'] === 'string' ? props['label'] : name;
   const placeholder = typeof props['placeholder'] === 'string' ? props['placeholder'] : undefined;
-  const validators = checksToValidators(props['checks']);
+  const validatorsFromChecks = checksToValidators(props['checks']);
+  const validatorsFromProps = isPlainObject(props['validators']) ? (props['validators'] as SmzValidatorsConfig) : undefined;
+  const validators = validatorsFromProps !== undefined ? validatorsFromProps : validatorsFromChecks;
   const smzType = inputType === 'password' ? 'smz.field.password' : 'smz.field.email';
   const valueProp = props['value'];
   let defaultValue: string | undefined;
@@ -232,7 +250,7 @@ function mapCheckbox(node: ProtocolNestedNode, state: unknown): SmzNode {
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
   const label = typeof props['label'] === 'string' ? props['label'] : name;
   const checkedBind = props['checked'];
-  let defaultValue = false;
+  let defaultValue = typeof props['defaultValue'] === 'boolean' ? props['defaultValue'] : false;
 
   if (isPlainObject(checkedBind) && typeof checkedBind['$bindState'] === 'string') {
     const initial = readStateAtPath(state, checkedBind['$bindState']);
@@ -278,21 +296,29 @@ function mapText(node: ProtocolNestedNode): SmzNode {
   const props = node.props ?? {};
   const body = props['body'];
   const text = props['text'];
-  let content = '';
+  const merged: Record<string, unknown> = { ...props };
 
   if (typeof body === 'string') {
-    content = body;
+    merged['text'] = body;
   }
   else if (typeof text === 'string') {
-    content = text;
+    merged['text'] = text;
+  }
+
+  if ('body' in merged) {
+    delete merged['body'];
+  }
+
+  const variant = merged['variant'];
+
+  if (variant !== undefined && typeof variant === 'string' && !SMZ_TEXT_VARIANTS.has(variant)) {
+    delete merged['variant'];
   }
 
   return {
     id: node.id,
     type: 'smz.text',
-    props: {
-      text: content,
-    },
+    props: merged,
   };
 }
 
@@ -359,6 +385,24 @@ export function mapNestedSpecificationNodeToSmzNode(node: ProtocolNestedNode, st
   }
   case 'Text': {
     return mapText(node);
+  }
+  case 'CenteredContainer': {
+    return mapGenericPassthrough(node, state, 'smz.centered-container');
+  }
+  case 'Heading': {
+    return mapGenericPassthrough(node, state, 'smz.heading');
+  }
+  case 'Form': {
+    return mapGenericPassthrough(node, state, 'smz.form');
+  }
+  case 'Link': {
+    return mapGenericPassthrough(node, state, 'smz.link');
+  }
+  case 'Row': {
+    return mapGenericPassthrough(node, state, 'smz.row');
+  }
+  case 'Tag': {
+    return mapGenericPassthrough(node, state, 'smz.tag');
   }
   default: {
     throw new Error(`Cannot map element kind "${node.type}" to SMZ nodes.`);

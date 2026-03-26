@@ -3,25 +3,25 @@
   "root": "create-supplier-card",
   "elements": {
     "create-supplier-card": {
-      "type": "smz.card",
+      "type": "Card",
       "children": ["create-supplier-heading", "create-supplier-form"]
     },
     "create-supplier-heading": {
-      "type": "smz.heading",
+      "type": "Heading",
       "props": {
         "title": "Create supplier",
         "subtitle": "Pretend submission for the demo API"
       }
     },
     "create-supplier-form": {
-      "type": "smz.form",
+      "type": "Form",
       "props": {
         "formId": "create-supplier-form"
       },
       "children": ["supplier-name", "contact-email", "portal-secret", "preferred-vendor", "submit-create"]
     },
     "supplier-name": {
-      "type": "smz.field.email",
+      "type": "Input",
       "props": {
         "name": "supplierName",
         "label": "Supplier name",
@@ -32,8 +32,9 @@
       }
     },
     "contact-email": {
-      "type": "smz.field.email",
+      "type": "Input",
       "props": {
+        "type": "email",
         "name": "contactEmail",
         "label": "Contact email",
         "placeholder": "ops@supplier.example",
@@ -44,8 +45,9 @@
       }
     },
     "portal-secret": {
-      "type": "smz.field.password",
+      "type": "Input",
       "props": {
+        "type": "password",
         "name": "portalPassword",
         "label": "Portal password",
         "placeholder": "Temporary password",
@@ -55,7 +57,7 @@
       }
     },
     "preferred-vendor": {
-      "type": "smz.field.checkbox",
+      "type": "Checkbox",
       "props": {
         "name": "preferredVendor",
         "label": "Mark as preferred vendor",
@@ -63,7 +65,7 @@
       }
     },
     "submit-create": {
-      "type": "smz.button",
+      "type": "Button",
       "props": {
         "label": "Create supplier",
         "variant": "primary",

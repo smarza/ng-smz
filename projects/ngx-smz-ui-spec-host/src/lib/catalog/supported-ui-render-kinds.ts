@@ -6,10 +6,16 @@ import { isSmzNodeType } from '@ngx-smz/ui-spec-render';
 const SUPPORTED_PROTOCOL_ELEMENT_KINDS: ReadonlySet<string> = new Set([
   'Button',
   'Card',
+  'CenteredContainer',
   'Checkbox',
+  'Form',
+  'Heading',
   'Input',
+  'Link',
   'Page',
+  'Row',
   'Stack',
+  'Tag',
   'Text',
 ]);
 
