@@ -9,7 +9,16 @@
       "group": "build"
     },
     {
-      "label": "Run Demos",
+      "label": "Run Lib Demo",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Build smz-ui",
+        "Build smz-ui-layout",
+        "Start: Demos"
+      ]
+    },
+    {
+      "label": "Run Ui Spec Demo",
       "dependsOrder": "sequence",
       "dependsOn": [
         "Build smz-ui",
@@ -18,7 +27,7 @@
         "Build smz-json-render",
         "Build ui-render",
         "Start: UI spec demo API",
-        "Start: Demos"
+        "Start: UI spec demo"
       ]
     },
     {
@@ -56,6 +65,23 @@
       "label": "Start: Demos",
       "type": "npm",
       "script": "start:demos",
+      "group": "none",
+      "isBackground": true,
+      "options": {
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "presentation": {
+        "group": "groupA",
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Start: UI spec demo",
+      "type": "npm",
+      "script": "start:ui-spec-demo",
       "group": "none",
       "isBackground": true,
       "options": {

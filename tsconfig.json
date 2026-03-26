@@ -46,6 +46,9 @@
       "path": "./projects/demos/tsconfig.app.json"
     },
     {
+      "path": "./demo/ui-spec-demo/tsconfig.app.json"
+    },
+    {
       "path": "./projects/pwa-demo/tsconfig.app.json"
     }
   ]

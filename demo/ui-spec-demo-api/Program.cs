@@ -6,7 +6,7 @@ builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.WithOrigins("http://localhost:4105")
+        policy.WithOrigins("http://localhost:4105", "http://localhost:4106")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });

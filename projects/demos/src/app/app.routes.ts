@@ -54,18 +54,6 @@ export const routes: Routes = [
           import('./pages/demos/multi-tables/multi-tables-demo.component').then((m) => m.MultiTablesDemoComponent),
       },
       {
-        path: 'json-render',
-        loadComponent: () =>
-          import('./pages/demos/json-render/json-render-demo.component').then((m) => m.JsonRenderDemoComponent),
-      },
-      {
-        path: 'ui-spec-ui-render',
-        loadComponent: () =>
-          import('./pages/demos/ui-spec-ui-render/ui-spec-ui-render-demo.component').then(
-            (m) => m.UiSpecUiRenderDemoComponent,
-          ),
-      },
-      {
         path: 'document',
         loadComponent: () =>
           import('./pages/demos/document/document-demo.component').then((m) => m.DocumentDemoComponent),

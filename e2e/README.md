@@ -1,6 +1,6 @@
-# Playwright E2E (demos)
+# Playwright E2E (demos + ui-spec-demo)
 
-End-to-end tests for the **demos** Angular app (`projects/demos`), focused on **forms** builder use cases. Configuration lives at the repo root: `playwright.config.ts`.
+End-to-end tests target two Angular apps: **`projects/demos`** (forms demos on port **4105**) and **`demo/ui-spec-demo`** (JSON render + UI spec / UI render on port **4106**). Configuration lives at the repo root: `playwright.config.ts`.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ End-to-end tests for the **demos** Angular app (`projects/demos`), focused on **
 pnpm run e2e
 ```
 
-This runs `playwright test`, which starts **demos** via `webServer` (`pnpm run start:demos` on port **4105**) unless a server is already running locally.
+This runs `playwright test`, which starts both dev servers via `webServer` (`pnpm run start:demos` on **4105** and `pnpm run start:ui-spec-demo` on **4106**) unless servers are already running locally.
 
 ### CI parity
 

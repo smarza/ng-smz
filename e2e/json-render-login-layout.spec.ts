@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('JSON render login layout (demos)', () => {
+test.describe('JSON render login layout (ui-spec-demo)', () => {
   test('shows heading and interactive login structure from declarative spec', async ({ page }) => {
     await page.goto('/json-render');
 

@@ -40,8 +40,6 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       { path: 'gauge', label: 'Gauge' },
       // { path: 'html-viewer', label: 'HTML Viewer' },
       // { path: 'info-date', label: 'Info Date' },
-      { path: 'json-render', label: 'JSON Render' },
-      { path: 'ui-spec-ui-render', label: 'UI spec + UI render' },
       // { path: 'menu', label: 'Menu' },
       // { path: 'messages', label: 'Messages' },
       { path: 'multi-tables', label: 'Multi Tables' },
@@ -57,14 +55,6 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       // { path: 'ui-block', label: 'UI Block' },
       // { path: 'ui-guides', label: 'UI Guides' },
       // { path: 'viewport', label: 'Viewport' },
-    ],
-  },
-  {
-    id: 'features',
-    label: 'Features',
-    items: [
-      { path: 'json-render', label: 'Declarative Login' },
-      { path: 'ui-spec-ui-render', label: 'UI spec + UI render' },
     ],
   },
 ];

@@ -11,6 +11,7 @@ module.exports = {
         "project": [
             "./e2e/tsconfig.eslint.json",
             "./projects/demos/tsconfig.app.eslint.json",
+            "./demo/ui-spec-demo/tsconfig.app.eslint.json",
             "./projects/ngx-smz-ui/tsconfig.lib.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
             "./projects/ngx-smz-json-render/tsconfig.eslint.json",

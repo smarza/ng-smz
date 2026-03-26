@@ -28,11 +28,16 @@ dotnet run
 
 ## Port already in use (5097)
 
-If **`dotnet run`** fails with **address already in use**, another process (often a previous demo API from **Run Demos** or a terminal) is still bound to **5097**. Stop that process, or use the VS Code task **Start: UI spec demo API** / **Run Demos**: it runs `scripts/start-demo-api.ps1`, which **skips** starting a second listener when port **5097** is already accepting connections and still prints the line VS Code expects so **`start:demos`** can proceed.
+**`scripts/start-demo-api.ps1`** (used by **Start: UI spec demo API** / **Run Ui Spec Demo**) **stops any process already listening on 5097**, then runs **`dotnet run`** in **that** terminal. The Kestrel process is part of the same console process tree: **closing that terminal** (or **Ctrl+C** in it) stops the API. There is no separate “stop” task—VS Code compound tasks do not expose a hook that runs when another task’s terminal closes.
+
+To keep the old “do not kill; exit if the port is busy” behavior:  
+`powershell -File scripts/start-demo-api.ps1 -KillExistingIfPortInUse:$false`
+
+If **`dotnet run`** fails with **address already in use** after that, find the PID with **`Get-NetTCPConnection -LocalPort 5097`** and stop it manually.
 
 ## CORS
 
-**CORS** allows the **demos** dev origin **`http://localhost:4105`** (`pnpm run start:demos`). The Angular app calls this API by full URL; alternatively you can add a **dev proxy** in `projects/demos` and use same-origin `/api` (see feature `quickstart.md`).
+**CORS** allows the Angular dev origins **`http://localhost:4105`** (`pnpm run start:demos`) and **`http://localhost:4106`** (`pnpm run start:ui-spec-demo`). The app calls this API by full URL; alternatively you can add a **dev proxy** and use same-origin `/api` (see feature `quickstart.md`).
 
 ## curl
 
@@ -45,6 +50,6 @@ JSON payloads live under `Specs/` and are copied to the output directory on buil
 
 ## CI and merge-blocking E2E
 
-The merge-blocking workflow **`.github/workflows/e2e-demos.yml`** does **not** install .NET or run this API. Playwright scenarios under `e2e/ui-spec-ui-render-*.spec.ts` are **offline-safe**: they exercise tabs and the **API** tab UI without requiring a successful HTTP response from Kestrel. To validate end-to-end fetch from the browser, run **`pnpm run start:demos`** and **`dotnet run`** locally as described above.
+The merge-blocking workflow **`.github/workflows/e2e-demos.yml`** does **not** install .NET or run this API. Playwright scenarios under `e2e/ui-spec-ui-render-*.spec.ts` are **offline-safe**: they exercise tabs and the **API** tab UI without requiring a successful HTTP response from Kestrel. To validate end-to-end fetch from the browser, run **`pnpm run start:ui-spec-demo`** and **`dotnet run`** locally as described above.
 
 Per `specs/230-ui-spec-ui-render/plan.md`, adding **`dotnet build`** to CI for this folder is **optional** and not required for current E2E coverage.
