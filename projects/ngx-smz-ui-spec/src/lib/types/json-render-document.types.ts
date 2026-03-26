@@ -1,10 +1,12 @@
-import type { JsonRenderNestedElementNode } from './json-render-nested-element.types';
+import type { JsonRenderElementNode } from './json-render-element.types';
 
 /**
- * Canonical nested document shape: version + root element (+ optional initial state).
+ * Canonical json-render protocol document: **version**, string **root** (element id), flat **elements** registry,
+ * optional **state** (see `json-render-documentation.md`).
  */
-export interface JsonRenderNestedSpecificationDocument {
+export interface JsonRenderSpecificationDocument {
   readonly version: string;
-  readonly root: JsonRenderNestedElementNode;
+  readonly root: string;
+  readonly elements: Readonly<Record<string, JsonRenderElementNode>>;
   readonly state?: Readonly<Record<string, unknown>>;
 }

@@ -2,118 +2,12 @@ import type { UiSpecificationValidationIssue } from '../types/ui-specification-v
 
 import {
   collectFormIdsFromFlatElements,
-  collectFormIdsFromNestedNodes,
-  type ProtocolNestedElementNode,
   validateOptionalDocumentState,
   validateProtocolFieldsOnFlatElement,
-  validateProtocolFieldsOnNestedNode,
 } from './validate-json-render-protocol';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function collectNestedNodesDepthFirst(node: unknown, out: ProtocolNestedElementNode[]): void {
-  if (!isPlainObject(node)) {
-    throw new Error('Invalid node');
-  }
-
-  out.push(node as unknown as ProtocolNestedElementNode);
-
-  const children = node['children'];
-
-  if (children === undefined) {
-    return;
-  }
-
-  if (!Array.isArray(children)) {
-    throw new Error('Invalid children');
-  }
-
-  for (const child of children) {
-    collectNestedNodesDepthFirst(child, out);
-  }
-}
-
-function validateNestedSpecification(root: Record<string, unknown>): UiSpecificationValidationIssue[] {
-  const issues: UiSpecificationValidationIssue[] = [];
-  const flat: ProtocolNestedElementNode[] = [];
-
-  try {
-    collectNestedNodesDepthFirst(root, flat);
-  }
-  catch {
-    return [
-      {
-        code: 'INVALID_SPEC_SHAPE',
-        message: 'Specification tree could not be traversed (invalid children structure).',
-      },
-    ];
-  }
-
-  const seenIds = new Map<string, string>();
-
-  for (const node of flat) {
-    if (typeof node.id !== 'string' || node.id === '') {
-      issues.push({
-        code: 'MISSING_NODE_ID',
-        message: 'Every node must have a non-empty string id.',
-      });
-
-      continue;
-    }
-
-    if (seenIds.has(node.id)) {
-      issues.push({
-        code: 'DUPLICATE_NODE_ID',
-        message: `Duplicate node id "${node.id}".`,
-        nodeId: node.id,
-      });
-    }
-    else {
-      seenIds.set(node.id, node.id);
-    }
-
-    if (typeof node.type !== 'string' || node.type === '') {
-      issues.push({
-        code: 'MISSING_REQUIRED_PROP',
-        message: 'Every node must have a non-empty string type.',
-        nodeId: node.id,
-      });
-    }
-
-    if (node.props !== undefined && !isPlainObject(node.props)) {
-      issues.push({
-        code: 'INVALID_SPEC_SHAPE',
-        message: 'Node props, when present, must be a plain object.',
-        nodeId: node.id,
-      });
-    }
-
-    if (node.children !== undefined && !Array.isArray(node.children)) {
-      issues.push({
-        code: 'INVALID_SPEC_SHAPE',
-        message: 'Node children, when present, must be an array.',
-        nodeId: node.id,
-      });
-    }
-  }
-
-  const formIds = collectFormIdsFromNestedNodes(flat);
-
-  for (const node of flat) {
-    if (typeof node.id !== 'string' || node.id === '') {
-      continue;
-    }
-
-    if (typeof node.type !== 'string' || node.type === '') {
-      continue;
-    }
-
-    validateProtocolFieldsOnNestedNode(node, formIds, issues);
-  }
-
-  return issues;
 }
 
 function validateFlatSpecification(spec: Record<string, unknown>): UiSpecificationValidationIssue[] {
@@ -247,8 +141,7 @@ function validateFlatSpecification(spec: Record<string, unknown>): UiSpecificati
 }
 
 /**
- * Structural and protocol validation for json-render-shaped UI specifications (**FR-013**): nested roots,
- * flat `root` + `elements`, expressions in props, repeat/visible/watch, and submit/form references.
+ * Structural and protocol validation for **canonical** json-render documents (string `root` + flat `elements`).
  */
 export function validateUiSpecification(spec: unknown): UiSpecificationValidationIssue[] {
   if (!isPlainObject(spec)) {
@@ -284,22 +177,16 @@ export function validateUiSpecification(spec: unknown): UiSpecificationValidatio
 
   const rootValue = spec['root'];
 
-  if (typeof rootValue === 'string') {
-    issues.push(...validateFlatSpecification(spec));
+  if (typeof rootValue !== 'string' || rootValue === '') {
+    issues.push({
+      code: 'INVALID_SPEC_SHAPE',
+      message: 'Specification root must be a non-empty string element id (canonical json-render protocol).',
+    });
 
     return issues;
   }
 
-  if (isPlainObject(rootValue)) {
-    issues.push(...validateNestedSpecification(rootValue));
-
-    return issues;
-  }
-
-  issues.push({
-    code: 'INVALID_SPEC_SHAPE',
-    message: 'Specification root must be a string element id or an element object.',
-  });
+  issues.push(...validateFlatSpecification(spec));
 
   return issues;
 }

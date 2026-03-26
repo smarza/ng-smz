@@ -34,9 +34,12 @@ describe('UiRenderSpecificationInput (US1 — JSON vs Build() interchange)', () 
   it('surfaces specification_invalid with issues when the document is structurally invalid', () => {
     const outcome = resolveUiRenderSpecificationHostOutcome({
       version: '1.0.0',
-      root: {
-        id: 'only-root',
-        type: '',
+      root: 'only-root',
+      elements: {
+        'only-root': {
+          type: '',
+          children: [],
+        },
       },
     });
 

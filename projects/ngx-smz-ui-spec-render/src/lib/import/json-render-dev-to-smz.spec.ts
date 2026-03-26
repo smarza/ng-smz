@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { validateSpec } from '../validation/validate-spec';
 
-import { isNativeSmzJsonRenderSpec, normalizeSmzJsonRenderSpecInput } from './json-render-dev-to-smz';
+import { normalizeSmzJsonRenderSpecInput } from './json-render-dev-to-smz';
 
 const playgroundLoginFixture = {
+  version: '0.1.0',
   root: 'login-container',
   elements: {
     'login-container': {
@@ -103,27 +104,13 @@ const playgroundLoginFixture = {
 };
 
 describe('normalizeSmzJsonRenderSpecInput', () => {
-  it('returns native SMZ specs unchanged', () => {
-    const native = {
-      version: '0.1.0',
-      root: {
-        id: 'p',
-        type: 'smz.page',
-        children: [],
-      },
-    };
-
-    expect(isNativeSmzJsonRenderSpec(native)).toBe(true);
-    expect(normalizeSmzJsonRenderSpecInput(native)).toBe(native);
-  });
-
   it('converts json-render.dev elements documents to a spec that passes validation', () => {
     const normalized = normalizeSmzJsonRenderSpecInput(playgroundLoginFixture);
 
     expect(normalized.version).toBe('0.1.0');
-    expect(normalized.root.type).toBe('smz.page');
+    expect(normalized.root.type).toBe('smz.card');
 
-    const issues = validateSpec(normalized);
+    const issues = validateSpec(playgroundLoginFixture);
 
     expect(issues).toEqual([]);
   });

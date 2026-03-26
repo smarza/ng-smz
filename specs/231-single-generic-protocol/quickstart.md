@@ -53,7 +53,7 @@ If CI or `e2e-demos` gains new path-mapped dependencies, update `.github/workflo
 
 ## 5. Definition of done (cross-check)
 
-- [ ] No public `SmzJsonRendererComponent` / `smz-json-renderer` export or primary doc path
-- [ ] Single interchange contract documented; `contracts/canonical-json-render-protocol.md` satisfied
-- [ ] No required dual “generic vs SMZ-native” public conversion
-- [ ] Negative tests still yield structured validation failures
+- [x] No public `SmzJsonRendererComponent` / `smz-json-renderer` export or primary doc path
+- [x] Single interchange contract documented; `contracts/canonical-json-render-protocol.md` satisfied
+- [x] No required dual “generic vs SMZ-native” public conversion
+- [x] Negative tests still yield structured validation failures

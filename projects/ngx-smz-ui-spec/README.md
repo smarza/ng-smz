@@ -1,6 +1,6 @@
 # `@ngx-smz/ui-spec`
 
-Generic **json-render** contracts, validation, and (in later phases) fluent builders whose `Build()` output is interchangeable with conformant JSON (**FR-011**).
+Generic **json-render** contracts, validation, and fluent builders whose `Build()` output is interchangeable with conformant JSON (**FR-011**).
 
 ## Interchangeability
 
@@ -13,10 +13,10 @@ Shared sample specifications for Vitest live under:
 
 `projects/ngx-smz-ui-spec/src/testing/fixtures/`
 
-The **login** nested-tree sample (`login-spec-playground.json`) matches the demo asset `demo/ui-spec-demo/src/assets/json-render/login-spec.json` and is used for User Story 1 interchange tests.
+The **login** flat canonical sample (`login-spec-playground.json`) aligns with the demo asset `demo/ui-spec-demo/src/assets/ui-spec/login-spec-playground.json` and is used for User Story 1 interchange tests.
 
 Curated **negative** JSON lives under `projects/ngx-smz-ui-spec/src/testing/negative-fixtures/` for structured validation error coverage (**SC-003**).
 
 ## Builders
 
-Fluent **`JsonRenderNestedElementBuilder`** and **`UiSpecificationDocumentBuilder`** produce nested documents with reactive **`Build()`** (`Signal`) outputs—interchangeable with conformant JSON at the renderer boundary. See `src/lib/builders/`.
+Fluent **`JsonRenderElementBuilder`** and **`UiSpecificationDocumentBuilder`** produce **canonical** documents (`version`, string `root`, flat `elements`) with reactive **`Build()`** (`Signal`) outputs—interchangeable with conformant JSON at the renderer boundary. See `src/lib/builders/`.

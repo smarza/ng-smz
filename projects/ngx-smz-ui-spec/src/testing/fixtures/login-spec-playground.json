@@ -1,98 +1,87 @@
 {
   "version": "0.1.0",
-  "root": {
-    "id": "login-page",
-    "type": "smz.page",
-    "props": {
-      "title": "Login"
+  "root": "login-page",
+  "elements": {
+    "login-page": {
+      "type": "smz.page",
+      "props": {
+        "title": "Login"
+      },
+      "children": ["login-container"]
     },
-    "children": [
-      {
-        "id": "login-container",
-        "type": "smz.centered-container",
-        "children": [
-          {
-            "id": "login-card",
-            "type": "smz.card",
-            "children": [
-              {
-                "id": "login-heading",
-                "type": "smz.heading",
-                "props": {
-                  "title": "Welcome back",
-                  "subtitle": "Sign in to continue"
-                }
-              },
-              {
-                "id": "login-form",
-                "type": "smz.form",
-                "props": {
-                  "formId": "login-form"
-                },
-                "children": [
-                  {
-                    "id": "email",
-                    "type": "smz.field.email",
-                    "props": {
-                      "name": "email",
-                      "label": "Email",
-                      "placeholder": "you@example.com",
-                      "validators": {
-                        "required": true,
-                        "email": true
-                      }
-                    }
-                  },
-                  {
-                    "id": "password",
-                    "type": "smz.field.password",
-                    "props": {
-                      "name": "password",
-                      "label": "Password",
-                      "placeholder": "Enter your password",
-                      "validators": {
-                        "required": true
-                      }
-                    }
-                  },
-                  {
-                    "id": "rememberMe",
-                    "type": "smz.field.checkbox",
-                    "props": {
-                      "name": "rememberMe",
-                      "label": "Remember me",
-                      "defaultValue": true
-                    }
-                  },
-                  {
-                    "id": "submit",
-                    "type": "smz.button",
-                    "props": {
-                      "label": "Sign in",
-                      "variant": "primary",
-                      "action": {
-                        "type": "submit",
-                        "formId": "login-form"
-                      }
-                    }
-                  },
-                  {
-                    "id": "forgot-password",
-                    "type": "smz.link",
-                    "props": {
-                      "label": "Forgot password?",
-                      "action": {
-                        "type": "navigate",
-                        "to": "/forgot-password"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+    "login-container": {
+      "type": "smz.centered-container",
+      "children": ["login-card"]
+    },
+    "login-card": {
+      "type": "smz.card",
+      "children": ["login-heading", "login-form"]
+    },
+    "login-heading": {
+      "type": "smz.heading",
+      "props": {
+        "title": "Welcome back",
+        "subtitle": "Sign in to continue"
       }
-    ]
+    },
+    "login-form": {
+      "type": "smz.form",
+      "props": {
+        "formId": "login-form"
+      },
+      "children": ["email", "password", "rememberMe", "submit", "forgot-password"]
+    },
+    "email": {
+      "type": "smz.field.email",
+      "props": {
+        "name": "email",
+        "label": "Email",
+        "placeholder": "you@example.com",
+        "validators": {
+          "required": true,
+          "email": true
+        }
+      }
+    },
+    "password": {
+      "type": "smz.field.password",
+      "props": {
+        "name": "password",
+        "label": "Password",
+        "placeholder": "Enter your password",
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "rememberMe": {
+      "type": "smz.field.checkbox",
+      "props": {
+        "name": "rememberMe",
+        "label": "Remember me",
+        "defaultValue": true
+      }
+    },
+    "submit": {
+      "type": "smz.button",
+      "props": {
+        "label": "Sign in",
+        "variant": "primary",
+        "action": {
+          "type": "submit",
+          "formId": "login-form"
+        }
+      }
+    },
+    "forgot-password": {
+      "type": "smz.link",
+      "props": {
+        "label": "Forgot password?",
+        "action": {
+          "type": "navigate",
+          "to": "/forgot-password"
+        }
+      }
+    }
   }
 }

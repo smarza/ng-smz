@@ -10,7 +10,7 @@ description: >-
 
 ## When to use this skill
 
-Apply when the user wants **TypeScript** that builds a **`JsonRenderNestedSpecificationDocument`** via **`UiSpecificationDocumentBuilder`**, **`JsonRenderNestedElementBuilder`**, and **`createJsonRenderNestedElement`**, and passes the result to the declarative renderer host.
+Apply when the user wants **TypeScript** that builds a **`JsonRenderSpecificationDocument`** via **`UiSpecificationDocumentBuilder`**, **`JsonRenderElementBuilder`**, and **`createJsonRenderElement`**, and passes the result to the declarative renderer host.
 
 ## Rules you MUST follow
 
@@ -21,7 +21,7 @@ Read and apply **[protocol rules](../_shared/protocol-rules.md)**. The **logical
 From **`@ngx-smz/ui-spec`** (adjust path aliases to the consumer project):
 
 - **`createUiSpecificationDocumentBuilder`**, **`UiSpecificationDocumentBuilder`**
-- **`createJsonRenderNestedElement`**, **`JsonRenderNestedElementBuilder`**
+- **`createJsonRenderElement`**, **`JsonRenderElementBuilder`**
 - **`validateUiSpecification`** when validating before bind
 
 Document **`Build()`** returns a **Signal** of the document (or `null` until root is set) — hosts pass the **specification value** into **`@ngx-smz/ui-spec-host`** using the same **canonical input** type as static JSON (**FR-011**).
@@ -29,7 +29,7 @@ Document **`Build()`** returns a **Signal** of the document (or `null` until roo
 ## Workflow
 
 1. **Mirror structure**  
-   For each node in the target tree, compose **`JsonRenderNestedElementBuilder`** chains that set **`id`**, **`type`**, **`props`**, **`children`**, and optional **`visible`**, **`repeat`**, **`watch`**, **`on`** consistent with the protocol types.
+   For each node in the target tree, compose **`JsonRenderElementBuilder`** chains that set **`elementId`**, **`type`**, **`props`**, **`appendChild`**, and optional **`visible`**, **`repeat`**, **`watch`**, **`on`** consistent with the protocol types. The document builder collects a flat **`elements`** map and string **`root`**.
 
 2. **Document builder**  
    - **`setVersion`**, **`setRoot`**, **`setState`** as needed.  
@@ -37,7 +37,7 @@ Document **`Build()`** returns a **Signal** of the document (or `null` until roo
 
 3. **Host wiring**  
    - Pass **`Build()`** output (or the unwrapped document signal) into **`@ngx-smz/ui-spec-host`**’s documented component API.  
-   - Subscribe to **`hostOutcome`**, **`action`**, and **`stateBindingChange`** per **`projects/ngx-smz-ui-spec-host/docs/host-integration.md`**.
+   - Subscribe to **`hostOutcome`**, **`action`**, and **`stateBindingChange`** per **`projects/ngx-smz/ui-spec-host/docs/host-integration.md`**.
 
 4. **Imports**  
    - Do **not** import SMZ catalog implementation types into **`@ngx-smz/ui-spec`**-level modules — keep builder code free of **`@ngx-smz/core`** symbols in the same files as public re-exports if your layering forbids it (**FR-004**).

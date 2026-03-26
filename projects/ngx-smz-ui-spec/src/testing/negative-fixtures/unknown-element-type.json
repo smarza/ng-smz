@@ -1,7 +1,9 @@
 {
   "version": "1.0.0",
-  "root": {
-    "id": "a",
-    "type": 123
+  "root": "a",
+  "elements": {
+    "a": {
+      "type": 123
+    }
   }
 }

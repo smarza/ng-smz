@@ -4,16 +4,15 @@ import { convertValidatedUiSpecificationToSmzJsonRenderSpec } from './convert-va
 
 describe('convertValidatedUiSpecificationToSmzJsonRenderSpec (FR-025, FR-026)', () => {
   it('maps generic protocol vocabulary to internal smz nodes without requiring a separate SMZ-only interchange file', () => {
-    const protocolNested: unknown = {
+    const protocolFlat: unknown = {
       version: '1.0.0',
-      root: {
-        id: 'page-root',
-        type: 'Page',
-        children: [],
+      root: 'page-root',
+      elements: {
+        'page-root': { type: 'Page', children: [] },
       },
     };
 
-    const result = convertValidatedUiSpecificationToSmzJsonRenderSpec(protocolNested);
+    const result = convertValidatedUiSpecificationToSmzJsonRenderSpec(protocolFlat);
 
     expect(typeof result.root).toBe('object');
     expect(result.root).not.toBeNull();
@@ -23,18 +22,17 @@ describe('convertValidatedUiSpecificationToSmzJsonRenderSpec (FR-025, FR-026)', 
     }
   });
 
-  it('passes through an all-smz nested tree as the internal render model', () => {
-    const nativeNested: unknown = {
+  it('normalizes flat smz catalog elements to the internal render model', () => {
+    const nativeFlat: unknown = {
       version: '0.1.0',
-      root: {
-        id: 'login-card',
-        type: 'smz.card',
-        children: [],
+      root: 'login-card',
+      elements: {
+        'login-card': { type: 'smz.card', children: [] },
       },
     };
 
-    const result = convertValidatedUiSpecificationToSmzJsonRenderSpec(nativeNested);
+    const result = convertValidatedUiSpecificationToSmzJsonRenderSpec(nativeFlat);
 
-    expect(result).toBe(nativeNested);
+    expect(result.root.type).toBe('smz.card');
   });
 });

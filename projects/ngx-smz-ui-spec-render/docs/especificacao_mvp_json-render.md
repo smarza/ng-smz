@@ -1,5 +1,7 @@
 # Especificação do MVP — `@ngx-smz/ui-spec-render`
 
+> **Histórico (2026-03-26)** — Documento de arquivo do MVP inicial. O protocolo normativo e o formato de intercâmbio atuais estão em [`json-render-documentation.md`](./json-render-documentation.md). Não use este ficheiro como fonte de requisitos correntes sem cruzar com essa documentação.
+
 ## 1. Visão geral
 
 O objetivo deste MVP é criar uma primeira implementação funcional do pacote `@ngx-smz/ui-spec-render`, capaz de receber um spec declarativo baseado no ecossistema `json-render` e renderizar uma interface real em Angular usando `ngx-smz/core` como camada principal de abstração visual e comportamental.

@@ -7,6 +7,12 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
 [Unreleased]
 
+### Alterado (breaking)
+
+- **`@ngx-smz/ui-spec`**: interchange público alinhado ao protocolo json-render **canônico** (`version`, `root` como **id de elemento** em string, mapa **`elements`**, `children` como **ids**). Tipos e builders renomeados (`JsonRenderSpecificationDocument`, `JsonRenderElementNode`, `JsonRenderElementBuilder`, `createJsonRenderElement`); removidos o modelo aninhado anterior como formato público.
+- **`@ngx-smz/ui-spec-render`**: `validateSpec` valida documentos **flat** canónicos e aplica regras do catálogo SMZ após `normalizeSmzJsonRenderSpecInput`; removidos `SmzJsonRendererComponent` e testes dedicados; mapeamento de protocolo genérico (`Page` / `Card` / …) e conversão flat **smz.*** movidos para `map-protocol-to-smz-tree.ts`; ponte json-render.dev simplificada em `json-render-dev-to-smz.ts`.
+- **`@ngx-smz/ui-spec-host`**: `convertValidatedUiSpecificationToSmzJsonRenderSpec` aceita apenas documentos canónicos (string `root` + `elements`); removidos deteção multi-formato e `map-nested-specification-to-smz-tree` do host (lógica no render).
+
 ### Alterado
 - **Pacotes publicados**: renomeação coordenada **`@ngx-smz/json-render`** → **`@ngx-smz/ui-spec-render`** e **`@ngx-smz/ui-render`** → **`@ngx-smz/ui-spec-host`**; pastas **`projects/ngx-smz-ui-spec-render`** e **`projects/ngx-smz-ui-spec-host`**; `tsconfig` **`paths`**, **`angular.json`**, scripts npm, workflow **E2E**, e tarefas VS Code atualizados (**A-011**, **FR-029**–**FR-031**).
 - **`demo/ui-spec-demo`**: removida a rota e a página dedicadas **`/json-render`**; o fluxo integrado permanece em **`/ui-spec-ui-render`** (**FR-027**).

@@ -6,14 +6,16 @@ describe('unsupported catalog kinds (US3)', () => {
   it('surfaces render_unsupported with structured issues for unknown element kinds', () => {
     const specification: unknown = {
       version: '1.0.0',
-      root: {
-        id: 'root',
-        type: 'Metric',
-        props: {
-          label: 'Revenue',
-          value: '$1',
+      root: 'root',
+      elements: {
+        root: {
+          type: 'Metric',
+          props: {
+            label: 'Revenue',
+            value: '$1',
+          },
+          children: [],
         },
-        children: [],
       },
     };
 

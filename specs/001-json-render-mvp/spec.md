@@ -1,5 +1,7 @@
 # Feature Specification: Declarative login screen (JSON render MVP)
 
+> **Historical (2026-03-26)** — This feature spec describes the original MVP slice. Current interchange and product requirements for the single generic json-render protocol are in `specs/231-single-generic-protocol/spec.md` and `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md`. Do not treat nested-only or standalone-renderer requirements here as current mandatory scope unless reaffirmed by those documents.
+
 **Feature Branch**: `001-json-render-mvp`  
 **Created**: 2026-03-24  
 **Status**: Draft  

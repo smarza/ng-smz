@@ -17,7 +17,7 @@ describe('validateUiSpecification', () => {
     );
   });
 
-  it('accepts minimal nested specification', () => {
+  it('rejects nested root object (canonical protocol requires string root)', () => {
     const issues = validateUiSpecification({
       version: '1.0.0',
       root: {
@@ -27,7 +27,7 @@ describe('validateUiSpecification', () => {
       },
     });
 
-    expect(issues).toEqual([]);
+    expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });
 
   it('accepts minimal flat specification per json-render docs', () => {
@@ -49,24 +49,6 @@ describe('validateUiSpecification', () => {
     });
 
     expect(issues).toEqual([]);
-  });
-
-  it('reports duplicate nested node ids', () => {
-    const issues = validateUiSpecification({
-      version: '1.0.0',
-      root: {
-        id: 'dup',
-        type: 'Page',
-        children: [
-          {
-            id: 'dup',
-            type: 'Text',
-          },
-        ],
-      },
-    });
-
-    expect(issues.some((i) => i.code === 'DUPLICATE_NODE_ID')).toBe(true);
   });
 
   it('reports missing flat child reference', () => {

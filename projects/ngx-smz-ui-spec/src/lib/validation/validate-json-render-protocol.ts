@@ -19,37 +19,6 @@ function pushIssue(
   });
 }
 
-export interface ProtocolNestedElementNode {
-  readonly id: string;
-  readonly type: string;
-  readonly props?: Record<string, unknown>;
-  readonly children?: unknown[];
-  readonly visible?: unknown;
-  readonly repeat?: unknown;
-  readonly watch?: unknown;
-  readonly on?: unknown;
-}
-
-export function collectFormIdsFromNestedNodes(nodes: readonly ProtocolNestedElementNode[]): Set<string> {
-  const formIds = new Set<string>();
-
-  for (const node of nodes) {
-    const props = node.props;
-
-    if (props === undefined) {
-      continue;
-    }
-
-    const formId = props['formId'];
-
-    if (typeof formId === 'string' && formId !== '') {
-      formIds.add(formId);
-    }
-  }
-
-  return formIds;
-}
-
 function validateOptionalRepeat(
   repeat: unknown,
   nodeId: string,
@@ -215,32 +184,7 @@ export function validateOptionalDocumentState(
 }
 
 /**
- * Validates protocol constructs on a nested node after structural checks (**FR-013**).
- */
-export function validateProtocolFieldsOnNestedNode(
-  node: ProtocolNestedElementNode,
-  formIds: Set<string>,
-  issues: UiSpecificationValidationIssue[],
-): void {
-  const nodeId = node.id;
-
-  validateOptionalRepeat(node.repeat, nodeId, issues);
-  validateOptionalVisible(node.visible, nodeId, issues);
-  validateOptionalWatch(node.watch, nodeId, issues);
-  validateOptionalOn(node.on, nodeId, issues);
-
-  if (node.props !== undefined) {
-    if (!isPlainObject(node.props)) {
-      return;
-    }
-
-    validateJsonRenderValue(node.props, nodeId, issues, 0);
-    validateSubmitActionAgainstForms(node.props, nodeId, formIds, issues);
-  }
-}
-
-/**
- * Same as nested, for flat `elements` map entries (element id is the map key).
+ * Validates protocol constructs on flat `elements` map entries (element id is the map key).
  */
 export function validateProtocolFieldsOnFlatElement(
   element: Record<string, unknown>,

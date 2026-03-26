@@ -1,5 +1,7 @@
 import { validateUiSpecification } from '@ngx-smz/ui-spec';
 
+import { normalizeSmzJsonRenderSpecInput } from '../import/json-render-dev-to-smz';
+import type { SmzJsonRenderSpec } from '../types/json-render-spec.types';
 import type { SmzNode } from '../types/json-render-spec.types';
 import { isSmzNodeType } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
@@ -382,40 +384,44 @@ function mapUiSpecificationIssuesToSmzIssues(
 
 /**
  * Validates a JSON render specification (FR-010): delegates structural and protocol checks to
- * **`@ngx-smz/ui-spec`** (`validateUiSpecification`, **A-002**), then applies **SMZ catalog** rules
- * (known `smz.*` kinds, required props, navigate target policy). Nested **`root`** object only—flat
- * `root` + `elements` specs are rejected here; use **`validateUiSpecification`** directly for full protocol.
+ * **`@ngx-smz/ui-spec`** (`validateUiSpecification`), normalizes the **canonical** flat document to the
+ * internal nested model, then applies **SMZ catalog** rules (known `smz.*` kinds, required props, navigate
+ * target policy).
  */
 export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
-  if (!isPlainObject(spec)) {
-    return [
-      {
-        code: 'INVALID_SPEC_SHAPE',
-        message: 'Specification must be a non-null object.',
-      },
-    ];
-  }
-
-  if (typeof spec['root'] === 'string') {
-    return [
-      {
-        code: 'INVALID_SPEC_SHAPE',
-        message: 'Specification root must be an object.',
-      },
-    ];
-  }
-
   const protocolIssues = mapUiSpecificationIssuesToSmzIssues(validateUiSpecification(spec));
 
-  if (spec['root'] === undefined || spec['root'] === null) {
+  if (protocolIssues.length > 0) {
     return protocolIssues;
   }
 
-  const root = spec['root'];
-
-  if (!isPlainObject(root)) {
-    return protocolIssues;
+  if (!isPlainObject(spec) || typeof spec['root'] !== 'string' || spec['root'] === '') {
+    return [
+      {
+        code: 'INVALID_SPEC_SHAPE',
+        message: 'Specification must be a non-null object with a non-empty string root element id.',
+      },
+    ];
   }
+
+  let nested: SmzJsonRenderSpec;
+
+  try {
+    nested = normalizeSmzJsonRenderSpecInput(spec);
+  }
+  catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : 'Could not normalize specification for catalog validation.';
+
+    return [
+      {
+        code: 'INVALID_SPEC_SHAPE',
+        message,
+      },
+    ];
+  }
+
+  const root = nested.root;
 
   const flat: SmzNode[] = [];
 

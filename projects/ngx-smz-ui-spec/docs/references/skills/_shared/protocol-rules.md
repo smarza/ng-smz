@@ -10,28 +10,32 @@ These rules apply to **both** spec-generation and builder-code skills. Packaging
 | TypeScript contracts | `projects/ngx-smz-ui-spec/src/lib/types/` |
 | Renderer support vs gaps | `specs/230-ui-spec-ui-render/protocol-coverage-matrix.md` |
 
-## Document shape (nested specification)
+## Document shape (canonical json-render)
 
-Output MUST be expressible as **`JsonRenderNestedSpecificationDocument`**:
+Output MUST be expressible as **`JsonRenderSpecificationDocument`**:
 
 - **`version`**: Non-empty string (e.g. `0.1.0`).
-- **`root`**: A nested **`JsonRenderNestedElementNode`** tree.
+- **`root`**: Non-empty string — the **element id** of the entry node in the `elements` map (same pattern as upstream json-render: string pointer, not an embedded object tree).
+- **`elements`**: Flat map of element id → node (registry). Each node has **`type`**, optional **`props`**, optional **`children`** as an ordered list of **child element ids** (strings referencing keys in `elements`).
 - **`state`**: Optional initial state object when the screen reads defaults via **`$state`** / bindings per the normative doc.
 
-## Element node shape
+Fluent **`UiSpecificationDocumentBuilder`** / **`JsonRenderElementBuilder`** in **`@ngx-smz/ui-spec`** materialize this same canonical shape.
 
-Each **`JsonRenderNestedElementNode`** supports at least:
+## Element node shape (registry entry)
 
-- **`id`**: Stable string unique within the document.
+Each value in **`elements`** supports at least:
+
 - **`type`**: Protocol element kind (workspace json-render vocabulary — see normative doc and ui-spec types; do not invent ad hoc catalog names outside documented kinds).
 - **`props`**: Optional object; bindings use documented forms (e.g. **`$state`**, **`$bindState`** where applicable).
-- **`children`**: Optional ordered list of child nodes.
+- **`children`**: Optional ordered list of **child element ids** (strings), not nested node objects.
 - **`visible`**, **`repeat`**, **`watch`**, **`on`**: Only when required by the feature; must match validator expectations in **`@ngx-smz/ui-spec`**.
+
+Element **identity** is the map key (`elements[elementId]`); do not rely on a duplicate `id` field inside the node unless the normative doc requires it.
 
 ## Public API vocabulary (**FR-004**)
 
 - **`@ngx-smz/ui-spec`** public **TypeScript** exports use **generic json-render vocabulary** — no SMZ component implementation names in **public API identifiers**.
-- Generated **JSON** uses **protocol `type` strings** allowed by the normative specification for this workspace (nested tree). Do not mix in unrelated json-render **flat** catalog examples from upstream docs if they contradict the workspace nested contract without normalization.
+- Generated **JSON** uses **protocol `type` strings** allowed by the normative specification for this workspace (flat `root` + `elements`). Align with **`projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md`**; do not present a second “SMZ-only” on-the-wire interchange.
 
 ## Validation and renderer truth
 

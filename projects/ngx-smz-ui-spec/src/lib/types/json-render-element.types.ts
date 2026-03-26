@@ -1,13 +1,13 @@
 import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
 
 /**
- * Nested element tree node (workspace MVP shape and builder output).
+ * One entry in the canonical json-render **`elements`** map (`elements[elementId]`).
+ * **`children`** holds **child element ids** (references into the same map), not nested node objects.
  */
-export interface JsonRenderNestedElementNode {
-  readonly id: string;
+export interface JsonRenderElementNode {
   readonly type: string;
   readonly props?: Readonly<Record<string, unknown>>;
-  readonly children?: readonly JsonRenderNestedElementNode[];
+  readonly children?: readonly string[];
   readonly visible?: unknown;
   readonly repeat?: JsonRenderRepeatConfig;
   readonly watch?: Readonly<Record<string, unknown>>;

@@ -8,8 +8,6 @@ import { NgxSmzUiModule, provideSmzCoreLogging, SmzControlType, SmzLoader, SmzUi
 import { providePrimeNG } from 'primeng/config';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { SmzJsonRenderSpec } from '@ngx-smz/ui-spec-render';
-
 import { UiDeclarativeRendererComponent } from './ui-declarative-renderer.component';
 
 const testDialogsConfig = {
@@ -72,84 +70,74 @@ const testDialogsConfig = {
   charts: { emptyMessage: 'No data' },
 };
 
-const validLoginSpecification: SmzJsonRenderSpec = {
+const validLoginSpecification: unknown = {
   version: '0.1.0',
-  root: {
-    id: 'login-page',
-    type: 'smz.page',
-    children: [
-      {
-        id: 'login-container',
-        type: 'smz.centered-container',
-        children: [
-          {
-            id: 'login-card',
-            type: 'smz.card',
-            children: [
-              {
-                id: 'login-heading',
-                type: 'smz.heading',
-                props: {
-                  title: 'Welcome back',
-                  subtitle: 'Sign in',
-                },
-              },
-              {
-                id: 'login-form',
-                type: 'smz.form',
-                props: { formId: 'login-form' },
-                children: [
-                  {
-                    id: 'email',
-                    type: 'smz.field.email',
-                    props: {
-                      name: 'email',
-                      label: 'Email',
-                      validators: { required: true, email: true },
-                    },
-                  },
-                  {
-                    id: 'password',
-                    type: 'smz.field.password',
-                    props: {
-                      name: 'password',
-                      label: 'Password',
-                      validators: { required: true },
-                    },
-                  },
-                  {
-                    id: 'rememberMe',
-                    type: 'smz.field.checkbox',
-                    props: {
-                      name: 'rememberMe',
-                      label: 'Remember me',
-                      defaultValue: true,
-                    },
-                  },
-                  {
-                    id: 'submit',
-                    type: 'smz.button',
-                    props: {
-                      label: 'Sign in',
-                      variant: 'primary',
-                      action: { type: 'submit', formId: 'login-form' },
-                    },
-                  },
-                  {
-                    id: 'forgot-password',
-                    type: 'smz.link',
-                    props: {
-                      label: 'Forgot password?',
-                      action: { type: 'navigate', to: '/forgot-password' },
-                    },
-                  },
-                ],
-              },
-            ],
-          },
-        ],
+  root: 'login-page',
+  elements: {
+    'login-page': {
+      type: 'smz.page',
+      props: { title: 'Login' },
+      children: ['login-container'],
+    },
+    'login-container': {
+      type: 'smz.centered-container',
+      children: ['login-card'],
+    },
+    'login-card': {
+      type: 'smz.card',
+      children: ['login-heading', 'login-form'],
+    },
+    'login-heading': {
+      type: 'smz.heading',
+      props: {
+        title: 'Welcome back',
+        subtitle: 'Sign in',
       },
-    ],
+    },
+    'login-form': {
+      type: 'smz.form',
+      props: { formId: 'login-form' },
+      children: ['email', 'password', 'rememberMe', 'submit', 'forgot-password'],
+    },
+    email: {
+      type: 'smz.field.email',
+      props: {
+        name: 'email',
+        label: 'Email',
+        validators: { required: true, email: true },
+      },
+    },
+    password: {
+      type: 'smz.field.password',
+      props: {
+        name: 'password',
+        label: 'Password',
+        validators: { required: true },
+      },
+    },
+    rememberMe: {
+      type: 'smz.field.checkbox',
+      props: {
+        name: 'rememberMe',
+        label: 'Remember me',
+        defaultValue: true,
+      },
+    },
+    submit: {
+      type: 'smz.button',
+      props: {
+        label: 'Sign in',
+        variant: 'primary',
+        action: { type: 'submit', formId: 'login-form' },
+      },
+    },
+    'forgot-password': {
+      type: 'smz.link',
+      props: {
+        label: 'Forgot password?',
+        action: { type: 'navigate', to: '/forgot-password' },
+      },
+    },
   },
 };
 
@@ -202,9 +190,12 @@ describe('UiDeclarativeRendererComponent runtime specification replacement (US3)
 
     fixture.componentRef.setInput('spec', {
       version: '1.0.0',
-      root: {
-        id: 'only-root',
-        type: '',
+      root: 'only-root',
+      elements: {
+        'only-root': {
+          type: '',
+          children: [],
+        },
       },
     });
     fixture.detectChanges();

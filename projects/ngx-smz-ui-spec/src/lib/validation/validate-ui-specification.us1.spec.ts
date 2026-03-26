@@ -5,7 +5,7 @@ import loginSpecPlayground from '../../testing/fixtures/login-spec-playground.js
 import { validateUiSpecification } from './validate-ui-specification';
 
 describe('validateUiSpecification (US1 — playground login fixture)', () => {
-  it('accepts the reference nested login specification', () => {
+  it('accepts the reference flat login specification', () => {
     const spec: unknown = loginSpecPlayground;
     const issues = validateUiSpecification(spec);
 

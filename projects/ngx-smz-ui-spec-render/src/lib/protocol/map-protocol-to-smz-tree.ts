@@ -1,5 +1,19 @@
-import type { JsonRenderNestedElementNode } from '@ngx-smz/ui-spec';
-import type { SmzNode, SmzValidatorsConfig } from '@ngx-smz/ui-spec-render';
+import type { SmzNode, SmzValidatorsConfig } from '../types/json-render-spec.types';
+
+/**
+ * Nested tree used only while mapping **validated** flat protocol documents to the internal SMZ render model.
+ * Not a supported public interchange shape.
+ */
+interface ProtocolNestedNode {
+  readonly id: string;
+  readonly type: string;
+  readonly props?: Readonly<Record<string, unknown>>;
+  readonly children?: readonly ProtocolNestedNode[];
+  readonly visible?: unknown;
+  readonly repeat?: unknown;
+  readonly watch?: Readonly<Record<string, unknown>>;
+  readonly on?: Readonly<Record<string, unknown>>;
+}
 
 const FIELD_NODE_TYPES: ReadonlySet<string> = new Set([
   'smz.field.email',
@@ -69,9 +83,9 @@ function mapStackProps(raw: Record<string, unknown> | undefined): Record<string,
   return { ...raw };
 }
 
-function mapNativeNestedToSmzNode(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
+function mapNativeNestedToSmzNode(node: ProtocolNestedNode, state: unknown): SmzNode {
   const mappedChildren = (node.children ?? []).map((child) =>
-    mapNestedSpecificationNodeToSmzNode(child as JsonRenderNestedElementNode, state),
+    mapNestedSpecificationNodeToSmzNode(child, state),
   );
 
   return {
@@ -82,12 +96,10 @@ function mapNativeNestedToSmzNode(node: JsonRenderNestedElementNode, state: unkn
   };
 }
 
-function mapPage(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
+function mapPage(node: ProtocolNestedNode, state: unknown): SmzNode {
   const props = node.props ?? {};
   const title = typeof props['title'] === 'string' ? props['title'] : '';
-  const mappedChildren = (node.children ?? []).map((child) =>
-    mapNestedSpecificationNodeToSmzNode(child as JsonRenderNestedElementNode, state),
-  );
+  const mappedChildren = (node.children ?? []).map((child) => mapNestedSpecificationNodeToSmzNode(child, state));
 
   return {
     id: node.id,
@@ -97,7 +109,7 @@ function mapPage(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   };
 }
 
-function mapCard(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
+function mapCard(node: ProtocolNestedNode, state: unknown): SmzNode {
   const props = node.props ?? {};
   const title = typeof props['title'] === 'string' ? props['title'] : '';
   const description = typeof props['description'] === 'string' ? props['description'] : undefined;
@@ -115,7 +127,7 @@ function mapCard(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   }
 
   for (const child of node.children ?? []) {
-    innerNodes.push(mapNestedSpecificationNodeToSmzNode(child as JsonRenderNestedElementNode, state));
+    innerNodes.push(mapNestedSpecificationNodeToSmzNode(child, state));
   }
 
   return {
@@ -125,10 +137,8 @@ function mapCard(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   };
 }
 
-function mapStack(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
-  const materialized = (node.children ?? []).map((child) =>
-    mapNestedSpecificationNodeToSmzNode(child as JsonRenderNestedElementNode, state),
-  );
+function mapStack(node: ProtocolNestedNode, state: unknown): SmzNode {
+  const materialized = (node.children ?? []).map((child) => mapNestedSpecificationNodeToSmzNode(child, state));
 
   let fieldEnd = 0;
 
@@ -181,7 +191,7 @@ function mapStack(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   };
 }
 
-function mapInput(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
+function mapInput(node: ProtocolNestedNode, state: unknown): SmzNode {
   const props = node.props ?? {};
   const inputType = props['type'];
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
@@ -217,7 +227,7 @@ function mapInput(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
   };
 }
 
-function mapCheckbox(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
+function mapCheckbox(node: ProtocolNestedNode, state: unknown): SmzNode {
   const props = node.props ?? {};
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
   const label = typeof props['label'] === 'string' ? props['label'] : name;
@@ -247,7 +257,7 @@ function mapCheckbox(node: JsonRenderNestedElementNode, state: unknown): SmzNode
   };
 }
 
-function mapButton(node: JsonRenderNestedElementNode): SmzNode {
+function mapButton(node: ProtocolNestedNode): SmzNode {
   const props = node.props ?? {};
   const label = typeof props['label'] === 'string' ? props['label'] : 'Submit';
   const variant = props['variant'];
@@ -264,7 +274,7 @@ function mapButton(node: JsonRenderNestedElementNode): SmzNode {
   };
 }
 
-function mapText(node: JsonRenderNestedElementNode): SmzNode {
+function mapText(node: ProtocolNestedNode): SmzNode {
   const props = node.props ?? {};
   const body = props['body'];
   const text = props['text'];
@@ -287,9 +297,43 @@ function mapText(node: JsonRenderNestedElementNode): SmzNode {
 }
 
 /**
- * Maps a validated nested protocol or mixed native/protocol tree to {@link SmzNode} for the SMZ renderer.
+ * Builds a nested protocol tree from a validated flat `elements` map (child ids resolved to nested nodes).
  */
-export function mapNestedSpecificationNodeToSmzNode(node: JsonRenderNestedElementNode, state: unknown): SmzNode {
+export function flatElementsMapToNestedProtocolNode(
+  rootId: string,
+  elements: Readonly<Record<string, Record<string, unknown>>>,
+): ProtocolNestedNode {
+  function build(id: string): ProtocolNestedNode {
+    const raw = elements[id];
+
+    if (!isPlainObject(raw) || typeof raw['type'] !== 'string') {
+      throw new Error(`Missing element "${id}" in elements map.`);
+    }
+
+    const childIds = Array.isArray(raw['children'])
+      ? raw['children'].filter((child): child is string => typeof child === 'string')
+      : [];
+    const children = childIds.map(build);
+
+    return {
+      id,
+      type: raw['type'],
+      ...(raw['props'] !== undefined ? { props: raw['props'] as Readonly<Record<string, unknown>> } : {}),
+      ...(children.length > 0 ? { children } : {}),
+      ...(raw['visible'] !== undefined ? { visible: raw['visible'] } : {}),
+      ...(raw['repeat'] !== undefined ? { repeat: raw['repeat'] } : {}),
+      ...(raw['watch'] !== undefined ? { watch: raw['watch'] as Readonly<Record<string, unknown>> } : {}),
+      ...(raw['on'] !== undefined ? { on: raw['on'] as Readonly<Record<string, unknown>> } : {}),
+    };
+  }
+
+  return build(rootId);
+}
+
+/**
+ * Maps a validated nested protocol tree (generic catalog kinds) to {@link SmzNode} for the SMZ renderer.
+ */
+export function mapNestedSpecificationNodeToSmzNode(node: ProtocolNestedNode, state: unknown): SmzNode {
   if (node.type.startsWith('smz.')) {
     return mapNativeNestedToSmzNode(node, state);
   }

@@ -8,7 +8,7 @@ import { validateSpec } from './validate-spec';
 describe('validateSpec invalid categories (SC-003)', () => {
   const cases = [
     {
-      category: 'duplicate node id',
+      category: 'invalid root (object, not string id)',
       spec: {
         version: '0.1.0',
         root: {
@@ -17,14 +17,17 @@ describe('validateSpec invalid categories (SC-003)', () => {
           children: [{ id: 'dup', type: 'smz.text' }],
         },
       },
-      expectedCode: 'DUPLICATE_NODE_ID',
-      expectedNodeId: 'dup',
+      expectedCode: 'INVALID_SPEC_SHAPE',
+      expectedNodeId: undefined as string | undefined,
     },
     {
       category: 'unknown node type',
       spec: {
         version: '0.1.0',
-        root: { id: 'x', type: 'smz.not-in-catalog' },
+        root: 'x',
+        elements: {
+          x: { type: 'smz.not-in-catalog' },
+        },
       },
       expectedCode: 'UNKNOWN_NODE_TYPE',
       expectedNodeId: 'x',
@@ -33,10 +36,12 @@ describe('validateSpec invalid categories (SC-003)', () => {
       category: 'missing required property',
       spec: {
         version: '0.1.0',
-        root: {
-          id: 'h',
-          type: 'smz.heading',
-          props: {},
+        root: 'h',
+        elements: {
+          h: {
+            type: 'smz.heading',
+            props: {},
+          },
         },
       },
       expectedCode: 'MISSING_REQUIRED_PROP',
@@ -46,12 +51,14 @@ describe('validateSpec invalid categories (SC-003)', () => {
       category: 'submit references unknown form (bad formId / FORM_NOT_FOUND)',
       spec: {
         version: '0.1.0',
-        root: {
-          id: 'b',
-          type: 'smz.button',
-          props: {
-            label: 'Go',
-            action: { type: 'submit', formId: 'no-such-form' },
+        root: 'b',
+        elements: {
+          b: {
+            type: 'smz.button',
+            props: {
+              label: 'Go',
+              action: { type: 'submit', formId: 'no-such-form' },
+            },
           },
         },
       },
@@ -62,12 +69,14 @@ describe('validateSpec invalid categories (SC-003)', () => {
       category: 'invalid navigate target',
       spec: {
         version: '0.1.0',
-        root: {
-          id: 'l',
-          type: 'smz.link',
-          props: {
-            label: 'External',
-            action: { type: 'navigate', to: 'https://evil.com' },
+        root: 'l',
+        elements: {
+          l: {
+            type: 'smz.link',
+            props: {
+              label: 'External',
+              action: { type: 'navigate', to: 'https://evil.com' },
+            },
           },
         },
       },
@@ -83,10 +92,13 @@ describe('validateSpec invalid categories (SC-003)', () => {
 
       expect(issues.length).toBeGreaterThan(0);
       expect(issues.some((issue) => issue.code === expectedCode)).toBe(true);
-      expect(issues.some((issue) => issue.nodeId === expectedNodeId)).toBe(true);
       expect(issues.every((issue) => typeof issue.message === 'string' && issue.message.length > 0)).toBe(
         true,
       );
+
+      if (expectedNodeId !== undefined) {
+        expect(issues.some((issue) => issue.nodeId === expectedNodeId)).toBe(true);
+      }
     },
   );
 });

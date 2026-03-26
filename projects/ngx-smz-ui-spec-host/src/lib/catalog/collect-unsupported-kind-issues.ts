@@ -47,41 +47,9 @@ function collectFromFlatElements(spec: Record<string, unknown>): UiSpecification
   return issues;
 }
 
-function visitNestedNode(node: Record<string, unknown>, issues: UiSpecificationValidationIssue[]): void {
-  const elementType = node['type'];
-
-  if (typeof elementType === 'string' && elementType !== '') {
-    if (!isSupportedUiRenderKind(elementType)) {
-      const nodeId = typeof node['id'] === 'string' ? node['id'] : undefined;
-
-      pushUnsupportedKindIssue(issues, elementType, nodeId);
-    }
-  }
-
-  const children = node['children'];
-
-  if (!Array.isArray(children)) {
-    return;
-  }
-
-  for (const child of children) {
-    if (isPlainObject(child)) {
-      visitNestedNode(child, issues);
-    }
-  }
-}
-
-function collectFromNestedRoot(root: Record<string, unknown>): UiSpecificationValidationIssue[] {
-  const issues: UiSpecificationValidationIssue[] = [];
-
-  visitNestedNode(root, issues);
-
-  return issues;
-}
-
 /**
  * Collects catalog issues for kinds not implemented in `@ngx-smz/ui-spec-host` (**FR-014**).
- * Call only after {@link validateUiSpecification} succeeds.
+ * Call only after {@link validateUiSpecification} succeeds on a **canonical** flat document.
  */
 export function collectUnsupportedCatalogKindIssues(normalizedSpecification: unknown): UiSpecificationValidationIssue[] {
   if (!isPlainObject(normalizedSpecification)) {
@@ -90,13 +58,9 @@ export function collectUnsupportedCatalogKindIssues(normalizedSpecification: unk
 
   const root = normalizedSpecification['root'];
 
-  if (typeof root === 'string') {
-    return collectFromFlatElements(normalizedSpecification);
+  if (typeof root !== 'string') {
+    return [];
   }
 
-  if (isPlainObject(root)) {
-    return collectFromNestedRoot(root);
-  }
-
-  return [];
+  return collectFromFlatElements(normalizedSpecification);
 }
