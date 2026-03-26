@@ -38,3 +38,9 @@ curl -s http://localhost:5097/api/demo/suppliers-create-form-spec -H "Accept: ap
 ```
 
 JSON payloads live under `Specs/` and are copied to the output directory on build.
+
+## CI and merge-blocking E2E
+
+The merge-blocking workflow **`.github/workflows/e2e-demos.yml`** does **not** install .NET or run this API. Playwright scenarios under `e2e/ui-spec-ui-render-*.spec.ts` are **offline-safe**: they exercise tabs and the **API** tab UI without requiring a successful HTTP response from Kestrel. To validate end-to-end fetch from the browser, run **`pnpm run start:demos`** and **`dotnet run`** locally as described above.
+
+Per `specs/230-ui-spec-ui-render/plan.md`, adding **`dotnet build`** to CI for this folder is **optional** and not required for current E2E coverage.

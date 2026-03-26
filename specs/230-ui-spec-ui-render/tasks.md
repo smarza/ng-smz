@@ -217,12 +217,12 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 - [X] T047 [P] Add `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\performance-and-review.md` documenting the qualitative **FR-020** bar, optional numeric budgets for CI/benchmarks (not spec caps), and an **SC-008** stakeholder responsiveness review checklist for matrix-supported demos
 - [X] T048 Run ESLint on new library paths with zero warnings; fix issues in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-render\` per constitution Principle II (**complete after T046 JSDoc pass where applicable**)
 
-### Post–US6 / US7 (open)
+### Post–US6 / US7 (complete)
 
-- [ ] T060 [P] Reconcile `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` with final TabView behavior, **demos** port **4105**, and demo API **Kestrel** URL/proxy after **T052**–**T059** land
-- [ ] T061 [P] Update `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for user-visible **demos** changes and addition of `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\` when shipped
-- [ ] T062 [P] Optionally extend `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` with `paths:` for `demo/ui-spec-demo-api/` and/or `dotnet build` if CI must build the demo API; if **local-only**, document that in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\README.md` per `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\plan.md`
-- [ ] T063 Run ESLint on `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\` after **T055**–**T059** and fix to zero warnings
+- [X] T060 [P] Reconcile `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\quickstart.md` with final TabView behavior, **demos** port **4105**, and demo API **Kestrel** URL/proxy after **T052**–**T059** land
+- [X] T061 [P] Update `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for user-visible **demos** changes and addition of `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\` when shipped
+- [X] T062 [P] Optionally extend `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` with `paths:` for `demo/ui-spec-demo-api/` and/or `dotnet build` if CI must build the demo API; if **local-only**, document that in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\README.md` per `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\plan.md`
+- [X] T063 Run ESLint on `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\` after **T055**–**T059** and fix to zero warnings
 
 ---
 
@@ -349,8 +349,8 @@ Per `spec.md`, the **minimum shippable library MVP** remains **US1**–**US3b** 
 | Metric | Value |
 |--------|------:|
 | **Total tasks** | 63 |
-| **Complete (T001–T059)** | 59 |
-| **Open (T060–T063)** | 4 |
+| **Complete (T001–T063)** | 63 |
+| **Open** | 0 |
 | **Phase 1** | 6 |
 | **Phase 2** | 6 |
 | **US1** | 6 (incl. 2 test tasks) |
@@ -361,7 +361,7 @@ Per `spec.md`, the **minimum shippable library MVP** remains **US1**–**US3b** 
 | **US5** | 2 |
 | **US7** | 5 (complete) |
 | **US6** | 6 (incl. 1 Playwright task) (complete) |
-| **Polish** | 7 (T042–T048) + 4 (T060–T063 open) |
+| **Polish** | 7 (T042–T048) + 4 (T060–T063) |
 
 ### Task count per user story (implementation + tests)
 
