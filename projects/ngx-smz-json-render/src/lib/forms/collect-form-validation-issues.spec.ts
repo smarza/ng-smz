@@ -28,6 +28,7 @@ describe('collectFormValidationIssues', () => {
       {
         controlPath: 'profile.name',
         errors: { required: true },
+        messages: ['Validação inválida: required.'],
       },
     ]);
   });
@@ -45,10 +46,31 @@ describe('collectFormValidationIssues', () => {
     expect(issues).toContainEqual({
       controlPath: 'email',
       errors: { required: true },
+      messages: ['Validação inválida: required.'],
     });
     expect(issues).toContainEqual({
       controlPath: 'password',
       errors: { required: true },
+      messages: ['Validação inválida: required.'],
     });
+  });
+
+  it('uses validation messages by field when provided', () => {
+    const builder = new FormBuilder();
+    const group = builder.group({
+      email: ['', [Validators.required]],
+    });
+
+    const issues = collectFormValidationIssues(group, {
+      email: ['Campo obrigatório.'],
+    });
+
+    expect(issues).toEqual([
+      {
+        controlPath: 'email',
+        errors: { required: true },
+        messages: ['Campo obrigatório.'],
+      },
+    ]);
   });
 });

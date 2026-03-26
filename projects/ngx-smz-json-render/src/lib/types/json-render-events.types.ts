@@ -20,6 +20,8 @@ export interface SmzFormControlValidationIssue {
   controlPath: string;
   /** Same shape as Angular `AbstractControl.errors` for that control. */
   errors: Record<string, unknown>;
+  /** Human-readable messages derived from Angular validator keys. */
+  messages: string[];
 }
 
 export interface SmzSubmitActionEvent {

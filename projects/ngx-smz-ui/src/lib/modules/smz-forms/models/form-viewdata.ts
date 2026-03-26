@@ -2,6 +2,7 @@
 import { ChangeDetectorRef } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { SmzFormsManagerService } from '../services/smz-forms-manager.service';
+import { SmzFormValidationMessagesService } from '../services/smz-form-validation-messages.service';
 import { CONTROL_FUNCTIONS } from './control-type-functions';
 import { SmzControlType, SmzControlTypes, SmzTextButtonControl } from './control-types';
 import { SmzForm, SmzFormsResponse } from './smz-forms';
@@ -28,7 +29,8 @@ export class SmzFormViewdata {
         public config: SmzForm<any>,
         public form: UntypedFormGroup,
         public manager: SmzFormsManagerService,
-        public cdf: ChangeDetectorRef
+        public cdf: ChangeDetectorRef,
+        private validationMessagesService: SmzFormValidationMessagesService
   ) { }
 
   /** Retorna o objeto com os valores dos inputs; Esse objeto seguirá a nomemclatura do campo name de cada inputConfig */
@@ -40,7 +42,12 @@ export class SmzFormViewdata {
     }
 
     const data: T = {} as T;
-    const response: SmzFormsResponse<T> = { data, isValid: true, hasUnsavedChanges: false };
+    const response: SmzFormsResponse<T> & { validationMessagesByField: Record<string, string[]> } = {
+      data,
+      isValid: true,
+      hasUnsavedChanges: false,
+      validationMessagesByField: {}
+    };
     const formFlattenResponse = this.config.behaviors?.flattenResponse ?? false;
 
     for (const group of this.config.groups) {
@@ -125,9 +132,12 @@ export class SmzFormViewdata {
     // console.log('response.isValid', response.isValid);
     this.isValid = response.isValid;
 
+    const validationMessagesByField = this.validationMessagesService.getMessagesByPropertyName();
+    const finalResponse: SmzFormsResponse<T> = { ...response, validationMessagesByField };
+
     // console.log('Final isValid', this.isValid);
 
-    this.cachedResponse = response;
+    this.cachedResponse = finalResponse;
 
     return this.cachedResponse;
 

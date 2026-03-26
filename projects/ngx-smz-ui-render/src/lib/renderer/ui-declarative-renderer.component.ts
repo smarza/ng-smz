@@ -195,7 +195,8 @@ export class UiDeclarativeRendererComponent {
       applySubmitAttemptValidationFeedback(liveFormGroup);
       this.changeDetectorRef.markForCheck();
 
-      const validationErrors = collectFormValidationIssues(liveFormGroup);
+      const validationMessagesByField = this.resolveValidationMessagesByField(formId, forms);
+      const validationErrors = collectFormValidationIssues(liveFormGroup, validationMessagesByField);
 
       this.action.emit({
         type: 'submit',
@@ -237,6 +238,23 @@ export class UiDeclarativeRendererComponent {
     }
 
     return forms.reactiveFormByFormId.get(formId);
+  }
+
+  private resolveValidationMessagesByField(formId: string, forms: CollectedFormModels): Record<string, string[]> {
+    const smzForm = forms.smzFormByFormId.get(formId);
+    const contextDataFactory = smzForm?.context?.data;
+
+    if (typeof contextDataFactory !== 'function') {
+      return {};
+    }
+
+    const response = contextDataFactory();
+
+    if (response?.validationMessagesByField == null) {
+      return {};
+    }
+
+    return response.validationMessagesByField;
   }
 }
 

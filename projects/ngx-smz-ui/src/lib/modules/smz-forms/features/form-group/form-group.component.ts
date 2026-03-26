@@ -14,12 +14,14 @@ import { GlobalInjector } from '../../../../common/services/global-injector';
 import { SmzFormsRepositoryService } from '../../services/smz-forms-repository.service';
 import { LoggingService, ScopedLogger } from '../../../../logging/logging.service';
 import { LoggingScope } from '../../../../logging/logging-scope';
+import { SmzFormValidationMessagesService } from '../../services/smz-form-validation-messages.service';
 
 @Component({
   selector: 'smz-form-group',
   templateUrl: './form-group.component.html',
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [SmzFormValidationMessagesService],
   standalone: false
 })
 export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy, InjectableDialogComponentInterface<SmzFormsResponse<any>> {
@@ -52,7 +54,13 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
     public isInitialized = false;
     public configHasErrors = false;
 
-    constructor(public fb: UntypedFormBuilder, private cdf: ChangeDetectorRef, public manager: SmzFormsManagerService, public repository: SmzFormsRepositoryService) {
+    constructor(
+      public fb: UntypedFormBuilder,
+      private cdf: ChangeDetectorRef,
+      public manager: SmzFormsManagerService,
+      public repository: SmzFormsRepositoryService,
+      private validationMessagesService: SmzFormValidationMessagesService
+    ) {
 
     }
 
@@ -156,7 +164,9 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
         }
 
         const options: AbstractControlOptions = { updateOn: this.config?.behaviors?.updateOn ?? 'change' };
-        this.viewdata = new SmzFormViewdata(this.config, this.fb.group(controlsConfig, options), this.manager, this.cdf);
+        const formGroup = this.fb.group(controlsConfig, options);
+        this.validationMessagesService.initialize(this.config, formGroup);
+        this.viewdata = new SmzFormViewdata(this.config, formGroup, this.manager, this.cdf, this.validationMessagesService);
 
         if (this.config.context == null) {
           this.config.context = {
