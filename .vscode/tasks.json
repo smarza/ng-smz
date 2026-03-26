@@ -11,7 +11,46 @@
     {
       "label": "Run Demos",
       "dependsOrder": "sequence",
-      "dependsOn": ["Build smz-ui", "Build smz-ui-layout", "Build ui-spec", "Build smz-json-render", "Build ui-render", "Start: Demos"]
+      "dependsOn": [
+        "Build smz-ui",
+        "Build smz-ui-layout",
+        "Build ui-spec",
+        "Build smz-json-render",
+        "Build ui-render",
+        "Start: UI spec demo API",
+        "Start: Demos"
+      ]
+    },
+    {
+      "label": "Start: UI spec demo API",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/demo/ui-spec-demo-api/scripts/start-demo-api.ps1\"",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "problemMatcher": {
+        "owner": "dotnet",
+        "pattern": {
+          "regexp": "^([^\\s].*)$",
+          "file": 1,
+          "location": 1,
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*",
+          "endsPattern": ".*Now listening on: http://(localhost|127\\.0\\.0\\.1):5097.*"
+        }
+      },
+      "presentation": {
+        "group": "groupA",
+        "reveal": "always",
+        "panel": "new"
+      }
     },
     {
       "label": "Start: Demos",

@@ -26,6 +26,10 @@ dotnet run
 | `GET` | `/api/demo/suppliers-list-spec` | JSON UI spec: supplier **list** with **tags** (tones + icon glyphs). |
 | `GET` | `/api/demo/suppliers-create-form-spec` | JSON UI spec: **create supplier** form (pretend submit). |
 
+## Port already in use (5097)
+
+If **`dotnet run`** fails with **address already in use**, another process (often a previous demo API from **Run Demos** or a terminal) is still bound to **5097**. Stop that process, or use the VS Code task **Start: UI spec demo API** / **Run Demos**: it runs `scripts/start-demo-api.ps1`, which **skips** starting a second listener when port **5097** is already accepting connections and still prints the line VS Code expects so **`start:demos`** can proceed.
+
 ## CORS
 
 **CORS** allows the **demos** dev origin **`http://localhost:4105`** (`pnpm run start:demos`). The Angular app calls this API by full URL; alternatively you can add a **dev proxy** in `projects/demos` and use same-origin `/api` (see feature `quickstart.md`).
