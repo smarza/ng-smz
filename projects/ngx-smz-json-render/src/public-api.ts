@@ -15,6 +15,7 @@ export type {
 export { isSmzNodeType, SMZ_KNOWN_NODE_TYPES } from './lib/types/json-render-spec.types';
 
 export type {
+  SmzFormControlValidationIssue,
   SmzNavigateActionEvent,
   SmzRendererActionEvent,
   SmzSpecificationValidationIssue,
@@ -41,6 +42,7 @@ export { createSmzRenderContext } from './lib/render-context/smz-render-context'
 export { SmzNodeRegistry, smzNodeRegistry } from './lib/registry/node-registry';
 export type { SmzNodeRenderCategory } from './lib/registry/node-registry';
 
+export { collectFormValidationIssues } from './lib/forms/collect-form-validation-issues';
 export {
   buildSmzFormFromFormSubtree,
   createAngularValidatorsFromDeclarative,

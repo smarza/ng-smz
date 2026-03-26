@@ -14,6 +14,7 @@ import type { FormGroup } from '@angular/forms';
 import {
   applySubmitAttemptValidationFeedback,
   collectFormModelsFromSpecRoot,
+  collectFormValidationIssues,
   createFormGroupFromFormSubtree,
   createSmzRenderContext,
   type CollectedFormModels,
@@ -194,6 +195,8 @@ export class UiDeclarativeRendererComponent {
       applySubmitAttemptValidationFeedback(liveFormGroup);
       this.changeDetectorRef.markForCheck();
 
+      const validationErrors = collectFormValidationIssues(liveFormGroup);
+
       this.action.emit({
         type: 'submit',
         formId,
@@ -201,6 +204,7 @@ export class UiDeclarativeRendererComponent {
         valid: liveFormGroup.valid,
         dirty: liveFormGroup.dirty,
         touched: liveFormGroup.touched,
+        validationErrors,
       });
     });
   }

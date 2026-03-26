@@ -12,6 +12,16 @@ export interface SmzSpecificationValidationIssue {
   nodeId?: string;
 }
 
+/**
+ * Field-level validation snapshot for a submitted form (Angular `ValidationErrors` per control path).
+ */
+export interface SmzFormControlValidationIssue {
+  /** Dot-separated path from the form root (e.g. `email`, `address.street`). */
+  controlPath: string;
+  /** Same shape as Angular `AbstractControl.errors` for that control. */
+  errors: Record<string, unknown>;
+}
+
 export interface SmzSubmitActionEvent {
   type: 'submit';
   formId: string;
@@ -19,6 +29,8 @@ export interface SmzSubmitActionEvent {
   valid: boolean;
   dirty: boolean;
   touched: boolean;
+  /** Empty when {@link valid} is true; otherwise one entry per invalid control with errors. */
+  validationErrors: SmzFormControlValidationIssue[];
 }
 
 export interface SmzNavigateActionEvent {

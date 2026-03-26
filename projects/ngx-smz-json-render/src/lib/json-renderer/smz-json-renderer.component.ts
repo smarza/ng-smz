@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import type { FormGroup } from '@angular/forms';
 
+import { collectFormValidationIssues } from '../forms/collect-form-validation-issues';
 import { createFormGroupFromFormSubtree } from '../forms/form-factory';
 import { applySubmitAttemptValidationFeedback } from '../nodes/fields/submit-validation-feedback';
 import { SmzJsonNodeHostComponent } from '../nodes/smz-json-node-host.component';
@@ -126,6 +127,8 @@ export class SmzJsonRendererComponent {
       applySubmitAttemptValidationFeedback(liveFormGroup);
       this.changeDetectorRef.markForCheck();
 
+      const validationErrors = collectFormValidationIssues(liveFormGroup);
+
       this.action.emit({
         type: 'submit',
         formId,
@@ -133,6 +136,7 @@ export class SmzJsonRendererComponent {
         valid: liveFormGroup.valid,
         dirty: liveFormGroup.dirty,
         touched: liveFormGroup.touched,
+        validationErrors,
       });
     });
   }
