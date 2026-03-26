@@ -9,8 +9,8 @@ export default {
     'demo/ui-spec-demo/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui-layout/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui/src/**/*.{html,ts,tsx,js,jsx,mjs}',
-    'projects/ngx-smz-json-render/src/**/*.{html,ts,tsx,js,jsx,mjs}',
-    'projects/ngx-smz-ui-render/src/**/*.{html,ts,tsx,js,jsx,mjs}',
+    'projects/ngx-smz-ui-spec-render/src/**/*.{html,ts,tsx,js,jsx,mjs}',
+    'projects/ngx-smz-ui-spec-host/src/**/*.{html,ts,tsx,js,jsx,mjs}',
   ],
   plugins: [PrimeUI],
   theme: {

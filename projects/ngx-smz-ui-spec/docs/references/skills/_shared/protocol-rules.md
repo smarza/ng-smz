@@ -6,7 +6,7 @@ These rules apply to **both** spec-generation and builder-code skills. Packaging
 
 | Topic | Location |
 |--------|----------|
-| Protocol semantics and vocabulary | `projects/ngx-smz-json-render/docs/json-render-documentation.md` |
+| Protocol semantics and vocabulary | `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` |
 | TypeScript contracts | `projects/ngx-smz-ui-spec/src/lib/types/` |
 | Renderer support vs gaps | `specs/230-ui-spec-ui-render/protocol-coverage-matrix.md` |
 
@@ -36,7 +36,7 @@ Each **`JsonRenderNestedElementNode`** supports at least:
 ## Validation and renderer truth
 
 - Prefer outputs that pass **`validateUiSpecification`** from **`@ngx-smz/ui-spec`** (or equivalent checks in the consumer).
-- For **“working rendered screen”** claims, restrict to constructs marked **supported** in the **protocol coverage matrix** for the target **`@ngx-smz/ui-render`** release. Unsupported constructs MUST be treated as **explicit failure** paths in the product — do not imply full parity for **visibility**, **watchers**, **repeat**, etc., unless the matrix says so.
+- For **“working rendered screen”** claims, restrict to constructs marked **supported** in the **protocol coverage matrix** for the target **`@ngx-smz/ui-spec-host`** release. Unsupported constructs MUST be treated as **explicit failure** paths in the product — do not imply full parity for **visibility**, **watchers**, **repeat**, etc., unless the matrix says so.
 
 ## Security and trust (**FR-017**)
 

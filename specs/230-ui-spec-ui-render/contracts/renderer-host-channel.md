@@ -1,4 +1,4 @@
-# Contract: Renderer host-observable channel (`@ngx-smz/ui-render`)
+# Contract: Renderer host-observable channel (`@ngx-smz/ui-spec-host`)
 
 ## Purpose
 

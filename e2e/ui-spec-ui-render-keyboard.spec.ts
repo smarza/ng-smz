@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
+test.describe('UI spec + ui-spec-host keyboard flow (SC-007)', () => {
   test('completes login interactions using keyboard only from the email field', async ({ page }) => {
     await page.goto('/ui-spec-ui-render');
 

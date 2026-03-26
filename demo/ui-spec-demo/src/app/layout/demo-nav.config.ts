@@ -24,9 +24,6 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
   {
     id: 'demos',
     label: 'Demos',
-    items: [
-      { path: 'json-render', label: 'JSON Render' },
-      { path: 'ui-spec-ui-render', label: 'UI spec + UI render' },
-    ],
+    items: [{ path: 'ui-spec-ui-render', label: 'UI spec + ui-spec-host' }],
   },
 ];

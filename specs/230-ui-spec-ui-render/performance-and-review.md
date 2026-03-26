@@ -4,7 +4,7 @@
 
 ## Qualitative bar (**FR-020**)
 
-For **matrix-supported** reference screens of **typical** complexity, the user experience must **not** routinely exhibit **blocking** delays clearly attributable to **`@ngx-smz/ui-render`** alone. This document does **not** set fixed numeric caps in the product specification; targets can evolve with hardware and **`@ngx-smz/core`** changes.
+For **matrix-supported** reference screens of **typical** complexity, the user experience must **not** routinely exhibit **blocking** delays clearly attributable to **`@ngx-smz/ui-spec-host`** alone. This document does **not** set fixed numeric caps in the product specification; targets can evolve with hardware and **`@ngx-smz/core`** changes.
 
 ## Optional numeric budgets (CI / engineering)
 

@@ -7,7 +7,7 @@
 ## When to run
 
 - After the **demos** json-render route is stable and documented in [quickstart.md](./quickstart.md).
-- Before tagging a release that advertises `@ngx-smz/json-render` MVP to integrators or pilot users.
+- Before tagging a release that advertises `@ngx-smz/ui-spec-render` MVP to integrators or pilot users.
 
 ## Participant instructions (template)
 

@@ -4,8 +4,8 @@ Generic **json-render** contracts, validation, and (in later phases) fluent buil
 
 ## Interchangeability
 
-- **Static JSON** parsed to a plain object and **`Build()`** output MUST follow the same logical shape so hosts can feed either into **`@ngx-smz/ui-render`** without adapters. See the normative protocol contract: [`specs/230-ui-spec-ui-render/contracts/ui-spec-protocol.md`](../../specs/230-ui-spec-ui-render/contracts/ui-spec-protocol.md).
-- Validation is owned here; structured failures are surfaced to hosts via **`@ngx-smz/ui-render`** (not console-only). See `renderer-host-channel` in the same specs folder.
+- **Static JSON** parsed to a plain object and **`Build()`** output MUST follow the same logical shape so hosts can feed either into **`@ngx-smz/ui-spec-host`** without adapters. See the normative protocol contract: [`specs/230-ui-spec-ui-render/contracts/ui-spec-protocol.md`](../../specs/230-ui-spec-ui-render/contracts/ui-spec-protocol.md).
+- Validation is owned here; structured failures are surfaced to hosts via **`@ngx-smz/ui-spec-host`** (not console-only). See `renderer-host-channel` in the same specs folder.
 
 ## Reference fixtures (tests)
 

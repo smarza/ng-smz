@@ -3,9 +3,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, model, signal } from '@angular/core';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import type { SmzRendererActionEvent } from '@ngx-smz/json-render';
-import type { UiRenderHostOutcome } from '@ngx-smz/ui-render';
-import { UiDeclarativeRendererComponent } from '@ngx-smz/ui-render';
+import type { SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
+import type { UiRenderHostOutcome } from '@ngx-smz/ui-spec-host';
+import { UiDeclarativeRendererComponent } from '@ngx-smz/ui-spec-host';
 import { TabsModule } from 'primeng/tabs';
 import { catchError, finalize, of } from 'rxjs';
 

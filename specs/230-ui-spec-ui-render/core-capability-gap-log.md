@@ -1,6 +1,6 @@
 # Core capability gap log
 
-**Feature**: JSON-Render product stack (`@ngx-smz/ui-spec` + `@ngx-smz/ui-render`)  
+**Feature**: JSON-Render product stack (`@ngx-smz/ui-spec` + `@ngx-smz/ui-spec-host`)  
 **Related**: **FR-016**, **SC-006**, **A-006**
 
 ## Purpose

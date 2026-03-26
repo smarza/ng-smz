@@ -1,17 +1,17 @@
-# Quickstart: develop @ngx-smz/json-render + demos
+# Quickstart: develop @ngx-smz/ui-spec-render + demos
 
 ## Prerequisites
 
 - Node **v22**, **pnpm** (see root `package.json` / `AGENTS.md`).
-- Workspace path aliases: apps consume **`dist/`** builds for `@ngx-smz/core` and (after this feature) **`@ngx-smz/json-render`**.
+- Workspace path aliases: apps consume **`dist/`** builds for `@ngx-smz/core` and (after this feature) **`@ngx-smz/ui-spec-render`**.
 
 ## Build order (local)
 
 1. **@ngx-smz/core**:  
    `pnpm exec ng build ngx-smz-ui --configuration development`
 
-2. **@ngx-smz/json-render**:  
-   `pnpm exec ng build ngx-smz-json-render --configuration development`
+2. **@ngx-smz/ui-spec-render**:  
+   `pnpm exec ng build ngx-smz-ui-spec-render --configuration development`
 
 3. **demos** (integration):  
    `pnpm run start:demos`  
@@ -28,12 +28,12 @@ If **`@ngx-smz/layout`** is not needed for json-render, skip its build unless de
 
 ## Running tests
 
-- **Unit (Vitest via Angular CLI)**: `pnpm run test:json-render` (single run). CI-style run with coverage thresholds and Cobertura: `pnpm run test:json-render:ci` (uses `angular.json` target `ngx-smz-json-render:test:ci`).
+- **Unit (Vitest via Angular CLI)**: `pnpm run test:json-render` (single run). CI-style run with coverage thresholds and Cobertura: `pnpm run test:json-render:ci` (uses `angular.json` target `ngx-smz-ui-spec-render:test:ci`).
 - **Playwright** (E2E): `pnpm run e2e` or `pnpm run e2e:ci` per `playwright.config.ts`.
 
 ## Lint
 
-- Library sources: `pnpm run lint:json-render` (`projects/ngx-smz-json-render/src/**/*.ts`).
+- Library sources: `pnpm run lint:json-render` (`projects/ngx-smz-ui-spec-render/src/**/*.ts`).
 
 ## Where to read contracts
 

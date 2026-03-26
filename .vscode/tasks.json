@@ -24,8 +24,8 @@
         "Build smz-ui",
         "Build smz-ui-layout",
         "Build ui-spec",
-        "Build smz-json-render",
-        "Build ui-render",
+        "Build ui-spec-render",
+        "Build ui-spec-host",
         "Start: UI spec demo API",
         "Start: UI spec demo"
       ]
@@ -96,9 +96,9 @@
       }
     },
     {
-      "label": "Build smz-json-render",
+      "label": "Build ui-spec-render",
       "type": "npm",
-      "script": "build-watch:json-render",
+      "script": "build-watch:ui-spec-render",
       "group": "build",
       "isBackground": true,
       "options": {
@@ -174,9 +174,9 @@
       }
     },
     {
-      "label": "Build ui-render",
+      "label": "Build ui-spec-host",
       "type": "npm",
-      "script": "build-watch:ui-render",
+      "script": "build-watch:ui-spec-host",
       "group": "build",
       "isBackground": true,
       "options": {

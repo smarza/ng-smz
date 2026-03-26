@@ -2,7 +2,7 @@
 
 **Audience**: Implementers of the **.NET 10** demo service (**FR-024**) and **demos** developers wiring the **API** tab (**FR-023**).
 
-**Normative payload**: Each successful response body is a **complete** **UI specification** value conforming to `projects/ngx-smz-json-render/docs/json-render-documentation.md` and **`@ngx-smz/ui-spec`**—the same logical entity as JSON assets and **`Build()`** output (**FR-011**).
+**Normative payload**: Each successful response body is a **complete** **UI specification** value conforming to `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` and **`@ngx-smz/ui-spec`**—the same logical entity as JSON assets and **`Build()`** output (**FR-011**).
 
 **Security**: **No** authentication (**A-010**). **Not** a production API.
 

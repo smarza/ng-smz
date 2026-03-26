@@ -3,7 +3,7 @@
 **Feature Branch**: `001-json-render-mvp`  
 **Created**: 2026-03-24  
 **Status**: Draft  
-**Input**: User description: "MVP for `@ngx-smz/json-render`: declarative JSON aligned with json-render concepts; render a functional login page through the shared SMZ UI layer; validate forms; emit structured actions to the host; single package scope; login reference composition (page, centered container, card, heading, form, email/password/checkbox, submit, forgot link); supported validators required/email/minLength/maxLength; actions submit and navigate only; no OpenUI, no generic third-party schema, no real auth or SSR; invalid specs must fail clearly."
+**Input**: User description: "MVP for `@ngx-smz/ui-spec-render`: declarative JSON aligned with json-render concepts; render a functional login page through the shared SMZ UI layer; validate forms; emit structured actions to the host; single package scope; login reference composition (page, centered container, card, heading, form, email/password/checkbox, submit, forgot link); supported validators required/email/minLength/maxLength; actions submit and navigate only; no OpenUI, no generic third-party schema, no real auth or SSR; invalid specs must fail clearly."
 
 ## Clarifications
 
@@ -16,7 +16,7 @@
 
 ## Engineering alignment *(workspace)*
 
-When implementation affects **@ngx-smz/core**, **@ngx-smz/layout**, the new **`@ngx-smz/json-render`** package, or shared workspace TypeScript, specifications and acceptance criteria MUST remain consistent with `.specify/memory/constitution.md`: ESLint zero warnings, TypeScript visibility/return-type/bracing rules, **Vitest** for unit tests, **Playwright** for E2E where user-facing flows are validated, public API documentation, and **CHANGELOG.md** updates for user-visible library changes.
+When implementation affects **@ngx-smz/core**, **@ngx-smz/layout**, the new **`@ngx-smz/ui-spec-render`** package, or shared workspace TypeScript, specifications and acceptance criteria MUST remain consistent with `.specify/memory/constitution.md`: ESLint zero warnings, TypeScript visibility/return-type/bracing rules, **Vitest** for unit tests, **Playwright** for E2E where user-facing flows are validated, public API documentation, and **CHANGELOG.md** updates for user-visible library changes.
 
 ## User Scenarios & Testing *(mandatory)*
 

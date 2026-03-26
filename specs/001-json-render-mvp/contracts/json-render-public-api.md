@@ -1,7 +1,7 @@
-# Contract: @ngx-smz/json-render public API (MVP)
+# Contract: @ngx-smz/ui-spec-render public API (MVP)
 
 **Version**: MVP 0.1 (aligned with spec **FR-001**–**FR-015**)  
-**Consumers**: Angular applications that depend on **`@ngx-smz/json-render`** and **`@ngx-smz/core`** (peer).
+**Consumers**: Angular applications that depend on **`@ngx-smz/ui-spec-render`** and **`@ngx-smz/core`** (peer).
 
 ## 1. Primary component
 

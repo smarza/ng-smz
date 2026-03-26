@@ -1,11 +1,11 @@
 # Roadmap notes: i18n and observability
 
-**Feature**: JSON-Render product stack (`@ngx-smz/ui-spec` + `@ngx-smz/ui-render`)
+**Feature**: JSON-Render product stack (`@ngx-smz/ui-spec` + `@ngx-smz/ui-spec-host`)
 
 ## Internationalization (**A-008**, **FR-019**)
 
 - **Current**: User-visible strings are **literals** in the specification or values supplied via **state** and bindings the host controls; hosts localize by providing locale-appropriate data or specs.
-- **Future**: First-class **message keys** resolved inside **`@ngx-smz/ui-render`** (or a dedicated i18n layer) is **not** required in the initial scope; when adopted, update **`protocol-coverage-matrix.md`** and consumer **`quickstart.md`** accordingly.
+- **Future**: First-class **message keys** resolved inside **`@ngx-smz/ui-spec-host`** (or a dedicated i18n layer) is **not** required in the initial scope; when adopted, update **`protocol-coverage-matrix.md`** and consumer **`quickstart.md`** accordingly.
 
 ## Observability hooks (**A-009**, **FR-021**)
 

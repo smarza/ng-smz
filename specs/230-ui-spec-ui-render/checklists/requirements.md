@@ -1,8 +1,8 @@
-# Specification Quality Checklist: JSON-Render product stack (ui-spec + ui-render)
+# Specification Quality Checklist: JSON-Render product stack (ui-spec + ui-spec-host + ui-spec-render)
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
 **Created**: 2026-03-25  
-**Updated**: 2026-03-26 (demo TabView + .NET 10 demo API)  
+**Updated**: 2026-03-26 (workspace integration: demos, npm scripts, VS Code tasks, CI; FR-027–FR-032, SC-011)  
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
@@ -12,12 +12,12 @@
 - [x] Written for non-technical stakeholders
 - [x] All mandatory sections completed
 
-**Validation notes (2026-03-26)**:
+**Validation notes (2026-03-26 — architecture update)**:
 
-- **Implementation details**: **Pass with scope note**. The base product requirements remain outcome-oriented (packages and protocol name **product boundaries**). **New** **FR-022**–**FR-024** intentionally prescribe **PrimeNG TabView** and a **.NET 10** demo HTTP service as **normative demo deliverables** for the **ui-spec-ui-render** slice (same class as naming **`@ngx-smz/*`** libraries elsewhere). **SC-009** names **PrimeNG TabView** as the measurable demo organization—acceptable as an explicit demo acceptance hook.
-- **User value**: **Pass**. **User Story 6** and **User Story 7** tie tabbed demo layout and local API specs to evaluator and maintainer value.
-- **Non-technical stakeholders**: **Pass** for this feature class; demo/API subsections are written as **acceptance** for the demos track, not as class-level algorithms.
-- **Mandatory sections**: **Pass**. User scenarios, requirements, success criteria, edge cases, assumptions, and engineering alignment remain complete.
+- **Implementation details**: **Pass with scope note**. This workspace spec intentionally names **product boundaries** (`@ngx-smz/*`, protocol docs, demo stack). **FR-025**, **FR-026**, and **Session 2026-03-26 (architecture)** state **what** must be true (one canonical generic spec; direct catalog mapping; host vs render split) without prescribing internal class graphs.
+- **User value**: **Pass**. Single interchange model and clearer host/render roles reduce integration ambiguity for consumers.
+- **Non-technical stakeholders**: **Pass for this feature class** (engineering-aligned spec per **Engineering alignment** section); same convention as prior revisions.
+- **Mandatory sections**: **Pass**. Clarifications, user stories, requirements, success criteria, edge cases, assumptions, and engineering alignment remain complete.
 
 ## Requirement Completeness
 
@@ -30,16 +30,15 @@
 - [x] Scope is clearly bounded
 - [x] Dependencies and assumptions identified
 
-**Validation notes (2026-03-26)**:
+**Validation notes (2026-03-26 — architecture update)**:
 
 - **Clarification markers**: **Pass**. None present.
-- **Testable requirements**: **Pass**. **FR-022**–**FR-024** map to observable demo and API behaviors; **A-010** bounds the demo API as **non-production**.
-- **Measurable SC**: **Pass**. **SC-009**–**SC-010** add checklist and contract/visual gates for the new demo/API work.
-- **Technology-agnostic SC**: **Pass with note**. **SC-009** references **PrimeNG TabView** (explicit demo UI contract); **SC-010** stays outcome-focused (valid specs, visual smoke for icons/tags/form)—aligned with intentional demo stack disclosure.
-- **Acceptance scenarios**: **Pass**. **User Story 6** and **User Story 7** include Given/When/Then flows.
-- **Edge cases**: **Pass**. **Demo API unavailable**, **invalid API payload**, and **concurrent fetch / tab switching** added (2026-03-26).
-- **Bounded scope**: **Pass**. Demo API is **local demo only** (**A-010**); no production or auth scope creep.
-- **Dependencies/assumptions**: **Pass**. **A-010** and **Key Entities** (**Demo specification HTTP service**) updated.
+- **Testable requirements**: **Pass**. **FR-025**/**FR-026** are verifiable via review of interchange rules and catalog behavior; **A-011** documents rename coexistence.
+- **Measurable SC**: **Pass**. Existing **SC-001**–**SC-010** remain; package renames reflected in narrative where needed (**SC-005**, **SC-010** cite **`ui-spec-host`**).
+- **Technology-agnostic SC**: **Pass with note** (unchanged): **SC-009** references **PrimeNG TabView** as explicit demo contract; acceptable for this feature.
+- **Acceptance scenarios**: **Pass**. **User Story 3** updated for host/render and direct catalog; architecture clarifications recorded.
+- **Bounded scope**: **Pass**. **FR-026** allows private implementation helpers; **A-011** bounds migration churn.
+- **Dependencies/assumptions**: **Pass**. **A-002**, **A-011** updated for **`ui-spec-host`** / **`ui-spec-render`** targets vs legacy package names.
 
 ## Feature Readiness
 
@@ -48,13 +47,14 @@
 - [x] Feature meets measurable outcomes defined in Success Criteria
 - [x] No implementation details leak into specification
 
-**Validation notes (2026-03-26)**:
+**Validation notes (2026-03-26 — architecture update)**:
 
-- **FR ↔ acceptance**: **Pass**. **FR-022**–**FR-024** map to **User Story 6**, **User Story 7**, **SC-009**, **SC-010**, and demo edge cases.
-- **Primary flows**: **Pass**. P1 library stories unchanged; P2 demo stories added for tabbed demo and HTTP specs.
-- **SC alignment**: **Pass**. **SC-009**–**SC-010** cover the 2026-03-26 demo/API additions.
-- **Specification purity**: **Pass**. No algorithms or storage design; demo API described as **minimal** service **shape** only.
+- **FR ↔ acceptance**: **Pass**. **FR-005**, **FR-025**, **FR-026** tie to **User Story 3** and **Key Entities**.
+- **Primary flows**: **Pass**. P1 stories cover single generic spec and SMZ catalog from protocol.
+- **SC alignment**: **Pass**. Success criteria remain measurable; naming aligned to host package where cited.
+- **Specification purity**: **Pass**. Direct mapping rule avoids mandating a specific internal AST shape beyond “no mandatory second SMZ-only interchange document.”
 
 ## Notes
 
-- All checklist items **pass** as of **2026-03-26** after integrating **User Story 6** (TabView + three renderer previews, API tab empty-until-fetch), **User Story 7** (two endpoint specs: supplier list + create form), **FR-022**–**FR-024**, **SC-009**–**SC-010**, **A-010**, and expanded **Edge Cases**. Ready for `/speckit.clarify` (optional) or `/speckit.plan`.
+- Checklist items **pass** as of **2026-03-26** after integrating **architecture direction** and **workspace integration** section: **FR-027**–**FR-032** (remove json-render-only demo route; Playwright; `package.json` / VS Code / CI / `tsconfig` / `angular.json`); **SC-011**; target packages **`@ngx-smz/ui-spec-host`** / **`@ngx-smz/ui-spec-render`**; **FR-025**/**FR-026**; **A-011**. Constitution may still list legacy names until amended.
+- Ready for `/speckit.clarify` (optional) or `/speckit.plan`.

@@ -69,23 +69,23 @@
         }
       }
     },
-    "ngx-smz-json-render": {
+    "ngx-smz-ui-spec-render": {
       "projectType": "library",
-      "root": "projects/ngx-smz-json-render",
-      "sourceRoot": "projects/ngx-smz-json-render/src",
+      "root": "projects/ngx-smz-ui-spec-render",
+      "sourceRoot": "projects/ngx-smz-ui-spec-render/src",
       "prefix": "lib",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "options": {
-            "project": "projects/ngx-smz-json-render/ng-package.json"
+            "project": "projects/ngx-smz-ui-spec-render/ng-package.json"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/ngx-smz-json-render/tsconfig.lib.prod.json"
+              "tsConfig": "projects/ngx-smz-ui-spec-render/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ngx-smz-json-render/tsconfig.lib.json"
+              "tsConfig": "projects/ngx-smz-ui-spec-render/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -93,10 +93,10 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/ngx-smz-json-render/tsconfig.spec.json",
+            "tsConfig": "projects/ngx-smz-ui-spec-render/tsconfig.spec.json",
             "runner": "vitest",
-            "buildTarget": "ngx-smz-json-render:build:development",
-            "runnerConfig": "projects/ngx-smz-json-render/vitest.config.ts"
+            "buildTarget": "ngx-smz-ui-spec-render:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-spec-render/vitest.config.ts"
           },
           "configurations": {
             "ci": {
@@ -163,23 +163,23 @@
         }
       }
     },
-    "ngx-smz-ui-render": {
+    "ngx-smz-ui-spec-host": {
       "projectType": "library",
-      "root": "projects/ngx-smz-ui-render",
-      "sourceRoot": "projects/ngx-smz-ui-render/src",
+      "root": "projects/ngx-smz-ui-spec-host",
+      "sourceRoot": "projects/ngx-smz-ui-spec-host/src",
       "prefix": "lib",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "options": {
-            "project": "projects/ngx-smz-ui-render/ng-package.json"
+            "project": "projects/ngx-smz-ui-spec-host/ng-package.json"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/ngx-smz-ui-render/tsconfig.lib.prod.json"
+              "tsConfig": "projects/ngx-smz-ui-spec-host/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ngx-smz-ui-render/tsconfig.lib.json"
+              "tsConfig": "projects/ngx-smz-ui-spec-host/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -187,10 +187,10 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/ngx-smz-ui-render/tsconfig.spec.json",
+            "tsConfig": "projects/ngx-smz-ui-spec-host/tsconfig.spec.json",
             "runner": "vitest",
-            "buildTarget": "ngx-smz-ui-render:build:development",
-            "runnerConfig": "projects/ngx-smz-ui-render/vitest.config.ts"
+            "buildTarget": "ngx-smz-ui-spec-host:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-spec-host/vitest.config.ts"
           },
           "configurations": {
             "ci": {

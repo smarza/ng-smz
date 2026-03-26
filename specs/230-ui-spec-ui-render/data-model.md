@@ -1,6 +1,6 @@
-# Data model: JSON-Render product stack (ui-spec + ui-render)
+# Data model: JSON-Render product stack (ui-spec + ui-spec-host + ui-spec-render)
 
-**Branch**: `230-ui-spec-ui-render` | **Normative protocol**: `projects/ngx-smz-json-render/docs/json-render-documentation.md`
+**Branch**: `230-ui-spec-ui-render` | **Normative protocol**: `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` (or successor path if relocated)
 
 This document extracts **entities**, **relationships**, and **validation-oriented rules** from the feature spec for implementation and testing. Field names below follow **json-render vocabulary** in public **`@ngx-smz/ui-spec`** APIs (**FR-004**), not SMZ component names.
 
@@ -51,14 +51,14 @@ This document extracts **entities**, **relationships**, and **validation-oriente
 
 ---
 
-## 3. Catalog mapping (SMZ)
+## 3. Catalog mapping (SMZ) — `@ngx-smz/ui-spec-render`
 
-**Description**: **Internal** to **`@ngx-smz/ui-render`**: maps **protocol node kinds** to **`@ngx-smz/core`** (and related SMZ) components, props, and behaviors (**FR-005**).
+**Description**: **`@ngx-smz/ui-spec-render`** maps **generic** protocol **kinds** to **`@ngx-smz/core`** components and props **directly**—**no** mandatory parallel SMZ-only interchange spec as a hand-off (**FR-026**). **`@ngx-smz/ui-spec-host`** orchestrates validation outcomes, bindings, and host channel; it **delegates** tree rendering to **`@ngx-smz/ui-spec-render`** (**FR-005**).
 
 **Relationships**:
 
 - **Input**: validated **UI specification** (§1).
-- **Output**: rendered UI + **host-observable outcomes** (actions, validation, navigation intents).
+- **Output**: rendered UI + **host-observable outcomes** (actions, validation, navigation intents) via host package.
 
 **Rules**:
 
@@ -80,7 +80,7 @@ This document extracts **entities**, **relationships**, and **validation-oriente
 
 ## 5. Protocol coverage matrix (artifact)
 
-**Description**: Versioned table mapping **normative protocol capabilities** (from documentation) to **`@ngx-smz/ui-render`** **support status** and **target release** when not supported (**FR-012**).
+**Description**: Versioned table mapping **normative protocol capabilities** (from documentation) to **`@ngx-smz/ui-spec-host`** / **`@ngx-smz/ui-spec-render`** **support status** and **target release** when not supported (**FR-012**).
 
 **Entities (rows)**:
 
@@ -104,7 +104,7 @@ This document extracts **entities**, **relationships**, and **validation-oriente
 |-------|---------|
 | **What** | Missing or insufficient capability. |
 | **Blocked need** | Protocol area or renderer feature affected. |
-| **Options** | Extend core vs workaround in **ui-render**. |
+| **Options** | Extend core vs workaround in **ui-spec-host** / **ui-spec-render**. |
 | **Decision** | Chosen path. |
 | **Risk** | Including breaking-change risk if core changes. |
 | **Follow-up** | Future **core** release planning. |
@@ -128,7 +128,7 @@ This document extracts **entities**, **relationships**, and **validation-oriente
 
 ## 8. Demo specification HTTP service (artifact)
 
-**Description**: **Minimal .NET 10** HTTP API **in the repository** that returns JSON **UI specification** documents for the **demos** **API** tab (**FR-024**, **Key Entities** in `spec.md`).
+**Description**: **Minimal .NET 10** HTTP API **in the repository** that returns JSON **UI specification** documents for the **`demo/ui-spec-demo`** **API** tab (**FR-024**, **Key Entities** in `spec.md`).
 
 **Entities (runtime)**:
 
@@ -140,18 +140,18 @@ This document extracts **entities**, **relationships**, and **validation-oriente
 **Relationships**:
 
 - **Independent** of application persistence: **no** required database (**A-010**).
-- **Consumed by**: **demos** `ui-spec-ui-render` route via **fetch** control (**FR-023**); must conform to §1 before **`ui-render`** accepts it.
+- **Consumed by**: **`demo/ui-spec-demo`** `ui-spec-ui-render` route via **fetch** control (**FR-023**); must conform to §1 before **`ui-spec-host`** accepts it.
 
 **Rules**:
 
 - **No** authentication on the demo API (**A-010**).
-- **CORS** or **reverse proxy** must allow **demos** local origin—see `contracts/demo-api-contract.md`.
+- **CORS** or **reverse proxy** must allow **`ui-spec-demo`** local origin (typically port **4106**)—see `contracts/demo-api-contract.md`.
 
 ---
 
 ## State transitions (validation / render)
 
-1. **Input** → validate (ui-spec rules) → **valid** → render (ui-render) → **host outcomes**.
+1. **Input** → validate (ui-spec rules) → **valid** → render (ui-spec-render + ui-spec-host) → **host outcomes**.
 2. **Input** → validate → **invalid** → **structured errors** on host channel; **no** falsely successful interactive UI (**FR-010**).
 3. **Runtime spec replacement** → re-validate → update UI or surface errors without requiring host to destroy renderer instance (User Story 3).
 

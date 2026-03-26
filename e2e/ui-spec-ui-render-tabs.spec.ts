@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('UI spec + UI render tabs (FR-022)', () => {
+test.describe('UI spec + ui-spec-host tabs (FR-022)', () => {
   test('shows PrimeNG tabs with three panels', async ({ page }) => {
     await page.goto('/ui-spec-ui-render');
 

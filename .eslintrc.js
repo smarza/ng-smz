@@ -14,9 +14,9 @@ module.exports = {
             "./demo/ui-spec-demo/tsconfig.app.eslint.json",
             "./projects/ngx-smz-ui/tsconfig.lib.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
-            "./projects/ngx-smz-json-render/tsconfig.eslint.json",
+            "./projects/ngx-smz-ui-spec-render/tsconfig.eslint.json",
             "./projects/ngx-smz-ui-spec/tsconfig.eslint.json",
-            "./projects/ngx-smz-ui-render/tsconfig.eslint.json",
+            "./projects/ngx-smz-ui-spec-host/tsconfig.eslint.json",
             "./projects/overview/tsconfig.app.eslint.json",
             "./projects/playground/tsconfig.app.eslint.json",
             "./projects/pwa-demo/tsconfig.app.eslint.json"

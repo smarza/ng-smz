@@ -2,11 +2,11 @@
 name: ngx-smz-ui-spec-builder-code
 description: >-
   Generates TypeScript that composes @ngx-smz/ui-spec fluent builders and wires host components to pass Build() output
-  into @ngx-smz/ui-render. Same protocol rules as spec-generation. Use when the user asks for maintainable builder
+  into @ngx-smz/ui-spec-host. Same protocol rules as spec-generation. Use when the user asks for maintainable builder
   code, reactive specs, UiSpecificationDocumentBuilder, or TypeScript that mirrors an existing JSON specification.
 ---
 
-# Builder code for `@ngx-smz/ui-spec` + `@ngx-smz/ui-render`
+# Builder code for `@ngx-smz/ui-spec` + `@ngx-smz/ui-spec-host`
 
 ## When to use this skill
 
@@ -24,7 +24,7 @@ From **`@ngx-smz/ui-spec`** (adjust path aliases to the consumer project):
 - **`createJsonRenderNestedElement`**, **`JsonRenderNestedElementBuilder`**
 - **`validateUiSpecification`** when validating before bind
 
-Document **`Build()`** returns a **Signal** of the document (or `null` until root is set) — hosts pass the **specification value** into **`@ngx-smz/ui-render`** using the same **canonical input** type as static JSON (**FR-011**).
+Document **`Build()`** returns a **Signal** of the document (or `null` until root is set) — hosts pass the **specification value** into **`@ngx-smz/ui-spec-host`** using the same **canonical input** type as static JSON (**FR-011**).
 
 ## Workflow
 
@@ -36,8 +36,8 @@ Document **`Build()`** returns a **Signal** of the document (or `null` until roo
    - Expose **`Build()`** to the host template or a **computed**/`signal` bridge.
 
 3. **Host wiring**  
-   - Pass **`Build()`** output (or the unwrapped document signal) into **`@ngx-smz/ui-render`**’s documented component API.  
-   - Subscribe to **`hostOutcome`**, **`action`**, and **`stateBindingChange`** per **`projects/ngx-smz-ui-render/docs/host-integration.md`**.
+   - Pass **`Build()`** output (or the unwrapped document signal) into **`@ngx-smz/ui-spec-host`**’s documented component API.  
+   - Subscribe to **`hostOutcome`**, **`action`**, and **`stateBindingChange`** per **`projects/ngx-smz-ui-spec-host/docs/host-integration.md`**.
 
 4. **Imports**  
    - Do **not** import SMZ catalog implementation types into **`@ngx-smz/ui-spec`**-level modules — keep builder code free of **`@ngx-smz/core`** symbols in the same files as public re-exports if your layering forbids it (**FR-004**).
@@ -45,7 +45,7 @@ Document **`Build()`** returns a **Signal** of the document (or `null` until roo
 ## Output format
 
 - TypeScript in fenced blocks with **explicit imports** and **minimal** working example (component or factory) the user can paste and adapt.  
-- Mention **coverage matrix** limitations if the screen uses protocol features not yet **supported** in **`@ngx-smz/ui-render`**.
+- Mention **coverage matrix** limitations if the screen uses protocol features not yet **supported** in **`@ngx-smz/ui-spec-host`**.
 
 ## Do not
 

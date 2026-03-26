@@ -5,8 +5,8 @@
       "@ngx-smz/core": [
         "../../projects/ngx-smz-ui/src/public-api.ts"
       ],
-      "@ngx-smz/json-render": [
-        "../../projects/ngx-smz-json-render/src/public-api.ts"
+      "@ngx-smz/ui-spec-render": [
+        "../../projects/ngx-smz-ui-spec-render/src/public-api.ts"
       ],
       "@ngx-smz/layout": [
         "../../projects/ngx-smz-ui-layout/src/public-api.ts"
@@ -14,8 +14,8 @@
       "@ngx-smz/ui-spec": [
         "../../projects/ngx-smz-ui-spec/src/public-api.ts"
       ],
-      "@ngx-smz/ui-render": [
-        "../../projects/ngx-smz-ui-render/src/public-api.ts"
+      "@ngx-smz/ui-spec-host": [
+        "../../projects/ngx-smz-ui-spec-host/src/public-api.ts"
       ]
     }
   }
