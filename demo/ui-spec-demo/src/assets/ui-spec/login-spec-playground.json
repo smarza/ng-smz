@@ -8,7 +8,7 @@
         "id": "login-heading",
         "type": "smz.heading",
         "props": {
-          "title": "Welcome back",
+          "title": "Welcome back with Static Assets",
           "subtitle": "Sign in to continue"
         }
       },

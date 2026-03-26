@@ -1,5 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, model, signal } from '@angular/core';
+import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { SmzRendererActionEvent } from '@ngx-smz/json-render';
 import type { UiRenderHostOutcome } from '@ngx-smz/ui-render';
@@ -13,7 +14,7 @@ import { UI_SPEC_DEMO_API_BASE_URL } from './ui-spec-demo-api.config';
 @Component({
   selector: 'app-ui-spec-ui-render-demo',
   standalone: true,
-  imports: [UiDeclarativeRendererComponent, TabsModule],
+  imports: [UiDeclarativeRendererComponent, TabsModule, DemoCodeBlockComponent],
   templateUrl: './ui-spec-ui-render-demo.component.html',
   styleUrl: './ui-spec-ui-render-demo.component.scss',
 })
@@ -42,9 +43,17 @@ export class UiSpecUiRenderDemoComponent {
 
   protected readonly lastHostOutcomeFromApiJson = signal<string>('');
 
-  protected readonly actionLog = signal<SmzRendererActionEvent[]>([]);
+  protected readonly lastActionEvent = signal<SmzRendererActionEvent | null>(null);
 
-  protected readonly actionLogJson = computed(() => JSON.stringify(this.actionLog()));
+  protected readonly actionLogJson = computed(() => {
+    const event = this.lastActionEvent();
+
+    if (event === null) {
+      return '';
+    }
+
+    return JSON.stringify(event, null, 2);
+  });
 
   constructor() {
     this.loadLoginFixtureFromAssets();
@@ -72,10 +81,7 @@ export class UiSpecUiRenderDemoComponent {
   }
 
   protected onAction(event: SmzRendererActionEvent): void {
-    const previousItems = this.actionLog() as SmzRendererActionEvent[];
-    const nextItems: SmzRendererActionEvent[] = previousItems.concat(event);
-
-    this.actionLog.set(nextItems);
+    this.lastActionEvent.set(event);
   }
 
   protected onStateBindingChange(event: unknown): void {

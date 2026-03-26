@@ -11,7 +11,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
   const heading = createJsonRenderNestedElement('login-heading', 'smz.heading');
 
   heading.setProps({
-    title: 'Welcome back',
+    title: 'Welcome back with Fluent Builder',
     subtitle: 'Sign in to continue',
   });
 

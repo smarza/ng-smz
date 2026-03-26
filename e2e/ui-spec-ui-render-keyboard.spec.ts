@@ -4,6 +4,9 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
   test('completes login interactions using keyboard only from the email field', async ({ page }) => {
     await page.goto('/ui-spec-ui-render');
 
+    const actionLogCodeText = async (): Promise<string> =>
+      page.getByTestId('ui-spec-ui-render-action-log').locator('code').innerText();
+
     const jsonColumn = page.getByTestId('ui-spec-ui-render-column-json');
 
     await expect(jsonColumn.getByTestId('ui-declarative-renderer-valid')).toBeVisible({ timeout: 30_000 });
@@ -41,16 +44,16 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
 
     await expect
       .poll(async () => {
-        const submitLogRaw = await page.getByTestId('ui-spec-ui-render-action-log').innerText();
+        const submitLogRaw = await actionLogCodeText();
 
-        return (JSON.parse(submitLogRaw) as unknown[]).length;
+        return (JSON.parse(submitLogRaw) as Record<string, unknown>).type;
       })
-      .toBe(1);
+      .toBe('submit');
 
-    const afterSubmitRaw = await page.getByTestId('ui-spec-ui-render-action-log').innerText();
-    const afterSubmitLog = JSON.parse(afterSubmitRaw) as Array<Record<string, unknown>>;
+    const afterSubmitRaw = await actionLogCodeText();
+    const afterSubmitEntry = JSON.parse(afterSubmitRaw) as Record<string, unknown>;
 
-    expect(afterSubmitLog[0]).toMatchObject({
+    expect(afterSubmitEntry).toMatchObject({
       type: 'submit',
       formId: 'login-form',
       valid: true,
@@ -81,16 +84,16 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
 
     await expect
       .poll(async () => {
-        const linkLogRaw = await page.getByTestId('ui-spec-ui-render-action-log').innerText();
+        const linkLogRaw = await actionLogCodeText();
 
-        return (JSON.parse(linkLogRaw) as unknown[]).length;
+        return (JSON.parse(linkLogRaw) as Record<string, unknown>).type;
       })
-      .toBe(2);
+      .toBe('navigate');
 
-    const afterLinkRaw = await page.getByTestId('ui-spec-ui-render-action-log').innerText();
-    const afterLinkLog = JSON.parse(afterLinkRaw) as Array<Record<string, unknown>>;
+    const afterLinkRaw = await actionLogCodeText();
+    const afterLinkEntry = JSON.parse(afterLinkRaw) as Record<string, unknown>;
 
-    expect(afterLinkLog[1]).toEqual({
+    expect(afterLinkEntry).toEqual({
       type: 'navigate',
       to: '/forgot-password',
     });

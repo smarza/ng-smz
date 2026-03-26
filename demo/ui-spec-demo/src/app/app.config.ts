@@ -39,6 +39,7 @@ export const appConfig: ApplicationConfig = {
         coreLibraryLoader: () => import('highlight.js/lib/core'),
         languages: {
           typescript: () => import('highlight.js/lib/languages/typescript'),
+          json: () => import('highlight.js/lib/languages/json'),
         },
       },
     },
