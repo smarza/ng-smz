@@ -69,7 +69,7 @@ test.describe('JSON render actions (US2)', () => {
       valid: false,
     });
 
-    await expect(page.getByText('Campo obrigatório.')).toHaveCount(2);
+    await expect(page.getByTestId('smz-json-renderer-valid').getByText('Campo obrigatório.')).toHaveCount(2);
   });
 
   test('each additional submit click adds exactly one more action entry', async ({ page }) => {

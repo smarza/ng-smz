@@ -4,9 +4,9 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
   test('completes login interactions using keyboard only from the email field', async ({ page }) => {
     await page.goto('/ui-spec-ui-render');
 
-    const activeActionLog = page.locator('p-tabpanel:not([hidden])').getByTestId('ui-spec-ui-render-action-log');
+    const jsonTabActionLog = page.getByTestId('ui-spec-ui-render-split-json').getByTestId('ui-spec-ui-render-action-log');
 
-    const actionLogCodeText = async (): Promise<string> => activeActionLog.locator('code').innerText();
+    const actionLogJsonText = async (): Promise<string> => jsonTabActionLog.locator('pre').innerText();
 
     const jsonColumn = page.getByTestId('ui-spec-ui-render-column-json');
 
@@ -45,13 +45,17 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
 
     await expect
       .poll(async () => {
-        const submitLogRaw = await actionLogCodeText();
+        const submitLogRaw = await actionLogJsonText();
+
+        if (submitLogRaw.trim() === '') {
+          return '';
+        }
 
         return (JSON.parse(submitLogRaw) as Record<string, unknown>).type;
       })
       .toBe('submit');
 
-    const afterSubmitRaw = await actionLogCodeText();
+    const afterSubmitRaw = await actionLogJsonText();
     const afterSubmitEntry = JSON.parse(afterSubmitRaw) as Record<string, unknown>;
 
     expect(afterSubmitEntry).toMatchObject({
@@ -85,13 +89,17 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
 
     await expect
       .poll(async () => {
-        const linkLogRaw = await actionLogCodeText();
+        const linkLogRaw = await actionLogJsonText();
+
+        if (linkLogRaw.trim() === '') {
+          return '';
+        }
 
         return (JSON.parse(linkLogRaw) as Record<string, unknown>).type;
       })
       .toBe('navigate');
 
-    const afterLinkRaw = await actionLogCodeText();
+    const afterLinkRaw = await actionLogJsonText();
     const afterLinkEntry = JSON.parse(afterLinkRaw) as Record<string, unknown>;
 
     expect(afterLinkEntry).toEqual({
