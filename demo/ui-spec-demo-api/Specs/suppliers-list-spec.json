@@ -1,0 +1,89 @@
+{
+  "version": "0.1.0",
+  "root": {
+    "id": "suppliers-card",
+    "type": "smz.card",
+    "children": [
+      {
+        "id": "suppliers-heading",
+        "type": "smz.heading",
+        "props": {
+          "title": "Suppliers",
+          "subtitle": "Partners with status tags"
+        }
+      },
+      {
+        "id": "suppliers-stack",
+        "type": "smz.stack",
+        "children": [
+          {
+            "id": "supplier-row-1",
+            "type": "smz.row",
+            "props": { "gap": "md", "align": "center" },
+            "children": [
+              {
+                "id": "supplier-1-name",
+                "type": "smz.text",
+                "props": { "text": "Acme Logistics", "variant": "emphasis", "flexGrow": true }
+              },
+              {
+                "id": "supplier-1-tag-a",
+                "type": "smz.tag",
+                "props": { "label": "ISO certified", "tone": "success", "icon": "✓" }
+              },
+              {
+                "id": "supplier-1-tag-b",
+                "type": "smz.tag",
+                "props": { "label": "Priority", "tone": "info", "icon": "★" }
+              }
+            ]
+          },
+          {
+            "id": "supplier-row-2",
+            "type": "smz.row",
+            "props": { "gap": "md", "align": "center" },
+            "children": [
+              {
+                "id": "supplier-2-name",
+                "type": "smz.text",
+                "props": { "text": "Northwind Traders", "variant": "body", "flexGrow": true }
+              },
+              {
+                "id": "supplier-2-tag-a",
+                "type": "smz.tag",
+                "props": { "label": "Review", "tone": "warning", "icon": "!" }
+              },
+              {
+                "id": "supplier-2-tag-b",
+                "type": "smz.tag",
+                "props": { "label": "EU", "tone": "neutral", "icon": "◆" }
+              }
+            ]
+          },
+          {
+            "id": "supplier-row-3",
+            "type": "smz.row",
+            "props": { "gap": "md", "align": "center" },
+            "children": [
+              {
+                "id": "supplier-3-name",
+                "type": "smz.text",
+                "props": { "text": "Contoso Foods", "variant": "body", "flexGrow": true }
+              },
+              {
+                "id": "supplier-3-tag-a",
+                "type": "smz.tag",
+                "props": { "label": "Blocked", "tone": "danger", "icon": "✕" }
+              },
+              {
+                "id": "supplier-3-tag-b",
+                "type": "smz.tag",
+                "props": { "label": "New", "tone": "success", "icon": "●" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

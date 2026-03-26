@@ -1,0 +1,40 @@
+# UI spec demo API (local only)
+
+Minimal **ASP.NET Core** service for the **ng-smz** `ui-spec-ui-render` **demos** page (**API** tab). **No authentication**. Not for production.
+
+- **Spec**: `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\demo-api-contract.md`
+- **Default URL**: `http://localhost:5097` (see `Properties/launchSettings.json`)
+
+## Run
+
+From the repository root:
+
+```bash
+dotnet run --project demo/ui-spec-demo-api/UiSpecDemoApi.csproj
+```
+
+Or from this folder:
+
+```bash
+dotnet run
+```
+
+## Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/demo/suppliers-list-spec` | JSON UI spec: supplier **list** with **tags** (tones + icon glyphs). |
+| `GET` | `/api/demo/suppliers-create-form-spec` | JSON UI spec: **create supplier** form (pretend submit). |
+
+## CORS
+
+**CORS** allows the **demos** dev origin **`http://localhost:4105`** (`pnpm run start:demos`). The Angular app calls this API by full URL; alternatively you can add a **dev proxy** in `projects/demos` and use same-origin `/api` (see feature `quickstart.md`).
+
+## curl
+
+```bash
+curl -s http://localhost:5097/api/demo/suppliers-list-spec -H "Accept: application/json"
+curl -s http://localhost:5097/api/demo/suppliers-create-form-spec -H "Accept: application/json"
+```
+
+JSON payloads live under `Specs/` and are copied to the output directory on build.

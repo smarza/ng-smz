@@ -37,6 +37,12 @@ yarn-error.log
 # Cursor Agent skills: directory links created by `npm run cursor:skills` (see AGENTS.md)
 /.cursor/skills/
 
+# .NET (demo API and local tool builds)
+**/bin/
+**/obj/
+*.user
+*.suo
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/

@@ -171,11 +171,11 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Implementation for User Story 7
 
-- [ ] T049 [US7] Scaffold ASP.NET Core minimal API targeting **`net10.0`** under `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\` (`*.csproj`, `Program.cs`, `Properties/launchSettings.json`) per `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\plan.md`
-- [ ] T050 [P] [US7] Implement `GET /api/demo/suppliers-list-spec` returning embedded or generated JSON for a **card + supplier list** with **icons** and **colored tags** in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\` (e.g. `Specs\SuppliersListSpec.cs` or `Program.cs` map group)
-- [ ] T051 [P] [US7] Implement `GET /api/demo/suppliers-create-form-spec` returning JSON for a **create supplier** **form** card in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\`
-- [ ] T052 [US7] Enable **CORS** for `http://localhost:4105` on the Kestrel pipeline **or** add `F:\Repositories\Lib\ng-smz\projects\demos\proxy.conf.json` + `angular.json` `serve` proxy so browser calls are same-origin—document chosen port in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\README.md`
-- [ ] T053 [P] [US7] Add `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\README.md` with `dotnet run`, default URL, and curl examples aligned with `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\demo-api-contract.md`
+- [X] T049 [US7] Scaffold ASP.NET Core minimal API targeting **`net10.0`** under `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\` (`*.csproj`, `Program.cs`, `Properties/launchSettings.json`) per `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\plan.md`
+- [X] T050 [P] [US7] Implement `GET /api/demo/suppliers-list-spec` returning embedded or generated JSON for a **card + supplier list** with **icons** and **colored tags** in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\` (e.g. `Specs\SuppliersListSpec.cs` or `Program.cs` map group)
+- [X] T051 [P] [US7] Implement `GET /api/demo/suppliers-create-form-spec` returning JSON for a **create supplier** **form** card in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\`
+- [X] T052 [US7] Enable **CORS** for `http://localhost:4105` on the Kestrel pipeline **or** add `F:\Repositories\Lib\ng-smz\projects\demos\proxy.conf.json` + `angular.json` `serve` proxy so browser calls are same-origin—document chosen port in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\README.md`
+- [X] T053 [P] [US7] Add `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo-api\README.md` with `dotnet run`, default URL, and curl examples aligned with `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\demo-api-contract.md`
 
 **Checkpoint**: **SC-010** both endpoints return specs **`ui-render`** accepts; visual smoke shows list richness + form card.
 
@@ -349,8 +349,8 @@ Per `spec.md`, the **minimum shippable library MVP** remains **US1**–**US3b** 
 | Metric | Value |
 |--------|------:|
 | **Total tasks** | 63 |
-| **Complete (T001–T048)** | 48 |
-| **Open (T049–T063)** | 15 |
+| **Complete (T001–T053)** | 53 |
+| **Open (T054–T063)** | 10 |
 | **Phase 1** | 6 |
 | **Phase 2** | 6 |
 | **US1** | 6 (incl. 2 test tasks) |
@@ -359,8 +359,8 @@ Per `spec.md`, the **minimum shippable library MVP** remains **US1**–**US3b** 
 | **US3b** | 5 (incl. 2 test tasks) |
 | **US4** | 4 |
 | **US5** | 2 |
-| **US7** | 5 |
-| **US6** | 6 (incl. 1 Playwright task) |
+| **US7** | 5 (complete) |
+| **US6** | 6 (incl. 1 Playwright task) — open |
 | **Polish** | 7 (T042–T048) + 4 (T060–T063 open) |
 
 ### Task count per user story (implementation + tests)
