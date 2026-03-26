@@ -1,16 +1,19 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, DestroyRef, inject, model, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { SmzRendererActionEvent } from '@ngx-smz/json-render';
 import type { UiRenderHostOutcome } from '@ngx-smz/ui-render';
 import { UiDeclarativeRendererComponent } from '@ngx-smz/ui-render';
+import { TabsModule } from 'primeng/tabs';
+import { catchError, finalize, of } from 'rxjs';
 
 import { buildLoginReferenceSpecificationThroughDocumentBuilder } from './build-login-reference-specification';
+import { UI_SPEC_DEMO_API_BASE_URL } from './ui-spec-demo-api.config';
 
 @Component({
   selector: 'app-ui-spec-ui-render-demo',
   standalone: true,
-  imports: [UiDeclarativeRendererComponent],
+  imports: [UiDeclarativeRendererComponent, TabsModule],
   templateUrl: './ui-spec-ui-render-demo.component.html',
   styleUrl: './ui-spec-ui-render-demo.component.scss',
 })
@@ -19,15 +22,25 @@ export class UiSpecUiRenderDemoComponent {
 
   private readonly destroyRef = inject(DestroyRef);
 
+  protected readonly activeTab = model<string>('json');
+
   protected readonly specificationFromJsonAsset = signal<unknown | undefined>(undefined);
 
   protected readonly specificationFromDocumentBuilder = signal<unknown>(
     buildLoginReferenceSpecificationThroughDocumentBuilder() ?? {},
   );
 
+  protected readonly specificationFromApi = signal<unknown | undefined>(undefined);
+
+  protected readonly apiFetchError = signal<string | null>(null);
+
+  protected readonly apiFetchLoading = signal(false);
+
   protected readonly lastHostOutcomeJson = signal<string>('');
 
   protected readonly lastHostOutcomeFromBuilderJson = signal<string>('');
+
+  protected readonly lastHostOutcomeFromApiJson = signal<string>('');
 
   protected readonly actionLog = signal<SmzRendererActionEvent[]>([]);
 
@@ -51,6 +64,13 @@ export class UiSpecUiRenderDemoComponent {
     console.log('hostOutcome (Build)', outcome);
   }
 
+  protected onHostOutcomeFromApi(outcome: UiRenderHostOutcome): void {
+    this.lastHostOutcomeFromApiJson.set(JSON.stringify(outcome));
+
+    // eslint-disable-next-line no-console -- demo host observability (US3)
+    console.log('hostOutcome (API)', outcome);
+  }
+
   protected onAction(event: SmzRendererActionEvent): void {
     const previousItems = this.actionLog() as SmzRendererActionEvent[];
     const nextItems: SmzRendererActionEvent[] = previousItems.concat(event);
@@ -61,6 +81,56 @@ export class UiSpecUiRenderDemoComponent {
   protected onStateBindingChange(event: unknown): void {
     // eslint-disable-next-line no-console -- demo host observability (US3b)
     console.log('stateBindingChange', event);
+  }
+
+  protected fetchSuppliersListSpecFromApi(): void {
+    this.fetchSpecFromApi(`${UI_SPEC_DEMO_API_BASE_URL}/api/demo/suppliers-list-spec`);
+  }
+
+  protected fetchCreateSupplierFormSpecFromApi(): void {
+    this.fetchSpecFromApi(`${UI_SPEC_DEMO_API_BASE_URL}/api/demo/suppliers-create-form-spec`);
+  }
+
+  private fetchSpecFromApi(url: string): void {
+    this.apiFetchError.set(null);
+    this.apiFetchLoading.set(true);
+
+    this.httpClient
+      .get<unknown>(url)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        catchError((error: unknown) => {
+          let message: string;
+
+          if (error instanceof HttpErrorResponse) {
+            message =
+              error.status === 0
+                ? 'Network error (is the demo API running on http://localhost:5097?)'
+                : `HTTP ${error.status} ${error.statusText}`;
+          }
+          else if (error instanceof Error) {
+            message = error.message;
+          }
+          else {
+            message = String(error);
+          }
+
+          this.apiFetchError.set(`Request failed: ${message}`);
+          this.specificationFromApi.set(undefined);
+
+          return of(undefined);
+        }),
+        finalize(() => {
+          this.apiFetchLoading.set(false);
+        }),
+      )
+      .subscribe((specification) => {
+        if (specification === undefined) {
+          return;
+        }
+
+        this.specificationFromApi.set(specification);
+      });
   }
 
   private loadLoginFixtureFromAssets(): void {

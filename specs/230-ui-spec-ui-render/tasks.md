@@ -189,15 +189,15 @@ description: "Task list for feature 230-ui-spec-ui-render (JSON-Render product s
 
 ### Tests for User Story 6
 
-- [ ] T054 [P] [US6] Add or extend Playwright spec under `F:\Repositories\Lib\ng-smz\e2e\` to assert TabView presence and three tab panels (`data-testid` on `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.html`); mock or skip API fetch in CI if the .NET demo API is not started in the workflow
+- [X] T054 [P] [US6] Add or extend Playwright spec under `F:\Repositories\Lib\ng-smz\e2e\` to assert TabView presence and three tab panels (`data-testid` on `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.html`); mock or skip API fetch in CI if the .NET demo API is not started in the workflow
 
 ### Implementation for User Story 6
 
-- [ ] T055 [US6] Replace the two-column layout with **PrimeNG `TabView`** and three `p-tabPanel` sections in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.html`
-- [ ] T056 [P] [US6] Import `TabView` / `TabPanel` (or standalone PrimeNG modules used elsewhere) in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.ts` or the owning `NgModule` / route config under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\`
-- [ ] T057 [US6] Refactor `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.ts` to hold **separate** spec signals: asset JSON (existing `HttpClient` load), builder `Build()` output, and **API** spec **`null`** until fetch; wire **fetch** button(s) and **error** state for failed HTTP/validation (**FR-023**, spec edge cases)
-- [ ] T058 [P] [US6] Update tab panel styles in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.scss` (or co-located stylesheet) for vertical spacing and readable outcomes per template readability rules
-- [ ] T059 [US6] Provide `HttpClient` + base URL for the demo API via `provideHttpClient()` and `F:\Repositories\Lib\ng-smz\projects\demos\src\environments\environment.ts` / `environment.development.ts` (or `proxy.conf.json` relative URLs) so the **API** tab calls paths from `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\demo-api-contract.md` (must match **T052** CORS/proxy choice)
+- [X] T055 [US6] Replace the two-column layout with **PrimeNG `TabView`** and three `p-tabPanel` sections in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.html`
+- [X] T056 [P] [US6] Import `TabView` / `TabPanel` (or standalone PrimeNG modules used elsewhere) in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.ts` or the owning `NgModule` / route config under `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\`
+- [X] T057 [US6] Refactor `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.ts` to hold **separate** spec signals: asset JSON (existing `HttpClient` load), builder `Build()` output, and **API** spec **`null`** until fetch; wire **fetch** button(s) and **error** state for failed HTTP/validation (**FR-023**, spec edge cases)
+- [X] T058 [P] [US6] Update tab panel styles in `F:\Repositories\Lib\ng-smz\projects\demos\src\app\pages\demos\ui-spec-ui-render\ui-spec-ui-render-demo.component.scss` (or co-located stylesheet) for vertical spacing and readable outcomes per template readability rules
+- [X] T059 [US6] Provide `HttpClient` + base URL for the demo API via `provideHttpClient()` and `F:\Repositories\Lib\ng-smz\projects\demos\src\environments\environment.ts` / `environment.development.ts` (or `proxy.conf.json` relative URLs) so the **API** tab calls paths from `F:\Repositories\Lib\ng-smz\specs\230-ui-spec-ui-render\contracts\demo-api-contract.md` (must match **T052** CORS/proxy choice)
 
 **Checkpoint**: **SC-009** tab checklist passes; **API** tab does not show other tabs’ specs.
 
@@ -349,8 +349,8 @@ Per `spec.md`, the **minimum shippable library MVP** remains **US1**–**US3b** 
 | Metric | Value |
 |--------|------:|
 | **Total tasks** | 63 |
-| **Complete (T001–T053)** | 53 |
-| **Open (T054–T063)** | 10 |
+| **Complete (T001–T059)** | 59 |
+| **Open (T060–T063)** | 4 |
 | **Phase 1** | 6 |
 | **Phase 2** | 6 |
 | **US1** | 6 (incl. 2 test tasks) |
@@ -360,7 +360,7 @@ Per `spec.md`, the **minimum shippable library MVP** remains **US1**–**US3b** 
 | **US4** | 4 |
 | **US5** | 2 |
 | **US7** | 5 (complete) |
-| **US6** | 6 (incl. 1 Playwright task) — open |
+| **US6** | 6 (incl. 1 Playwright task) (complete) |
 | **Polish** | 7 (T042–T048) + 4 (T060–T063 open) |
 
 ### Task count per user story (implementation + tests)
