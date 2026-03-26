@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, DestroyRef, inject, model, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, model, signal } from '@angular/core';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { SmzRendererActionEvent } from '@ngx-smz/json-render';
@@ -56,7 +56,19 @@ export class UiSpecUiRenderDemoComponent {
     return JSON.stringify(event, null, 2);
   });
 
+  private previousActiveTab: string | undefined;
+
   constructor() {
+    effect(() => {
+      const currentActiveTab = this.activeTab();
+
+      if (this.previousActiveTab !== undefined && this.previousActiveTab !== currentActiveTab) {
+        this.lastActionEvent.set(null);
+      }
+
+      this.previousActiveTab = currentActiveTab;
+    });
+
     this.loadLoginFixtureFromAssets();
   }
 
