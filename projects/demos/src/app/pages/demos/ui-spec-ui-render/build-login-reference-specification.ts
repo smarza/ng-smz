@@ -7,11 +7,6 @@ import {
  * Fluent {@link Build()} output semantically matching `assets/ui-spec/login-spec-playground.json` (**FR-009**).
  */
 export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknown {
-  const page = createJsonRenderNestedElement('login-page', 'smz.page');
-
-  page.setProps({ title: 'Login' });
-
-  const container = createJsonRenderNestedElement('login-container', 'smz.centered-container');
   const card = createJsonRenderNestedElement('login-card', 'smz.card');
   const heading = createJsonRenderNestedElement('login-heading', 'smz.heading');
 
@@ -85,12 +80,10 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
   card.appendChild(heading);
   card.appendChild(form);
 
-  container.appendChild(card);
-  page.appendChild(container);
 
   const documentBuilder = createUiSpecificationDocumentBuilder();
 
-  documentBuilder.setVersion('0.1.0').setRoot(page);
+  documentBuilder.setVersion('0.1.0').setRoot(card);
 
   const built = documentBuilder.Build()();
 
