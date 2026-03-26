@@ -4,8 +4,9 @@ test.describe('UI spec + UI render keyboard flow (SC-007)', () => {
   test('completes login interactions using keyboard only from the email field', async ({ page }) => {
     await page.goto('/ui-spec-ui-render');
 
-    const actionLogCodeText = async (): Promise<string> =>
-      page.getByTestId('ui-spec-ui-render-action-log').locator('code').innerText();
+    const activeActionLog = page.locator('p-tabpanel:not([hidden])').getByTestId('ui-spec-ui-render-action-log');
+
+    const actionLogCodeText = async (): Promise<string> => activeActionLog.locator('code').innerText();
 
     const jsonColumn = page.getByTestId('ui-spec-ui-render-column-json');
 

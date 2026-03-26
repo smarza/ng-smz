@@ -1,4 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, DestroyRef, inject, model, signal } from '@angular/core';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -14,7 +15,7 @@ import { UI_SPEC_DEMO_API_BASE_URL } from './ui-spec-demo-api.config';
 @Component({
   selector: 'app-ui-spec-ui-render-demo',
   standalone: true,
-  imports: [UiDeclarativeRendererComponent, TabsModule, DemoCodeBlockComponent],
+  imports: [NgTemplateOutlet, UiDeclarativeRendererComponent, TabsModule, DemoCodeBlockComponent],
   templateUrl: './ui-spec-ui-render-demo.component.html',
   styleUrl: './ui-spec-ui-render-demo.component.scss',
 })
