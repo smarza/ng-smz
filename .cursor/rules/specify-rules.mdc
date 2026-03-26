@@ -18,6 +18,8 @@ Auto-generated from all feature plans. Last updated: 2026-03-04
 - N/A (no data stores). (229-fix-pnpm-ci-github)
 - TypeScript (ES2022), Angular **^21.1.3** (workspace) + Angular (`@angular/core`, forms, platform-browser), **`@ngx-smz/core`** for **ui-render**; **no** `@ngx-smz/*` dependencies for **ui-spec** beyond peer/runtime policy (**FR-004**); **@ngxs/store** where NGXS integration matches **`@ngx-smz/core`** patterns (**FR-015**); **ng-packagr** for libraries (230-ui-spec-ui-render)
 - N/A (in-memory spec values; optional persisted JSON is host concern) (230-ui-spec-ui-render)
+- TypeScript (ES2022), Angular **^21.1.3** (workspace); **C#** with **.NET 10** (`net10.0`) for the **demo-only** HTTP API (**FR-024**) + Angular (`@angular/core`, forms, platform-browser), **PrimeNG** (**TabView**—demos), **`@ngx-smz/core`** for **ui-render**; **no** `@ngx-smz/*` dependencies for **ui-spec** beyond peer/runtime policy (**FR-004**); **@ngxs/store** where NGXS integration matches **`@ngx-smz/core`** patterns (**FR-015**); **ng-packagr** for libraries; **ASP.NET Core** minimal hosting for demo API (230-ui-spec-ui-render)
+- N/A for core product (in-memory spec values). Demo API: **no** required persistence (**A-010**); responses are **generated** or **embedded** JSON specs in code. (230-ui-spec-ui-render)
 
 - TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report) (221-fix-eslint-warnings)
 
@@ -37,9 +39,9 @@ npm test; npm run lint
 TypeScript (versão do workspace Angular 21): Follow standard conventions
 
 ## Recent Changes
+- 230-ui-spec-ui-render: Added TypeScript (ES2022), Angular **^21.1.3** (workspace); **C#** with **.NET 10** (`net10.0`) for the **demo-only** HTTP API (**FR-024**) + Angular (`@angular/core`, forms, platform-browser), **PrimeNG** (**TabView**—demos), **`@ngx-smz/core`** for **ui-render**; **no** `@ngx-smz/*` dependencies for **ui-spec** beyond peer/runtime policy (**FR-004**); **@ngxs/store** where NGXS integration matches **`@ngx-smz/core`** patterns (**FR-015**); **ng-packagr** for libraries; **ASP.NET Core** minimal hosting for demo API
 - 230-ui-spec-ui-render: Added TypeScript (ES2022), Angular **^21.1.3** (workspace) + Angular (`@angular/core`, forms, platform-browser), **`@ngx-smz/core`** for **ui-render**; **no** `@ngx-smz/*` dependencies for **ui-spec** beyond peer/runtime policy (**FR-004**); **@ngxs/store** where NGXS integration matches **`@ngx-smz/core`** patterns (**FR-015**); **ng-packagr** for libraries
 - 001-json-render-mvp: Added TypeScript ~5.9.3, Angular ^21.1.x (workspace) + `@angular/core`, `@angular/forms`, `@angular/common`; **peer** `@ngx-smz/core` (workspace builds to `dist/ngx-smz-ui`); ng-packagr for the new library
-- 229-fix-pnpm-ci-github: Added TypeScript / Angular workspace (Node 22 in CI per workflow); change scope is YAML + existing root `package.json` metadata only. + pnpm 10.26.1 (pinned via root `packageManager`); GitHub Actions `pnpm/action-setup@v4`, `actions/setup-node@v4`, `actions/checkout@v4`.
 
 
 <!-- MANUAL ADDITIONS START -->

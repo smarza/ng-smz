@@ -83,3 +83,25 @@ Consolidated decisions for the implementation plan. Each item resolved a design 
 **Rationale**: Matches clarifications session and keeps the spec stable.
 
 **Alternatives considered**: Hard caps in spec (rejected by stakeholder clarification).
+
+---
+
+## 9. Demos layout: PrimeNG TabView and API tab (2026-03-26)
+
+**Decision**: Refactor **`projects/demos`** page **`ui-spec-ui-render`** to use **PrimeNG `TabView`** with **three** tabs: (1) **static JSON** from **`/assets/...`** (existing playground-style asset path, unchanged in spirit); (2) **fluent `Build()`** output (existing builder reference); (3) **API**—same **`ngx-smz-ui-declarative-renderer`** shell per tab, **no** `[spec]` bound until the user clicks **fetch**; then **`HttpClient`** (or equivalent) loads the response JSON into the renderer. Tab **3** shows **user-visible errors** when the service is down or validation fails (**spec** edge cases).
+
+**Rationale**: Meets **FR-022**, **FR-023**, **User Story 6**, and **SC-009**; replaces the two-column layout with a scannable tabbed UX.
+
+**Alternatives considered**: Keep two columns + third stack below (rejected: not **FR-022**); single renderer with dropdown source (rejected: weaker parity story per tab).
+
+---
+
+## 10. Demo HTTP service: .NET 10 minimal API (2026-03-26)
+
+**Decision**: Add a **minimal ASP.NET Core** project targeting **.NET 10** (`net10.0`) under a dedicated root folder (e.g. **`demo/ui-spec-demo-api`**), **no authentication**, **two** routes returning **`application/json`** bodies that are **complete** json-render **UI specification** documents: **GET** (or documented verb) **`/api/demo/suppliers-list-spec`** → card with **supplier list**, **icons**, and **colored tags**; **`/api/demo/suppliers-create-form-spec`** → card with **create supplier** **form** (pretend submit). Implement responses as **C# static literals**, **embedded resources**, or small builder functions—**no** database.
+
+**Rationale**: Satisfies **FR-024**, **User Story 7**, **A-010**; keeps demo backend tiny and local.
+
+**Alternatives considered**: Node/Express (rejected: spec names **.NET 10**); Angular `HttpClient`-only with inline JSON (rejected: **FR-024**).
+
+**Integration**: Enable **CORS** for **`http://localhost:4105`** (demos dev port) or document **Angular `proxy.conf`** to same-origin **`/api`**—see **`quickstart.md`**. Default Kestrel URL (e.g. **`http://localhost:5xxx`**) documented next to **demos** URL.

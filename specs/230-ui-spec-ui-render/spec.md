@@ -5,6 +5,8 @@
 **Status**: Draft  
 **Input**: User description: Evolve the `@ngx-smz/json-render` MVP into a production-ready split: `@ngx-smz/ui-spec` (generic json-render contracts and fluent builders whose `Build()` yields a reactive spec representation), **skills for Cursor and GitHub Copilot** for AI-generated specs and for builder code from specs, and `@ngx-smz/ui-render` (depends on `@ngx-smz/core` and `@ngx-smz/ui-spec`) to render the SMZ catalog from any spec that conforms to the same universal json-render protocol as the playground. MVP worked with `login-spec.json` but not `login-spec-playground.json`; product must honor the documented protocol end-to end. Consumer workflow: agent generates a spec from a prompt, then generates builder code; developers embed components that pass builder-produced specs into the renderer.
 
+**Update (2026-03-26)**: The **ui-spec-ui-render demo** must replace the current **two-pane** layout (static JSON vs. fluent builder side by side) with a **PrimeNG TabView** offering **three tabs**, each with its **own** renderer preview: (1) **static JSON** loaded from an **application asset**; (2) **fluent builder** output; (3) **from API**—same renderer layout as the other tabs, **initially empty** (no specification loaded) until the user uses a **fetch** control to load a specification from HTTP. The repository must include a **minimal .NET 10** HTTP API (**no authentication**) for demo use only, exposing **two** endpoints that return JSON UI specifications: one for a **supplier list** card (rich presentation using **icons** and **colored tags**), and one for a **create supplier** card (**form** only; pretend creation, no persistent backend required for the demo).
+
 ## Clarifications
 
 ### Session 2026-03-25
@@ -14,6 +16,11 @@
 - Q: How should user-visible copy work for localization (i18n)? → A: **Option A (now)**: **Literal strings** in the spec; **localization** is a **host** responsibility (e.g. separate specs or build-time strategies per locale). **`ui-render`** is **not** required to provide first-class **message-key** resolution in this specification (**FR-019**). **First-class i18n** (keys, injected dictionaries, or protocol extensions) is **expected to matter in future releases** and MUST be **tracked** for roadmap planning (**A-008**).
 - Q: Should this specification set measurable performance targets (max spec size, ms budgets) for `ui-render`? → A: **Option B (qualitative)**: This specification states **intent**—**matrix-supported** screens for **typical** app complexity MUST remain **responsive** to the user (no systematic multi-second freezes attributable solely to **`ui-render`** for reference flows). **Numeric** budgets (element counts, timings, memory) belong in the **technical plan** and CI benchmarks, **not** as hard caps in this document (**FR-020**).
 - Q: Should `ui-render` include a mandatory observability contract (hooks, timings, tracing) beyond structured validation errors? → A: **Option A (now)**: **No mandatory** observability API beyond **FR-010** (host-observable structured validation and failure outcomes); hosts instrument via **profiling** and wrappers as needed (**FR-021**). **Optional hooks** (e.g. validation/render timing, tracing integration) are **desirable in future releases** and MUST be **tracked** on the roadmap (**A-009**).
+
+### Session 2026-03-26
+
+- Q: How should the ui-spec-ui-render demo organize static JSON, builder, and API-driven specs? → A: **PrimeNG TabView** with **three tabs**—one tab per mode—each hosting a **separate** renderer preview (**FR-022**, **FR-023**). The API tab starts **without** a loaded spec until the user **fetches** from the demo HTTP service (**FR-023**).
+- Q: Where should the HTTP specifications for the API tab come from? → A: A **minimal .NET 10** project **in this repository**, **no authentication**, **two** read endpoints returning JSON UI specifications (**FR-024**): supplier **list** card (icons + colored tags) and **create supplier** **form** card (**FR-024**).
 
 ## Engineering alignment *(workspace)*
 
@@ -158,6 +165,39 @@ As a developer in a consumer application, I want a clear workflow—**prompt →
 
 ---
 
+### User Story 6 - Tabbed demo: static JSON, builder, and on-demand API specs (Priority: P2)
+
+As a developer evaluating **`@ngx-smz/ui-spec`** and **`@ngx-smz/ui-render`**, I want the **ui-spec-ui-render demo** to present **three** authoring or delivery modes—**static JSON from an asset**, **fluent builder output**, and **specification loaded over HTTP**—each in its **own** tab with a **dedicated** renderer preview, so that I can compare behaviors without a cramped **two-pane** layout and see how **runtime-fetched** specs fit the same renderer model.
+
+**Why this priority**: Clarifies parity across JSON, builders, and **network-delivered** specifications for adoption and support; P2 because core library behavior is covered by P1 stories.
+
+**Independent Test**: Open the demo, switch tabs, and verify each tab shows the correct source (asset JSON, builder-built spec, API-fetched spec after explicit fetch) in a **consistent** renderer shell.
+
+**Acceptance Scenarios**:
+
+1. **Given** the demo page, **When** the user opens the **static JSON** tab, **Then** the renderer shows the specification loaded from the **bundled asset** (no builder, no API) in that tab’s preview area.
+2. **Given** the demo page, **When** the user opens the **fluent builder** tab, **Then** the renderer shows the specification produced by the **builder** in that tab’s preview area.
+3. **Given** the **API** tab, **When** the page first loads, **Then** **no** specification is applied to the renderer (**empty** or explicitly non-rendering state—**not** a stale spec from another tab).
+4. **Given** the **API** tab, **When** the user activates the **fetch** control, **Then** the application retrieves a specification from the demo HTTP service and the **same** renderer preview pattern as the other tabs displays the result (or a **clear** structured error if the response is invalid or the request fails).
+
+---
+
+### User Story 7 - Demo HTTP service for supplier specifications (Priority: P2)
+
+As a maintainer or integrator, I want a **small, local-only** HTTP service **in the repository** that returns **two** sample UI specifications—**supplier list** and **create supplier form**—so the **API** demo tab can fetch **realistic**, **visually rich** protocol documents **without** standing up a full product backend or authentication.
+
+**Why this priority**: Supports **User Story 6** and showcases protocol expressiveness (lists, tags, forms); P2 as a **demo enabler**, not a shipped product API.
+
+**Independent Test**: Run the demo API locally, call each endpoint, and confirm each returns a **valid** json-render–conformant specification that **`ui-render`** can apply; visually confirm the **list** endpoint emphasizes **icons** and **colored tags** and the **form** endpoint presents a **create supplier** flow **pretense** (no obligation to persist data).
+
+**Acceptance Scenarios**:
+
+1. **Given** the demo API is running, **When** a client requests the **supplier list** specification endpoint, **Then** the response body is a UI specification for a **card** that includes a **list of suppliers** with **iconography** and **colored tags** as part of the presentation.
+2. **Given** the demo API is running, **When** a client requests the **create supplier** specification endpoint, **Then** the response body is a UI specification for a **card** that includes a **form** representing **new supplier** entry (pretend create; **no** authentication and **no** required persistence beyond what the demo needs to illustrate the screen).
+3. **Given** the demo page **API** tab, **When** the user fetches from one endpoint and then the other (per product wiring), **Then** the renderer updates to reflect each returned specification without requiring a full page reload.
+
+---
+
 ### Edge Cases
 
 - **Protocol version drift**: If the documented json-render protocol gains new node kinds or fields, **`@ngx-smz/ui-spec`** MUST be updated first so contracts and builders still cover **100%** of the normative doc; **`@ngx-smz/ui-render`** tracks delivery via the **coverage matrix** (**FR-012**).
@@ -169,6 +209,9 @@ As a developer in a consumer application, I want a clear workflow—**prompt →
 - **`@ngx-smz/core` missing capability**: When the protocol or **`ui-render`** mapping requires a primitive **not** offered by **core** today (component behavior, state hook, token, etc.), the team MUST **not** silently hack around it without a recorded decision: either a **documented workaround** solely inside **`ui-render`** (composition, adapters, host contracts) or a **proposal** to extend **core** in a **future** version, with impact and breaking-change assessment (**FR-016**).
 - **Untrusted runtime specs**: If a host loads specs from **untrusted** sources, **security and content policy** are **outside** the **`ui-render`** trust model (**A-007**, **FR-017**); the host MUST sanitize, allowlist, or reject before render.
 - **Localization**: Per-locale **literals** or **host-controlled state** for strings; **first-class i18n** deferred but **tracked** for future releases (**FR-019**, **A-008**).
+- **Demo API unavailable**: If the demo HTTP service is not running or the network request fails, the **API** tab MUST surface a **user-visible failure** (message or structured error region)—not a blank success—and MUST NOT corrupt the other tabs’ state.
+- **Invalid API payload**: If the response is not a valid specification, validation MUST follow **FR-010** (structured, host-observable failure); the **API** tab MUST NOT show a misleading fully interactive screen.
+- **Concurrent fetch / tab switching**: Fetching in the **API** tab MUST NOT apply a stale response to the wrong tab; results MUST correspond to the **active** fetch intent or be discarded safely.
 
 ## Requirements *(mandatory)*
 
@@ -184,6 +227,9 @@ As a developer in a consumer application, I want a clear workflow—**prompt →
 - **FR-007**: The product MUST provide **two skills**—(1) **generate json-render–conformant UI specifications** from prompts using the universal protocol; (2) **generate builder TypeScript** that composes **`@ngx-smz/ui-spec`** builders to match a given specification and wire host components that pass `Build()` output into **`@ngx-smz/ui-render`**—**implemented for both Cursor and GitHub Copilot** as **packaged artifacts** in the repository (e.g. Cursor SKILL-style files **and** Copilot-compatible instructions or prompts, per each platform’s supported format at ship time). The **protocol rules and expected outputs** MUST be the same across platforms; packaging may differ only where the host product requires it.
 - **FR-008**: Skills MUST be sufficient for a consumer team to go from **prompt → working rendered screen** in a host project **without** undocumented manual translation steps, for constructs **supported** by **`@ngx-smz/ui-render`** per the **coverage matrix**, **whether the team uses Cursor or GitHub Copilot**.
 - **FR-009**: The workspace MUST include **demonstrable parity**: at least one **playground-style** sample (e.g. the login playground document) and one **builder-generated** sample both render successfully through **`@ngx-smz/ui-render`** with equivalent user-visible outcomes where the protocol defines equivalence and the matrix marks those features **supported**.
+- **FR-022**: The **ui-spec-ui-render** demo MUST organize the three modes (**static JSON from an application asset**, **fluent builder**, **HTTP-fetched specification**) using **PrimeNG TabView** with **three tabs**, each tab hosting its **own** renderer preview (no single shared preview forced across modes in a **two-pane**-only layout).
+- **FR-023**: The **API** tab MUST use the **same** renderer preview **pattern** as the other tabs but MUST start with **no** specification loaded. The user MUST have an explicit control (e.g. button) to **fetch** a specification from the demo HTTP service; only after a successful fetch (or defined partial success) does the renderer display the returned specification.
+- **FR-024**: The repository MUST include a **minimal .NET 10** HTTP API project (**no authentication**) used **only** to serve the demo. It MUST expose **two** HTTP endpoints whose **response bodies** are JSON UI specifications conforming to the normative protocol: **(1)** a **supplier list** card specification that uses **icons** and **colored tags** in the presentation; **(2)** a **create supplier** card specification that presents a **form** pretending to create a new supplier (**no** required persistence or auth beyond illustrating the screen). Local development wiring (ports, CORS if needed) MUST be documented or discoverable so the **demos** app can call the service.
 - **FR-010**: Validation failures MUST surface through a **host-observable, structured channel** (not only console logs), and invalid specifications MUST NOT present a falsely successful interactive screen.
 - **FR-012**: The product MUST maintain a **versioned protocol coverage matrix** (tracked artifact in the repository, e.g. under the feature docs or package docs) that lists **renderer-relevant protocol capabilities** from `json-render-documentation.md` (including but not limited to: state model and JSON Pointer paths, expression types, repeat/lists, one-way and two-way bindings, computed values, visibility, watchers, validation, actions). **Transport-layer streaming** (progressive assembly of spec bytes) is **excluded** from this matrix unless the product explicitly adopts it as a first-class feature (**A-005**). For each listed capability, the matrix MUST record **`@ngx-smz/ui-render`** **support status** and **target release** when not yet supported. The matrix MUST be updated when the normative doc or renderer changes and MUST drive release planning.
 - **FR-013**: **`@ngx-smz/ui-spec`** MUST implement **100%** of the normative **spec document** protocol in workspace documentation (tree, state, expressions, actions, etc.): **TypeScript contracts** MUST validate and model all documented constructs, and **builders** MUST cover the same surface so there is no “protocol-only-in-JSON” escape hatch for standard features. **Wire-level streaming formats** (incremental patches before a complete spec exists) are **not** part of this obligation (**A-005**).
@@ -203,6 +249,7 @@ As a developer in a consumer application, I want a clear workflow—**prompt →
 - **Catalog mapping**: The internal responsibility of **`@ngx-smz/ui-render`** to associate protocol node kinds with concrete SMZ components from **`@ngx-smz/core`**.
 - **Host component**: Application-level wrapper that owns navigation, auth, and side effects; receives structured outcomes from interactions (submit, navigate, validation) per protocol.
 - **Platform skill bundle**: The pair of **Cursor** and **GitHub Copilot** deliverables for the same logical skill (spec generation or builder code), with identical behavioral intent and **documented** packaging differences only when required by the platform.
+- **Demo specification HTTP service**: A **.NET 10** minimal API **in the repository** that returns **two** JSON UI specifications for the **supplier list** and **create supplier** demo screens (**FR-024**); **not** a production backend.
 - **Protocol coverage matrix**: The living document that maps **normative protocol features** to **`@ngx-smz/ui-render`** support status and planned releases; used to avoid silent gaps and to plan work ahead (**FR-012**).
 - **Core capability gap log**: The register of **missing or insufficient `@ngx-smz/core`** capabilities encountered while building **`ui-render`**, with decisions and **future core** planning notes (**FR-016**).
 
@@ -217,6 +264,7 @@ As a developer in a consumer application, I want a clear workflow—**prompt →
 - **A-007**: **Trust model**: Specs and builder-generated code are authored **during development** (with AI assistance), **committed** to source control, and shipped like **trusted** application assets—**not** generated in **real time** in production by an LLM. This specification therefore does **not** treat **untrusted generative** JSON as the default threat model for **`ui-render`**.
 - **A-008**: **Internationalization roadmap**: **First-class i18n** (protocol-level message keys, renderer-side locale resolution, or **core**-level integration) is **not** a deliverable of this specification’s **first** milestone but is **important for future releases**. The **protocol coverage matrix**, **core capability gap log**, or an adjacent **roadmap** note MUST record **i18n** as a **planned** evolution so version planning for **`ui-spec`**, **`ui-render`**, and optionally **`@ngx-smz/core`** stays explicit.
 - **A-009**: **Observability roadmap**: **Optional** observability hooks (e.g. validation/render lifecycle callbacks, timing spans, integration with tracing) are **not** mandatory in **v1** of **`ui-render`** (**FR-021**) but are **expected to be valuable in future releases**. The same **roadmap** mechanism as **A-008** MUST record **observability** as a **planned** evolution so it is not lost after **FR-010** baseline error surfacing.
+- **A-010**: The **.NET 10** demo API (**FR-024**) is a **local development** convenience for the **ui-spec-ui-render** demo; it is **not** a supported production service, **not** a security boundary, and **not** required to persist data beyond illustrating **User Story 7**.
 
 ## Success Criteria *(mandatory)*
 
@@ -230,3 +278,5 @@ As a developer in a consumer application, I want a clear workflow—**prompt →
 - **SC-006**: For each **`ui-render`** release that adds or changes renderer behavior, the **core capability gap log** contains **no open items** that lack a **recorded decision** (workaround vs future **core**); new gaps discovered during the release cycle are **logged before ship** when they influenced implementation choices.
 - **SC-007**: For at least one **matrix-supported** reference screen per major release, **keyboard-only** exercise of the primary flow completes **without** blocking defects attributable to **`ui-render`** (aligned with **FR-018** best-effort bar; **not** a WCAG certification).
 - **SC-008**: Internal **stakeholder review** of **matrix-supported** reference demos (typical complexity) finds **no** recurring **unacceptable** responsiveness issues **attributed to `ui-render`** (qualitative bar aligned with **FR-020**); **numeric** thresholds remain in the **technical plan**, not this spec.
+- **SC-009**: On the **ui-spec-ui-render** demo page, **100%** of checklist steps in a short **review script** pass: **three** tabs are visible (**PrimeNG TabView**); **tab 1** shows asset JSON, **tab 2** shows builder output, **tab 3** starts **empty** then shows content after **fetch**; switching tabs does not cross-contaminate previews.
+- **SC-010**: For **both** demo API endpoints (**FR-024**), **100%** of manual or automated **contract checks** confirm the response is a **valid** protocol specification that **`ui-render`** accepts for rendering, and a **visual smoke review** confirms the **list** endpoint’s screen uses **icons** and **colored tags** and the **form** endpoint’s screen presents a **create supplier** form **pretense**.

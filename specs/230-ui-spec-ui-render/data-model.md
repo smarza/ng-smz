@@ -126,6 +126,29 @@ This document extracts **entities**, **relationships**, and **validation-oriente
 
 ---
 
+## 8. Demo specification HTTP service (artifact)
+
+**Description**: **Minimal .NET 10** HTTP API **in the repository** that returns JSON **UI specification** documents for the **demos** **API** tab (**FR-024**, **Key Entities** in `spec.md`).
+
+**Entities (runtime)**:
+
+| Concept | Notes |
+|---------|--------|
+| **Suppliers list spec response** | HTTP 200 body: one **UI specification** whose user-visible intent is a **card** with a **list of suppliers**, using **icons** and **colored tags** in the tree. |
+| **Create supplier form spec response** | HTTP 200 body: one **UI specification** whose user-visible intent is a **card** with a **form** for **new supplier** entry (pretend create). |
+
+**Relationships**:
+
+- **Independent** of application persistence: **no** required database (**A-010**).
+- **Consumed by**: **demos** `ui-spec-ui-render` route via **fetch** control (**FR-023**); must conform to §1 before **`ui-render`** accepts it.
+
+**Rules**:
+
+- **No** authentication on the demo API (**A-010**).
+- **CORS** or **reverse proxy** must allow **demos** local origin—see `contracts/demo-api-contract.md`.
+
+---
+
 ## State transitions (validation / render)
 
 1. **Input** → validate (ui-spec rules) → **valid** → render (ui-render) → **host outcomes**.

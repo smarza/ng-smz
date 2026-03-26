@@ -86,10 +86,21 @@ pnpm run start:demos
 ```
 
 - **Dev server**: [http://localhost:4105/](http://localhost:4105/) (script uses port **4105**).
-- **UI spec + UI render** sample: [http://localhost:4105/ui-spec-ui-render](http://localhost:4105/ui-spec-ui-render) — route path **`ui-spec-ui-render`** (`projects/demos/src/app/app.routes.ts`). The page compares **static JSON** (loaded from **`/assets/ui-spec/login-spec-playground.json`**) with **fluent `Build()`** output side by side.
+- **UI spec + UI render** sample: [http://localhost:4105/ui-spec-ui-render](http://localhost:4105/ui-spec-ui-render) — route path **`ui-spec-ui-render`** (`projects/demos/src/app/app.routes.ts`). The page uses **PrimeNG TabView** with **three** tabs (**FR-022**): **static JSON** (from **`/assets/ui-spec/login-spec-playground.json`** or the agreed asset path), **fluent `Build()`** output, and **from API**—the **API** tab starts **without** a loaded spec until the user uses **fetch** (**FR-023**). Wire **`HttpClient`** to the **.NET 10** demo API per `contracts/demo-api-contract.md` (base URL + CORS or **dev proxy**).
 - **Navigation**: Demos shell lists **“UI spec + UI render”** (`projects/demos/src/app/layout/demo-nav.config.ts`).
 
 Rebuild libraries (**One-shot library builds** above) before **`start:demos`** when **`@ngx-smz/ui-spec`** or **`@ngx-smz/ui-render`** sources change.
+
+### Demo API (.NET 10, local)
+
+For the **API** tab (**FR-024**), start the minimal service from the repository (exact path follows implementation—see **`plan.md` §Project Structure**, e.g. **`demo/ui-spec-demo-api`**):
+
+```bash
+dotnet run --project path/to/ui-spec-demo-api.csproj
+```
+
+- Use **`contracts/demo-api-contract.md`** for routes and payload expectations.
+- Ensure the **demos** app can call the API: **CORS** for `http://localhost:4105` **or** **`proxy.conf.json`** mapping **`/api`** to the Kestrel URL—document the **chosen port** next to **4105** in the demo README or this section when implemented.
 
 ---
 
