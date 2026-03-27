@@ -1,5 +1,7 @@
 # Introduction
 
+> **ngx-smz stack**: Publish **canonical** flat specifications (`root` + `elements`) using **protocol** element `type` strings (`Page`, `Form`, `Input`, …) as defined in this document. The SMZ renderer normalizes to a nested **internal** tree that **keeps** those protocol names; `smz.*` element types are not an author-facing interchange format.
+
 json-render is a framework for **Generative UI** — AI-generated interfaces that are safe, predictable, and render natively on any platform.
 
 ## What is Generative UI?

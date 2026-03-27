@@ -1,31 +1,34 @@
-import { isSmzNodeType } from '@ngx-smz/ui-spec-render';
+import { isJsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
 
 /**
- * json-render protocol catalog kinds mapped by {@link mapNestedToSmzRoot} (nested protocol documents).
+ * Legacy flat documents may still list `smz.*` element types; `normalizeJsonRenderTreeInput` maps them to
+ * protocol kinds. Host catalog checks must allow these through until all consumers migrate off legacy wire
+ * types.
  */
-const SUPPORTED_PROTOCOL_ELEMENT_KINDS: ReadonlySet<string> = new Set([
-  'Button',
-  'Card',
-  'CenteredContainer',
-  'Checkbox',
-  'Form',
-  'Heading',
-  'Input',
-  'Link',
-  'Page',
-  'Row',
-  'Stack',
-  'Tag',
-  'Text',
+const LEGACY_SMZ_FLAT_ELEMENT_TYPES: ReadonlySet<string> = new Set([
+  'smz.page',
+  'smz.centered-container',
+  'smz.stack',
+  'smz.row',
+  'smz.card',
+  'smz.heading',
+  'smz.text',
+  'smz.tag',
+  'smz.form',
+  'smz.field.email',
+  'smz.field.password',
+  'smz.field.checkbox',
+  'smz.button',
+  'smz.link',
 ]);
 
 /**
- * Returns whether a `type` string is supported for SMZ catalog rendering at this release (**FR-006**, **FR-014**).
+ * Returns whether a `type` string is supported for UI render at this release (**FR-006**, **FR-014**).
  */
 export function isSupportedUiRenderKind(elementType: string): boolean {
-  if (isSmzNodeType(elementType)) {
+  if (isJsonRenderProtocolElementKind(elementType)) {
     return true;
   }
 
-  return SUPPORTED_PROTOCOL_ELEMENT_KINDS.has(elementType);
+  return LEGACY_SMZ_FLAT_ELEMENT_TYPES.has(elementType);
 }

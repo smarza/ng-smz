@@ -1,33 +1,40 @@
-import type { SmzNodeType } from '../types/json-render-spec.types';
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
 /**
  * Broad category used internally for tests and future extension points.
  */
 export type SmzNodeRenderCategory = 'layout' | 'form' | 'field' | 'action' | 'content';
 
-const registry: Readonly<Record<SmzNodeType, SmzNodeRenderCategory>> = {
-  'smz.page': 'layout',
-  'smz.centered-container': 'layout',
-  'smz.stack': 'layout',
-  'smz.row': 'layout',
-  'smz.card': 'layout',
-  'smz.heading': 'content',
-  'smz.text': 'content',
-  'smz.tag': 'content',
-  'smz.form': 'form',
-  'smz.field.email': 'field',
-  'smz.field.password': 'field',
-  'smz.field.checkbox': 'field',
-  'smz.button': 'action',
-  'smz.link': 'action',
+const registry: Readonly<Partial<Record<JsonRenderProtocolElementKind, SmzNodeRenderCategory>>> = {
+  Page: 'layout',
+  CenteredContainer: 'layout',
+  Stack: 'layout',
+  Row: 'layout',
+  Card: 'layout',
+  Heading: 'content',
+  Text: 'content',
+  Tag: 'content',
+  Form: 'form',
+  Input: 'field',
+  Checkbox: 'field',
+  Button: 'action',
+  Link: 'action',
 };
+
+/**
+ * Returns the coarse render category for a protocol element kind, or **undefined** when the kind is not
+ * registered for this renderer (runtime guard for **FR-015**).
+ */
+export function getRendererCatalogCategoryForKind(kind: string): SmzNodeRenderCategory | undefined {
+  return registry[kind as JsonRenderProtocolElementKind];
+}
 
 /**
  * Maps each catalog type to a coarse render category (registry pattern for FR-003).
  */
 export class SmzNodeRegistry {
-  public getCategory(type: SmzNodeType): SmzNodeRenderCategory {
-    return registry[type];
+  public getCategory(type: string): SmzNodeRenderCategory | undefined {
+    return getRendererCatalogCategoryForKind(type);
   }
 }
 

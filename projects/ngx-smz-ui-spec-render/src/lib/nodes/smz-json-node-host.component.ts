@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, output } from '@angular/core';
 import { NgxSmzFormsModule } from '@ngx-smz/core';
 
+import { getRendererCatalogCategoryForKind } from '../registry/node-registry';
 import type { SmzRenderContext } from '../render-context/smz-render-context';
-import type { SmzNode } from '../types/json-render-spec.types';
-import { isDeclarativeFieldNodeType } from './fields/field-node-types';
+import type { JsonRenderTreeNode } from '../types/json-render-spec.types';
+import { isDeclarativeFieldNodeType as isDeclarativeFieldProtocolNodeType } from './fields/field-node-types';
 import {
   smzJsonCardHostClass,
   smzJsonCardWideHostClass,
@@ -36,9 +37,33 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SmzJsonNodeHostComponent {
-  public readonly node = input.required<SmzNode>();
+  public readonly node = input.required<JsonRenderTreeNode>();
 
   public readonly context = input.required<SmzRenderContext>();
+
+  /**
+   * Emits when a node kind is not registered for this renderer (**FR-015** structured failure path).
+   */
+  public readonly renderFailure = output<{ readonly nodeId: string; readonly nodeType: string }>();
+
+  constructor() {
+    effect(() => {
+      const currentNode = this.node();
+      const kind = currentNode.type;
+
+      if (isDeclarativeFieldProtocolNodeType(kind)) {
+        return;
+      }
+
+      if (getRendererCatalogCategoryForKind(kind) !== undefined) {
+        return;
+      }
+
+      queueMicrotask(() => {
+        this.renderFailure.emit({ nodeId: currentNode.id, nodeType: kind });
+      });
+    });
+  }
 
   protected readonly pageClass = smzJsonPageHostClass;
 
@@ -211,8 +236,18 @@ export class SmzJsonNodeHostComponent {
     return label;
   });
 
-  protected isFieldNodeType(): boolean {
-    return isDeclarativeFieldNodeType(this.node().type);
+  protected isDeclarativeFieldNodeKind(): boolean {
+    return isDeclarativeFieldProtocolNodeType(this.node().type);
+  }
+
+  protected isUnimplementedRendererKind(): boolean {
+    const kind = this.node().type;
+
+    if (isDeclarativeFieldProtocolNodeType(kind)) {
+      return false;
+    }
+
+    return getRendererCatalogCategoryForKind(kind) === undefined;
   }
 
   protected onButtonClick(): void {

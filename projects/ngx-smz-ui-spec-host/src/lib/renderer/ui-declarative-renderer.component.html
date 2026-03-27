@@ -1,7 +1,7 @@
-@if (renderModel().outcome.status === 'specification_valid' && renderModel().smzSpec; as smzSpec) {
+@if (renderModel().outcome.status === 'specification_valid' && renderModel().jsonRenderTreeSpec; as jsonRenderTreeSpec) {
   @if (renderContext(); as context) {
     <div class="ngx-smz-ui-declarative-renderer" data-testid="ui-declarative-renderer-valid">
-      <smz-json-node-host [node]="smzSpec.root" [context]="context"></smz-json-node-host>
+      <smz-json-node-host [node]="jsonRenderTreeSpec.root" [context]="context"></smz-json-node-host>
     </div>
   }
 }

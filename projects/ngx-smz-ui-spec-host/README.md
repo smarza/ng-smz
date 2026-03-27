@@ -2,7 +2,7 @@
 
 Maps **json-render** protocol documents validated by **`@ngx-smz/ui-spec`** to **`@ngx-smz/core`** components, exposes a single canonical specification input for **JSON** or **`Build()`** output (**FR-011**), and surfaces **structured** validation and interaction outcomes to hosts (**FR-010**).
 
-**FR-025 / FR-026**: Consumers interchange **only** the generic protocol document modeled by **`@ngx-smz/ui-spec`**. The host/renderer pipeline may build an internal **`SmzJsonRenderSpec`** for **`@ngx-smz/ui-spec-render`**; that shape is **not** a second public specification authors must publish or maintain alongside the protocol tree.
+**FR-025 / FR-026**: Consumers interchange **only** the generic protocol document modeled by **`@ngx-smz/ui-spec`**. The host/renderer pipeline builds an internal nested **`JsonRenderTreeSpec`** (via **`normalizeValidatedUiSpecificationToJsonRenderTree`**) for **`@ngx-smz/ui-spec-render`**; that nested tree uses **protocol** `type` strings (`Form`, `Page`, …) and is **not** a second public specification authors must publish alongside the flat canonical document.
 
 ## Consumer workflow
 

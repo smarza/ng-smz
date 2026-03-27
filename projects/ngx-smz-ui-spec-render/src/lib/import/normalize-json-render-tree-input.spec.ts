@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { validateSpec } from '../validation/validate-spec';
 
-import { normalizeSmzJsonRenderSpecInput } from './json-render-dev-to-smz';
+import { normalizeJsonRenderTreeInput } from './normalize-json-render-tree-input';
 
 const playgroundLoginFixture = {
   version: '0.1.0',
@@ -103,12 +103,12 @@ const playgroundLoginFixture = {
   },
 };
 
-describe('normalizeSmzJsonRenderSpecInput', () => {
+describe('normalizeJsonRenderTreeInput', () => {
   it('converts json-render.dev elements documents to a spec that passes validation', () => {
-    const normalized = normalizeSmzJsonRenderSpecInput(playgroundLoginFixture);
+    const normalized = normalizeJsonRenderTreeInput(playgroundLoginFixture);
 
     expect(normalized.version).toBe('0.1.0');
-    expect(normalized.root.type).toBe('smz.card');
+    expect(normalized.root.type).toBe('Card');
 
     const issues = validateSpec(playgroundLoginFixture);
 

@@ -1,76 +1,37 @@
 /**
- * **Internal render-engine** types for `@ngx-smz/ui-spec-render` — **not** the public JSON interchange.
+ * **Internal render-engine** types for `@ngx-smz/ui-spec-render` — nested tree after normalization.
  *
- * - **Authoring / interchange** (single generic protocol): flat `elements` + string `root`, protocol `type`
- *   strings per `json-render-documentation.md` — see **`JsonRenderSpecificationDocument`** in **`@ngx-smz/ui-spec`**.
- * - **This file**: after **`normalizeSmzJsonRenderSpecInput`** (and protocol→SMZ mapping where applicable), the
- *   document becomes a **nested tree**: **`SmzJsonRenderSpec.root`** is a **`SmzNode`** whose **`children`** are
- *   nested **`SmzNode[]`**. That shape matches how **`SmzJsonNodeHostComponent`** recurses at runtime. It is
- *   intentionally **not** a flat `elements` map — that map exists only on the wire / in **`@ngx-smz/ui-spec`**.
- *
- * **`smz.*` `type` strings**: the SMZ **catalog** kinds this package renders (forms, layout, fields). Generic
- * protocol kinds (e.g. `Page`, `Card`) are **mapped** to these nodes before render; they are not duplicated here
- * as a second interchange — they are internal implementation types for the renderer.
+ * - **Authoring / interchange**: flat `elements` + string `root`, protocol `type` strings per
+ *   `json-render-documentation.md` — see **`JsonRenderSpecificationDocument`** in **`@ngx-smz/ui-spec`**.
+ * - **This file**: after **`normalizeJsonRenderTreeInput`**, the document has a **nested** `root` whose
+ *   **`children`** are nested **`JsonRenderTreeNode[]`**. Element **`type`** values remain **protocol**
+ *   catalog strings (e.g. `Form`, `Page`).
  */
+
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
+export type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
+export type JsonRenderTreeNodeType = JsonRenderProtocolElementKind;
 
 /**
- * SMZ catalog node kinds implemented by this renderer (after mapping from the generic protocol where needed).
+ * One node in the nested tree consumed by the json-render node host. **`children`** are nested nodes,
+ * not element ids — contrast with **`JsonRenderElementNode.children`** in **`@ngx-smz/ui-spec`** (id references).
  */
-export type SmzNodeType =
-  | 'smz.page'
-  | 'smz.centered-container'
-  | 'smz.stack'
-  | 'smz.row'
-  | 'smz.card'
-  | 'smz.heading'
-  | 'smz.text'
-  | 'smz.tag'
-  | 'smz.form'
-  | 'smz.field.email'
-  | 'smz.field.password'
-  | 'smz.field.checkbox'
-  | 'smz.button'
-  | 'smz.link';
-
-export const SMZ_KNOWN_NODE_TYPES: readonly SmzNodeType[] = [
-  'smz.page',
-  'smz.centered-container',
-  'smz.stack',
-  'smz.row',
-  'smz.card',
-  'smz.heading',
-  'smz.text',
-  'smz.tag',
-  'smz.form',
-  'smz.field.email',
-  'smz.field.password',
-  'smz.field.checkbox',
-  'smz.button',
-  'smz.link',
-] as const;
-
-export function isSmzNodeType(value: string): value is SmzNodeType {
-  return (SMZ_KNOWN_NODE_TYPES as readonly string[]).includes(value);
-}
-
-/**
- * One node in the **internal** nested tree consumed by the SMZ json-render host. **`children`** are nested
- * nodes, not element ids — contrast with **`JsonRenderElementNode.children`** in **`@ngx-smz/ui-spec`** (id references).
- */
-export interface SmzNode {
+export interface JsonRenderTreeNode {
   id: string;
-  type: SmzNodeType;
+  type: JsonRenderTreeNodeType;
   props?: Record<string, unknown>;
-  children?: SmzNode[];
+  children?: JsonRenderTreeNode[];
 }
 
 /**
- * Normalized **internal** screen document: version + **nested** `root` for the render pipeline.
+ * Normalized screen document: version + **nested** `root` for the render pipeline.
  * For the flat interchange shape, use **`JsonRenderSpecificationDocument`** from **`@ngx-smz/ui-spec`**.
  */
-export interface SmzJsonRenderSpec {
+export interface JsonRenderTreeSpec {
   version: string;
-  root: SmzNode;
+  root: JsonRenderTreeNode;
 }
 
 export interface SmzSubmitActionDefinition {
@@ -86,7 +47,7 @@ export interface SmzNavigateActionDefinition {
 export type SmzActionDefinition = SmzSubmitActionDefinition | SmzNavigateActionDefinition;
 
 /**
- * Declarative validators attached to field props in **`SmzNode.props`**.
+ * Declarative validators attached to field props in **`JsonRenderTreeNode.props`**.
  */
 export interface SmzValidatorsConfig {
   required?: boolean;

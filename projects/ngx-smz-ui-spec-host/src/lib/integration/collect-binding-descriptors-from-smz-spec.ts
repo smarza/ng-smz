@@ -1,14 +1,10 @@
-import type { SmzNode } from '@ngx-smz/ui-spec-render';
+import type { JsonRenderTreeNode } from '@ngx-smz/ui-spec-render';
 
 import type { UiRenderStateBindingDescriptor } from './ui-render-state-binding.types';
 
-const FIELD_TYPES: ReadonlySet<string> = new Set([
-  'smz.field.email',
-  'smz.field.password',
-  'smz.field.checkbox',
-]);
+const FIELD_TYPES: ReadonlySet<string> = new Set(['Input', 'Checkbox']);
 
-function readFormId(node: SmzNode): string | undefined {
+function readFormId(node: JsonRenderTreeNode): string | undefined {
   const raw = node.props?.['formId'];
 
   if (typeof raw !== 'string' || raw === '') {
@@ -18,7 +14,7 @@ function readFormId(node: SmzNode): string | undefined {
   return raw;
 }
 
-function collectFromFormSubtree(formNode: SmzNode, collected: UiRenderStateBindingDescriptor[]): void {
+function collectFromFormSubtree(formNode: JsonRenderTreeNode, collected: UiRenderStateBindingDescriptor[]): void {
   const formId = readFormId(formNode);
 
   if (formId === undefined) {
@@ -50,8 +46,8 @@ function collectFromFormSubtree(formNode: SmzNode, collected: UiRenderStateBindi
   }
 }
 
-function walk(node: SmzNode, collected: UiRenderStateBindingDescriptor[]): void {
-  if (node.type === 'smz.form') {
+function walk(node: JsonRenderTreeNode, collected: UiRenderStateBindingDescriptor[]): void {
+  if (node.type === 'Form') {
     collectFromFormSubtree(node, collected);
   }
 
@@ -61,10 +57,10 @@ function walk(node: SmzNode, collected: UiRenderStateBindingDescriptor[]): void 
 }
 
 /**
- * Collects `{ "$bindState": ... }` targets carried on SMZ field props as `bindingStatePath` after nested protocol
- * conversion.
+ * Collects `{ "$bindState": ... }` targets carried on field props as `bindingStatePath` after nested protocol
+ * normalization.
  */
-export function collectBindingDescriptorsFromSmzRoot(root: SmzNode): UiRenderStateBindingDescriptor[] {
+export function collectBindingDescriptorsFromSmzRoot(root: JsonRenderTreeNode): UiRenderStateBindingDescriptor[] {
   const collected: UiRenderStateBindingDescriptor[] = [];
 
   walk(root, collected);

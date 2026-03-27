@@ -1,9 +1,8 @@
 import { validateUiSpecification } from '@ngx-smz/ui-spec';
 
-import { normalizeSmzJsonRenderSpecInput } from '../import/json-render-dev-to-smz';
-import type { SmzJsonRenderSpec } from '../types/json-render-spec.types';
-import type { SmzNode } from '../types/json-render-spec.types';
-import { isSmzNodeType } from '../types/json-render-spec.types';
+import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+import { normalizeJsonRenderTreeInput } from '../import/normalize-json-render-tree-input';
+import type { JsonRenderTreeNode, JsonRenderTreeSpec } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
 import { validateNavigateTarget } from './navigate-target';
 
@@ -43,12 +42,12 @@ function getStringProp(props: Record<string, unknown> | undefined, key: string):
   return value;
 }
 
-function collectNodesDepthFirst(node: unknown, out: SmzNode[]): void {
+function collectNodesDepthFirst(node: unknown, out: JsonRenderTreeNode[]): void {
   if (!isPlainObject(node)) {
     throw new Error('Invalid node');
   }
 
-  out.push(node as unknown as SmzNode);
+  out.push(node as unknown as JsonRenderTreeNode);
 
   const children = node['children'];
 
@@ -66,20 +65,20 @@ function collectNodesDepthFirst(node: unknown, out: SmzNode[]): void {
 }
 
 function validateRequiredProps(
-  node: SmzNode,
+  node: JsonRenderTreeNode,
   issues: SmzSpecificationValidationIssue[],
 ): void {
   const nodeId = node.id;
   const props = node.props ?? {};
 
   switch (node.type) {
-  case 'smz.heading': {
+  case 'Heading': {
     const title = getStringProp(props, 'title');
 
     if (title === undefined || title === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.heading requires a non-empty string props.title.', nodeId),
+        message: messageForNode('Node of type Heading requires a non-empty string props.title.', nodeId),
         nodeId,
       });
     }
@@ -87,14 +86,14 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.card': {
+  case 'Card': {
     const width = props['width'];
 
     if (width !== undefined && width !== 'md' && width !== 'lg') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
         message: messageForNode(
-          'Node of type smz.card expects props.width to be "md" or "lg" when provided.',
+          'Node of type Card expects props.width to be "md" or "lg" when provided.',
           nodeId,
         ),
         nodeId,
@@ -104,7 +103,7 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.text': {
+  case 'Text': {
     const variant = props['variant'];
 
     if (
@@ -118,7 +117,7 @@ function validateRequiredProps(
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
         message: messageForNode(
-          'Node of type smz.text expects props.variant to be one of body, muted, emphasis, danger, or meta when provided.',
+          'Node of type Text expects props.variant to be one of body, muted, emphasis, danger, or meta when provided.',
           nodeId,
         ),
         nodeId,
@@ -128,13 +127,13 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.tag': {
+  case 'Tag': {
     const tagLabel = getStringProp(props, 'label');
 
     if (tagLabel === undefined || tagLabel === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.tag requires a non-empty string props.label.', nodeId),
+        message: messageForNode('Node of type Tag requires a non-empty string props.label.', nodeId),
         nodeId,
       });
     }
@@ -152,7 +151,7 @@ function validateRequiredProps(
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
         message: messageForNode(
-          'Node of type smz.tag expects props.tone to be neutral, info, warning, danger, or success when provided.',
+          'Node of type Tag expects props.tone to be neutral, info, warning, danger, or success when provided.',
           nodeId,
         ),
         nodeId,
@@ -162,14 +161,14 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.row': {
+  case 'Row': {
     const gap = props['gap'];
 
     if (gap !== undefined && gap !== 'sm' && gap !== 'md' && gap !== 'lg') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
         message: messageForNode(
-          'Node of type smz.row expects props.gap to be "sm", "md", or "lg" when provided.',
+          'Node of type Row expects props.gap to be "sm", "md", or "lg" when provided.',
           nodeId,
         ),
         nodeId,
@@ -182,7 +181,7 @@ function validateRequiredProps(
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
         message: messageForNode(
-          'Node of type smz.row expects props.align to be "start", "center", or "stretch" when provided.',
+          'Node of type Row expects props.align to be "start", "center", or "stretch" when provided.',
           nodeId,
         ),
         nodeId,
@@ -192,13 +191,13 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.form': {
+  case 'Form': {
     const formId = getStringProp(props, 'formId');
 
     if (formId === undefined || formId === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.form requires a non-empty string props.formId.', nodeId),
+        message: messageForNode('Node of type Form requires a non-empty string props.formId.', nodeId),
         nodeId,
       });
     }
@@ -206,9 +205,8 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.field.email':
-  case 'smz.field.password':
-  case 'smz.field.checkbox': {
+  case 'Input':
+  case 'Checkbox': {
     const name = getStringProp(props, 'name');
     const label = getStringProp(props, 'label');
 
@@ -231,13 +229,13 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.button': {
+  case 'Button': {
     const label = getStringProp(props, 'label');
 
     if (label === undefined || label === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.button requires a non-empty string props.label.', nodeId),
+        message: messageForNode('Node of type Button requires a non-empty string props.label.', nodeId),
         nodeId,
       });
     }
@@ -247,7 +245,7 @@ function validateRequiredProps(
     if (!isPlainObject(action)) {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.button requires an object props.action.', nodeId),
+        message: messageForNode('Node of type Button requires an object props.action.', nodeId),
         nodeId,
       });
 
@@ -257,7 +255,7 @@ function validateRequiredProps(
     if (action['type'] !== 'submit') {
       issues.push({
         code: 'INVALID_ACTION',
-        message: messageForNode('Node of type smz.button requires props.action.type to be "submit".', nodeId),
+        message: messageForNode('Node of type Button requires props.action.type to be "submit".', nodeId),
         nodeId,
       });
 
@@ -279,13 +277,13 @@ function validateRequiredProps(
     break;
   }
 
-  case 'smz.link': {
+  case 'Link': {
     const label = getStringProp(props, 'label');
 
     if (label === undefined || label === '') {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.link requires a non-empty string props.label.', nodeId),
+        message: messageForNode('Node of type Link requires a non-empty string props.label.', nodeId),
         nodeId,
       });
     }
@@ -295,7 +293,7 @@ function validateRequiredProps(
     if (!isPlainObject(action)) {
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
-        message: messageForNode('Node of type smz.link requires an object props.action.', nodeId),
+        message: messageForNode('Node of type Link requires an object props.action.', nodeId),
         nodeId,
       });
 
@@ -305,7 +303,7 @@ function validateRequiredProps(
     if (action['type'] !== 'navigate') {
       issues.push({
         code: 'INVALID_ACTION',
-        message: messageForNode('Node of type smz.link requires props.action.type to be "navigate".', nodeId),
+        message: messageForNode('Node of type Link requires props.action.type to be "navigate".', nodeId),
         nodeId,
       });
 
@@ -332,8 +330,8 @@ function validateRequiredProps(
   }
 }
 
-function validateNavigateActions(node: SmzNode, issues: SmzSpecificationValidationIssue[]): void {
-  if (node.type !== 'smz.link') {
+function validateNavigateActions(node: JsonRenderTreeNode, issues: SmzSpecificationValidationIssue[]): void {
+  if (node.type !== 'Link') {
     return;
   }
 
@@ -385,8 +383,8 @@ function mapUiSpecificationIssuesToSmzIssues(
 /**
  * Validates a JSON render specification (FR-010): delegates structural and protocol checks to
  * **`@ngx-smz/ui-spec`** (`validateUiSpecification`), normalizes the **canonical** flat document to the
- * internal nested model, then applies **SMZ catalog** rules (known `smz.*` kinds, required props, navigate
- * target policy).
+ * internal nested model, then applies **protocol catalog** rules (known element kinds, required props,
+ * navigate target policy).
  */
 export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
   const protocolIssues = mapUiSpecificationIssuesToSmzIssues(validateUiSpecification(spec));
@@ -404,10 +402,10 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     ];
   }
 
-  let nested: SmzJsonRenderSpec;
+  let nested: JsonRenderTreeSpec;
 
   try {
-    nested = normalizeSmzJsonRenderSpecInput(spec);
+    nested = normalizeJsonRenderTreeInput(spec);
   }
   catch (error: unknown) {
     const message =
@@ -423,7 +421,7 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
 
   const root = nested.root;
 
-  const flat: SmzNode[] = [];
+  const flat: JsonRenderTreeNode[] = [];
 
   try {
     collectNodesDepthFirst(root, flat);
@@ -439,7 +437,7 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
       continue;
     }
 
-    if (typeof node.type !== 'string' || !isSmzNodeType(node.type)) {
+    if (typeof node.type !== 'string' || !isJsonRenderProtocolElementKind(node.type)) {
       smzIssues.push({
         code: 'UNKNOWN_NODE_TYPE',
         message: messageForNode(
@@ -451,14 +449,14 @@ export function validateSpec(spec: unknown): SmzSpecificationValidationIssue[] {
     }
   }
 
-  const knownNodes = flat.filter((n) => typeof n.type === 'string' && isSmzNodeType(n.type));
+  const knownNodes = flat.filter((n) => typeof n.type === 'string' && isJsonRenderProtocolElementKind(n.type));
 
   for (const node of knownNodes) {
-    validateRequiredProps(node as SmzNode, smzIssues);
+    validateRequiredProps(node as JsonRenderTreeNode, smzIssues);
   }
 
   for (const node of knownNodes) {
-    validateNavigateActions(node as SmzNode, smzIssues);
+    validateNavigateActions(node as JsonRenderTreeNode, smzIssues);
   }
 
   return [...protocolIssues, ...smzIssues];

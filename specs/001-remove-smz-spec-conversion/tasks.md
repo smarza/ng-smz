@@ -20,8 +20,8 @@
 
 **Purpose**: Baseline workspace and reference materials before code changes.
 
-- [ ] T001 Verify local build order against `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\quickstart.md` (Nx graph / `project.json` for **ngx-smz-ui-spec-render** → **ngx-smz-ui-spec-host** → demos).
-- [ ] T002 [P] Skim `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\contracts\public-api-migration.md` and list concrete symbols to remove/rename before editing `projects/ngx-smz-ui-spec-host/src/public-api.ts` and `projects/ngx-smz-ui-spec-render/src/public-api.ts`.
+- [x] T001 Verify local build order against `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\quickstart.md` (Nx graph / `project.json` for **ngx-smz-ui-spec-render** → **ngx-smz-ui-spec-host** → demos).
+- [x] T002 [P] Skim `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\contracts\public-api-migration.md` and list concrete symbols to remove/rename before editing `projects/ngx-smz-ui-spec-host/src/public-api.ts` and `projects/ngx-smz-ui-spec-render/src/public-api.ts`.
 
 ---
 
@@ -31,11 +31,11 @@
 
 **Checkpoint**: Catalog + import path updated — then US1–US4 can proceed in parallel by team, with US1 as the critical path.
 
-- [ ] T003 Introduce or wire a **single protocol/catalog source of truth** for element `type` strings (replacing renderer-local `SmzNodeType` / `SMZ_KNOWN_NODE_TYPES` / `isSmzNodeType` as the authority), in `projects/ngx-smz-ui-spec` and/or `projects/ngx-smz-ui-spec-render/src/lib/` per [research.md](./research.md).
-- [ ] T004 Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\import\json-render-dev-to-smz.ts` (and rename if spec/research dictates) so flat → nested normalization **preserves protocol `type` strings** and **does not** call `mapNestedSpecificationNodeToSmzNode` from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\protocol\map-protocol-to-smz-tree.ts`.
-- [ ] T005 Remove or replace `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\protocol\map-protocol-to-smz-tree.ts` SMZ-shaping exports; keep only non-renaming helpers if any remain (per [research.md](./research.md)).
-- [ ] T006 Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\validation\validate-spec.ts` to use the catalog from T003 instead of `isSmzNodeType` from `json-render-spec.types.ts`.
-- [ ] T007 Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\supported-ui-render-kinds.ts` to use the same catalog as T003 (remove dependency on `isSmzNodeType` from **@ngx-smz/ui-spec-render**).
+- [x] T003 Introduce or wire a **single protocol/catalog source of truth** for element `type` strings (replacing renderer-local `SmzNodeType` / `SMZ_KNOWN_NODE_TYPES` / `isSmzNodeType` as the authority), in `projects/ngx-smz-ui-spec` and/or `projects/ngx-smz-ui-spec-render/src/lib/` per [research.md](./research.md).
+- [x] T004 Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\import\json-render-dev-to-smz.ts` (and rename if spec/research dictates) so flat → nested normalization **preserves protocol `type` strings** and **does not** call `mapNestedSpecificationNodeToSmzNode` from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\protocol\map-protocol-to-smz-tree.ts`.
+- [x] T005 Remove or replace `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\protocol\map-protocol-to-smz-tree.ts` SMZ-shaping exports; keep only non-renaming helpers if any remain (per [research.md](./research.md)).
+- [x] T006 Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\validation\validate-spec.ts` to use the catalog from T003 instead of `isSmzNodeType` from `json-render-spec.types.ts`.
+- [x] T007 Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\supported-ui-render-kinds.ts` to use the same catalog as T003 (remove dependency on `isSmzNodeType` from **@ngx-smz/ui-spec-render**).
 
 ---
 
@@ -47,13 +47,13 @@
 
 ### Tests for User Story 1
 
-- [ ] T008 [P] [US1] Update Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\convert-validated-ui-specification-to-smz-spec.spec.ts` for new contract (remove or replace expectations for SMZ-only tree).
-- [ ] T009 [P] [US1] Update Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\integration\bindings-actions.spec.ts` to stop building `smzSpec` via old converter if that API is removed.
+- [x] T008 [P] [US1] Update Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\convert-validated-ui-specification-to-smz-spec.spec.ts` for new contract (remove or replace expectations for SMZ-only tree).
+- [x] T009 [P] [US1] Update Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\integration\bindings-actions.spec.ts` to stop building `smzSpec` via old converter if that API is removed.
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Change `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\renderer\ui-declarative-renderer.component.ts` to pass validated/protocol-normalized input per **FR-001** (no mandatory SMZ conversion on hot path).
-- [ ] T011 [US1] Remove or replace `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\convert-validated-ui-specification-to-smz-spec.ts` and update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\public-api.ts` exports and JSDoc.
+- [x] T010 [US1] Change `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\renderer\ui-declarative-renderer.component.ts` to pass validated/protocol-normalized input per **FR-001** (no mandatory SMZ conversion on hot path).
+- [x] T011 [US1] Remove or replace `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\convert-validated-ui-specification-to-smz-spec.ts` and update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\public-api.ts` exports and JSDoc.
 
 **Checkpoint**: MVP — validated spec → renderer without SMZ interchange layer.
 
@@ -67,16 +67,16 @@
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Update Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\import\json-render-dev-to-smz.spec.ts` for renamed normalize API and protocol `type` preservation.
+- [x] T012 [P] [US2] Update Vitest `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\import\json-render-dev-to-smz.spec.ts` for renamed normalize API and protocol `type` preservation.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [P] [US2] Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\types\json-render-spec.types.ts` — remove `SmzNodeType` / `SMZ_KNOWN_NODE_TYPES` as parallel catalog; rename `SmzJsonRenderSpec` / `SmzNode` per [contracts/public-api-migration.md](./contracts/public-api-migration.md).
-- [ ] T014 [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\public-api.ts` to match renames and removed exports (**FR-010**).
-- [ ] T015 [P] [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\registry\node-registry.ts` to key dispatch by protocol element kinds from T003.
-- [ ] T016 [P] [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\fields\field-node-types.ts` for protocol types.
-- [ ] T017 [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\smz-json-node-host.component.html` — `@case` / `@switch` use protocol strings (e.g. `Form`), not `smz.form`.
-- [ ] T018 [US2] Adjust `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\smz-json-node-host.component.ts` for template and typing changes.
+- [x] T013 [P] [US2] Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\types\json-render-spec.types.ts` — remove `SmzNodeType` / `SMZ_KNOWN_NODE_TYPES` as parallel catalog; rename `SmzJsonRenderSpec` / `SmzNode` per [contracts/public-api-migration.md](./contracts/public-api-migration.md).
+- [x] T014 [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\public-api.ts` to match renames and removed exports (**FR-010**).
+- [x] T015 [P] [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\registry\node-registry.ts` to key dispatch by protocol element kinds from T003.
+- [x] T016 [P] [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\fields\field-node-types.ts` for protocol types.
+- [x] T017 [US2] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\smz-json-node-host.component.html` — `@case` / `@switch` use protocol strings (e.g. `Form`), not `smz.form`.
+- [x] T018 [US2] Adjust `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\smz-json-node-host.component.ts` for template and typing changes.
 
 **Checkpoint**: Naming and registry aligned with protocol vocabulary.
 
@@ -90,11 +90,11 @@
 
 ### Tests for User Story 3
 
-- [ ] T019 [P] [US3] Add or extend Vitest in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\` (new `*.spec.ts` or existing) to cover unimplemented type → structured error / host-visible failure path.
+- [x] T019 [P] [US3] Add or extend Vitest in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\` (new `*.spec.ts` or existing) to cover unimplemented type → structured error / host-visible failure path.
 
 ### Implementation for User Story 3
 
-- [ ] T020 [US3] Implement **FR-015** in render path (e.g. `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\smz-json-node-host.component.ts` and/or registry) and ensure host surfaces failure where `UiDeclarativeRendererComponent` exposes outcomes.
+- [x] T020 [US3] Implement **FR-015** in render path (e.g. `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\nodes\smz-json-node-host.component.ts` and/or registry) and ensure host surfaces failure where `UiDeclarativeRendererComponent` exposes outcomes.
 
 **Checkpoint**: Failure policy matches [spec.md](./spec.md) Clarifications session.
 
@@ -108,12 +108,12 @@
 
 ### Implementation for User Story 4
 
-- [ ] T021 [US4] Audit and update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\docs\json-render-documentation.md` (normative protocol; remove SMZ-internal interchange as author-facing truth where applicable).
-- [ ] T022 [P] [US4] Audit and update package README and `projects/ngx-smz-ui-spec-render/docs/**/*.md`, `projects/ngx-smz-ui-spec-host/**/*.md` docs as applicable (integration wording only).
-- [ ] T023 [P] [US4] Update public JSDoc on `projects/ngx-smz-ui-spec-host/src/public-api.ts` and `projects/ngx-smz-ui-spec-render/src/public-api.ts` for new pipeline and migrations.
-- [ ] T024 [P] [US4] Update `F:\Repositories\Lib\ng-smz\.cursor\skills\spec-generation\SKILL.md` and `F:\Repositories\Lib\ng-smz\.cursor\skills\builder-code\SKILL.md` per **FR-014**.
+- [x] T021 [US4] Audit and update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\docs\json-render-documentation.md` (normative protocol; remove SMZ-internal interchange as author-facing truth where applicable).
+- [x] T022 [P] [US4] Audit and update package README and `projects/ngx-smz-ui-spec-render/docs/**/*.md`, `projects/ngx-smz-ui-spec-host/**/*.md` docs as applicable (integration wording only).
+- [x] T023 [P] [US4] Update public JSDoc on `projects/ngx-smz-ui-spec-host/src/public-api.ts` and `projects/ngx-smz-ui-spec-render/src/public-api.ts` for new pipeline and migrations.
+- [x] T024 [P] [US4] Update `F:\Repositories\Lib\ng-smz\.cursor\skills\spec-generation\SKILL.md` and `F:\Repositories\Lib\ng-smz\.cursor\skills\builder-code\SKILL.md` per **FR-014**.
 - [ ] T025 [US4] Update targeted workspace specs under `F:\Repositories\Lib\ng-smz\specs\` that still describe `SmzJsonRenderSpec` as normative interchange (e.g. legacy MVP docs) — mark historical or fix narrative.
-- [ ] T026 [US4] Create `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\documentation-audit-log.md` listing reviewed surfaces and status (**SC-005**).
+- [x] T026 [US4] Create `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\documentation-audit-log.md` listing reviewed surfaces and status (**SC-005**).
 
 **Checkpoint**: Documentation consistency criterion met.
 
@@ -123,9 +123,9 @@
 
 **Purpose**: Changelog, lint, demos, CI.
 
-- [ ] T027 Finalize `F:\Repositories\Lib\ng-smz\CHANGELOG.md` entries for **@ngx-smz/ui-spec-render** and **@ngx-smz/ui-spec-host** (breaking changes and migration pointers).
-- [ ] T028 [P] Run ESLint on affected projects — **zero warnings** on touched TypeScript.
-- [ ] T029 Build path-mapped libraries and at least one consumer demo per `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\quickstart.md` (**FR-006**, **SC-004**).
+- [x] T027 Finalize `F:\Repositories\Lib\ng-smz\CHANGELOG.md` entries for **@ngx-smz/ui-spec-render** and **@ngx-smz/ui-spec-host** (breaking changes and migration pointers).
+- [x] T028 [P] Run ESLint on affected projects — **zero warnings** on touched TypeScript.
+- [x] T029 Build path-mapped libraries and at least one consumer demo per `F:\Repositories\Lib\ng-smz\specs\001-remove-smz-spec-conversion\quickstart.md` (**FR-006**, **SC-004**).
 - [ ] T030 [P] Run Playwright E2E for demos workflow if declarative paths changed; fix or update `F:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml` **only if** Principle XI requires new pre-build steps or `paths:` filters.
 
 ---
@@ -206,3 +206,5 @@ T012 json-render-dev-to-smz.spec.ts
 **Suggested MVP scope**: Phase 1–3 (T001–T011) plus minimal type renames if blocking compile.
 
 **Format validation**: All tasks use `- [ ]`, sequential **T001–T030**, story labels on US phases, **[P]** only where parallel, and **absolute or repo-root-relative paths** in descriptions.
+
+

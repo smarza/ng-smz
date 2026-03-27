@@ -78,7 +78,7 @@ describe('validateSpec', () => {
     expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });
 
-  it('emits UNKNOWN_NODE_TYPE for a type outside the MVP catalog', () => {
+  it('emits INVALID_SPEC_SHAPE when a legacy smz flat type is not mapped', () => {
     const unknownTypeSpec: unknown = {
       version: '0.1.0',
       root: 'x',
@@ -89,16 +89,16 @@ describe('validateSpec', () => {
 
     const issues = validateSpec(unknownTypeSpec);
 
-    expect(issues.some((i) => i.code === 'UNKNOWN_NODE_TYPE')).toBe(true);
+    expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });
 
-  it('emits MISSING_REQUIRED_PROP when smz.heading omits title', () => {
+  it('emits MISSING_REQUIRED_PROP when Heading omits title', () => {
     const issues = validateSpec({
       version: '0.1.0',
       root: 'h',
       elements: {
         h: {
-          type: 'smz.heading',
+          type: 'Heading',
           props: {},
         },
       },
@@ -107,20 +107,20 @@ describe('validateSpec', () => {
     expect(issues.some((i) => i.code === 'MISSING_REQUIRED_PROP')).toBe(true);
   });
 
-  it('emits INVALID_ACTION when smz.link uses a submit action', () => {
+  it('emits INVALID_ACTION when Link uses a submit action', () => {
     const issues = validateSpec({
       version: '0.1.0',
       root: 'l',
       elements: {
         l: {
-          type: 'smz.link',
+          type: 'Link',
           props: {
             label: 'x',
             action: { type: 'submit', formId: 'login-form' },
           },
         },
         f: {
-          type: 'smz.form',
+          type: 'Form',
           props: { formId: 'login-form' },
           children: [],
         },
@@ -136,7 +136,7 @@ describe('validateSpec', () => {
       root: 'b',
       elements: {
         b: {
-          type: 'smz.button',
+          type: 'Button',
           props: {
             label: 'Go',
             action: { type: 'submit', formId: 'missing-form' },
@@ -154,7 +154,7 @@ describe('validateSpec', () => {
       root: 'l',
       elements: {
         l: {
-          type: 'smz.link',
+          type: 'Link',
           props: {
             label: 'External',
             action: { type: 'navigate', to: 'https://evil.com' },
@@ -172,7 +172,7 @@ describe('validateSpec', () => {
       root: 'p',
       elements: {
         p: {
-          type: 'smz.page',
+          type: 'Page',
           props: [] as unknown as Record<string, unknown>,
         },
       },

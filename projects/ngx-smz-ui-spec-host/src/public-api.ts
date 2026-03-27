@@ -26,8 +26,8 @@ export { resolveUiRenderSpecificationHostOutcome } from './lib/specification-inp
 /** Collects issues for protocol kinds not supported by the current catalog mapping. */
 export { collectUnsupportedCatalogKindIssues } from './lib/catalog/collect-unsupported-kind-issues';
 
-/** Converts a validated UI specification into the SMZ json-render spec shape used internally. */
-export { convertValidatedUiSpecificationToSmzJsonRenderSpec } from './lib/catalog/convert-validated-ui-specification-to-smz-spec';
+/** Normalizes a validated canonical protocol document to the nested render tree used by the renderer. */
+export { normalizeValidatedUiSpecificationToJsonRenderTree } from './lib/catalog/normalize-validated-ui-specification-to-json-render-tree';
 
 /** Returns whether a protocol `type` string is mapped for rendering in this release. */
 export { isSupportedUiRenderKind } from './lib/catalog/supported-ui-render-kinds';

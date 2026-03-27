@@ -1,15 +1,13 @@
-import type { SmzNodeType } from '../../types/json-render-spec.types';
-
-export function isDeclarativeFieldNodeType(type: SmzNodeType): boolean {
-  if (type === 'smz.field.email') {
+/**
+ * Field nodes are rendered by the form subtree (`Form` + `smz-form-group`); the json node host does not
+ * paint them directly in the layout switch.
+ */
+export function isDeclarativeFieldNodeType(type: string): boolean {
+  if (type === 'Input') {
     return true;
   }
 
-  if (type === 'smz.field.password') {
-    return true;
-  }
-
-  if (type === 'smz.field.checkbox') {
+  if (type === 'Checkbox') {
     return true;
   }
 

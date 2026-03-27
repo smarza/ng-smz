@@ -49,6 +49,7 @@ Document **`Build()`** returns a **Signal** of the document (or `null` until roo
 
 ## Do not
 
+- Set **`type`** on builders to **`smz.*`** strings for **new** screens — use **protocol** element kinds (`Page`, `Form`, …) per **`json-render-documentation.md`** (legacy flat `smz.*` may still exist in older JSON).  
 - Hand-roll JSON strings as the primary artifact when the user asked for **builders**.  
 - Duplicate **protocol rules** that already live in **`../_shared/protocol-rules.md`** — link mentally and stay consistent.
 

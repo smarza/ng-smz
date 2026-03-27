@@ -3,16 +3,19 @@
  */
 
 export type {
+  JsonRenderProtocolElementKind,
+  JsonRenderTreeNode,
+  JsonRenderTreeSpec,
   SmzActionDefinition,
-  SmzJsonRenderSpec,
   SmzNavigateActionDefinition,
-  SmzNode,
-  SmzNodeType,
   SmzSubmitActionDefinition,
   SmzValidatorsConfig,
 } from './lib/types/json-render-spec.types';
 
-export { isSmzNodeType, SMZ_KNOWN_NODE_TYPES } from './lib/types/json-render-spec.types';
+export {
+  JSON_RENDER_PROTOCOL_ELEMENT_KINDS,
+  isJsonRenderProtocolElementKind,
+} from './lib/catalog/json-render-protocol-element-kinds';
 
 export type {
   SmzFormControlValidationIssue,
@@ -25,12 +28,12 @@ export type {
 export { validateNavigateTarget } from './lib/validation/navigate-target';
 export { validateSpec } from './lib/validation/validate-spec';
 
-export { normalizeSmzJsonRenderSpecInput } from './lib/import/json-render-dev-to-smz';
+export { normalizeJsonRenderTreeInput } from './lib/import/normalize-json-render-tree-input';
 
 export type { SmzRenderContext, SmzRenderContextFactoryOptions } from './lib/render-context/smz-render-context';
 export { createSmzRenderContext } from './lib/render-context/smz-render-context';
 
-export { SmzNodeRegistry, smzNodeRegistry } from './lib/registry/node-registry';
+export { getRendererCatalogCategoryForKind, SmzNodeRegistry, smzNodeRegistry } from './lib/registry/node-registry';
 export type { SmzNodeRenderCategory } from './lib/registry/node-registry';
 
 export { collectFormValidationIssues } from './lib/forms/collect-form-validation-issues';

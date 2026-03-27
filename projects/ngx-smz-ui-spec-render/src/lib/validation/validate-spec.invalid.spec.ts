@@ -21,7 +21,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
       expectedNodeId: undefined as string | undefined,
     },
     {
-      category: 'unknown node type',
+      category: 'legacy smz flat type not mapped (normalization failure)',
       spec: {
         version: '0.1.0',
         root: 'x',
@@ -29,8 +29,8 @@ describe('validateSpec invalid categories (SC-003)', () => {
           x: { type: 'smz.not-in-catalog' },
         },
       },
-      expectedCode: 'UNKNOWN_NODE_TYPE',
-      expectedNodeId: 'x',
+      expectedCode: 'INVALID_SPEC_SHAPE',
+      expectedNodeId: undefined,
     },
     {
       category: 'missing required property',
@@ -54,7 +54,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
         root: 'b',
         elements: {
           b: {
-            type: 'smz.button',
+            type: 'Button',
             props: {
               label: 'Go',
               action: { type: 'submit', formId: 'no-such-form' },
@@ -72,7 +72,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
         root: 'l',
         elements: {
           l: {
-            type: 'smz.link',
+            type: 'Link',
             props: {
               label: 'External',
               action: { type: 'navigate', to: 'https://evil.com' },

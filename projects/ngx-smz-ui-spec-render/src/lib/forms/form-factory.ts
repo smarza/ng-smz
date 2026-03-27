@@ -2,7 +2,7 @@ import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@a
 import { SmzFormBuilder } from '@ngx-smz/core';
 import type { SmzForm } from '@ngx-smz/core';
 
-import type { SmzNode } from '../types/json-render-spec.types';
+import type { JsonRenderTreeNode } from '../types/json-render-spec.types';
 import type { SmzValidatorsConfig } from '../types/json-render-spec.types';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -74,7 +74,7 @@ export function createAngularValidatorsFromDeclarative(config: SmzValidatorsConf
 
 function appendEmailFieldToSmzForm(
   groupBuilder: ReturnType<SmzFormBuilder<Record<string, unknown>>['group']>,
-  fieldNode: SmzNode,
+  fieldNode: JsonRenderTreeNode,
 ): ReturnType<SmzFormBuilder<Record<string, unknown>>['group']> {
   const props = fieldNode.props ?? {};
   const name = getStringProp(props, 'name');
@@ -106,7 +106,7 @@ function appendEmailFieldToSmzForm(
 
 function appendPasswordFieldToSmzForm(
   groupBuilder: ReturnType<SmzFormBuilder<Record<string, unknown>>['group']>,
-  fieldNode: SmzNode,
+  fieldNode: JsonRenderTreeNode,
 ): ReturnType<SmzFormBuilder<Record<string, unknown>>['group']> {
   const props = fieldNode.props ?? {};
   const name = getStringProp(props, 'name');
@@ -134,7 +134,7 @@ function appendPasswordFieldToSmzForm(
 
 function appendCheckboxFieldToSmzForm(
   groupBuilder: ReturnType<SmzFormBuilder<Record<string, unknown>>['group']>,
-  fieldNode: SmzNode,
+  fieldNode: JsonRenderTreeNode,
 ): ReturnType<SmzFormBuilder<Record<string, unknown>>['group']> {
   const props = fieldNode.props ?? {};
   const name = getStringProp(props, 'name');
@@ -157,13 +157,13 @@ function appendCheckboxFieldToSmzForm(
 }
 
 /**
- * Builds an SMZ form configuration for `smz-form-group` from a `smz.form` subtree (field nodes only).
+ * Builds an SMZ form configuration for `smz-form-group` from a `Form` subtree (field nodes only).
  */
-export function buildSmzFormFromFormSubtree(formNode: SmzNode): SmzForm<Record<string, unknown>> {
+export function buildSmzFormFromFormSubtree(formNode: JsonRenderTreeNode): SmzForm<Record<string, unknown>> {
   const formId = getStringProp(formNode.props, 'formId');
 
   if (formId === undefined || formId === '') {
-    throw new Error('smz.form requires props.formId.');
+    throw new Error('Form requires props.formId.');
   }
 
   const builder = new SmzFormBuilder<Record<string, unknown>>();
@@ -173,62 +173,58 @@ export function buildSmzFormFromFormSubtree(formNode: SmzNode): SmzForm<Record<s
   let groupBuilder = builder.group().setLayout('EXTRA_SMALL', 'col-12');
 
   for (const child of formNode.children ?? []) {
-    switch (child.type) {
-    case 'smz.field.email':
-      groupBuilder = appendEmailFieldToSmzForm(groupBuilder, child);
-      break;
-    case 'smz.field.password':
-      groupBuilder = appendPasswordFieldToSmzForm(groupBuilder, child);
-      break;
-    case 'smz.field.checkbox':
+    if (child.type === 'Input') {
+      const inputKind = child.props?.['type'];
+
+      if (inputKind === 'password') {
+        groupBuilder = appendPasswordFieldToSmzForm(groupBuilder, child);
+      }
+      else {
+        groupBuilder = appendEmailFieldToSmzForm(groupBuilder, child);
+      }
+
+      continue;
+    }
+
+    if (child.type === 'Checkbox') {
       groupBuilder = appendCheckboxFieldToSmzForm(groupBuilder, child);
-      break;
-    default:
-      break;
     }
   }
 
   return builder.build();
 }
 
-function buildFormControlsRecord(formNode: SmzNode): Record<string, FormControl<unknown>> {
+function buildFormControlsRecord(formNode: JsonRenderTreeNode): Record<string, FormControl<unknown>> {
   const controls: Record<string, FormControl<unknown>> = {};
 
   for (const child of formNode.children ?? []) {
     const props = child.props ?? {};
 
-    switch (child.type) {
-    case 'smz.field.email':
-    case 'smz.field.password': {
+    if (child.type === 'Input') {
       const name = getStringProp(props, 'name');
 
       if (name === undefined) {
-        break;
+        continue;
       }
 
       const validators = createAngularValidatorsFromDeclarative(readDeclarativeValidators(props));
       const defaultRaw = props['defaultValue'];
       const initial = typeof defaultRaw === 'string' ? defaultRaw : '';
       controls[name] = new FormControl<string>(initial, { nonNullable: false, validators });
-      break;
+      continue;
     }
 
-    case 'smz.field.checkbox': {
+    if (child.type === 'Checkbox') {
       const name = getStringProp(props, 'name');
 
       if (name === undefined) {
-        break;
+        continue;
       }
 
       const validators = createAngularValidatorsFromDeclarative(readDeclarativeValidators(props));
       const defaultRaw = props['defaultValue'];
       const initial = typeof defaultRaw === 'boolean' ? defaultRaw : false;
       controls[name] = new FormControl<boolean>(initial, { nonNullable: true, validators });
-      break;
-    }
-
-    default:
-      break;
     }
   }
 
@@ -236,9 +232,9 @@ function buildFormControlsRecord(formNode: SmzNode): Record<string, FormControl<
 }
 
 /**
- * Creates a `FormGroup` that mirrors declarative validators for all field nodes under a `smz.form` node.
+ * Creates a `FormGroup` that mirrors declarative validators for all field nodes under a `Form` node.
  */
-export function createFormGroupFromFormSubtree(formNode: SmzNode): FormGroup {
+export function createFormGroupFromFormSubtree(formNode: JsonRenderTreeNode): FormGroup {
   const formBuilder = new FormBuilder();
   const controls = buildFormControlsRecord(formNode);
 

@@ -18,13 +18,13 @@ import {
   createFormGroupFromFormSubtree,
   createSmzRenderContext,
   type CollectedFormModels,
-  type SmzJsonRenderSpec,
-  type SmzNode,
+  type JsonRenderTreeNode,
+  type JsonRenderTreeSpec,
   type SmzRendererActionEvent,
   SmzJsonNodeHostComponent,
 } from '@ngx-smz/ui-spec-render';
 
-import { convertValidatedUiSpecificationToSmzJsonRenderSpec } from '../catalog/convert-validated-ui-specification-to-smz-spec';
+import { normalizeValidatedUiSpecificationToJsonRenderTree } from '../catalog/normalize-validated-ui-specification-to-json-render-tree';
 import { collectBindingDescriptorsFromSmzRoot } from '../integration/collect-binding-descriptors-from-smz-spec';
 import type { UiRenderStateBindingPatchEvent } from '../integration/ui-render-state-binding.types';
 import { wireUiRenderStateBindingSubscriptions } from '../integration/wire-ui-render-state-binding-subscriptions';
@@ -34,7 +34,7 @@ import type { UiRenderSpecificationInput } from '../specification-input/ui-rende
 import { normalizeUiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
 
 /**
- * Declarative renderer: validates with `@ngx-smz/ui-spec`, maps supported protocol kinds to SMZ (`@ngx-smz/core`),
+ * Declarative renderer: validates with `@ngx-smz/ui-spec`, renders protocol-normalized trees,
  * and surfaces outcomes on the host channel (**FR-005**, **FR-010**, **FR-014**).
  */
 @Component({
@@ -75,13 +75,13 @@ export class UiDeclarativeRendererComponent {
     const outcome = resolveUiRenderSpecificationHostOutcome(raw);
 
     if (outcome.status !== 'specification_valid') {
-      return { outcome, smzSpec: undefined as SmzJsonRenderSpec | undefined };
+      return { outcome, jsonRenderTreeSpec: undefined as JsonRenderTreeSpec | undefined };
     }
 
     const normalized = normalizeUiRenderSpecificationInput(raw);
-    const smzSpec = convertValidatedUiSpecificationToSmzJsonRenderSpec(normalized);
+    const jsonRenderTreeSpec = normalizeValidatedUiSpecificationToJsonRenderTree(normalized);
 
-    return { outcome, smzSpec };
+    return { outcome, jsonRenderTreeSpec };
   });
 
   protected readonly invalidSpecificationIssues = computed(() => {
@@ -107,11 +107,11 @@ export class UiDeclarativeRendererComponent {
   protected readonly renderContext = computed(() => {
     const model = this.renderModel();
 
-    if (model.outcome.status !== 'specification_valid' || model.smzSpec === undefined) {
+    if (model.outcome.status !== 'specification_valid' || model.jsonRenderTreeSpec === undefined) {
       return undefined;
     }
 
-    const forms = collectFormModelsFromSpecRoot(model.smzSpec.root);
+    const forms = collectFormModelsFromSpecRoot(model.jsonRenderTreeSpec.root);
 
     return createSmzRenderContext({
       smzFormByFormId: forms.smzFormByFormId,
@@ -138,17 +138,17 @@ export class UiDeclarativeRendererComponent {
 
       const model = this.renderModel();
 
-      if (model.outcome.status !== 'specification_valid' || model.smzSpec === undefined) {
+      if (model.outcome.status !== 'specification_valid' || model.jsonRenderTreeSpec === undefined) {
         return;
       }
 
-      const bindings = collectBindingDescriptorsFromSmzRoot(model.smzSpec.root);
+      const bindings = collectBindingDescriptorsFromSmzRoot(model.jsonRenderTreeSpec.root);
 
       if (bindings.length === 0) {
         return;
       }
 
-      const forms = collectFormModelsFromSpecRoot(model.smzSpec.root);
+      const forms = collectFormModelsFromSpecRoot(model.jsonRenderTreeSpec.root);
 
       releaseBindingSubscriptions = wireUiRenderStateBindingSubscriptions(forms, bindings, (event) => {
         this.stateBindingChange.emit(event);
@@ -160,7 +160,7 @@ export class UiDeclarativeRendererComponent {
     });
   }
 
-  private emitSubmitActionForButton(node: SmzNode, forms: CollectedFormModels): void {
+  private emitSubmitActionForButton(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
     const action = node.props?.['action'];
 
     if (!isPlainObject(action) || action['type'] !== 'submit') {
@@ -177,7 +177,7 @@ export class UiDeclarativeRendererComponent {
       let liveFormGroup = this.resolveLiveFormGroup(formId, forms);
 
       if (liveFormGroup === undefined) {
-        const model = this.renderModel().smzSpec;
+        const model = this.renderModel().jsonRenderTreeSpec;
 
         if (model !== undefined) {
           const formNode = findFormNodeByFormId(model.root, formId);
@@ -210,7 +210,7 @@ export class UiDeclarativeRendererComponent {
     });
   }
 
-  private emitNavigateActionForLink(node: SmzNode): void {
+  private emitNavigateActionForLink(node: JsonRenderTreeNode): void {
     const action = node.props?.['action'];
 
     if (!isPlainObject(action) || action['type'] !== 'navigate') {
@@ -262,8 +262,8 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function findFormNodeByFormId(root: SmzNode, formId: string): SmzNode | undefined {
-  if (root.type === 'smz.form' && root.props?.['formId'] === formId) {
+function findFormNodeByFormId(root: JsonRenderTreeNode, formId: string): JsonRenderTreeNode | undefined {
+  if (root.type === 'Form' && root.props?.['formId'] === formId) {
     return root;
   }
 

@@ -1,4 +1,4 @@
-import type { SmzNode } from '../types/json-render-spec.types';
+import type { JsonRenderTreeNode } from '../types/json-render-spec.types';
 import { buildSmzFormFromFormSubtree, createFormGroupFromFormSubtree } from '../forms/form-factory';
 
 export interface CollectedFormModels {
@@ -6,7 +6,7 @@ export interface CollectedFormModels {
   readonly reactiveFormByFormId: ReadonlyMap<string, ReturnType<typeof createFormGroupFromFormSubtree>>;
 }
 
-function readFormId(node: SmzNode): string | undefined {
+function readFormId(node: JsonRenderTreeNode): string | undefined {
   const raw = node.props?.['formId'];
 
   if (typeof raw !== 'string' || raw === '') {
@@ -16,8 +16,8 @@ function readFormId(node: SmzNode): string | undefined {
   return raw;
 }
 
-function collectFormsDepthFirst(node: SmzNode, smz: Map<string, ReturnType<typeof buildSmzFormFromFormSubtree>>, reactive: Map<string, ReturnType<typeof createFormGroupFromFormSubtree>>): void {
-  if (node.type === 'smz.form') {
+function collectFormsDepthFirst(node: JsonRenderTreeNode, smz: Map<string, ReturnType<typeof buildSmzFormFromFormSubtree>>, reactive: Map<string, ReturnType<typeof createFormGroupFromFormSubtree>>): void {
+  if (node.type === 'Form') {
     const formId = readFormId(node);
 
     if (formId !== undefined) {
@@ -32,9 +32,9 @@ function collectFormsDepthFirst(node: SmzNode, smz: Map<string, ReturnType<typeo
 }
 
 /**
- * Walks a validated spec tree and builds SMZ + reactive form models for every `smz.form` node.
+ * Walks a validated spec tree and builds SMZ + reactive form models for every `Form` node.
  */
-export function collectFormModelsFromSpecRoot(root: SmzNode): CollectedFormModels {
+export function collectFormModelsFromSpecRoot(root: JsonRenderTreeNode): CollectedFormModels {
   const smzFormByFormId = new Map<string, ReturnType<typeof buildSmzFormFromFormSubtree>>();
   const reactiveFormByFormId = new Map<string, ReturnType<typeof createFormGroupFromFormSubtree>>();
 

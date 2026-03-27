@@ -1,34 +1,36 @@
 import { describe, expect, it } from 'vitest';
 
-import type { SmzNode } from '../types/json-render-spec.types';
+import type { JsonRenderTreeNode } from '../types/json-render-spec.types';
 import { createFormGroupFromFormSubtree } from './form-factory';
 
-const loginFormNode: SmzNode = {
+const loginFormNode: JsonRenderTreeNode = {
   id: 'login-form',
-  type: 'smz.form',
+  type: 'Form',
   props: { formId: 'login-form' },
   children: [
     {
       id: 'email',
-      type: 'smz.field.email',
+      type: 'Input',
       props: {
         name: 'email',
         label: 'Email',
+        type: 'email',
         validators: { required: true, email: true },
       },
     },
     {
       id: 'password',
-      type: 'smz.field.password',
+      type: 'Input',
       props: {
         name: 'password',
         label: 'Password',
+        type: 'password',
         validators: { required: true },
       },
     },
     {
       id: 'rememberMe',
-      type: 'smz.field.checkbox',
+      type: 'Checkbox',
       props: { name: 'rememberMe', label: 'Remember', defaultValue: true },
     },
   ],
@@ -94,17 +96,18 @@ describe('createFormGroupFromFormSubtree', () => {
   });
 
   it('uses declarative defaultValue for email when building controls', () => {
-    const node: SmzNode = {
+    const node: JsonRenderTreeNode = {
       id: 'login-form',
-      type: 'smz.form',
+      type: 'Form',
       props: { formId: 'login-form' },
       children: [
         {
           id: 'email',
-          type: 'smz.field.email',
+          type: 'Input',
           props: {
             name: 'email',
             label: 'Email',
+            type: 'email',
             defaultValue: 'initial@example.com',
             validators: { required: true, email: true },
           },

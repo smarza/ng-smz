@@ -1,7 +1,7 @@
-import type { SmzNode, SmzValidatorsConfig } from '../types/json-render-spec.types';
+import type { JsonRenderTreeNode, SmzValidatorsConfig } from '../types/json-render-spec.types';
 
 /**
- * Nested tree used only while mapping **validated** flat protocol documents to the internal SMZ render model.
+ * Nested tree used while mapping **validated** flat protocol documents to the internal render tree.
  * Not a supported public interchange shape.
  */
 interface ProtocolNestedNode {
@@ -15,11 +15,7 @@ interface ProtocolNestedNode {
   readonly on?: Readonly<Record<string, unknown>>;
 }
 
-const FIELD_NODE_TYPES: ReadonlySet<string> = new Set([
-  'smz.field.email',
-  'smz.field.password',
-  'smz.field.checkbox',
-]);
+const FIELD_NODE_TYPES: ReadonlySet<string> = new Set(['Input', 'Checkbox']);
 
 const SMZ_TEXT_VARIANTS: ReadonlySet<string> = new Set(['body', 'muted', 'emphasis', 'danger', 'meta']);
 
@@ -85,56 +81,41 @@ function mapStackProps(raw: Record<string, unknown> | undefined): Record<string,
   return { ...raw };
 }
 
-function mapGenericPassthrough(node: ProtocolNestedNode, state: unknown, smzType: SmzNode['type']): SmzNode {
-  const mappedChildren = (node.children ?? []).map((child) =>
-    mapNestedSpecificationNodeToSmzNode(child, state),
-  );
+function mapGenericPassthrough(node: ProtocolNestedNode, state: unknown, protocolType: JsonRenderTreeNode['type']): JsonRenderTreeNode {
+  const mappedChildren = (node.children ?? []).map((child) => mapNestedProtocolNodeToRenderTreeNode(child, state));
   const props = node.props;
 
   return {
     id: node.id,
-    type: smzType,
+    type: protocolType,
     ...(props !== undefined && Object.keys(props).length > 0 ? { props: { ...props } } : {}),
     ...(mappedChildren.length > 0 ? { children: mappedChildren } : {}),
   };
 }
 
-function mapNativeNestedToSmzNode(node: ProtocolNestedNode, state: unknown): SmzNode {
-  const mappedChildren = (node.children ?? []).map((child) =>
-    mapNestedSpecificationNodeToSmzNode(child, state),
-  );
-
-  return {
-    id: node.id,
-    type: node.type as SmzNode['type'],
-    ...(node.props !== undefined && Object.keys(node.props).length > 0 ? { props: { ...node.props } } : {}),
-    ...(mappedChildren.length > 0 ? { children: mappedChildren } : {}),
-  };
-}
-
-function mapPage(node: ProtocolNestedNode, state: unknown): SmzNode {
+function mapPage(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   const props = node.props ?? {};
   const title = typeof props['title'] === 'string' ? props['title'] : '';
-  const mappedChildren = (node.children ?? []).map((child) => mapNestedSpecificationNodeToSmzNode(child, state));
+  const mappedChildren = (node.children ?? []).map((child) => mapNestedProtocolNodeToRenderTreeNode(child, state));
 
   return {
     id: node.id,
-    type: 'smz.page',
+    type: 'Page',
     ...(title !== '' ? { props: { title } } : {}),
     children: mappedChildren,
   };
 }
 
-function mapCard(node: ProtocolNestedNode, state: unknown): SmzNode {
+function mapCard(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   const props = node.props ?? {};
   const title = typeof props['title'] === 'string' ? props['title'] : '';
   const description = typeof props['description'] === 'string' ? props['description'] : undefined;
-  const innerNodes: SmzNode[] = [];
+  const innerNodes: JsonRenderTreeNode[] = [];
 
   if (title !== '') {
     innerNodes.push({
       id: `${node.id}__heading`,
-      type: 'smz.heading',
+      type: 'Heading',
       props: {
         title,
         ...(description !== undefined ? { subtitle: description } : {}),
@@ -143,18 +124,18 @@ function mapCard(node: ProtocolNestedNode, state: unknown): SmzNode {
   }
 
   for (const child of node.children ?? []) {
-    innerNodes.push(mapNestedSpecificationNodeToSmzNode(child, state));
+    innerNodes.push(mapNestedProtocolNodeToRenderTreeNode(child, state));
   }
 
   return {
     id: node.id,
-    type: 'smz.card',
+    type: 'Card',
     children: innerNodes,
   };
 }
 
-function mapStack(node: ProtocolNestedNode, state: unknown): SmzNode {
-  const materialized = (node.children ?? []).map((child) => mapNestedSpecificationNodeToSmzNode(child, state));
+function mapStack(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
+  const materialized = (node.children ?? []).map((child) => mapNestedProtocolNodeToRenderTreeNode(child, state));
 
   let fieldEnd = 0;
 
@@ -164,15 +145,15 @@ function mapStack(node: ProtocolNestedNode, state: unknown): SmzNode {
 
   const fieldNodes = materialized.slice(0, fieldEnd);
   const remainder = materialized.slice(fieldEnd);
-  const buttonNode = remainder.find((n) => n.type === 'smz.button');
-  const afterButton = remainder.filter((n) => n.type !== 'smz.button');
+  const buttonNode = remainder.find((n) => n.type === 'Button');
+  const afterButton = remainder.filter((n) => n.type !== 'Button');
   const stackProps = mapStackProps(node.props);
   const formId = `${node.id}-form`;
 
   if (fieldNodes.length > 0 && buttonNode !== undefined) {
-    const formNode: SmzNode = {
+    const formNode: JsonRenderTreeNode = {
       id: `${node.id}__form`,
-      type: 'smz.form',
+      type: 'Form',
       props: {
         formId,
       },
@@ -193,7 +174,7 @@ function mapStack(node: ProtocolNestedNode, state: unknown): SmzNode {
 
     return {
       id: node.id,
-      type: 'smz.stack',
+      type: 'Stack',
       ...(stackProps !== undefined ? { props: stackProps } : {}),
       children: [formNode, ...afterButton],
     };
@@ -201,22 +182,21 @@ function mapStack(node: ProtocolNestedNode, state: unknown): SmzNode {
 
   return {
     id: node.id,
-    type: 'smz.stack',
+    type: 'Stack',
     ...(stackProps !== undefined ? { props: stackProps } : {}),
     children: materialized,
   };
 }
 
-function mapInput(node: ProtocolNestedNode, state: unknown): SmzNode {
+function mapInput(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   const props = node.props ?? {};
-  const inputType = props['type'];
+  const protocolInputType = props['type'];
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
   const label = typeof props['label'] === 'string' ? props['label'] : name;
   const placeholder = typeof props['placeholder'] === 'string' ? props['placeholder'] : undefined;
   const validatorsFromChecks = checksToValidators(props['checks']);
   const validatorsFromProps = isPlainObject(props['validators']) ? (props['validators'] as SmzValidatorsConfig) : undefined;
   const validators = validatorsFromProps !== undefined ? validatorsFromProps : validatorsFromChecks;
-  const smzType = inputType === 'password' ? 'smz.field.password' : 'smz.field.email';
   const valueProp = props['value'];
   let defaultValue: string | undefined;
   let bindingStatePath: string | undefined;
@@ -233,7 +213,7 @@ function mapInput(node: ProtocolNestedNode, state: unknown): SmzNode {
 
   return {
     id: node.id,
-    type: smzType,
+    type: 'Input',
     props: {
       name,
       label,
@@ -241,11 +221,12 @@ function mapInput(node: ProtocolNestedNode, state: unknown): SmzNode {
       ...(validators !== undefined ? { validators } : {}),
       ...(defaultValue !== undefined ? { defaultValue } : {}),
       ...(bindingStatePath !== undefined ? { bindingStatePath } : {}),
+      ...(protocolInputType === 'password' ? { type: 'password' } : { type: 'email' }),
     },
   };
 }
 
-function mapCheckbox(node: ProtocolNestedNode, state: unknown): SmzNode {
+function mapCheckbox(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   const props = node.props ?? {};
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
   const label = typeof props['label'] === 'string' ? props['label'] : name;
@@ -265,7 +246,7 @@ function mapCheckbox(node: ProtocolNestedNode, state: unknown): SmzNode {
 
   return {
     id: node.id,
-    type: 'smz.field.checkbox',
+    type: 'Checkbox',
     props: {
       name,
       label,
@@ -275,7 +256,7 @@ function mapCheckbox(node: ProtocolNestedNode, state: unknown): SmzNode {
   };
 }
 
-function mapButton(node: ProtocolNestedNode): SmzNode {
+function mapButton(node: ProtocolNestedNode): JsonRenderTreeNode {
   const props = node.props ?? {};
   const label = typeof props['label'] === 'string' ? props['label'] : 'Submit';
   const variant = props['variant'];
@@ -283,7 +264,7 @@ function mapButton(node: ProtocolNestedNode): SmzNode {
 
   return {
     id: node.id,
-    type: 'smz.button',
+    type: 'Button',
     props: {
       label,
       ...(variant === 'secondary' ? { variant: 'secondary' } : { variant: 'primary' }),
@@ -292,7 +273,7 @@ function mapButton(node: ProtocolNestedNode): SmzNode {
   };
 }
 
-function mapText(node: ProtocolNestedNode): SmzNode {
+function mapText(node: ProtocolNestedNode): JsonRenderTreeNode {
   const props = node.props ?? {};
   const body = props['body'];
   const text = props['text'];
@@ -317,7 +298,7 @@ function mapText(node: ProtocolNestedNode): SmzNode {
 
   return {
     id: node.id,
-    type: 'smz.text',
+    type: 'Text',
     props: merged,
   };
 }
@@ -357,13 +338,9 @@ export function flatElementsMapToNestedProtocolNode(
 }
 
 /**
- * Maps a validated nested protocol tree (generic catalog kinds) to {@link SmzNode} for the SMZ renderer.
+ * Maps a validated nested protocol tree to {@link JsonRenderTreeNode} for the renderer (**protocol `type` preserved**).
  */
-export function mapNestedSpecificationNodeToSmzNode(node: ProtocolNestedNode, state: unknown): SmzNode {
-  if (node.type.startsWith('smz.')) {
-    return mapNativeNestedToSmzNode(node, state);
-  }
-
+export function mapNestedProtocolNodeToRenderTreeNode(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   switch (node.type) {
   case 'Page': {
     return mapPage(node, state);
@@ -387,25 +364,25 @@ export function mapNestedSpecificationNodeToSmzNode(node: ProtocolNestedNode, st
     return mapText(node);
   }
   case 'CenteredContainer': {
-    return mapGenericPassthrough(node, state, 'smz.centered-container');
+    return mapGenericPassthrough(node, state, 'CenteredContainer');
   }
   case 'Heading': {
-    return mapGenericPassthrough(node, state, 'smz.heading');
+    return mapGenericPassthrough(node, state, 'Heading');
   }
   case 'Form': {
-    return mapGenericPassthrough(node, state, 'smz.form');
+    return mapGenericPassthrough(node, state, 'Form');
   }
   case 'Link': {
-    return mapGenericPassthrough(node, state, 'smz.link');
+    return mapGenericPassthrough(node, state, 'Link');
   }
   case 'Row': {
-    return mapGenericPassthrough(node, state, 'smz.row');
+    return mapGenericPassthrough(node, state, 'Row');
   }
   case 'Tag': {
-    return mapGenericPassthrough(node, state, 'smz.tag');
+    return mapGenericPassthrough(node, state, 'Tag');
   }
   default: {
-    throw new Error(`Cannot map element kind "${node.type}" to SMZ nodes.`);
+    throw new Error(`Cannot map element kind "${node.type}" to render tree nodes.`);
   }
   }
 }

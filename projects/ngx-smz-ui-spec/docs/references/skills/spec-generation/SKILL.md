@@ -41,6 +41,7 @@ Read and apply **[protocol rules](../_shared/protocol-rules.md)**. They are cano
 
 ## Do not
 
+- Use **`smz.*`** element **`type`** strings in **new** canonical flat specifications — the renderer normalizes **legacy** flat `smz.*` where supported, but **authoring** must use **protocol** names from **`json-render-documentation.md`** (`Page`, `Form`, `Input`, …).  
 - Invent **SMZ implementation** type names for **`@ngx-smz/ui-spec`** **public APIs** (this artifact is JSON, but keep **protocol `type`** strings within documented kinds).  
 - Promise full renderer behavior for matrix **not supported** rows.  
 - Output executable TypeScript **unless** the user explicitly asked for builders — then use the **builder-code** skill instead.

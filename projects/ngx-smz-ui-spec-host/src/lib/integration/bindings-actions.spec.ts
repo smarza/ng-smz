@@ -1,12 +1,12 @@
 import {
   createFormGroupFromFormSubtree,
   type CollectedFormModels,
-  type SmzNode,
+  type JsonRenderTreeNode,
 } from '@ngx-smz/ui-spec-render';
 import { validateUiSpecification } from '@ngx-smz/ui-spec';
 import { describe, expect, it } from 'vitest';
 
-import { convertValidatedUiSpecificationToSmzJsonRenderSpec } from '../catalog/convert-validated-ui-specification-to-smz-spec';
+import { normalizeValidatedUiSpecificationToJsonRenderTree } from '../catalog/normalize-validated-ui-specification-to-json-render-tree';
 import { collectBindingDescriptorsFromSmzRoot } from './collect-binding-descriptors-from-smz-spec';
 import { normalizeUiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
 import { resolveUiRenderSpecificationHostOutcome } from '../specification-input/resolve-ui-render-specification-host-outcome';
@@ -14,7 +14,7 @@ import type { UiRenderStateBindingPatchEvent } from './ui-render-state-binding.t
 import { wireUiRenderStateBindingSubscriptions } from './wire-ui-render-state-binding-subscriptions';
 
 /**
- * Flat protocol document: Stack synthesizes `smz.form` with id `stack-form`; fields use `$bindState` paths.
+ * Flat protocol document: Stack synthesizes `Form` with id `stack-form`; fields use `$bindState` paths.
  */
 const flatProtocolWithBindings: unknown = {
   version: '0.1.0',
@@ -130,10 +130,10 @@ const validLoginSpecificationFlat: unknown = {
   },
 };
 
-function collectReactiveFormModelsOnly(root: SmzNode): CollectedFormModels {
+function collectReactiveFormModelsOnly(root: JsonRenderTreeNode): CollectedFormModels {
   const reactiveFormByFormId = new Map<string, ReturnType<typeof createFormGroupFromFormSubtree>>();
 
-  function readFormId(node: SmzNode): string | undefined {
+  function readFormId(node: JsonRenderTreeNode): string | undefined {
     const raw = node.props?.['formId'];
 
     if (typeof raw !== 'string' || raw === '') {
@@ -143,8 +143,8 @@ function collectReactiveFormModelsOnly(root: SmzNode): CollectedFormModels {
     return raw;
   }
 
-  function walk(node: SmzNode): void {
-    if (node.type === 'smz.form') {
+  function walk(node: JsonRenderTreeNode): void {
+    if (node.type === 'Form') {
       const formId = readFormId(node);
 
       if (formId !== undefined) {
@@ -186,10 +186,10 @@ describe('Bindings and actions (US3b)', () => {
     expect(resolveUiRenderSpecificationHostOutcome(normalized).status).toBe('specification_valid');
   });
 
-  it('maps $bindState fields to SMZ nodes carrying bindingStatePath for host sync', () => {
+  it('maps $bindState fields to render tree nodes carrying bindingStatePath for host sync', () => {
     const normalized = normalizeUiRenderSpecificationInput(flatProtocolWithBindings);
-    const smzSpec = convertValidatedUiSpecificationToSmzJsonRenderSpec(normalized);
-    const bindings = collectBindingDescriptorsFromSmzRoot(smzSpec.root);
+    const jsonRenderTreeSpec = normalizeValidatedUiSpecificationToJsonRenderTree(normalized);
+    const bindings = collectBindingDescriptorsFromSmzRoot(jsonRenderTreeSpec.root);
 
     expect(bindings.length).toBeGreaterThan(0);
     expect(bindings).toEqual(
@@ -211,9 +211,9 @@ describe('Bindings and actions (US3b)', () => {
   it('forwards reactive form changes to state patches for bindingStatePath metadata', () => {
     const spec = cloneLoginWithEmailBindingPath();
     const normalized = normalizeUiRenderSpecificationInput(spec);
-    const smzSpec = convertValidatedUiSpecificationToSmzJsonRenderSpec(normalized);
-    const forms = collectReactiveFormModelsOnly(smzSpec.root);
-    const bindings = collectBindingDescriptorsFromSmzRoot(smzSpec.root);
+    const jsonRenderTreeSpec = normalizeValidatedUiSpecificationToJsonRenderTree(normalized);
+    const forms = collectReactiveFormModelsOnly(jsonRenderTreeSpec.root);
+    const bindings = collectBindingDescriptorsFromSmzRoot(jsonRenderTreeSpec.root);
     const received: UiRenderStateBindingPatchEvent[] = [];
     const stop = wireUiRenderStateBindingSubscriptions(forms, bindings, (event) => {
       received.push(event);
@@ -232,8 +232,8 @@ describe('Bindings and actions (US3b)', () => {
 
   it('builds a reactive login form that matches submit payload shape for matrix-supported controls', () => {
     const normalized = normalizeUiRenderSpecificationInput(validLoginSpecificationFlat);
-    const smzSpec = convertValidatedUiSpecificationToSmzJsonRenderSpec(normalized);
-    const forms = collectReactiveFormModelsOnly(smzSpec.root);
+    const jsonRenderTreeSpec = normalizeValidatedUiSpecificationToJsonRenderTree(normalized);
+    const forms = collectReactiveFormModelsOnly(jsonRenderTreeSpec.root);
     const group = forms.reactiveFormByFormId.get('login-form');
 
     expect(group).not.toBeUndefined();
