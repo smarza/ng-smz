@@ -20,7 +20,7 @@ State, bindings, actions, and NGXS-aligned patterns:
 
 Declared in [`package.json`](package.json): **`@angular/core`**, **`@angular/forms`**, **`@ngx-smz/core`**, **`@ngx-smz/ui-spec-render`**, **`@ngx-smz/ui-spec`**.
 
-**Legacy wire types**: Flat documents whose `elements[].type` use historical **`smz.*`** strings are **not** accepted. Interchange must use **json-render protocol** kinds (`Page`, `Form`, `Input`, …) as defined in **`@ngx-smz/ui-spec-render`**. Migrate stored JSON offline or via **`migrateLegacySmzFlatSpecification`** in **`@ngx-smz/ui-spec-render`** before expecting host validation and render.
+**Legacy wire types**: Flat documents whose `elements[].type` use historical **`smz.*`** strings are **not** accepted. Interchange must use **json-render protocol** kinds (`Page`, `Form`, `Input`, …) as defined in **`@ngx-smz/ui-spec`**. Migrate stored JSON offline or via **`migrateLegacySmzFlatSpecification`** in **`@ngx-smz/ui-spec-render`** before expecting host validation and render.
 
 ## Protocol coverage
 

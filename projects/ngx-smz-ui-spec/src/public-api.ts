@@ -1,8 +1,8 @@
 /*
  * Public API surface of @ngx-smz/ui-spec
  *
- * Element `type` strings are defined by **@ngx-smz/ui-spec-render** (json-render protocol).
- * See `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md`.
+ * Element `type` strings are **json-render protocol** kinds defined in this package.
+ * See `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` for semantics.
  */
 
 /** Canonical json-render document: string `root`, flat `elements` map, optional `state`. */
@@ -13,12 +13,12 @@ export type { JsonRenderElementNode } from './lib/types/json-render-element.type
 
 /**
  * Canonical protocol element kind names (e.g. `Page`, `Form`, `Input`).
- * Source of truth: **@ngx-smz/ui-spec-render** — re-exported for consumers that install both packages.
+ * Source of truth: **this package** (`json-render-protocol-element-kinds.ts`).
  */
-export type { JsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
+export type { JsonRenderProtocolElementKind } from './lib/catalog/json-render-protocol-element-kinds';
 
-/** Readonly array of all protocol element kind string literals; single source of truth in **@ngx-smz/ui-spec-render**. */
-export { JSON_RENDER_PROTOCOL_ELEMENT_KINDS } from '@ngx-smz/ui-spec-render';
+/** Readonly array of all protocol element kind string literals. */
+export { JSON_RENDER_PROTOCOL_ELEMENT_KINDS, isJsonRenderProtocolElementKind } from './lib/catalog/json-render-protocol-element-kinds';
 
 /** Repeat/list configuration when present on an element. */
 export type { JsonRenderRepeatConfig } from './lib/types/json-render-repeat.types';

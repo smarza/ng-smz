@@ -1,6 +1,6 @@
 import { computed, Signal, signal } from '@angular/core';
 
-import type { JsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
 import type { JsonRenderElementNode } from '../types/json-render-element.types';
 import type { JsonRenderRepeatConfig } from '../types/json-render-repeat.types';

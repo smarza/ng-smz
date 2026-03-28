@@ -1,4 +1,4 @@
-import type { JsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
 import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
 

@@ -25,7 +25,7 @@ export { resolveUiRenderSpecificationHostOutcome } from './lib/specification-inp
 
 /**
  * Collects issues for element `type` strings that are not supported for UI render in this release.
- * Only **json-render protocol** kinds (see `@ngx-smz/ui-spec-render`) are considered; legacy `smz.*`
+ * Only **json-render protocol** kinds (see `@ngx-smz/ui-spec`) are considered; legacy `smz.*`
  * wire types are not accepted.
  */
 export { collectUnsupportedCatalogKindIssues } from './lib/catalog/collect-unsupported-kind-issues';

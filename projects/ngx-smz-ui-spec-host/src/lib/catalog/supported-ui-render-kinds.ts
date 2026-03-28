@@ -1,4 +1,4 @@
-import { isJsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
+import { isJsonRenderProtocolElementKind } from '@ngx-smz/ui-spec';
 
 /**
  * Returns whether a `type` string is supported for UI render at this release (**FR-006**, **FR-014**).

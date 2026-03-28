@@ -2,11 +2,7 @@
   "name": "@ngx-smz/ui-spec",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/core": "^21.1.3",
-    "@ngx-smz/ui-spec-render": ">=0.0.1"
-  },
-  "devDependencies": {
-    "@ngx-smz/ui-spec-render": "file:../ngx-smz-ui-spec-render"
+    "@angular/core": "^21.1.3"
   },
   "dependencies": {
     "tslib": "^2.3.0"

@@ -1,4 +1,4 @@
-import { isJsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
+import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
 
