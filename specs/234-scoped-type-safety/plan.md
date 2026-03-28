@@ -77,4 +77,6 @@ projects/ngx-smz-ui-spec-render/
 
 > No constitution exemptions required at planning time. If implementation discovers a case where Principle XII cannot be met without a temporary assert, add a row below with justification and follow-up.
 
-*(No rows yet.)*
+| Violation | Justification | Follow-up |
+|-----------|---------------|-----------|
+| `malformedFlatPassThrough` in `normalize-json-render-tree-input.ts` uses `input as unknown as JsonRenderTreeSpec` | Malformed flat documents (missing root element or invalid root entry) must pass through so downstream validation and `collectNodesDepthFirst` surface errors; structural proof would duplicate validation or change runtime ordering. | Prefer a single typed error path or explicit `Result` type when the render pipeline is refactored. |

@@ -42,12 +42,20 @@ function getStringProp(props: Record<string, unknown> | undefined, key: string):
   return value;
 }
 
+function isJsonRenderTreeNodeShape(value: unknown): value is JsonRenderTreeNode {
+  if (!isPlainObject(value)) {
+    return false;
+  }
+
+  return typeof value['id'] === 'string' && typeof value['type'] === 'string';
+}
+
 function collectNodesDepthFirst(node: unknown, out: JsonRenderTreeNode[]): void {
-  if (!isPlainObject(node)) {
+  if (!isJsonRenderTreeNodeShape(node)) {
     throw new Error('Invalid node');
   }
 
-  out.push(node as unknown as JsonRenderTreeNode);
+  out.push(node);
 
   const children = node['children'];
 

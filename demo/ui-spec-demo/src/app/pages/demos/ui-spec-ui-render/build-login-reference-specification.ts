@@ -1,9 +1,13 @@
-import { createElement, createUiSpecificationDocumentBuilder } from '@ngx-smz/ui-spec';
+import {
+  createElement,
+  createUiSpecificationDocumentBuilder,
+  type JsonRenderSpecificationDocument,
+} from '@ngx-smz/ui-spec';
 
 /**
  * Fluent {@link Build()} output semantically matching `assets/ui-spec/login-spec-playground.json` (**FR-009**).
  */
-export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknown {
+export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRenderSpecificationDocument | null {
   const card = createElement('login-card', 'Card');
   const heading = createElement('login-heading', 'Heading');
 
@@ -90,13 +94,13 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): unknow
     return null;
   }
 
-  return built as unknown;
+  return built;
 }
 
 /**
  * Fluent {@link Build()} output semantically matching `assets/ui-spec/api-validation-errors-spec.json`.
  */
-export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBuilder(): unknown {
+export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBuilder(): JsonRenderSpecificationDocument | null {
   const page = createElement('api-validation-errors-page', 'Page');
 
   page.withProps({ title: 'Validation errors' });
@@ -318,5 +322,5 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
     return null;
   }
 
-  return built as unknown;
+  return built;
 }

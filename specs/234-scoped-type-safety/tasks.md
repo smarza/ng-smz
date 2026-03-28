@@ -23,8 +23,8 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 **Purpose**: Capture baseline metrics and confirm build context before edits.
 
-- [ ] T001 [P] Record counts of `as unknown`, `as any`, and `as unknown as` under `demo/`, `projects/ngx-smz-ui-spec/`, `projects/ngx-smz-ui-spec-host/`, `projects/ngx-smz-ui-spec-render/` and append a dated **Baseline (pre-fix)** subsection to `specs/234-scoped-type-safety/research.md`
-- [ ] T002 [P] Confirm `angular.json` project names and dependency order for `ngx-smz-ui-spec-render`, `ngx-smz-ui-spec`, `ngx-smz-ui-spec-host`, and `ui-spec-demo` against `specs/234-scoped-type-safety/quickstart.md`
+- [X] T001 [P] Record counts of `as unknown`, `as any`, and `as unknown as` under `demo/`, `projects/ngx-smz-ui-spec/`, `projects/ngx-smz-ui-spec-host/`, `projects/ngx-smz-ui-spec-render/` and append a dated **Baseline (pre-fix)** subsection to `specs/234-scoped-type-safety/research.md`
+- [X] T002 [P] Confirm `angular.json` project names and dependency order for `ngx-smz-ui-spec-render`, `ngx-smz-ui-spec`, `ngx-smz-ui-spec-host`, and `ui-spec-demo` against `specs/234-scoped-type-safety/quickstart.md`
 
 ---
 
@@ -34,8 +34,8 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 **⚠️ CRITICAL**: Complete before implementation phases that change shared types or demo imports.
 
-- [ ] T003 Identify the correct exported document type for flat json-render specs (e.g. `JsonRenderSpecificationDocument` from `projects/ngx-smz-ui-spec/src/public-api.ts`) and any helper types needed for `satisfies` in `demo/ui-spec-demo/src/app/pages/demos/ui-spec-ui-render/build-login-reference-specification.ts`
-- [ ] T004 Run ordered production builds per `quickstart.md`: `npx ng build ngx-smz-ui-spec-render --configuration development`, then `npx ng build ngx-smz-ui-spec --configuration development`, then `npx ng build ngx-smz-ui-spec-host --configuration development`, and record success (zero errors)
+- [X] T003 Identify the correct exported document type for flat json-render specs (e.g. `JsonRenderSpecificationDocument` from `projects/ngx-smz-ui-spec/src/public-api.ts`) and any helper types needed for `satisfies` in `demo/ui-spec-demo/src/app/pages/demos/ui-spec-ui-render/build-login-reference-specification.ts`
+- [X] T004 Run ordered production builds per `quickstart.md`: `npx ng build ngx-smz-ui-spec-render --configuration development`, then `npx ng build ngx-smz-ui-spec --configuration development`, then `npx ng build ngx-smz-ui-spec-host --configuration development`, and record success (zero errors)
 
 **Checkpoint**: Baseline documented; libraries build cleanly.
 
@@ -49,10 +49,10 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Replace `return built as unknown` with a typed return using **`satisfies JsonRenderSpecificationDocument`** (or the correct exported document type) in `demo/ui-spec-demo/src/app/pages/demos/ui-spec-ui-render/build-login-reference-specification.ts` for both exports that currently cast to `unknown`
-- [ ] T006 [US1] Align `visible` typing in `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/json-render-element-builder.ts` (`withVisible`) with protocol/expression rules; if a narrower type is not yet feasible, add a concise comment referencing [contracts/static-typing-scope.md](./contracts/static-typing-scope.md) and spec edge cases
-- [ ] T007 [US1] Tighten explicit `: unknown` fixtures in `projects/ngx-smz-ui-spec/src/lib/validation/validate-ui-specification.us1.spec.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/builders-round-trip.spec.ts` using `satisfies` or typed constants where shapes are known (keep `validateUiSpecification(spec: unknown)` entry points unchanged)
-- [ ] T008 [US1] Verify `npm run lint:ui-spec-demo` and `npx ng build ui-spec-demo --configuration development` succeed after T005–T007
+- [X] T005 [US1] Replace `return built as unknown` with a typed return using **`satisfies JsonRenderSpecificationDocument`** (or the correct exported document type) in `demo/ui-spec-demo/src/app/pages/demos/ui-spec-ui-render/build-login-reference-specification.ts` for both exports that currently cast to `unknown`
+- [X] T006 [US1] Align `visible` typing in `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/json-render-element-builder.ts` (`withVisible`) with protocol/expression rules; if a narrower type is not yet feasible, add a concise comment referencing [contracts/static-typing-scope.md](./contracts/static-typing-scope.md) and spec edge cases
+- [X] T007 [US1] Tighten explicit `: unknown` fixtures in `projects/ngx-smz-ui-spec/src/lib/validation/validate-ui-specification.us1.spec.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/builders-round-trip.spec.ts` using `satisfies` or typed constants where shapes are known (keep `validateUiSpecification(spec: unknown)` entry points unchanged)
+- [X] T008 [US1] Verify `npm run lint:ui-spec-demo` and `npx ng build ui-spec-demo --configuration development` succeed after T005–T007
 
 **Checkpoint**: US1 independently verifiable via demo + ui-spec lint/build.
 
@@ -66,12 +66,12 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 ### Implementation for User Story 2
 
-- [ ] T009 [US2] Remove `input as unknown as JsonRenderTreeSpec` in `projects/ngx-smz-ui-spec-render/src/lib/import/normalize-json-render-tree-input.ts` by restructuring branches, private typed helpers, or predicates so `JsonRenderTreeSpec` is assigned only when shape is proven
-- [ ] T010 [US2] Remove `node as unknown as JsonRenderTreeNode` in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts` using a type predicate or refined pipeline typing after structural validation
-- [ ] T011 [US2] Refactor unsafe casts in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.spec.ts` per [research.md](./research.md) Decision 4 (fixtures via `satisfies`, `@ts-expect-error` for negative cases where appropriate)
-- [ ] T012 [US2] Replace `JSON.parse(...) as unknown` pattern in `projects/ngx-smz-ui-spec-host/src/lib/specification-input/ui-render-specification-input.ts` with parse-to-`unknown` plus explicit narrowing aligned with `@ngx-smz/ui-spec` validation or a dedicated guard
-- [ ] T013 [US2] Update `projects/ngx-smz-ui-spec-host/src/lib/ui-render-input.us1.spec.ts` to mirror the production narrowing pattern from T012 (no silent `as unknown` to pretend trust)
-- [ ] T014 [US2] Run `npm run test:ui-spec-render`, `npm run test:ui-spec-host`, `npm run lint:ui-spec-render`, and `npm run lint:ui-spec-host` with zero failures and zero ESLint warnings on touched scope
+- [X] T009 [US2] Remove `input as unknown as JsonRenderTreeSpec` in `projects/ngx-smz-ui-spec-render/src/lib/import/normalize-json-render-tree-input.ts` by restructuring branches, private typed helpers, or predicates so `JsonRenderTreeSpec` is assigned only when shape is proven
+- [X] T010 [US2] Remove `node as unknown as JsonRenderTreeNode` in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts` using a type predicate or refined pipeline typing after structural validation
+- [X] T011 [US2] Refactor unsafe casts in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.spec.ts` per [research.md](./research.md) Decision 4 (fixtures via `satisfies`, `@ts-expect-error` for negative cases where appropriate)
+- [X] T012 [US2] Replace `JSON.parse(...) as unknown` pattern in `projects/ngx-smz-ui-spec-host/src/lib/specification-input/ui-render-specification-input.ts` with parse-to-`unknown` plus explicit narrowing aligned with `@ngx-smz/ui-spec` validation or a dedicated guard
+- [X] T013 [US2] Update `projects/ngx-smz-ui-spec-host/src/lib/ui-render-input.us1.spec.ts` to mirror the production narrowing pattern from T012 (no silent `as unknown` to pretend trust)
+- [X] T014 [US2] Run `npm run test:ui-spec-render`, `npm run test:ui-spec-host`, `npm run lint:ui-spec-render`, and `npm run lint:ui-spec-host` with zero failures and zero ESLint warnings on touched scope
 
 **Checkpoint**: US2 verified by tests + lint; render and host packages free of targeted bypass patterns in production code.
 
@@ -85,8 +85,8 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 ### Documentation for User Story 3
 
-- [ ] T015 [US3] Add `specs/234-scoped-type-safety/migration-notes.md` listing each change cluster (file groups): prior pattern, replacement, safety rationale, **final** vs **interim**, and pointer to Complexity Tracking if applicable
-- [ ] T016 [US3] If any interim assert remains, populate the Complexity Tracking table in `specs/234-scoped-type-safety/plan.md` with violation, justification, and follow-up issue reference
+- [X] T015 [US3] Add `specs/234-scoped-type-safety/migration-notes.md` listing each change cluster (file groups): prior pattern, replacement, safety rationale, **final** vs **interim**, and pointer to Complexity Tracking if applicable
+- [X] T016 [US3] If any interim assert remains, populate the Complexity Tracking table in `specs/234-scoped-type-safety/plan.md` with violation, justification, and follow-up issue reference
 
 **Checkpoint**: US3 satisfied when migration notes exist and plan tracking matches code reality.
 
@@ -98,7 +98,7 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 **Independent test**: Changed files under `demo/`, `projects/ngx-smz-ui-spec/`, `projects/ngx-smz-ui-spec-host/`, `projects/ngx-smz-ui-spec-render/`, and `specs/234-scoped-type-safety/` only (plus root `CHANGELOG.md` if required).
 
-- [ ] T017 [US4] Verify the working tree / PR diff respects scope in US4; document confirmation in `specs/234-scoped-type-safety/migration-notes.md` (Scope verification section) or PR description template
+- [X] T017 [US4] Verify the working tree / PR diff respects scope in US4; document confirmation in `specs/234-scoped-type-safety/migration-notes.md` (Scope verification section) or PR description template
 
 **Checkpoint**: US4 explicitly signed off in docs.
 
@@ -108,10 +108,10 @@ description: "Task list for 234-scoped-type-safety — scoped static typing hard
 
 **Purpose**: Final verification, changelog, optional CI.
 
-- [ ] T018 [P] Re-run repository grep for `as unknown as`, ` as any`, and review remaining `: unknown` in the four code roots; append **Final (post-fix)** counts to `specs/234-scoped-type-safety/research.md`
-- [ ] T019 Run `npm run lint:ui-spec`, `npm run lint:ui-spec-demo`, `npm run lint:ui-spec-render`, `npm run lint:ui-spec-host` on the final branch; fix any warnings in touched files
-- [ ] T020 Update root `CHANGELOG.md` if any **user-visible** public API or documented behavior in **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** changed (constitution Principle VIII); skip with note in migration-notes if internal-only typing
-- [ ] T021 Update `.github/workflows/e2e-demos.yml` **only if** pre-build order, build commands, or `paths:` filters must change for this feature; otherwise add a one-line “no CI change” note to `specs/234-scoped-type-safety/migration-notes.md`
+- [X] T018 [P] Re-run repository grep for `as unknown as`, ` as any`, and review remaining `: unknown` in the four code roots; append **Final (post-fix)** counts to `specs/234-scoped-type-safety/research.md`
+- [X] T019 Run `npm run lint:ui-spec`, `npm run lint:ui-spec-demo`, `npm run lint:ui-spec-render`, `npm run lint:ui-spec-host` on the final branch; fix any warnings in touched files
+- [X] T020 Update root `CHANGELOG.md` if any **user-visible** public API or documented behavior in **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** changed (constitution Principle VIII); skip with note in migration-notes if internal-only typing
+- [X] T021 Update `.github/workflows/e2e-demos.yml` **only if** pre-build order, build commands, or `paths:` filters must change for this feature; otherwise add a one-line “no CI change” note to `specs/234-scoped-type-safety/migration-notes.md`
 
 ---
 

@@ -10,6 +10,10 @@ export interface JsonRenderElementNode {
   readonly type: JsonRenderProtocolElementKind;
   readonly props?: Readonly<Record<string, unknown>>;
   readonly children?: readonly string[];
+  /**
+   * Optional visibility expression (json-render / host DSL). Kept as `unknown` until the protocol exposes a
+   * discriminated union; see `specs/234-scoped-type-safety/contracts/static-typing-scope.md` and spec edge cases.
+   */
   readonly visible?: unknown;
   readonly repeat?: JsonRenderRepeatConfig;
   readonly watch?: Readonly<Record<string, unknown>>;

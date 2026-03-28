@@ -39,6 +39,7 @@ export class JsonRenderElementBuilder {
     return this;
   }
 
+  /** See {@link JsonRenderElementNode.visible} — aligned with protocol/expression rules in static-typing-scope contract. */
   public withVisible(visible: unknown): this {
     this.visibleSignal.set(visible);
 

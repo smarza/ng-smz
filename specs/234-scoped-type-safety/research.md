@@ -1,5 +1,16 @@
 # Research: 234-scoped-type-safety
 
+## Baseline (pre-fix) — 2026-03-28
+
+Counts from workspace search over `*.ts` in each scoped root (`as unknown` matches the substring, including inside `as unknown as`):
+
+| Root | `as unknown` (match count) | ` as any` | `as unknown as` |
+|------|----------------------------|-----------|-----------------|
+| `demo/` | 2 | 0 | 0 |
+| `projects/ngx-smz-ui-spec/` | 0 | 0 | 0 |
+| `projects/ngx-smz-ui-spec-host/` | 3 | 0 | 0 |
+| `projects/ngx-smz-ui-spec-render/` | 7 | 0 | 7 |
+
 ## Phase 0 — Baseline inventory (automated grep, 2026-03-28)
 
 Patterns searched: `as unknown`, `as any`, `as unknown as`, and selected `: unknown` usages in scoped `*.ts` files.
@@ -74,3 +85,16 @@ Patterns searched: `as unknown`, `as any`, `as unknown as`, and selected `: unkn
 
 1. Re-run ripgrep before merge to ensure no new bypass patterns.
 2. Optionally add a **lint rule** or **CI grep** for `as unknown as` in scoped paths (out of scope for this plan unless tasks add it).
+
+## Final (post-fix) — 2026-03-28
+
+Counts after implementation (same `*.ts` roots and patterns as baseline):
+
+| Root | `as unknown` (substring occurrences) | ` as any` | `as unknown as` |
+|------|--------------------------------------|-----------|-----------------|
+| `demo/` | 0 | 0 | 0 |
+| `projects/ngx-smz-ui-spec/` | 0 | 0 | 0 |
+| `projects/ngx-smz-ui-spec-host/` | 0 | 0 | 0 |
+| `projects/ngx-smz-ui-spec-render/` | 1 | 0 | 1 |
+
+The remaining `as unknown as` lives **only** in `malformedFlatPassThrough` in `normalize-json-render-tree-input.ts` (see [migration-notes.md](./migration-notes.md) and [plan.md](./plan.md) Complexity Tracking).

@@ -62,18 +62,22 @@ describe('validateSpec', () => {
   });
 
   it('emits MISSING_ROOT when root is absent', () => {
-    const issues = validateSpec({
+    const invalid: Record<string, unknown> = {
       version: '0.1.0',
-    } as unknown as Record<string, unknown>);
+    };
+
+    const issues = validateSpec(invalid);
 
     expect(issues.some((i) => i.code === 'MISSING_ROOT')).toBe(true);
   });
 
   it('emits INVALID_SPEC_SHAPE when root is not a string element id', () => {
-    const issues = validateSpec({
+    const invalid: Record<string, unknown> = {
       version: '0.1.0',
       root: { id: 'a', type: 'smz.page' },
-    } as unknown as Record<string, unknown>);
+    };
+
+    const issues = validateSpec(invalid);
 
     expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });
@@ -167,14 +171,16 @@ describe('validateSpec', () => {
   });
 
   it('emits INVALID_SPEC_SHAPE when props is not a plain object', () => {
+    const invalidPageElement: Record<string, unknown> = {
+      type: 'Page',
+      props: [],
+    };
+
     const issues = validateSpec({
       version: '0.1.0',
       root: 'p',
       elements: {
-        p: {
-          type: 'Page',
-          props: [] as unknown as Record<string, unknown>,
-        },
+        p: invalidPageElement,
       },
     });
 

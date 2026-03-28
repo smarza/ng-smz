@@ -12,5 +12,5 @@ export type UiRenderSpecificationInput = unknown;
  * semantically equivalent normalize to the same structural value for {@link validateUiSpecification}.
  */
 export function normalizeUiRenderSpecificationInput(input: UiRenderSpecificationInput): unknown {
-  return JSON.parse(JSON.stringify(input)) as unknown;
+  return JSON.parse(JSON.stringify(input));
 }

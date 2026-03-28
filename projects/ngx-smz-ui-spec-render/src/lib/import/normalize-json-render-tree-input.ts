@@ -18,6 +18,36 @@ function isJsonRenderElementsDocument(input: unknown): boolean {
   return isPlainObject(input['elements']);
 }
 
+function isJsonRenderTreeSpec(value: unknown): value is JsonRenderTreeSpec {
+  if (!isPlainObject(value)) {
+    return false;
+  }
+
+  if (typeof value['version'] !== 'string') {
+    return false;
+  }
+
+  const root = value['root'];
+
+  if (!isPlainObject(root)) {
+    return false;
+  }
+
+  if (typeof root['id'] !== 'string' || typeof root['type'] !== 'string') {
+    return false;
+  }
+
+  return true;
+}
+
+/**
+ * Malformed flat documents (missing root entry or invalid root element) are passed through so downstream
+ * validation can surface issues; runtime shape may not match {@link JsonRenderTreeSpec}.
+ */
+function malformedFlatPassThrough(input: Record<string, unknown>): JsonRenderTreeSpec {
+  return input as unknown as JsonRenderTreeSpec;
+}
+
 function mapLegacySmzFlatElementTypeToProtocolKind(
   rawType: string,
   element: Record<string, unknown>,
@@ -129,7 +159,7 @@ export function migrateLegacySmzFlatSpecification(raw: Record<string, unknown>):
  */
 export function normalizeJsonRenderTreeInput(input: unknown): JsonRenderTreeSpec {
   if (!isPlainObject(input)) {
-    return input as unknown as JsonRenderTreeSpec;
+    throw new Error('normalizeJsonRenderTreeInput: expected a plain object specification.');
   }
 
   if (isJsonRenderElementsDocument(input)) {
@@ -138,7 +168,7 @@ export function normalizeJsonRenderTreeInput(input: unknown): JsonRenderTreeSpec
     const rootEl = elements[rootId];
 
     if (!isPlainObject(rootEl) || typeof rootEl['type'] !== 'string') {
-      return input as unknown as JsonRenderTreeSpec;
+      return malformedFlatPassThrough(input);
     }
 
     if (rootEl['type'].startsWith('smz.')) {
@@ -156,5 +186,9 @@ export function normalizeJsonRenderTreeInput(input: unknown): JsonRenderTreeSpec
     };
   }
 
-  return input as unknown as JsonRenderTreeSpec;
+  if (isJsonRenderTreeSpec(input)) {
+    return input;
+  }
+
+  throw new Error('normalizeJsonRenderTreeInput: unsupported specification shape.');
 }
