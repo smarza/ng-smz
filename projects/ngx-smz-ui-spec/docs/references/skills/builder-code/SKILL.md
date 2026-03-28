@@ -1,8 +1,8 @@
 ---
 name: ngx-smz-ui-spec-builder-code
 description: >-
-  Generates TypeScript that composes @ngx-smz/ui-spec fluent builders and wires host components to pass Build() output
-  into @ngx-smz/ui-spec-host. Same protocol rules as spec-generation. Use when the user asks for maintainable builder
+  Generates TypeScript that composes @ngx-smz/ui-spec fluent builders and wires host components to pass build() / buildSignal()
+  output into @ngx-smz/ui-spec-host. Same protocol rules as spec-generation. Use when the user asks for maintainable builder
   code, reactive specs, UiSpecificationDocumentBuilder, or TypeScript that mirrors an existing JSON specification.
 ---
 
@@ -20,23 +20,23 @@ Read and apply **[protocol rules](../_shared/protocol-rules.md)**. The **logical
 
 From **`@ngx-smz/ui-spec`** (adjust path aliases to the consumer project):
 
-- **`createUiSpecificationDocumentBuilder`**, **`UiSpecificationDocumentBuilder`**
+- **`createUiSpecificationDocumentBuilder`**, **`UiSpecificationDocumentBuilder`**, **`UiSpecificationElementScope`**
 - **`createElement`**, **`JsonRenderElementBuilder`**
 - **`validateUiSpecification`** when validating before bind
 
-Document **`Build()`** returns a **Signal** of the document (or `null` until root is set) — hosts pass the **specification value** into **`@ngx-smz/ui-spec-host`** using the same **canonical input** type as static JSON (**FR-011**).
+Prefer **`build()`** for a synchronous snapshot or **`buildSignal()`** for a **Signal**; deprecated **`Build()`** delegates to **`buildSignal()`**. Hosts pass the **specification value** into **`@ngx-smz/ui-spec-host`** using the same **canonical input** type as static JSON (**FR-011**).
 
 ## Workflow
 
 1. **Mirror structure**  
-   For each node in the target tree, compose **`JsonRenderElementBuilder`** chains using **`withProps`**, **`withChild`**, and optional **`withVisible`**, **`withRepeat`**, **`withWatch`**, **`withOn`** (`With*` fluent naming), consistent with the protocol types. The document builder collects a flat **`elements`** map and string **`root`** (subtree emission uses **`writeInto`** internally when **`Build()`** runs).
+   Prefer document-first authoring: **`root(id, kind, scope => { ... })`** with nested **`scope.child(...)`** for hierarchy; alternatively compose **`JsonRenderElementBuilder`** with **`createElement`** + **`withProps`**, **`withChild`**, and optional **`withVisible`**, **`withRepeat`**, **`withWatch`**, **`withOn`**, then **`setRoot`**. Subtree emission uses **`writeInto`** when the document is materialized.
 
 2. **Document builder**  
-   - **`setVersion`**, **`setRoot`**, **`setState`** as needed.  
-   - Expose **`Build()`** to the host template or a **computed**/`signal` bridge.
+   - **`setVersion`**, **`setState`** as needed; define the tree with **`root`** / **`child`** or **`setRoot`**.  
+   - Terminate with **`build()`** or expose **`buildSignal()`** (or deprecated **`Build()`**) to the host template or a **computed**/`signal` bridge.
 
 3. **Host wiring**  
-   - Pass **`Build()`** output (or the unwrapped document signal) into **`@ngx-smz/ui-spec-host`**’s documented component API.  
+   - Pass **`buildSignal()`** (or **`build()`**’s value) into **`@ngx-smz/ui-spec-host`**’s documented component API.  
    - Subscribe to **`hostOutcome`**, **`action`**, and **`stateBindingChange`** per **`projects/ngx-smz/ui-spec-host/docs/host-integration.md`**.
 
 4. **Imports**  

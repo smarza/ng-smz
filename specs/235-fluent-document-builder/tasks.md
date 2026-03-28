@@ -25,7 +25,7 @@ description: "Task list for fluent end-to-end JsonRender document builder"
 
 **Purpose**: Confirm design artifacts and scope before code changes.
 
-- [ ] T001 Review `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\spec.md`, `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\plan.md`, and `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\contracts\fluent-document-builder-public-api.md` for acceptance criteria and public contracts.
+- [x] T001 Review `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\spec.md`, `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\plan.md`, and `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\contracts\fluent-document-builder-public-api.md` for acceptance criteria and public contracts.
 
 ---
 
@@ -35,7 +35,7 @@ description: "Task list for fluent end-to-end JsonRender document builder"
 
 **⚠️ CRITICAL**: User story work must not start until this phase completes **unless** a task explicitly depends only on T001.
 
-- [ ] T002 Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` to extract a **private** synchronous materialization helper (e.g. `materializeDocument()` or equivalent) that returns `JsonRenderSpecificationDocument | null` from current builder state; rewire existing `Build()` `computed` to use that helper so **runtime output is unchanged** before adding `root`/`child`.
+- [x] T002 Refactor `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` to extract a **private** synchronous materialization helper (e.g. `materializeDocument()` or equivalent) that returns `JsonRenderSpecificationDocument | null` from current builder state; rewire existing `Build()` `computed` to use that helper so **runtime output is unchanged** before adding `root`/`child`.
 
 **Checkpoint**: Foundation ready — `Build()()` behavior matches pre-refactor for existing tests in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts`.
 
@@ -49,13 +49,13 @@ description: "Task list for fluent end-to-end JsonRender document builder"
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Implement `root(elementId, kind, configure)` and nested `child(elementId, kind, configure?)` on `UiSpecificationDocumentBuilder` (and any scope type/helper) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` (or split to a colocated `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-element-scope.ts` only if scope grows beyond ~100 lines); reuse `JsonRenderElementBuilder` / `createElement` internally; document interaction with `setRoot` (e.g. last write wins or `root` replaces) — **must match** `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\data-model.md` once finalized in code.
-- [ ] T004 [US1] Add `build(): JsonRenderSpecificationDocument | null` and `buildSignal(): Signal<JsonRenderSpecificationDocument | null>` to `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` using the shared materialization helper from **T002**; mark `Build()` with `@deprecated` and implement it as a thin delegate to `buildSignal()`; add JSDoc per **FR-4** / **SC-003**.
-- [ ] T005 [US1] Export any new **public** types from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` only if required by consumers; update `public-api.ts` JSDoc comments that still reference only `Build()` for `createUiSpecificationDocumentBuilder`.
+- [x] T003 [US1] Implement `root(elementId, kind, configure)` and nested `child(elementId, kind, configure?)` on `UiSpecificationDocumentBuilder` (and any scope type/helper) in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` (or split to a colocated `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-element-scope.ts` only if scope grows beyond ~100 lines); reuse `JsonRenderElementBuilder` / `createElement` internally; document interaction with `setRoot` (e.g. last write wins or `root` replaces) — **must match** `F:\Repositories\Lib\ng-smz\specs\235-fluent-document-builder\data-model.md` once finalized in code.
+- [x] T004 [US1] Add `build(): JsonRenderSpecificationDocument | null` and `buildSignal(): Signal<JsonRenderSpecificationDocument | null>` to `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` using the shared materialization helper from **T002**; mark `Build()` with `@deprecated` and implement it as a thin delegate to `buildSignal()`; add JSDoc per **FR-4** / **SC-003**.
+- [x] T005 [US1] Export any new **public** types from `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` only if required by consumers; update `public-api.ts` JSDoc comments that still reference only `Build()` for `createUiSpecificationDocumentBuilder`.
 
 ### Tests for User Story 1
 
-- [ ] T006 [US1] Extend `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` with Vitest cases that assert **deep equality** between (a) legacy `createElement` + `setRoot` + materialization and (b) new fluent `root`/`child` path for the same logical tree (include at least nested `child` order and optional `state` if exercised).
+- [x] T006 [US1] Extend `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` with Vitest cases that assert **deep equality** between (a) legacy `createElement` + `setRoot` + materialization and (b) new fluent `root`/`child` path for the same logical tree (include at least nested `child` order and optional `state` if exercised).
 
 **Checkpoint**: Fluent API + tests green; MVP delivered.
 
@@ -69,8 +69,8 @@ description: "Task list for fluent end-to-end JsonRender document builder"
 
 ### Implementation for User Story 2
 
-- [ ] T007 [US2] Refactor `buildLoginReferenceSpecificationThroughDocumentBuilder()` in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo\src\app\pages\demos\ui-spec-ui-render\build-login-reference-specification.ts` to use the fluent `root`/`child` + `build()` API; update file JSDoc to reference `build()` instead of `Build()` where appropriate.
-- [ ] T008 [US2] Refactor `buildApiValidationErrorsReferenceSpecificationThroughDocumentBuilder()` in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo\src\app\pages\demos\ui-spec-ui-render\build-login-reference-specification.ts` to the same fluent pattern; keep output structure aligned with `assets/ui-spec/api-validation-errors-spec.json` semantics.
+- [x] T007 [US2] Refactor `buildLoginReferenceSpecificationThroughDocumentBuilder()` in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo\src\app\pages\demos\ui-spec-ui-render\build-login-reference-specification.ts` to use the fluent `root`/`child` + `build()` API; update file JSDoc to reference `build()` instead of `Build()` where appropriate.
+- [x] T008 [US2] Refactor `buildApiValidationErrorsReferenceSpecificationThroughDocumentBuilder()` in `F:\Repositories\Lib\ng-smz\demo\ui-spec-demo\src\app\pages\demos\ui-spec-ui-render\build-login-reference-specification.ts` to the same fluent pattern; keep output structure aligned with `assets/ui-spec/api-validation-errors-spec.json` semantics.
 
 **Checkpoint**: Both mandated scenarios in **FR-6** use the new fluent API in demo code.
 
@@ -84,11 +84,11 @@ description: "Task list for fluent end-to-end JsonRender document builder"
 
 ### Tests for User Story 3
 
-- [ ] T009 [US3] Ensure `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` explicitly retains coverage for **legacy** `setRoot` + `Build()` (or add a dedicated `it` block) so regressions are caught if `Build()` or `setRoot` behavior changes.
+- [x] T009 [US3] Ensure `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` explicitly retains coverage for **legacy** `setRoot` + `Build()` (or add a dedicated `it` block) so regressions are caught if `Build()` or `setRoot` behavior changes.
 
 ### Implementation for User Story 3
 
-- [ ] T010 [US3] Verify `@deprecated` on `Build()` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` mentions migration to `build()` / `buildSignal()`; no breaking removal of symbols.
+- [x] T010 [US3] Verify `@deprecated` on `Build()` in `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\ui-specification-document-builder.ts` and `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` mentions migration to `build()` / `buildSignal()`; no breaking removal of symbols.
 
 **Checkpoint**: Migration story satisfied — additive release with soft deprecation only.
 
@@ -98,10 +98,10 @@ description: "Task list for fluent end-to-end JsonRender document builder"
 
 **Purpose**: Changelog, authoring guidance, and workspace validation.
 
-- [ ] T011 [P] Add **@ngx-smz/ui-spec** entry to `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for new APIs (`root`, `child`, `build`, `buildSignal`) and `Build()` deprecation.
-- [ ] T012 [P] Update `F:\Repositories\Lib\ng-smz\.cursor\skills\builder-code\SKILL.md` to show fluent document builder examples (`root`/`child`, `build()`).
-- [ ] T013 [P] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\builder-code\SKILL.md` to mirror `SKILL.md` changes.
-- [ ] T014 Run `pnpm exec nx run ngx-smz-ui-spec:test` and `pnpm exec nx run ui-spec-demo:build` from `F:\Repositories\Lib\ng-smz` and fix any failures; confirm ESLint zero warnings on touched TypeScript per constitution.
+- [x] T011 [P] Add **@ngx-smz/ui-spec** entry to `F:\Repositories\Lib\ng-smz\CHANGELOG.md` for new APIs (`root`, `child`, `build`, `buildSignal`) and `Build()` deprecation.
+- [x] T012 [P] Update `F:\Repositories\Lib\ng-smz\.cursor\skills\builder-code\SKILL.md` to show fluent document builder examples (`root`/`child`, `build()`).
+- [x] T013 [P] Update `F:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\docs\references\skills\builder-code\SKILL.md` to mirror `SKILL.md` changes.
+- [x] T014 Run `pnpm exec nx run ngx-smz-ui-spec:test` and `pnpm exec nx run ui-spec-demo:build` from `F:\Repositories\Lib\ng-smz` and fix any failures; confirm ESLint zero warnings on touched TypeScript per constitution.
 
 ---
 
