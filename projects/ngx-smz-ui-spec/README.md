@@ -20,3 +20,5 @@ Curated **negative** JSON lives under `projects/ngx-smz-ui-spec/src/testing/nega
 ## Builders
 
 Fluent **`JsonRenderElementBuilder`** and **`UiSpecificationDocumentBuilder`** produce **canonical** documents (`version`, string `root`, flat `elements`) with reactive **`Build()`** (`Signal`) outputs—interchangeable with conformant JSON at the renderer boundary. See `src/lib/builders/`.
+
+On **`JsonRenderElementBuilder`**, compose trees with **`withProps`**, **`withChild`**, and optional **`withVisible`**, **`withRepeat`**, **`withWatch`**, **`withOn`** (Microsoft-style `With*` fluent naming); subtree emission into the flat registry uses **`writeInto`** (invoked by **`Build()`** and by **`UiSpecificationDocumentBuilder`**). The class and factory **`createElement`** remain the public entry points.

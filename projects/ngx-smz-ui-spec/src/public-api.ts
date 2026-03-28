@@ -15,8 +15,8 @@ export type { JsonRenderRepeatConfig } from './lib/types/json-render-repeat.type
 export type { UiSpecificationValidationIssue } from './lib/types/ui-specification-validation-issue';
 
 export {
-  /** Factory for an element builder. */
-  createJsonRenderElement,
+  /** Factory for an element builder (protocol element id + type). */
+  createElement,
   /** Fluent builder for flat `elements` graphs with reactive `Build()`. */
   JsonRenderElementBuilder,
 } from './lib/builders/json-render-element-builder';

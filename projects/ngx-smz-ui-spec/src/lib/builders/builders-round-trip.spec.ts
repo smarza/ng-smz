@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { validateUiSpecification } from '../validation/validate-ui-specification';
-import { createJsonRenderElement } from './json-render-element-builder';
+import { createElement } from './json-render-element-builder';
 import { createUiSpecificationDocumentBuilder } from './ui-specification-document-builder';
 
 describe('builders round-trip (US2)', () => {
@@ -15,11 +15,11 @@ describe('builders round-trip (US2)', () => {
       },
     };
 
-    const page = createJsonRenderElement('page', 'Page');
-    const text = createJsonRenderElement('text', 'Text');
+    const page = createElement('page', 'Page');
+    const text = createElement('text', 'Text');
 
-    text.setProps({ body: 'Hello' });
-    page.appendChild(text);
+    text.withProps({ body: 'Hello' });
+    page.withChild(text);
 
     const documentBuilder = createUiSpecificationDocumentBuilder();
 

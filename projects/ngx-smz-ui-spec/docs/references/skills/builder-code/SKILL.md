@@ -10,7 +10,7 @@ description: >-
 
 ## When to use this skill
 
-Apply when the user wants **TypeScript** that builds a **`JsonRenderSpecificationDocument`** via **`UiSpecificationDocumentBuilder`**, **`JsonRenderElementBuilder`**, and **`createJsonRenderElement`**, and passes the result to the declarative renderer host.
+Apply when the user wants **TypeScript** that builds a **`JsonRenderSpecificationDocument`** via **`UiSpecificationDocumentBuilder`**, **`JsonRenderElementBuilder`**, and **`createElement`**, and passes the result to the declarative renderer host.
 
 ## Rules you MUST follow
 
@@ -21,7 +21,7 @@ Read and apply **[protocol rules](../_shared/protocol-rules.md)**. The **logical
 From **`@ngx-smz/ui-spec`** (adjust path aliases to the consumer project):
 
 - **`createUiSpecificationDocumentBuilder`**, **`UiSpecificationDocumentBuilder`**
-- **`createJsonRenderElement`**, **`JsonRenderElementBuilder`**
+- **`createElement`**, **`JsonRenderElementBuilder`**
 - **`validateUiSpecification`** when validating before bind
 
 Document **`Build()`** returns a **Signal** of the document (or `null` until root is set) — hosts pass the **specification value** into **`@ngx-smz/ui-spec-host`** using the same **canonical input** type as static JSON (**FR-011**).
@@ -29,7 +29,7 @@ Document **`Build()`** returns a **Signal** of the document (or `null` until roo
 ## Workflow
 
 1. **Mirror structure**  
-   For each node in the target tree, compose **`JsonRenderElementBuilder`** chains that set **`elementId`**, **`type`**, **`props`**, **`appendChild`**, and optional **`visible`**, **`repeat`**, **`watch`**, **`on`** consistent with the protocol types. The document builder collects a flat **`elements`** map and string **`root`**.
+   For each node in the target tree, compose **`JsonRenderElementBuilder`** chains using **`withProps`**, **`withChild`**, and optional **`withVisible`**, **`withRepeat`**, **`withWatch`**, **`withOn`** (`With*` fluent naming), consistent with the protocol types. The document builder collects a flat **`elements`** map and string **`root`** (subtree emission uses **`writeInto`** internally when **`Build()`** runs).
 
 2. **Document builder**  
    - **`setVersion`**, **`setRoot`**, **`setState`** as needed.  
