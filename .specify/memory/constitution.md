@@ -1,16 +1,16 @@
 <!--
   Sync Impact Report
-  Version change: 2.1.0 → 2.2.0 (MINOR: @ngx-smz/ui-spec-host in library scope alongside
-    @ngx-smz/ui-spec-render; replaces legacy @ngx-smz/json-render / @ngx-smz/ui-render naming)
+  Version change: 2.2.0 → 2.3.0 (MINOR: new Principle XII—static type safety and honest contracts;
+    typing change acceptance; plan/spec/tasks templates updated)
   Modified principles:
-    - I. Library-First → includes @ngx-smz/ui-spec-host
-    - V. Automated Testing → regressions include @ngx-smz/ui-spec-host
-    - VI. Public API Stability → includes @ngx-smz/ui-spec-host
-    - VIII. Changelog → includes @ngx-smz/ui-spec-host
-    - X. Quality Gates → changelog scope includes @ngx-smz/ui-spec-host
-    - XI. CI/path mappings → examples include ngx-smz-ui-spec-host
+    - X. Quality Gates → adds static typing acceptance criteria (references XII)
+  Added sections:
+    - XII. Static Type Safety and Honest Contracts (with change acceptance)
   Removed sections: None
-  Templates: unchanged (no constitution version strings in templates)
+  Templates requiring updates:
+    - ✅ .specify/templates/plan-template.md (Constitution Check)
+    - ✅ .specify/templates/spec-template.md (Engineering alignment)
+    - ✅ .specify/templates/tasks-template.md (typing / constitution note)
   Follow-up TODOs: None
 -->
 
@@ -77,6 +77,7 @@ Before work is considered complete:
 - Changes to **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
 - Library changes MUST be validated via at least one consumer build/run (e.g. **demos**) when behavior or public API is touched, unless the spec documents a narrower validation.
 - If a change introduces or moves **demos** (or another consumer) dependencies on path-mapped `dist/` libraries, merge-blocking CI that builds or serves those apps MUST be updated per Principle XI.
+- **Static typing (Principle XII)**: Changes MUST meet the **change acceptance** criteria in Principle XII—unsafe assertions avoided, known structures not left as `unknown` without boundary justification, build-time validation improved or preserved, runtime behavior preserved except where correctness requires otherwise.
 
 ### XI. CI and Path-Mapped Workspace Libraries
 
@@ -85,6 +86,44 @@ Root **tsconfig.json** maps published package names (e.g. **@ngx-smz/core**, **@
 - **Build order**: Libraries MUST be built respecting **peer and import order** (e.g. **ngx-smz-ui** before **ngx-smz-ui-spec-render** before **ngx-smz-ui-spec-host** when both are consumed). Feature **quickstart** / **plan** notes MUST document order when non-obvious.
 - **Merge-blocking pipelines**: Any workflow that runs **demos** (or another app using those path mappings)—including **E2E Demos (Playwright)**—MUST include a step that builds **every** path-mapped library **demos** imports, in order, before starting the dev server or E2E.
 - **When adding or changing path-mapped packages**: Authors MUST update **`.github/workflows/e2e-demos.yml`** (or successor) **build** commands and **`paths:`** filters so CI runs when that library changes and pre-builds stay complete.
+
+### XII. Static Type Safety and Honest Contracts
+
+Code MUST NOT use TypeScript to **silence** the type checker when a correct contract can be expressed.
+
+1. **Do not bypass the compiler with unsafe assertions.** The following (and similar patterns used mainly to suppress errors) are **forbidden** unless documented and justified in **Complexity Tracking** with a migration path:
+   - `as any`
+   - `as unknown`
+   - `as unknown as SomeType` (double assertion)
+
+   Type errors MUST be resolved by fixing the **actual contract**—for example explicit types and interfaces, precise function signatures, generics, type guards, discriminated unions, adapter or mapper functions, or intermediate typed variables—not by asserting around them.
+
+   **Note**: Sound narrowing after a proper type guard, or language features such as **`satisfies`** to validate object shapes while preserving literal inference, are **not** “unsafe assertions” in the sense above. Unsound casts remain forbidden.
+
+2. **Do not type known structures as `unknown`.** If a value has a known or inferable structure, it MUST NOT be typed as `unknown`. This applies especially to:
+   - specification objects
+   - configuration objects
+   - UI definition objects
+   - schema-like object literals
+
+   These MUST use types that allow the compiler to validate them at build time.
+
+3. **Use `unknown` only when the value is truly unknown.** `unknown` is allowed at real boundaries (e.g. external or untrusted input before validation). When `unknown` is used, values MUST be **narrowed safely** before use (type guards, validators, discriminated unions).
+
+4. **Prefer real typing over assertions.** Prefer explicit types and interfaces, precise function signatures, generics, type guards, discriminated unions, and **`satisfies`** when shape validation should preserve literal types. Do not use assertions when the type can be expressed correctly.
+
+**Relationship to Principle III**: Principle III governs **style** (modifiers, return types, bracing, minimal public API). Principle XII governs **honest static contracts** and **forbidden bypass patterns**.
+
+**Change acceptance**
+
+A change that touches TypeScript in scope is acceptable only if:
+
+- unsafe assertions are avoided (per §1);
+- known structures are no longer typed as `unknown` except at genuine boundaries (per §2–3);
+- build-time type validation is **improved** or at least **not weakened**;
+- **runtime behavior** is **preserved** except where a change is **required for correctness** (such cases MUST be documented).
+
+**Rationale**: Unsafe assertions and unnecessary `unknown` hide defects; boundaries must stay explicit so static analysis and runtime validation align.
 
 ## Additional Constraints
 
@@ -95,7 +134,7 @@ Root **tsconfig.json** maps published package names (e.g. **@ngx-smz/core**, **@
 
 - Features follow `spec.md` and `plan.md` when present; success criteria and clarifications MUST be respected.
 - Plans MUST record Constitution Check gates before design work proceeds (see plan template).
-- Library work MUST comply with Principles II through XI as applicable to the change before merge.
+- Library work MUST comply with Principles II through XII as applicable to the change before merge.
 - Commits follow Principle IX.
 
 ## Governance
@@ -104,4 +143,4 @@ Root **tsconfig.json** maps published package names (e.g. **@ngx-smz/core**, **@
 - Amendments require: documented change, semantic version bump of this document (MAJOR for incompatible principle removal/redefinition; MINOR for new material guidance; PATCH for wording only), and updated **Last Amended** date.
 - PR review and feature planning MUST verify compliance; added complexity MUST be justified.
 
-**Version**: 2.2.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-26
+**Version**: 2.3.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-28
