@@ -5,9 +5,15 @@
 **Status**: Draft  
 **Input**: User description: "Improve TypeScript type safety in demo, ngx-smz-ui-spec, ngx-smz-ui-spec-host, and ngx-smz-ui-spec-render only: remove compiler-bypass patterns and replace inappropriate `unknown` where shapes are known."
 
+## Clarifications
+
+### Session 2026-03-28
+
+- Q: For this feature, what does in-scope **“demo”** mean under the repository’s top-level `demo/` folder? → A: In-scope **demo** is **`demo/ui-spec-demo/`** only (Angular app `ui-spec-demo`). **`demo/ui-spec-demo-api/`** and any other siblings under `demo/` are **out of scope** for this TypeScript typing initiative.
+
 ## Engineering alignment *(workspace)*
 
-When implementation touches **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, or the **demo** applications that exercise them, specifications and acceptance criteria MUST remain consistent with `.specify/memory/constitution.md`: ESLint zero warnings, TypeScript visibility/return-type/bracing rules (Principle III), **honest static contracts** without unsafe assertions or unnecessary `unknown` on known shapes (Principle XII), **Vitest** for unit tests, **Playwright** for E2E where applicable, public API documentation, **CHANGELOG.md** updates for user-visible library changes, and CI/path-mapping updates when **demos** or E2E depends on new `dist/` builds (Principle XI).
+When implementation touches **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, or **`demo/ui-spec-demo`**, specifications and acceptance criteria MUST remain consistent with `.specify/memory/constitution.md`: ESLint zero warnings, TypeScript visibility/return-type/bracing rules (Principle III), **honest static contracts** without unsafe assertions or unnecessary `unknown` on known shapes (Principle XII), **Vitest** for unit tests, **Playwright** for E2E where applicable, public API documentation, **CHANGELOG.md** updates for user-visible library changes, and CI/path-mapping updates when **demos** or E2E depends on new `dist/` builds (Principle XI).
 
 ## Problem statement
 
@@ -27,14 +33,14 @@ This work does **not** question every use of `unknown`: at true system boundarie
 
 ### In scope *(only)*
 
-- **`demo`** (workspace demo applications under this name as used in the repository—e.g. apps that live under `demo/` and consume the ui-spec stack).
+- **`demo/ui-spec-demo/`** (Angular workspace project **`ui-spec-demo`**—the only in-scope path under the top-level `demo/` folder).
 - **`ngx-smz-ui-spec`** (`projects/ngx-smz-ui-spec`).
 - **`ngx-smz-ui-spec-host`** (`projects/ngx-smz-ui-spec-host`).
 - **`ngx-smz-ui-spec-render`** (`projects/ngx-smz-ui-spec-render`).
 
 ### Out of scope
 
-- **All other** projects, libraries, apps, shared packages, and unrelated repository areas (including but not limited to **@ngx-smz/core**, **@ngx-smz/layout**, and other demos not under the scoped **demo** path for this feature).
+- **All other** projects, libraries, apps, shared packages, and unrelated repository areas (including but not limited to **@ngx-smz/core**, **@ngx-smz/layout**, **`projects/demos`**, **`demo/ui-spec-demo-api/`**, and any app or tree not listed under In scope).
 - **Weakening** compiler or lint settings to “make builds green.”
 - **Blind replacement** of `unknown` with `any`.
 - **Unrelated** refactors (style-only churn, opportunistic API redesign).
@@ -176,7 +182,7 @@ As a release owner, I want assurance that analysis and code changes stayed withi
 
 ### Functional Requirements
 
-- **FR-001**: Work MUST be limited to **demo**, **ngx-smz-ui-spec**, **ngx-smz-ui-spec-host**, and **ngx-smz-ui-spec-render** sources and their in-repo tests as needed for those packages—no broad repository sweep.
+- **FR-001**: Work MUST be limited to **`demo/ui-spec-demo/`**, **ngx-smz-ui-spec**, **ngx-smz-ui-spec-host**, and **ngx-smz-ui-spec-render** sources and their in-repo tests as needed for those packages—no broad repository sweep.
 - **FR-002**: The team MUST **inventory** unsafe assertions and inappropriate `unknown` in those paths and classify each occurrence by root cause (using the taxonomy in this spec).
 - **FR-003**: Implementations MUST **reduce or eliminate** unsafe assertions in scope using safer alternatives (stronger types, generics, guards, unions, adapters, `satisfies` on literals, etc.) per the migration strategy.
 - **FR-004**: Values typed as `unknown` despite a known or inferable structure MUST be migrated to appropriate contracts unless they sit at a true validation boundary (FR-005).
@@ -208,7 +214,7 @@ As a release owner, I want assurance that analysis and code changes stayed withi
 
 ## Assumptions
 
-- **“demo”** means the repository’s demo application tree(s) agreed in planning (e.g. under `demo/`) that depend on the ui-spec stack; if multiple demo apps exist, only those under the scoped path are included unless the plan narrows further.
+- **“demo”** in this feature means **`demo/ui-spec-demo/`** only (Angular **`ui-spec-demo`**); it does **not** include **`demo/ui-spec-demo-api/`** or other folders under `demo/`.
 - **Baseline metrics** for assertion counts can be captured from the first commit of the feature branch or a tagged pre-work snapshot.
 - **Existing tests** may be sparse; success still requires build success and the stated static outcomes—adding minimal Vitest coverage for new guards is encouraged but scoped by the implementation plan.
 
