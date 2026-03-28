@@ -6,31 +6,40 @@
 
 ## Purpose
 
-Define the **breaking** mapping from **old** public method names to **new** names for **`JsonRenderElementBuilder`** and the document builder’s tree emission hook. **Emitted JSON document shape** (canonical protocol) is **unchanged**.
+Define the **breaking** mapping from **old** public names to **current** names for **`JsonRenderElementBuilder`**, the factory, and the document builder’s tree emission hook. **Emitted JSON document shape** (canonical protocol) is **unchanged**.
 
-## Element builder — method renames
+## Element builder — method names (current API)
 
-| Old (remove) | New (use) | Notes |
-|--------------|-----------|--------|
-| `setProps(props)` | `props(props)` | Same parameter type. |
-| `appendChild(child)` | `child(child)` | Same parameter type. |
-| `setVisible(visible)` | `visible(visible)` | Same parameter type. |
-| `setRepeat(repeat)` | `repeat(repeat)` | Same parameter type. |
-| `setWatch(watch)` | `watch(watch)` | Same parameter type. |
-| `setOn(on)` | `on(on)` | Same parameter type. |
+Fluent methods follow **Microsoft-style `With*` naming** for configurators.
+
+| Previous (remove) | Current (use) | Notes |
+|-------------------|---------------|--------|
+| `setProps(props)` | `withProps(elementProps)` | Same semantics. |
+| `appendChild(child)` | `withChild(childBuilder)` | Same semantics. |
+| `setVisible(visible)` | `withVisible(visible)` | Same semantics. |
+| `setRepeat(repeat)` | `withRepeat(repeat)` | Same semantics. |
+| `setWatch(watch)` | `withWatch(watch)` | Same semantics. |
+| `setOn(on)` | `withOn(eventHandlers)` | Same semantics. |
+| `props` / `child` / … (short names) | `withProps` / `withChild` / … | Prefer **`with*`** per naming guideline. |
 | `materializeSubtreeInto(elements)` | `writeInto(elements)` | Same signature semantics: mutates `elements` map. |
-| `materializeFlat(childIds)` | *(not public)* | Becomes **private** implementation detail; external callers must not rely on it. |
+| `materializeFlat(childIds)` | *(not public)* | **Private** implementation detail. |
 
-### Unchanged
+### Factory
 
+| Previous (remove) | Current (use) |
+|-------------------|----------------|
+| `createJsonRenderElement(id, type)` | `createElement(id, type)` |
+
+### Unchanged (class / members)
+
+- **`JsonRenderElementBuilder`** class name.
 - **`elementId`** (property), constructor-injected **type** (via factory), **`Build()`** signature and meaning.
-- **`createJsonRenderElement`**, **`JsonRenderElementBuilder`** class name — **unchanged** in this contract unless a follow-up task explicitly changes exports.
 
 ## Document builder — call-site update
 
 | Location | Change |
 |----------|--------|
-| `UiSpecificationDocumentBuilder.Build()` | Replace `rootBuilder.materializeSubtreeInto(elements)` with `rootBuilder.writeInto(elements)` (final name must match implementation). |
+| `UiSpecificationDocumentBuilder.Build()` | Root builder calls **`writeInto(elements)`** (not `materializeSubtreeInto`). |
 
 ### Unchanged in this contract
 

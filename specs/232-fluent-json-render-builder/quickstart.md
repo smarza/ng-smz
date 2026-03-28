@@ -24,8 +24,8 @@
    - Update **`demo/ui-spec-demo/.../build-login-reference-specification.ts`** — mechanical replace of method chains.
 
 5. **Package surface**  
-   - **`public-api.ts`**: only if exports or re-exports change (factory/class renames are **out of scope** unless added later).  
-   - **`README.md`**: mention new method names in the builder paragraph.
+   - **`public-api.ts`**: export **`createElement`** (factory) and **`JsonRenderElementBuilder`**.  
+   - **`README.md`**: document **`with*`** fluent methods and **`createElement`**.
 
 6. **Changelog**  
    - Root **`CHANGELOG.md`**: **@ngx-smz/ui-spec** entry with **breaking** rename table (old → new).
@@ -48,6 +48,6 @@ pnpm exec nx run ui-spec-demo:build   # or serve + smoke the ui-spec-ui-render d
 
 ## Out of scope (unless tasks add)
 
-- Renaming **`JsonRenderElementBuilder`** / **`createJsonRenderElement`**.  
+- Renaming **`JsonRenderElementBuilder`** (class name).  
 - Renaming **`UiSpecificationDocumentBuilder`** `setVersion` / `setRoot` / `setState`.  
 - Changing **`Build()`** casing.

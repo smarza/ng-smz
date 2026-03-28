@@ -46,7 +46,7 @@ export class UiSpecificationDocumentBuilder {
 
       const elements: Record<string, JsonRenderElementNode> = {};
 
-      rootBuilder.materializeSubtreeInto(elements);
+      rootBuilder.writeInto(elements);
 
       const state = this.stateSignal();
 

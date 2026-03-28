@@ -14,7 +14,7 @@
 
 | Symbol | Role |
 |--------|------|
-| `createJsonRenderElement(id, type)` | Factory |
+| `createElement(id, type)` | Factory |
 | `setProps` | Assign element props |
 | `appendChild` | Append child builder |
 | `setVisible` | Optional visibility binding |
@@ -29,25 +29,25 @@
 
 ## 3. Naming decisions
 
-### 3.1 Drop redundant `set` on fluent steps
+### 3.1 Fluent steps — `With*` naming (Microsoft guideline)
 
-**Decision**: Replace `setProps` / `setVisible` / `setRepeat` / `setWatch` / `setOn` with **noun or short verb methods** that read as “configure this slice” without repeating `set`:
+**Decision**: Use **`withProps`**, **`withChild`**, **`withVisible`**, **`withRepeat`**, **`withWatch`**, **`withOn`** for configurators, matching common **.NET** fluent / options patterns (`With*` reads as “apply this aspect” and avoids bare nouns as method names).
 
-| Current | Proposed | Rationale |
-|---------|----------|-----------|
-| `setProps` | `props` | Matches JSON `props`; reads as `node.props({ ... })`. |
-| `appendChild` | `child` | Single child append; shorter chain than DOM-style `appendChild`. |
-| `setVisible` | `visible` | Aligns with optional `visible` field name in protocol. |
-| `setRepeat` | `repeat` | Aligns with `repeat` field. |
-| `setWatch` | `watch` | Aligns with `watch` field. |
-| `setOn` | `on` | Aligns with `on` field; short and matches interchange. |
+| Previous | Current |
+|----------|---------|
+| `setProps` / bare `props` | `withProps` |
+| `appendChild` / bare `child` | `withChild` |
+| `setVisible` / bare `visible` | `withVisible` |
+| `setRepeat` / bare `repeat` | `withRepeat` |
+| `setWatch` / bare `watch` | `withWatch` |
+| `setOn` / bare `on` | `withOn` |
 
-**Rationale**: The interchange already uses `props`, `visible`, `repeat`, `watch`, `on` as **keys**—method names that mirror those keys improve **scannability** and satisfy **FR-001** (no extra stack prefix).
+**Rationale**: Aligns with **Microsoft** naming guidance for fluent builders; JSON wire keys remain `props`, `visible`, etc.—only **TypeScript** method identifiers use **`with*`**.
 
 **Alternatives considered**:
 
-- Keep `set*` everywhere — rejected: spec asks for less verbosity and cleaner chains.
-- `withProps` / `withChild` — acceptable but slightly longer; chosen names prioritize **short** call sites over immutable-builder idioms (`With*` is common in immutable .NET builders; this builder is **mutable** via signals).
+- Bare `props` / `child` — rejected: too easy to confuse with data or DOM; **`with*`** is clearer at call sites.
+- Keep `set*` — rejected: spec asked for less `set` noise.
 
 ### 3.2 Subtree emission (`materialize*`)
 
@@ -68,11 +68,11 @@
 
 **Alternatives considered**: Rename to `build()` — deferred to reduce scope.
 
-### 3.4 Factory and class names (`createJsonRenderElement`, `JsonRenderElementBuilder`)
+### 3.4 Factory and class names (`createElement`, `JsonRenderElementBuilder`)
 
-**Decision (scope control)**: **No rename** of **`JsonRenderElementBuilder`** or **`createJsonRenderElement`** in the first delivery unless **tasks** explicitly add it—the spec emphasizes **method** names and **FR-001** targets **methods**; class/factory names already carry product context and renames would touch many imports.
+**Decision**: Export factory as **`createElement(id, type)`** (no `JsonRender` token in the function name). **`JsonRenderElementBuilder`** class name unchanged. Call sites import from **`@ngx-smz/ui-spec`**, so the name does not collide with `document.createElement` in module scope.
 
-**Alternatives considered**: `createElement` — rejected (DOM collision); `uiSpecElement` — viable later with a **major** or clearly marked breaking export alias.
+**Alternatives considered**: **`createJsonRenderElement`** — rejected as redundant with package/import context; longer without added clarity.
 
 ## 4. `UiSpecificationDocumentBuilder` alignment
 

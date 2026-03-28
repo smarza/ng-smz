@@ -19,7 +19,7 @@ Output MUST be expressible as **`JsonRenderSpecificationDocument`**:
 - **`elements`**: Flat map of element id → node (registry). Each node has **`type`**, optional **`props`**, optional **`children`** as an ordered list of **child element ids** (strings referencing keys in `elements`).
 - **`state`**: Optional initial state object when the screen reads defaults via **`$state`** / bindings per the normative doc.
 
-Fluent **`UiSpecificationDocumentBuilder`** / **`JsonRenderElementBuilder`** in **`@ngx-smz/ui-spec`** materialize this same canonical shape.
+Fluent **`UiSpecificationDocumentBuilder`** / **`JsonRenderElementBuilder`** in **`@ngx-smz/ui-spec`** produce this same canonical shape.
 
 ## Element node shape (registry entry)
 
