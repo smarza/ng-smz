@@ -75,48 +75,50 @@ const validLoginSpecification: unknown = {
   root: 'login-page',
   elements: {
     'login-page': {
-      type: 'smz.page',
+      type: 'Page',
       props: { title: 'Login' },
       children: ['login-container'],
     },
     'login-container': {
-      type: 'smz.centered-container',
+      type: 'CenteredContainer',
       children: ['login-card'],
     },
     'login-card': {
-      type: 'smz.card',
+      type: 'Card',
       children: ['login-heading', 'login-form'],
     },
     'login-heading': {
-      type: 'smz.heading',
+      type: 'Heading',
       props: {
         title: 'Welcome back',
         subtitle: 'Sign in',
       },
     },
     'login-form': {
-      type: 'smz.form',
+      type: 'Form',
       props: { formId: 'login-form' },
       children: ['email', 'password', 'rememberMe', 'submit', 'forgot-password'],
     },
     email: {
-      type: 'smz.field.email',
+      type: 'Input',
       props: {
+        type: 'email',
         name: 'email',
         label: 'Email',
         validators: { required: true, email: true },
       },
     },
     password: {
-      type: 'smz.field.password',
+      type: 'Input',
       props: {
+        type: 'password',
         name: 'password',
         label: 'Password',
         validators: { required: true },
       },
     },
     rememberMe: {
-      type: 'smz.field.checkbox',
+      type: 'Checkbox',
       props: {
         name: 'rememberMe',
         label: 'Remember me',
@@ -124,7 +126,7 @@ const validLoginSpecification: unknown = {
       },
     },
     submit: {
-      type: 'smz.button',
+      type: 'Button',
       props: {
         label: 'Sign in',
         variant: 'primary',
@@ -132,7 +134,7 @@ const validLoginSpecification: unknown = {
       },
     },
     'forgot-password': {
-      type: 'smz.link',
+      type: 'Link',
       props: {
         label: 'Forgot password?',
         action: { type: 'navigate', to: '/forgot-password' },

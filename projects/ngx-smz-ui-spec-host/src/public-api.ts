@@ -23,13 +23,20 @@ export { normalizeUiRenderSpecificationInput } from './lib/specification-input/u
 /** Resolves validation vs render-ready outcome for host display (**FR-010**). */
 export { resolveUiRenderSpecificationHostOutcome } from './lib/specification-input/resolve-ui-render-specification-host-outcome';
 
-/** Collects issues for protocol kinds not supported by the current catalog mapping. */
+/**
+ * Collects issues for element `type` strings that are not supported for UI render in this release.
+ * Only **json-render protocol** kinds (see `@ngx-smz/ui-spec`) are considered; legacy `smz.*`
+ * wire types are not accepted.
+ */
 export { collectUnsupportedCatalogKindIssues } from './lib/catalog/collect-unsupported-kind-issues';
 
 /** Normalizes a validated canonical protocol document to the nested render tree used by the renderer. */
 export { normalizeValidatedUiSpecificationToJsonRenderTree } from './lib/catalog/normalize-validated-ui-specification-to-json-render-tree';
 
-/** Returns whether a protocol `type` string is mapped for rendering in this release. */
+/**
+ * Returns whether an element `type` string is a supported **json-render protocol** kind for this release.
+ * Legacy `smz.*` types are not supported—migrate documents to protocol `type` values.
+ */
 export { isSupportedUiRenderKind } from './lib/catalog/supported-ui-render-kinds';
 
 export type {

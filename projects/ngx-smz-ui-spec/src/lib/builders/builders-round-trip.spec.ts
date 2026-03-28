@@ -1,19 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
+import type { JsonRenderSpecificationDocument } from '../types/json-render-document.types';
 import { validateUiSpecification } from '../validation/validate-ui-specification';
 import { createElement } from './json-render-element-builder';
 import { createUiSpecificationDocumentBuilder } from './ui-specification-document-builder';
 
 describe('builders round-trip (US2)', () => {
   it('matches equivalent JSON and Build() output for validation', () => {
-    const fromJson: unknown = {
+    const fromJson = {
       version: '2.0.0',
       root: 'page',
       elements: {
         page: { type: 'Page', children: ['text'] },
         text: { type: 'Text', props: { body: 'Hello' } },
       },
-    };
+    } satisfies JsonRenderSpecificationDocument;
 
     const page = createElement('page', 'Page');
     const text = createElement('text', 'Text');

@@ -18,6 +18,36 @@ function isJsonRenderElementsDocument(input: unknown): boolean {
   return isPlainObject(input['elements']);
 }
 
+function isJsonRenderTreeSpec(value: unknown): value is JsonRenderTreeSpec {
+  if (!isPlainObject(value)) {
+    return false;
+  }
+
+  if (typeof value['version'] !== 'string') {
+    return false;
+  }
+
+  const root = value['root'];
+
+  if (!isPlainObject(root)) {
+    return false;
+  }
+
+  if (typeof root['id'] !== 'string' || typeof root['type'] !== 'string') {
+    return false;
+  }
+
+  return true;
+}
+
+/**
+ * Malformed flat documents (missing root entry or invalid root element) are passed through so downstream
+ * validation can surface issues; runtime shape may not match {@link JsonRenderTreeSpec}.
+ */
+function malformedFlatPassThrough(input: Record<string, unknown>): JsonRenderTreeSpec {
+  return input as unknown as JsonRenderTreeSpec;
+}
+
 function mapLegacySmzFlatElementTypeToProtocolKind(
   rawType: string,
   element: Record<string, unknown>,
@@ -76,8 +106,11 @@ function mapLegacySmzFlatElementTypeToProtocolKind(
 /**
  * Converts a validated flat document whose `elements` use legacy `smz.*` catalog types into a nested
  * {@link JsonRenderTreeSpec} tree with **protocol** `type` strings.
+ *
+ * Use this only for **explicit migration** of stored documents. The default {@link normalizeJsonRenderTreeInput}
+ * accepts **protocol** flat documents only; it does not auto-convert `smz.*` types.
  */
-function flatLegacySmzElementsToNestedTreeSpec(raw: Record<string, unknown>): JsonRenderTreeSpec {
+export function migrateLegacySmzFlatSpecification(raw: Record<string, unknown>): JsonRenderTreeSpec {
   const rootId = raw['root'] as string;
   const elements = raw['elements'] as Record<string, Record<string, unknown>>;
 
@@ -118,12 +151,15 @@ function flatLegacySmzElementsToNestedTreeSpec(raw: Record<string, unknown>): Js
 }
 
 /**
- * Normalizes a **canonical** flat json-render document (`root` id + `elements` map) to the nested internal
- * {@link JsonRenderTreeSpec} used by the renderer.
+ * Normalizes a **canonical** flat json-render document (`root` id + `elements` map with **protocol** `type`
+ * strings) to the nested internal {@link JsonRenderTreeSpec} used by the renderer.
+ *
+ * Legacy `smz.*` element types are **not** accepted; use {@link migrateLegacySmzFlatSpecification} for
+ * one-off migration of old documents.
  */
 export function normalizeJsonRenderTreeInput(input: unknown): JsonRenderTreeSpec {
   if (!isPlainObject(input)) {
-    return input as unknown as JsonRenderTreeSpec;
+    throw new Error('normalizeJsonRenderTreeInput: expected a plain object specification.');
   }
 
   if (isJsonRenderElementsDocument(input)) {
@@ -132,11 +168,14 @@ export function normalizeJsonRenderTreeInput(input: unknown): JsonRenderTreeSpec
     const rootEl = elements[rootId];
 
     if (!isPlainObject(rootEl) || typeof rootEl['type'] !== 'string') {
-      return input as unknown as JsonRenderTreeSpec;
+      return malformedFlatPassThrough(input);
     }
 
     if (rootEl['type'].startsWith('smz.')) {
-      return flatLegacySmzElementsToNestedTreeSpec(input);
+      throw new Error(
+        'Legacy smz.* flat element types are not accepted by normalizeJsonRenderTreeInput. ' +
+          'Convert the document to json-render protocol types, or call migrateLegacySmzFlatSpecification(...) for one-off migration.',
+      );
     }
 
     const nested = flatElementsMapToNestedProtocolNode(rootId, elements);
@@ -147,5 +186,9 @@ export function normalizeJsonRenderTreeInput(input: unknown): JsonRenderTreeSpec
     };
   }
 
-  return input as unknown as JsonRenderTreeSpec;
+  if (isJsonRenderTreeSpec(input)) {
+    return input;
+  }
+
+  throw new Error('normalizeJsonRenderTreeInput: unsupported specification shape.');
 }

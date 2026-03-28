@@ -104,6 +104,37 @@ const playgroundLoginFixture = {
 };
 
 describe('normalizeJsonRenderTreeInput', () => {
+  it('preserves explicit bindingStatePath on Input under Form (host binding metadata)', () => {
+    const spec = {
+      version: '1.0.0',
+      root: 'f',
+      elements: {
+        f: {
+          type: 'Form',
+          props: { formId: 'login-form' },
+          children: ['e'],
+        },
+        e: {
+          type: 'Input',
+          props: {
+            type: 'email',
+            name: 'email',
+            label: 'Email',
+            bindingStatePath: '/form/email',
+          },
+        },
+      },
+    };
+
+    const normalized = normalizeJsonRenderTreeInput(spec);
+
+    expect(normalized.root.type).toBe('Form');
+
+    const emailChild = normalized.root.children?.find((c) => c.id === 'e');
+
+    expect(emailChild?.props?.['bindingStatePath']).toBe('/form/email');
+  });
+
   it('converts json-render.dev elements documents to a spec that passes validation', () => {
     const normalized = normalizeJsonRenderTreeInput(playgroundLoginFixture);
 

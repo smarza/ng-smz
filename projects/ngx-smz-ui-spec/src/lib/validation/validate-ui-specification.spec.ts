@@ -65,4 +65,32 @@ describe('validateUiSpecification', () => {
 
     expect(issues.some((i) => i.message.includes('unknown child id'))).toBe(true);
   });
+
+  it('rejects element type that is not a json-render protocol kind', () => {
+    const issues = validateUiSpecification({
+      version: '1.0.0',
+      root: 'a',
+      elements: {
+        a: {
+          type: 'NotAProtocolKind',
+        },
+      },
+    });
+
+    expect(issues.some((i) => i.code === 'UNSUPPORTED_ELEMENT_KIND')).toBe(true);
+  });
+
+  it('rejects legacy smz.* wire types as element type', () => {
+    const issues = validateUiSpecification({
+      version: '1.0.0',
+      root: 'a',
+      elements: {
+        a: {
+          type: 'smz.page',
+        },
+      },
+    });
+
+    expect(issues.some((i) => i.code === 'UNSUPPORTED_ELEMENT_KIND')).toBe(true);
+  });
 });

@@ -1,3 +1,5 @@
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
 import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
 
 /**
@@ -5,9 +7,13 @@ import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
  * **`children`** holds **child element ids** (references into the same map), not nested node objects.
  */
 export interface JsonRenderElementNode {
-  readonly type: string;
+  readonly type: JsonRenderProtocolElementKind;
   readonly props?: Readonly<Record<string, unknown>>;
   readonly children?: readonly string[];
+  /**
+   * Optional visibility expression (json-render / host DSL). Kept as `unknown` until the protocol exposes a
+   * discriminated union; see `specs/234-scoped-type-safety/contracts/static-typing-scope.md` and spec edge cases.
+   */
   readonly visible?: unknown;
   readonly repeat?: JsonRenderRepeatConfig;
   readonly watch?: Readonly<Record<string, unknown>>;

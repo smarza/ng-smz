@@ -33,12 +33,14 @@
 
 Align with `.specify/memory/constitution.md` (ng-smz). Typical gates:
 
-- **Library-first**: If the change touches **@ngx-smz/core**, **@ngx-smz/layout**, or **@ngx-smz/ui-spec-render**, scope and validation include those packages and a consumer app (e.g. **demos**) when behavior or public API changes.
+- **Library-first**: If the change touches **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host**, scope and validation include those packages and a consumer app (e.g. **demos**) when behavior or public API changes.
+- **@ngx-smz/ui-spec isolation (Principle XIII)**: Work in `projects/ngx-smz-ui-spec/` MUST NOT add imports from or package-level dependencies on other workspace libraries; protocol types stay in **@ngx-smz/ui-spec**; render/host depend on ui-spec, not vice versa.
 - **ESLint**: Zero warnings/errors on affected TypeScript; no rule relaxations to hide issues.
 - **TypeScript style**: Explicit `public`/`private`/`protected`, explicit return types, braced `if`/`else`, minimal public API, comments only where non-obvious.
+- **Static typing (Principle XII)**: No unsafe `as any` / `as unknown` / double assertions to silence errors; do not type known spec/config/UI schema literals as `unknown`; use `unknown` only at real boundaries with safe narrowing; prefer real contracts (`satisfies`, guards, unions, generics). Runtime behavior preserved except documented correctness fixes.
 - **Docs**: Public API additions/changes have short, human-readable documentation.
 - **Tests**: New or changed behavior covered by **Vitest** (unit); user journeys by **Playwright** (E2E) when applicable. Note any legacy exemption in Complexity Tracking.
-- **CHANGELOG**: User-visible **@ngx-smz/core** / **@ngx-smz/layout** / **@ngx-smz/ui-spec-render** updates reflected in root `CHANGELOG.md` (concise, objective).
+- **CHANGELOG**: User-visible **@ngx-smz/core** / **@ngx-smz/layout** / **@ngx-smz/ui-spec** / **@ngx-smz/ui-spec-render** / **@ngx-smz/ui-spec-host** updates reflected in root `CHANGELOG.md` (concise, objective).
 - **CI / path mappings**: If **demos** (or merge-blocking E2E) gains a new dependency on a path-mapped `dist/` library, **`.github/workflows/e2e-demos.yml`** build steps and `paths:` filters MUST be updated (see constitution Principle XI).
 - **Commits**: Regular commits per successful stage or task group.
 

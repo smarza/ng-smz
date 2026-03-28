@@ -28,7 +28,10 @@ export type {
 export { validateNavigateTarget } from './lib/validation/navigate-target';
 export { validateSpec } from './lib/validation/validate-spec';
 
-export { normalizeJsonRenderTreeInput } from './lib/import/normalize-json-render-tree-input';
+export {
+  migrateLegacySmzFlatSpecification,
+  normalizeJsonRenderTreeInput,
+} from './lib/import/normalize-json-render-tree-input';
 
 export type { SmzRenderContext, SmzRenderContextFactoryOptions } from './lib/render-context/smz-render-context';
 export { createSmzRenderContext } from './lib/render-context/smz-render-context';

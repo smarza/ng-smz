@@ -10,12 +10,12 @@ import { normalizeUiRenderSpecificationInput } from './specification-input/ui-re
  * Stands in for a fluent `Build()` result until User Story 2 builders ship; must match JSON interchangeability.
  */
 function buildLoginSpecPlaygroundLikeBuilderOutput(): unknown {
-  return JSON.parse(JSON.stringify(loginSpecPlayground)) as unknown;
+  return JSON.parse(JSON.stringify(loginSpecPlayground));
 }
 
 describe('UiRenderSpecificationInput (US1 — JSON vs Build() interchange)', () => {
   it('treats parsed JSON and builder-shaped values identically for validation', () => {
-    const fromJson: unknown = JSON.parse(JSON.stringify(loginSpecPlayground)) as unknown;
+    const fromJson: unknown = JSON.parse(JSON.stringify(loginSpecPlayground));
     const fromBuild = buildLoginSpecPlaygroundLikeBuilderOutput();
 
     const issuesFromJson = validateUiSpecification(normalizeUiRenderSpecificationInput(fromJson));

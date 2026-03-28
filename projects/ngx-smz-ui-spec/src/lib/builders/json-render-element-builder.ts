@@ -1,5 +1,7 @@
 import { computed, Signal, signal } from '@angular/core';
 
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
 import type { JsonRenderElementNode } from '../types/json-render-element.types';
 import type { JsonRenderRepeatConfig } from '../types/json-render-repeat.types';
 
@@ -22,7 +24,7 @@ export class JsonRenderElementBuilder {
 
   constructor(
     public readonly elementId: string,
-    private readonly nodeType: string,
+    private readonly nodeType: JsonRenderProtocolElementKind,
   ) {}
 
   public withProps(elementProps: Record<string, unknown>): this {
@@ -37,6 +39,7 @@ export class JsonRenderElementBuilder {
     return this;
   }
 
+  /** See {@link JsonRenderElementNode.visible} — aligned with protocol/expression rules in static-typing-scope contract. */
   public withVisible(visible: unknown): this {
     this.visibleSignal.set(visible);
 
@@ -102,11 +105,11 @@ export class JsonRenderElementBuilder {
 
       this.writeInto(elements);
 
-      return elements[this.elementId] as JsonRenderElementNode;
+      return elements[this.elementId];
     });
   }
 }
 
-export function createElement(id: string, type: string): JsonRenderElementBuilder {
+export function createElement(id: string, type: JsonRenderProtocolElementKind): JsonRenderElementBuilder {
   return new JsonRenderElementBuilder(id, type);
 }

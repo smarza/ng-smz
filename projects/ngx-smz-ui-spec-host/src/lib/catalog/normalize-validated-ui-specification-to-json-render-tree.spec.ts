@@ -22,12 +22,12 @@ describe('normalizeValidatedUiSpecificationToJsonRenderTree (FR-025, FR-026)', (
     }
   });
 
-  it('normalizes legacy flat smz catalog elements to protocol element kinds in the nested tree', () => {
+  it('normalizes flat protocol Card to nested tree root type Card', () => {
     const nativeFlat: unknown = {
       version: '0.1.0',
       root: 'login-card',
       elements: {
-        'login-card': { type: 'smz.card', children: [] },
+        'login-card': { type: 'Card', children: [] },
       },
     };
 

@@ -1,3 +1,5 @@
+import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
 
 import {
@@ -70,6 +72,13 @@ function validateFlatSpecification(spec: Record<string, unknown>): UiSpecificati
       issues.push({
         code: 'MISSING_REQUIRED_PROP',
         message: `Element "${elementId}" must include a non-empty string type.`,
+        nodeId: elementId,
+      });
+    }
+    else if (!isJsonRenderProtocolElementKind(element['type'])) {
+      issues.push({
+        code: 'UNSUPPORTED_ELEMENT_KIND',
+        message: `Element "${elementId}" type "${element['type']}" is not a valid json-render protocol element kind.`,
         nodeId: elementId,
       });
     }
