@@ -1,14 +1,14 @@
-# Research: @ngx-smz/json-render MVP (001-json-render-mvp)
+# Research: @ngx-smz/ui-spec-render MVP (001-json-render-mvp)
 
 ## 1. New library placement and build order
 
-**Decision**: Scaffold **`projects/ngx-smz-json-render`** with **ng-packagr** (`@angular/build:ng-packagr`), npm name **`@ngx-smz/json-render`**, output to **`dist/ngx-smz-json-render`**. Add **`paths`** entry in root `tsconfig.json` for consumers. **Build order**: `ngx-smz-ui` (@ngx-smz/core) **development build first**, then **`ngx-smz-json-render`**, then **demos** (peer dependency on `@ngx-smz/core`).
+**Decision**: Scaffold **`projects/ngx-smz-ui-spec-render`** with **ng-packagr** (`@angular/build:ng-packagr`), npm name **`@ngx-smz/ui-spec-render`**, output to **`dist/ngx-smz-ui-spec-render`**. Add **`paths`** entry in root `tsconfig.json` for consumers. **Build order**: `ngx-smz-ui` (@ngx-smz/core) **development build first**, then **`ngx-smz-ui-spec-render`**, then **demos** (peer dependency on `@ngx-smz/core`).
 
 **Rationale**: Matches existing workspace pattern for `@ngx-smz/core` / `@ngx-smz/layout`; spec requires a **single deliverable package** and rendering **through** core (**FR-004**).
 
 **Alternatives considered**:
 
-- **Nest inside `projects/ngx-smz-ui`**: Rejected—spec calls for a **separate** `@ngx-smz/json-render` package (**FR-012**).
+- **Nest inside `projects/ngx-smz-ui`**: Rejected—spec calls for a **separate** `@ngx-smz/ui-spec-render` package (**FR-012**).
 - **npm-only workspace package without ng-packagr**: Rejected—Angular library expectations and partial compilation favor ng-packagr.
 
 ## 2. Mapping SMZ schema node types to @ngx-smz/core
@@ -54,7 +54,7 @@ Exact regex / allowlist in implementation; document in **contracts**.
 
 ## 6. Unit testing with Vitest
 
-**Decision**: Add **Vitest** test entry for **`projects/ngx-smz-json-render`** (config at repo root or project-local `vitest.config.ts` per tasks), **`happy-dom`** or **`jsdom`** for DOM-light tests if needed; **heavy** component tests may use **TestBed** with Vitest runner per Angular 21 docs. Prioritize **pure** validation and form-factory tests first.
+**Decision**: Add **Vitest** test entry for **`projects/ngx-smz-ui-spec-render`** (config at repo root or project-local `vitest.config.ts` per tasks), **`happy-dom`** or **`jsdom`** for DOM-light tests if needed; **heavy** component tests may use **TestBed** with Vitest runner per Angular 21 docs. Prioritize **pure** validation and form-factory tests first.
 
 **Rationale**: Constitution **Principle V**; workspace already references Vitest in some `tsconfig.spec.json` files.
 
@@ -68,6 +68,6 @@ Exact regex / allowlist in implementation; document in **contracts**.
 
 ## 8. CHANGELOG
 
-**Decision**: On first merge-ready release of the library, add **`CHANGELOG.md`** section **`@ngx-smz/json-render`** describing initial MVP scope and known limits (**FR-013**).
+**Decision**: On first merge-ready release of the library, add **`CHANGELOG.md`** section **`@ngx-smz/ui-spec-render`** describing initial MVP scope and known limits (**FR-013**).
 
 **Rationale**: Extends repository practice to the new package name.

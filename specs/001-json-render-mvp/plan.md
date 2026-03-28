@@ -1,4 +1,4 @@
-# Implementation Plan: @ngx-smz/json-render MVP (declarative login)
+# Implementation Plan: @ngx-smz/ui-spec-render MVP (declarative login)
 
 **Branch**: `001-json-render-mvp` | **Date**: 2026-03-24 | **Spec**: [spec.md](./spec.md)
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-Introduce a new **publishable Angular library** **`@ngx-smz/json-render`** that renders the **reference login screen** from an **SMZ declarative JSON spec** (tree of typed nodes), wires **Reactive Forms** with validators (**required**, **email**, **minLength**, **maxLength**), maps leaf/layout nodes to **@ngx-smz/core** building blocks and patterns (forms, layout, cards/headings via composition—**PrimeNG is not part of the public contract**), and emits **structured user outcomes** (`submit`, `navigate`) plus a **separate validation error stream** for invalid specs. **demos** (or a dedicated route within it) validates integration. **Vitest** covers spec validation, registry, and form-factory logic; **Playwright** covers the rendered login happy path and keyboard smoke per **SC-006** / **SC-007**.
+Introduce a new **publishable Angular library** **`@ngx-smz/ui-spec-render`** that renders the **reference login screen** from an **SMZ declarative JSON spec** (tree of typed nodes), wires **Reactive Forms** with validators (**required**, **email**, **minLength**, **maxLength**), maps leaf/layout nodes to **@ngx-smz/core** building blocks and patterns (forms, layout, cards/headings via composition—**PrimeNG is not part of the public contract**), and emits **structured user outcomes** (`submit`, `navigate`) plus a **separate validation error stream** for invalid specs. **demos** (or a dedicated route within it) validates integration. **Vitest** covers spec validation, registry, and form-factory logic; **Playwright** covers the rendered login happy path and keyboard smoke per **SC-006** / **SC-007**.
 
 ## Technical Context
 
@@ -24,12 +24,12 @@ Introduce a new **publishable Angular library** **`@ngx-smz/json-render`** that 
 
 *GATE: Passed before Phase 0 research. Re-checked after Phase 1 design.*
 
-- **Library-first**: New package **`@ngx-smz/json-render`** is a published library; **demos** (or agreed consumer) MUST build against `dist` and validate integration when behavior or public API changes. Changes to **@ngx-smz/core** are avoided unless a shared abstraction is required; any such change needs Vitest/E2E/CHANGELOG per scope.
-- **ESLint**: All new/edited TypeScript in `projects/ngx-smz-json-render`, `projects/demos` (integration), and shared config paths MUST pass with **zero warnings**. Run ESLint on touched `json-render` paths after foundational work and after major renderer milestones where practical; the feature **tasks** include an early checkpoint plus a final full-scope lint before release hygiene.
+- **Library-first**: New package **`@ngx-smz/ui-spec-render`** is a published library; **demos** (or agreed consumer) MUST build against `dist` and validate integration when behavior or public API changes. Changes to **@ngx-smz/core** are avoided unless a shared abstraction is required; any such change needs Vitest/E2E/CHANGELOG per scope.
+- **ESLint**: All new/edited TypeScript in `projects/ngx-smz-ui-spec-render`, `projects/demos` (integration), and shared config paths MUST pass with **zero warnings**. Run ESLint on touched `json-render` paths after foundational work and after major renderer milestones where practical; the feature **tasks** include an early checkpoint plus a final full-scope lint before release hygiene.
 - **TypeScript style**: Explicit modifiers, explicit return types, braced conditionals, minimal public API, JSDoc on **public** exports.
 - **Docs**: Public exports (component, main types, validation errors) documented per Principle IV.
 - **Tests**: **Vitest** for validators, spec parsing, registry, form factory; **Playwright** for login flow, keyboard checks (**SC-006**), spec swap (**SC-007**) when E2E is in scope for this feature.
-- **CHANGELOG**: Root **`CHANGELOG.md`** MUST include an entry for the **initial** `@ngx-smz/json-render` publication and any user-visible follow-ups (extend Principle VIII practice to this package name).
+- **CHANGELOG**: Root **`CHANGELOG.md`** MUST include an entry for the **initial** `@ngx-smz/ui-spec-render` publication and any user-visible follow-ups (extend Principle VIII practice to this package name).
 - **Commits**: Regular commits per buildable slice (scaffold → validation → renderer → demos → tests).
 
 **Post-design check**: Phase 1 adds `contracts/` and `data-model.md` only; no constitution violation. Third publishable library is justified by spec (**FR-012** single package for json-render). **Complexity Tracking** not required.
@@ -52,7 +52,7 @@ specs/001-json-render-mvp/
 ### Source Code (repository root)
 
 ```text
-projects/ngx-smz-json-render/          # NEW: @ngx-smz/json-render (ng-packagr)
+projects/ngx-smz-ui-spec-render/          # NEW: @ngx-smz/ui-spec-render (ng-packagr)
 ├── ng-package.json
 ├── src/
 │   ├── lib/
@@ -69,10 +69,10 @@ projects/ngx-smz-json-render/          # NEW: @ngx-smz/json-render (ng-packagr)
 
 projects/ngx-smz-ui/                   # @ngx-smz/core (dependency; avoid unnecessary edits)
 projects/demos/                        # Integration: route + sample spec JSON + host handler
-dist/ngx-smz-json-render/              # Build output (path alias target)
+dist/ngx-smz-ui-spec-render/              # Build output (path alias target)
 ```
 
-**Structure Decision**: Add **`projects/ngx-smz-json-render`** as a standard Angular library project registered in **`angular.json`**, with **`tsconfig`** path alias **`@ngx-smz/json-render` → `dist/ngx-smz-json-render`** (mirror **@ngx-smz/core** pattern). Consumer **demos** imports the built package from `dist` during local dev per **AGENTS.md** workflow (build json-render after core). Implementation composes **existing** SMZ form and layout patterns from **@ngx-smz/core** rather than duplicating PrimeNG usage in the new public API.
+**Structure Decision**: Add **`projects/ngx-smz-ui-spec-render`** as a standard Angular library project registered in **`angular.json`**, with **`tsconfig`** path alias **`@ngx-smz/ui-spec-render` → `dist/ngx-smz-ui-spec-render`** (mirror **@ngx-smz/core** pattern). Consumer **demos** imports the built package from `dist` during local dev per **AGENTS.md** workflow (build json-render after core). Implementation composes **existing** SMZ form and layout patterns from **@ngx-smz/core** rather than duplicating PrimeNG usage in the new public API.
 
 ## Complexity Tracking
 

@@ -1,4 +1,4 @@
-# Data model: @ngx-smz/json-render MVP
+# Data model: @ngx-smz/ui-spec-render MVP
 
 Derived from [spec.md](./spec.md) and [especificacao_json-render.md](../../especificacao_json-render.md) (reference JSON). This document is the canonical **shape** for planning and implementation; field names may be adjusted in code if **contracts** stay aligned.
 

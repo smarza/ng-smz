@@ -1,0 +1,72 @@
+{
+  "version": "0.1.0",
+  "root": "suppliers-card",
+  "elements": {
+    "suppliers-card": {
+      "type": "Card",
+      "children": ["suppliers-heading", "suppliers-stack"]
+    },
+    "suppliers-heading": {
+      "type": "Heading",
+      "props": {
+        "title": "Suppliers",
+        "subtitle": "Partners with status tags"
+      }
+    },
+    "suppliers-stack": {
+      "type": "Stack",
+      "children": ["supplier-row-1", "supplier-row-2", "supplier-row-3"]
+    },
+    "supplier-row-1": {
+      "type": "Row",
+      "props": { "gap": "md", "align": "center" },
+      "children": ["supplier-1-name", "supplier-1-tag-a", "supplier-1-tag-b"]
+    },
+    "supplier-1-name": {
+      "type": "Text",
+      "props": { "text": "Acme Logistics", "variant": "emphasis", "flexGrow": true }
+    },
+    "supplier-1-tag-a": {
+      "type": "Tag",
+      "props": { "label": "ISO certified", "tone": "success", "icon": "✓" }
+    },
+    "supplier-1-tag-b": {
+      "type": "Tag",
+      "props": { "label": "Priority", "tone": "info", "icon": "★" }
+    },
+    "supplier-row-2": {
+      "type": "Row",
+      "props": { "gap": "md", "align": "center" },
+      "children": ["supplier-2-name", "supplier-2-tag-a", "supplier-2-tag-b"]
+    },
+    "supplier-2-name": {
+      "type": "Text",
+      "props": { "text": "Northwind Traders", "variant": "body", "flexGrow": true }
+    },
+    "supplier-2-tag-a": {
+      "type": "Tag",
+      "props": { "label": "Review", "tone": "warning", "icon": "!" }
+    },
+    "supplier-2-tag-b": {
+      "type": "Tag",
+      "props": { "label": "EU", "tone": "neutral", "icon": "◆" }
+    },
+    "supplier-row-3": {
+      "type": "Row",
+      "props": { "gap": "md", "align": "center" },
+      "children": ["supplier-3-name", "supplier-3-tag-a", "supplier-3-tag-b"]
+    },
+    "supplier-3-name": {
+      "type": "Text",
+      "props": { "text": "Contoso Foods", "variant": "body", "flexGrow": true }
+    },
+    "supplier-3-tag-a": {
+      "type": "Tag",
+      "props": { "label": "Blocked", "tone": "danger", "icon": "✕" }
+    },
+    "supplier-3-tag-b": {
+      "type": "Tag",
+      "props": { "label": "New", "tone": "success", "icon": "●" }
+    }
+  }
+}

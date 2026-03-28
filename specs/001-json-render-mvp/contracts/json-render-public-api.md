@@ -1,7 +1,9 @@
-# Contract: @ngx-smz/json-render public API (MVP)
+# Contract: @ngx-smz/ui-spec-render public API (MVP)
+
+> **Historical (2026-03-26)** — MVP-era contract. The standalone `SmzJsonRendererComponent` path and nested-only interchange assumptions here are **not** current product requirements. See `specs/231-single-generic-protocol/contracts/canonical-json-render-protocol.md` and `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` for the supported generic protocol and host + render integration.
 
 **Version**: MVP 0.1 (aligned with spec **FR-001**–**FR-015**)  
-**Consumers**: Angular applications that depend on **`@ngx-smz/json-render`** and **`@ngx-smz/core`** (peer).
+**Consumers**: Angular applications that depend on **`@ngx-smz/ui-spec-render`** and **`@ngx-smz/core`** (peer).
 
 ## 1. Primary component
 

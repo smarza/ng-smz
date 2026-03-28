@@ -69,23 +69,23 @@
         }
       }
     },
-    "ngx-smz-json-render": {
+    "ngx-smz-ui-spec-render": {
       "projectType": "library",
-      "root": "projects/ngx-smz-json-render",
-      "sourceRoot": "projects/ngx-smz-json-render/src",
+      "root": "projects/ngx-smz-ui-spec-render",
+      "sourceRoot": "projects/ngx-smz-ui-spec-render/src",
       "prefix": "lib",
       "architect": {
         "build": {
           "builder": "@angular/build:ng-packagr",
           "options": {
-            "project": "projects/ngx-smz-json-render/ng-package.json"
+            "project": "projects/ngx-smz-ui-spec-render/ng-package.json"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/ngx-smz-json-render/tsconfig.lib.prod.json"
+              "tsConfig": "projects/ngx-smz-ui-spec-render/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ngx-smz-json-render/tsconfig.lib.json"
+              "tsConfig": "projects/ngx-smz-ui-spec-render/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -93,10 +93,10 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/ngx-smz-json-render/tsconfig.spec.json",
+            "tsConfig": "projects/ngx-smz-ui-spec-render/tsconfig.spec.json",
             "runner": "vitest",
-            "buildTarget": "ngx-smz-json-render:build:development",
-            "runnerConfig": "projects/ngx-smz-json-render/vitest.config.ts"
+            "buildTarget": "ngx-smz-ui-spec-render:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-spec-render/vitest.config.ts"
           },
           "configurations": {
             "ci": {
@@ -110,6 +110,100 @@
                 "branches": 48,
                 "functions": 52,
                 "lines": 55
+              }
+            }
+          }
+        }
+      }
+    },
+    "ngx-smz-ui-spec": {
+      "projectType": "library",
+      "root": "projects/ngx-smz-ui-spec",
+      "sourceRoot": "projects/ngx-smz-ui-spec/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-smz-ui-spec/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-smz-ui-spec/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-smz-ui-spec/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-smz-ui-spec/tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "ngx-smz-ui-spec:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-spec/vitest.config.ts"
+          },
+          "configurations": {
+            "ci": {
+              "watch": false,
+              "coverage": true,
+              "coverageInclude": ["src/lib/**/*.ts"],
+              "coverageExclude": ["**/*.spec.ts"],
+              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageThresholds": {
+                "statements": 0,
+                "branches": 0,
+                "functions": 0,
+                "lines": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "ngx-smz-ui-spec-host": {
+      "projectType": "library",
+      "root": "projects/ngx-smz-ui-spec-host",
+      "sourceRoot": "projects/ngx-smz-ui-spec-host/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-smz-ui-spec-host/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-smz-ui-spec-host/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-smz-ui-spec-host/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/ngx-smz-ui-spec-host/tsconfig.spec.json",
+            "runner": "vitest",
+            "buildTarget": "ngx-smz-ui-spec-host:build:development",
+            "runnerConfig": "projects/ngx-smz-ui-spec-host/vitest.config.ts"
+          },
+          "configurations": {
+            "ci": {
+              "watch": false,
+              "coverage": true,
+              "coverageInclude": ["src/lib/**/*.ts"],
+              "coverageExclude": ["**/*.spec.ts"],
+              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageThresholds": {
+                "statements": 0,
+                "branches": 0,
+                "functions": 0,
+                "lines": 0
               }
             }
           }
@@ -440,6 +534,109 @@
             },
             "development": {
               "buildTarget": "demos:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "ui-spec-demo": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss",
+          "skipTests": true
+        },
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:interceptor": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:resolver": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+        }
+      },
+      "root": "demo/ui-spec-demo",
+      "sourceRoot": "demo/ui-spec-demo/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": ["color-functions", "global-builtin", "import"]
+              }
+            },
+            "browser": "demo/ui-spec-demo/src/main.ts",
+            "tsConfig": "demo/ui-spec-demo/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "demo/ui-spec-demo/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "demo/ui-spec-demo/src/assets",
+                "output": "/assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "dist/ngx-smz-ui/resources",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "demo/ui-spec-demo/src/styles.scss"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5MB",
+                  "maximumError": "10MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "ui-spec-demo:build:production"
+            },
+            "development": {
+              "buildTarget": "ui-spec-demo:build:development"
             }
           },
           "defaultConfiguration": "development"

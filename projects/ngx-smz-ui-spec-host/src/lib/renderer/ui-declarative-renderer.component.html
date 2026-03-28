@@ -1,0 +1,37 @@
+@if (renderModel().outcome.status === 'specification_valid' && renderModel().jsonRenderTreeSpec; as jsonRenderTreeSpec) {
+  @if (renderContext(); as context) {
+    <div class="ngx-smz-ui-declarative-renderer" data-testid="ui-declarative-renderer-valid">
+      <smz-json-node-host [node]="jsonRenderTreeSpec.root" [context]="context"></smz-json-node-host>
+    </div>
+  }
+}
+@else if (renderModel().outcome.status === 'specification_invalid') {
+  <div
+    class="ngx-smz-ui-declarative-renderer ngx-smz-ui-declarative-renderer--invalid"
+    data-testid="ui-declarative-renderer-invalid"
+    role="alert"
+  >
+    <p class="font-medium">Specification invalid</p>
+
+    <ul class="mt-2 list-disc pl-5 text-sm">
+      @for (issue of invalidSpecificationIssues(); track issue.message) {
+        <li>{{ issue.message }}</li>
+      }
+    </ul>
+  </div>
+}
+@else if (renderModel().outcome.status === 'render_unsupported') {
+  <div
+    class="ngx-smz-ui-declarative-renderer ngx-smz-ui-declarative-renderer--unsupported"
+    data-testid="ui-declarative-renderer-unsupported"
+    role="alert"
+  >
+    <p class="font-medium">Specification not supported by the renderer catalog</p>
+
+    <ul class="mt-2 list-disc pl-5 text-sm">
+      @for (issue of unsupportedCatalogIssues(); track issue.message) {
+        <li>{{ issue.message }}</li>
+      }
+    </ul>
+  </div>
+}

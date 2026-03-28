@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "root": "a",
+  "elements": {
+    "a": {
+      "type": "Page",
+      "children": "not-an-array"
+    }
+  }
+}

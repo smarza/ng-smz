@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "root": "submit-btn",
+  "elements": {
+    "submit-btn": {
+      "type": "Button",
+      "props": {
+        "label": "Send",
+        "action": {
+          "type": "submit",
+          "formId": "missing-form-id"
+        }
+      }
+    }
+  }
+}

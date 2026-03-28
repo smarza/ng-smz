@@ -44,4 +44,5 @@ export interface SmzFormsResponse<T>
     data: T;
     isValid: boolean;
     hasUnsavedChanges: boolean;
+    validationMessagesByField?: Record<string, string[]>;
 }

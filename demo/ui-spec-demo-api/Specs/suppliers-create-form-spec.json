@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "root": "create-supplier-card",
+  "elements": {
+    "create-supplier-card": {
+      "type": "Card",
+      "children": ["create-supplier-heading", "create-supplier-form"]
+    },
+    "create-supplier-heading": {
+      "type": "Heading",
+      "props": {
+        "title": "Create supplier",
+        "subtitle": "Pretend submission for the demo API"
+      }
+    },
+    "create-supplier-form": {
+      "type": "Form",
+      "props": {
+        "formId": "create-supplier-form"
+      },
+      "children": ["supplier-name", "contact-email", "portal-secret", "preferred-vendor", "submit-create"]
+    },
+    "supplier-name": {
+      "type": "Input",
+      "props": {
+        "name": "supplierName",
+        "label": "Supplier name",
+        "placeholder": "e.g. Acme Logistics",
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "contact-email": {
+      "type": "Input",
+      "props": {
+        "type": "email",
+        "name": "contactEmail",
+        "label": "Contact email",
+        "placeholder": "ops@supplier.example",
+        "validators": {
+          "required": true,
+          "email": true
+        }
+      }
+    },
+    "portal-secret": {
+      "type": "Input",
+      "props": {
+        "type": "password",
+        "name": "portalPassword",
+        "label": "Portal password",
+        "placeholder": "Temporary password",
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "preferred-vendor": {
+      "type": "Checkbox",
+      "props": {
+        "name": "preferredVendor",
+        "label": "Mark as preferred vendor",
+        "defaultValue": false
+      }
+    },
+    "submit-create": {
+      "type": "Button",
+      "props": {
+        "label": "Create supplier",
+        "variant": "primary",
+        "action": {
+          "type": "submit",
+          "formId": "create-supplier-form"
+        }
+      }
+    }
+  }
+}

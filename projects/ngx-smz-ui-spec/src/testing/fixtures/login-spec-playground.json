@@ -1,0 +1,89 @@
+{
+  "version": "0.1.0",
+  "root": "login-page",
+  "elements": {
+    "login-page": {
+      "type": "Page",
+      "props": {
+        "title": "Login"
+      },
+      "children": ["login-container"]
+    },
+    "login-container": {
+      "type": "CenteredContainer",
+      "children": ["login-card"]
+    },
+    "login-card": {
+      "type": "Card",
+      "children": ["login-heading", "login-form"]
+    },
+    "login-heading": {
+      "type": "Heading",
+      "props": {
+        "title": "Welcome back",
+        "subtitle": "Sign in to continue"
+      }
+    },
+    "login-form": {
+      "type": "Form",
+      "props": {
+        "formId": "login-form"
+      },
+      "children": ["email", "password", "rememberMe", "submit", "forgot-password"]
+    },
+    "email": {
+      "type": "Input",
+      "props": {
+        "type": "email",
+        "name": "email",
+        "label": "Email",
+        "placeholder": "you@example.com",
+        "validators": {
+          "required": true,
+          "email": true
+        }
+      }
+    },
+    "password": {
+      "type": "Input",
+      "props": {
+        "type": "password",
+        "name": "password",
+        "label": "Password",
+        "placeholder": "Enter your password",
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "rememberMe": {
+      "type": "Checkbox",
+      "props": {
+        "name": "rememberMe",
+        "label": "Remember me",
+        "defaultValue": true
+      }
+    },
+    "submit": {
+      "type": "Button",
+      "props": {
+        "label": "Sign in",
+        "variant": "primary",
+        "action": {
+          "type": "submit",
+          "formId": "login-form"
+        }
+      }
+    },
+    "forgot-password": {
+      "type": "Link",
+      "props": {
+        "label": "Forgot password?",
+        "action": {
+          "type": "navigate",
+          "to": "/forgot-password"
+        }
+      }
+    }
+  }
+}

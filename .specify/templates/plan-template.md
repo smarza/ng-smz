@@ -33,12 +33,12 @@
 
 Align with `.specify/memory/constitution.md` (ng-smz). Typical gates:
 
-- **Library-first**: If the change touches **@ngx-smz/core**, **@ngx-smz/layout**, or **@ngx-smz/json-render**, scope and validation include those packages and a consumer app (e.g. **demos**) when behavior or public API changes.
+- **Library-first**: If the change touches **@ngx-smz/core**, **@ngx-smz/layout**, or **@ngx-smz/ui-spec-render**, scope and validation include those packages and a consumer app (e.g. **demos**) when behavior or public API changes.
 - **ESLint**: Zero warnings/errors on affected TypeScript; no rule relaxations to hide issues.
 - **TypeScript style**: Explicit `public`/`private`/`protected`, explicit return types, braced `if`/`else`, minimal public API, comments only where non-obvious.
 - **Docs**: Public API additions/changes have short, human-readable documentation.
 - **Tests**: New or changed behavior covered by **Vitest** (unit); user journeys by **Playwright** (E2E) when applicable. Note any legacy exemption in Complexity Tracking.
-- **CHANGELOG**: User-visible **@ngx-smz/core** / **@ngx-smz/layout** / **@ngx-smz/json-render** updates reflected in root `CHANGELOG.md` (concise, objective).
+- **CHANGELOG**: User-visible **@ngx-smz/core** / **@ngx-smz/layout** / **@ngx-smz/ui-spec-render** updates reflected in root `CHANGELOG.md` (concise, objective).
 - **CI / path mappings**: If **demos** (or merge-blocking E2E) gains a new dependency on a path-mapped `dist/` library, **`.github/workflows/e2e-demos.yml`** build steps and `paths:` filters MUST be updated (see constitution Principle XI).
 - **Commits**: Regular commits per successful stage or task group.
 

@@ -1,0 +1,57 @@
+/**
+ * **Internal render-engine** types for `@ngx-smz/ui-spec-render` — nested tree after normalization.
+ *
+ * - **Authoring / interchange**: flat `elements` + string `root`, protocol `type` strings per
+ *   `json-render-documentation.md` — see **`JsonRenderSpecificationDocument`** in **`@ngx-smz/ui-spec`**.
+ * - **This file**: after **`normalizeJsonRenderTreeInput`**, the document has a **nested** `root` whose
+ *   **`children`** are nested **`JsonRenderTreeNode[]`**. Element **`type`** values remain **protocol**
+ *   catalog strings (e.g. `Form`, `Page`).
+ */
+
+import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
+export type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
+
+export type JsonRenderTreeNodeType = JsonRenderProtocolElementKind;
+
+/**
+ * One node in the nested tree consumed by the json-render node host. **`children`** are nested nodes,
+ * not element ids — contrast with **`JsonRenderElementNode.children`** in **`@ngx-smz/ui-spec`** (id references).
+ */
+export interface JsonRenderTreeNode {
+  id: string;
+  type: JsonRenderTreeNodeType;
+  props?: Record<string, unknown>;
+  children?: JsonRenderTreeNode[];
+}
+
+/**
+ * Normalized screen document: version + **nested** `root` for the render pipeline.
+ * For the flat interchange shape, use **`JsonRenderSpecificationDocument`** from **`@ngx-smz/ui-spec`**.
+ */
+export interface JsonRenderTreeSpec {
+  version: string;
+  root: JsonRenderTreeNode;
+}
+
+export interface SmzSubmitActionDefinition {
+  type: 'submit';
+  formId: string;
+}
+
+export interface SmzNavigateActionDefinition {
+  type: 'navigate';
+  to: string;
+}
+
+export type SmzActionDefinition = SmzSubmitActionDefinition | SmzNavigateActionDefinition;
+
+/**
+ * Declarative validators attached to field props in **`JsonRenderTreeNode.props`**.
+ */
+export interface SmzValidatorsConfig {
+  required?: boolean;
+  email?: boolean;
+  minLength?: number;
+  maxLength?: number;
+}

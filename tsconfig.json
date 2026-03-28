@@ -20,7 +20,9 @@
     "paths": {
       "@ngx-smz/core": ["./dist/ngx-smz-ui"],
       "@ngx-smz/layout": ["./dist/ngx-smz-ui-layout"],
-      "@ngx-smz/json-render": ["./dist/ngx-smz-json-render"],
+      "@ngx-smz/ui-spec-render": ["./dist/ngx-smz-ui-spec-render"],
+      "@ngx-smz/ui-spec": ["./dist/ngx-smz-ui-spec"],
+      "@ngx-smz/ui-spec-host": ["./dist/ngx-smz-ui-spec-host"],
       "@components/*": ["./projects/cronos/src/app/ui/components/*"],
       "@environments/*": ["./projects/cronos/src/environments/*"],
       "@features/*": ["./projects/cronos/src/app/ui/features/*"],
@@ -42,6 +44,9 @@
   "references": [
     {
       "path": "./projects/demos/tsconfig.app.json"
+    },
+    {
+      "path": "./demo/ui-spec-demo/tsconfig.app.json"
     },
     {
       "path": "./projects/pwa-demo/tsconfig.app.json"

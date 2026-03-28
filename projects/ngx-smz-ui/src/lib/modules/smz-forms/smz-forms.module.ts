@@ -46,7 +46,6 @@ import { LinkedDropdownComponent } from './components/linked-dropdown/linked-dro
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { SmzTemplatesPipeModule } from '../../common/pipes/templates.pipe';
 import { ValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
-import { ValidationMessagesPipe } from './components/validation-messages/validation-messages.pipe';
 import { TooltipModule } from 'primeng/tooltip';
 import { LinkedMultiSelectComponent } from './components/linked-multi-select/linked-multi-select.component';
 
@@ -188,7 +187,6 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     MultiSelectComponent,
     RadioButtonComponent,
     ValidationMessagesComponent,
-    ValidationMessagesPipe,
     FileDragDropDirective,
     FileNameShortenPipe,
     InputTagAreaComponent,

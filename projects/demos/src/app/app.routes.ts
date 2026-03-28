@@ -54,11 +54,6 @@ export const routes: Routes = [
           import('./pages/demos/multi-tables/multi-tables-demo.component').then((m) => m.MultiTablesDemoComponent),
       },
       {
-        path: 'json-render',
-        loadComponent: () =>
-          import('./pages/demos/json-render/json-render-demo.component').then((m) => m.JsonRenderDemoComponent),
-      },
-      {
         path: 'document',
         loadComponent: () =>
           import('./pages/demos/document/document-demo.component').then((m) => m.DocumentDemoComponent),

@@ -1,0 +1,142 @@
+@switch (node().type) {
+
+@case ('Page') {
+  <div [class]="pageClass" [attr.data-testid]="'smz-json-node-page-' + node().id">
+    @if (pageTitle(); as title) {
+      <h1 class="sr-only">{{ title }}</h1>
+    }
+
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('CenteredContainer') {
+  <div [class]="centeredClass" [attr.data-testid]="'smz-json-node-centered-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('Stack') {
+  <div [class]="stackClass" [attr.data-testid]="'smz-json-node-stack-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('Row') {
+  <div [class]="rowClassList()" [attr.data-testid]="'smz-json-node-row-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('Card') {
+  <div [class]="cardClassList()" [attr.data-testid]="'smz-json-node-card-' + node().id">
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  </div>
+}
+
+@case ('Heading') {
+  <header [class]="headingClass" [attr.data-testid]="'smz-json-heading-' + node().id">
+    <h2 class="text-xl font-semibold text-slate-900">{{ headingTitle() }}</h2>
+
+    @if (headingSubtitle(); as sub) {
+      <p class="mt-1 text-sm text-slate-600">{{ sub }}</p>
+    }
+  </header>
+
+  @for (child of node().children ?? []; track child.id) {
+    <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+  }
+}
+
+@case ('Text') {
+  <p [class]="textParagraphClass()" [attr.data-testid]="'smz-json-text-' + node().id">
+    {{ textBody() }}
+  </p>
+
+  @for (child of node().children ?? []; track child.id) {
+    <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+  }
+}
+
+@case ('Tag') {
+  <span
+    [class]="tagClassList()"
+    [attr.data-testid]="'smz-json-tag-' + node().id"
+    role="status"
+  >
+    @if (tagIcon(); as iconGlyph) {
+      <span class="select-none" aria-hidden="true">{{ iconGlyph }}</span>
+    }
+
+    <span class="min-w-0 break-words leading-snug">{{ tagLabel() }}</span>
+  </span>
+}
+
+@case ('Form') {
+  @if (smzFormConfig(); as formConfig) {
+    <div class="smz-json-form-host flex flex-col gap-4" [attr.data-testid]="'smz-json-form-' + formIdValue()">
+      <smz-form-group [config]="formConfig"></smz-form-group>
+
+      <div class="flex flex-col gap-3">
+        @for (child of node().children ?? []; track child.id) {
+          @if (child.type === 'Button' || child.type === 'Link') {
+            <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+          }
+        }
+      </div>
+    </div>
+  }
+}
+
+@case ('Button') {
+  <button
+    type="button"
+    [class]="buttonClassList()"
+    [attr.data-testid]="'smz-json-button-' + node().id"
+    (click)="onButtonClick()"
+  >
+    {{ buttonLabel() }}
+  </button>
+}
+
+@case ('Link') {
+  <button
+    type="button"
+    class="smz-json-link"
+    [attr.data-testid]="'smz-json-link-' + node().id"
+    (click)="onLinkClick()"
+  >
+    {{ linkLabel() }}
+  </button>
+}
+
+@default {
+  @if (isDeclarativeFieldNodeKind()) {
+  }
+  @else if (isUnimplementedRendererKind()) {
+    <div
+      class="rounded border border-red-200 bg-red-50 p-2 text-sm text-red-800"
+      role="alert"
+      [attr.data-testid]="'smz-json-node-unimplemented-' + node().id"
+    >
+      Unimplemented or unknown element kind "{{ node().type }}" for node "{{ node().id }}".
+    </div>
+  }
+  @else {
+    @for (child of node().children ?? []; track child.id) {
+      <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
+    }
+  }
+}
+
+}

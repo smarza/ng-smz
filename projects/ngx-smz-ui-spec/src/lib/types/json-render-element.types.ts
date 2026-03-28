@@ -1,0 +1,15 @@
+import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
+
+/**
+ * One entry in the canonical json-render **`elements`** map (`elements[elementId]`).
+ * **`children`** holds **child element ids** (references into the same map), not nested node objects.
+ */
+export interface JsonRenderElementNode {
+  readonly type: string;
+  readonly props?: Readonly<Record<string, unknown>>;
+  readonly children?: readonly string[];
+  readonly visible?: unknown;
+  readonly repeat?: JsonRenderRepeatConfig;
+  readonly watch?: Readonly<Record<string, unknown>>;
+  readonly on?: Readonly<Record<string, unknown>>;
+}

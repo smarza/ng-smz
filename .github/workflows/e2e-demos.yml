@@ -12,8 +12,12 @@ on:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-json-render/**'
+      - 'projects/ngx-smz-ui-spec/**'
+      - 'projects/ngx-smz-ui-spec-host/**'
+      - 'projects/ngx-smz-ui-spec-render/**'
       - 'e2e/**'
+      - 'demo/ui-spec-demo-api/**'
+      - 'demo/ui-spec-demo/**'
       - 'playwright.config.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -23,8 +27,12 @@ on:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-json-render/**'
+      - 'projects/ngx-smz-ui-spec/**'
+      - 'projects/ngx-smz-ui-spec-host/**'
+      - 'projects/ngx-smz-ui-spec-render/**'
       - 'e2e/**'
+      - 'demo/ui-spec-demo-api/**'
+      - 'demo/ui-spec-demo/**'
       - 'playwright.config.ts'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -57,7 +65,9 @@ jobs:
         run: |
           pnpm exec ng build ngx-smz-ui --configuration development
           pnpm exec ng build ngx-smz-ui-layout --configuration development
-          pnpm exec ng build ngx-smz-json-render --configuration development
+          pnpm exec ng build ngx-smz-ui-spec --configuration development
+          pnpm exec ng build ngx-smz-ui-spec-render --configuration development
+          pnpm exec ng build ngx-smz-ui-spec-host --configuration development
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium

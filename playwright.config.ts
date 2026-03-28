@@ -10,21 +10,40 @@ export default defineConfig({
   workers: isContinuousIntegration ? 1 : undefined,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
-    baseURL: 'http://localhost:4105',
     trace: isContinuousIntegration ? 'retain-on-failure' : 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'off',
   },
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'chromium-demos',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:4105',
+      },
+      testMatch: /forms\/.*\.spec\.ts$/,
+    },
+    {
+      name: 'chromium-ui-spec-demo',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:4106',
+      },
+      testMatch: /ui-spec-ui-render.*\.spec\.ts$/,
     },
   ],
-  webServer: {
-    command: 'pnpm run start:demos',
-    url: 'http://localhost:4105',
-    reuseExistingServer: !isContinuousIntegration,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: 'pnpm run start:demos',
+      url: 'http://localhost:4105',
+      reuseExistingServer: !isContinuousIntegration,
+      timeout: 120_000,
+    },
+    {
+      command: 'pnpm run start:ui-spec-demo',
+      url: 'http://localhost:4106',
+      reuseExistingServer: !isContinuousIntegration,
+      timeout: 120_000,
+    },
+  ],
 });

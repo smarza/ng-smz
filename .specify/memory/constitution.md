@@ -1,20 +1,16 @@
 <!--
   Sync Impact Report
-  Version change: 2.0.0 → 2.1.0 (MINOR: @ngx-smz/json-render in library scope; CI/path-mapping
-    governance; changelog and stability extended to that package)
+  Version change: 2.1.0 → 2.2.0 (MINOR: @ngx-smz/ui-spec-host in library scope alongside
+    @ngx-smz/ui-spec-render; replaces legacy @ngx-smz/json-render / @ngx-smz/ui-render naming)
   Modified principles:
-    - I. Library-First → expanded (includes @ngx-smz/json-render)
-    - VI. Public API Stability → expanded (includes @ngx-smz/json-render)
-    - VIII. Changelog → expanded (includes @ngx-smz/json-render)
-    - X. Quality Gates → expanded (CI/path mappings when demos consumes new libs)
-  Added sections/principles:
-    - XI. CI and Path-Mapped Workspace Libraries
+    - I. Library-First → includes @ngx-smz/ui-spec-host
+    - V. Automated Testing → regressions include @ngx-smz/ui-spec-host
+    - VI. Public API Stability → includes @ngx-smz/ui-spec-host
+    - VIII. Changelog → includes @ngx-smz/ui-spec-host
+    - X. Quality Gates → changelog scope includes @ngx-smz/ui-spec-host
+    - XI. CI/path mappings → examples include ngx-smz-ui-spec-host
   Removed sections: None
-  Templates:
-    plan-template.md ✅ (Constitution Check: library scope + CI/path-mapped gates)
-    spec-template.md ✅ (engineering alignment: json-render)
-    tasks-template.md ✅ (Vitest/Playwright scope mentions json-render)
-    .cursor/commands/*.md ✅ (no constitution version strings to update)
+  Templates: unchanged (no constitution version strings in templates)
   Follow-up TODOs: None
 -->
 
@@ -24,7 +20,7 @@
 
 ### I. Library-First
 
-The published libraries **@ngx-smz/core** (source: `projects/ngx-smz-ui`), **@ngx-smz/layout** (source: `projects/ngx-smz-ui-layout`), and **@ngx-smz/json-render** (source: `projects/ngx-smz-json-render`) are the primary quality scope of the workspace. Work MUST prioritize correctness, API clarity, and maintainability in those packages. Consumer applications (e.g. **demos**) MUST be used to validate integration and compatibility when a change affects library behavior or contracts, unless a feature spec explicitly narrows validation scope.
+The published libraries **@ngx-smz/core** (source: `projects/ngx-smz-ui`), **@ngx-smz/layout** (source: `projects/ngx-smz-ui-layout`), **@ngx-smz/ui-spec-render** (source: `projects/ngx-smz-ui-spec-render`), and **@ngx-smz/ui-spec-host** (source: `projects/ngx-smz-ui-spec-host`) are the primary quality scope of the workspace. Work MUST prioritize correctness, API clarity, and maintainability in those packages. Consumer applications (e.g. **demos**, **demo/ui-spec-demo**) MUST be used to validate integration and compatibility when a change affects library behavior or contracts, unless a feature spec explicitly narrows validation scope.
 
 ### II. ESLint Alignment and Zero Warnings
 
@@ -51,13 +47,13 @@ Every **public** method, property, or exported function that is part of the libr
 - **Unit tests** MUST use **Vitest** for new and maintained test code in this workspace, unless a legacy area is explicitly exempted in a plan with justification and migration path.
 - **End-to-end tests** MUST use **Playwright** for E2E coverage.
 
-Regressions in **@ngx-smz/core**, **@ngx-smz/layout**, and **@ngx-smz/json-render** MUST be prevented by appropriate unit tests (and E2E when validating user-facing flows), in addition to build and consumer validation where applicable.
+Regressions in **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host** MUST be prevented by appropriate unit tests (and E2E when validating user-facing flows), in addition to build and consumer validation where applicable.
 
 **Rationale**: Replacing reliance on “no test suite” with mandated tools gives repeatable guarantees and aligns with the zero-warning and clean-code principles.
 
 ### VI. Public API Stability
 
-Public exports and contracts of **@ngx-smz/core**, **@ngx-smz/layout**, and **@ngx-smz/json-render** MUST NOT break without a deliberate version and migration story. Function signatures, exported types, and public parameters MUST remain compatible with current consumer usage in scope (e.g. **demos**), except in major releases with documented breaking changes.
+Public exports and contracts of **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host** MUST NOT break without a deliberate version and migration story. Function signatures, exported types, and public parameters MUST remain compatible with current consumer usage in scope (e.g. **demos**), except in major releases with documented breaking changes.
 
 ### VII. Simplicity and Maintainability
 
@@ -65,7 +61,7 @@ Prefer minimal solutions that are easy to maintain; avoid unnecessary abstractio
 
 ### VIII. Changelog for Published Packages
 
-The repository root **CHANGELOG.md** MUST stay current with the latest additions, changes, and fixes affecting **@ngx-smz/core**, **@ngx-smz/layout**, and **@ngx-smz/json-render**. Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When packages ship in the same release line, the changelog MUST make it clear what applies to which package where it differs.
+The repository root **CHANGELOG.md** MUST stay current with the latest additions, changes, and fixes affecting **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host**. Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When packages ship in the same release line, the changelog MUST make it clear what applies to which package where it differs.
 
 ### IX. Regular Commits
 
@@ -78,15 +74,15 @@ Before work is considered complete:
 - ESLint on the affected scope MUST report **zero problems** (errors and warnings).
 - TypeScript build for affected projects MUST succeed.
 - Relevant **Vitest** and **Playwright** suites MUST pass when tests exist for the change.
-- Changes to **@ngx-smz/core**, **@ngx-smz/layout**, or **@ngx-smz/json-render** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
+- Changes to **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
 - Library changes MUST be validated via at least one consumer build/run (e.g. **demos**) when behavior or public API is touched, unless the spec documents a narrower validation.
 - If a change introduces or moves **demos** (or another consumer) dependencies on path-mapped `dist/` libraries, merge-blocking CI that builds or serves those apps MUST be updated per Principle XI.
 
 ### XI. CI and Path-Mapped Workspace Libraries
 
-Root **tsconfig.json** maps published package names (e.g. **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/json-render**) to **`dist/<build-output>`**. A fresh checkout and CI have **no** `dist/` until the corresponding **`ng build`** targets run; `ng serve` and Playwright **cannot** resolve those imports otherwise.
+Root **tsconfig.json** maps published package names (e.g. **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**) to **`dist/<build-output>`**. A fresh checkout and CI have **no** `dist/` until the corresponding **`ng build`** targets run; `ng serve` and Playwright **cannot** resolve those imports otherwise.
 
-- **Build order**: Libraries MUST be built respecting **peer and import order** (e.g. **ngx-smz-ui** before **ngx-smz-json-render**). Feature **quickstart** / **plan** notes MUST document order when non-obvious.
+- **Build order**: Libraries MUST be built respecting **peer and import order** (e.g. **ngx-smz-ui** before **ngx-smz-ui-spec-render** before **ngx-smz-ui-spec-host** when both are consumed). Feature **quickstart** / **plan** notes MUST document order when non-obvious.
 - **Merge-blocking pipelines**: Any workflow that runs **demos** (or another app using those path mappings)—including **E2E Demos (Playwright)**—MUST include a step that builds **every** path-mapped library **demos** imports, in order, before starting the dev server or E2E.
 - **When adding or changing path-mapped packages**: Authors MUST update **`.github/workflows/e2e-demos.yml`** (or successor) **build** commands and **`paths:`** filters so CI runs when that library changes and pre-builds stay complete.
 
@@ -108,4 +104,4 @@ Root **tsconfig.json** maps published package names (e.g. **@ngx-smz/core**, **@
 - Amendments require: documented change, semantic version bump of this document (MAJOR for incompatible principle removal/redefinition; MINOR for new material guidance; PATCH for wording only), and updated **Last Amended** date.
 - PR review and feature planning MUST verify compliance; added complexity MUST be justified.
 
-**Version**: 2.1.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-25
+**Version**: 2.2.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-26
