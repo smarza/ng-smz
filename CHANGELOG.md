@@ -7,6 +7,9 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
 [Unreleased]
 
+### Adicionado
+- **`@ngx-smz/ui-spec`**: fluxo fluente de documento com **`root`**, **`UiSpecificationElementScope.child`**, materialização síncrona **`build()`**, leitura reativa **`buildSignal()`**; **`Build()`** permanece como delegado para **`buildSignal()`** e está marcado como obsoleto (preferir **`build()`** / **`buildSignal()`**).
+
 ### Alterado (breaking)
 
 - **`@ngx-smz/ui-spec`**: peer **`@ngx-smz/ui-spec-render`** (canonical protocol kinds). `JsonRenderElementNode.type` and **`createElement(id, type)`** use **`JsonRenderProtocolElementKind`** (not arbitrary strings). **`validateUiSpecification`** emits **`UNSUPPORTED_ELEMENT_KIND`** for non-protocol `type` values (including legacy `smz.*`). Re-exports **`JsonRenderProtocolElementKind`** and **`JSON_RENDER_PROTOCOL_ELEMENT_KINDS`** from **`@ngx-smz/ui-spec-render`**.

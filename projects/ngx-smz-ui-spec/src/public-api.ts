@@ -36,7 +36,9 @@ export {
 export {
   /** Factory for a document-level builder. */
   createUiSpecificationDocumentBuilder,
-  /** Composes a versioned canonical specification document with optional `state`; `Build()` returns a reactive signal. */
+  /** Lexical scope for `root` / `child` document authoring callbacks. */
+  UiSpecificationElementScope,
+  /** Composes a versioned canonical specification document with optional `state`; prefer `build()` or `buildSignal()`, with deprecated `Build()` delegating to `buildSignal()`. */
   UiSpecificationDocumentBuilder,
 } from './lib/builders/ui-specification-document-builder';
 

@@ -1,4 +1,4 @@
----
+﻿---
 description: Project Development Guidelines
 globs: ["**/*"]
 alwaysApply: true
@@ -32,6 +32,8 @@ Auto-generated from all feature plans. Last updated: 2026-03-04
 - N/A (in-memory specs; external JSON remains runtime-validated) (233-ui-spec-strong-typing)
 - TypeScript ~5.9, Angular ^21.1.x + **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, **demo/ui-spec-demo**; static typing hardening per `.specify/memory/constitution.md` Principle XII (234-scoped-type-safety)
 - N/A (compile-time contracts and in-memory specs only) (234-scoped-type-safety)
+- TypeScript (workspace version), Angular (workspace version; `@angular/core` for `Signal`, `computed`, `signal` where reactive API remains). + `@angular/core` (signals), `tslib`; **no** other workspace libraries in **@ngx-smz/ui-spec** (Principle XIII). (235-fluent-document-builder)
+- N/A (in-memory builder graph only). (235-fluent-document-builder)
 
 - TypeScript (versão do workspace Angular 21) + Angular 21, ESLint, @typescript-eslint/* (regras do report) (221-fix-eslint-warnings)
 
@@ -51,6 +53,7 @@ npm test; npm run lint
 TypeScript (versão do workspace Angular 21): Follow standard conventions
 
 ## Recent Changes
+- 235-fluent-document-builder: Added TypeScript (workspace version), Angular (workspace version; `@angular/core` for `Signal`, `computed`, `signal` where reactive API remains). + `@angular/core` (signals), `tslib`; **no** other workspace libraries in **@ngx-smz/ui-spec** (Principle XIII).
 - 234-scoped-type-safety: Scoped static typing (ui-spec, ui-spec-render, ui-spec-host, demo/ui-spec-demo); remove unsafe assertions and inappropriate `unknown`; align with constitution Principle XII
 - 233-ui-spec-strong-typing: Added TypeScript (workspace ~5.9), Angular (^21.1.x) + **@ngx-smz/ui-spec** (`projects/ngx-smz-ui-spec`), **@ngx-smz/ui-spec-render** (`projects/ngx-smz-ui-spec-render`), **@ngx-smz/ui-spec-host** (`projects/ngx-smz-ui-spec-host`); Angular signals where builders already use them
 
