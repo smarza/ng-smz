@@ -65,8 +65,8 @@ jobs:
         run: |
           pnpm exec ng build ngx-smz-ui --configuration development
           pnpm exec ng build ngx-smz-ui-layout --configuration development
-          pnpm exec ng build ngx-smz-ui-spec --configuration development
           pnpm exec ng build ngx-smz-ui-spec-render --configuration development
+          pnpm exec ng build ngx-smz-ui-spec --configuration development
           pnpm exec ng build ngx-smz-ui-spec-host --configuration development
 
       - name: Install Playwright Chromium

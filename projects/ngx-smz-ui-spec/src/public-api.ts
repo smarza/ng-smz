@@ -1,5 +1,8 @@
 /*
  * Public API surface of @ngx-smz/ui-spec
+ *
+ * Element `type` strings are defined by **@ngx-smz/ui-spec-render** (json-render protocol).
+ * See `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md`.
  */
 
 /** Canonical json-render document: string `root`, flat `elements` map, optional `state`. */
@@ -7,6 +10,15 @@ export type { JsonRenderSpecificationDocument } from './lib/types/json-render-do
 
 /** One entry in the `elements` map; `children` are child element ids. */
 export type { JsonRenderElementNode } from './lib/types/json-render-element.types';
+
+/**
+ * Canonical protocol element kind names (e.g. `Page`, `Form`, `Input`).
+ * Source of truth: **@ngx-smz/ui-spec-render** — re-exported for consumers that install both packages.
+ */
+export type { JsonRenderProtocolElementKind } from '@ngx-smz/ui-spec-render';
+
+/** Readonly array of all protocol element kind string literals; single source of truth in **@ngx-smz/ui-spec-render**. */
+export { JSON_RENDER_PROTOCOL_ELEMENT_KINDS } from '@ngx-smz/ui-spec-render';
 
 /** Repeat/list configuration when present on an element. */
 export type { JsonRenderRepeatConfig } from './lib/types/json-render-repeat.types';

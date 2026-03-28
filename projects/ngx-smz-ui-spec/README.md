@@ -2,6 +2,10 @@
 
 Generic **json-render** contracts, validation, and fluent builders whose `Build()` output is interchangeable with conformant JSON (**FR-011**).
 
+## Peer dependency
+
+Element `type` strings are the **json-render protocol** kinds defined in **`@ngx-smz/ui-spec-render`** (`JsonRenderProtocolElementKind`, `JSON_RENDER_PROTOCOL_ELEMENT_KINDS`). Consumers MUST install a compatible **`@ngx-smz/ui-spec-render`** alongside this package. Authoring APIs (`createElement`, builders) only accept those protocol kinds; runtime validation rejects unknown or legacy `smz.*` element types.
+
 ## Interchangeability
 
 - **Static JSON** parsed to a plain object and **`Build()`** output MUST follow the same logical shape so hosts can feed either into **`@ngx-smz/ui-spec-host`** without adapters. See the normative protocol contract: [`specs/230-ui-spec-ui-render/contracts/ui-spec-protocol.md`](../../specs/230-ui-spec-ui-render/contracts/ui-spec-protocol.md).

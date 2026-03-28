@@ -26,9 +26,9 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 **Purpose**: Peer dependency and TypeScript resolution so **@ngx-smz/ui-spec** can import from **@ngx-smz/ui-spec-render** per [research.md](./research.md).
 
-- [ ] T001 Add `peerDependencies` and `devDependencies` entry for `@ngx-smz/ui-spec-render` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\package.json` (semver aligned with `ngx-smz-ui-spec-host`).
+- [x] T001 Add `peerDependencies` and `devDependencies` entry for `@ngx-smz/ui-spec-render` in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\package.json` (semver aligned with `ngx-smz-ui-spec-host`).
 
-- [ ] T002 [P] Ensure `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\tsconfig.lib.json` and `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\tsconfig.lib.prod.json` resolve `@ngx-smz/ui-spec-render` for library compilation (workspace paths or `rootDir`/`paths` as used by the project).
+- [x] T002 [P] Ensure `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\tsconfig.lib.json` and `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\tsconfig.lib.prod.json` resolve `@ngx-smz/ui-spec-render` for library compilation (workspace paths or `rootDir`/`paths` as used by the project).
 
 ---
 
@@ -38,9 +38,9 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 **⚠️ CRITICAL**: No user story implementation should proceed until **T004** succeeds.
 
-- [ ] T003 Verify `f:\Repositories\Lib\ng-smz\tsconfig.json` path mappings include `@ngx-smz/ui-spec-render` → `./dist/ngx-smz-ui-spec-render` and `@ngx-smz/ui-spec` → `./dist/ngx-smz-ui-spec`.
+- [x] T003 Verify `f:\Repositories\Lib\ng-smz\tsconfig.json` path mappings include `@ngx-smz/ui-spec-render` → `./dist/ngx-smz-ui-spec-render` and `@ngx-smz/ui-spec` → `./dist/ngx-smz-ui-spec`.
 
-- [ ] T004 Run `npx ng build ngx-smz-ui-spec-render --configuration development` from `f:\Repositories\Lib\ng-smz` and fix any blocker so `dist/ngx-smz-ui-spec-render` is available for downstream builds (see [quickstart.md](./quickstart.md)).
+- [x] T004 Run `npx ng build ngx-smz-ui-spec-render --configuration development` from `f:\Repositories\Lib\ng-smz` and fix any blocker so `dist/ngx-smz-ui-spec-render` is available for downstream builds (see [quickstart.md](./quickstart.md)).
 
 **Checkpoint**: Foundation ready — user story work can begin.
 
@@ -54,21 +54,21 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 ### Implementation for User Story 1
 
-- [ ] T005 [US1] Change `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\types\json-render-element.types.ts` so `type` is `JsonRenderProtocolElementKind` imported from `@ngx-smz/ui-spec-render` (per [data-model.md](./data-model.md)).
+- [x] T005 [US1] Change `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\types\json-render-element.types.ts` so `type` is `JsonRenderProtocolElementKind` imported from `@ngx-smz/ui-spec-render` (per [data-model.md](./data-model.md)).
 
-- [ ] T006 [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\json-render-element-builder.ts`: constructor parameter and `createElement(id, type)` use `JsonRenderProtocolElementKind`; remove unsafe `as JsonRenderElementNode` casts if no longer needed.
+- [x] T006 [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\json-render-element-builder.ts`: constructor parameter and `createElement(id, type)` use `JsonRenderProtocolElementKind`; remove unsafe `as JsonRenderElementNode` casts if no longer needed.
 
-- [ ] T007 [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-json-render-protocol.ts` and/or `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-ui-specification.ts` to treat non-protocol `element['type']` strings as validation failures using `isJsonRenderProtocolElementKind` from `@ngx-smz/ui-spec-render` (**FR-005** alignment for flat spec validation).
+- [x] T007 [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-json-render-protocol.ts` and/or `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-ui-specification.ts` to treat non-protocol `element['type']` strings as validation failures using `isJsonRenderProtocolElementKind` from `@ngx-smz/ui-spec-render` (**FR-005** alignment for flat spec validation).
 
-- [ ] T008 [US1] Re-export `JsonRenderProtocolElementKind` (and optionally `JSON_RENDER_PROTOCOL_ELEMENT_KINDS`) from `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` with JSDoc pointing to `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` per [contracts/ui-spec-protocol-kinds-contract.md](./contracts/ui-spec-protocol-kinds-contract.md).
+- [x] T008 [US1] Re-export `JsonRenderProtocolElementKind` (and optionally `JSON_RENDER_PROTOCOL_ELEMENT_KINDS`) from `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\public-api.ts` with JSDoc pointing to `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` per [contracts/ui-spec-protocol-kinds-contract.md](./contracts/ui-spec-protocol-kinds-contract.md).
 
-- [ ] T009 [P] [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` for the new typings.
+- [x] T009 [P] [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\builders\builders-round-trip.spec.ts` for the new typings.
 
-- [ ] T010 [P] [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-ui-specification.spec.ts` if validation messages or cases change for unknown element kinds.
+- [x] T010 [P] [US1] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\src\lib\validation\validate-ui-specification.spec.ts` if validation messages or cases change for unknown element kinds.
 
-- [ ] T011 [US1] Run `npx ng build ngx-smz-ui-spec --configuration development` from `f:\Repositories\Lib\ng-smz` and fix compile errors.
+- [x] T011 [US1] Run `npx ng build ngx-smz-ui-spec --configuration development` from `f:\Repositories\Lib\ng-smz` and fix compile errors.
 
-- [ ] T012 [P] [US1] Run `npx ng test ngx-smz-ui-spec` (Vitest) from `f:\Repositories\Lib\ng-smz` and fix failures.
+- [x] T012 [P] [US1] Run `npx ng test ngx-smz-ui-spec` (Vitest) from `f:\Repositories\Lib\ng-smz` and fix failures.
 
 **Checkpoint**: User Story 1 complete — **@ngx-smz/ui-spec** is protocol-typed and validates element kinds at runtime.
 
@@ -82,9 +82,9 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Audit `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` for duplicate protocol kind literals or string unions; refactor any stragglers to use `JsonRenderProtocolElementKind` / `JSON_RENDER_PROTOCOL_ELEMENT_KINDS` imports.
+- [x] T013 [US2] Audit `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\` for duplicate protocol kind literals or string unions; refactor any stragglers to use `JsonRenderProtocolElementKind` / `JSON_RENDER_PROTOCOL_ELEMENT_KINDS` imports.
 
-- [ ] T014 [US2] Add or adjust short package-level documentation in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\README.md` (or `public-api.ts` header JSDoc) stating that element kinds are defined in **@ngx-smz/ui-spec-render** and peer dependency is required.
+- [x] T014 [US2] Add or adjust short package-level documentation in `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec\README.md` (or `public-api.ts` header JSDoc) stating that element kinds are defined in **@ngx-smz/ui-spec-render** and peer dependency is required.
 
 **Checkpoint**: User Story 2 complete — drift risk documented and audited.
 
@@ -98,9 +98,9 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 ### Implementation for User Story 3
 
-- [ ] T015 [US3] Update `f:\Repositories\Lib\ng-smz\demo\ui-spec-demo\src\app\pages\demos\ui-spec-ui-render\build-login-reference-specification.ts` (and any other `createElement` imports under `f:\Repositories\Lib\ng-smz\demo\ui-spec-demo\` found via grep) to satisfy `JsonRenderProtocolElementKind`.
+- [x] T015 [US3] Update `f:\Repositories\Lib\ng-smz\demo\ui-spec-demo\src\app\pages\demos\ui-spec-ui-render\build-login-reference-specification.ts` (and any other `createElement` imports under `f:\Repositories\Lib\ng-smz\demo\ui-spec-demo\` found via grep) to satisfy `JsonRenderProtocolElementKind`.
 
-- [ ] T016 [US3] Run `npx ng build ui-spec-demo --configuration development` from `f:\Repositories\Lib\ng-smz` after building `ngx-smz-ui-spec-render`, `ngx-smz-ui-spec`, and `ngx-smz-ui-spec-host` per [quickstart.md](./quickstart.md).
+- [x] T016 [US3] Run `npx ng build ui-spec-demo --configuration development` from `f:\Repositories\Lib\ng-smz` after building `ngx-smz-ui-spec-render`, `ngx-smz-ui-spec`, and `ngx-smz-ui-spec-host` per [quickstart.md](./quickstart.md).
 
 **Checkpoint**: User Story 3 complete — demo consumer builds.
 
@@ -114,17 +114,17 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 ### Implementation for User Story 4
 
-- [ ] T017 [US4] Remove `LEGACY_SMZ_FLAT_ELEMENT_TYPES` and legacy branch from `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\supported-ui-render-kinds.ts`; delegate to `isJsonRenderProtocolElementKind` from `@ngx-smz/ui-spec-render` only.
+- [x] T017 [US4] Remove `LEGACY_SMZ_FLAT_ELEMENT_TYPES` and legacy branch from `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\supported-ui-render-kinds.ts`; delegate to `isJsonRenderProtocolElementKind` from `@ngx-smz/ui-spec-render` only.
 
-- [ ] T018 [US4] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\unsupported-kind.spec.ts` for protocol-only support and legacy `smz.*` expecting unsupported catalog issues.
+- [x] T018 [US4] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\catalog\unsupported-kind.spec.ts` for protocol-only support and legacy `smz.*` expecting unsupported catalog issues.
 
-- [ ] T019 [P] [US4] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\renderer\spec-replace.spec.ts` (and any host spec under `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\` that uses `smz.*` flat types) to use protocol `type` only or assert `render_unsupported` where legacy payloads are tested.
+- [x] T019 [P] [US4] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\lib\renderer\spec-replace.spec.ts` (and any host spec under `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\` that uses `smz.*` flat types) to use protocol `type` only or assert `render_unsupported` where legacy payloads are tested.
 
-- [ ] T020 [US4] Update JSDoc on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\public-api.ts` for `isSupportedUiRenderKind` / `collectUnsupportedCatalogKindIssues` per [contracts/ui-spec-protocol-kinds-contract.md](./contracts/ui-spec-protocol-kinds-contract.md).
+- [x] T020 [US4] Update JSDoc on `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\src\public-api.ts` for `isSupportedUiRenderKind` / `collectUnsupportedCatalogKindIssues` per [contracts/ui-spec-protocol-kinds-contract.md](./contracts/ui-spec-protocol-kinds-contract.md).
 
-- [ ] T021 [US4] Run `npx ng build ngx-smz-ui-spec-host --configuration development` from `f:\Repositories\Lib\ng-smz`.
+- [x] T021 [US4] Run `npx ng build ngx-smz-ui-spec-host --configuration development` from `f:\Repositories\Lib\ng-smz`.
 
-- [ ] T022 [P] [US4] Run `npx ng test ngx-smz-ui-spec-host` (Vitest) from `f:\Repositories\Lib\ng-smz` and fix failures.
+- [x] T022 [P] [US4] Run `npx ng test ngx-smz-ui-spec-host` (Vitest) from `f:\Repositories\Lib\ng-smz` and fix failures.
 
 **Checkpoint**: User Story 4 complete — host catalog is protocol-only.
 
@@ -136,15 +136,15 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 **Independent Test**: `npx ng build ngx-smz-ui-spec-render` and `npx ng test ngx-smz-ui-spec-render` pass; no silent default upgrade of `smz.*` unless explicitly documented API.
 
-- [ ] T023 Refactor `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\import\normalize-json-render-tree-input.ts`: either **(A)** protocol-only on default export and add `migrateLegacySmzFlatSpecification` (or equivalent) for explicit migration, or **(B)** remove legacy conversion and migrate all call sites/tests to protocol `type` only — document choice in file JSDoc.
+- [x] T023 Refactor `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\import\normalize-json-render-tree-input.ts`: either **(A)** protocol-only on default export and add `migrateLegacySmzFlatSpecification` (or equivalent) for explicit migration, or **(B)** remove legacy conversion and migrate all call sites/tests to protocol `type` only — document choice in file JSDoc.
 
-- [ ] T024 [P] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\validation\validate-spec.spec.ts` and `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\validation\validate-spec.invalid.spec.ts` for `smz.*` vs protocol expectations per T023.
+- [x] T024 [P] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\validation\validate-spec.spec.ts` and `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\src\lib\validation\validate-spec.invalid.spec.ts` for `smz.*` vs protocol expectations per T023.
 
-- [ ] T025 [P] Search `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\` for `smz.` and update remaining fixtures or imports to match the chosen normalization strategy.
+- [x] T025 [P] Search `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-render\` for `smz.` and update remaining fixtures or imports to match the chosen normalization strategy.
 
-- [ ] T026 Run `npx ng build ngx-smz-ui-spec-render --configuration development` from `f:\Repositories\Lib\ng-smz`.
+- [x] T026 Run `npx ng build ngx-smz-ui-spec-render --configuration development` from `f:\Repositories\Lib\ng-smz`.
 
-- [ ] T027 Run `npx ng test ngx-smz-ui-spec-render` (Vitest) from `f:\Repositories\Lib\ng-smz`.
+- [x] T027 Run `npx ng test ngx-smz-ui-spec-render` (Vitest) from `f:\Repositories\Lib\ng-smz`.
 
 **Checkpoint**: Render package tests and normalization contract aligned with host and spec.
 
@@ -154,17 +154,17 @@ description: "Task list for feature 233-ui-spec-strong-typing"
 
 **Purpose**: Changelog, CI, ESLint, and [quickstart.md](./quickstart.md) validation.
 
-- [ ] T028 [P] Add breaking-change and migration entries for **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-host**, and **@ngx-smz/ui-spec-render** in `f:\Repositories\Lib\ng-smz\CHANGELOG.md` (**FR-006**, constitution Principle VIII).
+- [x] T028 [P] Add breaking-change and migration entries for **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-host**, and **@ngx-smz/ui-spec-render** in `f:\Repositories\Lib\ng-smz\CHANGELOG.md` (**FR-006**, constitution Principle VIII).
 
-- [ ] T029 [P] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\README.md` (if present) or host-facing notes for protocol-only `smz.*` removal.
+- [x] T029 [P] Update `f:\Repositories\Lib\ng-smz\projects\ngx-smz-ui-spec-host\README.md` (if present) or host-facing notes for protocol-only `smz.*` removal.
 
-- [ ] T030 Review `f:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml`: ensure build steps list `ngx-smz-ui-spec-render` before `ngx-smz-ui-spec` and `ngx-smz-ui-spec-host` when `ui-spec-demo` is built; update `paths:` filters if new files under `projects/ngx-smz-ui-spec` should trigger the workflow.
+- [x] T030 Review `f:\Repositories\Lib\ng-smz\.github\workflows\e2e-demos.yml`: ensure build steps list `ngx-smz-ui-spec-render` before `ngx-smz-ui-spec` and `ngx-smz-ui-spec-host` when `ui-spec-demo` is built; update `paths:` filters if new files under `projects/ngx-smz-ui-spec` should trigger the workflow.
 
-- [ ] T031 Run ESLint on affected TypeScript scope per workspace config (e.g. `projects/ngx-smz-ui-spec`, `projects/ngx-smz-ui-spec-host`, `projects/ngx-smz-ui-spec-render`) and resolve **zero** warnings (constitution Principle II).
+- [x] T031 Run ESLint on affected TypeScript scope per workspace config (e.g. `projects/ngx-smz-ui-spec`, `projects/ngx-smz-ui-spec-host`, `projects/ngx-smz-ui-spec-render`) and resolve **zero** warnings (constitution Principle II).
 
-- [ ] T032 Execute manual verification steps from `f:\Repositories\Lib\ng-smz\specs\233-ui-spec-strong-typing\quickstart.md` (build order, host behavior, demo).
+- [x] T032 Execute manual verification steps from `f:\Repositories\Lib\ng-smz\specs\233-ui-spec-strong-typing\quickstart.md` (build order, host behavior, demo).
 
-- [ ] T033 [P] If Playwright E2E covers **ui-spec-demo** and fails on API changes, update tests under `f:\Repositories\Lib\ng-smz\` (e.g. `e2e/` or project-specific E2E) or document no change required.
+- [x] T033 [P] If Playwright E2E covers **ui-spec-demo** and fails on API changes, update tests under `f:\Repositories\Lib\ng-smz\` (e.g. `e2e/` or project-specific E2E) or document no change required.
 
 ---
 

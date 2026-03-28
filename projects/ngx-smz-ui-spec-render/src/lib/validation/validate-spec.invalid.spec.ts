@@ -21,7 +21,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
       expectedNodeId: undefined as string | undefined,
     },
     {
-      category: 'legacy smz flat type not mapped (normalization failure)',
+      category: 'legacy smz flat type not mapped',
       spec: {
         version: '0.1.0',
         root: 'x',
@@ -29,7 +29,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
           x: { type: 'smz.not-in-catalog' },
         },
       },
-      expectedCode: 'INVALID_SPEC_SHAPE',
+      expectedCode: 'UNSUPPORTED_ELEMENT_KIND',
       expectedNodeId: undefined,
     },
     {
@@ -39,7 +39,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
         root: 'h',
         elements: {
           h: {
-            type: 'smz.heading',
+            type: 'Heading',
             props: {},
           },
         },

@@ -8,27 +8,27 @@ function minimalValidFlatSpec(): Record<string, unknown> {
     root: 'page',
     elements: {
       page: {
-        type: 'smz.page',
+        type: 'Page',
         children: ['form'],
       },
       form: {
-        type: 'smz.form',
+        type: 'Form',
         props: { formId: 'login-form' },
         children: ['email', 'submit', 'forgot'],
       },
       email: {
-        type: 'smz.field.email',
-        props: { name: 'email', label: 'Email' },
+        type: 'Input',
+        props: { type: 'email', name: 'email', label: 'Email' },
       },
       submit: {
-        type: 'smz.button',
+        type: 'Button',
         props: {
           label: 'Sign in',
           action: { type: 'submit', formId: 'login-form' },
         },
       },
       forgot: {
-        type: 'smz.link',
+        type: 'Link',
         props: {
           label: 'Forgot',
           action: { type: 'navigate', to: '/forgot-password' },
@@ -54,7 +54,7 @@ describe('validateSpec', () => {
       version: '',
       root: 'p',
       elements: {
-        p: { type: 'smz.page', children: [] },
+        p: { type: 'Page', children: [] },
       },
     });
 
@@ -78,7 +78,7 @@ describe('validateSpec', () => {
     expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });
 
-  it('emits INVALID_SPEC_SHAPE when a legacy smz flat type is not mapped', () => {
+  it('emits UNSUPPORTED_ELEMENT_KIND when a legacy smz flat type is not a protocol kind', () => {
     const unknownTypeSpec: unknown = {
       version: '0.1.0',
       root: 'x',
@@ -89,7 +89,7 @@ describe('validateSpec', () => {
 
     const issues = validateSpec(unknownTypeSpec);
 
-    expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
+    expect(issues.some((i) => i.code === 'UNSUPPORTED_ELEMENT_KIND')).toBe(true);
   });
 
   it('emits MISSING_REQUIRED_PROP when Heading omits title', () => {

@@ -211,6 +211,10 @@ function mapInput(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode 
     defaultValue = typeof initial === 'string' ? initial : '';
   }
 
+  if (bindingStatePath === undefined && typeof props['bindingStatePath'] === 'string' && props['bindingStatePath'] !== '') {
+    bindingStatePath = props['bindingStatePath'];
+  }
+
   return {
     id: node.id,
     type: 'Input',
