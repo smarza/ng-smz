@@ -1,16 +1,20 @@
 <!--
   Sync Impact Report
-  Version change: 2.2.0 → 2.3.0 (MINOR: new Principle XII—static type safety and honest contracts;
-    typing change acceptance; plan/spec/tasks templates updated)
+  Version change: 2.3.0 → 2.4.0 (MINOR: new Principle XIII—@ngx-smz/ui-spec must not reference other
+    workspace library projects; Principle I/V/VI/VIII/X cross-references updated; templates updated)
   Modified principles:
-    - X. Quality Gates → adds static typing acceptance criteria (references XII)
+    - I. Library-First → includes @ngx-smz/ui-spec in primary scope; points to XIII
+    - V. Automated Testing → regression scope includes @ngx-smz/ui-spec
+    - VI. Public API Stability → includes @ngx-smz/ui-spec
+    - VIII. Changelog → includes @ngx-smz/ui-spec
+    - X. Quality Gates → includes @ngx-smz/ui-spec; references XIII for package.json edges
   Added sections:
-    - XII. Static Type Safety and Honest Contracts (with change acceptance)
+    - XIII. @ngx-smz/ui-spec Isolation from Workspace Libraries
   Removed sections: None
   Templates requiring updates:
     - ✅ .specify/templates/plan-template.md (Constitution Check)
     - ✅ .specify/templates/spec-template.md (Engineering alignment)
-    - ✅ .specify/templates/tasks-template.md (typing / constitution note)
+    - ✅ .specify/templates/tasks-template.md (constitution note)
   Follow-up TODOs: None
 -->
 
@@ -20,7 +24,9 @@
 
 ### I. Library-First
 
-The published libraries **@ngx-smz/core** (source: `projects/ngx-smz-ui`), **@ngx-smz/layout** (source: `projects/ngx-smz-ui-layout`), **@ngx-smz/ui-spec-render** (source: `projects/ngx-smz-ui-spec-render`), and **@ngx-smz/ui-spec-host** (source: `projects/ngx-smz-ui-spec-host`) are the primary quality scope of the workspace. Work MUST prioritize correctness, API clarity, and maintainability in those packages. Consumer applications (e.g. **demos**, **demo/ui-spec-demo**) MUST be used to validate integration and compatibility when a change affects library behavior or contracts, unless a feature spec explicitly narrows validation scope.
+The published libraries **@ngx-smz/core** (source: `projects/ngx-smz-ui`), **@ngx-smz/layout** (source: `projects/ngx-smz-ui-layout`), **@ngx-smz/ui-spec** (source: `projects/ngx-smz-ui-spec`), **@ngx-smz/ui-spec-render** (source: `projects/ngx-smz-ui-spec-render`), and **@ngx-smz/ui-spec-host** (source: `projects/ngx-smz-ui-spec-host`) are the primary quality scope of the workspace. Work MUST prioritize correctness, API clarity, and maintainability in those packages. Consumer applications (e.g. **demos**, **demo/ui-spec-demo**) MUST be used to validate integration and compatibility when a change affects library behavior or contracts, unless a feature spec explicitly narrows validation scope.
+
+**@ngx-smz/ui-spec** MUST remain free of imports and package-level dependencies on other workspace libraries (see **Principle XIII**).
 
 ### II. ESLint Alignment and Zero Warnings
 
@@ -47,13 +53,13 @@ Every **public** method, property, or exported function that is part of the libr
 - **Unit tests** MUST use **Vitest** for new and maintained test code in this workspace, unless a legacy area is explicitly exempted in a plan with justification and migration path.
 - **End-to-end tests** MUST use **Playwright** for E2E coverage.
 
-Regressions in **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host** MUST be prevented by appropriate unit tests (and E2E when validating user-facing flows), in addition to build and consumer validation where applicable.
+Regressions in **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host** MUST be prevented by appropriate unit tests (and E2E when validating user-facing flows), in addition to build and consumer validation where applicable.
 
 **Rationale**: Replacing reliance on “no test suite” with mandated tools gives repeatable guarantees and aligns with the zero-warning and clean-code principles.
 
 ### VI. Public API Stability
 
-Public exports and contracts of **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host** MUST NOT break without a deliberate version and migration story. Function signatures, exported types, and public parameters MUST remain compatible with current consumer usage in scope (e.g. **demos**), except in major releases with documented breaking changes.
+Public exports and contracts of **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host** MUST NOT break without a deliberate version and migration story. Function signatures, exported types, and public parameters MUST remain compatible with current consumer usage in scope (e.g. **demos**), except in major releases with documented breaking changes.
 
 ### VII. Simplicity and Maintainability
 
@@ -61,7 +67,7 @@ Prefer minimal solutions that are easy to maintain; avoid unnecessary abstractio
 
 ### VIII. Changelog for Published Packages
 
-The repository root **CHANGELOG.md** MUST stay current with the latest additions, changes, and fixes affecting **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host**. Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When packages ship in the same release line, the changelog MUST make it clear what applies to which package where it differs.
+The repository root **CHANGELOG.md** MUST stay current with the latest additions, changes, and fixes affecting **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host**. Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When packages ship in the same release line, the changelog MUST make it clear what applies to which package where it differs.
 
 ### IX. Regular Commits
 
@@ -74,7 +80,8 @@ Before work is considered complete:
 - ESLint on the affected scope MUST report **zero problems** (errors and warnings).
 - TypeScript build for affected projects MUST succeed.
 - Relevant **Vitest** and **Playwright** suites MUST pass when tests exist for the change.
-- Changes to **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
+- Changes to **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
+- Changes to **@ngx-smz/ui-spec** MUST NOT add workspace library imports or local package dependencies (per **Principle XIII**).
 - Library changes MUST be validated via at least one consumer build/run (e.g. **demos**) when behavior or public API is touched, unless the spec documents a narrower validation.
 - If a change introduces or moves **demos** (or another consumer) dependencies on path-mapped `dist/` libraries, merge-blocking CI that builds or serves those apps MUST be updated per Principle XI.
 - **Static typing (Principle XII)**: Changes MUST meet the **change acceptance** criteria in Principle XII—unsafe assertions avoided, known structures not left as `unknown` without boundary justification, build-time validation improved or preserved, runtime behavior preserved except where correctness requires otherwise.
@@ -125,6 +132,20 @@ A change that touches TypeScript in scope is acceptable only if:
 
 **Rationale**: Unsafe assertions and unnecessary `unknown` hide defects; boundaries must stay explicit so static analysis and runtime validation align.
 
+### XIII. @ngx-smz/ui-spec Isolation from Workspace Libraries
+
+The **@ngx-smz/ui-spec** package (`projects/ngx-smz-ui-spec`) MUST NOT reference any other **workspace library project** in this repository.
+
+1. **TypeScript**: Source under `projects/ngx-smz-ui-spec/` MUST NOT `import` or `export` from path-mapped workspace packages (e.g. `@ngx-smz/ui-spec-render`, `@ngx-smz/ui-spec-host`, `@ngx-smz/core`, `@ngx-smz/layout`, or other `projects/*` libraries). Canonical specification types and protocol vocabulary (e.g. element kind unions, predicates used by validation) MUST be defined **inside** this package.
+
+2. **Package manifest**: `projects/ngx-smz-ui-spec/package.json` MUST NOT list other **local** workspace packages in `dependencies`, `peerDependencies`, or `devDependencies` (including `file:`, `workspace:`, or sibling path references). **Published** npm dependencies only (e.g. `@angular/core`, `tslib`) are allowed.
+
+3. **Downstream direction**: **@ngx-smz/ui-spec-render** and **@ngx-smz/ui-spec-host** MAY depend on **@ngx-smz/ui-spec**; the reverse is forbidden. **@ngx-smz/ui-spec** MUST NOT depend on render or host.
+
+**Relationship to Principle XI**: Build order still requires **ngx-smz-ui-spec** to be built before libraries that depend on it; Principle XIII does not change that—it forbids **ui-spec** from importing downstream packages.
+
+**Rationale**: The specification contract must stay acyclic and owned by a single package; mixing edges would invite circular dependencies, obscure ownership of protocol types, and complicate consumers that only need validation and authoring APIs.
+
 ## Additional Constraints
 
 - **Stack**: TypeScript and Angular at workspace versions; ESLint as configured; unit testing with Vitest; E2E with Playwright.
@@ -134,7 +155,7 @@ A change that touches TypeScript in scope is acceptable only if:
 
 - Features follow `spec.md` and `plan.md` when present; success criteria and clarifications MUST be respected.
 - Plans MUST record Constitution Check gates before design work proceeds (see plan template).
-- Library work MUST comply with Principles II through XII as applicable to the change before merge.
+- Library work MUST comply with Principles II through XIII as applicable to the change before merge.
 - Commits follow Principle IX.
 
 ## Governance
@@ -143,4 +164,4 @@ A change that touches TypeScript in scope is acceptable only if:
 - Amendments require: documented change, semantic version bump of this document (MAJOR for incompatible principle removal/redefinition; MINOR for new material guidance; PATCH for wording only), and updated **Last Amended** date.
 - PR review and feature planning MUST verify compliance; added complexity MUST be justified.
 
-**Version**: 2.3.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-28
+**Version**: 2.4.0 | **Ratified**: 2026-03-04 | **Last Amended**: 2026-03-28
