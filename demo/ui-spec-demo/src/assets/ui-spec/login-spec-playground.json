@@ -1,6 +1,13 @@
 {
   "version": "0.1.0",
   "root": "login-card",
+  "state": {
+    "form": {
+      "email": "",
+      "password": "",
+      "rememberMe": true
+    }
+  },
   "elements": {
     "login-card": {
       "type": "Card",
@@ -27,6 +34,9 @@
         "name": "email",
         "label": "Email",
         "placeholder": "you@example.com",
+        "value": {
+          "$bindState": "/form/email"
+        },
         "validators": {
           "required": true,
           "email": true
@@ -40,6 +50,9 @@
         "name": "password",
         "label": "Password",
         "placeholder": "Enter your password",
+        "value": {
+          "$bindState": "/form/password"
+        },
         "validators": {
           "required": true
         }
@@ -50,7 +63,9 @@
       "props": {
         "name": "rememberMe",
         "label": "Remember me",
-        "defaultValue": true
+        "checked": {
+          "$bindState": "/form/rememberMe"
+        }
       }
     },
     "submit": {

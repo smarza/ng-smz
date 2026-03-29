@@ -9,6 +9,13 @@ import {
 export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRenderSpecificationDocument | null {
   return createUiSpecificationDocumentBuilder()
     .setVersion('0.1.0')
+    .setState({
+      form: {
+        email: '',
+        password: '',
+        rememberMe: true,
+      },
+    })
     .root('login-card', 'Card', (card) => {
       card.child('login-heading', 'Heading', (heading) => {
         heading.withProps({
@@ -26,6 +33,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRe
             name: 'email',
             label: 'Email',
             placeholder: 'you@example.com',
+            value: { $bindState: '/form/email' },
             validators: {
               required: true,
               email: true,
@@ -39,6 +47,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRe
             name: 'password',
             label: 'Password',
             placeholder: 'Enter your password',
+            value: { $bindState: '/form/password' },
             validators: {
               required: true,
             },
@@ -49,7 +58,7 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRe
           rememberMe.withProps({
             name: 'rememberMe',
             label: 'Remember me',
-            defaultValue: true,
+            checked: { $bindState: '/form/rememberMe' },
           });
         });
 

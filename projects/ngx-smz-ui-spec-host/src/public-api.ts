@@ -47,7 +47,10 @@ export type {
 } from './lib/integration/ui-render-state-binding.types';
 
 /** Subscribes to reactive form streams and emits state-binding patches (optional host helper). */
-export { wireUiRenderStateBindingSubscriptions } from './lib/integration/wire-ui-render-state-binding-subscriptions';
+export {
+  wireUiRenderStateBindingSubscriptions,
+  type WireUiRenderStateBindingOptions,
+} from './lib/integration/wire-ui-render-state-binding-subscriptions';
 
 /** Declarative renderer: validates input, maps to SMZ components, emits host outcomes and actions. */
 export { UiDeclarativeRendererComponent } from './lib/renderer/ui-declarative-renderer.component';

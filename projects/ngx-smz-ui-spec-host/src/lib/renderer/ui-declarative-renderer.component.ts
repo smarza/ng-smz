@@ -104,14 +104,26 @@ export class UiDeclarativeRendererComponent {
     return [];
   });
 
-  protected readonly renderContext = computed(() => {
+  /**
+   * Single materialization of reactive + SMZ form models per valid spec so {@link wireUiRenderStateBindingSubscriptions}
+   * listens on the same `FormGroup` instances bound in the template (**US3b**).
+   */
+  protected readonly collectedFormModels = computed((): CollectedFormModels | undefined => {
     const model = this.renderModel();
 
     if (model.outcome.status !== 'specification_valid' || model.jsonRenderTreeSpec === undefined) {
       return undefined;
     }
 
-    const forms = collectFormModelsFromSpecRoot(model.jsonRenderTreeSpec.root);
+    return collectFormModelsFromSpecRoot(model.jsonRenderTreeSpec.root);
+  });
+
+  protected readonly renderContext = computed(() => {
+    const forms = this.collectedFormModels();
+
+    if (forms === undefined) {
+      return undefined;
+    }
 
     return createSmzRenderContext({
       smzFormByFormId: forms.smzFormByFormId,
@@ -137,8 +149,9 @@ export class UiDeclarativeRendererComponent {
       releaseBindingSubscriptions = undefined;
 
       const model = this.renderModel();
+      const forms = this.collectedFormModels();
 
-      if (model.outcome.status !== 'specification_valid' || model.jsonRenderTreeSpec === undefined) {
+      if (model.outcome.status !== 'specification_valid' || model.jsonRenderTreeSpec === undefined || forms === undefined) {
         return;
       }
 
@@ -147,8 +160,6 @@ export class UiDeclarativeRendererComponent {
       if (bindings.length === 0) {
         return;
       }
-
-      const forms = collectFormModelsFromSpecRoot(model.jsonRenderTreeSpec.root);
 
       releaseBindingSubscriptions = wireUiRenderStateBindingSubscriptions(forms, bindings, (event) => {
         this.stateBindingChange.emit(event);

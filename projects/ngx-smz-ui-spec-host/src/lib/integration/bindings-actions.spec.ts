@@ -224,9 +224,14 @@ describe('Bindings and actions (US3b)', () => {
     const forms = collectReactiveFormModelsOnly(jsonRenderTreeSpec.root);
     const bindings = collectBindingDescriptorsFromSmzRoot(jsonRenderTreeSpec.root);
     const received: UiRenderStateBindingPatchEvent[] = [];
-    const stop = wireUiRenderStateBindingSubscriptions(forms, bindings, (event) => {
-      received.push(event);
-    });
+    const stop = wireUiRenderStateBindingSubscriptions(
+      forms,
+      bindings,
+      (event) => {
+        received.push(event);
+      },
+      { debounceMilliseconds: 0 },
+    );
 
     forms.reactiveFormByFormId.get('login-form')?.get('email')?.setValue('next@example.com');
 
