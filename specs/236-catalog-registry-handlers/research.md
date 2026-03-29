@@ -2,6 +2,8 @@
 
 Consolidates Phase 0 decisions for the implementation plan. All items that were candidates for **NEEDS CLARIFICATION** in Technical Context are resolved here.
 
+**Scope update (produto final)**: A feature passou a cobrir **dois documentos de produto** — [catalog-registry-handler-product.md](../../projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md) (ações, registry, host, E2E) e [json-render-protocol-coverage-gap.md](../../projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md) (kinds, `SmzControlType`, superfícies SMZ, layouts). A entrega é **faseada por tranches** em `tasks.md` (Phases 6–9), com **definition of done** em `spec.md` (**FR-012–FR-017**, **SC-006–SC-008**).
+
 ---
 
 ## 1. Catalog artifact format

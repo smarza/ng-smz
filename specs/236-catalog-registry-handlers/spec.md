@@ -2,8 +2,8 @@
 
 **Feature Branch**: `236-catalog-registry-handlers`  
 **Created**: 2026-03-29  
-**Status**: Draft  
-**Input**: User description: Product vision and backlog for a complete json-render–aligned SMZ stack: versioned catalog of UI kinds and named actions, validation of specs before render, rich host events (action name, parameters, form context), application-level registry mapping action names to handlers (including preference for domain commands over direct network calls from specs where a store already exists), security policies for untrusted specs, documentation, isolated demos, and end-to-end tests per surface. Source: `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`.
+**Status**: Draft — **target: produto final (não MVP)**  
+**Input**: Concluir o produto json-render / SMZ descrito em **`projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`** (catálogo, registry, handlers, validação, host, E2E) **e** em **`projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md`** (kinds do protocolo, `SmzControlType`, componentes `@ngx-smz/core`, layouts, paridade com exemplos genéricos em `json-render-documentation.md`). Os dois documentos juntos definem o âmbito; a implementação pode ser **faseada por tranches** (ver `plan.md` / `tasks.md`), mas o objetivo de negócio é **fechar o produto**, não um MVP limitado a validação + três handlers.
 
 ## Engineering alignment *(workspace)*
 
@@ -43,11 +43,11 @@ Product and integration teams need user-driven events (such as button presses) t
 
 ---
 
-### User Story 3 - Observable proof for each surface (Priority: P2)
+### User Story 3 - Observable proof for each surface (Priority: P1)
 
 Quality and release stakeholders need each major integration surface (declarative UI kinds, each supported action type, and each family of handler behavior) demonstrated in isolation and covered by automated browser-level tests so regressions are caught in continuous integration.
 
-**Why this priority**: Reduces integration risk and keeps documentation honest as the catalog evolves.
+**Why this priority**: Reduces integration risk and keeps documentation honest as the catalog evolves; for **produto final**, esta matriz inclui **ações do §5.12.2** e **kinds/protocolo** priorizados no documento de lacunas.
 
 **Independent Test**: Can be validated by a matrix that lists each surface, its demo entry point, and a corresponding automated browser test that fails if the observable behavior regresses.
 
@@ -55,6 +55,21 @@ Quality and release stakeholders need each major integration surface (declarativ
 
 1. **Given** a new catalog action or handler family introduced for end users, **When** the change is merged, **Then** there is an isolated demo and a browser-level test that exercises the happy path for that surface.
 2. **Given** the project’s continuous integration pipeline, **When** it runs, **Then** the relevant browser-level tests for declarative UI are executed and failures block merging.
+
+---
+
+### User Story 4 - Protocol UI kinds and form parity (Priority: P1)
+
+Teams need declarative specs to cover **form controls** and **UI surfaces** aligned with `@ngx-smz/core` / `SmzControlType` and with the **inventário de lacunas** (novos kinds ou `Input` + variantes documentadas), plus **layouts e componentes de dados** (ex.: tabela, árvore, diálogo, tabs, drawer) conforme priorização no documento de lacunas e mapeamento explícito tipo json-render genérico → kind SMZ (onde aplicável).
+
+**Why this priority**: Without this axis, “produto final” remains incomplete even if actions and registry work — authors cannot express real SMZ / PrimeNG-backed screens declaratively.
+
+**Independent Test**: For each **tranche** delivered, sample specs using only catalog-defined kinds render correctly, validate against the catalog, and have **demo + E2E** (or justified exception documented) for representative flows.
+
+**Acceptance Scenarios**:
+
+1. **Given** a prioritized kind or control variant from the gap analysis, **When** it is marked product-supported in the catalog, **Then** validation, renderer mapping to SMZ controls, and host behavior are defined and documented.
+2. **Given** a generic json-render example type from `json-render-documentation.md`, **When** the product defines a mapping, **Then** either it maps to a supported SMZ kind/alias or validation fails with a **clear, stable** issue (no silent drop).
 
 ---
 
@@ -81,6 +96,12 @@ Quality and release stakeholders need each major integration surface (declarativ
 - **FR-009**: The product MUST publish **documentation and minimal examples** (minimal catalog, minimal document, minimal handler wiring) aligned with the named-action model.
 - **FR-010**: The product MUST maintain a **coverage matrix** tying each supported catalog action in the reference set, each major handler family, and priority UI kinds to **isolated demos** and **browser-level tests**, updated when those surfaces change.
 - **FR-011**: The product’s reference catalog for version 1 MUST include, at minimum, the following action families with documented parameter expectations: domain dispatch, navigation, form submission, direct service call from declarative documents (secondary path), data export, state update, form validation, and chained submit where the product defines it; applications MAY extend the catalog with additional names when registered and validated.
+- **FR-012**: The product MUST **implement end-to-end** (validação + eventos de host + registry/handlers de referência + demo + teste de browser, salvo exceção documentada) **todas as ações do núcleo §5.12.2** do documento de produto: `dispatch`, `navigate` (com alias `url`/`to` documentado), `submit_form`, `apiCall`, `export_data`, `setState`, `validateForm`, e alias `submitForm` / `submit_form` conforme decisão única no catálogo.
+- **FR-013**: Where **`watch`**, **`validateForm` → `submitForm` chaining**, or **cascaded `setState`** are required by json-render semantics, the runtime (renderer + host + internal handlers or registry) MUST expose behavior consistent with `catalog-registry-handler-product.md` §5.12.5 and documented catalog semantics.
+- **FR-014**: The product MUST expand **protocol element kinds and/or `Input` variants** so that **SmzControlType** and form patterns in `json-render-protocol-coverage-gap.md` §2 are covered according to the **approved tranche plan** (no remaining “em falta” for in-scope types at product completion).
+- **FR-015**: The product MUST add **declarative kinds or thin wrappers** for **data and shell surfaces** prioritized in `json-render-protocol-coverage-gap.md` §3–§5 (e.g. table, tree, dialog, drawer, tabs, chart as prioritized — exact minimum set tracked in `tasks.md` tranches), each with catalog schema, renderer mapping via `@ngx-smz/core` components, and matrix coverage where product-supported.
+- **FR-016**: The product MUST deliver **explicit mapping** (documentation + validator behavior) from **generic json-render example types** to SMZ kinds or controlled rejection, per `json-render-protocol-coverage-gap.md` §6.
+- **FR-017**: Optional catalog actions **`log_event` / `analytics`** MUST either be implemented with the same demo/E2E bar as other reference actions or explicitly **excluded** in documentation with rationale (no ambiguous “maybe later” in the reference matrix).
 
 ### Key Entities
 
@@ -96,13 +117,15 @@ Quality and release stakeholders need each major integration surface (declarativ
 
 - **Breaking changes** to shapes are acceptable while the libraries are pre-release, provided contracts and migration notes are updated explicitly.
 - **Canonical naming** for overlapping concepts (for example navigation destination field names and submit naming variants) is unified in the catalog documentation; where legacy names exist in examples, the catalog accepts **documented aliases** rather than leaving authors guessing.
-- **Modal or drawer intent** for version 1 is primarily modeled through declarative state and visibility (unless a later release adds explicit open/close actions); advanced dialog product decisions remain aligned with the separate protocol coverage document.
+- **Dialog / drawer / modal**: for **produto final**, o produto MUST escolher e documentar **Opção A** (só `setState` + visibilidade) **ou** **Opção B** (`open_dialog` / `close_dialog` e/ou kinds `Dialog`/`Drawer` no protocolo) conforme `catalog-registry-handler-product.md` §5.12.3 e `json-render-protocol-coverage-gap.md`; a decisão fecha o desenho antes de congelar a v1 do catálogo.
 - **Observability** (structured logging, metrics, feature flags) is in scope as product requirements where they affect operator visibility of validation failures and action execution rates; exact dashboards are out of scope for this specification.
+- **Tranches**: full UI inventory in the gap document is large; **delivery order** is defined in `tasks.md` (forms → dados/layouts → mapeamento genérico), but the **definition of done** for this feature is **complete product** for the agreed tranches, not an MVP subset.
 
 ## Out of scope
 
-- Exhaustive coverage of every possible domain-specific action name (for example illustrative names in generic json-render samples): those are **application extensions** once registered in the app’s catalog.
-- Implementation of a specific commercial analytics product; only declarative-friendly telemetry hooks where the product chooses to include them.
+- Exhaustive coverage of every possible **domain-specific** action name (for example illustrative names in generic json-render samples): those are **application extensions** once registered in the app’s catalog.
+- Implementation of a specific commercial analytics backend; optional **`log_event`** is in scope only as a **declarative hook** if FR-017 selects implementation.
+- **Módulos SMZ de nicho** listados em `json-render-protocol-coverage-gap.md` §3 (ex.: Excel dedicado, certos standalones) ficam fora **salvo** inclusão explícita numa tranche em `tasks.md`.
 
 ## Success Criteria *(mandatory)*
 
@@ -113,3 +136,6 @@ Quality and release stakeholders need each major integration surface (declarativ
 - **SC-003**: Invalid documents fail validation **before** any end-user rendering in **at least 95%** of injected negative cases in the validation test matrix (unknown action, bad parameters, unknown kind), with each failure producing an issue that names the problem class without crashing the authoring tool chain.
 - **SC-004**: Authors and integrators can take a **new team member test**: follow published minimal examples and complete wiring of one new named action end-to-end (document + catalog + handler + demo) in **under four hours** assuming familiarity with the application stack but not with this feature’s internals.
 - **SC-005**: Release readiness for this theme includes **documented security rules** for declarative-driven operations and evidence (tests or checklists) that reference handlers comply with allowlist and safe-operation expectations for the scenarios covered by demos.
+- **SC-006**: **100%** of **§5.12.2 core actions** (`dispatch` through `submitForm` / `submit_form`) have a **reference handler or internal runtime**, a **dedicated demo** (or a documented combined demo), and a **browser-level test** before the product is considered complete.
+- **SC-007**: For each **approved protocol/kind tranche** in `tasks.md`, **at least 90%** of tranche items have **example spec + validation + render**; any exception is listed in writing with rationale.
+- **SC-008**: **`json-render-protocol-coverage-gap.md`** is updated (checkboxes / tables) when **in-scope** gaps are closed in code, keeping the living backlog aligned with the repository.

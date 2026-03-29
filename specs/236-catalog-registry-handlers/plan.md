@@ -7,7 +7,12 @@
 
 ## Summary
 
-Deliver a **json-render–aligned** SMZ product slice: a **versioned catalog** of UI kinds and **named actions**, **pre-render validation** of declarative documents (stable issue codes), **rich host events** carrying `actionName`, `params`, and form context, an **application registry** pattern for handlers (with **dispatch-first** policy and **secure** reference implementations), coherent **state binding vs submit** behavior, **documentation**, and **isolated demos + Playwright E2E** per surface. Implementation spans **`@ngx-smz/ui-spec`**, **`@ngx-smz/ui-spec-render`**, **`@ngx-smz/ui-spec-host`**, **`demo/ui-spec-demo`**, and **`e2e/`**, with technical choices recorded in [research.md](./research.md).
+Deliver the **final json-render / SMZ product** (not an MVP): two coordinated tracks documented in **`projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`** and **`projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md`**:
+
+1. **Catálogo, ações nomeadas, validação, host, registry, handlers, segurança, E2E** — versioned catalog, pre-render validation, rich host events, application registry, reference handlers for **all §5.12.2 core actions**, demos and Playwright per action/handler family.
+2. **Protocolo UI + formulários + superfícies** — expand `JSON_RENDER_PROTOCOL_ELEMENT_KINDS`, map `SmzControlType` / `@ngx-smz/core` modules into declarative kinds (or unified `Input` variants), add prioritized **data/layout** kinds (table, tree, dialog, drawer, tabs, … per tranche in `tasks.md`), and explicit **generic json-render → SMZ** mapping (gap doc §6).
+
+Implementation spans **`@ngx-smz/ui-spec`**, **`@ngx-smz/ui-spec-render`** (including `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts` and protocol mappers), **`@ngx-smz/ui-spec-host`**, **`@ngx-smz/core`** (`projects/ngx-smz-ui`), **`demo/ui-spec-demo`**, and **`e2e/`**, with tranches and decisions recorded in [research.md](./research.md) and [spec.md](./spec.md) (FR-012–FR-017, US4).
 
 ## Technical Context
 
@@ -19,7 +24,7 @@ Deliver a **json-render–aligned** SMZ product slice: a **versioned catalog** o
 **Project Type**: Monorepo libraries + demo consumer app  
 **Performance Goals**: Validation runs before render (fail-fast); no hard numeric SLA in spec — standard interactive UI expectations  
 **Constraints**: `@ngx-smz/ui-spec` MUST NOT depend on other workspace libraries (Principle XIII); path-mapped `dist/` builds required before demo serve/E2E (Principle XI); ESLint zero warnings on touched TS  
-**Scale/Scope**: v1 reference catalog actions per **FR-011**; extensible app-defined action names; coverage matrix for demos/E2E per **FR-010**
+**Scale/Scope**: **Full product** — complete **§5.12.2** action set with demos/E2E (**FR-012**, **SC-006**); **approved tranches** for protocol kinds/forms/surfaces from the gap analysis (**FR-014–FR-016**, **SC-007**); living updates to **`json-render-protocol-coverage-gap.md`** (**SC-008**). App-defined action names remain extensible per **FR-011**.
 
 ## Constitution Check
 
@@ -60,22 +65,32 @@ specs/236-catalog-registry-handlers/
 ```text
 projects/ngx-smz-ui-spec/
 └── src/lib/
-    ├── catalog/           # Protocol element kinds; extend for action catalog model
+    ├── catalog/           # Protocol element kinds + action catalog model (`json-render-protocol-element-kinds.ts`)
     ├── types/             # json-render document + validation issue types
     ├── validation/        # validate-ui-specification, json-render protocol/expressions
-    └── builders/          # Fluent builders (parity with named actions as needed)
+    └── builders/          # Fluent builders (parity with kinds + named actions)
 
 projects/ngx-smz-ui-spec-render/
-└── src/lib/               # Map declarative props → SMZ tree; preserve full action payload
+└── src/lib/
+    ├── protocol/          # build-protocol-render-tree.ts — map protocol → render tree
+    ├── nodes/             # smz-json-node-host — SMZ / PrimeNG wiring
+    ├── registry/          # node-registry.ts — kind → component strategy
+    └── validation/        # validate-spec.ts — tree-level rules
 
 projects/ngx-smz-ui-spec-host/
 └── src/lib/renderer/      # UiDeclarativeRendererComponent: hostOutcome, action, stateBindingChange
 
+projects/ngx-smz-ui/         # @ngx-smz/core — SmzControlType, smz-tables, smz-dialogs, … (consumer of render mapping)
+
 demo/ui-spec-demo/
-└── src/app/               # Isolated demos per surface; registry wiring
+└── src/app/               # Isolated demos per action/kind; registry wiring
 
 e2e/
-└── *.spec.ts              # Playwright contracts for observable behavior
+└── *.spec.ts              # Playwright per action family + per major kind tranche
+
+projects/ngx-smz-ui-spec-render/docs/
+├── catalog-registry-handler-product.md   # Living checklist §5–§8
+└── json-render-protocol-coverage-gap.md    # Living checklist kinds/forms/layouts
 
 .github/workflows/
 └── e2e-demos.yml          # Build order + path filters for merge-blocking E2E
