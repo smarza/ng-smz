@@ -3,6 +3,9 @@
  * (**FR-004**, **FR-007**). Semantics align with `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md`.
  *
  * `@ngx-smz/ui-spec-render` re-exports these symbols for the render pipeline; it does not own the canonical list.
+ *
+ * Roadmap de cobertura (kinds vs `@ngx-smz/core`, PrimeNG, layouts): see
+ * `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md`.
  */
 export const JSON_RENDER_PROTOCOL_ELEMENT_KINDS = [
   'Page',
