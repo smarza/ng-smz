@@ -16,7 +16,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no unmet dependencies)
-- **[USn]**: User story from [spec.md](./spec.md) (US1–US3)
+- **[USn]**: User story from [spec.md](./spec.md) (US1–US4)
 - Every task includes at least one concrete file path
 
 ---
@@ -137,56 +137,129 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ---
 
-## Phase 7: User Story 4 — Forms tranche (SmzControlType / protocol)
+## Phase 7: User Story 4 — §2 `SmzControlType` (gap doc, linha a linha)
 
-**Goal**: Close **high-priority** form gaps in `json-render-protocol-coverage-gap.md` §2 via **new kinds** and/or **`Input` + documented `variant`/`type`** aligned to `projects/ngx-smz-ui/src/lib/modules/smz-forms/models/control-types.ts`; extend `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`, validation, `build-protocol-render-tree.ts`, `smz-json-node-host`, and `node-registry.ts`.
+**Source**: `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` §2 + `projects/ngx-smz-ui/src/lib/modules/smz-forms/models/control-types.ts`.  
+**Pattern por tarefa**: atualizar `json-render-protocol-element-kinds.ts` / tipos → `validate-json-render-protocol.ts` → `build-protocol-render-tree.ts` → `smz-json-node-host.component.ts` → `validate-spec.ts` → demo JSON em `demo/ui-spec-demo/src/assets/ui-spec/` → Vitest → marcar linha na tabela §2 do gap doc.
 
-**Tranche 1 (mínimo produto):** `TEXT_AREA`, `RADIO`, `SWITCH`, `DROPDOWN`/`Select`, `NUMBER`/`DECIMAL`, `CALENDAR` (date picker) — implementar na ordem em subtarefas ou PRs incrementais.
-
-- [ ] T046 [US4] Add protocol kinds or `Input` discriminant schema for **TEXT_AREA** in `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts` and `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts`
-- [ ] T047 [P] [US4] Map **TEXT_AREA** / **Input** textarea in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` and `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T048 [P] [US4] Add **Radio** / **RadioGroup** (or `Input` variant) mapping to SMZ controls in `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts` and host template
-- [ ] T049 [P] [US4] Add **Switch** / toggle mapping to `@ngx-smz/core` in `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T050 [US4] Add **Select / Dropdown** (and optional multi-select) declarative props + validation in `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
-- [ ] T051 [US4] Add **number/date** field mapping (NUMBER/DECIMAL/CALENDAR) with `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts` updates
-- [ ] T052 [P] [US4] Vitest for new form mappings in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts` and/or dedicated `*.spec.ts`
-- [ ] T053 [US3] Add demo + Playwright smoke for a **form tranche** screen in `demo/ui-spec-demo/src/app/pages/demos/` and `e2e/`
-
----
-
-## Phase 8: User Story 4 — Data, overlay, and layout kinds
-
-**Goal**: Add declarative kinds (thin wrappers) for prioritized **data** and **overlay** modules in `json-render-protocol-coverage-gap.md` §3–§5 (e.g. **Table**, **Tree**, **Dialog**, **Drawer**, **Tabs**); register in `node-registry.ts`, map in `build-protocol-render-tree.ts`, validate in catalog; **decide** Opção A vs B for dialog per §5.12.3 and document in `catalog-registry-handler-product.md`.
-
-- [ ] T054 [US4] Decide and document **Dialog/Drawer** strategy (state-only vs `open_dialog` actions + kinds) in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.12.3 and `specs/236-catalog-registry-handlers/spec.md` Assumptions
-- [ ] T055 [P] [US4] Add **Dialog** / **Modal** kind (or host-driven) with SMZ `smz-dialogs` in `projects/ngx-smz-ui-spec-render/src/lib/nodes/` and `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`
-- [ ] T056 [P] [US4] Add **Drawer** / side panel kind using `smz-side-content` or equivalent in `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T057 [US4] Add **DataTable** / **Table** kind mapped to `smz-tables` in `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
-- [ ] T058 [US4] Add **Tree** kind mapped to `smz-trees` in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
-- [ ] T059 [US4] Add **Tabs** / **TabPanel** kind for declarative tabbed content per gap doc §4.2 in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
-- [ ] T060 [P] [US3] Add Playwright demos for **Table** and **Dialog** (minimum) in `e2e/` and routes under `demo/ui-spec-demo/src/app/pages/demos/`
-- [ ] T061 [US4] Update `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` checklists and tables for closed items (**SC-008**)
+- [ ] T046 [US4] **§2 #1 `TEXT`**: discriminar modos de `Input` (props `type`/`variant`) para paridade com texto simples em `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` e `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T047 [US4] **§2 #2 `TEXT_AREA`**: kind ou `Input`+textarea em `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts` e mapeamento em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T048 [US4] **§2 #3 `TEXT_MASK` / `CONTENT_MASK`**: máscaras declarativas alinhadas a `SmzControlType` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T049 [US4] **§2 #4 `PASSWORD`**: confirmar/estender mapeamento password existente e catalogar props em `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
+- [ ] T050 [US4] **§2 #5 `CHECKBOX`**: verificar paridade `Checkbox` kind ↔ core e documentar em `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md`
+- [ ] T051 [US4] **§2 #6 `CHECKBOX_GROUP`**: grupo de checkboxes em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts` e template host
+- [ ] T052 [US4] **§2 #7 `SWITCH`**: toggle/Switch em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T053 [US4] **§2 #8 `RADIO`**: grupo de rádio em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` e host
+- [ ] T054 [US4] **§2 #9 `NUMBER` / `DECIMAL`**: `InputNumber` / decimal com validação em `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts`
+- [ ] T055 [US4] **§2 #10 `CURRENCY`**: campo monetário em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T056 [US4] **§2 #11 `CALENDAR`**: date picker / calendário em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T057 [US4] **§2 #12 `COLOR_PICKER`**: color picker em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T058 [US4] **§2 #13 `DROPDOWN`**: select simples em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [ ] T059 [US4] **§2 #14 `MULTI_SELECT`**: multi-select em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T060 [US4] **§2 #15 `LINKED_DROPDOWN` / `LINKED_MULTISELECT`**: dependências em cadeia + integração com `state`/`watch` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T061 [US4] **§2 #16 `FILE`**: upload de ficheiro em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T062 [US4] **§2 #17 `LIST` (lista editável)**: lista editável em `projects/ngx-smz-ui-spec-render/src/lib/nodes/` (wrapper SMZ)
+- [ ] T063 [US4] **§2 #18 `TAG_AREA` / `AUTOCOMPLETE_TAG_AREA`**: tags/autocomplete em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T064 [US4] **§2 #19 `TREE` (campo árvore)**: campo árvore (distinto de kind página `Tree`) em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [ ] T065 [US4] **§2 #20 `TEXT_BUTTON`**: padrão texto+botão SMZ em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T066 [P] [US3] Demo + Playwright **smoke de formulários** cobrindo subset crítico de §2 em `demo/ui-spec-demo/src/app/pages/demos/` e `e2e/ui-spec-protocol-forms.spec.ts`
 
 ---
 
-## Phase 9: Generic json-render mapping & skills parity
+## Phase 8: User Story 4 — §3 Módulos / superfícies `@ngx-smz/core`
 
-**Goal**: Satisfy **FR-016** — explicit mapping doc + validator behavior for generic json-render example types vs SMZ kinds; update **Cursor/skills** if present under `.cursor/skills/` for spec generation parity.
+**Source**: gap doc §3. Uma tarefa por **linha** da tabela (kind ou estratégia declarada documentada). Caminhos típicos: `projects/ngx-smz-ui/src/lib/modules/...`, `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`, `projects/ngx-smz-ui-spec-render/src/lib/`.
 
-- [ ] T062 [US4] Add mapping table **json-render generic type → SMZ kind** (or rejection code) in `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` or new `projects/ngx-smz-ui-spec-render/docs/json-render-smz-type-mapping.md`
-- [ ] T063 [US4] Implement validator messages for unknown/unmapped generic types in `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts` (or dedicated module)
-- [ ] T064 [P] [US4] Align `.cursor/skills/spec-generation/SKILL.md` and `.cursor/skills/builder-code/SKILL.md` with renderable kinds and actions (if repo uses these skills)
+- [ ] T067 [US4] **§3 `smz-dialogs`**: kind `Dialog`/`Modal` + serviço / presets em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T068 [US4] **§3 `smz-tables`**: kind `Table`/`DataTable` → `smz-tables` em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [ ] T069 [US4] **§3 `smz-trees`**: kind árvore dados em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T070 [US4] **§3 `smz-tree-with-details`**: árvore + detalhe em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T071 [US4] **§3 `smz-multi-tables`**: integração com tabs internas em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T072 [US4] **§3 `smz-charts`**: kind `Chart` em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [ ] T073 [US4] **§3 `smz-timeline`**: kind `Timeline` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T074 [US4] **§3 `smz-cards` (grids/flip)**: extensão além de `Card` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T075 [US4] **§3 `smz-menu`**: kind `Menu`/`Menubar` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T076 [US4] **§3 `smz-side-content`**: kind `Drawer`/`SidePanel` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T077 [US4] **§3 `smz-dock`**: kind `Dock` ou doc de exclusão em `specs/236-catalog-registry-handlers/spec.md`
+- [ ] T078 [US4] **§3 `smz-layouts`**: integração shell Athena/Hephaestus ou kinds `AppShell` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T079 [US4] **§3 `smz-toast` / mensagens**: primitiva `Toast` ou política só-host em `projects/ngx-smz-ui-spec-host/docs/host-integration.md`
+- [ ] T080 [US4] **§3 `smz-html-viewer`**: kind `HtmlViewer` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T081 [US4] **§3 `smz-data-info`**: kind `DataInfo` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T082 [US4] **§3 `smz-info-date`**: kind `InfoDate` ou prop em `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts`
+- [ ] T083 [US4] **§3 `smz-documents`**: kind `Documents` ou exclusão documentada
+- [ ] T084 [US4] **§3 `smz-export-dialog`**: ligação a ação `export_data` + UI em `demo/ui-spec-demo/src/app/`
+- [ ] T085 [US4] **§3 `smz-comments`**: kind `Comments` ou exclusão documentada
+- [ ] T086 [US4] **§3 `smz-excels`**: kind `Excel` / exclusão documentada
+- [ ] T087 [US4] **§3 `smz-gauge`**: kind `Gauge` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T088 [US4] **§3 `smz-faqs`**: kind `Faq` / exclusão documentada
+- [ ] T089 [US4] **§3 `smz-messages`**: kind `Messages`/`Alert` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T090 [US4] **§3 `smz-notifications`**: kind `Notifications` ou política host
+- [ ] T091 [US4] **§3 `smz-access`**: exclusão ou kind domínio em `specs/236-catalog-registry-handlers/spec.md`
+- [ ] T092 [US4] **§3 `smz-viewport`**: exclusão ou metadado host
+- [ ] T093 [US4] **§3 `smz-ui-block`**: kind `BlockUi` / integração com estado
+- [ ] T094 [US4] **§3 `smz-submit`**: alinhar com `submit_form` nomeado em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T095 [US4] **§3 standalones `easy-table`**: kind ou wrapper em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [ ] T096 [US4] **§3 `smz-drag-drop`**: kind `DragDrop` / exclusão documentada
+- [ ] T097 [US4] **§3 `smz-ui-guides`**: exclusão ou kind `Guide`
+- [ ] T098 [US4] **§3 `inject-content`**: conteúdo dinâmico em diálogo em `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (se aplicável)
 
 ---
 
-## Phase 10: Polish & cross-cutting concerns
+## Phase 9: User Story 4 — §4.2 PrimeNG “de app” (sem wrapper SMZ de primeiro nível)
+
+**Source**: gap doc §4.2 tabela.
+
+- [ ] T099 [US4] **§4.2 `Tabs`**: kind `Tabs`/`TabView` (já referido na Phase 8 — completar lazy/teclado) em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T100 [US4] **§4.2 `Panel` / `Fieldset`**: kind `Panel` em `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`
+- [ ] T101 [US4] **§4.2 `Accordion`**: kind `Accordion` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T102 [US4] **§4.2 `Stepper` / `Steps`**: kinds `Stepper`/`Step` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T103 [US4] **§4.2 `Splitter`**: kind `Splitter` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T104 [US4] **§4.2 `ScrollPanel` / `VirtualScroller`**: kind `ScrollRegion` ou props em `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts`
+- [ ] T105 [US4] **§4.2 `Paginator`**: expor paginação declarativa (isolada ou via `Table`) em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T106 [US4] **§4.2 `DataView` / `OrderList` / `PickList`**: kinds ou exclusão em `specs/236-catalog-registry-handlers/spec.md`
+- [ ] T107 [US4] **§4.2 `Galleria` / `Image`**: kind `Image`/`Gallery` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T108 [US4] **§4.2 `Rating` / `Knob` / `Slider`**: kinds de formulário rico em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [ ] T109 [US4] **§4.2 `Chip` / `AutoComplete`**: alinhar com `Tag` + `Input` em `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` (notas)
+
+---
+
+## Phase 10: User Story 4 — §5.2 Layouts enterprise
+
+**Source**: gap doc §5.2.
+
+- [ ] T110 [US4] **§5.2 Shell** (sidebar + conteúdo): kinds `AppShell`/`SidebarLayout` ou integração `smz-layouts` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T111 [US4] **§5.2 Grelha / `Column`**: kinds `Grid`/`Column` em `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`
+- [ ] T112 [US4] **§5.2 Secções com scroll**: `ScrollRegion` ou props `Stack` em `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts`
+- [ ] T113 [US4] **§5.2 `Splitter`**: duplicado §4.2 — garantir uma implementação canónica em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T114 [US4] **§5.2 `Tabs` / `TabPanel`**: coerência com T099 em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [ ] T115 [US4] **§5.2 `Stepper` / wizard**: coerência com T102
+- [ ] T116 [US4] **§5.2 `Drawer` / overlay**: coerência com T076 e decisão §5.12.3 em `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`
+- [ ] T117 [US4] **§5.2 `Breadcrumb`**: kind `Breadcrumb` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [ ] T118 [US4] **§5.2 `Toolbar`**: kind `Toolbar` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+
+---
+
+## Phase 11: §6 checklist + mapeamento genérico + skills (FR-016)
+
+**Source**: gap doc §6 + [spec.md](./spec.md) FR-016.
+
+- [ ] T119 [US4] **§6 item 1**: tabela de mapeamento explícito tipo genérico json-render → kind SMZ em `projects/ngx-smz-ui-spec-render/docs/json-render-smz-type-mapping.md` (novo ficheiro) ou secção dedicada em `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md`
+- [ ] T120 [US4] **§6 item 2**: aliases / validador para tipos genéricos em `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
+- [ ] T121 [US4] **§6 item 3**: atualizar `.cursor/skills/spec-generation/SKILL.md` e `.cursor/skills/builder-code/SKILL.md` (raiz do repositório) com subconjunto renderizável
+- [ ] T122 [US4] Validador reforçado para tipos não mapeados (mensagens estáveis) em `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
+- [ ] T123 [P] [US4] Atualizar checklist rápido § no topo de `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` quando eixos fecharem (**SC-008**)
+
+---
+
+## Phase 12: Polish & cross-cutting concerns
 
 **Purpose**: Changelog, public API docs, contract sync, builder parity for **kinds + actions**.
 
-- [ ] T065 [P] Update root `CHANGELOG.md` for user-visible changes to `@ngx-smz/ui-spec`, `@ngx-smz/ui-spec-render`, `@ngx-smz/ui-spec-host`, and `@ngx-smz/core` where touched
-- [ ] T066 [P] Add JSDoc to new public exports in `projects/ngx-smz-ui-spec/src/lib/catalog/action-catalog.types.ts`, `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts`, and new protocol exports
-- [ ] T067 Sync `specs/236-catalog-registry-handlers/contracts/named-actions-protocol.md` and `specs/236-catalog-registry-handlers/contracts/host-action-event-contract.md` with shipped TypeScript contracts
-- [ ] T068 [P] Extend `projects/ngx-smz-ui-spec/src/lib/builders/json-render-element-builder.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/ui-specification-document-builder.ts` for named **actions** and **new kinds** introduced in Phases 7–9
+- [ ] T124 [P] Update root `CHANGELOG.md` for user-visible changes to `@ngx-smz/ui-spec`, `@ngx-smz/ui-spec-render`, `@ngx-smz/ui-spec-host`, and `@ngx-smz/core` where touched
+- [ ] T125 [P] Add JSDoc to new public exports in `projects/ngx-smz-ui-spec/src/lib/catalog/action-catalog.types.ts`, `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts`, and new protocol exports
+- [ ] T126 Sync `specs/236-catalog-registry-handlers/contracts/named-actions-protocol.md` and `specs/236-catalog-registry-handlers/contracts/host-action-event-contract.md` with shipped TypeScript contracts
+- [ ] T127 [P] Extend `projects/ngx-smz-ui-spec/src/lib/builders/json-render-element-builder.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/ui-specification-document-builder.ts` for named **actions** and **new kinds** introduced em Phases 7–11
+- [ ] T128 [US4] Revisão final: marcar tabelas §2–§6 em `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` e §5.12.2 em `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` alinhados ao código (**SC-007**, **SC-008**)
 
 ---
 
@@ -200,17 +273,19 @@ description: "Task list for feature 236-catalog-registry-handlers"
 - **Phase 4 (US2)**: Depends on Phase 2; **should follow US1** so protocol validation and types stabilize before broad renderer/host changes.
 - **Phase 5 (US3)**: Depends on Phase 4 (first E2E wave); may overlap late Phase 4.
 - **Phase 6 (§5.12.2 core actions)**: Depends on Phase 4–5 foundation for named actions + registry; completes **SC-006**.
-- **Phase 7 (US4 forms)**: Depends on Phase 3–4 (stable validation + renderer patterns); can overlap Phase 6 after catalog types exist.
-- **Phase 8 (US4 data/layout)**: Depends on Phase 7 or agreed parallel ownership (different files).
-- **Phase 9 (mapping)**: Depends on Phases 7–8 for accurate kind inventory.
-- **Phase 10 (Polish)**: Depends on desired feature-complete tranches for touched packages.
+- **Phase 7 (§2 SmzControlType)**: Depends on Phase 3–4; pode sobrepor Phase 6 com cuidado em `json-render-protocol-element-kinds.ts`.
+- **Phase 8 (§3 módulos core)**: Depends on Phase 7 para convenções de kind/props; Table/Tree podem paralelizar com equipa separada.
+- **Phase 9 (§4.2 PrimeNG app)**: Depends on Phase 8 onde há sobreposição (Tabs, Splitter).
+- **Phase 10 (§5.2 layouts)**: Depends on Phase 9 para não duplicar `Tabs`/`Stepper`/`Splitter`.
+- **Phase 11 (§6 + FR-016)**: Depends on Phases 7–10 para inventário real de kinds.
+- **Phase 12 (Polish)**: Depends on Phases 1–11 conforme pacotes tocados.
 
 ### User story dependencies
 
 - **US1**: After Foundational — no dependency on US2/US3/US4.
 - **US2**: After Foundational; **logically after US1** validation contracts.
 - **US3**: After US2 for handler E2E; extends through Phase 6 for full action matrix.
-- **US4**: After Foundational; **Phases 7–9** — can parallelize with Phase 6 once types/registry are stable (coordinate `json-render-protocol-element-kinds.ts` merges).
+- **US4**: After Foundational; **Phases 7–11** — paralelizar por ficheiro; coordenar merges em `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`.
 
 ### Parallel opportunities
 
@@ -218,8 +293,8 @@ description: "Task list for feature 236-catalog-registry-handlers"
 - **Phase 3**: T007 and T008 parallel; T009–T011 mostly sequential within US1.
 - **Phase 4**: T012 parallel to implementation once event type (T013) is defined; T013–T017 parallel tracks if coordinated (render tree vs node host).
 - **Phase 5**: T023–T025 parallel; T026–T027 parallel.
-- **Phase 6–9**: Many [P] tasks across `ui-spec` vs `ui-spec-render` vs demo.
-- **Phase 10**: T065–T068 parallel where different files.
+- **Phase 6–11**: Many [P] tasks across `ui-spec` vs `ui-spec-render` vs `ngx-smz-ui` vs demo.
+- **Phase 12**: T124–T128 parallel where different files.
 
 ---
 
@@ -249,11 +324,13 @@ description: "Task list for feature 236-catalog-registry-handlers"
 ### Tranches recomendadas
 
 1. **Tranche A — Infra de ações**: Phases 1–5 (validação, eventos nomeados, registry, primeira onda E2E).
-2. **Tranche B — Núcleo §5.12.2**: Phase 6 até fechar **SC-006** (todas as ações do documento de produto com demo/E2E ou exceção documentada).
-3. **Tranche C — Formulários**: Phase 7 (SmzControlType / protocol §2).
-4. **Tranche D — Dados & overlays**: Phase 8 (Table, Tree, Dialog, Drawer, Tabs…).
-5. **Tranche E — Paridade doc genérica**: Phase 9 (**FR-016**, skills).
-6. **Tranche F**: Phase 10 (polish, builders, CHANGELOG).
+2. **Tranche B — Núcleo §5.12.2**: Phase 6 até fechar **SC-006**.
+3. **Tranche C — §2 completo**: Phase 7 (cada `SmzControlType` do gap doc).
+4. **Tranche D — §3 módulos core**: Phase 8.
+5. **Tranche E — §4.2 PrimeNG app**: Phase 9.
+6. **Tranche F — §5.2 layouts enterprise**: Phase 10.
+7. **Tranche G — §6 + skills**: Phase 11.
+8. **Tranche H**: Phase 12 (polish, builders, CHANGELOG, revisão final gap doc).
 
 ### Incremental delivery
 
@@ -263,7 +340,7 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 
 - Após **Phase 3**: validação de catálogo está sólida (**US1**).
 - Após **Phase 6**: ações de referência completas (**SC-006**).
-- Após **Phase 8–9**: **US4** em estado alinhado com gap doc para a tranche acordada.
+- Após **Phases 7–11**: **US4** alinhado ao gap doc (**SC-007**); após **Phase 12** revisão final (**SC-008**).
 
 ---
 
@@ -277,21 +354,23 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 | US2 | T012–T022 | 11 |
 | US3 | T023–T031 | 9 |
 | §5.12.2 core actions | T036–T045 | 10 |
-| US4 forms | T046–T053 | 8 |
-| US4 data/layout | T054–T061 | 8 |
-| Mapping & skills | T062–T064 | 3 |
-| Polish | T065–T068 | 4 |
-| **Total** | **T001–T068** | **64** |
+| §2 SmzControlType | T046–T066 | 21 |
+| §3 módulos core | T067–T098 | 32 |
+| §4.2 PrimeNG app | T099–T109 | 11 |
+| §5.2 layouts | T110–T118 | 9 |
+| §6 + mapping + skills | T119–T123 | 5 |
+| Polish + revisão gap | T124–T128 | 5 |
+| **Total** | **T001–T031, T036–T128** | **124** |
 
 | User story | Task IDs (approx.) | Count |
 |------------|-------------------|------:|
 | US1 | T007–T011 | 5 |
 | US2 | T012–T022, T036–T043 | 21 |
-| US3 | T023–T031, T044–T045, T053, T060 | 14 |
-| US4 | T046–T049, T050–T064 | 19 |
-| Cross-cutting | T001–T006, T065–T068 | 10 |
+| US3 | T023–T031, T044–T045, T066 | 12 |
+| US4 | T046–T065, T067–T123, T128 | 85 |
+| Cross-cutting | T001–T006, T124–T127 | 11 |
 
-**Format validation**: All tasks use `- [ ]`, sequential `T###` through **T068**, optional `[P]`, `[USn]` on user-story phases, and include explicit repository file paths.
+**Format validation**: All tasks use `- [ ]`, sequential IDs **T001–T031**, **T036–T128** (T032–T035 reservados/não usados historicamente), optional `[P]`, `[USn]`, and include explicit repository file paths.
 
 ---
 
@@ -301,4 +380,5 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 - After tasks touching **demos**, run demo build/serve locally and **`pnpm` E2E** scripts per `quickstart.md`.
 - Keep **ui-spec** free of imports from `@ngx-smz/ui-spec-render` / `@ngx-smz/ui-spec-host` / `@ngx-smz/core` (Principle XIII).
 - **Phase 4 (T012–T022)** e **Phase 6 (T036–T045)** podem sobrepor-se conceptualmente (handlers de referência); ao implementar, **fundir** ou marcar tarefas como concluídas na mesma PR quando o critério **SC-006** estiver satisfeito.
-- **Tranche de formulários** (Phase 7): a lista TEXT_AREA … CALENDAR é **mínimo**; linhas adicionais da tabela §2 do gap doc (máscaras, ficheiro, árvore como campo, …) entram em **sub-tranches** futuras ou expandem `tasks.md` — atualizar o doc de lacunas quando fechar cada grupo.
+- **Phase 7**: cobre **todas** as linhas §2 (#1–#20) com tarefas **T046–T065**; T066 = demo/E2E agregado.
+- Linha **§3 `smz-router-params`** (metadados host): documentar em `projects/ngx-smz-ui-spec-host/docs/host-integration.md` em conjunto com **T117**/`navigate` se ainda não existir.
