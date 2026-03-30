@@ -5,7 +5,7 @@
  * | Class | Cases in this file |
  * |-------|-------------------:|
  * | UNKNOWN_ACTION | 1 |
- * | ACTION_PARAMS | 3 |
+ * | ACTION_PARAMS | 4 |
  * | INVALID_ACTION_WIRE_SHAPE | 2 |
  * | UNKNOWN_CATALOG_KIND | 1 |
  * | FORM_NOT_FOUND | 1 |
@@ -120,6 +120,27 @@ describe('validateUiSpecification — catalog & protocol matrix (US1, SC-003)', 
     );
 
     expect(issues.some((i) => i.code === 'ACTION_PARAMS')).toBe(true);
+  });
+
+  it('navigate satisfies catalog requiredParams.to when params.url is set (alias)', () => {
+    const issues = validateUiSpecification(
+      {
+        version: '1.0.0',
+        root: 'b1',
+        elements: {
+          b1: {
+            type: 'Button',
+            props: {
+              label: 'Go',
+              action: { name: 'navigate', params: { url: '/allowed' } },
+            },
+          },
+        },
+      },
+      { catalog: sampleCatalog },
+    );
+
+    expect(issues.some((i) => i.code === 'ACTION_PARAMS')).toBe(false);
   });
 
   it('INVALID_ACTION_WIRE_SHAPE: legacy `type` field is rejected', () => {

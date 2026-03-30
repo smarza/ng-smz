@@ -9,6 +9,7 @@ import Aura from '@primeuix/themes/aura';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
 
 import { routes } from './app.routes';
+import { DeclarativeDemoUiSpecState } from './declarative-actions/declarative-demo-ngxs.state';
 import { UiBuilder } from './globals/smz-ui-config-builder';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
@@ -31,6 +32,7 @@ export const appConfig: ApplicationConfig = {
     importProvidersFrom(
       NgxSmzUiModule.forRoot(UiBuilder),
       NgxsModule.forRoot(buildState(), { developmentMode: true }),
+      NgxsModule.forFeature([DeclarativeDemoUiSpecState]),
       NgxsRouterPluginModule.forRoot(),
     ),
     {

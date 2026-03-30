@@ -123,6 +123,16 @@ export function validateCatalogNamedActionWireShape(
   return true;
 }
 
+/**
+ * Catalog **`navigate`** accepts **`params.to`** or **`params.url`** as documented aliases for the destination.
+ */
+function navigateDestinationPresent(params: Readonly<Record<string, unknown>> | undefined): boolean {
+  const to = params?.['to'];
+  const url = params?.['url'];
+
+  return (typeof to === 'string' && to !== '') || (typeof url === 'string' && url !== '');
+}
+
 function validateSubmitFormActionAgainstForms(
   actionName: string,
   params: Readonly<Record<string, unknown>> | undefined,
@@ -181,9 +191,26 @@ function validateActionAgainstCatalogDefinition(
     return;
   }
 
+  let requiredKeys = contract.requiredParams;
+
+  if (actionName === 'navigate' && requiredKeys.includes('to')) {
+    if (!navigateDestinationPresent(params)) {
+      pushIssue(
+        issues,
+        UiSpecificationValidationIssueCode.ACTION_PARAMS,
+        `Action "navigate" requires params.to or params.url (destination) per catalog "${catalog.catalogId}".`,
+        nodeId,
+      );
+
+      return;
+    }
+
+    requiredKeys = requiredKeys.filter((key) => key !== 'to');
+  }
+
   const paramBag = params ?? {};
 
-  for (const key of contract.requiredParams) {
+  for (const key of requiredKeys) {
     if (!(key in paramBag) || paramBag[key] === undefined) {
       pushIssue(
         issues,

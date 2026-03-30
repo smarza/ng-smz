@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
 import type { SmzNavigateRendererActionEvent, SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
 
 import {
@@ -8,6 +9,7 @@ import {
   DECLARATIVE_DEMO_NAVIGATE_PATH_PREFIX_ALLOWLIST,
   getDeclarativeDemoApiCallOriginPrefixAllowlist,
 } from './declarative-action-allowlists';
+import { RegistryDispatchDemoAction } from './declarative-demo-ngxs.state';
 
 /**
  * Reference routing of **catalog-named** `action` events (**FR-005**): Router, HTTP, and NGXS-style dispatch.
@@ -18,6 +20,8 @@ export class DeclarativeActionHandlersService {
   private readonly router = inject(Router);
 
   private readonly httpClient = inject(HttpClient);
+
+  private readonly store = inject(Store);
 
   /**
    * Entry point for the demo host: resolve **`actionName`** + **`params`** (and **form context** when present).
@@ -38,6 +42,12 @@ export class DeclarativeActionHandlersService {
 
     case 'dispatch': {
       this.handleDispatch(event);
+
+      return;
+    }
+
+    case 'export_data': {
+      this.handleExportData(event);
 
       return;
     }
@@ -111,13 +121,73 @@ export class DeclarativeActionHandlersService {
 
     const actionType = typeof event.params['type'] === 'string' ? event.params['type'] : '';
 
+    if (actionType === RegistryDispatchDemoAction.type) {
+      const dispatchPayload = event.params['payload'];
+      const scenario =
+        isPlainObject(dispatchPayload) && typeof dispatchPayload['scenario'] === 'string'
+          ? dispatchPayload['scenario']
+          : 'unknown';
+
+      this.store.dispatch(new RegistryDispatchDemoAction({ scenario }));
+
+      return;
+    }
+
     if (actionType === '' || !actionType.startsWith('[')) {
       return;
     }
 
-    const payload = event.params['payload'];
+    const noopDispatchPayload = event.params['payload'];
 
     // eslint-disable-next-line no-console -- demo reference: production apps wire `Store.dispatch(MyAction)` here
-    console.log('[declarative-demo] dispatch (no-op):', actionType, payload);
+    console.log('[declarative-demo] dispatch (no-op):', actionType, noopDispatchPayload);
   }
+
+  private handleExportData(event: SmzRendererActionEvent): void {
+    if (event.actionName !== 'export_data') {
+      return;
+    }
+
+    const format = typeof event.params['format'] === 'string' ? event.params['format'].toLowerCase() : '';
+
+    if (format !== 'csv' && format !== 'pdf' && format !== 'json') {
+      return;
+    }
+
+    if (format === 'json') {
+      const jsonBlob = new Blob([JSON.stringify({ exported: true, source: 'declarative-demo' })], {
+        type: 'application/json',
+      });
+
+      this.triggerBlobDownload(jsonBlob, 'export.json');
+
+      return;
+    }
+
+    if (format === 'csv') {
+      const csvBlob = new Blob(['name,value\ndemo,1\n'], { type: 'text/csv;charset=utf-8' });
+
+      this.triggerBlobDownload(csvBlob, 'export.csv');
+
+      return;
+    }
+
+    const pdfBlob = new Blob(['%PDF-1.4 demo placeholder'], { type: 'application/pdf' });
+
+    this.triggerBlobDownload(pdfBlob, 'export.pdf');
+  }
+
+  private triggerBlobDownload(blob: Blob, filename: string): void {
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

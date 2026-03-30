@@ -29,6 +29,9 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       { path: 'demos/registry-http', label: 'Registry — HTTP (apiCall)' },
       { path: 'demos/registry-router', label: 'Registry — Router (navigate)' },
       { path: 'demos/registry-dispatch', label: 'Registry — dispatch' },
+      { path: 'demos/registry-export', label: 'Registry — export_data' },
+      { path: 'demos/registry-set-state', label: 'Registry — setState' },
+      { path: 'demos/registry-validate-form', label: 'Registry — validateForm + submit' },
     ],
   },
 ];

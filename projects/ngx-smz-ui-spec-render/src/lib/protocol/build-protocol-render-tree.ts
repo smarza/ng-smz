@@ -274,6 +274,7 @@ function mapButton(node: ProtocolNestedNode): JsonRenderTreeNode {
       ...(variant === 'secondary' ? { variant: 'secondary' } : { variant: 'primary' }),
       ...(isPlainObject(action) ? { action } : {}),
     },
+    ...(node.on !== undefined ? { on: { ...node.on } } : {}),
   };
 }
 

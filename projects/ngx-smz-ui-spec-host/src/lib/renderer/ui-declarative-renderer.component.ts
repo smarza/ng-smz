@@ -174,37 +174,116 @@ export class UiDeclarativeRendererComponent {
   }
 
   private emitButtonCatalogAction(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
-    const action = node.props?.['action'];
+    const resolved = resolveCatalogActionFromButtonNode(node);
 
-    if (!isPlainObject(action) || typeof action['name'] !== 'string' || action['name'] === '') {
+    if (resolved === undefined) {
       return;
     }
 
-    if (isCatalogSubmitFormActionName(action['name'])) {
-      this.emitSubmitFormCatalogAction(node, forms);
+    if (isCatalogSubmitFormActionName(resolved.name)) {
+      this.emitSubmitFormFromResolved(resolved, forms);
 
       return;
     }
 
-    const params = isPlainObject(action['params']) ? action['params'] : {};
+    if (resolved.name === 'validateForm') {
+      this.emitValidateFormCatalogAction(node, resolved.params, forms);
+
+      return;
+    }
 
     this.action.emit({
-      actionName: action['name'],
-      params: { ...params },
+      actionName: resolved.name,
+      params: { ...resolved.params },
     });
   }
 
-  private emitSubmitFormCatalogAction(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
-    const action = node.props?.['action'];
+  private emitSubmitFormFromResolved(
+    resolved: { readonly name: string; readonly params: Record<string, unknown> },
+    forms: CollectedFormModels,
+  ): void {
+    const params = resolved.params;
+    const formId = typeof params['formId'] === 'string' ? params['formId'] : '';
 
-    if (!isPlainObject(action)) {
+    if (formId === '') {
       return;
     }
 
-    const params = isPlainObject(action['params']) ? action['params'] : undefined;
-    const formId = typeof params?.['formId'] === 'string' ? params['formId'] : '';
+    const afterValidateStatePath =
+      typeof params['afterValidateStatePath'] === 'string' ? params['afterValidateStatePath'] : '';
+
+    queueMicrotask(() => {
+      let liveFormGroup = this.resolveLiveFormGroup(formId, forms);
+
+      if (liveFormGroup === undefined) {
+        const model = this.renderModel().jsonRenderTreeSpec;
+
+        if (model !== undefined) {
+          const formNode = findFormNodeByFormId(model.root, formId);
+
+          if (formNode !== undefined) {
+            liveFormGroup = createFormGroupFromFormSubtree(formNode);
+          }
+        }
+      }
+
+      if (liveFormGroup === undefined) {
+        return;
+      }
+
+      applySubmitAttemptValidationFeedback(liveFormGroup);
+      this.changeDetectorRef.markForCheck();
+
+      if (afterValidateStatePath !== '') {
+        const specState = this.readRootSpecificationState();
+        const snapshot = readStateAtPath(specState, afterValidateStatePath);
+
+        if (!isPlainObject(snapshot) || snapshot['valid'] !== true) {
+          return;
+        }
+      }
+
+      const validationMessagesByField = this.resolveValidationMessagesByField(formId, forms);
+      const validationErrors = collectFormValidationIssues(liveFormGroup, validationMessagesByField);
+      const value = liveFormGroup.getRawValue() as Record<string, unknown>;
+
+      this.action.emit({
+        actionName: 'submit_form',
+        params: { ...params, formId },
+        formContext: {
+          formId,
+          value,
+          valid: liveFormGroup.valid,
+          dirty: liveFormGroup.dirty,
+          touched: liveFormGroup.touched,
+          validationErrors,
+        },
+      });
+    });
+  }
+
+  private emitValidateFormCatalogAction(
+    node: JsonRenderTreeNode,
+    params: Record<string, unknown>,
+    forms: CollectedFormModels,
+  ): void {
+    const treeSpec = this.renderModel().jsonRenderTreeSpec;
+
+    if (treeSpec === undefined) {
+      return;
+    }
+
+    const formIdFromParams = typeof params['formId'] === 'string' ? params['formId'] : '';
+    const formId =
+      formIdFromParams !== '' ? formIdFromParams : findEnclosingFormIdForButton(treeSpec.root, node.id) ?? '';
 
     if (formId === '') {
+      return;
+    }
+
+    const statePath = typeof params['statePath'] === 'string' ? params['statePath'] : '';
+
+    if (statePath === '') {
       return;
     }
 
@@ -232,21 +311,31 @@ export class UiDeclarativeRendererComponent {
 
       const validationMessagesByField = this.resolveValidationMessagesByField(formId, forms);
       const validationErrors = collectFormValidationIssues(liveFormGroup, validationMessagesByField);
-      const value = liveFormGroup.getRawValue() as Record<string, unknown>;
+      const errorsByField: Record<string, string[]> = {};
 
-      this.action.emit({
-        actionName: 'submit_form',
-        params: params !== undefined ? { ...params, formId } : { formId },
-        formContext: {
-          formId,
-          value,
+      for (const issue of validationErrors) {
+        errorsByField[issue.controlPath] = issue.messages;
+      }
+
+      this.stateBindingChange.emit({
+        type: 'state_patch',
+        path: statePath,
+        value: {
           valid: liveFormGroup.valid,
-          dirty: liveFormGroup.dirty,
-          touched: liveFormGroup.touched,
-          validationErrors,
+          errors: errorsByField,
         },
       });
     });
+  }
+
+  private readRootSpecificationState(): unknown {
+    const raw = this.spec();
+
+    if (!isPlainObject(raw)) {
+      return undefined;
+    }
+
+    return raw['state'];
   }
 
   private emitNavigateActionForLink(node: JsonRenderTreeNode): void {
@@ -323,4 +412,77 @@ function findFormNodeByFormId(root: JsonRenderTreeNode, formId: string): JsonRen
   }
 
   return undefined;
+}
+
+function findEnclosingFormIdForButton(root: JsonRenderTreeNode, buttonId: string): string | undefined {
+  function walk(node: JsonRenderTreeNode, enclosingFormId: string | undefined): string | undefined {
+    if (node.id === buttonId) {
+      return enclosingFormId;
+    }
+
+    const nextFormId =
+      node.type === 'Form' && typeof node.props?.['formId'] === 'string' ? node.props['formId'] : enclosingFormId;
+
+    for (const child of node.children ?? []) {
+      const found = walk(child, nextFormId);
+
+      if (found !== undefined) {
+        return found;
+      }
+    }
+
+    return undefined;
+  }
+
+  return walk(root, undefined);
+}
+
+function resolveCatalogActionFromButtonNode(
+  node: JsonRenderTreeNode,
+): { readonly name: string; readonly params: Record<string, unknown> } | undefined {
+  const on = node.on;
+
+  if (isPlainObject(on)) {
+    const press = on['press'];
+
+    if (isPlainObject(press)) {
+      if (typeof press['name'] === 'string' && press['name'] !== '') {
+        const pressParams = isPlainObject(press['params']) ? press['params'] : {};
+
+        return { name: press['name'], params: { ...pressParams } };
+      }
+
+      if (typeof press['action'] === 'string' && press['action'] !== '') {
+        const pressParams = isPlainObject(press['params']) ? press['params'] : {};
+
+        return { name: press['action'], params: { ...pressParams } };
+      }
+    }
+  }
+
+  const action = node.props?.['action'];
+
+  if (isPlainObject(action) && typeof action['name'] === 'string' && action['name'] !== '') {
+    const actionParams = isPlainObject(action['params']) ? action['params'] : {};
+
+    return { name: action['name'], params: { ...actionParams } };
+  }
+
+  return undefined;
+}
+
+function readStateAtPath(state: unknown, path: string): unknown {
+  const trimmed = path.replace(/^\//, '');
+  const parts = trimmed.split('/').filter((part) => part.length > 0);
+  let current: unknown = state;
+
+  for (const part of parts) {
+    if (!isPlainObject(current)) {
+      return undefined;
+    }
+
+    current = current[part];
+  }
+
+  return current;
 }

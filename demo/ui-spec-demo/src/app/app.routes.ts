@@ -36,6 +36,27 @@ export const routes: Routes = [
             (m) => m.RegistryDispatchDemoComponent,
           ),
       },
+      {
+        path: 'demos/registry-export',
+        loadComponent: () =>
+          import('./pages/demos/registry-handler-demos/registry-export-demo.component').then(
+            (m) => m.RegistryExportDemoComponent,
+          ),
+      },
+      {
+        path: 'demos/registry-set-state',
+        loadComponent: () =>
+          import('./pages/demos/registry-handler-demos/registry-set-state-demo.component').then(
+            (m) => m.RegistrySetStateDemoComponent,
+          ),
+      },
+      {
+        path: 'demos/registry-validate-form',
+        loadComponent: () =>
+          import('./pages/demos/registry-handler-demos/registry-validate-form-demo.component').then(
+            (m) => m.RegistryValidateFormDemoComponent,
+          ),
+      },
     ],
   },
 ];

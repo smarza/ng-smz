@@ -124,17 +124,17 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 **Independent test**: Cada linha da tabela §5.12.2 pode ser demonstrada na demo e coberta por teste de browser (ou exceção documentada para runtime puramente interno).
 
-- [ ] T036 [US2] Implement reference **dispatch** (NGXS/store) wiring and demo spec in `demo/ui-spec-demo/src/app/` and `demo/ui-spec-demo/src/assets/ui-spec/` (extend **T021** dispatch/registry wiring if it already exists—do not duplicate handlers; merge or close **T021** when **SC-006** for `dispatch` is satisfied here)
-- [ ] T037 [US2] Implement **navigate** named action with **`url`/`to` aliases** in catalog validator and host payload in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`
-- [ ] T038 [US2] Implement **submit_form** end-to-end as the canonical catalog action in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` and `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (§5.12.2; **FR-008** — only explicit submit sends form payload per product rules)
-- [ ] T039 [US2] Implement **apiCall** reference handler with allowlist in `demo/ui-spec-demo/src/app/` and security notes in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.6
-- [ ] T040 [US2] Implement **export_data** handler (csv/pdf/json) in demo or shared helper under `demo/ui-spec-demo/src/app/`
-- [ ] T041 [US2] Implement **setState** (runtime internal handler and/or registry) for `watch`/cascade flows per `specs/236-catalog-registry-handlers/contracts/named-actions-protocol.md` and FR-013
-- [ ] T042 [US2] Implement **validateForm** (batch validation + `statePath` result) in renderer/host and `projects/ngx-smz-ui-spec/src/lib/validation/` as needed
-- [ ] T043 [US2] Implement **submitForm** / **submit_form** alias chain with `validateForm` per FR-013 in `projects/ngx-smz-ui-spec-render/src/lib/` and host (**FR-008** / **FR-013** — gating submit after validation without duplicating bind-state semantics)
-- [ ] T044 [P] [US3] Add Playwright coverage for each core action not yet covered by T023–T025 in `e2e/` (e.g. `e2e/ui-spec-registry-export.spec.ts`, `e2e/ui-spec-registry-validate-form.spec.ts` — adjust filenames to match matrix)
-- [ ] T045 [US3] Mark **§5.12.2 Implementado** checkboxes and update §8.2 matrix in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`
-- [ ] T129 [US2] **FR-017**: Implement reference **`log_event`** / **`analytics`** with demo + Playwright to the same bar as other reference actions **or** document **exclusion + rationale** in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §8.2 (no ambiguous “maybe later” row)
+- [x] T036 [US2] Implement reference **dispatch** (NGXS/store) wiring and demo spec in `demo/ui-spec-demo/src/app/` and `demo/ui-spec-demo/src/assets/ui-spec/` (extend **T021** dispatch/registry wiring if it already exists—do not duplicate handlers; merge or close **T021** when **SC-006** for `dispatch` is satisfied here)
+- [x] T037 [US2] Implement **navigate** named action with **`url`/`to` aliases** in catalog validator and host payload in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`
+- [x] T038 [US2] Implement **submit_form** end-to-end as the canonical catalog action in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` and `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (§5.12.2; **FR-008** — only explicit submit sends form payload per product rules)
+- [x] T039 [US2] Implement **apiCall** reference handler with allowlist in `demo/ui-spec-demo/src/app/` and security notes in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.6
+- [x] T040 [US2] Implement **export_data** handler (csv/pdf/json) in demo or shared helper under `demo/ui-spec-demo/src/app/`
+- [x] T041 [US2] Implement **setState** (runtime internal handler and/or registry) for `watch`/cascade flows per `specs/236-catalog-registry-handlers/contracts/named-actions-protocol.md` and FR-013
+- [x] T042 [US2] Implement **validateForm** (batch validation + `statePath` result) in renderer/host and `projects/ngx-smz-ui-spec/src/lib/validation/` as needed
+- [x] T043 [US2] Implement **submitForm** / **submit_form** alias chain with `validateForm` per FR-013 in `projects/ngx-smz-ui-spec-render/src/lib/` and host (**FR-008** / **FR-013** — gating submit after validation without duplicating bind-state semantics)
+- [x] T044 [P] [US3] Add Playwright coverage for each core action not yet covered by T023–T025 in `e2e/` (e.g. `e2e/ui-spec-registry-export.spec.ts`, `e2e/ui-spec-registry-validate-form.spec.ts` — adjust filenames to match matrix)
+- [x] T045 [US3] Mark **§5.12.2 Implementado** checkboxes and update §8.2 matrix in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`
+- [x] T129 [US2] **FR-017**: Implement reference **`log_event`** / **`analytics`** with demo + Playwright to the same bar as other reference actions **or** document **exclusion + rationale** in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §8.2 (no ambiguous “maybe later” row)
 
 ---
 

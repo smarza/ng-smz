@@ -25,6 +25,10 @@ export interface JsonRenderTreeNode {
   type: JsonRenderTreeNodeType;
   props?: Record<string, unknown>;
   children?: JsonRenderTreeNode[];
+  /**
+   * Protocol interaction hooks (e.g. `on.press` with `validateForm`) preserved from the flat document.
+   */
+  on?: Readonly<Record<string, unknown>>;
 }
 
 /**

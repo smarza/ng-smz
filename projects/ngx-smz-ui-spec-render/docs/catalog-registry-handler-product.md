@@ -179,6 +179,8 @@ Recursos:
 - [ ] Integração com **HttpClient** (timeouts, retry, cancelamento), **Router**, **NGXS** / signals.
 - [ ] Tratamento de **erro de servidor** (mapeamento para mensagens na spec ou `state`).
 
+**Referência implementada (demo `ui-spec-demo`):** o registry (`declarative-action-handlers.service.ts`) aplica **allowlist** de método HTTP (`GET` / `POST`), **prefixos de origem** para URLs de `apiCall`, e **prefixos de caminho** para destinos `navigate`. Pedidos fora da política são **no-op** (sem rede, sem navegação), reduzindo risco de SSRF e de navegação arbitrária a partir de JSON não confiável.
+
 ---
 
 ### 5.7 Estado, bindings e submit (coerência)
@@ -262,14 +264,14 @@ Estas entradas devem existir no **catálogo de referência** (ou equivalente ger
 
 | # | Action | Params (mínimo conceptual) | Onde entra no produto | Implementado |
 |---|--------|-----------------------------|------------------------|--------------|
-| 1 | **`dispatch`** | Tipo/nome da ação NGXS + `payload` tipado (schema no catálogo) | §5.6 store, §8 handler NGXS, refresh de dados, comandos de domínio | [ ] |
-| 2 | `navigate` | Destino (`url`/`to`), opcional query/fragment se o schema o permitir | §5.4 evento de navegação, §5.6 Router, §8 matriz E2E Router | [ ] |
-| 3 | `submit_form` | `formId` (+ metadados opcionais acordados no catálogo) | §5.1, §5.4 payload de form, §5.7, §8 matriz `submit_form` | [ ] |
-| 4 | `apiCall` | `endpoint`, `method`; extensível para body, headers, `operationId` | §5.6 HttpClient direto, allowlist, §8 handler HTTP | [ ] |
-| 5 | `export_data` | `format` (`csv` \| `pdf` \| `json`) | Exportação; alinhamento com doc json-render | [ ] |
-| 6 | `setState` | `statePath`, `value` | Watchers em cascata, reset de campo (ex.: doc `city`/`country`) | [ ] |
-| 7 | `validateForm` | `statePath` (resultado `{ valid: boolean }` ou equivalente) | §5.3 validação, §5.7 coerência com submit | [ ] |
-| 8 | `submitForm` | Alias / cadeia com `validateForm` | Encadeamento na doc upstream; alinhar com `submit_form` | [ ] |
+| 1 | **`dispatch`** | Tipo/nome da ação NGXS + `payload` tipado (schema no catálogo) | §5.6 store, §8 handler NGXS, refresh de dados, comandos de domínio | [x] |
+| 2 | `navigate` | Destino (`url`/`to`), opcional query/fragment se o schema o permitir | §5.4 evento de navegação, §5.6 Router, §8 matriz E2E Router | [x] |
+| 3 | `submit_form` | `formId` (+ metadados opcionais acordados no catálogo) | §5.1, §5.4 payload de form, §5.7, §8 matriz `submit_form` | [x] |
+| 4 | `apiCall` | `endpoint`, `method`; extensível para body, headers, `operationId` | §5.6 HttpClient direto, allowlist, §8 handler HTTP | [x] |
+| 5 | `export_data` | `format` (`csv` \| `pdf` \| `json`) | Exportação; alinhamento com doc json-render | [x] |
+| 6 | `setState` | `statePath`, `value` | Watchers em cascata, reset de campo (ex.: doc `city`/`country`) | [x] |
+| 7 | `validateForm` | `statePath` (resultado `{ valid: boolean }` ou equivalente) | §5.3 validação, §5.7 coerência com submit | [x] |
+| 8 | `submitForm` | Alias / cadeia com `validateForm` | Encadeamento na doc upstream; alinhar com `submit_form` | [x] |
 
 **Extensão de aplicação:** qualquer outro `name` (ex.: `loadCities`) é válido se **constar no catálogo** da app e tiver handler no registry (§5.2 política de extensão).
 
@@ -277,7 +279,7 @@ Estas entradas devem existir no **catálogo de referência** (ou equivalente ger
 
 | # | Action | Params (mínimo conceptual) | Motivo | Implementado |
 |---|--------|-----------------------------|--------|----------------|
-| O1 | `log_event` / `analytics` | Nome do evento + payload não sensível | §5.10 só se quiseres telemetria declarativa na spec | [ ] |
+| O1 | `log_event` / `analytics` | Nome do evento + payload não sensível | §5.10 só se quiseres telemetria declarativa na spec | [x] **Excluído** no demo/registry de referência v1: sem linha dedicada em §8.2; telemetria fica em código de aplicação ou handler opcional registado pela app (**FR-017** — sem estado “talvez depois”). |
 
 **UI declarativa avançada (diálogo, drawer):** a doc json-render não fixa nomes para “abrir modal”. O produto pode:
 
@@ -358,8 +360,11 @@ Cada linha deve ter **rota ou secção de demo** + **ficheiro E2E** quando a fea
 | **`stateBindingChange`** | Patches após edição | Login com `$bindState` | `ui-spec-ui-render-state-binding.spec.ts` |
 | **Handler HTTP** (registry → `HttpClient`) | GET/POST allowlisted (rede observável) | `/demos/registry-http` (`registry-http-demo`) | `e2e/ui-spec-registry-http.spec.ts` |
 | **Handler Router** (registry → `Router`) | `navigateByUrl` para rota allowlisted | `/demos/registry-router` (`registry-router-demo`) | `e2e/ui-spec-registry-router.spec.ts` |
-| **Handler dispatch** (NGXS-style `dispatch` → `Store.dispatch` na app) | Payload `params.type` + `params.payload` no action log; referência demo faz log | `/demos/registry-dispatch` (`registry-dispatch-demo`) | `e2e/ui-spec-registry-dispatch.spec.ts` |
-| **Novas ações de catálogo** (ver [§5.12](#512-actions-suportadas-no-catálogo-produto-final): prioridade **`dispatch`**, depois `submit_form`, `navigate`, `apiCall`, `export_data`, `setState`, `validateForm`, …) | Uma demo + E2E por tipo assim que existir no protocolo | A definir por feature | A definir por feature |
+| **Handler dispatch** (NGXS-style `dispatch` → `Store.dispatch` na app) | `Store.dispatch` para `[UiSpecDemo] RegistryDispatch`; payload no action log | `/demos/registry-dispatch` (`registry-dispatch-demo`) | `e2e/ui-spec-registry-dispatch.spec.ts` |
+| **`export_data`** | Download de ficheiro (formato allowlisted no handler de referência) | `/demos/registry-export` (`registry-export-demo`) | `e2e/ui-spec-registry-export.spec.ts` |
+| **`setState`** | Merge de `statePath` + `value` no `spec.state` do host de demo | `/demos/registry-set-state` (`registry-set-state-demo`) | `e2e/ui-spec-registry-set-state.spec.ts` |
+| **`validateForm` + `submit_form` (cadeia)** | `validateForm` via `on.press` + patch de estado; `submit_form` com `afterValidateStatePath` | `/demos/registry-validate-form` (`registry-validate-form-demo`) | `e2e/ui-spec-registry-validate-form.spec.ts` |
+| **`log_event` / `analytics` (opcional)** | Ver **§5.12.3 O1** — excluído no registry de referência v1 | — | — |
 
 *Novas linhas de handler ou ações §5.12 seguem o mesmo critério: **demo isolada** + **E2E** antes de considerar a superfície fechada.*
 
