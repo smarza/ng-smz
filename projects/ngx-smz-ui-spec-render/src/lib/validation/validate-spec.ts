@@ -4,6 +4,7 @@ import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol
 import { normalizeJsonRenderTreeInput } from '../import/normalize-json-render-tree-input';
 import type { JsonRenderTreeNode, JsonRenderTreeSpec } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
+import { isSmzJsonDialogPresetId } from '../nodes/smz-json-dialog-presets';
 import { resolveNavigateDestinationFromParams, validateNavigateTarget } from './navigate-target';
 
 /**
@@ -462,6 +463,91 @@ function validateRequiredProps(
           nodeId,
         });
       }
+    }
+
+    break;
+  }
+
+  case 'Dialog': {
+    const presetId = props['presetId'];
+
+    if (
+      presetId !== undefined &&
+      (typeof presetId !== 'string' || presetId === '' || !isSmzJsonDialogPresetId(presetId))
+    ) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.presetId to be a known Smz dialog preset id (Message, Confirmation, …) when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const startVisible = props['startVisible'];
+
+    if (startVisible !== undefined && typeof startVisible !== 'boolean') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.startVisible to be a boolean when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const modal = props['modal'];
+
+    if (modal !== undefined && typeof modal !== 'boolean') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.modal to be a boolean when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const dismissableMask = props['dismissableMask'];
+
+    if (dismissableMask !== undefined && typeof dismissableMask !== 'boolean') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.dismissableMask to be a boolean when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const title = props['title'];
+
+    if (title !== undefined && typeof title !== 'string') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.title to be a string when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const width = props['width'];
+
+    if (width !== undefined && (typeof width !== 'string' || width === '')) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.width to be a non-empty CSS width string when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
     }
 
     break;

@@ -171,7 +171,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 **Source**: gap doc §3. Uma tarefa por **linha** da tabela (kind ou estratégia declarada documentada). Caminhos típicos: `projects/ngx-smz-ui/src/lib/modules/...`, `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts`, `projects/ngx-smz-ui-spec-render/src/lib/`.
 
-- [ ] T067 [US4] **§3 `smz-dialogs`**: kind `Dialog`/`Modal` + serviço / presets em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
+- [x] T067 [US4] **§3 `smz-dialogs`**: kind `Dialog`/`Modal` + serviço / presets em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
 - [ ] T068 [US4] **§3 `smz-tables`**: kind `Table`/`DataTable` → `smz-tables` em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
 - [ ] T069 [US4] **§3 `smz-trees`**: kind árvore dados em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
 - [ ] T070 [US4] **§3 `smz-tree-with-details`**: árvore + detalhe em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`

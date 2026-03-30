@@ -186,4 +186,44 @@ describe('validateSpec', () => {
 
     expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });
+
+  it('emits MISSING_REQUIRED_PROP when Dialog presetId is not a known Smz dialog preset', () => {
+    const issues = validateSpec({
+      version: '0.1.0',
+      root: 'd',
+      elements: {
+        d: {
+          type: 'Dialog',
+          props: { presetId: 'NotARealPreset' },
+          children: [],
+        },
+      },
+    });
+
+    expect(issues.some((i) => i.code === 'MISSING_REQUIRED_PROP')).toBe(true);
+  });
+
+  it('returns no issues for a minimal Dialog with optional presetId', () => {
+    expect(
+      validateSpec({
+        version: '0.1.0',
+        root: 'page',
+        elements: {
+          page: {
+            type: 'Page',
+            children: ['d'],
+          },
+          d: {
+            type: 'Dialog',
+            props: { title: 'Title', presetId: 'Message' },
+            children: ['t'],
+          },
+          t: {
+            type: 'Text',
+            props: { body: 'Hello' },
+          },
+        },
+      }),
+    ).toEqual([]);
+  });
 });

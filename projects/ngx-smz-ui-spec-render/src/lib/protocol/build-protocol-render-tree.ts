@@ -116,6 +116,21 @@ function mapGenericPassthrough(node: ProtocolNestedNode, state: unknown, protoco
   };
 }
 
+/**
+ * **`Modal`** is an authoring alias; the render tree always uses **`Dialog`** (**§3 smz-dialogs**).
+ */
+function mapDialog(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
+  const mappedChildren = (node.children ?? []).map((child) => mapNestedProtocolNodeToRenderTreeNode(child, state));
+  const props = node.props;
+
+  return {
+    id: node.id,
+    type: 'Dialog',
+    ...(props !== undefined && Object.keys(props).length > 0 ? { props: { ...props } } : {}),
+    ...(mappedChildren.length > 0 ? { children: mappedChildren } : {}),
+  };
+}
+
 function mapPage(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   const props = node.props ?? {};
   const title = typeof props['title'] === 'string' ? props['title'] : '';
@@ -430,6 +445,10 @@ export function mapNestedProtocolNodeToRenderTreeNode(node: ProtocolNestedNode, 
   }
   case 'Card': {
     return mapCard(node, state);
+  }
+  case 'Dialog':
+  case 'Modal': {
+    return mapDialog(node, state);
   }
   case 'Stack': {
     return mapStack(node, state);

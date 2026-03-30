@@ -41,6 +41,8 @@ export const JSON_RENDER_PROTOCOL_ELEMENT_KINDS = [
   'TextButton',
   'Button',
   'Link',
+  'Dialog',
+  'Modal',
 ] as const;
 
 export type JsonRenderProtocolElementKind = (typeof JSON_RENDER_PROTOCOL_ELEMENT_KINDS)[number];

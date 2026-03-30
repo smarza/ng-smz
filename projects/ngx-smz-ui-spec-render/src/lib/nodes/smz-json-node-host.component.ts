@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, output, signal } from '@angular/core';
 import { NgxSmzFormsModule } from '@ngx-smz/core';
+import { DialogModule } from 'primeng/dialog';
 
 import { getRendererCatalogCategoryForKind } from '../registry/node-registry';
 import type { SmzRenderContext } from '../render-context/smz-render-context';
@@ -23,6 +24,7 @@ import {
   smzJsonTextMetaClass,
   smzJsonTextMutedClass,
 } from './layout/layout-host-classes';
+import { resolveSmzJsonDialogWidthRem } from './smz-json-dialog-presets';
 
 @Component({
   selector: 'smz-json-node-host',
@@ -30,6 +32,7 @@ import {
   imports: [
     CommonModule,
     NgxSmzFormsModule,
+    DialogModule,
     forwardRef(() => SmzJsonNodeHostComponent),
   ],
   templateUrl: './smz-json-node-host.component.html',
@@ -45,6 +48,8 @@ export class SmzJsonNodeHostComponent {
    * Emits when a node kind is not registered for this renderer (**FR-015** structured failure path).
    */
   public readonly renderFailure = output<{ readonly nodeId: string; readonly nodeType: string }>();
+
+  protected readonly dialogVisible = signal(true);
 
   constructor() {
     effect(() => {
@@ -62,6 +67,18 @@ export class SmzJsonNodeHostComponent {
       queueMicrotask(() => {
         this.renderFailure.emit({ nodeId: currentNode.id, nodeType: kind });
       });
+    });
+
+    effect(() => {
+      const currentNode = this.node();
+
+      if (currentNode.type !== 'Dialog') {
+        return;
+      }
+
+      const startVisible = currentNode.props?.['startVisible'];
+
+      this.dialogVisible.set(startVisible !== false);
     });
   }
 
@@ -256,5 +273,60 @@ export class SmzJsonNodeHostComponent {
 
   protected onLinkClick(): void {
     this.context().onLinkNodeActivate(this.node());
+  }
+
+  protected readonly dialogHeader = computed((): string | undefined => {
+    const title = this.node().props?.['title'];
+
+    if (typeof title !== 'string' || title === '') {
+      return undefined;
+    }
+
+    return title;
+  });
+
+  protected readonly dialogModal = computed((): boolean => {
+    const modal = this.node().props?.['modal'];
+
+    if (modal === false) {
+      return false;
+    }
+
+    return true;
+  });
+
+  protected readonly dialogDismissableMask = computed((): boolean => {
+    const dismissableMask = this.node().props?.['dismissableMask'];
+
+    if (dismissableMask === false) {
+      return false;
+    }
+
+    return true;
+  });
+
+  protected readonly dialogStyle = computed((): Record<string, string> => {
+    const props = this.node().props ?? {};
+    const explicitWidth = props['width'];
+
+    if (typeof explicitWidth === 'string' && explicitWidth !== '') {
+      return { width: explicitWidth };
+    }
+
+    const presetId = props['presetId'];
+
+    if (typeof presetId === 'string' && presetId !== '') {
+      const width = resolveSmzJsonDialogWidthRem(presetId);
+
+      if (width !== undefined) {
+        return { width };
+      }
+    }
+
+    return { width: 'min(36rem, 92vw)' };
+  });
+
+  protected onDialogVisibleChange(visible: boolean): void {
+    this.dialogVisible.set(visible);
   }
 }

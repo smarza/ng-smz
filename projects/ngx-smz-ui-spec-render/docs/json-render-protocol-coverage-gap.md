@@ -87,7 +87,7 @@ Exportações agregadas em `projects/ngx-smz-ui/src/public-api.ts` e módulos po
 
 | Área (módulo / pasta) | Componente / capacidade principal | Kind / notas | Alinhamento json-render |
 |------------------------|----------------------------------|--------------|-------------------------|
-| **smz-dialogs** | `DialogService`, dynamic dialog, presets | **Em falta** (`Dialog`, `Modal`, confirmação) | Parcial (modais / overlays em narrativas; não um único tipo fixo na doc mínima) |
+| **smz-dialogs** | `DialogService`, dynamic dialog, presets | **Coberto**: kinds `Dialog` / `Modal` (alias → `Dialog`), `props.presetId` alinhado a `SmzPresets`, `p-dialog` no host | Parcial (modais / overlays em narrativas; não um único tipo fixo na doc mínima) |
 | **smz-tables** | `TableComponent`, filtros, edição | **Em falta** (`DataTable`, `Table`) | Sim (tabelas e dados tabulares são padrão em exemplos genéricos) |
 | **smz-trees** | `TreeComponent`, drag-drop, context menu | **Em falta** (`Tree`) | Parcial (hierarquias; nem sempre árvore completa nos exemplos mínimos) |
 | **smz-tree-with-details** | Árvore + painel de detalhe | **Em falta** | Não (padrão de aplicação SMZ) |

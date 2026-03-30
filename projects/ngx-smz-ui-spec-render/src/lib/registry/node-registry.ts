@@ -11,6 +11,7 @@ const registry: Readonly<Partial<Record<JsonRenderProtocolElementKind, SmzNodeRe
   Stack: 'layout',
   Row: 'layout',
   Card: 'layout',
+  Dialog: 'layout',
   Heading: 'content',
   Text: 'content',
   Tag: 'content',
