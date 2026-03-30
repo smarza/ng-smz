@@ -356,12 +356,12 @@ Cada linha deve ter **rota ou secção de demo** + **ficheiro E2E** quando a fea
 | **Ação de catálogo `submit_form`** | Payload, `valid`, erros de validação | Formulário login (evoluir para `name`/`params` conforme §5.1) | `ui-spec-ui-render-actions.spec.ts` |
 | **Ação de catálogo `navigate`** | Destino (`url` / `to` nos `params`) e navegação observável | Link forgot password | mesmo ficheiro |
 | **`stateBindingChange`** | Patches após edição | Login com `$bindState` | `ui-spec-ui-render-state-binding.spec.ts` |
-| **Handler HTTP** (registry → `HttpClient`) | POST/GET observável (resposta mock ou API demo) | Demo dedicada “registry HTTP” | `e2e/...-http-handler.spec.ts` |
-| **Handler Router** (registry → `Router`) | `navigateByUrl` ou equivalente observável | Demo dedicada | `e2e/...-router-handler.spec.ts` |
-| **Handler NGXS** (registry → `store.dispatch`) | Estado / efeito observável na UI | Demo com store mínimo + página de prova | `e2e/...-ngxs-handler.spec.ts` |
+| **Handler HTTP** (registry → `HttpClient`) | GET/POST allowlisted (rede observável) | `/demos/registry-http` (`registry-http-demo`) | `e2e/ui-spec-registry-http.spec.ts` |
+| **Handler Router** (registry → `Router`) | `navigateByUrl` para rota allowlisted | `/demos/registry-router` (`registry-router-demo`) | `e2e/ui-spec-registry-router.spec.ts` |
+| **Handler dispatch** (NGXS-style `dispatch` → `Store.dispatch` na app) | Payload `params.type` + `params.payload` no action log; referência demo faz log | `/demos/registry-dispatch` (`registry-dispatch-demo`) | `e2e/ui-spec-registry-dispatch.spec.ts` |
 | **Novas ações de catálogo** (ver [§5.12](#512-actions-suportadas-no-catálogo-produto-final): prioridade **`dispatch`**, depois `submit_form`, `navigate`, `apiCall`, `export_data`, `setState`, `validateForm`, …) | Uma demo + E2E por tipo assim que existir no protocolo | A definir por feature | A definir por feature |
 
-*Linhas de HTTP / Router / NGXS são **placeholders** até o registry e as demos existirem; o critério de produto é **não fechar** uma feature de handler sem demo + E2E.*
+*Novas linhas de handler ou ações §5.12 seguem o mesmo critério: **demo isolada** + **E2E** antes de considerar a superfície fechada.*
 
 ### 8.3 Convenções de repositório
 

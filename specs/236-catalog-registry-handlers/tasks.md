@@ -101,18 +101,18 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Add Playwright spec for HTTP registry handler demo in `e2e/ui-spec-registry-http.spec.ts`
-- [ ] T024 [P] [US3] Add Playwright spec for Router registry handler demo in `e2e/ui-spec-registry-router.spec.ts`
-- [ ] T025 [P] [US3] Add Playwright spec for NGXS/dispatch registry demo in `e2e/ui-spec-registry-dispatch.spec.ts` (or merge into a single matrix spec if preferred — still one observable scenario per family)
+- [x] T023 [P] [US3] Add Playwright spec for HTTP registry handler demo in `e2e/ui-spec-registry-http.spec.ts`
+- [x] T024 [P] [US3] Add Playwright spec for Router registry handler demo in `e2e/ui-spec-registry-router.spec.ts`
+- [x] T025 [P] [US3] Add Playwright spec for NGXS/dispatch registry demo in `e2e/ui-spec-registry-dispatch.spec.ts` (or merge into a single matrix spec if preferred — still one observable scenario per family)
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Add isolated demo route/page for HTTP handler under `demo/ui-spec-demo/src/app/pages/demos/` with stable `data-testid` hooks
-- [ ] T027 [P] [US3] Add isolated demo route/page for Router handler under `demo/ui-spec-demo/src/app/pages/demos/` with stable `data-testid` hooks
-- [ ] T028 [US3] Add isolated demo route/page for dispatch/NGXS handler under `demo/ui-spec-demo/src/app/pages/demos/` (or document dependency if store wiring is shared)
-- [ ] T029 [US3] Register new demo routes in `demo/ui-spec-demo/src/app/app.routes.ts` (or equivalent routing module for this demo app)
-- [ ] T030 [US3] Update `.github/workflows/e2e-demos.yml` build steps and `paths:` filters if new path-mapped libraries or demo entrypoints are required for CI
-- [ ] T031 [US3] Update the coverage matrix in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §8.2 with demo paths and `e2e/*.spec.ts` filenames
+- [x] T026 [P] [US3] Add isolated demo route/page for HTTP handler under `demo/ui-spec-demo/src/app/pages/demos/` with stable `data-testid` hooks
+- [x] T027 [P] [US3] Add isolated demo route/page for Router handler under `demo/ui-spec-demo/src/app/pages/demos/` with stable `data-testid` hooks
+- [x] T028 [US3] Add isolated demo route/page for dispatch/NGXS handler under `demo/ui-spec-demo/src/app/pages/demos/` (or document dependency if store wiring is shared)
+- [x] T029 [US3] Register new demo routes in `demo/ui-spec-demo/src/app/app.routes.ts` (or equivalent routing module for this demo app)
+- [x] T030 [US3] Update `.github/workflows/e2e-demos.yml` build steps and `paths:` filters if new path-mapped libraries or demo entrypoints are required for CI
+- [x] T031 [US3] Update the coverage matrix in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §8.2 with demo paths and `e2e/*.spec.ts` filenames
 
 **Checkpoint**: SC-001 / SC-002 / SC-005 evidence paths exist (docs + demos + E2E) for **handler families** listed above; **§5.12.2 full coverage** is completed in **Phase 6**.
 

@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "root": "registry-dispatch-page",
+  "elements": {
+    "registry-dispatch-page": {
+      "type": "Page",
+      "props": { "title": "Registry dispatch" },
+      "children": ["registry-dispatch-button"]
+    },
+    "registry-dispatch-button": {
+      "type": "Button",
+      "props": {
+        "label": "Emit dispatch action",
+        "variant": "secondary",
+        "action": {
+          "name": "dispatch",
+          "params": {
+            "type": "[UiSpecDemo] RegistryDispatch",
+            "payload": { "scenario": "isolated-registry-dispatch" }
+          }
+        }
+      }
+    }
+  }
+}

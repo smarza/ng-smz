@@ -88,7 +88,7 @@ test.describe('UI spec + ui-spec-host keyboard flow (SC-007)', () => {
     }
 
     expect(focusedForgotLink).toBe(true);
-    await page.keyboard.press('Enter');
+    await jsonColumn.getByTestId('smz-json-link-forgot-password').press('Enter', { noWaitAfter: true });
 
     await expect
       .poll(async () => {

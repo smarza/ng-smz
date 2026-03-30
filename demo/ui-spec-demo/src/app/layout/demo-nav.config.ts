@@ -24,6 +24,11 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
   {
     id: 'demos',
     label: 'Demos',
-    items: [{ path: 'ui-spec-ui-render', label: 'UI spec + ui-spec-host' }],
+    items: [
+      { path: 'ui-spec-ui-render', label: 'UI spec + ui-spec-host' },
+      { path: 'demos/registry-http', label: 'Registry — HTTP (apiCall)' },
+      { path: 'demos/registry-router', label: 'Registry — Router (navigate)' },
+      { path: 'demos/registry-dispatch', label: 'Registry — dispatch' },
+    ],
   },
 ];

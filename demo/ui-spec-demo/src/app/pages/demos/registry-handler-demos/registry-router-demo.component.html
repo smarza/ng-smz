@@ -1,0 +1,34 @@
+<section class="registry-handler-demo" data-testid="registry-router-demo-root">
+  <header class="registry-handler-demo__header">
+    <h1 class="registry-handler-demo__title">Registry Router handler</h1>
+
+    <p class="registry-handler-demo__lede">
+      Isolated demo: catalog <code>navigate</code> routed through the reference registry to Angular <code>Router</code> (allowlisted destination).
+    </p>
+  </header>
+
+  @if (specification(); as specificationValue) {
+    <div class="registry-handler-demo__preview" data-testid="registry-router-demo-preview">
+      <ngx-smz-ui-declarative-renderer
+        [spec]="specificationValue"
+        (hostOutcome)="onHostOutcome($event)"
+        (action)="onAction($event)"
+      />
+    </div>
+  }
+  @else {
+    <p>Loading specification…</p>
+  }
+
+  <section class="registry-handler-demo__actions" aria-label="Action log">
+    <h2 class="registry-handler-demo__actions-title">Action log</h2>
+
+    <div
+      class="registry-handler-demo__action-log"
+      data-testid="registry-router-demo-action-log"
+      aria-label="Action log JSON"
+    >
+      <app-demo-code-block [code]="actionLogJson()" language="json" />
+    </div>
+  </section>
+</section>
