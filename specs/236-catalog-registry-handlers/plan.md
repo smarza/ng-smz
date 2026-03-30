@@ -57,7 +57,7 @@ specs/236-catalog-registry-handlers/
 │   ├── named-actions-protocol.md
 │   ├── host-action-event-contract.md
 │   └── application-registry-pattern.md
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+└── tasks.md             # Phase 2 task breakdown (speckit.tasks; maintained with the feature — not produced by /speckit.plan)
 ```
 
 ### Source Code (repository root)
@@ -114,4 +114,4 @@ projects/ngx-smz-ui-spec-render/docs/
 | 1 | Data model | [data-model.md](./data-model.md) |
 | 1 | Contracts | [contracts/](./contracts/) |
 | 1 | Quickstart | [quickstart.md](./quickstart.md) |
-| 2 | Task breakdown | `tasks.md` (**speckit.tasks** — not created by this command) |
+| 2 | Task breakdown | [tasks.md](./tasks.md) (produced by **speckit.tasks**; maintained with the feature) |

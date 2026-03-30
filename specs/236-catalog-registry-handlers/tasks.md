@@ -41,7 +41,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 - [ ] T005 Implement `validateCatalogActionReferences` (or equivalent) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts` (new file)
 - [ ] T006 Integrate catalog-based action validation into `projects/ngx-smz-ui-spec/src/lib/validation/validate-ui-specification.ts`
 
-**Checkpoint**: Invalid documents can be rejected for **unknown action names** and **bad params** before render (library-level), pending US1 tests and exports.
+**Checkpoint**: Invalid documents can be rejected for **unknown action names**, **bad params**, and **unknown kinds** (where catalog-defined) before render (library-level), pending US1 tests and exports.
 
 ---
 
@@ -53,8 +53,8 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ### Tests for User Story 1
 
-- [ ] T007 [P] [US1] Add Vitest coverage matrix for catalog action validation (unknown name, bad params, multi-action screen) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.spec.ts`
-- [ ] T008 [P] [US1] Extend negative cases in `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` where they overlap catalog rules
+- [ ] T007 [P] [US1] Own the **primary** Vitest coverage matrix for catalog and protocol validation (unknown **action** name, bad **action** params, unknown **element kind** where the catalog enumerates kinds, multi-action screen) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.spec.ts`; extend `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` only when a case fits better there; document injected case counts per **SC-003** problem class in a short comment block at the top of the matrix file (or adjacent `*.md` in the same folder) so the 95% bar is auditable
+- [ ] T008 [P] [US1] Add or extend **overflow** negative cases in `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` for protocol + catalog edge overlaps **not** covered by **T007**’s primary matrix; avoid duplicating the same fixtures—keep alignment with **T007** and **SC-003**
 
 ### Implementation for User Story 1
 
@@ -93,7 +93,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ---
 
-## Phase 5: User Story 3 — Observable proof for each surface (Priority: P2)
+## Phase 5: User Story 3 — Observable proof for each surface (Priority: P1)
 
 **Goal**: **Isolated demos** and **Playwright** specs per handler family and catalog action class; CI remains green with correct **dist/** pre-builds.
 
@@ -124,7 +124,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 **Independent test**: Cada linha da tabela §5.12.2 pode ser demonstrada na demo e coberta por teste de browser (ou exceção documentada para runtime puramente interno).
 
-- [ ] T036 [US2] Implement reference **dispatch** (NGXS/store) wiring and demo spec in `demo/ui-spec-demo/src/app/` and `demo/ui-spec-demo/src/assets/ui-spec/`
+- [ ] T036 [US2] Implement reference **dispatch** (NGXS/store) wiring and demo spec in `demo/ui-spec-demo/src/app/` and `demo/ui-spec-demo/src/assets/ui-spec/` (extend **T021** dispatch/registry wiring if it already exists—do not duplicate handlers; merge or close **T021** when **SC-006** for `dispatch` is satisfied here)
 - [ ] T037 [US2] Implement **navigate** named action with **`url`/`to` aliases** in catalog validator and host payload in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`
 - [ ] T038 [US2] Implement **submit_form** as canonical named action (migration from legacy `type: 'submit'`) in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` and `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`
 - [ ] T039 [US2] Implement **apiCall** reference handler with allowlist in `demo/ui-spec-demo/src/app/` and security notes in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.6
@@ -134,6 +134,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 - [ ] T043 [US2] Implement **submitForm** / **submit_form** alias chain with `validateForm` per FR-013 in `projects/ngx-smz-ui-spec-render/src/lib/` and host
 - [ ] T044 [P] [US3] Add Playwright coverage for each core action not yet covered by T023–T025 in `e2e/` (e.g. `e2e/ui-spec-registry-export.spec.ts`, `e2e/ui-spec-registry-validate-form.spec.ts` — adjust filenames to match matrix)
 - [ ] T045 [US3] Mark **§5.12.2 Implementado** checkboxes and update §8.2 matrix in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`
+- [ ] T129 [US2] **FR-017**: Implement reference **`log_event`** / **`analytics`** with demo + Playwright to the same bar as other reference actions **or** document **exclusion + rationale** in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §8.2 (no ambiguous “maybe later” row)
 
 ---
 
@@ -233,7 +234,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 - [ ] T113 [US4] **§5.2 `Splitter`**: duplicado §4.2 — garantir uma implementação canónica em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
 - [ ] T114 [US4] **§5.2 `Tabs` / `TabPanel`**: coerência com T099 em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
 - [ ] T115 [US4] **§5.2 `Stepper` / wizard**: coerência com T102
-- [ ] T116 [US4] **§5.2 `Drawer` / overlay**: coerência com T076 e decisão §5.12.3 em `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`
+- [ ] T116 [US4] **§5.2 `Drawer` / overlay**: document the **final product choice** for spec Assumptions (**Opção A**: `setState` + visibility only vs **Opção B**: `open_dialog` / `close_dialog` and/or protocol kinds `Dialog`/`Drawer`) in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.12.3 before v1 catalog freeze; align **T076** drawer/side-panel behavior and overlay semantics; coordinate with **T113** for a single canonical splitter implementation
 - [ ] T117 [US4] **§5.2 `Breadcrumb`**: kind `Breadcrumb` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
 - [ ] T118 [US4] **§5.2 `Toolbar`**: kind `Toolbar` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/`
 
@@ -253,13 +254,14 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ## Phase 12: Polish & cross-cutting concerns
 
-**Purpose**: Changelog, public API docs, contract sync, builder parity for **kinds + actions**.
+**Purpose**: Changelog, public API docs, contract sync, builder parity for **kinds + actions**, and **SC-004** onboarding evidence.
 
 - [ ] T124 [P] Update root `CHANGELOG.md` for user-visible changes to `@ngx-smz/ui-spec`, `@ngx-smz/ui-spec-render`, `@ngx-smz/ui-spec-host`, and `@ngx-smz/core` where touched
 - [ ] T125 [P] Add JSDoc to new public exports in `projects/ngx-smz-ui-spec/src/lib/catalog/action-catalog.types.ts`, `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts`, and new protocol exports
 - [ ] T126 Sync `specs/236-catalog-registry-handlers/contracts/named-actions-protocol.md` and `specs/236-catalog-registry-handlers/contracts/host-action-event-contract.md` with shipped TypeScript contracts
 - [ ] T127 [P] Extend `projects/ngx-smz-ui-spec/src/lib/builders/json-render-element-builder.ts` and `projects/ngx-smz-ui-spec/src/lib/builders/ui-specification-document-builder.ts` for named **actions** and **new kinds** introduced em Phases 7–11
 - [ ] T128 [US4] Revisão final: marcar tabelas §2–§6 em `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` e §5.12.2 em `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` alinhados ao código (**SC-007**, **SC-008**)
+- [ ] T130 [P] **SC-004**: Publish a **new team member** walkthrough (minimal catalog + document + handler + demo wiring for one new named action) in `specs/236-catalog-registry-handlers/quickstart.md` and/or `demo/ui-spec-demo/README.md`; rehearse once and record evidence (date, reviewer, actual elapsed time) in `specs/236-catalog-registry-handlers/checklists/catalog-registry-requirements-quality.md` or an adjacent checklist so the path meets **under four hours** in [spec.md](./spec.md) Success Criteria
 
 ---
 
@@ -294,7 +296,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 - **Phase 4**: T012 parallel to implementation once event type (T013) is defined; T013–T017 parallel tracks if coordinated (render tree vs node host).
 - **Phase 5**: T023–T025 parallel; T026–T027 parallel.
 - **Phase 6–11**: Many [P] tasks across `ui-spec` vs `ui-spec-render` vs `ngx-smz-ui` vs demo.
-- **Phase 12**: T124–T128 parallel where different files.
+- **Phase 12**: T124–T128 and **T130** parallel where different files.
 
 ---
 
@@ -330,7 +332,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 5. **Tranche E — §4.2 PrimeNG app**: Phase 9.
 6. **Tranche F — §5.2 layouts enterprise**: Phase 10.
 7. **Tranche G — §6 + skills**: Phase 11.
-8. **Tranche H**: Phase 12 (polish, builders, CHANGELOG, revisão final gap doc).
+8. **Tranche H**: Phase 12 (polish, builders, CHANGELOG, **SC-004** walkthrough, revisão final gap doc).
 
 ### Incremental delivery
 
@@ -341,6 +343,7 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 - Após **Phase 3**: validação de catálogo está sólida (**US1**).
 - Após **Phase 6**: ações de referência completas (**SC-006**).
 - Após **Phases 7–11**: **US4** alinhado ao gap doc (**SC-007**); após **Phase 12** revisão final (**SC-008**).
+- Após **Phase 12** (**T130**): walkthrough **SC-004** publicado e evidência registada na checklist.
 
 ---
 
@@ -353,24 +356,24 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 | US1 | T007–T011 | 5 |
 | US2 | T012–T022 | 11 |
 | US3 | T023–T031 | 9 |
-| §5.12.2 core actions | T036–T045 | 10 |
+| §5.12.2 core actions + FR-017 | T036–T045, T129 | 11 |
 | §2 SmzControlType | T046–T066 | 21 |
 | §3 módulos core | T067–T098 | 32 |
 | §4.2 PrimeNG app | T099–T109 | 11 |
 | §5.2 layouts | T110–T118 | 9 |
 | §6 + mapping + skills | T119–T123 | 5 |
-| Polish + revisão gap | T124–T128 | 5 |
-| **Total** | **T001–T031, T036–T128** | **124** |
+| Polish + revisão gap + SC-004 | T124–T130 | 6 |
+| **Total** | **T001–T031, T036–T130** | **126** |
 
 | User story | Task IDs (approx.) | Count |
 |------------|-------------------|------:|
 | US1 | T007–T011 | 5 |
-| US2 | T012–T022, T036–T043 | 21 |
+| US2 | T012–T022, T036–T043, T129 | 22 |
 | US3 | T023–T031, T044–T045, T066 | 12 |
 | US4 | T046–T065, T067–T123, T128 | 85 |
-| Cross-cutting | T001–T006, T124–T127 | 11 |
+| Cross-cutting | T001–T006, T124–T127, T130 | 12 |
 
-**Format validation**: All tasks use `- [ ]`, sequential IDs **T001–T031**, **T036–T128** (T032–T035 reservados/não usados historicamente), optional `[P]`, `[USn]`, and include explicit repository file paths.
+**Format validation**: All tasks use `- [ ]`, sequential IDs **T001–T031**, **T036–T130** (T032–T035 reservados/não usados historicamente), optional `[P]`, `[USn]`, and include explicit repository file paths.
 
 ---
 
@@ -379,6 +382,7 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 - Prefer **TDD** where listed: add failing Vitest/Playwright first, then implement (constitution-aligned).
 - After tasks touching **demos**, run demo build/serve locally and **`pnpm` E2E** scripts per `quickstart.md`.
 - Keep **ui-spec** free of imports from `@ngx-smz/ui-spec-render` / `@ngx-smz/ui-spec-host` / `@ngx-smz/core` (Principle XIII).
-- **Phase 4 (T012–T022)** e **Phase 6 (T036–T045)** podem sobrepor-se conceptualmente (handlers de referência); ao implementar, **fundir** ou marcar tarefas como concluídas na mesma PR quando o critério **SC-006** estiver satisfeito.
+- **Phase 4 (T012–T022)** e **Phase 6 (T036–T045)** podem sobrepor-se conceptualmente (handlers de referência); ao implementar, **fundir** ou marcar tarefas como concluídas na mesma PR quando o critério **SC-006** estiver satisfeito. Em particular, **T036** depende do wiring de **dispatch** em **T021**—uma única implementação demo deve servir ambas salvo nota explícita de exceção.
 - **Phase 7**: cobre **todas** as linhas §2 (#1–#20) com tarefas **T046–T065**; T066 = demo/E2E agregado.
 - Linha **§3 `smz-router-params`** (metadados host): documentar em `projects/ngx-smz-ui-spec-host/docs/host-integration.md` em conjunto com **T117**/`navigate` se ainda não existir.
+- **T129** (**FR-017**): complete implement-or-exclude before final matrix pass (**T128** / **T045**) so optional analytics actions are not left ambiguous.

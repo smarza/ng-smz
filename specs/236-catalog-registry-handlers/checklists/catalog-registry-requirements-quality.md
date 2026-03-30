@@ -13,7 +13,7 @@
 - [ ] CHK002 Are **application-extended action names** fully specified beyond “MAY extend”—e.g. requirements for registration, validation, and documentation when apps add names not in the reference set? [Completeness, Spec §FR-011, Out of scope]
 - [ ] CHK003 Does the spec require a **published definition** of the v1 **minimum action family** list (dispatch, navigate, submit, etc.) as machine- or human-readable requirements, not only an implicit list in supporting docs? [Completeness, Spec §FR-011]
 - [ ] CHK004 Are requirements present for **how the coverage matrix** (FR-010) is identified, owned, and kept current (e.g. single index, PR rule), or is that left as an implicit process? [Completeness, Spec §FR-010] [Gap]
-- [ ] CHK005 Are **observability** requirements (logging, metrics, feature flags) specified with enough precision to tell what is mandatory for v1 versus optional, given Assumptions partially defer dashboards? [Completeness, Spec Assumptions, §FR-006 vs observability bullet]
+- [ ] CHK005 Are **observability** requirements (logging, metrics, feature flags) specified with enough precision to tell what is mandatory for v1 versus optional, given Assumptions partially defer dashboards? [Completeness, Spec Assumptions — **Observability** bullet; §FR-006 vs observability]
 
 ## Requirement clarity
 
@@ -32,7 +32,7 @@
 
 ## Acceptance criteria quality
 
-- [ ] CHK015 Is **SC-003’s** “**95%** of injected negative cases” tied to a defined **population** of negative cases (matrix size, sampling), or is the denominator left implicit? [Measurability, Spec §SC-003] [Gap]
+- [ ] CHK015 Is **SC-003’s** “**95%** of injected negative cases” tied to a defined **population** of negative cases (matrix size, sampling), or is the denominator left implicit? [Measurability, Spec §SC-003 — includes minimum one case per problem class; Vitest suite is authoritative per **tasks.md** T007–T008]
 - [ ] CHK016 Is **SC-004** (“under **four hours**”) anchored to prerequisites, tooling, and what “complete wiring” includes so the metric is reproducible across reviewers? [Measurability, Spec §SC-004]
 - [ ] CHK017 Does **SC-001–SC-002** define what **“product-supported”** and **“handler families called out”** mean at spec level, or do those labels rely on external backlog judgment only? [Measurability, Spec §SC-001–SC-002] [Ambiguity]
 - [ ] CHK018 Is **SC-005** evidence (“tests or checklists”) explicit about **minimum acceptable** evidence types for release gate consistency? [Measurability, Spec §SC-005]
@@ -66,6 +66,17 @@
 - [ ] CHK031 Is the term **“reference catalog”** (SC-001) unambiguous versus **application-extended** catalogs in FR-011? [Ambiguity, Spec §FR-011, §SC-001]
 - [ ] CHK032 Could **FR-010** (matrix of demos/tests) conflict with **Out of scope** (domain-specific actions) without explicit rules for “priority UI kinds” coverage? [Conflict risk, Spec §FR-010, Out of scope]
 - [ ] CHK033 Are **open items** in companion research/plan (e.g. alias tables, optional telemetry actions) captured as spec **Assumptions** or **out of scope**, or do they risk silent scope creep? [Ambiguity, Plan Phase outputs; research.md referenced in AVAILABLE_DOCS]
+
+## SC-004 evidence (tasks.md **T130**)
+
+Record after rehearsing the published walkthrough (minimal catalog + document + handler + demo for **one** new named action). Target: **under four hours** for someone familiar with the app stack but not this feature’s internals ([spec.md §SC-004](../spec.md)).
+
+| Field | Value |
+|-------|--------|
+| Walkthrough location(s) (paths or URLs) | |
+| Rehearsal date | |
+| Reviewer | |
+| Wall-clock elapsed | |
 
 ## Notes
 
