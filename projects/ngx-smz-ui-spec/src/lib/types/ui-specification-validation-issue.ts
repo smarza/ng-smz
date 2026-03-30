@@ -17,6 +17,8 @@ export const UiSpecificationValidationIssueCode = {
   ACTION_PARAMS: 'ACTION_PARAMS',
   UNKNOWN_CATALOG_KIND: 'UNKNOWN_CATALOG_KIND',
   INVALID_ACTION_WIRE_SHAPE: 'INVALID_ACTION_WIRE_SHAPE',
+  /** `props.action` is only defined for json-render protocol `Button` and `Link` elements. */
+  UNSUPPORTED_ACTION_ON_ELEMENT: 'UNSUPPORTED_ACTION_ON_ELEMENT',
 } as const;
 
 export type UiSpecificationValidationIssueCatalogCode =

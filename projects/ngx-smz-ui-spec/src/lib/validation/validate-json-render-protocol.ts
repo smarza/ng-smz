@@ -1,7 +1,11 @@
 import type { ActionCatalogDefinition } from '../catalog/action-catalog.types';
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
 
-import { validateCatalogElementKindAllowlist, validatePropsCatalogNamedActions } from './validate-catalog-actions';
+import {
+  validateActionAllowedOnInteractiveElementKinds,
+  validateCatalogElementKindAllowlist,
+  validatePropsCatalogNamedActions,
+} from './validate-catalog-actions';
 import { validateJsonRenderValue } from './validate-json-render-expressions';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -163,12 +167,11 @@ export function validateProtocolFieldsOnFlatElement(
   issues: UiSpecificationValidationIssue[],
   catalog?: ActionCatalogDefinition,
 ): void {
-  if (catalog !== undefined) {
-    const elementType = element['type'];
+  const elementType =
+    typeof element['type'] === 'string' && element['type'] !== '' ? element['type'] : undefined;
 
-    if (typeof elementType === 'string' && elementType !== '') {
-      validateCatalogElementKindAllowlist(elementType, elementId, catalog, issues);
-    }
+  if (catalog !== undefined && elementType !== undefined) {
+    validateCatalogElementKindAllowlist(elementType, elementId, catalog, issues);
   }
 
   validateOptionalRepeat(element['repeat'], elementId, issues);
@@ -189,7 +192,8 @@ export function validateProtocolFieldsOnFlatElement(
   const props = element['props'];
 
   if (props !== undefined && isPlainObject(props)) {
-    validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues);
+    validateActionAllowedOnInteractiveElementKinds(elementType, props, elementId, issues);
+    validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues, elementType);
     validateJsonRenderValue(props, elementId, issues, 0);
   }
 }

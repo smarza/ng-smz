@@ -53,14 +53,14 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ### Tests for User Story 1
 
-- [ ] T007 [P] [US1] Own the **primary** Vitest coverage matrix for catalog and protocol validation (unknown **action** name, bad **action** params, unknown **element kind** where the catalog enumerates kinds, multi-action screen) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.spec.ts`; extend `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` only when a case fits better there; document injected case counts per **SC-003** problem class in a short comment block at the top of the matrix file (or adjacent `*.md` in the same folder) so the 95% bar is auditable
-- [ ] T008 [P] [US1] Add or extend **overflow** negative cases in `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` for protocol + catalog edge overlaps **not** covered by **T007**’s primary matrix; avoid duplicating the same fixtures—keep alignment with **T007** and **SC-003**
+- [x] T007 [P] [US1] Own the **primary** Vitest coverage matrix for catalog and protocol validation (unknown **action** name, bad **action** params, unknown **element kind** where the catalog enumerates kinds, multi-action screen) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.spec.ts`; extend `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` only when a case fits better there; document injected case counts per **SC-003** problem class in a short comment block at the top of the matrix file (or adjacent `*.md` in the same folder) so the 95% bar is auditable
+- [x] T008 [P] [US1] Add or extend **overflow** negative cases in `projects/ngx-smz-ui-spec/src/lib/validation/negative-validation.spec.ts` for protocol + catalog edge overlaps **not** covered by **T007**’s primary matrix; avoid duplicating the same fixtures—keep alignment with **T007** and **SC-003**
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Align JSON-render protocol validation for `Button` / `Link` `action` shapes with named-action rules in `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
-- [ ] T010 [US1] Export catalog types, validator entry points, and issue codes from `projects/ngx-smz-ui-spec/src/public-api.ts`
-- [ ] T011 [US1] Document author-facing catalog validation behavior (stable codes, what is checked) in `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` or `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.3
+- [x] T009 [US1] Align JSON-render protocol validation for `Button` / `Link` `action` shapes with named-action rules in `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
+- [x] T010 [US1] Export catalog types, validator entry points, and issue codes from `projects/ngx-smz-ui-spec/src/public-api.ts`
+- [x] T011 [US1] Document author-facing catalog validation behavior (stable codes, what is checked) in `projects/ngx-smz-ui-spec-render/docs/json-render-documentation.md` or `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.3
 
 **Checkpoint**: US1 is demonstrable via **Vitest** alone (no demo required).
 

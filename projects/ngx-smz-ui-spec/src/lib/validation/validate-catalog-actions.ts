@@ -27,6 +27,33 @@ export function isCatalogSubmitFormActionName(name: string): boolean {
 }
 
 /**
+ * **`props.action`** (catalog named actions) is only valid on protocol **`Button`** and **`Link`** elements (**FR-003**, product §5.3).
+ */
+export function validateActionAllowedOnInteractiveElementKinds(
+  elementType: string | undefined,
+  props: Record<string, unknown>,
+  elementId: string,
+  issues: UiSpecificationValidationIssue[],
+): void {
+  if (props['action'] === undefined) {
+    return;
+  }
+
+  if (elementType === 'Button' || elementType === 'Link') {
+    return;
+  }
+
+  const label = elementType === undefined ? 'unknown element type' : `"${elementType}"`;
+
+  pushIssue(
+    issues,
+    UiSpecificationValidationIssueCode.UNSUPPORTED_ACTION_ON_ELEMENT,
+    `props.action is only supported on Button and Link elements (json-render protocol); got ${label}.`,
+    elementId,
+  );
+}
+
+/**
  * Validates **`props.action`** when present: only **`{ name, params }`** (**FR-003**).
  *
  * @returns `true` when `action` is a valid wire object (narrowed for callers).
@@ -170,6 +197,7 @@ function validateActionAgainstCatalogDefinition(
 
 /**
  * Validates **`props.action`** on one element: wire shape, **submit_form** ↔ forms, and optional **catalog** contracts.
+ * Call **`validateActionAllowedOnInteractiveElementKinds`** first; when **`action`** is present on a non-`Button` / non-`Link` node, this function returns without adding further issues.
  */
 export function validatePropsCatalogNamedActions(
   props: Record<string, unknown>,
@@ -177,10 +205,15 @@ export function validatePropsCatalogNamedActions(
   formIds: Set<string>,
   catalog: ActionCatalogDefinition | undefined,
   issues: UiSpecificationValidationIssue[],
+  elementType: string | undefined,
 ): void {
   const action = props['action'];
 
   if (action === undefined) {
+    return;
+  }
+
+  if (elementType !== 'Button' && elementType !== 'Link') {
     return;
   }
 
@@ -250,6 +283,9 @@ export function validateCatalogActionReferences(
       continue;
     }
 
-    validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues);
+    const elementTypeForProps = typeof elementType === 'string' ? elementType : undefined;
+
+    validateActionAllowedOnInteractiveElementKinds(elementTypeForProps, props, elementId, issues);
+    validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues, elementTypeForProps);
   }
 }

@@ -126,13 +126,18 @@ Recursos:
 
 **Objetivo:** toda spec inválida falha antes de render, com issues acionáveis.
 
-Recursos:
+**Entrada:** `validateUiSpecification(spec, options?)` em `@ngx-smz/ui-spec` (`public-api`). Sem **`options.catalog`**, o validador aplica o **protocolo json-render** (root/`elements`, kinds do protocolo, forma de `props.action`, `submit_form` ↔ `formId`, expressões). Com **`options.catalog`** (`catalogId`, `catalogVersion`, `actions`, opcional `allowedElementKinds`), aplicam-se também **nome de ação no catálogo**, **params obrigatórios** por ação e **allowlist de kinds** quando definida.
 
-- [ ] Validação de **elementos** contra kinds + props do catálogo.
-- [ ] Validação de **`action`** em `Button` / outros nós: `name` ∈ catálogo, `params` conforme schema.
-- [ ] Validação de expressões **`$state` / `$bindState` / `$item`** contra paths e tipos esperados (onde aplicável).
-- [ ] Códigos de erro **estáveis** (`INVALID_ACTION`, `UNKNOWN_ACTION`, `ACTION_PARAMS`, …) para UI e agentes.
-- [ ] Testes de validação em matriz (fixtures boas/ruins).
+**`props.action` (wire único):** apenas `{ name, params? }` (**FR-003**). Não usar `type: 'submit' | 'navigate'` nem outras chaves em `action`. **`props.action` só em elementos de protocolo `Button` e `Link`**; noutros kinds → código `UNSUPPORTED_ACTION_ON_ELEMENT`.
+
+**Códigos estáveis (subset):** `UNKNOWN_ACTION`, `ACTION_PARAMS`, `UNKNOWN_CATALOG_KIND`, `INVALID_ACTION_WIRE_SHAPE`, `UNSUPPORTED_ACTION_ON_ELEMENT`, `FORM_NOT_FOUND`, mais códigos estruturais do protocolo (`UNSUPPORTED_ELEMENT_KIND`, `INVALID_SPEC_SHAPE`, `INVALID_EXPRESSION`, …). Ver constante **`UiSpecificationValidationIssueCode`** no pacote.
+
+**Testes:** matriz Vitest primária em `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.spec.ts` (comentário SC-003); overflow em `negative-validation.spec.ts`.
+
+Recursos adicionais (roadmap):
+
+- [ ] Validação de **props** por kind além das regras de `action` (schema por componente no catálogo).
+- [ ] Validação de expressões **`$state` / `$bindState` / `$item`** contra paths e tipos esperados (onde aplicável) além das regras atuais.
 
 ---
 
