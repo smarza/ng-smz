@@ -29,7 +29,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4106',
       },
-      testMatch: /(ui-spec-ui-render|ui-spec-registry-).*\.spec\.ts$/,
+      testMatch: /(ui-spec-ui-render|ui-spec-registry-|ui-spec-protocol-).*\.spec\.ts$/,
     },
   ],
   webServer: [

@@ -54,26 +54,28 @@ Referência: `projects/ngx-smz-ui/src/lib/modules/smz-forms/models/control-types
 
 | # | `SmzControlType` / controlo | Situação no protocolo atual | Alinhamento json-render |
 |---|------------------------------|------------------------------|-------------------------|
-| 1 | `TEXT` (input texto) | Parcial: `Input` sem discriminar todos os modos | Sim (`TextField` / inputs de texto) |
-| 2 | `TEXT_AREA` | **Em falta** como kind ou `Input` + `type` | Sim (área de texto em formulários genéricos) |
-| 3 | `TEXT_MASK` / `CONTENT_MASK` | **Em falta** | Parcial (máscaras podem existir em catálogos; não é tipo de primeiro nível na doc base) |
-| 4 | `PASSWORD` | Parcial (mapeado para Input password no render tree) | Sim (campos password em exemplos) |
-| 5 | `CHECKBOX` | `Checkbox` | Sim |
-| 6 | `CHECKBOX_GROUP` | **Em falta** | Parcial (grupos de opção; a doc usa mais `Radio` / listas) |
-| 7 | `SWITCH` | **Em falta** | Sim (`Switch` / `ToggleButton` nos exemplos) |
-| 8 | `RADIO` | **Em falta** | Sim (grupos de rádio em formulários típicos json-render) |
-| 9 | `NUMBER` / `DECIMAL` | **Em falta** (ou via `Input` + tipo) | Sim (validadores `min`/`max`/`numeric` na doc) |
-| 10 | `CURRENCY` | **Em falta** | Parcial (`Metric` / formatação; não campo monetário dedicado em todos os exemplos) |
-| 11 | `CALENDAR` | **Em falta** | Sim (datas / calendário em formulários) |
-| 12 | `COLOR_PICKER` | **Em falta** | Não (pouco presente nos exemplos genéricos da doc) |
-| 13 | `DROPDOWN` | **Em falta** | Sim (`Select` na doc) |
-| 14 | `MULTI_SELECT` | **Em falta** | Parcial (`Select` multi em catálogos; varia por schema) |
-| 15 | `LINKED_DROPDOWN` / `LINKED_MULTISELECT` | **Em falta** | Não (dependências em cadeia — padrão de produto SMZ) |
-| 16 | `FILE` | **Em falta** | Parcial (upload em apps; nem sempre no subset de exemplos mínimos) |
-| 17 | `LIST` (lista editável) | **Em falta** | Parcial (listas em UI; não como tipo único na doc base) |
-| 18 | `TAG_AREA` / `AUTOCOMPLETE_TAG_AREA` | **Em falta** | Parcial (tags / autocomplete em catálogos avançados) |
-| 19 | `TREE` (campo árvore) | **Em falta** | Parcial (dados hierárquicos; `Tree` como componente de página difere de campo) |
-| 20 | `TEXT_BUTTON` | **Em falta** | Não (padrão SMZ específico) |
+| 1 | `TEXT` (input texto) | **Coberto**: `Input` + `props.variant` (`text`, `email`, `password`, `tel`, `url`, `search`; omissão → `email` como antes) | Sim (`TextField` / inputs de texto) |
+| 2 | `TEXT_AREA` | **Coberto**: kind `TextArea` (`props.rows` opcional) | Sim (área de texto em formulários genéricos) |
+| 3 | `TEXT_MASK` / `CONTENT_MASK` | **Coberto**: kinds `MaskInput` (`props.mask`) e `ContentMask` | Parcial (máscaras podem existir em catálogos; não é tipo de primeiro nível na doc base) |
+| 4 | `PASSWORD` | **Coberto**: `Input` + `variant` `password` ou legado `props.type` `password` | Sim (campos password em exemplos) |
+| 5 | `CHECKBOX` | **Coberto**: kind `Checkbox` (inalterado) | Sim |
+| 6 | `CHECKBOX_GROUP` | **Coberto**: kind `CheckboxGroup` + `props.options` (`{ id, name }[]`) | Parcial (grupos de opção; a doc usa mais `Radio` / listas) |
+| 7 | `SWITCH` | **Coberto**: kind `Switch` | Sim (`Switch` / `ToggleButton` nos exemplos) |
+| 8 | `RADIO` | **Coberto**: kind `RadioGroup` + `props.options` | Sim (grupos de rádio em formulários típicos json-render) |
+| 9 | `NUMBER` / `DECIMAL` | **Coberto**: kind `InputNumber` + `props.numberKind` `integer` \| `decimal` (+ `minFractionDigits` / `maxFractionDigits` para decimal); `props.validators.min` / `max` | Sim (validadores `min`/`max`/`numeric` na doc) |
+| 10 | `CURRENCY` | **Coberto**: kind `CurrencyInput` | Parcial (`Metric` / formatação; não campo monetário dedicado em todos os exemplos) |
+| 11 | `CALENDAR` | **Coberto**: kind `DatePicker` | Sim (datas / calendário em formulários) |
+| 12 | `COLOR_PICKER` | **Coberto**: kind `ColorPicker` | Não (pouco presente nos exemplos genéricos da doc) |
+| 13 | `DROPDOWN` | **Coberto**: kind `Select` + `props.options` | Sim (`Select` na doc) |
+| 14 | `MULTI_SELECT` | **Coberto**: kind `MultiSelect` + `props.options` | Parcial (`Select` multi em catálogos; varia por schema) |
+| 15 | `LINKED_DROPDOWN` / `LINKED_MULTISELECT` | **Coberto**: kinds `LinkedSelect` / `LinkedMultiSelect` + `props.dependsOnPropertyName` + `props.options` (`{ parentId, data: { id, name }[] }[]`) | Não (dependências em cadeia — padrão de produto SMZ) |
+| 16 | `FILE` | **Coberto**: kind `FileUpload` | Parcial (upload em apps; nem sempre no subset de exemplos mínimos) |
+| 17 | `LIST` (lista editável) | **Coberto**: kind `EditableList` | Parcial (listas em UI; não como tipo único na doc base) |
+| 18 | `TAG_AREA` / `AUTOCOMPLETE_TAG_AREA` | **Coberto**: kinds `TagArea` e `AutocompleteTagArea` | Parcial (tags / autocomplete em catálogos avançados) |
+| 19 | `TREE` (campo árvore) | **Coberto**: kind `TreeSelect` + `props.treeNodes` (nós `TreeNode`-compatíveis) | Parcial (dados hierárquicos; `Tree` como componente de página difere de campo) |
+| 20 | `TEXT_BUTTON` | **Coberto**: kind `TextButton` (callback de validação do SMZ preenchido no runtime com no-op declarativo) | Não (padrão SMZ específico) |
+
+**Demonstração agregada (Phase 7 / T066):** `demo/ui-spec-demo` → rota `demos/protocol-forms`, JSON `demo/ui-spec-demo/src/assets/ui-spec/protocol-forms-demo.json`, E2E `e2e/ui-spec-protocol-forms.spec.ts`.
 
 **Direção de produto:** ou **estender** `Input` com `props.type` / `variant` alinhado a `SmzControlType`, ou **novos kinds** por família (`Select`, `DatePicker`, `FileUpload`, …) para alinhar com json-render e com a documentação genérica (`TextField`, `Select`, … em `json-render-documentation.md`).
 

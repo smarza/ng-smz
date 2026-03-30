@@ -57,6 +57,13 @@ export const routes: Routes = [
             (m) => m.RegistryValidateFormDemoComponent,
           ),
       },
+      {
+        path: 'demos/protocol-forms',
+        loadComponent: () =>
+          import('./pages/demos/protocol-forms-demo/protocol-forms-demo.component').then(
+            (m) => m.ProtocolFormsDemoComponent,
+          ),
+      },
     ],
   },
 ];

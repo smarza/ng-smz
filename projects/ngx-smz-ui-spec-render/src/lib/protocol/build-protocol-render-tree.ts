@@ -15,7 +15,30 @@ interface ProtocolNestedNode {
   readonly on?: Readonly<Record<string, unknown>>;
 }
 
-const FIELD_NODE_TYPES: ReadonlySet<string> = new Set(['Input', 'Checkbox']);
+const FIELD_NODE_TYPES: ReadonlySet<string> = new Set([
+  'Input',
+  'TextArea',
+  'MaskInput',
+  'ContentMask',
+  'Checkbox',
+  'CheckboxGroup',
+  'Switch',
+  'RadioGroup',
+  'InputNumber',
+  'CurrencyInput',
+  'DatePicker',
+  'ColorPicker',
+  'Select',
+  'MultiSelect',
+  'LinkedSelect',
+  'LinkedMultiSelect',
+  'FileUpload',
+  'EditableList',
+  'TagArea',
+  'AutocompleteTagArea',
+  'TreeSelect',
+  'TextButton',
+]);
 
 const SMZ_TEXT_VARIANTS: ReadonlySet<string> = new Set(['body', 'muted', 'emphasis', 'danger', 'meta']);
 
@@ -188,45 +211,100 @@ function mapStack(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode 
   };
 }
 
-function mapInput(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
+function extractFieldPropsFromProtocol(node: ProtocolNestedNode, state: unknown): Record<string, unknown> {
   const props = node.props ?? {};
-  const protocolInputType = props['type'];
   const name = typeof props['name'] === 'string' ? props['name'] : node.id;
   const label = typeof props['label'] === 'string' ? props['label'] : name;
-  const placeholder = typeof props['placeholder'] === 'string' ? props['placeholder'] : undefined;
   const validatorsFromChecks = checksToValidators(props['checks']);
   const validatorsFromProps = isPlainObject(props['validators']) ? (props['validators'] as SmzValidatorsConfig) : undefined;
   const validators = validatorsFromProps !== undefined ? validatorsFromProps : validatorsFromChecks;
   const valueProp = props['value'];
-  let defaultValue: string | undefined;
+  let defaultValue: unknown = undefined;
   let bindingStatePath: string | undefined;
 
-  if (typeof valueProp === 'string') {
+  if (typeof valueProp === 'string' || typeof valueProp === 'number' || typeof valueProp === 'boolean') {
+    defaultValue = valueProp;
+  }
+  else if (Array.isArray(valueProp)) {
     defaultValue = valueProp;
   }
   else if (isPlainObject(valueProp) && typeof valueProp['$bindState'] === 'string') {
     bindingStatePath = valueProp['$bindState'];
-    const initial = readStateAtPath(state, bindingStatePath);
-
-    defaultValue = typeof initial === 'string' ? initial : '';
+    defaultValue = readStateAtPath(state, bindingStatePath);
   }
 
   if (bindingStatePath === undefined && typeof props['bindingStatePath'] === 'string' && props['bindingStatePath'] !== '') {
     bindingStatePath = props['bindingStatePath'];
+
+    if (defaultValue === undefined) {
+      defaultValue = readStateAtPath(state, bindingStatePath);
+    }
+  }
+
+  const merged: Record<string, unknown> = { ...props, name, label };
+
+  if (validators !== undefined) {
+    merged['validators'] = validators;
+  }
+
+  if (defaultValue !== undefined) {
+    merged['defaultValue'] = defaultValue;
+  }
+
+  if (bindingStatePath !== undefined) {
+    merged['bindingStatePath'] = bindingStatePath;
+  }
+
+  return merged;
+}
+
+function mapProtocolFieldPassthrough(node: ProtocolNestedNode, state: unknown, kind: JsonRenderTreeNode['type']): JsonRenderTreeNode {
+  return {
+    id: node.id,
+    type: kind,
+    props: extractFieldPropsFromProtocol(node, state),
+  };
+}
+
+function mapInput(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
+  const props = node.props ?? {};
+  const protocolInputType = props['type'];
+  const rawVariant = props['variant'];
+  const merged = extractFieldPropsFromProtocol(node, state);
+  let resolvedVariant: 'email' | 'text' | 'password' | 'tel' | 'url' | 'search' = 'email';
+
+  if (protocolInputType === 'password') {
+    resolvedVariant = 'password';
+  }
+  else if (protocolInputType === 'email') {
+    resolvedVariant = 'email';
+  }
+  else if (typeof rawVariant === 'string') {
+    if (
+      rawVariant === 'text' ||
+      rawVariant === 'email' ||
+      rawVariant === 'password' ||
+      rawVariant === 'tel' ||
+      rawVariant === 'url' ||
+      rawVariant === 'search'
+    ) {
+      resolvedVariant = rawVariant;
+    }
+  }
+
+  merged['variant'] = resolvedVariant;
+
+  if (resolvedVariant === 'password') {
+    merged['type'] = 'password';
+  }
+  else if (protocolInputType === 'email') {
+    merged['type'] = 'email';
   }
 
   return {
     id: node.id,
     type: 'Input',
-    props: {
-      name,
-      label,
-      ...(placeholder !== undefined ? { placeholder } : {}),
-      ...(validators !== undefined ? { validators } : {}),
-      ...(defaultValue !== undefined ? { defaultValue } : {}),
-      ...(bindingStatePath !== undefined ? { bindingStatePath } : {}),
-      ...(protocolInputType === 'password' ? { type: 'password' } : { type: 'email' }),
-    },
+    props: merged,
   };
 }
 
@@ -359,8 +437,68 @@ export function mapNestedProtocolNodeToRenderTreeNode(node: ProtocolNestedNode, 
   case 'Input': {
     return mapInput(node, state);
   }
+  case 'TextArea': {
+    return mapProtocolFieldPassthrough(node, state, 'TextArea');
+  }
+  case 'MaskInput': {
+    return mapProtocolFieldPassthrough(node, state, 'MaskInput');
+  }
+  case 'ContentMask': {
+    return mapProtocolFieldPassthrough(node, state, 'ContentMask');
+  }
   case 'Checkbox': {
     return mapCheckbox(node, state);
+  }
+  case 'CheckboxGroup': {
+    return mapProtocolFieldPassthrough(node, state, 'CheckboxGroup');
+  }
+  case 'Switch': {
+    return mapProtocolFieldPassthrough(node, state, 'Switch');
+  }
+  case 'RadioGroup': {
+    return mapProtocolFieldPassthrough(node, state, 'RadioGroup');
+  }
+  case 'InputNumber': {
+    return mapProtocolFieldPassthrough(node, state, 'InputNumber');
+  }
+  case 'CurrencyInput': {
+    return mapProtocolFieldPassthrough(node, state, 'CurrencyInput');
+  }
+  case 'DatePicker': {
+    return mapProtocolFieldPassthrough(node, state, 'DatePicker');
+  }
+  case 'ColorPicker': {
+    return mapProtocolFieldPassthrough(node, state, 'ColorPicker');
+  }
+  case 'Select': {
+    return mapProtocolFieldPassthrough(node, state, 'Select');
+  }
+  case 'MultiSelect': {
+    return mapProtocolFieldPassthrough(node, state, 'MultiSelect');
+  }
+  case 'LinkedSelect': {
+    return mapProtocolFieldPassthrough(node, state, 'LinkedSelect');
+  }
+  case 'LinkedMultiSelect': {
+    return mapProtocolFieldPassthrough(node, state, 'LinkedMultiSelect');
+  }
+  case 'FileUpload': {
+    return mapProtocolFieldPassthrough(node, state, 'FileUpload');
+  }
+  case 'EditableList': {
+    return mapProtocolFieldPassthrough(node, state, 'EditableList');
+  }
+  case 'TagArea': {
+    return mapProtocolFieldPassthrough(node, state, 'TagArea');
+  }
+  case 'AutocompleteTagArea': {
+    return mapProtocolFieldPassthrough(node, state, 'AutocompleteTagArea');
+  }
+  case 'TreeSelect': {
+    return mapProtocolFieldPassthrough(node, state, 'TreeSelect');
+  }
+  case 'TextButton': {
+    return mapProtocolFieldPassthrough(node, state, 'TextButton');
   }
   case 'Button': {
     return mapButton(node);

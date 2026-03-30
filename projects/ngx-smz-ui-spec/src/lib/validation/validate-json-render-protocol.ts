@@ -117,6 +117,43 @@ function validateOptionalWatch(
   }
 }
 
+function validateInputProtocolProps(
+  props: Record<string, unknown>,
+  elementId: string,
+  issues: UiSpecificationValidationIssue[],
+): void {
+  const variant = props['variant'];
+
+  if (
+    variant !== undefined &&
+    (typeof variant !== 'string' ||
+      (variant !== 'text' &&
+        variant !== 'email' &&
+        variant !== 'password' &&
+        variant !== 'tel' &&
+        variant !== 'url' &&
+        variant !== 'search'))
+  ) {
+    pushIssue(
+      issues,
+      'INVALID_SPEC_SHAPE',
+      'Input.props.variant must be text, email, password, tel, url, or search when present.',
+      elementId,
+    );
+  }
+
+  const legacyType = props['type'];
+
+  if (legacyType !== undefined && legacyType !== 'password' && legacyType !== 'email') {
+    pushIssue(
+      issues,
+      'INVALID_SPEC_SHAPE',
+      'Input.props.type supports only legacy values "email" or "password"; use props.variant for other modes.',
+      elementId,
+    );
+  }
+}
+
 function validateOptionalOn(
   on: unknown,
   nodeId: string,
@@ -194,6 +231,11 @@ export function validateProtocolFieldsOnFlatElement(
   if (props !== undefined && isPlainObject(props)) {
     validateActionAllowedOnInteractiveElementKinds(elementType, props, elementId, issues);
     validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues, elementType);
+
+    if (elementType === 'Input') {
+      validateInputProtocolProps(props, elementId, issues);
+    }
+
     validateJsonRenderValue(props, elementId, issues, 0);
   }
 }

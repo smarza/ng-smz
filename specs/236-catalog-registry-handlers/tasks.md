@@ -143,27 +143,27 @@ description: "Task list for feature 236-catalog-registry-handlers"
 **Source**: `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md` §2 + `projects/ngx-smz-ui/src/lib/modules/smz-forms/models/control-types.ts`.  
 **Pattern por tarefa**: atualizar `json-render-protocol-element-kinds.ts` / tipos → `validate-json-render-protocol.ts` → `build-protocol-render-tree.ts` → `smz-json-node-host.component.ts` → `validate-spec.ts` → demo JSON em `demo/ui-spec-demo/src/assets/ui-spec/` → Vitest → marcar linha na tabela §2 do gap doc.
 
-- [ ] T046 [US4] **§2 #1 `TEXT`**: discriminar modos de `Input` (props `type`/`variant`) para paridade com texto simples em `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` e `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T047 [US4] **§2 #2 `TEXT_AREA`**: kind ou `Input`+textarea em `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts` e mapeamento em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
-- [ ] T048 [US4] **§2 #3 `TEXT_MASK` / `CONTENT_MASK`**: máscaras declarativas alinhadas a `SmzControlType` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T049 [US4] **§2 #4 `PASSWORD`**: confirmar/estender mapeamento password existente e catalogar props em `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
-- [ ] T050 [US4] **§2 #5 `CHECKBOX`**: verificar paridade `Checkbox` kind ↔ core e documentar em `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md`
-- [ ] T051 [US4] **§2 #6 `CHECKBOX_GROUP`**: grupo de checkboxes em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts` e template host
-- [ ] T052 [US4] **§2 #7 `SWITCH`**: toggle/Switch em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T053 [US4] **§2 #8 `RADIO`**: grupo de rádio em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` e host
-- [ ] T054 [US4] **§2 #9 `NUMBER` / `DECIMAL`**: `InputNumber` / decimal com validação em `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts`
-- [ ] T055 [US4] **§2 #10 `CURRENCY`**: campo monetário em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T056 [US4] **§2 #11 `CALENDAR`**: date picker / calendário em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T057 [US4] **§2 #12 `COLOR_PICKER`**: color picker em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T058 [US4] **§2 #13 `DROPDOWN`**: select simples em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
-- [ ] T059 [US4] **§2 #14 `MULTI_SELECT`**: multi-select em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T060 [US4] **§2 #15 `LINKED_DROPDOWN` / `LINKED_MULTISELECT`**: dependências em cadeia + integração com `state`/`watch` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
-- [ ] T061 [US4] **§2 #16 `FILE`**: upload de ficheiro em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T062 [US4] **§2 #17 `LIST` (lista editável)**: lista editável em `projects/ngx-smz-ui-spec-render/src/lib/nodes/` (wrapper SMZ)
-- [ ] T063 [US4] **§2 #18 `TAG_AREA` / `AUTOCOMPLETE_TAG_AREA`**: tags/autocomplete em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T064 [US4] **§2 #19 `TREE` (campo árvore)**: campo árvore (distinto de kind página `Tree`) em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
-- [ ] T065 [US4] **§2 #20 `TEXT_BUTTON`**: padrão texto+botão SMZ em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
-- [ ] T066 [P] [US3] Demo + Playwright **smoke de formulários** cobrindo subset crítico de §2 em `demo/ui-spec-demo/src/app/pages/demos/` e `e2e/ui-spec-protocol-forms.spec.ts`
+- [x] T046 [US4] **§2 #1 `TEXT`**: discriminar modos de `Input` (props `type`/`variant`) para paridade com texto simples em `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` e `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T047 [US4] **§2 #2 `TEXT_AREA`**: kind ou `Input`+textarea em `projects/ngx-smz-ui-spec/src/lib/catalog/json-render-protocol-element-kinds.ts` e mapeamento em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [x] T048 [US4] **§2 #3 `TEXT_MASK` / `CONTENT_MASK`**: máscaras declarativas alinhadas a `SmzControlType` em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T049 [US4] **§2 #4 `PASSWORD`**: confirmar/estender mapeamento password existente e catalogar props em `projects/ngx-smz-ui-spec/src/lib/validation/validate-json-render-protocol.ts`
+- [x] T050 [US4] **§2 #5 `CHECKBOX`**: verificar paridade `Checkbox` kind ↔ core e documentar em `projects/ngx-smz-ui-spec-render/docs/json-render-protocol-coverage-gap.md`
+- [x] T051 [US4] **§2 #6 `CHECKBOX_GROUP`**: grupo de checkboxes em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts` e template host
+- [x] T052 [US4] **§2 #7 `SWITCH`**: toggle/Switch em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T053 [US4] **§2 #8 `RADIO`**: grupo de rádio em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` e host
+- [x] T054 [US4] **§2 #9 `NUMBER` / `DECIMAL`**: `InputNumber` / decimal com validação em `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts`
+- [x] T055 [US4] **§2 #10 `CURRENCY`**: campo monetário em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T056 [US4] **§2 #11 `CALENDAR`**: date picker / calendário em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T057 [US4] **§2 #12 `COLOR_PICKER`**: color picker em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T058 [US4] **§2 #13 `DROPDOWN`**: select simples em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [x] T059 [US4] **§2 #14 `MULTI_SELECT`**: multi-select em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T060 [US4] **§2 #15 `LINKED_DROPDOWN` / `LINKED_MULTISELECT`**: dependências em cadeia + integração com `state`/`watch` em `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts`
+- [x] T061 [US4] **§2 #16 `FILE`**: upload de ficheiro em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T062 [US4] **§2 #17 `LIST` (lista editável)**: lista editável em `projects/ngx-smz-ui-spec-render/src/lib/nodes/` (wrapper SMZ)
+- [x] T063 [US4] **§2 #18 `TAG_AREA` / `AUTOCOMPLETE_TAG_AREA`**: tags/autocomplete em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T064 [US4] **§2 #19 `TREE` (campo árvore)**: campo árvore (distinto de kind página `Tree`) em `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts`
+- [x] T065 [US4] **§2 #20 `TEXT_BUTTON`**: padrão texto+botão SMZ em `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts`
+- [x] T066 [P] [US3] Demo + Playwright **smoke de formulários** cobrindo subset crítico de §2 em `demo/ui-spec-demo/src/app/pages/demos/` e `e2e/ui-spec-protocol-forms.spec.ts`
 
 ---
 

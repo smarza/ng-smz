@@ -214,7 +214,27 @@ function validateRequiredProps(
   }
 
   case 'Input':
-  case 'Checkbox': {
+  case 'TextArea':
+  case 'MaskInput':
+  case 'ContentMask':
+  case 'Checkbox':
+  case 'CheckboxGroup':
+  case 'Switch':
+  case 'RadioGroup':
+  case 'InputNumber':
+  case 'CurrencyInput':
+  case 'DatePicker':
+  case 'ColorPicker':
+  case 'Select':
+  case 'MultiSelect':
+  case 'LinkedSelect':
+  case 'LinkedMultiSelect':
+  case 'FileUpload':
+  case 'EditableList':
+  case 'TagArea':
+  case 'AutocompleteTagArea':
+  case 'TreeSelect':
+  case 'TextButton': {
     const name = getStringProp(props, 'name');
     const label = getStringProp(props, 'label');
 
@@ -232,6 +252,88 @@ function validateRequiredProps(
         message: messageForNode(`Node of type ${node.type} requires a non-empty string props.label.`, nodeId),
         nodeId,
       });
+    }
+
+    if (node.type === 'MaskInput') {
+      const mask = props['mask'];
+
+      if (typeof mask !== 'string' || mask === '') {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode('Node of type MaskInput requires a non-empty string props.mask.', nodeId),
+          nodeId,
+        });
+      }
+    }
+
+    if (node.type === 'Input') {
+      const variant = props['variant'];
+
+      if (
+        variant !== undefined &&
+        variant !== 'text' &&
+        variant !== 'email' &&
+        variant !== 'password' &&
+        variant !== 'tel' &&
+        variant !== 'url' &&
+        variant !== 'search'
+      ) {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            'Node of type Input expects props.variant to be text, email, password, tel, url, or search when provided.',
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
+
+      const legacyType = props['type'];
+
+      if (
+        legacyType !== undefined &&
+        legacyType !== 'password' &&
+        legacyType !== 'email'
+      ) {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            'Node of type Input accepts legacy props.type only as "email" or "password"; use props.variant for other modes.',
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
+    }
+
+    if (node.type === 'InputNumber') {
+      const numberKind = props['numberKind'];
+
+      if (numberKind !== undefined && numberKind !== 'integer' && numberKind !== 'decimal') {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            'Node of type InputNumber expects props.numberKind to be "integer" or "decimal" when provided.',
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
+    }
+
+    if (node.type === 'LinkedSelect' || node.type === 'LinkedMultiSelect') {
+      const dependsOn = props['dependsOnPropertyName'];
+
+      if (typeof dependsOn !== 'string' || dependsOn === '') {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            `Node of type ${node.type} requires a non-empty string props.dependsOnPropertyName.`,
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
     }
 
     break;

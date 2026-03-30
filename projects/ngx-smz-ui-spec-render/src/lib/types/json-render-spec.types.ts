@@ -48,4 +48,6 @@ export interface SmzValidatorsConfig {
   email?: boolean;
   minLength?: number;
   maxLength?: number;
+  min?: number;
+  max?: number;
 }
