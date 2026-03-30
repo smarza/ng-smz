@@ -24,6 +24,7 @@ Implementation spans **`@ngx-smz/ui-spec`**, **`@ngx-smz/ui-spec-render`** (incl
 **Project Type**: Monorepo libraries + demo consumer app  
 **Performance Goals**: Validation runs before render (fail-fast); no hard numeric SLA in spec — standard interactive UI expectations  
 **Constraints**: `@ngx-smz/ui-spec` MUST NOT depend on other workspace libraries (Principle XIII); path-mapped `dist/` builds required before demo serve/E2E (Principle XI); ESLint zero warnings on touched TS  
+**Library build dependency chain** (when touching multiple packages — lowest dependency first): `projects/ngx-smz-ui` (`@ngx-smz/core`) → `projects/ngx-smz-ui-spec` → `projects/ngx-smz-ui-spec-render` → `projects/ngx-smz-ui-spec-host`. This matches [quickstart.md](./quickstart.md); Nx/Angular CLI project names align with those paths (for example `ng build ngx-smz-ui-spec`).  
 **Scale/Scope**: **Full product** — complete **§5.12.2** action set with demos/E2E (**FR-012**, **SC-006**); **approved tranches** for protocol kinds/forms/surfaces from the gap analysis (**FR-014–FR-016**, **SC-007**); living updates to **`json-render-protocol-coverage-gap.md`** (**SC-008**). App-defined action names remain extensible per **FR-011**.
 
 ## Constitution Check

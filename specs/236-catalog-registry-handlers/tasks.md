@@ -25,7 +25,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 **Purpose**: Align implementation scope with design artifacts and repo constraints.
 
-- [ ] T001 Review build order and library dependency chain in `specs/236-catalog-registry-handlers/quickstart.md` and confirm it matches `specs/236-catalog-registry-handlers/plan.md` (edit `plan.md` only if a gap is found)
+- [x] T001 Review build order and library dependency chain in `specs/236-catalog-registry-handlers/quickstart.md` and confirm it matches `specs/236-catalog-registry-handlers/plan.md` (edit `plan.md` only if a gap is found)
 
 ---
 
