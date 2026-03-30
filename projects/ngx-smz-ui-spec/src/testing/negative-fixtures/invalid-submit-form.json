@@ -7,8 +7,10 @@
       "props": {
         "label": "Send",
         "action": {
-          "type": "submit",
-          "formId": "missing-form-id"
+          "name": "submit_form",
+          "params": {
+            "formId": "missing-form-id"
+          }
         }
       }
     }

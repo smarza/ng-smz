@@ -7,3 +7,17 @@ export interface UiSpecificationValidationIssue {
   readonly message: string;
   readonly nodeId?: string;
 }
+
+/**
+ * Stable machine-readable codes for catalog and named-action validation (**FR-002**).
+ * Other validators may use additional string codes (e.g. `INVALID_SPEC_SHAPE`).
+ */
+export const UiSpecificationValidationIssueCode = {
+  UNKNOWN_ACTION: 'UNKNOWN_ACTION',
+  ACTION_PARAMS: 'ACTION_PARAMS',
+  UNKNOWN_CATALOG_KIND: 'UNKNOWN_CATALOG_KIND',
+  INVALID_ACTION_WIRE_SHAPE: 'INVALID_ACTION_WIRE_SHAPE',
+} as const;
+
+export type UiSpecificationValidationIssueCatalogCode =
+  (typeof UiSpecificationValidationIssueCode)[keyof typeof UiSpecificationValidationIssueCode];

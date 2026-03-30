@@ -1,5 +1,7 @@
+import type { ActionCatalogDefinition } from '../catalog/action-catalog.types';
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
 
+import { validateCatalogElementKindAllowlist, validatePropsCatalogNamedActions } from './validate-catalog-actions';
 import { validateJsonRenderValue } from './validate-json-render-expressions';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -131,38 +133,6 @@ function validateOptionalOn(
   }
 }
 
-function validateSubmitActionAgainstForms(
-  props: Record<string, unknown>,
-  nodeId: string,
-  formIds: Set<string>,
-  issues: UiSpecificationValidationIssue[],
-): void {
-  const action = props['action'];
-
-  if (!isPlainObject(action)) {
-    return;
-  }
-
-  if (action['type'] !== 'submit') {
-    return;
-  }
-
-  const formId = action['formId'];
-
-  if (typeof formId !== 'string' || formId === '') {
-    return;
-  }
-
-  if (!formIds.has(formId)) {
-    pushIssue(
-      issues,
-      'FORM_NOT_FOUND',
-      `Submit action references formId "${formId}", but no element declares that formId in props.formId.`,
-      nodeId,
-    );
-  }
-}
-
 /**
  * Document-level optional `state` object (flat specs often include initial state).
  */
@@ -191,7 +161,16 @@ export function validateProtocolFieldsOnFlatElement(
   elementId: string,
   formIds: Set<string>,
   issues: UiSpecificationValidationIssue[],
+  catalog?: ActionCatalogDefinition,
 ): void {
+  if (catalog !== undefined) {
+    const elementType = element['type'];
+
+    if (typeof elementType === 'string' && elementType !== '') {
+      validateCatalogElementKindAllowlist(elementType, elementId, catalog, issues);
+    }
+  }
+
   validateOptionalRepeat(element['repeat'], elementId, issues);
   validateOptionalVisible(element['visible'], elementId, issues);
 
@@ -210,8 +189,8 @@ export function validateProtocolFieldsOnFlatElement(
   const props = element['props'];
 
   if (props !== undefined && isPlainObject(props)) {
+    validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues);
     validateJsonRenderValue(props, elementId, issues, 0);
-    validateSubmitActionAgainstForms(props, elementId, formIds, issues);
   }
 }
 

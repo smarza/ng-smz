@@ -35,11 +35,11 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 **⚠️ CRITICAL**: User story phases MUST NOT start until catalog-action validation integration (T006) is complete.
 
-- [ ] T002 Add or extend stable validation issue codes (`UNKNOWN_ACTION`, `ACTION_PARAMS`, etc.) in `projects/ngx-smz-ui-spec/src/lib/types/ui-specification-validation-issue.ts`
-- [ ] T003 [P] Add catalog identity and per-action parameter contract types in `projects/ngx-smz-ui-spec/src/lib/catalog/action-catalog.types.ts` (new file)
-- [ ] T004 Define protocol element types so `props.action` is **only** the catalog named-action shape `{ name, params }` (single wire format for actions — pre-release product) in `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` (and related types in `projects/ngx-smz-ui-spec/src/lib/types/json-render-document.types.ts` if needed)
-- [ ] T005 Implement `validateCatalogActionReferences` (or equivalent) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts` (new file)
-- [ ] T006 Integrate catalog-based action validation into `projects/ngx-smz-ui-spec/src/lib/validation/validate-ui-specification.ts`
+- [x] T002 Add or extend stable validation issue codes (`UNKNOWN_ACTION`, `ACTION_PARAMS`, etc.) in `projects/ngx-smz-ui-spec/src/lib/types/ui-specification-validation-issue.ts`
+- [x] T003 [P] Add catalog identity and per-action parameter contract types in `projects/ngx-smz-ui-spec/src/lib/catalog/action-catalog.types.ts` (new file)
+- [x] T004 Define protocol element types so `props.action` is **only** the catalog named-action shape `{ name, params }` (single wire format for actions — pre-release product) in `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` (and related types in `projects/ngx-smz-ui-spec/src/lib/types/json-render-document.types.ts` if needed)
+- [x] T005 Implement `validateCatalogActionReferences` (or equivalent) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts` (new file)
+- [x] T006 Integrate catalog-based action validation into `projects/ngx-smz-ui-spec/src/lib/validation/validate-ui-specification.ts`
 
 **Checkpoint**: Invalid documents can be rejected for **unknown action names**, **bad params**, and **unknown kinds** (where catalog-defined) before render (library-level), pending US1 tests and exports.
 
