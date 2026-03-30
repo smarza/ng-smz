@@ -21,9 +21,9 @@ Consolidates Phase 0 decisions for the implementation plan. All items that were 
 
 ## 2. Named `action` shape in the declarative document
 
-**Decision**: Evolve from fixed `{ type: 'submit' | 'navigate', ... }` to a **named action** shape: **`name`** (string registered in the catalog) and **`params`** (object validated per catalog entry). Preserve a **migration path**: support previous shapes until removed in a documented breaking release, or normalize in one step per spec assumption (pre-release breaks allowed).
+**Decision**: Use **only** a **named action** shape in instance documents: **`name`** (string registered in the catalog) and **`params`** (object validated per catalog entry). The product is **pre-release / greenfield**: there is **no** requirement to accept or migrate from an older fixed `{ type: 'submit' | 'navigate', ... }` wire format.
 
-**Rationale**: Matches json-render conceptual model and FR-003; enables `dispatch`, `apiCall`, `submit_form`, etc., with typed params.
+**Rationale**: Matches json-render conceptual model and FR-003; enables `dispatch`, `apiCall`, `submit_form`, etc., with typed params without maintaining parallel legacy shapes.
 
 **Alternatives considered**:
 
@@ -43,9 +43,9 @@ Consolidates Phase 0 decisions for the implementation plan. All items that were 
 
 ## 4. Host event shape (`action` output)
 
-**Decision**: Extend **`SmzRendererActionEvent`** (or successor union) with a variant that carries **`actionName`**, **`params`**, optional **form context** (`formId`, `value`, `valid`, `validationErrors`), and optional **origin metadata** (`nodeId`, spec version) as defined in contracts. Keep **submit**/**navigate** behaviors working during migration.
+**Decision**: **`SmzRendererActionEvent`** (or successor) carries **`actionName`**, **`params`**, optional **form context** (`formId`, `value`, `valid`, `validationErrors`), and optional **origin metadata** (`nodeId`, spec version) as defined in contracts. Form submission and navigation are expressed as **catalog action names** (e.g. `submit_form`, `navigate`) and params, not as a separate legacy-only event branch.
 
-**Rationale**: FR-004; host must route without re-walking the raw document. Current host emits submit/navigate in `UiDeclarativeRendererComponent` (`ui-spec-host`).
+**Rationale**: FR-004; host must route without re-walking the raw document; single coherent model for demos and integrators.
 
 **Alternatives considered**: Single untyped payload — rejected (violates Principle XII).
 

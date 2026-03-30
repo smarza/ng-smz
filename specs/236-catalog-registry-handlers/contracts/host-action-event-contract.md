@@ -2,16 +2,16 @@
 
 **Scope**: `@ngx-smz/ui-spec-host` (e.g. `ngx-smz-ui-declarative-renderer` **action** output); aligned with **FR-004**.
 
-## Current baseline (migration anchor)
+## Greenfield contract (no legacy wire shapes)
 
-Today **`SmzRendererActionEvent`** includes structured **`submit`** and **`navigate`** variants with fields needed for forms and routing (see `host-integration.md`).
+The product ships with **one** host output model: **catalog-backed named actions**. Instance documents use **`name` + `params`** only; there is no separate deprecated `{ type: 'submit' | 'navigate', ... }` document format to preserve. **`SmzRendererActionEvent`** (or successor) expresses outcomes using **`actionName`** (for example `submit_form`, `navigate`, `dispatch`) and **`params`**, plus form context where applicable — semantically covering forms and routing without a parallel “legacy branch” in the type union.
 
-## Target behavior
+## Required payload shape
 
 1. For **catalog-backed named actions**, the host emits a variant that includes at minimum:
    - **`actionName`**: string matching the catalog registration.
    - **`params`**: object consistent with validated document params (typed per public API).
-   - **Form context** when applicable: **`formId`**, **values**, **`valid`**, **`dirty`**, **`touched`**, **`validationErrors`** — same conceptual contract as current submit, extended where multiple forms exist on one screen.
+   - **Form context** when applicable: **`formId`**, **values**, **`valid`**, **`dirty`**, **`touched`**, **`validationErrors`** — same conceptual contract as **catalog** form-submission actions (e.g. **`submit_form`**), extended where multiple forms exist on one screen.
 2. **Navigation** actions continue to expose a **destination** in line with catalog rules (**`to` / `url`** aliases resolved per product docs).
 3. **Optional metadata**: **`nodeId`**, **`specVersion`** when available for observability and tests.
 

@@ -37,7 +37,7 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 - [ ] T002 Add or extend stable validation issue codes (`UNKNOWN_ACTION`, `ACTION_PARAMS`, etc.) in `projects/ngx-smz-ui-spec/src/lib/types/ui-specification-validation-issue.ts`
 - [ ] T003 [P] Add catalog identity and per-action parameter contract types in `projects/ngx-smz-ui-spec/src/lib/catalog/action-catalog.types.ts` (new file)
-- [ ] T004 Extend protocol element types so `props.action` supports named `{ name, params }` alongside legacy submit/navigate in `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` (and related types in `projects/ngx-smz-ui-spec/src/lib/types/json-render-document.types.ts` if needed)
+- [ ] T004 Define protocol element types so `props.action` is **only** the catalog named-action shape `{ name, params }` (single wire format for actions — pre-release product) in `projects/ngx-smz-ui-spec/src/lib/types/json-render-element.types.ts` (and related types in `projects/ngx-smz-ui-spec/src/lib/types/json-render-document.types.ts` if needed)
 - [ ] T005 Implement `validateCatalogActionReferences` (or equivalent) in `projects/ngx-smz-ui-spec/src/lib/validation/validate-catalog-actions.ts` (new file)
 - [ ] T006 Integrate catalog-based action validation into `projects/ngx-smz-ui-spec/src/lib/validation/validate-ui-specification.ts`
 
@@ -78,13 +78,13 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ### Implementation for User Story 2
 
-- [ ] T013 [P] [US2] Extend `SmzRendererActionEvent` with a named-action variant (`actionName`, `params`, form context, optional metadata) in `projects/ngx-smz-ui-spec-render/src/lib/types/json-render-events.types.ts`
+- [ ] T013 [P] [US2] Model **`SmzRendererActionEvent`** so each emission carries **`actionName`**, **`params`**, form context when applicable, and optional metadata (`projects/ngx-smz-ui-spec-render/src/lib/types/json-render-events.types.ts`). The **instance spec** uses only **`{ name, params }`** (**FR-003**); the TypeScript type may use a discriminated union **by `actionName`** (or equivalent) — **not** a second parallel **document** wire shape.
 - [ ] T014 [US2] Re-export updated event types from `projects/ngx-smz-ui-spec-render/src/public-api.ts`
-- [ ] T015 [US2] Preserve full `action` objects in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` (`mapButton` and any `Link` / stack auto-submit paths that synthesize `action`)
-- [ ] T016 [US2] Update runtime validation for tree nodes in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts` to accept named actions per catalog rules (while keeping legacy submit/navigate working)
+- [ ] T015 [US2] Preserve full catalog **`{ name, params }`** `action` objects end-to-end in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` (`mapButton` and any `Link` / stack paths that synthesize `action` — use catalog action names and params, e.g. `submit_form` + `formId`, `navigate` + destination params)
+- [ ] T016 [US2] Update runtime validation for tree nodes in `projects/ngx-smz-ui-spec-render/src/lib/validation/validate-spec.ts` to accept **only** catalog named actions per catalog rules
 - [ ] T017 [US2] Wire button/link click handling to emit extended events in `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.ts` and `projects/ngx-smz-ui-spec-render/src/lib/nodes/smz-json-node-host.component.html`
-- [ ] T018 [US2] Emit new `action` payloads from `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (submit/navigate/named) without requiring hosts to re-parse raw specs
-- [ ] T019 [US2] Update host integration documentation in `projects/ngx-smz-ui-spec-host/docs/host-integration.md` (named actions, registry, security expectations, state binding vs submit — **FR-008**)
+- [ ] T018 [US2] Emit unified **catalog-named** `action` payloads from `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (including `submit_form`, `navigate`, and other §5.12.2 names as `actionName` + `params`) without requiring hosts to re-parse raw specs
+- [ ] T019 [US2] Update host integration documentation in `projects/ngx-smz-ui-spec-host/docs/host-integration.md` (named actions, registry, security expectations, **state binding vs explicit submit** — **FR-008**; align with `catalog-registry-handler-product.md` §5.7 where applicable)
 - [ ] T020 [US2] Add application-level **action registry** (injectable token or module providers) under `demo/ui-spec-demo/src/app/` (new folder e.g. `declarative-actions/` or `registry/`)
 - [ ] T021 [US2] Add **reference handlers** with allowlists for HTTP, Router, and domain **dispatch** in `demo/ui-spec-demo/src/app/`, with demo JSON under `demo/ui-spec-demo/src/assets/ui-spec/`
 - [ ] T022 [US2] Document **side-effect policy** (prefer `dispatch`, `apiCall` secondary) in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` (policy section) or `demo/ui-spec-demo/README.md`
@@ -126,12 +126,12 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 - [ ] T036 [US2] Implement reference **dispatch** (NGXS/store) wiring and demo spec in `demo/ui-spec-demo/src/app/` and `demo/ui-spec-demo/src/assets/ui-spec/` (extend **T021** dispatch/registry wiring if it already exists—do not duplicate handlers; merge or close **T021** when **SC-006** for `dispatch` is satisfied here)
 - [ ] T037 [US2] Implement **navigate** named action with **`url`/`to` aliases** in catalog validator and host payload in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`
-- [ ] T038 [US2] Implement **submit_form** as canonical named action (migration from legacy `type: 'submit'`) in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` and `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`
+- [ ] T038 [US2] Implement **submit_form** end-to-end as the canonical catalog action in `projects/ngx-smz-ui-spec-render/src/lib/protocol/build-protocol-render-tree.ts` and `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (§5.12.2; **FR-008** — only explicit submit sends form payload per product rules)
 - [ ] T039 [US2] Implement **apiCall** reference handler with allowlist in `demo/ui-spec-demo/src/app/` and security notes in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §5.6
 - [ ] T040 [US2] Implement **export_data** handler (csv/pdf/json) in demo or shared helper under `demo/ui-spec-demo/src/app/`
 - [ ] T041 [US2] Implement **setState** (runtime internal handler and/or registry) for `watch`/cascade flows per `specs/236-catalog-registry-handlers/contracts/named-actions-protocol.md` and FR-013
 - [ ] T042 [US2] Implement **validateForm** (batch validation + `statePath` result) in renderer/host and `projects/ngx-smz-ui-spec/src/lib/validation/` as needed
-- [ ] T043 [US2] Implement **submitForm** / **submit_form** alias chain with `validateForm` per FR-013 in `projects/ngx-smz-ui-spec-render/src/lib/` and host
+- [ ] T043 [US2] Implement **submitForm** / **submit_form** alias chain with `validateForm` per FR-013 in `projects/ngx-smz-ui-spec-render/src/lib/` and host (**FR-008** / **FR-013** — gating submit after validation without duplicating bind-state semantics)
 - [ ] T044 [P] [US3] Add Playwright coverage for each core action not yet covered by T023–T025 in `e2e/` (e.g. `e2e/ui-spec-registry-export.spec.ts`, `e2e/ui-spec-registry-validate-form.spec.ts` — adjust filenames to match matrix)
 - [ ] T045 [US3] Mark **§5.12.2 Implementado** checkboxes and update §8.2 matrix in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md`
 - [ ] T129 [US2] **FR-017**: Implement reference **`log_event`** / **`analytics`** with demo + Playwright to the same bar as other reference actions **or** document **exclusion + rationale** in `projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md` §8.2 (no ambiguous “maybe later” row)
@@ -265,6 +265,15 @@ description: "Task list for feature 236-catalog-registry-handlers"
 
 ---
 
+## SC-007: Per-tranche completion (90% bar)
+
+For **SC-007** ([spec.md](./spec.md)): each **approved tranche** is Phases **7–11** (§2 `SmzControlType`, §3 modules, §4.2 PrimeNG, §5.2 layouts, §6 mapping).
+
+- **Denominator:** Total count of task lines (`- [ ]` or `- [x]`) that include a **`Txxx`** id in that phase’s section in **this file** (one unit per `Txxx`).
+- **Numerator:** A task counts as **done** for SC-007 when **(1)** at least one **example spec** (fixture or `demo/.../assets/ui-spec/`) exercises the surface, **(2)** **validation** covers the catalog/protocol rules for that item, and **(3)** the **renderer** has a **render path** (no silent drop). Document **exceptions** (skip rationale) in the gap doc or phase notes; they still count in the denominator until closed or explicitly out-of-scope per [spec.md](./spec.md).
+
+---
+
 ## Dependencies & execution order
 
 ### Phase dependencies
@@ -386,3 +395,4 @@ Cada tranche deve manter **main** utilizável: testes verdes, documentação de 
 - **Phase 7**: cobre **todas** as linhas §2 (#1–#20) com tarefas **T046–T065**; T066 = demo/E2E agregado.
 - Linha **§3 `smz-router-params`** (metadados host): documentar em `projects/ngx-smz-ui-spec-host/docs/host-integration.md` em conjunto com **T117**/`navigate` se ainda não existir.
 - **T129** (**FR-017**): complete implement-or-exclude before final matrix pass (**T128** / **T045**) so optional analytics actions are not left ambiguous.
+- **FR-008** (state binding vs submit): **T019** (docs), **T038**–**T043** (runtime), and **`catalog-registry-handler-product.md` §5.7** — verify coherence when closing Phase 6 and any PR that changes `$bindState` / submit flows.

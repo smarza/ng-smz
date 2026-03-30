@@ -57,7 +57,7 @@ Derived from `spec.md` Key Entities and functional requirements. This describes 
 
 | Field / concept | Description |
 |-----------------|-------------|
-| **Discriminator** | Legacy: `submit` / `navigate`; extended: named action variant with `actionName`, `params`. |
+| **Discriminator** | **Named catalog action** only: `actionName`, `params` (e.g. `submit_form`, `navigate` as catalog names — not a separate legacy document-level `type: 'submit' | 'navigate'`). |
 | **Form context** | When relevant: `formId`, `value`, `valid`, `dirty`, `touched`, `validationErrors`. |
 | **Origin (optional)** | `nodeId`, `specVersion` for debugging and analytics. |
 

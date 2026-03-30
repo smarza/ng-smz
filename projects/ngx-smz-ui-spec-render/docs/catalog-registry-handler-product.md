@@ -26,7 +26,7 @@ Use **este ficheiro** para acompanhar o que falta e o que já está feito no eix
 | **Registry** | Na aplicação: mapeamento **ação nomeada → implementação** (HTTP, router, comandos NGXS, etc.). |
 | **Handler** | Função que executa o efeito colateral; recebe contexto (payload do form, `params`, ambiente). |
 
-No stack atual (**@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**), a maior parte da **UI** já segue kinds de protocolo; **ações** estão num modelo mais estreito (`submit` / `navigate` com shape fixo). O salto para “produto completo” json-render exige **catálogo de ações**, **validação de params**, **transporte no evento de host** e **registry** como API de primeira classe (ou padrão documentado).
+No stack (**@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**), a **UI** segue kinds de protocolo; **ações** passam a ser **só** o modelo json-render de **nome de catálogo + `params`** (Spec Kit `236`, **FR-003** — sem wire paralelo `type: 'submit' | 'navigate'`). Completar o produto exige **catálogo de ações**, **validação de params**, **eventos de host** com `actionName` + contexto de form, e **registry** como API de primeira classe (ou padrão documentado).
 
 ---
 
@@ -77,12 +77,15 @@ flowchart TB
 
 ---
 
-## 4. Estado atual (snapshot)
+## 4. Baseline de código vs alvo (Spec Kit 236)
+
+**Alvo (contrato v1, greenfield):** em botões/links, **`action`** na spec é **apenas** `action: { name, params }` com `name` registado no catálogo (`submit_form`, `navigate`, `dispatch`, …). O host expõe **`actionName` + `params`** (+ contexto de formulário quando aplicável). **Não** há formato legado paralelo no wire da spec.
+
+**O que o repositório pode ainda refletir antes de fechar as tarefas:** caminhos no renderer/host tipados em torno de variantes **`submit` / `navigate`** no evento; a implementação **substitui** isso pelo modelo nomeado de catálogo (ver `specs/236-catalog-registry-handlers/spec.md` **FR-003**, `tasks.md` **T004**, **T016–T018**, **T038**), não mantém ambos.
 
 - **Kinds de UI** de protocolo (`Page`, `Card`, `Form`, `Input`, …) com normalização para árvore interna.
-- **Ações em botões / links:** `action: { type: 'submit', formId }` ou `{ type: 'navigate', to }`; eventos `SmzRendererActionEvent` no host.
 - **`$bindState` / `stateBindingChange`** para patches de estado no host (com debounce e FormGroup live do SMZ).
-- **Validação** de spec para o protocolo atual; **sem** catálogo de ações nomeadas genérico nem validação de `params` de ação arbitrários.
+- **Validação** de spec alinhada ao protocolo; em curso: **catálogo de ações** + validação de `params` por nome (**US1** / fase foundational no speckit).
 
 ---
 
@@ -92,11 +95,11 @@ Cada secção lista o que entra num **produto completo** nesse tema. Itens podem
 
 ### 5.1 Modelo de ação na spec (protocolo)
 
-**Objetivo:** suportar ações **nomeadas** com `params` tipados (como no json-render), sem depender só de `type: submit | navigate`.
+**Objetivo:** ações **nomeadas** com `params` tipados (como no json-render), **unicamente** via catálogo — **sem** `type: 'submit' | 'navigate'` como formato de wire.
 
 Recursos:
 
-- [ ] Shape canónico acordado (ex.: `action: { name: string, params?: Record<string, unknown> }` ou discriminação por `type` + payload estendido).
+- [ ] Shape canónico único: `action: { name: string, params?: Record<string, unknown> }` (aliases de nome/params definidos no catálogo, não segundo discriminant paralelo).
 - [ ] Regras de composição com **Form** (quais ações exigem `formId`, quais recebem `value` no evento).
 - [ ] Suporte a **múltiplas ações** no mesmo ecrã (vários botões, vários `formId`).
 - [ ] **Metadados opcionais** para o host (ex.: `operationId`, `intent`, `idempotencyKey`) sempre como parte do schema do catálogo, não chaves livres sem validação.
@@ -229,7 +232,7 @@ Recursos:
 
 ### 5.12 Actions suportadas no catálogo (produto final)
 
-Esta secção fixa o **vocabulário de ações** que o produto pretende suportar (validação de spec, prompts de IA, registry e E2E). Baseia-se em [json-render-documentation.md](./json-render-documentation.md) (exemplos de catálogo, `on` / `watch`, `validateForm` / `submitForm`, `setState`) e completa com o que o stack SMZ já expõe ou precisa (`submit` / `navigate` atuais, **`dispatch` NGXS**, exportação).
+Esta secção fixa o **vocabulário de ações** que o produto pretende suportar (validação de spec, prompts de IA, registry e E2E). Baseia-se em [json-render-documentation.md](./json-render-documentation.md) (exemplos de catálogo, `on` / `watch`, `validateForm` / `submitForm`, `setState`) e completa com o que o stack SMZ precisa (**`dispatch` NGXS**, `navigate`, `submit_form`, exportação, etc.) **todos** como entradas de catálogo com `name` + `params`.
 
 **Ordem de prioridade na app:** **`dispatch` primeiro** para comandos de domínio e refreshes; **`apiCall`** quando a spec dispara HTTP sem modelo NGXS (ver a secção **Rastreio incremental** no topo deste documento).
 
@@ -238,8 +241,8 @@ Esta secção fixa o **vocabulário de ações** que o produto pretende suportar
 | Nome canónico (catálogo SMZ v1) | Nomes ou variantes na doc json-render | Notas |
 |---------------------------------|----------------------------------------|-------|
 | **`dispatch`** | *(não aparece no excerpt genérico)* | **Ação SMZ de primeira classe:** `store.dispatch` + payload; preferida para a maior parte dos fluxos com NGXS. |
-| `navigate` | `navigate` (params `url` nos exemplos TS) | O host SMZ atual usa `to` em `navigate`; o schema do catálogo deve aceitar **`url` ou `to`** (ou um só, com alias documentado). |
-| `submit_form` | `submit_form` (Zod no exemplo de catálogo) | Substitui / generaliza o `action: { type: 'submit', formId }` atual. |
+| `navigate` | `navigate` (params `url` nos exemplos TS) | O schema do catálogo deve aceitar **`url` ou `to`** como **alias documentados** nos `params` (ver validador). |
+| `submit_form` | `submit_form` (Zod no exemplo de catálogo) | Ação de catálogo para submissão de formulário (`params` incl. `formId` conforme schema); **não** há `type: 'submit'` no wire da spec. |
 | `apiCall` | `apiCall` | `endpoint`, `method`; uso **secundário** quando não quiseres passar pela store (ver política acima). |
 | `export_data` | `export_data` | `format`: `csv` \| `pdf` \| `json` (como no exemplo da doc). |
 | `setState` | `setState` | Mutação de estado em `watch` / encadeamentos; pode ser **primitivo do runtime** (handler interno) em vez de registo obrigatório na app. |
@@ -256,7 +259,7 @@ Estas entradas devem existir no **catálogo de referência** (ou equivalente ger
 |---|--------|-----------------------------|------------------------|--------------|
 | 1 | **`dispatch`** | Tipo/nome da ação NGXS + `payload` tipado (schema no catálogo) | §5.6 store, §8 handler NGXS, refresh de dados, comandos de domínio | [ ] |
 | 2 | `navigate` | Destino (`url`/`to`), opcional query/fragment se o schema o permitir | §5.4 evento de navegação, §5.6 Router, §8 matriz E2E Router | [ ] |
-| 3 | `submit_form` | `formId` (+ metadados opcionais acordados no catálogo) | §5.1, §5.4 payload de form, §5.7, §8 `submit` | [ ] |
+| 3 | `submit_form` | `formId` (+ metadados opcionais acordados no catálogo) | §5.1, §5.4 payload de form, §5.7, §8 matriz `submit_form` | [ ] |
 | 4 | `apiCall` | `endpoint`, `method`; extensível para body, headers, `operationId` | §5.6 HttpClient direto, allowlist, §8 handler HTTP | [ ] |
 | 5 | `export_data` | `format` (`csv` \| `pdf` \| `json`) | Exportação; alinhamento com doc json-render | [ ] |
 | 6 | `setState` | `statePath`, `value` | Watchers em cascata, reset de campo (ex.: doc `city`/`country`) | [ ] |
@@ -322,7 +325,7 @@ Considera-se o tema **fechado** para v1 de produto quando:
 - [json-render-documentation.md](./json-render-documentation.md) — conceptual json-render.
 - [§5.12 Actions suportadas no catálogo (produto final)](#512-actions-suportadas-no-catálogo-produto-final) — vocabulário canónico de actions + verificação contra features.
 - [json-render-protocol-coverage-gap.md](./json-render-protocol-coverage-gap.md) — lacunas: kinds atuais vs `@ngx-smz/core`, formulários, PrimeNG, layouts.
-- [host-integration.md](../../ngx-smz-ui-spec-host/docs/host-integration.md) — estado atual do host (`action`, `stateBindingChange`).
+- [host-integration.md](../../ngx-smz-ui-spec-host/docs/host-integration.md) — integração no host (`action` nomeadas, `stateBindingChange`).
 - Especificação de projeto / US: `specs/230-ui-spec-ui-render/` (se aplicável).
 
 ---
@@ -345,8 +348,8 @@ Cada linha deve ter **rota ou secção de demo** + **ficheiro E2E** quando a fea
 | Superfície | O que validar | Demo (alvo) | E2E (alvo) |
 |------------|----------------|-------------|------------|
 | **Kinds de UI** (ex.: `Page`, `Card`, `Form`, `Input`, `Checkbox`, `Button`, `Link`, …) | Render + interação mínima quando aplicável | Rotas ou tabs em `ui-spec-demo` | Um ou mais `.spec.ts` por área (smoke por kind crítico) |
-| **Ação `submit`** | Payload, `valid`, erros de validação | Formulário login (já existe) | `ui-spec-ui-render-actions.spec.ts` |
-| **Ação `navigate`** | `to` e navegação / intenção | Link forgot password | mesmo ficheiro |
+| **Ação de catálogo `submit_form`** | Payload, `valid`, erros de validação | Formulário login (evoluir para `name`/`params` conforme §5.1) | `ui-spec-ui-render-actions.spec.ts` |
+| **Ação de catálogo `navigate`** | Destino (`url` / `to` nos `params`) e navegação observável | Link forgot password | mesmo ficheiro |
 | **`stateBindingChange`** | Patches após edição | Login com `$bindState` | `ui-spec-ui-render-state-binding.spec.ts` |
 | **Handler HTTP** (registry → `HttpClient`) | POST/GET observável (resposta mock ou API demo) | Demo dedicada “registry HTTP” | `e2e/...-http-handler.spec.ts` |
 | **Handler Router** (registry → `Router`) | `navigateByUrl` ou equivalente observável | Demo dedicada | `e2e/...-router-handler.spec.ts` |

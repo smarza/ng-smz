@@ -16,7 +16,7 @@
 
 ## Aliases
 
-When the product supports **legacy or doc-variant names** (e.g. navigation destination field naming, `submitForm` vs `submit_form`), the **validator** MUST accept the **documented alias set** and normalize internally for validation so authors see one coherent error space.
+When the **catalog** defines **synonyms** for the same logical action or parameter keys (e.g. navigation destination field naming, `submitForm` vs `submit_form`), the **validator** MUST accept the **documented alias set** and normalize internally for validation so authors see one coherent error space. Aliases are **catalog policy**, not support for withdrawn document shapes.
 
 ## Versioning
 

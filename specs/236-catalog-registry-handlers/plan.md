@@ -14,6 +14,8 @@ Deliver the **final json-render / SMZ product** (not an MVP): two coordinated tr
 
 Implementation spans **`@ngx-smz/ui-spec`**, **`@ngx-smz/ui-spec-render`** (including `projects/ngx-smz-ui-spec-render/src/lib/registry/node-registry.ts` and protocol mappers), **`@ngx-smz/ui-spec-host`**, **`@ngx-smz/core`** (`projects/ngx-smz-ui`), **`demo/ui-spec-demo`**, and **`e2e/`**, with tranches and decisions recorded in [research.md](./research.md) and [spec.md](./spec.md) (FR-012–FR-017, US4).
 
+**Wire único de ações (catálogo):** [spec.md](./spec.md) **FR-003** — documentos instância usam **`action: { name, params }`** apenas; sem segundo formato de wire na spec. O documento de produto [catalog-registry-handler-product.md](../../projects/ngx-smz-ui-spec-render/docs/catalog-registry-handler-product.md) §4 e §5.1 descrevem o contrato vs. o estado do código até fechar o Speckit.
+
 ## Technical Context
 
 **Language/Version**: TypeScript (workspace version), Angular (workspace version)  
@@ -99,9 +101,11 @@ projects/ngx-smz-ui-spec-render/docs/
 
 **Structure Decision**: Work proceeds in the **existing ng-smz monorepo layout** above. No new top-level application; feature delivery is **library + demo + E2E** increments.
 
+**@ngx-smz/layout** (`projects/ngx-smz-ui-layout`): shell and layout **integration** for this feature go through **`@ngx-smz/ui-spec-render`** (e.g. `build-protocol-render-tree`, kinds such as `AppShell` / `smz-layouts` per **tasks.md** T078, T110) and **`@ngx-smz/core`**. **No** dedicated tasks target `projects/ngx-smz-ui-layout` **unless** a follow-up explicitly adds one (e.g. a required public API change in the layout package).
+
 ## Complexity Tracking
 
-> No constitution violations require justification for this plan.
+> No constitution violations require justification for this plan. If implementation later requires **Principle XII** exceptions (e.g. `as any`, double assertion), add a row here before merge.
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|----------------------------------------|
