@@ -3,12 +3,10 @@
  */
 
 export type {
+  JsonRenderCatalogNamedActionWire,
   JsonRenderProtocolElementKind,
   JsonRenderTreeNode,
   JsonRenderTreeSpec,
-  SmzActionDefinition,
-  SmzNavigateActionDefinition,
-  SmzSubmitActionDefinition,
   SmzValidatorsConfig,
 } from './lib/types/json-render-spec.types';
 
@@ -18,14 +16,16 @@ export {
 } from './lib/catalog/json-render-protocol-element-kinds';
 
 export type {
+  SmzFormActionContext,
   SmzFormControlValidationIssue,
-  SmzNavigateActionEvent,
+  SmzNavigateRendererActionEvent,
+  SmzOtherNamedCatalogRendererActionEvent,
   SmzRendererActionEvent,
   SmzSpecificationValidationIssue,
-  SmzSubmitActionEvent,
+  SmzSubmitFormRendererActionEvent,
 } from './lib/types/json-render-events.types';
 
-export { validateNavigateTarget } from './lib/validation/navigate-target';
+export { resolveNavigateDestinationFromParams, validateNavigateTarget } from './lib/validation/navigate-target';
 export { validateSpec } from './lib/validation/validate-spec';
 
 export {

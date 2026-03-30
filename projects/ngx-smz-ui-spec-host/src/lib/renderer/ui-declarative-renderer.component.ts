@@ -11,6 +11,7 @@ import {
   output,
 } from '@angular/core';
 import type { FormGroup } from '@angular/forms';
+import { isCatalogSubmitFormActionName } from '@ngx-smz/ui-spec';
 import {
   applySubmitAttemptValidationFeedback,
   collectFormModelsFromSpecRoot,
@@ -21,6 +22,7 @@ import {
   type JsonRenderTreeNode,
   type JsonRenderTreeSpec,
   type SmzRendererActionEvent,
+  resolveNavigateDestinationFromParams,
   SmzJsonNodeHostComponent,
 } from '@ngx-smz/ui-spec-render';
 
@@ -129,7 +131,7 @@ export class UiDeclarativeRendererComponent {
       smzFormByFormId: forms.smzFormByFormId,
       reactiveFormByFormId: forms.reactiveFormByFormId,
       onButtonNodeActivate: (node) => {
-        this.emitSubmitActionForButton(node, forms);
+        this.emitButtonCatalogAction(node, forms);
       },
       onLinkNodeActivate: (node) => {
         this.emitNavigateActionForLink(node);
@@ -171,14 +173,36 @@ export class UiDeclarativeRendererComponent {
     });
   }
 
-  private emitSubmitActionForButton(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
+  private emitButtonCatalogAction(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
     const action = node.props?.['action'];
 
-    if (!isPlainObject(action) || action['type'] !== 'submit') {
+    if (!isPlainObject(action) || typeof action['name'] !== 'string' || action['name'] === '') {
       return;
     }
 
-    const formId = typeof action['formId'] === 'string' ? action['formId'] : '';
+    if (isCatalogSubmitFormActionName(action['name'])) {
+      this.emitSubmitFormCatalogAction(node, forms);
+
+      return;
+    }
+
+    const params = isPlainObject(action['params']) ? action['params'] : {};
+
+    this.action.emit({
+      actionName: action['name'],
+      params: { ...params },
+    });
+  }
+
+  private emitSubmitFormCatalogAction(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
+    const action = node.props?.['action'];
+
+    if (!isPlainObject(action)) {
+      return;
+    }
+
+    const params = isPlainObject(action['params']) ? action['params'] : undefined;
+    const formId = typeof params?.['formId'] === 'string' ? params['formId'] : '';
 
     if (formId === '') {
       return;
@@ -208,15 +232,19 @@ export class UiDeclarativeRendererComponent {
 
       const validationMessagesByField = this.resolveValidationMessagesByField(formId, forms);
       const validationErrors = collectFormValidationIssues(liveFormGroup, validationMessagesByField);
+      const value = liveFormGroup.getRawValue() as Record<string, unknown>;
 
       this.action.emit({
-        type: 'submit',
-        formId,
-        value: liveFormGroup.getRawValue() as Record<string, unknown>,
-        valid: liveFormGroup.valid,
-        dirty: liveFormGroup.dirty,
-        touched: liveFormGroup.touched,
-        validationErrors,
+        actionName: 'submit_form',
+        params: params !== undefined ? { ...params, formId } : { formId },
+        formContext: {
+          formId,
+          value,
+          valid: liveFormGroup.valid,
+          dirty: liveFormGroup.dirty,
+          touched: liveFormGroup.touched,
+          validationErrors,
+        },
       });
     });
   }
@@ -224,19 +252,27 @@ export class UiDeclarativeRendererComponent {
   private emitNavigateActionForLink(node: JsonRenderTreeNode): void {
     const action = node.props?.['action'];
 
-    if (!isPlainObject(action) || action['type'] !== 'navigate') {
+    if (!isPlainObject(action) || action['name'] !== 'navigate') {
       return;
     }
 
-    const to = action['to'];
+    const params = isPlainObject(action['params']) ? action['params'] : undefined;
+    const destination = resolveNavigateDestinationFromParams(params);
 
-    if (typeof to !== 'string' || to === '') {
+    if (destination === undefined || destination === '') {
       return;
+    }
+
+    const paramsRecord = params !== undefined ? { ...params } : {};
+
+    if (paramsRecord['to'] === undefined && paramsRecord['url'] === undefined) {
+      paramsRecord['to'] = destination;
     }
 
     this.action.emit({
-      type: 'navigate',
-      to,
+      actionName: 'navigate',
+      params: paramsRecord,
+      destination,
     });
   }
 

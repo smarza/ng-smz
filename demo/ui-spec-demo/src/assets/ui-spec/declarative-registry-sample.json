@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "root": "registry-demo-page",
+  "elements": {
+    "registry-demo-page": {
+      "type": "Page",
+      "props": { "title": "Declarative registry sample" },
+      "children": ["registry-demo-dispatch"]
+    },
+    "registry-demo-dispatch": {
+      "type": "Button",
+      "props": {
+        "label": "Dispatch (console)",
+        "variant": "secondary",
+        "action": {
+          "name": "dispatch",
+          "params": {
+            "type": "[UiSpecDemo] RegistrySample",
+            "payload": { "source": "declarative-registry-sample.json" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -20,6 +20,10 @@ For nested protocol **`Input`** and **`Checkbox`** nodes, the mapper records a J
 2. **Pass updated specification values** back into **`[spec]`** when your state changes and the UI must reflect it. Prefer **immutable** updates so change detection and validation re-run predictably.
 3. **Do not** rely on mutating the previous **`spec`** object in place unless your change-detection strategy is built for that pattern.
 
+### State binding vs explicit submit (FR-008)
+
+**`$bindState`** (and **`stateBindingChange`**) reflect field edits into your store or signals. They **do not** constitute a form submission. Only an explicit catalog action such as **`submit_form`** on a **Button** produces **`action`** with **`formContext`** (values, **`valid`**, validation errors). Registry handlers should treat **`dispatch`** / **`apiCall`** as separate side-effect paths from **`submit_form`**.
+
 ## Actions (catalog-backed)
 
 **`action`** emits **`SmzRendererActionEvent`** values aligned with the **greenfield** contract: the instance document uses **`action: { name, params }`** only (**FR-003** in `specs/236-catalog-registry-handlers/spec.md`). At runtime, integrators receive **`actionName`** + **`params`** (and **form context** for actions such as **`submit_form`**). Route work in the **application registry** by **`actionName`** (e.g. **`dispatch`**, **`navigate`**, **`submit_form`**, **`apiCall`**) — not by a separate `type: 'submit' | 'navigate'` field on the **spec** JSON.

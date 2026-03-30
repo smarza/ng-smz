@@ -81,7 +81,7 @@ flowchart TB
 
 **Alvo (contrato v1, greenfield):** em botões/links, **`action`** na spec é **apenas** `action: { name, params }` com `name` registado no catálogo (`submit_form`, `navigate`, `dispatch`, …). O host expõe **`actionName` + `params`** (+ contexto de formulário quando aplicável). **Não** há formato legado paralelo no wire da spec.
 
-**O que o repositório pode ainda refletir antes de fechar as tarefas:** caminhos no renderer/host tipados em torno de variantes **`submit` / `navigate`** no evento; a implementação **substitui** isso pelo modelo nomeado de catálogo (ver `specs/236-catalog-registry-handlers/spec.md` **FR-003**, `tasks.md` **T004**, **T016–T018**, **T038**), não mantém ambos.
+**Estado do repositório (Speckit 236 — US2):** o host emite **`SmzRendererActionEvent`** com **`actionName` + `params`** (+ **`formContext`** para **`submit_form`**; **`navigate`** inclui **`destination`** resolvido a partir de **`params.to`** / **`params.url`**). O wire da spec permanece **`action: { name, params }` apenas** (**FR-003**).
 
 - **Kinds de UI** de protocolo (`Page`, `Card`, `Form`, `Input`, …) com normalização para árvore interna.
 - **`$bindState` / `stateBindingChange`** para patches de estado no host (com debounce e FormGroup live do SMZ).

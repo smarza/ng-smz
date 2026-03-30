@@ -5,6 +5,7 @@ import { NgxsModule } from '@ngxs/store';
 import Aura from '@primeuix/themes/aura';
 import type { LoggingConfig } from '@ngx-smz/core';
 import { NgxSmzUiModule, provideSmzCoreLogging, SmzControlType, SmzLoader, SmzUiBuilder } from '@ngx-smz/core';
+import type { SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
 import { providePrimeNG } from 'primeng/config';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -130,14 +131,14 @@ const validLoginSpecification: unknown = {
       props: {
         label: 'Sign in',
         variant: 'primary',
-        action: { type: 'submit', formId: 'login-form' },
+        action: { name: 'submit_form', params: { formId: 'login-form' } },
       },
     },
     'forgot-password': {
       type: 'Link',
       props: {
         label: 'Forgot password?',
-        action: { type: 'navigate', to: '/forgot-password' },
+        action: { name: 'navigate', params: { to: '/forgot-password' } },
       },
     },
   },
@@ -206,5 +207,36 @@ describe('UiDeclarativeRendererComponent runtime specification replacement (US3)
 
     expect(compiled.querySelector('[data-testid="ui-declarative-renderer-invalid"]')).not.toBeNull();
     expect(compiled.querySelector('[data-testid="ui-declarative-renderer-valid"]')).toBeNull();
+  });
+
+  it('emits submit_form with formContext when the primary button is activated (US2)', async () => {
+    const received: SmzRendererActionEvent[] = [];
+    const subscription = fixture.componentInstance.action.subscribe((event) => {
+      received.push(event);
+    });
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const compiled: HTMLElement = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector('[data-testid="smz-json-button-submit"]') as HTMLButtonElement | null;
+
+    expect(button).not.toBeNull();
+
+    button?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    subscription.unsubscribe();
+
+    expect(received.length).toBe(1);
+    expect(received[0]).toMatchObject({
+      actionName: 'submit_form',
+      params: { formId: 'login-form' },
+      formContext: {
+        formId: 'login-form',
+        valid: false,
+      },
+    });
   });
 });

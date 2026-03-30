@@ -58,6 +58,7 @@ export {
 } from './lib/validation/validate-ui-specification';
 
 export {
+  isCatalogSubmitFormActionName,
   validateCatalogActionReferences,
   validateCatalogNamedActionWireShape,
   validatePropsCatalogNamedActions,

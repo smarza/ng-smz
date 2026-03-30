@@ -24,14 +24,14 @@ function minimalValidFlatSpec(): Record<string, unknown> {
         type: 'Button',
         props: {
           label: 'Sign in',
-          action: { type: 'submit', formId: 'login-form' },
+          action: { name: 'submit_form', params: { formId: 'login-form' } },
         },
       },
       forgot: {
         type: 'Link',
         props: {
           label: 'Forgot',
-          action: { type: 'navigate', to: '/forgot-password' },
+          action: { name: 'navigate', params: { to: '/forgot-password' } },
         },
       },
     },
@@ -111,7 +111,7 @@ describe('validateSpec', () => {
     expect(issues.some((i) => i.code === 'MISSING_REQUIRED_PROP')).toBe(true);
   });
 
-  it('emits INVALID_ACTION when Link uses a submit action', () => {
+  it('emits INVALID_ACTION when Link uses a submit_form action', () => {
     const issues = validateSpec({
       version: '0.1.0',
       root: 'l',
@@ -120,7 +120,7 @@ describe('validateSpec', () => {
           type: 'Link',
           props: {
             label: 'x',
-            action: { type: 'submit', formId: 'login-form' },
+            action: { name: 'submit_form', params: { formId: 'login-form' } },
           },
         },
         f: {
@@ -143,7 +143,7 @@ describe('validateSpec', () => {
           type: 'Button',
           props: {
             label: 'Go',
-            action: { type: 'submit', formId: 'missing-form' },
+            action: { name: 'submit_form', params: { formId: 'missing-form' } },
           },
         },
       },
@@ -152,7 +152,7 @@ describe('validateSpec', () => {
     expect(issues.some((i) => i.code === 'FORM_NOT_FOUND')).toBe(true);
   });
 
-  it('emits INVALID_NAVIGATE_TARGET when navigate.to is not app-relative', () => {
+  it('emits INVALID_NAVIGATE_TARGET when navigate params to is not app-relative', () => {
     const issues = validateSpec({
       version: '0.1.0',
       root: 'l',
@@ -161,7 +161,7 @@ describe('validateSpec', () => {
           type: 'Link',
           props: {
             label: 'External',
-            action: { type: 'navigate', to: 'https://evil.com' },
+            action: { name: 'navigate', params: { to: 'https://evil.com' } },
           },
         },
       },

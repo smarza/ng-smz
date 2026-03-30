@@ -1,6 +1,30 @@
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
 
 /**
+ * Resolves navigation destination from catalog **`navigate`** params (**`to`** / **`url`** aliases).
+ */
+export function resolveNavigateDestinationFromParams(
+  params: Readonly<Record<string, unknown>> | undefined,
+): string | undefined {
+  if (params === undefined) {
+    return undefined;
+  }
+
+  const to = params['to'];
+  const url = params['url'];
+
+  if (typeof to === 'string' && to !== '') {
+    return to;
+  }
+
+  if (typeof url === 'string' && url !== '') {
+    return url;
+  }
+
+  return undefined;
+}
+
+/**
  * Validates `navigate.to` per public API contract (app-relative path only).
  *
  * @returns `null` when valid, otherwise a single validation issue with code `INVALID_NAVIGATE_TARGET`.

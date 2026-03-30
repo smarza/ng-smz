@@ -164,8 +164,8 @@ function mapStack(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode 
           props: {
             ...buttonNode.props,
             action: {
-              type: 'submit',
-              formId,
+              name: 'submit_form',
+              params: { formId },
             },
           },
         },

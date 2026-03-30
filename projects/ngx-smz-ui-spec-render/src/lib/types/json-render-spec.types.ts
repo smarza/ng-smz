@@ -12,6 +12,8 @@ import type { JsonRenderProtocolElementKind } from '../catalog/json-render-proto
 
 export type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
+export type { JsonRenderCatalogNamedActionWire } from '@ngx-smz/ui-spec';
+
 export type JsonRenderTreeNodeType = JsonRenderProtocolElementKind;
 
 /**
@@ -33,18 +35,6 @@ export interface JsonRenderTreeSpec {
   version: string;
   root: JsonRenderTreeNode;
 }
-
-export interface SmzSubmitActionDefinition {
-  type: 'submit';
-  formId: string;
-}
-
-export interface SmzNavigateActionDefinition {
-  type: 'navigate';
-  to: string;
-}
-
-export type SmzActionDefinition = SmzSubmitActionDefinition | SmzNavigateActionDefinition;
 
 /**
  * Declarative validators attached to field props in **`JsonRenderTreeNode.props`**.

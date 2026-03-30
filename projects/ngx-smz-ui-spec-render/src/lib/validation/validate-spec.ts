@@ -1,10 +1,10 @@
-import { validateUiSpecification } from '@ngx-smz/ui-spec';
+import { isCatalogSubmitFormActionName, validateUiSpecification } from '@ngx-smz/ui-spec';
 
 import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 import { normalizeJsonRenderTreeInput } from '../import/normalize-json-render-tree-input';
 import type { JsonRenderTreeNode, JsonRenderTreeSpec } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
-import { validateNavigateTarget } from './navigate-target';
+import { resolveNavigateDestinationFromParams, validateNavigateTarget } from './navigate-target';
 
 /**
  * Stable `issue.code` values aligned with the public API contract (machine-readable codes) and SC-003.
@@ -260,23 +260,39 @@ function validateRequiredProps(
       break;
     }
 
-    if (action['type'] !== 'submit') {
+    if ('type' in action) {
       issues.push({
         code: 'INVALID_ACTION',
-        message: messageForNode('Node of type Button requires props.action.type to be "submit".', nodeId),
+        message: messageForNode(
+          'Button props.action must use catalog shape { name, params } only (legacy `type` is not supported).',
+          nodeId,
+        ),
         nodeId,
       });
 
       break;
     }
 
-    {
-      const formId = getStringProp(action, 'formId');
+    const actionName = typeof action['name'] === 'string' ? action['name'] : '';
 
-      if (formId === undefined || formId === '') {
+    if (actionName === '') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode('Button props.action.name must be a non-empty catalog action name.', nodeId),
+        nodeId,
+      });
+
+      break;
+    }
+
+    if (isCatalogSubmitFormActionName(actionName)) {
+      const params = isPlainObject(action['params']) ? action['params'] : undefined;
+      const formId = typeof params?.['formId'] === 'string' ? params['formId'] : '';
+
+      if (formId === '') {
         issues.push({
           code: 'MISSING_REQUIRED_PROP',
-          message: messageForNode('Submit action requires a non-empty string action.formId.', nodeId),
+          message: messageForNode('submit_form requires params.formId (non-empty string).', nodeId),
           nodeId,
         });
       }
@@ -308,10 +324,25 @@ function validateRequiredProps(
       break;
     }
 
-    if (action['type'] !== 'navigate') {
+    if ('type' in action) {
       issues.push({
         code: 'INVALID_ACTION',
-        message: messageForNode('Node of type Link requires props.action.type to be "navigate".', nodeId),
+        message: messageForNode(
+          'Link props.action must use catalog shape { name, params } only (legacy `type` is not supported).',
+          nodeId,
+        ),
+        nodeId,
+      });
+
+      break;
+    }
+
+    const actionName = typeof action['name'] === 'string' ? action['name'] : '';
+
+    if (actionName !== 'navigate') {
+      issues.push({
+        code: 'INVALID_ACTION',
+        message: messageForNode('Link props.action.name must be "navigate".', nodeId),
         nodeId,
       });
 
@@ -319,12 +350,13 @@ function validateRequiredProps(
     }
 
     {
-      const to = action['to'];
+      const params = isPlainObject(action['params']) ? action['params'] : undefined;
+      const destination = resolveNavigateDestinationFromParams(params);
 
-      if (typeof to !== 'string') {
+      if (destination === undefined) {
         issues.push({
           code: 'MISSING_REQUIRED_PROP',
-          message: messageForNode('Navigate action requires a string action.to.', nodeId),
+          message: messageForNode('navigate requires params.to or params.url (non-empty string).', nodeId),
           nodeId,
         });
       }
@@ -346,17 +378,22 @@ function validateNavigateActions(node: JsonRenderTreeNode, issues: SmzSpecificat
   const props = node.props ?? {};
   const action = props['action'];
 
-  if (!isPlainObject(action) || action['type'] !== 'navigate') {
+  if (!isPlainObject(action) || 'type' in action) {
     return;
   }
 
-  const to = action['to'];
-
-  if (typeof to !== 'string') {
+  if (typeof action['name'] !== 'string' || action['name'] !== 'navigate') {
     return;
   }
 
-  const navigateIssue = validateNavigateTarget(to);
+  const params = isPlainObject(action['params']) ? action['params'] : undefined;
+  const destination = resolveNavigateDestinationFromParams(params);
+
+  if (destination === undefined) {
+    return;
+  }
+
+  const navigateIssue = validateNavigateTarget(destination);
 
   if (navigateIssue !== null) {
     issues.push({

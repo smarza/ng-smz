@@ -57,7 +57,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
             type: 'Button',
             props: {
               label: 'Go',
-              action: { type: 'submit', formId: 'no-such-form' },
+              action: { name: 'submit_form', params: { formId: 'no-such-form' } },
             },
           },
         },
@@ -75,7 +75,7 @@ describe('validateSpec invalid categories (SC-003)', () => {
             type: 'Link',
             props: {
               label: 'External',
-              action: { type: 'navigate', to: 'https://evil.com' },
+              action: { name: 'navigate', params: { to: 'https://evil.com' } },
             },
           },
         },
