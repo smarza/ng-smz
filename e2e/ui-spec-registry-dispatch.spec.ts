@@ -31,9 +31,9 @@ test.describe('Registry dispatch handler demo (US3)', () => {
       })
       .toBe('dispatch');
 
-    const entry = await readRegistryActionLog(page, 'registry-dispatch-demo-action-log');
+    const finalEntry = await readRegistryActionLog(page, 'registry-dispatch-demo-action-log');
 
-    expect(entry).toMatchObject({
+    expect(finalEntry).toMatchObject({
       actionName: 'dispatch',
       params: {
         type: '[UiSpecDemo] RegistryDispatch',

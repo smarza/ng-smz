@@ -40,9 +40,9 @@ test.describe('Registry HTTP handler demo (US3)', () => {
       })
       .toBe('apiCall');
 
-    const entry = await readRegistryActionLog(page, 'registry-http-demo-action-log');
+    const finalEntry = await readRegistryActionLog(page, 'registry-http-demo-action-log');
 
-    expect(entry).toMatchObject({
+    expect(finalEntry).toMatchObject({
       actionName: 'apiCall',
       params: {
         method: 'GET',

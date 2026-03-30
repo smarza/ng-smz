@@ -61,7 +61,7 @@ test.describe('UI spec + ui-spec-host actions (US2)', () => {
     const jsonColumn = page.getByTestId('ui-spec-ui-render-column-json');
 
     await expect(jsonColumn.getByTestId('smz-json-link-forgot-password')).toBeVisible();
-    await jsonColumn.getByTestId('smz-json-link-forgot-password').click({ noWaitAfter: true });
+    await jsonColumn.getByTestId('smz-json-link-forgot-password').click();
 
     await expect
       .poll(async () => {
