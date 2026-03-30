@@ -64,6 +64,13 @@ export const routes: Routes = [
             (m) => m.ProtocolFormsDemoComponent,
           ),
       },
+      {
+        path: 'manual-spec-json',
+        loadComponent: () =>
+          import('./pages/demos/manual-spec-demo/manual-spec-demo.component').then(
+            (m) => m.ManualSpecDemoComponent,
+          ),
+      },
     ],
   },
 ];

@@ -33,6 +33,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       { path: 'registry-set-state', label: 'Registry — setState' },
       { path: 'registry-validate-form', label: 'Registry — validateForm + submit' },
       { path: 'protocol-forms', label: 'Protocol — forms' },
+      { path: 'manual-spec-json', label: 'Spec JSON manual' },
     ],
   },
 ];
