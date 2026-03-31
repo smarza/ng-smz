@@ -4,7 +4,7 @@ test.describe.configure({ mode: 'serial' });
 
 test.describe('Registry Router handler demo (US3)', () => {
   test('navigates to an allowlisted route from a Link navigate action', async ({ page }) => {
-    await page.goto('/demos/registry-router');
+    await page.goto('/registry-router');
 
     await expect(page.getByTestId('registry-router-demo-preview').getByTestId('ui-declarative-renderer-valid')).toBeVisible({
       timeout: 30_000,

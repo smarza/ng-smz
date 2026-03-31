@@ -15,7 +15,7 @@ async function readRegistryActionLog(page: Page, actionLogTestId: string): Promi
 
 test.describe('Registry HTTP handler demo (US3)', () => {
   test('performs allowlisted GET and exposes apiCall in the action log', async ({ page }) => {
-    await page.goto('/demos/registry-http');
+    await page.goto('/registry-http');
 
     await expect(page.getByTestId('registry-http-demo-preview').getByTestId('ui-declarative-renderer-valid')).toBeVisible({
       timeout: 30_000,

@@ -11,9 +11,9 @@ export const DECLARATIVE_DEMO_NAVIGATE_PATH_PREFIX_ALLOWLIST: readonly string[] 
   '/ui-spec-ui-render',
   '/editor',
   '/docs',
-  '/demos/registry-http',
-  '/demos/registry-router',
-  '/demos/registry-dispatch',
+  '/registry-http',
+  '/registry-router',
+  '/registry-dispatch',
 ];
 
 /** HTTP methods allowed for `apiCall` in the demo. */

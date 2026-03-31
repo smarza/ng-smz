@@ -15,7 +15,7 @@ async function readRegistryActionLog(page: Page, actionLogTestId: string): Promi
 
 test.describe('Registry export_data demo (Phase 6)', () => {
   test('emits export_data in the action log', async ({ page }) => {
-    await page.goto('/demos/registry-export');
+    await page.goto('/registry-export');
 
     await expect(page.getByTestId('registry-export-demo-preview').getByTestId('ui-declarative-renderer-valid')).toBeVisible({
       timeout: 30_000,

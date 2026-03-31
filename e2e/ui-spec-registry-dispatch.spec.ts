@@ -15,7 +15,7 @@ async function readRegistryActionLog(page: Page, actionLogTestId: string): Promi
 
 test.describe('Registry dispatch handler demo (US3)', () => {
   test('emits dispatch with NGXS-style type string in the action log', async ({ page }) => {
-    await page.goto('/demos/registry-dispatch');
+    await page.goto('/registry-dispatch');
 
     await expect(page.getByTestId('registry-dispatch-demo-preview').getByTestId('ui-declarative-renderer-valid')).toBeVisible({
       timeout: 30_000,

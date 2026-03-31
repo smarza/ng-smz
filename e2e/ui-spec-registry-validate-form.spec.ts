@@ -15,7 +15,7 @@ async function readRegistryActionLog(page: Page, actionLogTestId: string): Promi
 
 test.describe('Registry validateForm + submit_form demo (Phase 6)', () => {
   test('submit_form only emits after validateForm marks state valid', async ({ page }) => {
-    await page.goto('/demos/registry-validate-form');
+    await page.goto('/registry-validate-form');
 
     await expect(page.getByTestId('registry-validate-form-demo-preview').getByTestId('ui-declarative-renderer-valid')).toBeVisible({
       timeout: 30_000,

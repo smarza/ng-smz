@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Protocol §2 form controls demo', () => {
   test('loads declarative form smoke page', async ({ page }) => {
-    await page.goto('/demos/protocol-forms');
+    await page.goto('/protocol-forms');
 
     await expect(page.getByTestId('protocol-forms-demo-root')).toBeVisible();
 
