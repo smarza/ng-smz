@@ -2,7 +2,7 @@
  * Host-facing events and validation issues for @ngx-smz/ui-spec-render.
  */
 
-import type { JsonRenderHostOtherCatalogActionName } from '@ngx-smz/ui-spec';
+import type { JsonRenderCatalogActionName, JsonRenderHostOtherCatalogActionName } from '@ngx-smz/ui-spec';
 
 /**
  * Catalog action names surfaced as **`SmzOtherNamedCatalogRendererActionEvent`** (Button path, after **`submit_form`** /
@@ -84,3 +84,27 @@ export type SmzRendererActionEvent =
   | SmzSubmitFormRendererActionEvent
   | SmzNavigateRendererActionEvent
   | SmzOtherNamedCatalogRendererActionEvent;
+
+/**
+ * Optional observability fields on {@link SmzBeforeCatalogActionEvent} so integrators need not re-parse the raw
+ * specification for common cases.
+ */
+export interface SmzBeforeCatalogActionMetadata {
+  /** Identifier of the activating node in the render tree. */
+  readonly sourceNodeId?: string;
+  /** Resolved form id when the activation is form-scoped (e.g. submit / validate). */
+  readonly formId?: string;
+}
+
+/**
+ * Pre-execution payload emitted **before** the library default catalog handler runs (**FR-002**, **FR-003**).
+ * Call {@link SmzBeforeCatalogActionEvent.cancelDefault} synchronously in the subscriber to skip the default handler
+ * for this activation.
+ */
+export interface SmzBeforeCatalogActionEvent {
+  readonly actionName: JsonRenderCatalogActionName;
+  readonly params: Readonly<Record<string, unknown>>;
+  /** Idempotent: multiple calls have the same effect as one; must be observed before the default handler starts. */
+  readonly cancelDefault: () => void;
+  readonly metadata?: Readonly<SmzBeforeCatalogActionMetadata>;
+}

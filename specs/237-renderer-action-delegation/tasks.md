@@ -36,10 +36,10 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 **⚠️ CRITICAL**: No user story work should merge until types and handler folder scaffolding exist.
 
-- [ ] T002 Add `SmzBeforeCatalogActionEvent` (or finalized public name) to `projects/ngx-smz-ui-spec-render/src/lib/types/json-render-events.types.ts` per `specs/237-renderer-action-delegation/contracts/pre-execution-cancellation.md`.
-- [ ] T003 Re-export new types from `projects/ngx-smz-ui-spec-render/src/public-api.ts`.
-- [ ] T004 Add `DeclarativeCatalogActionHandlerContext` and handler function signature types in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/declarative-catalog-action-handler.types.ts`.
-- [ ] T005 Add registry factory stub `createDefaultDeclarativeCatalogActionRegistry` in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts` (returns typed map; handlers filled in User Story 3).
+- [x] T002 Add `SmzBeforeCatalogActionEvent` (or finalized public name) to `projects/ngx-smz-ui-spec-render/src/lib/types/json-render-events.types.ts` per `specs/237-renderer-action-delegation/contracts/pre-execution-cancellation.md`.
+- [x] T003 Re-export new types from `projects/ngx-smz-ui-spec-render/src/public-api.ts`.
+- [x] T004 Add `DeclarativeCatalogActionHandlerContext` and handler function signature types in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/declarative-catalog-action-handler.types.ts`.
+- [x] T005 Add registry factory stub `createDefaultDeclarativeCatalogActionRegistry` in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts` (returns typed map; handlers filled in User Story 3).
 
 **Checkpoint**: Foundational types compile; host folder exists.
 

@@ -25,6 +25,8 @@ export {
 } from './lib/catalog/json-render-protocol-element-kinds';
 
 export type {
+  SmzBeforeCatalogActionEvent,
+  SmzBeforeCatalogActionMetadata,
   SmzFormActionContext,
   SmzFormControlValidationIssue,
   SmzNavigateRendererActionEvent,
