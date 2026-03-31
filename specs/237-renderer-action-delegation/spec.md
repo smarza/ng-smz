@@ -77,7 +77,7 @@ Quality stakeholders need **clear detection** when an action fires at runtime bu
 - **Rapid repeated activations**: Each activation is treated independently; cancellation applies only to the activation for which it was invoked.
 - **Cancellation timing**: Cancellation is a **synchronous** decision on the pre-execution channel **before** the default handler starts. If the integrator attempts to cancel after default work has begun, that attempt is **out of scope** for this feature; retroactive cancellation inside handlers is not required unless a later feature defines cooperative cancellation.
 - **Non-button sources**: Any host emission of a **catalog action** with the same semantics as button-driven actions (for example **link**-originated `navigate`) **SHOULD** use the **same** two-phase observe-then-execute flow so integrators see one consistent model. If a first delivery must narrow scope, **button activation** remains the **minimum** required surface; parity for other surfaces is **P2** follow-through.
-- **Integrator error during pre-execution**: Failure in integrator code must not leave the system in an undefined state; the product defines whether the activation is treated as cancelled or as failed.
+- **Integrator error during pre-execution**: Failure in integrator code (including **throw** from a subscriber) **MUST NOT** leave the system in an undefined state. Default behavior is defined in **research.md** R6 and the pre-execution contract: **treat as cancellation of the default handler** for that activation plus **structured failure** (for example `hostOutcome` with a stable issue code), so the library does not proceed to default handling with undefined state.
 
 ## Requirements *(mandatory)*
 
@@ -90,7 +90,7 @@ Quality stakeholders need **clear detection** when an action fires at runtime bu
 - **FR-005**: Default handlers **MUST** reside in a **dedicated folder** (or equivalent logical structure), with **one primary implementation unit per catalog action** (or per clearly documented alias group), so ownership and review boundaries are obvious.
 - **FR-006**: If a **catalog-supported** action fires and **no** default handler is registered for it, the system **MUST** surface a **defined failure** (see User Story 4) rather than completing silently.
 - **FR-007**: The canonical list of **catalog-supported action names** remains the **single source of truth** in the specification library; handler coverage **must** align with that list for **shipped** product behavior.
-- **FR-008**: Automated tests **MUST** cover: pre-execution emission for representative actions; cancellation preventing default execution; non-cancellation running the handler; missing-handler failure mode.
+- **FR-008**: Automated tests **MUST** cover: pre-execution emission for **every** catalog-supported action on the **button** path (full `JSON_RENDER_CATALOG_ACTION_NAMES` matrix, aligned with **SC-001**); cancellation preventing default execution; non-cancellation running the handler; missing-handler failure mode; subscriber error during pre-execution (aligned with **research.md** R6 and the pre-execution contract).
 
 ### Key Entities
 

@@ -64,24 +64,33 @@ specs/237-renderer-action-delegation/
 
 ### Source Code (repository root)
 
+**Default action registry naming** (fixed convention; matches [tasks.md](./tasks.md)):
+- Registry module: `default-declarative-catalog-action-registry.ts` — exports `createDefaultDeclarativeCatalogActionRegistry` and composes handler entries.
+- Handler modules: `declarative-default-actions/handlers/handle-<kebab-case-action-name>.ts` — one primary file per catalog action (or per documented alias group).
+
 ```text
 projects/ngx-smz-ui-spec/
 └── src/lib/catalog/          # JSON_RENDER_CATALOG_ACTION_NAMES — exhaustiveness target
 
 projects/ngx-smz-ui-spec-render/
-└── src/lib/types/            # json-render-events.types.ts — SmzRendererActionEvent, possible new before-action types if shared here
+└── src/lib/types/            # json-render-events.types.ts — SmzRendererActionEvent, SmzBeforeCatalogActionEvent
 
 projects/ngx-smz-ui-spec-host/
 └── src/lib/
     ├── renderer/
     │   ├── ui-declarative-renderer.component.ts   # Shell only (orchestration)
     │   └── ui-declarative-renderer.component.html
-    └── declarative-default-actions/               # NEW (name may vary in implementation)
-        ├── default-action-registry.ts             # Composes handlers → registry
-        └── handlers/                              # One file per catalog action (or alias group)
-            ├── submit-form.handler.ts
-            ├── navigate.handler.ts
-            └── …
+    └── declarative-default-actions/
+        ├── declarative-catalog-action-handler.types.ts
+        ├── default-declarative-catalog-action-registry.ts
+        └── handlers/
+            ├── handle-submit-form.ts
+            ├── handle-validate-form.ts
+            ├── handle-navigate.ts
+            ├── handle-api-call.ts
+            ├── handle-dispatch.ts
+            ├── handle-export-data.ts
+            └── handle-set-state.ts
 
 demo/ui-spec-demo/
 └── src/app/                  # Subscribe to pre-execution; demos updated for new outputs
