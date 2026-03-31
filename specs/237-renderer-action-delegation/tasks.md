@@ -53,13 +53,13 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Add Vitest coverage for pre-execution emission and ordering in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts` (or extend `projects/ngx-smz-ui-spec-host/src/lib/integration/bindings-actions.spec.ts` if more appropriate). Assert **SC-001**: for **every** name in `JSON_RENDER_CATALOG_ACTION_NAMES` exercised via the button path, pre-execution fires **before** any default handler (use a parameterized or looped test over the full catalog, not a representative subset only).
+- [x] T006 [P] [US1] Add Vitest coverage for pre-execution emission and ordering in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts` (or extend `projects/ngx-smz-ui-spec-host/src/lib/integration/bindings-actions.spec.ts` if more appropriate). Assert **SC-001**: for **every** name in `JSON_RENDER_CATALOG_ACTION_NAMES` exercised via the button path, pre-execution fires **before** any default handler (use a parameterized or looped test over the full catalog, not a representative subset only).
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Add `beforeCatalogAction` `output()` on `UiDeclarativeRendererComponent` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` using `SmzBeforeCatalogActionEvent` from `@ngx-smz/ui-spec-render`.
-- [ ] T008 [US1] Implement synchronous pre-execution payload builder (including `cancelDefault` no-op or forward to User Story 2) in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`.
-- [ ] T009 [US1] Call the pre-execution emitter at the start of `emitButtonCatalogAction` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` before any existing default behavior for that activation.
+- [x] T007 [US1] Add `beforeCatalogAction` `output()` on `UiDeclarativeRendererComponent` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` using `SmzBeforeCatalogActionEvent` from `@ngx-smz/ui-spec-render`.
+- [x] T008 [US1] Implement synchronous pre-execution payload builder (including `cancelDefault` no-op or forward to User Story 2) in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`.
+- [x] T009 [US1] Call the pre-execution emitter at the start of `emitButtonCatalogAction` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` before any existing default behavior for that activation.
 
 **Checkpoint**: Pre-execution observable for every button catalog action; tests green.
 

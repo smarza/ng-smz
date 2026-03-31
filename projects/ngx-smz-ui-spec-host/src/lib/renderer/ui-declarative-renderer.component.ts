@@ -15,6 +15,7 @@ import {
   isCatalogSubmitFormActionName,
   isJsonRenderCatalogActionName,
   isJsonRenderHostOtherCatalogActionName,
+  type JsonRenderCatalogActionName,
 } from '@ngx-smz/ui-spec';
 import {
   applySubmitAttemptValidationFeedback,
@@ -25,6 +26,8 @@ import {
   type CollectedFormModels,
   type JsonRenderTreeNode,
   type JsonRenderTreeSpec,
+  type SmzBeforeCatalogActionEvent,
+  type SmzBeforeCatalogActionMetadata,
   type SmzRendererActionEvent,
   resolveNavigateDestinationFromParams,
   SmzJsonNodeHostComponent,
@@ -70,6 +73,12 @@ export class UiDeclarativeRendererComponent {
    * Emits structured submit or navigate actions from SMZ controls.
    */
   public readonly action = output<SmzRendererActionEvent>();
+
+  /**
+   * Fires synchronously **before** the library default handler for this button catalog activation (**FR-002**).
+   * {@link SmzBeforeCatalogActionEvent.cancelDefault} is wired in User Story 2 (**FR-003**).
+   */
+  public readonly beforeCatalogAction = output<SmzBeforeCatalogActionEvent>();
 
   /**
    * Emits patches for `{ "$bindState": "/path" }` fields so the host can update NGXS or other state (**US3b**).
@@ -189,6 +198,8 @@ export class UiDeclarativeRendererComponent {
     }
 
     const name = resolved.name;
+
+    this.emitBeforeCatalogActionForButton(node, name, resolved.params);
 
     if (isCatalogSubmitFormActionName(name)) {
       this.emitSubmitFormFromResolved(resolved, forms);
@@ -344,6 +355,66 @@ export class UiDeclarativeRendererComponent {
         },
       });
     });
+  }
+
+  /**
+   * Synchronous pre-execution payload for button-originated catalog activations (**FR-002**).
+   * {@link SmzBeforeCatalogActionEvent.cancelDefault} is a no-op until User Story 2 (**FR-003**).
+   */
+  private emitBeforeCatalogActionForButton(
+    node: JsonRenderTreeNode,
+    name: JsonRenderCatalogActionName,
+    params: Readonly<Record<string, unknown>>,
+  ): void {
+    const payload = this.createBeforeCatalogActionEvent(node, name, params);
+
+    this.beforeCatalogAction.emit(payload);
+  }
+
+  private createBeforeCatalogActionEvent(
+    node: JsonRenderTreeNode,
+    name: JsonRenderCatalogActionName,
+    params: Readonly<Record<string, unknown>>,
+  ): SmzBeforeCatalogActionEvent {
+    return {
+      actionName: name,
+      params: { ...params },
+      cancelDefault: (): void => {
+        // User Story 2: synchronous cancellation (**FR-003**).
+      },
+      metadata: this.resolveBeforeCatalogMetadata(node, name, params),
+    };
+  }
+
+  private resolveBeforeCatalogMetadata(
+    node: JsonRenderTreeNode,
+    name: JsonRenderCatalogActionName,
+    params: Readonly<Record<string, unknown>>,
+  ): Readonly<SmzBeforeCatalogActionMetadata> | undefined {
+    const sourceNodeId = node.id;
+    const formIdFromParams = typeof params['formId'] === 'string' ? params['formId'] : '';
+
+    if (name === 'validateForm') {
+      const treeSpec = this.renderModel().jsonRenderTreeSpec;
+      const resolvedFormId =
+        formIdFromParams !== ''
+          ? formIdFromParams
+          : treeSpec !== undefined
+            ? findEnclosingFormIdForButton(treeSpec.root, node.id) ?? ''
+            : '';
+
+      if (resolvedFormId !== '') {
+        return { sourceNodeId, formId: resolvedFormId };
+      }
+
+      return { sourceNodeId };
+    }
+
+    if (formIdFromParams !== '') {
+      return { sourceNodeId, formId: formIdFromParams };
+    }
+
+    return { sourceNodeId };
   }
 
   private readRootSpecificationState(): unknown {
