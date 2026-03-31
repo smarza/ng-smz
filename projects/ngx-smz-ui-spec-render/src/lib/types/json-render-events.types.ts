@@ -2,6 +2,14 @@
  * Host-facing events and validation issues for @ngx-smz/ui-spec-render.
  */
 
+import type { JsonRenderHostOtherCatalogActionName } from '@ngx-smz/ui-spec';
+
+/**
+ * Catalog action names surfaced as **`SmzOtherNamedCatalogRendererActionEvent`** (Button path, after **`submit_form`** /
+ * **`submitForm`**, **`validateForm`**, **`navigate`** branches). Source of truth: **`JSON_RENDER_HOST_OTHER_CATALOG_ACTION_NAMES`** in **`@ngx-smz/ui-spec`**.
+ */
+export type SmzOtherCatalogRendererActionName = JsonRenderHostOtherCatalogActionName;
+
 /**
  * Emitted when the specification fails structural or semantic validation (FR-011).
  * Empty array from the component means the current spec is valid (see component docs).
@@ -63,7 +71,7 @@ export interface SmzNavigateRendererActionEvent {
  * Any other catalog-registered action surfaced by the renderer without a dedicated branch.
  */
 export interface SmzOtherNamedCatalogRendererActionEvent {
-  readonly actionName: string;
+  readonly actionName: SmzOtherCatalogRendererActionName;
   readonly params: Readonly<Record<string, unknown>>;
   readonly formContext?: SmzFormActionContext;
   readonly metadata?: Readonly<Record<string, unknown>>;

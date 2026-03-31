@@ -39,43 +39,41 @@ const sampleCatalog: ActionCatalogDefinition = {
 
 describe('validateUiSpecification — catalog & protocol matrix (US1, SC-003)', () => {
   it('UNKNOWN_ACTION: catalog rejects action name not in snapshot', () => {
-    const issues = validateUiSpecification(
-      {
-        version: '1.0.0',
-        root: 'b1',
-        elements: {
-          b1: {
-            type: 'Button',
-            props: {
-              label: 'x',
-              action: { name: 'not_registered', params: {} },
-            },
+    const spec: unknown = {
+      version: '1.0.0',
+      root: 'b1',
+      elements: {
+        b1: {
+          type: 'Button',
+          props: {
+            label: 'x',
+            action: { name: 'not_registered', params: {} },
           },
         },
       },
-      { catalog: sampleCatalog },
-    );
+    };
+
+    const issues = validateUiSpecification(spec, { catalog: sampleCatalog });
 
     expect(issues.some((i) => i.code === 'UNKNOWN_ACTION')).toBe(true);
   });
 
   it('ACTION_PARAMS: action.params must be a plain object when present', () => {
-    const issues = validateUiSpecification(
-      {
-        version: '1.0.0',
-        root: 'b1',
-        elements: {
-          b1: {
-            type: 'Button',
-            props: {
-              label: 'x',
-              action: { name: 'dispatch', params: 'not-an-object' },
-            },
+    const spec: unknown = {
+      version: '1.0.0',
+      root: 'b1',
+      elements: {
+        b1: {
+          type: 'Button',
+          props: {
+            label: 'x',
+            action: { name: 'dispatch', params: 'not-an-object' },
           },
         },
-      } as unknown as Parameters<typeof validateUiSpecification>[0],
-      { catalog: sampleCatalog },
-    );
+      },
+    };
+
+    const issues = validateUiSpecification(spec, { catalog: sampleCatalog });
 
     expect(issues.some((i) => i.code === 'ACTION_PARAMS')).toBe(true);
   });
@@ -165,22 +163,21 @@ describe('validateUiSpecification — catalog & protocol matrix (US1, SC-003)', 
   });
 
   it('INVALID_ACTION_WIRE_SHAPE: unexpected keys on action object', () => {
-    const issues = validateUiSpecification(
-      {
-        version: '1.0.0',
-        root: 'b1',
-        elements: {
-          b1: {
-            type: 'Button',
-            props: {
-              label: 'x',
-              action: { name: 'dispatch', params: {}, extraKey: true },
-            },
+    const spec: unknown = {
+      version: '1.0.0',
+      root: 'b1',
+      elements: {
+        b1: {
+          type: 'Button',
+          props: {
+            label: 'x',
+            action: { name: 'dispatch', params: {}, extraKey: true },
           },
         },
-      } as unknown as Parameters<typeof validateUiSpecification>[0],
-      { catalog: sampleCatalog },
-    );
+      },
+    };
+
+    const issues = validateUiSpecification(spec, { catalog: sampleCatalog });
 
     expect(issues.some((i) => i.code === 'INVALID_ACTION_WIRE_SHAPE')).toBe(true);
   });
@@ -249,33 +246,32 @@ describe('validateUiSpecification — catalog & protocol matrix (US1, SC-003)', 
   });
 
   it('Multi-action screen: two Buttons — second action fails catalog independently', () => {
-    const issues = validateUiSpecification(
-      {
-        version: '1.0.0',
-        root: 'page',
-        elements: {
-          page: {
-            type: 'Page',
-            children: ['b1', 'b2'],
+    const spec: unknown = {
+      version: '1.0.0',
+      root: 'page',
+      elements: {
+        page: {
+          type: 'Page',
+          children: ['b1', 'b2'],
+        },
+        b1: {
+          type: 'Button',
+          props: {
+            label: 'OK',
+            action: { name: 'dispatch', params: {} },
           },
-          b1: {
-            type: 'Button',
-            props: {
-              label: 'OK',
-              action: { name: 'dispatch', params: {} },
-            },
-          },
-          b2: {
-            type: 'Button',
-            props: {
-              label: 'Bad',
-              action: { name: 'missing_action', params: {} },
-            },
+        },
+        b2: {
+          type: 'Button',
+          props: {
+            label: 'Bad',
+            action: { name: 'missing_action', params: {} },
           },
         },
       },
-      { catalog: sampleCatalog },
-    );
+    };
+
+    const issues = validateUiSpecification(spec, { catalog: sampleCatalog });
 
     const unknown = issues.filter((i) => i.code === 'UNKNOWN_ACTION');
 

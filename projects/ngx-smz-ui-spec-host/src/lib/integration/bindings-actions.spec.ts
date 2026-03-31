@@ -36,7 +36,7 @@ const flatProtocolWithBindings: unknown = {
       props: {
         name: 'email',
         label: 'Email',
-        type: 'text',
+        variant: 'text',
         value: { $bindState: '/form/email' },
         checks: [{ type: 'required' }, { type: 'email' }],
       },

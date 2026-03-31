@@ -7,6 +7,10 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
 [Unreleased]
 
+### Alterado
+- **`@ngx-smz/ui-spec` / `@ngx-smz/ui-spec-render`**: **`SmzOtherCatalogRendererActionName`** (evento **`SmzOtherNamedCatalogRendererActionEvent`**) passa a ser o subconjunto canónico **`JsonRenderHostOtherCatalogActionName`** (`apiCall`, `dispatch`, `export_data`, `setState`), alinhado ao que o host emite após fluxos dedicados (**`submit_form`** / **`submitForm`**, **`validateForm`**, **`navigate`**). Novos identificadores: **`JSON_RENDER_HOST_OTHER_CATALOG_ACTION_NAMES`**, **`isJsonRenderHostOtherCatalogActionName`**. O host deixa de usar asserções de tipo para esse ramo e trata **`navigate`** em **`Button`** com o mesmo destino resolvido que em **`Link`**.
+- **`@ngx-smz/ui-spec`**: testes de validação negativa passam documentos inválidos como **`unknown`** para **`validateUiSpecification`** (fronteira explícita, sem dupla asserção).
+
 ### Adicionado
 - **`@ngx-smz/ui-spec`**: fluxo fluente de documento com **`root`**, **`UiSpecificationElementScope.child`**, materialização síncrona **`build()`**, leitura reativa **`buildSignal()`**; **`Build()`** permanece como delegado para **`buildSignal()`** e está marcado como obsoleto (preferir **`build()`** / **`buildSignal()`**).
 

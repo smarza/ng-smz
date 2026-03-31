@@ -11,7 +11,11 @@ import {
   output,
 } from '@angular/core';
 import type { FormGroup } from '@angular/forms';
-import { isCatalogSubmitFormActionName } from '@ngx-smz/ui-spec';
+import {
+  isCatalogSubmitFormActionName,
+  isJsonRenderCatalogActionName,
+  isJsonRenderHostOtherCatalogActionName,
+} from '@ngx-smz/ui-spec';
 import {
   applySubmitAttemptValidationFeedback,
   collectFormModelsFromSpecRoot,
@@ -180,22 +184,36 @@ export class UiDeclarativeRendererComponent {
       return;
     }
 
-    if (isCatalogSubmitFormActionName(resolved.name)) {
+    if (!isJsonRenderCatalogActionName(resolved.name)) {
+      return;
+    }
+
+    const name = resolved.name;
+
+    if (isCatalogSubmitFormActionName(name)) {
       this.emitSubmitFormFromResolved(resolved, forms);
 
       return;
     }
 
-    if (resolved.name === 'validateForm') {
+    if (name === 'validateForm') {
       this.emitValidateFormCatalogAction(node, resolved.params, forms);
 
       return;
     }
 
-    this.action.emit({
-      actionName: resolved.name,
-      params: { ...resolved.params },
-    });
+    if (name === 'navigate') {
+      this.emitNavigateCatalogActionFromParams(resolved.params);
+
+      return;
+    }
+
+    if (isJsonRenderHostOtherCatalogActionName(name)) {
+      this.action.emit({
+        actionName: name,
+        params: { ...resolved.params },
+      });
+    }
   }
 
   private emitSubmitFormFromResolved(
@@ -346,13 +364,19 @@ export class UiDeclarativeRendererComponent {
     }
 
     const params = isPlainObject(action['params']) ? action['params'] : undefined;
+    const paramsRecord = params !== undefined ? { ...params } : {};
+
+    this.emitNavigateCatalogActionFromParams(paramsRecord);
+  }
+
+  private emitNavigateCatalogActionFromParams(params: Record<string, unknown>): void {
     const destination = resolveNavigateDestinationFromParams(params);
 
     if (destination === undefined || destination === '') {
       return;
     }
 
-    const paramsRecord = params !== undefined ? { ...params } : {};
+    const paramsRecord = { ...params };
 
     if (paramsRecord['to'] === undefined && paramsRecord['url'] === undefined) {
       paramsRecord['to'] = destination;

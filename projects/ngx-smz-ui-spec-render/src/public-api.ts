@@ -3,11 +3,20 @@
  */
 
 export type {
+  JsonRenderCatalogActionName,
   JsonRenderCatalogNamedActionWire,
+  JsonRenderHostOtherCatalogActionName,
   JsonRenderProtocolElementKind,
   JsonRenderTreeNode,
   JsonRenderTreeSpec,
   SmzValidatorsConfig,
+} from './lib/types/json-render-spec.types';
+
+export {
+  JSON_RENDER_CATALOG_ACTION_NAMES,
+  JSON_RENDER_HOST_OTHER_CATALOG_ACTION_NAMES,
+  isJsonRenderCatalogActionName,
+  isJsonRenderHostOtherCatalogActionName,
 } from './lib/types/json-render-spec.types';
 
 export {
@@ -19,6 +28,7 @@ export type {
   SmzFormActionContext,
   SmzFormControlValidationIssue,
   SmzNavigateRendererActionEvent,
+  SmzOtherCatalogRendererActionName,
   SmzOtherNamedCatalogRendererActionEvent,
   SmzRendererActionEvent,
   SmzSpecificationValidationIssue,

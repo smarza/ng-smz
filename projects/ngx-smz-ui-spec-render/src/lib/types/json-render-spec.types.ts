@@ -12,7 +12,18 @@ import type { JsonRenderProtocolElementKind } from '../catalog/json-render-proto
 
 export type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
-export type { JsonRenderCatalogNamedActionWire } from '@ngx-smz/ui-spec';
+export type {
+  JsonRenderCatalogActionName,
+  JsonRenderCatalogNamedActionWire,
+  JsonRenderHostOtherCatalogActionName,
+} from '@ngx-smz/ui-spec';
+
+export {
+  JSON_RENDER_CATALOG_ACTION_NAMES,
+  JSON_RENDER_HOST_OTHER_CATALOG_ACTION_NAMES,
+  isJsonRenderCatalogActionName,
+  isJsonRenderHostOtherCatalogActionName,
+} from '@ngx-smz/ui-spec';
 
 export type JsonRenderTreeNodeType = JsonRenderProtocolElementKind;
 

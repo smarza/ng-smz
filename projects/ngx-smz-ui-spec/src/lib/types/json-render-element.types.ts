@@ -1,3 +1,4 @@
+import type { JsonRenderCatalogActionName } from '../catalog/json-render-catalog-action-names';
 import type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
 import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
@@ -7,7 +8,7 @@ import type { JsonRenderRepeatConfig } from './json-render-repeat.types';
  * No legacy parallel shape (`type: 'submit' | 'navigate'`, etc.).
  */
 export interface JsonRenderCatalogNamedActionWire {
-  readonly name: string;
+  readonly name: JsonRenderCatalogActionName;
   readonly params?: Readonly<Record<string, unknown>>;
 }
 

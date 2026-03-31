@@ -116,33 +116,32 @@ describe('validateUiSpecification', () => {
   });
 
   it('reports UNKNOWN_ACTION when a versioned catalog is supplied and the name is missing', () => {
-    const issues = validateUiSpecification(
-      {
-        version: '1.0.0',
-        root: 'b',
-        elements: {
-          b: {
-            type: 'Button',
-            props: {
-              label: 'Go',
-              action: {
-                name: 'not_in_catalog',
-                params: {},
-              },
+    const spec: unknown = {
+      version: '1.0.0',
+      root: 'b',
+      elements: {
+        b: {
+          type: 'Button',
+          props: {
+            label: 'Go',
+            action: {
+              name: 'not_in_catalog',
+              params: {},
             },
           },
         },
       },
-      {
-        catalog: {
-          catalogId: 'test',
-          catalogVersion: '1',
-          actions: {
-            navigate: {},
-          },
+    };
+
+    const issues = validateUiSpecification(spec, {
+      catalog: {
+        catalogId: 'test',
+        catalogVersion: '1',
+        actions: {
+          navigate: {},
         },
       },
-    );
+    });
 
     expect(issues.some((i) => i.code === 'UNKNOWN_ACTION')).toBe(true);
   });

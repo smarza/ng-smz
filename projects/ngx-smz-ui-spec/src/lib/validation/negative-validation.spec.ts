@@ -77,17 +77,19 @@ describe('negative validation overflow (US1 — SC-003)', () => {
   });
 
   it('reports INVALID_SPEC_SHAPE when top-level state is not a plain object', () => {
-    const issues = validateUiSpecification({
+    const spec: unknown = {
       version: '1.0.0',
       root: 'e1',
-      state: [] as unknown,
+      state: [],
       elements: {
         e1: {
           type: 'Text',
           props: { content: 'Hi' },
         },
       },
-    } as unknown as Parameters<typeof validateUiSpecification>[0]);
+    };
+
+    const issues = validateUiSpecification(spec);
 
     expect(issues.some((i) => i.code === 'INVALID_SPEC_SHAPE')).toBe(true);
   });

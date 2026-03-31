@@ -20,6 +20,20 @@ export type { JsonRenderProtocolElementKind } from './lib/catalog/json-render-pr
 /** Readonly array of all protocol element kind string literals. */
 export { JSON_RENDER_PROTOCOL_ELEMENT_KINDS, isJsonRenderProtocolElementKind } from './lib/catalog/json-render-protocol-element-kinds';
 
+/** Canonical catalog action `name` literals (e.g. `dispatch`, `navigate`, `submit_form`). */
+export type { JsonRenderCatalogActionName } from './lib/catalog/json-render-catalog-action-names';
+
+/** Readonly array of all supported catalog action name string literals. */
+export {
+  JSON_RENDER_CATALOG_ACTION_NAMES,
+  JSON_RENDER_HOST_OTHER_CATALOG_ACTION_NAMES,
+  isJsonRenderCatalogActionName,
+  isJsonRenderHostOtherCatalogActionName,
+} from './lib/catalog/json-render-catalog-action-names';
+
+/** Action names forwarded as host “other” catalog events (after branched flows). */
+export type { JsonRenderHostOtherCatalogActionName } from './lib/catalog/json-render-catalog-action-names';
+
 /** Versioned catalog snapshot and per-action parameter contracts (validation input). */
 export type { ActionCatalogDefinition, CatalogActionParameterContract } from './lib/catalog/action-catalog.types';
 
