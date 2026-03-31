@@ -51,6 +51,11 @@ export class UiSpecUiRenderDemoComponent {
 
   protected readonly lastBeforeCatalogJson = signal<string>('');
 
+  /**
+   * When true, {@link SmzBeforeCatalogActionEvent.cancelDefault} runs in the synchronous pre-execution handler (FR-003 demo).
+   */
+  protected readonly vetoDefaultCatalogHandler = signal(false);
+
   protected readonly actionLogJson = computed(() => {
     const event = this.lastActionEvent();
 
@@ -105,12 +110,19 @@ export class UiSpecUiRenderDemoComponent {
   }
 
   protected onBeforeCatalogAction(event: SmzBeforeCatalogActionEvent): void {
+    const vetoDefault = this.vetoDefaultCatalogHandler();
+
+    if (vetoDefault) {
+      event.cancelDefault();
+    }
+
     this.lastBeforeCatalogJson.set(
       JSON.stringify(
         {
           actionName: event.actionName,
           params: event.params,
           metadata: event.metadata,
+          defaultHandlerVetoed: vetoDefault,
         },
         null,
         2,
@@ -118,7 +130,17 @@ export class UiSpecUiRenderDemoComponent {
     );
 
     // eslint-disable-next-line no-console -- demo host observability (pre-execution)
-    console.log('beforeCatalogAction', event.actionName, event.params);
+    console.log('beforeCatalogAction', event.actionName, event.params, { defaultHandlerVetoed: vetoDefault });
+  }
+
+  protected onVetoDefaultCatalogHandlerChange(event: Event): void {
+    const input = event.target;
+
+    if (!(input instanceof HTMLInputElement)) {
+      return;
+    }
+
+    this.vetoDefaultCatalogHandler.set(input.checked);
   }
 
   protected onStateBindingChange(event: unknown): void {

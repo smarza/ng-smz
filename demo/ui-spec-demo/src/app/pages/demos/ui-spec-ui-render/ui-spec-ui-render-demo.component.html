@@ -161,6 +161,25 @@
     <section class="ui-spec-ui-render-demo__actions" aria-label="Action log">
       <h2 class="ui-spec-ui-render-demo__column-title">Action log</h2>
 
+      <div class="ui-spec-ui-render-demo__pre-exec-controls" data-testid="ui-spec-ui-render-veto-controls">
+        <label class="ui-spec-ui-render-demo__veto-label">
+          <input
+            type="checkbox"
+            class="ui-spec-ui-render-demo__veto-checkbox"
+            data-testid="ui-spec-ui-render-veto-checkbox"
+            [checked]="vetoDefaultCatalogHandler()"
+            (change)="onVetoDefaultCatalogHandlerChange($event)"
+          />
+
+          <span>Veto default catalog handler (<code>cancelDefault()</code>)</span>
+        </label>
+
+        <p class="ui-spec-ui-render-demo__veto-help">
+          Synchronous pre-execution only: while this is checked, the library default handler does not run and the
+          action log stays empty for that activation (FR-003).
+        </p>
+      </div>
+
       <div
         class="ui-spec-ui-render-demo__action-log"
         data-testid="ui-spec-ui-render-action-log"
@@ -177,6 +196,7 @@
         <pre
           class="ui-spec-ui-render-demo__outcome"
           aria-label="Last beforeCatalogAction JSON"
+          data-testid="ui-spec-ui-render-last-before-catalog-json"
         >{{ lastBeforeCatalogJson() }}</pre>
       }
     </section>
