@@ -6,6 +6,13 @@ import type { UiSpecificationValidationIssue } from '@ngx-smz/ui-spec';
 export type UiRenderHostValidationIssue = UiSpecificationValidationIssue;
 
 /**
+ * Stable issue `code` when a `beforeCatalogAction` subscriber throws (**research.md** R6).
+ */
+export const UiRenderHostPreExecutionIssueCode = {
+  SUBSCRIBER_ERROR: 'PRE_EXECUTION_SUBSCRIBER_ERROR',
+} as const;
+
+/**
  * Host-observable outcomes for validation and renderer support per `renderer-host-channel` contract
  * (**FR-010**, **FR-014**): invalid or unsupported specifications must not imply silent success.
  */

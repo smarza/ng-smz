@@ -11,6 +11,10 @@ import type { SmzBeforeCatalogActionEvent } from '@ngx-smz/ui-spec-render';
 import { providePrimeNG } from 'primeng/config';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import {
+  UiRenderHostPreExecutionIssueCode,
+  type UiRenderHostOutcome,
+} from '../host-channel/ui-render-host-outcome.types';
 import { normalizeUiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
 import { resolveUiRenderSpecificationHostOutcome } from '../specification-input/resolve-ui-render-specification-host-outcome';
 import { UiDeclarativeRendererComponent } from './ui-declarative-renderer.component';
@@ -179,41 +183,47 @@ function buildMinimalCatalogActionSpec(actionName: JsonRenderCatalogActionName):
   };
 }
 
+async function createUiDeclarativeRendererTestFixture(): Promise<ComponentFixture<UiDeclarativeRendererComponent>> {
+  await TestBed.resetTestingModule();
+
+  const builder = new SmzUiBuilder()
+    .disableDiagnostics()
+    .setApplicationName('ui-render-before-action-test')
+    .setDialogsConfigManually(testDialogsConfig as never)
+    .layouts({ debugMode: false, loader: { type: SmzLoader.CUBE, title: 'Loading', message: 'Please wait' } })
+    .builder;
+
+  await TestBed.configureTestingModule({
+    imports: [NgxsModule.forRoot([]), NgxSmzUiModule.forRoot(builder), UiDeclarativeRendererComponent],
+    providers: [
+      provideRouter([]),
+      providePrimeNG({
+        theme: {
+          preset: Aura,
+          options: { darkModeSelector: '.app-dark' },
+        },
+      }),
+      provideSmzCoreLogging(() => [
+        {
+          logging: signal<LoggingConfig>({
+            enabled: false,
+            production: false,
+            level: 'error',
+            restrictedScopes: [],
+          }),
+        },
+      ]),
+    ],
+  }).compileComponents();
+
+  return TestBed.createComponent(UiDeclarativeRendererComponent);
+}
+
 describe('UiDeclarativeRendererComponent beforeCatalogAction (US1)', () => {
   let fixture: ComponentFixture<UiDeclarativeRendererComponent>;
 
   beforeEach(async () => {
-    const builder = new SmzUiBuilder()
-      .disableDiagnostics()
-      .setApplicationName('ui-render-before-action-test')
-      .setDialogsConfigManually(testDialogsConfig as never)
-      .layouts({ debugMode: false, loader: { type: SmzLoader.CUBE, title: 'Loading', message: 'Please wait' } })
-      .builder;
-
-    await TestBed.configureTestingModule({
-      imports: [NgxsModule.forRoot([]), NgxSmzUiModule.forRoot(builder), UiDeclarativeRendererComponent],
-      providers: [
-        provideRouter([]),
-        providePrimeNG({
-          theme: {
-            preset: Aura,
-            options: { darkModeSelector: '.app-dark' },
-          },
-        }),
-        provideSmzCoreLogging(() => [
-          {
-            logging: signal<LoggingConfig>({
-              enabled: false,
-              production: false,
-              level: 'error',
-              restrictedScopes: [],
-            }),
-          },
-        ]),
-      ],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(UiDeclarativeRendererComponent);
+    fixture = await createUiDeclarativeRendererTestFixture();
   });
 
   for (const actionName of JSON_RENDER_CATALOG_ACTION_NAMES) {
@@ -271,4 +281,109 @@ describe('UiDeclarativeRendererComponent beforeCatalogAction (US1)', () => {
       expect(indexBefore).toBeLessThan(firstDefault);
     });
   }
+});
+
+describe('UiDeclarativeRendererComponent beforeCatalogAction (US2)', () => {
+  let fixture: ComponentFixture<UiDeclarativeRendererComponent>;
+
+  beforeEach(async () => {
+    fixture = await createUiDeclarativeRendererTestFixture();
+  });
+
+  it('cancelDefault() prevents the default catalog handler (SC-002)', async () => {
+    const rawSpec = buildMinimalCatalogActionSpec('navigate');
+    fixture.componentRef.setInput('spec', rawSpec);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const receivedActions: unknown[] = [];
+
+    fixture.componentInstance.beforeCatalogAction.subscribe((event) => {
+      event.cancelDefault();
+    });
+    fixture.componentInstance.action.subscribe((event) => {
+      receivedActions.push(event);
+    });
+
+    const compiled: HTMLElement = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector(`[data-testid="smz-json-button-${buttonId}"]`) as HTMLButtonElement | null;
+
+    expect(button).not.toBeNull();
+
+    button?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(receivedActions.length).toBe(0);
+  });
+
+  it('without a beforeCatalogAction subscriber, the default handler still runs (SC-002, A-001b)', async () => {
+    const rawSpec = buildMinimalCatalogActionSpec('navigate');
+    fixture.componentRef.setInput('spec', rawSpec);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const receivedActions: unknown[] = [];
+
+    fixture.componentInstance.action.subscribe((event) => {
+      receivedActions.push(event);
+    });
+
+    const compiled: HTMLElement = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector(`[data-testid="smz-json-button-${buttonId}"]`) as HTMLButtonElement | null;
+
+    expect(button).not.toBeNull();
+
+    button?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(receivedActions.length).toBe(1);
+  });
+
+  it('subscriber throw cancels default and emits structured hostOutcome (R6)', async () => {
+    const rawSpec = buildMinimalCatalogActionSpec('navigate');
+    fixture.componentRef.setInput('spec', rawSpec);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const hostOutcomes: UiRenderHostOutcome[] = [];
+    const receivedActions: unknown[] = [];
+
+    fixture.componentInstance.hostOutcome.subscribe((outcome) => {
+      hostOutcomes.push(outcome);
+    });
+    fixture.componentInstance.beforeCatalogAction.subscribe(() => {
+      throw new Error('integrator boom');
+    });
+    fixture.componentInstance.action.subscribe((event) => {
+      receivedActions.push(event);
+    });
+
+    const compiled: HTMLElement = fixture.nativeElement as HTMLElement;
+    const button = compiled.querySelector(`[data-testid="smz-json-button-${buttonId}"]`) as HTMLButtonElement | null;
+
+    expect(button).not.toBeNull();
+
+    button?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(receivedActions.length).toBe(0);
+
+    const subscriberFailure = hostOutcomes.find(
+      (outcome) =>
+        outcome.status === 'render_unsupported' &&
+        outcome.issues.some((issue) => issue.code === UiRenderHostPreExecutionIssueCode.SUBSCRIBER_ERROR),
+    );
+
+    expect(subscriberFailure).toBeDefined();
+
+    if (subscriberFailure?.status === 'render_unsupported') {
+      expect(subscriberFailure.issues[0]?.message).toContain('integrator boom');
+    }
+  });
 });

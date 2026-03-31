@@ -37,7 +37,10 @@ import { normalizeValidatedUiSpecificationToJsonRenderTree } from '../catalog/no
 import { collectBindingDescriptorsFromSmzRoot } from '../integration/collect-binding-descriptors-from-smz-spec';
 import type { UiRenderStateBindingPatchEvent } from '../integration/ui-render-state-binding.types';
 import { wireUiRenderStateBindingSubscriptions } from '../integration/wire-ui-render-state-binding-subscriptions';
-import type { UiRenderHostOutcome } from '../host-channel/ui-render-host-outcome.types';
+import {
+  UiRenderHostPreExecutionIssueCode,
+  type UiRenderHostOutcome,
+} from '../host-channel/ui-render-host-outcome.types';
 import { resolveUiRenderSpecificationHostOutcome } from '../specification-input/resolve-ui-render-specification-host-outcome';
 import type { UiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
 import { normalizeUiRenderSpecificationInput } from '../specification-input/ui-render-specification-input';
@@ -60,6 +63,11 @@ export class UiDeclarativeRendererComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   /**
+   * Set synchronously when {@link SmzBeforeCatalogActionEvent.cancelDefault} runs for the current activation (**FR-003**).
+   */
+  private catalogDefaultCancelled = false;
+
+  /**
    * Declarative screen document; may be replaced at runtime (**FR-014**).
    */
   public readonly spec = input.required<UiRenderSpecificationInput>();
@@ -76,7 +84,13 @@ export class UiDeclarativeRendererComponent {
 
   /**
    * Fires synchronously **before** the library default handler for this button catalog activation (**FR-002**).
-   * {@link SmzBeforeCatalogActionEvent.cancelDefault} is wired in User Story 2 (**FR-003**).
+   *
+   * **Synchronous contract** (**research.md** R1): subscribers run in the same call stack as the button activation.
+   * Call {@link SmzBeforeCatalogActionEvent.cancelDefault} **during** that synchronous handler if you need to veto
+   * defaults; `await` before cancel does not reliably veto (**A-001**).
+   *
+   * If a subscriber **throws**, the default handler does not run and the `hostOutcome` output emits a structured
+   * issue ({@link UiRenderHostPreExecutionIssueCode.SUBSCRIBER_ERROR}, **research.md** R6).
    */
   public readonly beforeCatalogAction = output<SmzBeforeCatalogActionEvent>();
 
@@ -200,6 +214,10 @@ export class UiDeclarativeRendererComponent {
     const name = resolved.name;
 
     this.emitBeforeCatalogActionForButton(node, name, resolved.params);
+
+    if (this.catalogDefaultCancelled) {
+      return;
+    }
 
     if (isCatalogSubmitFormActionName(name)) {
       this.emitSubmitFormFromResolved(resolved, forms);
@@ -359,16 +377,69 @@ export class UiDeclarativeRendererComponent {
 
   /**
    * Synchronous pre-execution payload for button-originated catalog activations (**FR-002**).
-   * {@link SmzBeforeCatalogActionEvent.cancelDefault} is a no-op until User Story 2 (**FR-003**).
+   *
+   * Invokes `beforeCatalogAction` listeners manually: Angular's `OutputEmitterRef.emit` swallows subscriber
+   * errors and forwards them to `ErrorHandler` only, so **research.md** R6 cannot be implemented with `emit` alone.
    */
   private emitBeforeCatalogActionForButton(
     node: JsonRenderTreeNode,
     name: JsonRenderCatalogActionName,
     params: Readonly<Record<string, unknown>>,
   ): void {
+    this.catalogDefaultCancelled = false;
+
     const payload = this.createBeforeCatalogActionEvent(node, name, params);
 
-    this.beforeCatalogAction.emit(payload);
+    this.dispatchBeforeCatalogActionListenersWithSubscriberErrorHandling(payload, node, name);
+  }
+
+  /**
+   * Mirrors `OutputEmitterRef.emit` listener iteration so thrown errors become cancellation + `hostOutcome` (**R6**).
+   */
+  private dispatchBeforeCatalogActionListenersWithSubscriberErrorHandling(
+    payload: SmzBeforeCatalogActionEvent,
+    node: JsonRenderTreeNode,
+    name: JsonRenderCatalogActionName,
+  ): void {
+    const emitter = this.beforeCatalogAction as unknown as {
+      readonly destroyed: boolean;
+      readonly listeners: Array<(value: SmzBeforeCatalogActionEvent) => void> | null;
+    };
+
+    if (emitter.destroyed || emitter.listeners === null) {
+      return;
+    }
+
+    for (const listenerFn of emitter.listeners) {
+      try {
+        listenerFn(payload);
+      }
+      catch (error: unknown) {
+        this.catalogDefaultCancelled = true;
+        this.emitHostOutcomeForPreExecutionSubscriberFailure(error, node, name);
+
+        return;
+      }
+    }
+  }
+
+  private emitHostOutcomeForPreExecutionSubscriberFailure(
+    error: unknown,
+    node: JsonRenderTreeNode,
+    actionName: JsonRenderCatalogActionName,
+  ): void {
+    const message = error instanceof Error ? error.message : String(error);
+
+    this.hostOutcome.emit({
+      status: 'render_unsupported',
+      issues: [
+        {
+          code: UiRenderHostPreExecutionIssueCode.SUBSCRIBER_ERROR,
+          message: `beforeCatalogAction subscriber threw for "${actionName}": ${message}`,
+          nodeId: node.id,
+        },
+      ],
+    });
   }
 
   private createBeforeCatalogActionEvent(
@@ -380,7 +451,7 @@ export class UiDeclarativeRendererComponent {
       actionName: name,
       params: { ...params },
       cancelDefault: (): void => {
-        // User Story 2: synchronous cancellation (**FR-003**).
+        this.catalogDefaultCancelled = true;
       },
       metadata: this.resolveBeforeCatalogMetadata(node, name, params),
     };
