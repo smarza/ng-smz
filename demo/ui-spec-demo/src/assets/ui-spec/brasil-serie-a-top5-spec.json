@@ -1,0 +1,78 @@
+{
+  "version": "0.1.0",
+  "root": "brasileirao-page",
+  "elements": {
+    "brasileirao-page": {
+      "type": "Page",
+      "props": {
+        "title": "Brasileirão — ranking"
+      },
+      "children": ["brasileirao-card"]
+    },
+    "brasileirao-card": {
+      "type": "Card",
+      "children": [
+        "brasileirao-heading",
+        "brasileirao-caption",
+        "brasileirao-list"
+      ]
+    },
+    "brasileirao-heading": {
+      "type": "Heading",
+      "props": {
+        "title": "Top 5 clubes no Brasileirão",
+        "subtitle": "Ordem por número de títulos da Série A (Taça Brasil / Roberto Gomes Pedrosa / Brasileirão)."
+      }
+    },
+    "brasileirao-caption": {
+      "type": "Text",
+      "props": {
+        "text": "Cada posição mostra estrelas de destaque (⭐) e um emoji do clube."
+      }
+    },
+    "brasileirao-list": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "md"
+      },
+      "children": [
+        "rank-1",
+        "rank-2",
+        "rank-3",
+        "rank-4",
+        "rank-5"
+      ]
+    },
+    "rank-1": {
+      "type": "Text",
+      "props": {
+        "text": "🥇 ⭐⭐⭐⭐⭐ Palmeiras 🐷 — 11 títulos nacionais"
+      }
+    },
+    "rank-2": {
+      "type": "Text",
+      "props": {
+        "text": "🥈 ⭐⭐⭐⭐ Santos 🐋 — 8 títulos"
+      }
+    },
+    "rank-3": {
+      "type": "Text",
+      "props": {
+        "text": "🥉 ⭐⭐⭐ Corinthians ⚫ — 7 títulos"
+      }
+    },
+    "rank-4": {
+      "type": "Text",
+      "props": {
+        "text": "4️⃣ ⭐⭐ Flamengo 🔴⚫ — 7 títulos"
+      }
+    },
+    "rank-5": {
+      "type": "Text",
+      "props": {
+        "text": "5️⃣ ⭐ São Paulo ⚪🔴 — 6 títulos"
+      }
+    }
+  }
+}
