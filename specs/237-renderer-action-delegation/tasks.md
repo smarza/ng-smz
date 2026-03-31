@@ -73,15 +73,15 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 ### Tests for User Story 2
 
-- [ ] T010 [P] [US2] Vitest: cancellation prevents default handler path in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts`.
-- [ ] T011 [P] [US2] Vitest: without pre-execution subscriber, default path still executes in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts`.
+- [x] T010 [P] [US2] Vitest: cancellation prevents default handler path in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts`.
+- [x] T011 [P] [US2] Vitest: without pre-execution subscriber, default path still executes in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts`.
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Implement `cancelDefault()` on the pre-execution payload to set a synchronous cancellation flag in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`.
-- [ ] T013 [US2] Short-circuit `emitButtonCatalogAction` when cancelled so no default work runs for that activation in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`.
-- [ ] T014 [US2] Document subscriber sync requirement in JSDoc on `beforeCatalogAction` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` per `specs/237-renderer-action-delegation/research.md` R1.
-- [ ] T015 [US2] Implement pre-execution **subscriber error** handling per `specs/237-renderer-action-delegation/research.md` **R6** and `specs/237-renderer-action-delegation/contracts/pre-execution-cancellation.md` (thrown errors → cancellation + structured failure such as `hostOutcome`, default handler does not run); add Vitest in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts`.
+- [x] T012 [US2] Implement `cancelDefault()` on the pre-execution payload to set a synchronous cancellation flag in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`.
+- [x] T013 [US2] Short-circuit `emitButtonCatalogAction` when cancelled so no default work runs for that activation in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts`.
+- [x] T014 [US2] Document subscriber sync requirement in JSDoc on `beforeCatalogAction` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` per `specs/237-renderer-action-delegation/research.md` R1.
+- [x] T015 [US2] Implement pre-execution **subscriber error** handling per `specs/237-renderer-action-delegation/research.md` **R6** and `specs/237-renderer-action-delegation/contracts/pre-execution-cancellation.md` (thrown errors → cancellation + structured failure such as `hostOutcome`, default handler does not run); add Vitest in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.before-action.spec.ts`.
 
 **Checkpoint**: Cancel, no-subscriber, and R6 subscriber-error behaviors verified.
 
@@ -95,19 +95,19 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 ### Tests for User Story 3
 
-- [ ] T016 [P] [US3] Vitest: registry keys cover all `JSON_RENDER_CATALOG_ACTION_NAMES` in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.spec.ts`.
+- [x] T016 [P] [US3] Vitest: registry keys cover all `JSON_RENDER_CATALOG_ACTION_NAMES` in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.spec.ts`.
 
 ### Implementation for User Story 3
 
-- [ ] T017 [US3] Extract submit / submitForm handling into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-submit-form.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T018 [US3] Extract `validateForm` handling into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-validate-form.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T019 [US3] Extract `navigate` (button path) into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-navigate.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T020 [P] [US3] Extract `apiCall` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-api-call.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T021 [P] [US3] Extract `dispatch` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-dispatch.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T022 [P] [US3] Extract `export_data` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-export-data.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T023 [P] [US3] Extract `setState` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-set-state.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
-- [ ] T024 [US3] Replace `emitButtonCatalogAction` implementation with generic flow: pre-execution → if not cancelled → `registry[actionName](context)` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (no per-action branch list).
-- [ ] T025 [US3] Remove obsolete private methods from `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` after extraction; keep only orchestration and shared helpers if any remain justified by `specs/237-renderer-action-delegation/contracts/shell-responsibilities.md`.
+- [x] T017 [US3] Extract submit / submitForm handling into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-submit-form.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T018 [US3] Extract `validateForm` handling into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-validate-form.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T019 [US3] Extract `navigate` (button path) into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-navigate.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T020 [P] [US3] Extract `apiCall` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-api-call.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T021 [P] [US3] Extract `dispatch` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-dispatch.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T022 [P] [US3] Extract `export_data` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-export-data.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T023 [P] [US3] Extract `setState` into `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/handlers/handle-set-state.ts` and register in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/default-declarative-catalog-action-registry.ts`.
+- [x] T024 [US3] Replace `emitButtonCatalogAction` implementation with generic flow: pre-execution → if not cancelled → `registry[actionName](context)` in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` (no per-action branch list).
+- [x] T025 [US3] Remove obsolete private methods from `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` after extraction; keep only orchestration and shared helpers if any remain justified by `specs/237-renderer-action-delegation/contracts/shell-responsibilities.md`.
 
 **Checkpoint**: FR-001 satisfied; shell is orchestration-only; handlers isolated.
 

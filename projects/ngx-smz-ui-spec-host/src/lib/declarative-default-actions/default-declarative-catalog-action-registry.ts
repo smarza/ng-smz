@@ -1,17 +1,33 @@
 import type { JsonRenderCatalogActionName } from '@ngx-smz/ui-spec';
 
 import type { DeclarativeCatalogActionHandler } from './declarative-catalog-action-handler.types';
+import { handleApiCall } from './handlers/handle-api-call';
+import { handleDispatch } from './handlers/handle-dispatch';
+import { handleExportData } from './handlers/handle-export-data';
+import { handleNavigate } from './handlers/handle-navigate';
+import { handleSetState } from './handlers/handle-set-state';
+import { handleSubmitForm } from './handlers/handle-submit-form';
+import { handleValidateForm } from './handlers/handle-validate-form';
 
 /**
- * Map of catalog action names to default handlers. Populated in User Story 3; until then the map is empty.
+ * Map of catalog action names to default handlers (**FR-007**).
  */
-export type DeclarativeCatalogActionRegistry = Partial<
-  Record<JsonRenderCatalogActionName, DeclarativeCatalogActionHandler>
->;
+export type DeclarativeCatalogActionRegistry = Record<JsonRenderCatalogActionName, DeclarativeCatalogActionHandler>;
 
 /**
- * Builds the default handler registry for the declarative renderer shell. Handlers are registered in User Story 3.
+ * Builds the default handler registry for the declarative renderer shell.
  */
 export function createDefaultDeclarativeCatalogActionRegistry(): DeclarativeCatalogActionRegistry {
-  return {};
+  const submitFormHandler = handleSubmitForm;
+
+  return {
+    apiCall: handleApiCall,
+    dispatch: handleDispatch,
+    export_data: handleExportData,
+    navigate: handleNavigate,
+    setState: handleSetState,
+    submit_form: submitFormHandler,
+    submitForm: submitFormHandler,
+    validateForm: handleValidateForm,
+  };
 }

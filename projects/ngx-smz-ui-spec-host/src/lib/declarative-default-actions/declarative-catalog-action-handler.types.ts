@@ -1,6 +1,6 @@
 import type { ChangeDetectorRef } from '@angular/core';
 import type { JsonRenderCatalogActionName } from '@ngx-smz/ui-spec';
-import type { CollectedFormModels, SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
+import type { CollectedFormModels, JsonRenderTreeSpec, SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
 
 import type { UiRenderStateBindingPatchEvent } from '../integration/ui-render-state-binding.types';
 
@@ -23,6 +23,7 @@ export interface DeclarativeCatalogActionHandlerContext {
   readonly emitStateBindingChange: (event: UiRenderStateBindingPatchEvent) => void;
   readonly changeDetectorRef: ChangeDetectorRef;
   readonly readSpecificationState: () => unknown;
+  readonly readJsonRenderTreeSpec: () => JsonRenderTreeSpec | undefined;
 }
 
 /**

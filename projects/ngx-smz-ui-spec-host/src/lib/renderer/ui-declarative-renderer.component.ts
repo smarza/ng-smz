@@ -10,18 +10,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import type { FormGroup } from '@angular/forms';
+import { isJsonRenderCatalogActionName, type JsonRenderCatalogActionName } from '@ngx-smz/ui-spec';
 import {
-  isCatalogSubmitFormActionName,
-  isJsonRenderCatalogActionName,
-  isJsonRenderHostOtherCatalogActionName,
-  type JsonRenderCatalogActionName,
-} from '@ngx-smz/ui-spec';
-import {
-  applySubmitAttemptValidationFeedback,
   collectFormModelsFromSpecRoot,
-  collectFormValidationIssues,
-  createFormGroupFromFormSubtree,
   createSmzRenderContext,
   type CollectedFormModels,
   type JsonRenderTreeNode,
@@ -29,9 +20,16 @@ import {
   type SmzBeforeCatalogActionEvent,
   type SmzBeforeCatalogActionMetadata,
   type SmzRendererActionEvent,
-  resolveNavigateDestinationFromParams,
   SmzJsonNodeHostComponent,
 } from '@ngx-smz/ui-spec-render';
+
+import {
+  createDefaultDeclarativeCatalogActionRegistry,
+  type DeclarativeCatalogActionRegistry,
+} from '../declarative-default-actions/default-declarative-catalog-action-registry';
+import type { DeclarativeCatalogActionHandlerContext } from '../declarative-default-actions/declarative-catalog-action-handler.types';
+import { emitNavigateCatalogActionFromParams } from '../declarative-default-actions/handlers/handle-navigate';
+import { findEnclosingFormIdForButton, isPlainObject } from '../declarative-default-actions/shared/tree-state-helpers';
 
 import { normalizeValidatedUiSpecificationToJsonRenderTree } from '../catalog/normalize-validated-ui-specification-to-json-render-tree';
 import { collectBindingDescriptorsFromSmzRoot } from '../integration/collect-binding-descriptors-from-smz-spec';
@@ -66,6 +64,9 @@ export class UiDeclarativeRendererComponent {
    * Set synchronously when {@link SmzBeforeCatalogActionEvent.cancelDefault} runs for the current activation (**FR-003**).
    */
   private catalogDefaultCancelled = false;
+
+  private readonly defaultCatalogActionRegistry: DeclarativeCatalogActionRegistry =
+    createDefaultDeclarativeCatalogActionRegistry();
 
   /**
    * Declarative screen document; may be replaced at runtime (**FR-014**).
@@ -219,160 +220,30 @@ export class UiDeclarativeRendererComponent {
       return;
     }
 
-    if (isCatalogSubmitFormActionName(name)) {
-      this.emitSubmitFormFromResolved(resolved, forms);
+    const handler = this.defaultCatalogActionRegistry[name];
 
-      return;
-    }
-
-    if (name === 'validateForm') {
-      this.emitValidateFormCatalogAction(node, resolved.params, forms);
-
-      return;
-    }
-
-    if (name === 'navigate') {
-      this.emitNavigateCatalogActionFromParams(resolved.params);
-
-      return;
-    }
-
-    if (isJsonRenderHostOtherCatalogActionName(name)) {
-      this.action.emit({
-        actionName: name,
-        params: { ...resolved.params },
-      });
-    }
+    handler(this.buildDeclarativeCatalogHandlerContext(node, resolved.params, name, forms));
   }
 
-  private emitSubmitFormFromResolved(
-    resolved: { readonly name: string; readonly params: Record<string, unknown> },
-    forms: CollectedFormModels,
-  ): void {
-    const params = resolved.params;
-    const formId = typeof params['formId'] === 'string' ? params['formId'] : '';
-
-    if (formId === '') {
-      return;
-    }
-
-    const afterValidateStatePath =
-      typeof params['afterValidateStatePath'] === 'string' ? params['afterValidateStatePath'] : '';
-
-    queueMicrotask(() => {
-      let liveFormGroup = this.resolveLiveFormGroup(formId, forms);
-
-      if (liveFormGroup === undefined) {
-        const model = this.renderModel().jsonRenderTreeSpec;
-
-        if (model !== undefined) {
-          const formNode = findFormNodeByFormId(model.root, formId);
-
-          if (formNode !== undefined) {
-            liveFormGroup = createFormGroupFromFormSubtree(formNode);
-          }
-        }
-      }
-
-      if (liveFormGroup === undefined) {
-        return;
-      }
-
-      applySubmitAttemptValidationFeedback(liveFormGroup);
-      this.changeDetectorRef.markForCheck();
-
-      if (afterValidateStatePath !== '') {
-        const specState = this.readRootSpecificationState();
-        const snapshot = readStateAtPath(specState, afterValidateStatePath);
-
-        if (!isPlainObject(snapshot) || snapshot['valid'] !== true) {
-          return;
-        }
-      }
-
-      const validationMessagesByField = this.resolveValidationMessagesByField(formId, forms);
-      const validationErrors = collectFormValidationIssues(liveFormGroup, validationMessagesByField);
-      const value = liveFormGroup.getRawValue() as Record<string, unknown>;
-
-      this.action.emit({
-        actionName: 'submit_form',
-        params: { ...params, formId },
-        formContext: {
-          formId,
-          value,
-          valid: liveFormGroup.valid,
-          dirty: liveFormGroup.dirty,
-          touched: liveFormGroup.touched,
-          validationErrors,
-        },
-      });
-    });
-  }
-
-  private emitValidateFormCatalogAction(
+  private buildDeclarativeCatalogHandlerContext(
     node: JsonRenderTreeNode,
     params: Record<string, unknown>,
+    name: JsonRenderCatalogActionName,
     forms: CollectedFormModels,
-  ): void {
-    const treeSpec = this.renderModel().jsonRenderTreeSpec;
-
-    if (treeSpec === undefined) {
-      return;
-    }
-
-    const formIdFromParams = typeof params['formId'] === 'string' ? params['formId'] : '';
-    const formId =
-      formIdFromParams !== '' ? formIdFromParams : findEnclosingFormIdForButton(treeSpec.root, node.id) ?? '';
-
-    if (formId === '') {
-      return;
-    }
-
-    const statePath = typeof params['statePath'] === 'string' ? params['statePath'] : '';
-
-    if (statePath === '') {
-      return;
-    }
-
-    queueMicrotask(() => {
-      let liveFormGroup = this.resolveLiveFormGroup(formId, forms);
-
-      if (liveFormGroup === undefined) {
-        const model = this.renderModel().jsonRenderTreeSpec;
-
-        if (model !== undefined) {
-          const formNode = findFormNodeByFormId(model.root, formId);
-
-          if (formNode !== undefined) {
-            liveFormGroup = createFormGroupFromFormSubtree(formNode);
-          }
-        }
-      }
-
-      if (liveFormGroup === undefined) {
-        return;
-      }
-
-      applySubmitAttemptValidationFeedback(liveFormGroup);
-      this.changeDetectorRef.markForCheck();
-
-      const validationMessagesByField = this.resolveValidationMessagesByField(formId, forms);
-      const validationErrors = collectFormValidationIssues(liveFormGroup, validationMessagesByField);
-      const errorsByField: Record<string, string[]> = {};
-
-      for (const issue of validationErrors) {
-        errorsByField[issue.controlPath] = issue.messages;
-      }
-
-      this.stateBindingChange.emit({
-        type: 'state_patch',
-        path: statePath,
-        value: {
-          valid: liveFormGroup.valid,
-          errors: errorsByField,
-        },
-      });
-    });
+  ): DeclarativeCatalogActionHandlerContext {
+    return {
+      activation: {
+        actionName: name,
+        params,
+        sourceNodeId: node.id,
+        forms,
+      },
+      emitAction: (event) => this.action.emit(event),
+      emitStateBindingChange: (event) => this.stateBindingChange.emit(event),
+      changeDetectorRef: this.changeDetectorRef,
+      readSpecificationState: () => this.readRootSpecificationState(),
+      readJsonRenderTreeSpec: () => this.renderModel().jsonRenderTreeSpec,
+    };
   }
 
   /**
@@ -508,99 +379,8 @@ export class UiDeclarativeRendererComponent {
     const params = isPlainObject(action['params']) ? action['params'] : undefined;
     const paramsRecord = params !== undefined ? { ...params } : {};
 
-    this.emitNavigateCatalogActionFromParams(paramsRecord);
+    emitNavigateCatalogActionFromParams((event) => this.action.emit(event), paramsRecord);
   }
-
-  private emitNavigateCatalogActionFromParams(params: Record<string, unknown>): void {
-    const destination = resolveNavigateDestinationFromParams(params);
-
-    if (destination === undefined || destination === '') {
-      return;
-    }
-
-    const paramsRecord = { ...params };
-
-    if (paramsRecord['to'] === undefined && paramsRecord['url'] === undefined) {
-      paramsRecord['to'] = destination;
-    }
-
-    this.action.emit({
-      actionName: 'navigate',
-      params: paramsRecord,
-      destination,
-    });
-  }
-
-  private resolveLiveFormGroup(formId: string, forms: CollectedFormModels): FormGroup | undefined {
-    const smzForm = forms.smzFormByFormId.get(formId);
-    const fromSmzContext = smzForm?.context?.form;
-
-    if (fromSmzContext != null) {
-      return fromSmzContext as FormGroup;
-    }
-
-    return forms.reactiveFormByFormId.get(formId);
-  }
-
-  private resolveValidationMessagesByField(formId: string, forms: CollectedFormModels): Record<string, string[]> {
-    const smzForm = forms.smzFormByFormId.get(formId);
-    const contextDataFactory = smzForm?.context?.data;
-
-    if (typeof contextDataFactory !== 'function') {
-      return {};
-    }
-
-    const response = contextDataFactory();
-
-    if (response?.validationMessagesByField == null) {
-      return {};
-    }
-
-    return response.validationMessagesByField;
-  }
-}
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function findFormNodeByFormId(root: JsonRenderTreeNode, formId: string): JsonRenderTreeNode | undefined {
-  if (root.type === 'Form' && root.props?.['formId'] === formId) {
-    return root;
-  }
-
-  for (const child of root.children ?? []) {
-    const found = findFormNodeByFormId(child, formId);
-
-    if (found !== undefined) {
-      return found;
-    }
-  }
-
-  return undefined;
-}
-
-function findEnclosingFormIdForButton(root: JsonRenderTreeNode, buttonId: string): string | undefined {
-  function walk(node: JsonRenderTreeNode, enclosingFormId: string | undefined): string | undefined {
-    if (node.id === buttonId) {
-      return enclosingFormId;
-    }
-
-    const nextFormId =
-      node.type === 'Form' && typeof node.props?.['formId'] === 'string' ? node.props['formId'] : enclosingFormId;
-
-    for (const child of node.children ?? []) {
-      const found = walk(child, nextFormId);
-
-      if (found !== undefined) {
-        return found;
-      }
-    }
-
-    return undefined;
-  }
-
-  return walk(root, undefined);
 }
 
 function resolveCatalogActionFromButtonNode(
@@ -635,20 +415,4 @@ function resolveCatalogActionFromButtonNode(
   }
 
   return undefined;
-}
-
-function readStateAtPath(state: unknown, path: string): unknown {
-  const trimmed = path.replace(/^\//, '');
-  const parts = trimmed.split('/').filter((part) => part.length > 0);
-  let current: unknown = state;
-
-  for (const part of parts) {
-    if (!isPlainObject(current)) {
-      return undefined;
-    }
-
-    current = current[part];
-  }
-
-  return current;
 }
