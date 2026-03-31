@@ -387,3 +387,73 @@ describe('UiDeclarativeRendererComponent beforeCatalogAction (US2)', () => {
     }
   });
 });
+
+describe('UiDeclarativeRendererComponent beforeCatalogAction Link parity (A-002)', () => {
+  let fixture: ComponentFixture<UiDeclarativeRendererComponent>;
+
+  beforeEach(async () => {
+    fixture = await createUiDeclarativeRendererTestFixture();
+  });
+
+  it('emits pre-execution before navigate default for Link activation', async () => {
+    const linkId = 'link-navigate';
+
+    const rawSpec = {
+      version: '0.1.0',
+      root: 'page',
+      elements: {
+        page: { type: 'Page', props: { title: 'P' }, children: [linkId] },
+        [linkId]: {
+          type: 'Link',
+          props: {
+            label: 'Go',
+            action: { name: 'navigate', params: { to: '/home' } },
+          },
+        },
+      },
+    };
+
+    const normalized = normalizeUiRenderSpecificationInput(rawSpec);
+
+    expect(validateUiSpecification(normalized)).toEqual([]);
+    expect(resolveUiRenderSpecificationHostOutcome(normalized).status).toBe('specification_valid');
+
+    fixture.componentRef.setInput('spec', rawSpec);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const sequence: string[] = [];
+    let lastBefore: SmzBeforeCatalogActionEvent | undefined;
+
+    const subscriptionBefore = fixture.componentInstance.beforeCatalogAction.subscribe((event) => {
+      lastBefore = event;
+      sequence.push('before');
+    });
+    const subscriptionAction = fixture.componentInstance.action.subscribe(() => {
+      sequence.push('action');
+    });
+
+    const compiled: HTMLElement = fixture.nativeElement as HTMLElement;
+    const link = compiled.querySelector(`[data-testid="smz-json-link-${linkId}"]`) as HTMLAnchorElement | null;
+
+    expect(link).not.toBeNull();
+
+    link?.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    subscriptionBefore.unsubscribe();
+    subscriptionAction.unsubscribe();
+
+    expect(lastBefore?.actionName).toBe('navigate');
+    expect(lastBefore?.metadata?.sourceNodeId).toBe(linkId);
+
+    const indexBefore = sequence.indexOf('before');
+    const indexAction = sequence.indexOf('action');
+
+    expect(indexBefore).toBeGreaterThanOrEqual(0);
+    expect(indexAction).toBeGreaterThanOrEqual(0);
+    expect(indexBefore).toBeLessThan(indexAction);
+  });
+});

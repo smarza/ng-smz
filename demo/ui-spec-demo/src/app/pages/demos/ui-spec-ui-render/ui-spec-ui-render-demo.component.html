@@ -38,6 +38,7 @@
                     <ngx-smz-ui-declarative-renderer
                       [spec]="jsonSpecification"
                       (hostOutcome)="onHostOutcomeFromJson($event)"
+                      (beforeCatalogAction)="onBeforeCatalogAction($event)"
                       (action)="onAction($event)"
                       (stateBindingChange)="onStateBindingChange($event)"
                     ></ngx-smz-ui-declarative-renderer>
@@ -68,6 +69,7 @@
                   <ngx-smz-ui-declarative-renderer
                     [spec]="specificationFromDocumentBuilder()"
                     (hostOutcome)="onHostOutcomeFromBuilder($event)"
+                    (beforeCatalogAction)="onBeforeCatalogAction($event)"
                     (action)="onAction($event)"
                     (stateBindingChange)="onStateBindingChange($event)"
                   ></ngx-smz-ui-declarative-renderer>
@@ -127,6 +129,7 @@
                   <ngx-smz-ui-declarative-renderer
                     [spec]="apiSpecification"
                     (hostOutcome)="onHostOutcomeFromApi($event)"
+                    (beforeCatalogAction)="onBeforeCatalogAction($event)"
                     (action)="onAction($event)"
                     (stateBindingChange)="onStateBindingChange($event)"
                   ></ngx-smz-ui-declarative-renderer>
@@ -165,6 +168,17 @@
       >
         <app-demo-code-block [code]="actionLogJson()" language="json" />
       </div>
+
+      @if (lastBeforeCatalogJson() !== '') {
+        <h3 class="ui-spec-ui-render-demo__column-title ui-spec-ui-render-demo__column-title--secondary">
+          Last pre-execution (beforeCatalogAction)
+        </h3>
+
+        <pre
+          class="ui-spec-ui-render-demo__outcome"
+          aria-label="Last beforeCatalogAction JSON"
+        >{{ lastBeforeCatalogJson() }}</pre>
+      }
     </section>
   </ng-template>
 </section>

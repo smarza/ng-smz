@@ -28,7 +28,6 @@ import {
   type DeclarativeCatalogActionRegistry,
 } from '../declarative-default-actions/default-declarative-catalog-action-registry';
 import type { DeclarativeCatalogActionHandlerContext } from '../declarative-default-actions/declarative-catalog-action-handler.types';
-import { emitNavigateCatalogActionFromParams } from '../declarative-default-actions/handlers/handle-navigate';
 import { findEnclosingFormIdForButton, isPlainObject } from '../declarative-default-actions/shared/tree-state-helpers';
 
 import { normalizeValidatedUiSpecificationToJsonRenderTree } from '../catalog/normalize-validated-ui-specification-to-json-render-tree';
@@ -84,7 +83,7 @@ export class UiDeclarativeRendererComponent {
   public readonly action = output<SmzRendererActionEvent>();
 
   /**
-   * Fires synchronously **before** the library default handler for this button catalog activation (**FR-002**).
+   * Fires synchronously **before** the library default handler for this catalog activation (**Button** or **Link** `navigate`; **FR-002**).
    *
    * **Synchronous contract** (**research.md** R1): subscribers run in the same call stack as the button activation.
    * Call {@link SmzBeforeCatalogActionEvent.cancelDefault} **during** that synchronous handler if you need to veto
@@ -162,7 +161,7 @@ export class UiDeclarativeRendererComponent {
         this.emitButtonCatalogAction(node, forms);
       },
       onLinkNodeActivate: (node) => {
-        this.emitNavigateActionForLink(node);
+        this.emitLinkCatalogAction(node, forms);
       },
     });
   });
@@ -214,7 +213,7 @@ export class UiDeclarativeRendererComponent {
 
     const name = resolved.name;
 
-    this.emitBeforeCatalogActionForButton(node, name, resolved.params);
+    this.emitBeforeCatalogActionForActivation(node, name, resolved.params);
 
     if (this.catalogDefaultCancelled) {
       return;
@@ -253,12 +252,44 @@ export class UiDeclarativeRendererComponent {
   }
 
   /**
-   * Synchronous pre-execution payload for button-originated catalog activations (**FR-002**).
+   * **`navigate`** on **Link** uses the same pre-execution, cancellation, registry dispatch, and missing-handler
+   * behavior as the button path (**A-002**).
+   */
+  private emitLinkCatalogAction(node: JsonRenderTreeNode, forms: CollectedFormModels): void {
+    const action = node.props?.['action'];
+
+    if (!isPlainObject(action) || action['name'] !== 'navigate') {
+      return;
+    }
+
+    const params = isPlainObject(action['params']) ? action['params'] : undefined;
+    const paramsRecord = params !== undefined ? { ...params } : {};
+    const name: JsonRenderCatalogActionName = 'navigate';
+
+    this.emitBeforeCatalogActionForActivation(node, name, paramsRecord);
+
+    if (this.catalogDefaultCancelled) {
+      return;
+    }
+
+    const handler = this.defaultCatalogActionRegistry[name];
+
+    if (typeof handler !== 'function') {
+      this.emitHostOutcomeForMissingDefaultHandler(node, name);
+
+      return;
+    }
+
+    handler(this.buildDeclarativeCatalogHandlerContext(node, paramsRecord, name, forms));
+  }
+
+  /**
+   * Synchronous pre-execution payload for catalog activations from **Button** or **Link** (**FR-002**).
    *
    * Invokes `beforeCatalogAction` listeners manually: Angular's `OutputEmitterRef.emit` swallows subscriber
    * errors and forwards them to `ErrorHandler` only, so **research.md** R6 cannot be implemented with `emit` alone.
    */
-  private emitBeforeCatalogActionForButton(
+  private emitBeforeCatalogActionForActivation(
     node: JsonRenderTreeNode,
     name: JsonRenderCatalogActionName,
     params: Readonly<Record<string, unknown>>,
@@ -389,19 +420,6 @@ export class UiDeclarativeRendererComponent {
     }
 
     return raw['state'];
-  }
-
-  private emitNavigateActionForLink(node: JsonRenderTreeNode): void {
-    const action = node.props?.['action'];
-
-    if (!isPlainObject(action) || action['name'] !== 'navigate') {
-      return;
-    }
-
-    const params = isPlainObject(action['params']) ? action['params'] : undefined;
-    const paramsRecord = params !== undefined ? { ...params } : {};
-
-    emitNavigateCatalogActionFromParams((event) => this.action.emit(event), paramsRecord);
   }
 }
 

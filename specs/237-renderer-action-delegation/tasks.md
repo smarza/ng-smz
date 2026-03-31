@@ -135,13 +135,13 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 **Purpose**: Public API, changelog, consumers, CI, optional P2 link parity.
 
-- [ ] T029 [P] Export new symbols from `projects/ngx-smz-ui-spec-host/src/public-api.ts` (`beforeCatalogAction`, handler types if public).
-- [ ] T030 [P] Update root `CHANGELOG.md` for `@ngx-smz/ui-spec-host` and `@ngx-smz/ui-spec-render` user-visible changes.
-- [ ] T031 [P] Update `demo/ui-spec-demo/src/app/` declarative demos to optionally subscribe to `beforeCatalogAction` where it improves observability (no breaking requirement).
-- [ ] T032 [P] Refresh `projects/ngx-smz-ui-spec-host/src/lib/integration/bindings-actions.spec.ts` for new outputs or ordering if assertions broke.
-- [ ] T033 Run `pnpm exec nx run ngx-smz-ui-spec-host:test` and workspace E2E for demos; fix regressions in `e2e/` or demos.
-- [ ] T034 [P] Update `.github/workflows/e2e-demos.yml` only if build order or `paths:` filters must change for this feature.
-- [ ] T035 [P] Optional P2: route `onLinkNodeActivate` through the same pre-execution + registry pipeline in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` per [spec.md](./spec.md) **A-002**.
+- [x] T029 [P] Export new symbols from `projects/ngx-smz-ui-spec-host/src/public-api.ts` (`beforeCatalogAction`, handler types if public).
+- [x] T030 [P] Update root `CHANGELOG.md` for `@ngx-smz/ui-spec-host` and `@ngx-smz/ui-spec-render` user-visible changes.
+- [x] T031 [P] Update `demo/ui-spec-demo/src/app/` declarative demos to optionally subscribe to `beforeCatalogAction` where it improves observability (no breaking requirement).
+- [x] T032 [P] Refresh `projects/ngx-smz-ui-spec-host/src/lib/integration/bindings-actions.spec.ts` for new outputs or ordering if assertions broke.
+- [x] T033 Run `pnpm exec nx run ngx-smz-ui-spec-host:test` and workspace E2E for demos; fix regressions in `e2e/` or demos.
+- [x] T034 [P] Update `.github/workflows/e2e-demos.yml` only if build order or `paths:` filters must change for this feature.
+- [x] T035 [P] Optional P2: route `onLinkNodeActivate` through the same pre-execution + registry pipeline in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` per [spec.md](./spec.md) **A-002**.
 
 ---
 

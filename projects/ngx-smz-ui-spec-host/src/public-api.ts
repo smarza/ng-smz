@@ -52,6 +52,19 @@ export {
   type WireUiRenderStateBindingOptions,
 } from './lib/integration/wire-ui-render-state-binding-subscriptions';
 
+/** Pre-execution payload and metadata for catalog actions (synchronous contract; see renderer JSDoc). */
+export type {
+  SmzBeforeCatalogActionEvent,
+  SmzBeforeCatalogActionMetadata,
+} from '@ngx-smz/ui-spec-render';
+
+/** Default catalog handler contracts (registry implementations live under `declarative-default-actions/`). */
+export type {
+  DeclarativeCatalogActionActivation,
+  DeclarativeCatalogActionHandler,
+  DeclarativeCatalogActionHandlerContext,
+} from './lib/declarative-default-actions/declarative-catalog-action-handler.types';
+
 /** Declarative renderer: validates input, maps to SMZ components, emits host outcomes and actions. */
 export { UiDeclarativeRendererComponent } from './lib/renderer/ui-declarative-renderer.component';
 

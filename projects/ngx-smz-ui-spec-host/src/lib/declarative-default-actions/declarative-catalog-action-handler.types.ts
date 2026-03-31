@@ -5,7 +5,7 @@ import type { CollectedFormModels, JsonRenderTreeSpec, SmzRendererActionEvent } 
 import type { UiRenderStateBindingPatchEvent } from '../integration/ui-render-state-binding.types';
 
 /**
- * Resolved activation passed to default catalog handlers (button path; **P1**).
+ * Resolved activation passed to default catalog handlers (button or **Link** `navigate`; **P1**).
  */
 export interface DeclarativeCatalogActionActivation {
   readonly actionName: JsonRenderCatalogActionName;
