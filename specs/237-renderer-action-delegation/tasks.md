@@ -26,7 +26,7 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 **Purpose**: Align implementation with design artifacts before code changes.
 
-- [ ] T001 Compare baseline behavior in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` against `specs/237-renderer-action-delegation/contracts/shell-responsibilities.md` and list methods to extract in User Story 3.
+- [x] T001 Compare baseline behavior in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` against `specs/237-renderer-action-delegation/contracts/shell-responsibilities.md` and list methods to extract in User Story 3.
 
 ---
 
