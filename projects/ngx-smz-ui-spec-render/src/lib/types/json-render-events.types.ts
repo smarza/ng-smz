@@ -24,8 +24,10 @@ export interface SmzFormControlValidationIssue {
   messages: string[];
 }
 
-export interface SmzSubmitActionEvent {
-  type: 'submit';
+/**
+ * Live form snapshot attached to catalog actions that operate on a **`FormGroup`** (e.g. **`submit_form`**).
+ */
+export interface SmzFormActionContext {
   formId: string;
   value: Record<string, unknown>;
   valid: boolean;
@@ -35,9 +37,42 @@ export interface SmzSubmitActionEvent {
   validationErrors: SmzFormControlValidationIssue[];
 }
 
-export interface SmzNavigateActionEvent {
-  type: 'navigate';
-  to: string;
+/**
+ * Host **`action`** payload for catalog **`submit_form`** (canonical **`actionName`**; document may use **`submitForm`** alias).
+ */
+export interface SmzSubmitFormRendererActionEvent {
+  readonly actionName: 'submit_form';
+  /** Echoes validated document params (includes **`formId`**). */
+  readonly params: Readonly<Record<string, unknown>>;
+  readonly formContext: SmzFormActionContext;
+  readonly metadata?: Readonly<Record<string, unknown>>;
 }
 
-export type SmzRendererActionEvent = SmzSubmitActionEvent | SmzNavigateActionEvent;
+/**
+ * Host **`action`** payload for catalog **`navigate`** (**`to`** / **`url`** resolved to **`destination`**).
+ */
+export interface SmzNavigateRendererActionEvent {
+  readonly actionName: 'navigate';
+  readonly params: Readonly<Record<string, unknown>>;
+  /** Resolved app-relative path from **`params.to`** or **`params.url`**. */
+  readonly destination: string;
+  readonly metadata?: Readonly<Record<string, unknown>>;
+}
+
+/**
+ * Any other catalog-registered action surfaced by the renderer without a dedicated branch.
+ */
+export interface SmzOtherNamedCatalogRendererActionEvent {
+  readonly actionName: string;
+  readonly params: Readonly<Record<string, unknown>>;
+  readonly formContext?: SmzFormActionContext;
+  readonly metadata?: Readonly<Record<string, unknown>>;
+}
+
+/**
+ * Unified host event: **catalog `actionName` + `params`**, optional **form context** and **metadata** (**FR-004**).
+ */
+export type SmzRendererActionEvent =
+  | SmzSubmitFormRendererActionEvent
+  | SmzNavigateRendererActionEvent
+  | SmzOtherNamedCatalogRendererActionEvent;

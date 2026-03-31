@@ -51,17 +51,20 @@ test.describe('UI spec + ui-spec-host keyboard flow (SC-007)', () => {
           return '';
         }
 
-        return (JSON.parse(submitLogRaw) as Record<string, unknown>).type;
+        return (JSON.parse(submitLogRaw) as Record<string, unknown>).actionName;
       })
-      .toBe('submit');
+      .toBe('submit_form');
 
     const afterSubmitRaw = await actionLogJsonText();
     const afterSubmitEntry = JSON.parse(afterSubmitRaw) as Record<string, unknown>;
 
     expect(afterSubmitEntry).toMatchObject({
-      type: 'submit',
-      formId: 'login-form',
-      valid: true,
+      actionName: 'submit_form',
+      params: { formId: 'login-form' },
+      formContext: {
+        formId: 'login-form',
+        valid: true,
+      },
     });
 
     let focusedForgotLink = false;
@@ -95,16 +98,17 @@ test.describe('UI spec + ui-spec-host keyboard flow (SC-007)', () => {
           return '';
         }
 
-        return (JSON.parse(linkLogRaw) as Record<string, unknown>).type;
+        return (JSON.parse(linkLogRaw) as Record<string, unknown>).actionName;
       })
       .toBe('navigate');
 
     const afterLinkRaw = await actionLogJsonText();
     const afterLinkEntry = JSON.parse(afterLinkRaw) as Record<string, unknown>;
 
-    expect(afterLinkEntry).toEqual({
-      type: 'navigate',
-      to: '/forgot-password',
+    expect(afterLinkEntry).toMatchObject({
+      actionName: 'navigate',
+      destination: '/forgot-password',
+      params: { to: '/forgot-password' },
     });
   });
 });

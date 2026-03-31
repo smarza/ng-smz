@@ -70,8 +70,10 @@
         "label": "Create supplier",
         "variant": "primary",
         "action": {
-          "type": "submit",
-          "formId": "create-supplier-form"
+          "name": "submit_form",
+          "params": {
+            "formId": "create-supplier-form"
+          }
         }
       }
     }

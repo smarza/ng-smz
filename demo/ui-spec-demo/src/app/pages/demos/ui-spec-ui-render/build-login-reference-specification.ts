@@ -67,8 +67,8 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRe
             label: 'Sign in',
             variant: 'primary',
             action: {
-              type: 'submit',
-              formId: 'login-form',
+              name: 'submit_form',
+              params: { formId: 'login-form' },
             },
           });
         });
@@ -77,8 +77,8 @@ export function buildLoginReferenceSpecificationThroughDocumentBuilder(): JsonRe
           forgotPassword.withProps({
             label: 'Forgot password?',
             action: {
-              type: 'navigate',
-              to: '/forgot-password',
+              name: 'navigate',
+              params: { to: '/forgot-password' },
             },
           });
         });
@@ -241,8 +241,8 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
                 linkBack.withProps({
                   label: 'Back to the editor with my draft',
                   action: {
-                    type: 'navigate',
-                    to: '/editor/last-request',
+                    name: 'navigate',
+                    params: { to: '/editor/last-request' },
                   },
                 });
               });
@@ -251,8 +251,8 @@ export function buildApiValidationErrorsReferenceSpecificationThroughDocumentBui
                 linkDocs.withProps({
                   label: 'How validation errors work',
                   action: {
-                    type: 'navigate',
-                    to: '/docs/api/validation-errors',
+                    name: 'navigate',
+                    params: { to: '/docs/api/validation-errors' },
                   },
                 });
               });

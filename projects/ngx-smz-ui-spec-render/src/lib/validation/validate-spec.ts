@@ -1,10 +1,11 @@
-import { validateUiSpecification } from '@ngx-smz/ui-spec';
+import { isCatalogSubmitFormActionName, validateUiSpecification } from '@ngx-smz/ui-spec';
 
 import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 import { normalizeJsonRenderTreeInput } from '../import/normalize-json-render-tree-input';
 import type { JsonRenderTreeNode, JsonRenderTreeSpec } from '../types/json-render-spec.types';
 import type { SmzSpecificationValidationIssue } from '../types/json-render-events.types';
-import { validateNavigateTarget } from './navigate-target';
+import { isSmzJsonDialogPresetId } from '../nodes/smz-json-dialog-presets';
+import { resolveNavigateDestinationFromParams, validateNavigateTarget } from './navigate-target';
 
 /**
  * Stable `issue.code` values aligned with the public API contract (machine-readable codes) and SC-003.
@@ -214,7 +215,27 @@ function validateRequiredProps(
   }
 
   case 'Input':
-  case 'Checkbox': {
+  case 'TextArea':
+  case 'MaskInput':
+  case 'ContentMask':
+  case 'Checkbox':
+  case 'CheckboxGroup':
+  case 'Switch':
+  case 'RadioGroup':
+  case 'InputNumber':
+  case 'CurrencyInput':
+  case 'DatePicker':
+  case 'ColorPicker':
+  case 'Select':
+  case 'MultiSelect':
+  case 'LinkedSelect':
+  case 'LinkedMultiSelect':
+  case 'FileUpload':
+  case 'EditableList':
+  case 'TagArea':
+  case 'AutocompleteTagArea':
+  case 'TreeSelect':
+  case 'TextButton': {
     const name = getStringProp(props, 'name');
     const label = getStringProp(props, 'label');
 
@@ -232,6 +253,88 @@ function validateRequiredProps(
         message: messageForNode(`Node of type ${node.type} requires a non-empty string props.label.`, nodeId),
         nodeId,
       });
+    }
+
+    if (node.type === 'MaskInput') {
+      const mask = props['mask'];
+
+      if (typeof mask !== 'string' || mask === '') {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode('Node of type MaskInput requires a non-empty string props.mask.', nodeId),
+          nodeId,
+        });
+      }
+    }
+
+    if (node.type === 'Input') {
+      const variant = props['variant'];
+
+      if (
+        variant !== undefined &&
+        variant !== 'text' &&
+        variant !== 'email' &&
+        variant !== 'password' &&
+        variant !== 'tel' &&
+        variant !== 'url' &&
+        variant !== 'search'
+      ) {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            'Node of type Input expects props.variant to be text, email, password, tel, url, or search when provided.',
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
+
+      const legacyType = props['type'];
+
+      if (
+        legacyType !== undefined &&
+        legacyType !== 'password' &&
+        legacyType !== 'email'
+      ) {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            'Node of type Input accepts legacy props.type only as "email" or "password"; use props.variant for other modes.',
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
+    }
+
+    if (node.type === 'InputNumber') {
+      const numberKind = props['numberKind'];
+
+      if (numberKind !== undefined && numberKind !== 'integer' && numberKind !== 'decimal') {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            'Node of type InputNumber expects props.numberKind to be "integer" or "decimal" when provided.',
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
+    }
+
+    if (node.type === 'LinkedSelect' || node.type === 'LinkedMultiSelect') {
+      const dependsOn = props['dependsOnPropertyName'];
+
+      if (typeof dependsOn !== 'string' || dependsOn === '') {
+        issues.push({
+          code: 'MISSING_REQUIRED_PROP',
+          message: messageForNode(
+            `Node of type ${node.type} requires a non-empty string props.dependsOnPropertyName.`,
+            nodeId,
+          ),
+          nodeId,
+        });
+      }
     }
 
     break;
@@ -260,23 +363,39 @@ function validateRequiredProps(
       break;
     }
 
-    if (action['type'] !== 'submit') {
+    if ('type' in action) {
       issues.push({
         code: 'INVALID_ACTION',
-        message: messageForNode('Node of type Button requires props.action.type to be "submit".', nodeId),
+        message: messageForNode(
+          'Button props.action must use catalog shape { name, params } only (legacy `type` is not supported).',
+          nodeId,
+        ),
         nodeId,
       });
 
       break;
     }
 
-    {
-      const formId = getStringProp(action, 'formId');
+    const actionName = typeof action['name'] === 'string' ? action['name'] : '';
 
-      if (formId === undefined || formId === '') {
+    if (actionName === '') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode('Button props.action.name must be a non-empty catalog action name.', nodeId),
+        nodeId,
+      });
+
+      break;
+    }
+
+    if (isCatalogSubmitFormActionName(actionName)) {
+      const params = isPlainObject(action['params']) ? action['params'] : undefined;
+      const formId = typeof params?.['formId'] === 'string' ? params['formId'] : '';
+
+      if (formId === '') {
         issues.push({
           code: 'MISSING_REQUIRED_PROP',
-          message: messageForNode('Submit action requires a non-empty string action.formId.', nodeId),
+          message: messageForNode('submit_form requires params.formId (non-empty string).', nodeId),
           nodeId,
         });
       }
@@ -308,10 +427,25 @@ function validateRequiredProps(
       break;
     }
 
-    if (action['type'] !== 'navigate') {
+    if ('type' in action) {
       issues.push({
         code: 'INVALID_ACTION',
-        message: messageForNode('Node of type Link requires props.action.type to be "navigate".', nodeId),
+        message: messageForNode(
+          'Link props.action must use catalog shape { name, params } only (legacy `type` is not supported).',
+          nodeId,
+        ),
+        nodeId,
+      });
+
+      break;
+    }
+
+    const actionName = typeof action['name'] === 'string' ? action['name'] : '';
+
+    if (actionName !== 'navigate') {
+      issues.push({
+        code: 'INVALID_ACTION',
+        message: messageForNode('Link props.action.name must be "navigate".', nodeId),
         nodeId,
       });
 
@@ -319,15 +453,101 @@ function validateRequiredProps(
     }
 
     {
-      const to = action['to'];
+      const params = isPlainObject(action['params']) ? action['params'] : undefined;
+      const destination = resolveNavigateDestinationFromParams(params);
 
-      if (typeof to !== 'string') {
+      if (destination === undefined) {
         issues.push({
           code: 'MISSING_REQUIRED_PROP',
-          message: messageForNode('Navigate action requires a string action.to.', nodeId),
+          message: messageForNode('navigate requires params.to or params.url (non-empty string).', nodeId),
           nodeId,
         });
       }
+    }
+
+    break;
+  }
+
+  case 'Dialog': {
+    const presetId = props['presetId'];
+
+    if (
+      presetId !== undefined &&
+      (typeof presetId !== 'string' || presetId === '' || !isSmzJsonDialogPresetId(presetId))
+    ) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.presetId to be a known Smz dialog preset id (Message, Confirmation, …) when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const startVisible = props['startVisible'];
+
+    if (startVisible !== undefined && typeof startVisible !== 'boolean') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.startVisible to be a boolean when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const modal = props['modal'];
+
+    if (modal !== undefined && typeof modal !== 'boolean') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.modal to be a boolean when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const dismissableMask = props['dismissableMask'];
+
+    if (dismissableMask !== undefined && typeof dismissableMask !== 'boolean') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.dismissableMask to be a boolean when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const title = props['title'];
+
+    if (title !== undefined && typeof title !== 'string') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.title to be a string when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const width = props['width'];
+
+    if (width !== undefined && (typeof width !== 'string' || width === '')) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Dialog expects props.width to be a non-empty CSS width string when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
     }
 
     break;
@@ -346,17 +566,22 @@ function validateNavigateActions(node: JsonRenderTreeNode, issues: SmzSpecificat
   const props = node.props ?? {};
   const action = props['action'];
 
-  if (!isPlainObject(action) || action['type'] !== 'navigate') {
+  if (!isPlainObject(action) || 'type' in action) {
     return;
   }
 
-  const to = action['to'];
-
-  if (typeof to !== 'string') {
+  if (typeof action['name'] !== 'string' || action['name'] !== 'navigate') {
     return;
   }
 
-  const navigateIssue = validateNavigateTarget(to);
+  const params = isPlainObject(action['params']) ? action['params'] : undefined;
+  const destination = resolveNavigateDestinationFromParams(params);
+
+  if (destination === undefined) {
+    return;
+  }
+
+  const navigateIssue = validateNavigateTarget(destination);
 
   if (navigateIssue !== null) {
     issues.push({

@@ -1,0 +1,23 @@
+<section class="registry-handler-demo" data-testid="protocol-forms-demo-root">
+  <header class="registry-handler-demo__header">
+    <h1 class="registry-handler-demo__title">Protocol §2 form controls</h1>
+
+    <p class="registry-handler-demo__lede">
+      Smoke surface for <code>SmzControlType</code>-aligned json-render field kinds (text modes, masks, selects,
+      linked selects, tree field, text button, etc.).
+    </p>
+  </header>
+
+  @if (specification(); as specificationValue) {
+    <div class="registry-handler-demo__preview" data-testid="protocol-forms-demo-preview">
+      <ngx-smz-ui-declarative-renderer
+        [spec]="specificationValue"
+        (hostOutcome)="onHostOutcome($event)"
+        (action)="onAction($event)"
+      />
+    </div>
+  }
+  @else {
+    <p>Loading specification…</p>
+  }
+</section>

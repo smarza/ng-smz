@@ -7,7 +7,7 @@ This document describes how application hosts connect **`ngx-smz-ui-declarative-
 | Output | Purpose |
 |--------|---------|
 | **`hostOutcome`** | Validation and catalog support results (**FR-010**). |
-| **`action`** | Structured **submit** and **navigate** intents from SMZ controls (same shape as `@ngx-smz/ui-spec-render`). |
+| **`action`** | **Catalog-named** intents: **`actionName`** (or equivalent in the shipped union) + **`params`**, with **form context** when applicable (same contract as `@ngx-smz/ui-spec-render`; see `specs/236-catalog-registry-handlers/contracts/host-action-event-contract.md`). |
 | **`stateBindingChange`** | Emits **`{ type: 'state_patch', path, value }`** when a form control is bound to a protocol `{ "$bindState": "/path" }` entry and the user changes the value. |
 
 ## Two-way bindings (`$bindState`)
@@ -20,9 +20,15 @@ For nested protocol **`Input`** and **`Checkbox`** nodes, the mapper records a J
 2. **Pass updated specification values** back into **`[spec]`** when your state changes and the UI must reflect it. Prefer **immutable** updates so change detection and validation re-run predictably.
 3. **Do not** rely on mutating the previous **`spec`** object in place unless your change-detection strategy is built for that pattern.
 
-## Actions (submit / navigate)
+### State binding vs explicit submit (FR-008)
 
-**`action`** emits **`SmzRendererActionEvent`** values: **`submit`** includes **`formId`** and **`getRawValue()`**-compatible payloads from the reactive form; **`navigate`** includes **`to`**. Handle **`submit`** by dispatching commands, calling APIs, or routing; handle **`navigate`** with the Angular **`Router`** or app-specific navigation.
+**`$bindState`** (and **`stateBindingChange`**) reflect field edits into your store or signals. They **do not** constitute a form submission. Only an explicit catalog action such as **`submit_form`** on a **Button** produces **`action`** with **`formContext`** (values, **`valid`**, validation errors). Registry handlers should treat **`dispatch`** / **`apiCall`** as separate side-effect paths from **`submit_form`**.
+
+## Actions (catalog-backed)
+
+**`action`** emits **`SmzRendererActionEvent`** values aligned with the **greenfield** contract: the instance document uses **`action: { name, params }`** only (**FR-003** in `specs/236-catalog-registry-handlers/spec.md`). At runtime, integrators receive **`actionName`** + **`params`** (and **form context** for actions such as **`submit_form`**). Route work in the **application registry** by **`actionName`** (e.g. **`dispatch`**, **`navigate`**, **`submit_form`**, **`apiCall`**) — not by a separate `type: 'submit' | 'navigate'` field on the **spec** JSON.
+
+**Navigation** and **form submission** are **catalog actions** (`navigate` with params such as **`url`** / **`to`**; **`submit_form`** with **`formId`**, etc.), with **allowlists** and policy applied in handlers per product documentation.
 
 ## NGXS alignment
 

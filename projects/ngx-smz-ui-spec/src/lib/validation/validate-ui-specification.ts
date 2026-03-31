@@ -1,3 +1,4 @@
+import type { ActionCatalogDefinition } from '../catalog/action-catalog.types';
 import { isJsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
@@ -12,7 +13,10 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function validateFlatSpecification(spec: Record<string, unknown>): UiSpecificationValidationIssue[] {
+function validateFlatSpecification(
+  spec: Record<string, unknown>,
+  catalog: ActionCatalogDefinition | undefined,
+): UiSpecificationValidationIssue[] {
   const issues: UiSpecificationValidationIssue[] = [];
   const rootId = spec['root'];
 
@@ -143,16 +147,26 @@ function validateFlatSpecification(spec: Record<string, unknown>): UiSpecificati
       continue;
     }
 
-    validateProtocolFieldsOnFlatElement(element, elementId, formIds, issues);
+    validateProtocolFieldsOnFlatElement(element, elementId, formIds, issues, catalog);
   }
 
   return issues;
 }
 
 /**
+ * Optional **versioned catalog** for **UNKNOWN_ACTION**, **ACTION_PARAMS**, and **UNKNOWN_CATALOG_KIND** checks.
+ */
+export interface ValidateUiSpecificationOptions {
+  readonly catalog?: ActionCatalogDefinition;
+}
+
+/**
  * Structural and protocol validation for **canonical** json-render documents (string `root` + flat `elements`).
  */
-export function validateUiSpecification(spec: unknown): UiSpecificationValidationIssue[] {
+export function validateUiSpecification(
+  spec: unknown,
+  options?: ValidateUiSpecificationOptions,
+): UiSpecificationValidationIssue[] {
   if (!isPlainObject(spec)) {
     return [
       {
@@ -195,7 +209,7 @@ export function validateUiSpecification(spec: unknown): UiSpecificationValidatio
     return issues;
   }
 
-  issues.push(...validateFlatSpecification(spec));
+  issues.push(...validateFlatSpecification(spec, options?.catalog));
 
   return issues;
 }

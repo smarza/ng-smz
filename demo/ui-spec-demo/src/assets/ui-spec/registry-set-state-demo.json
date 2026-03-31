@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "root": "registry-set-state-page",
+  "state": {
+    "demoFlag": false
+  },
+  "elements": {
+    "registry-set-state-page": {
+      "type": "Page",
+      "props": { "title": "Registry setState" },
+      "children": ["registry-set-state-button"]
+    },
+    "registry-set-state-button": {
+      "type": "Button",
+      "props": {
+        "label": "Set demo flag",
+        "variant": "secondary",
+        "action": {
+          "name": "setState",
+          "params": { "statePath": "/demoFlag", "value": true }
+        }
+      }
+    }
+  }
+}

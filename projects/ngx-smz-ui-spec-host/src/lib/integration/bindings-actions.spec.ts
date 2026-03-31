@@ -119,14 +119,14 @@ const validLoginSpecificationFlat: unknown = {
       props: {
         label: 'Sign in',
         variant: 'primary',
-        action: { type: 'submit', formId: 'login-form' },
+        action: { name: 'submit_form', params: { formId: 'login-form' } },
       },
     },
     'forgot-password': {
       type: 'Link',
       props: {
         label: 'Forgot password?',
-        action: { type: 'navigate', to: '/forgot-password' },
+        action: { name: 'navigate', params: { to: '/forgot-password' } },
       },
     },
   },
@@ -262,6 +262,42 @@ describe('Bindings and actions (US3b)', () => {
       email: 'user@example.com',
       password: 'secret',
       rememberMe: false,
+    });
+  });
+
+  it('maps Button and Link nodes to catalog named action props on the render tree (US2)', () => {
+    const normalized = normalizeUiRenderSpecificationInput(validLoginSpecificationFlat);
+    const jsonRenderTreeSpec = normalizeValidatedUiSpecificationToJsonRenderTree(normalized);
+
+    function findFirstNode(
+      root: (typeof jsonRenderTreeSpec)['root'],
+      predicate: (n: (typeof jsonRenderTreeSpec)['root']) => boolean,
+    ): (typeof jsonRenderTreeSpec)['root'] | undefined {
+      if (predicate(root)) {
+        return root;
+      }
+
+      for (const child of root.children ?? []) {
+        const found = findFirstNode(child, predicate);
+
+        if (found !== undefined) {
+          return found;
+        }
+      }
+
+      return undefined;
+    }
+
+    const submitButton = findFirstNode(jsonRenderTreeSpec.root, (n) => n.type === 'Button' && n.id === 'submit');
+    const forgotLink = findFirstNode(jsonRenderTreeSpec.root, (n) => n.type === 'Link' && n.id === 'forgot-password');
+
+    expect(submitButton?.props?.['action']).toEqual({
+      name: 'submit_form',
+      params: { formId: 'login-form' },
+    });
+    expect(forgotLink?.props?.['action']).toEqual({
+      name: 'navigate',
+      params: { to: '/forgot-password' },
     });
   });
 });

@@ -1,0 +1,41 @@
+<section class="registry-handler-demo" data-testid="registry-validate-form-demo-root">
+  <header class="registry-handler-demo__header">
+    <h1 class="registry-handler-demo__title">validateForm + submit_form</h1>
+
+    <p class="registry-handler-demo__lede">
+      Isolated demo: <code>on.press</code> runs <code>validateForm</code> (state patch); <code>submit_form</code> uses
+      <code>afterValidateStatePath</code> so submit only emits when <code>state.formValidation.valid</code> is true.
+    </p>
+  </header>
+
+  <p class="registry-handler-demo__lede">
+    <strong>state.formValidation</strong>
+    <span data-testid="registry-validate-form-demo-validation-json">{{ validationStateJson() }}</span>
+  </p>
+
+  @if (specification(); as specificationValue) {
+    <div class="registry-handler-demo__preview" data-testid="registry-validate-form-demo-preview">
+      <ngx-smz-ui-declarative-renderer
+        [spec]="specificationValue"
+        (hostOutcome)="onHostOutcome($event)"
+        (stateBindingChange)="onStateBindingChange($event)"
+        (action)="onAction($event)"
+      />
+    </div>
+  }
+  @else {
+    <p>Loading specification…</p>
+  }
+
+  <section class="registry-handler-demo__actions" aria-label="Action log">
+    <h2 class="registry-handler-demo__actions-title">Last submit action</h2>
+
+    <div
+      class="registry-handler-demo__action-log"
+      data-testid="registry-validate-form-demo-action-log"
+      aria-label="Action log JSON"
+    >
+      <app-demo-code-block [code]="actionLogJson()" language="json" />
+    </div>
+  </section>
+</section>

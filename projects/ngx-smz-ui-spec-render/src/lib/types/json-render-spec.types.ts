@@ -12,6 +12,8 @@ import type { JsonRenderProtocolElementKind } from '../catalog/json-render-proto
 
 export type { JsonRenderProtocolElementKind } from '../catalog/json-render-protocol-element-kinds';
 
+export type { JsonRenderCatalogNamedActionWire } from '@ngx-smz/ui-spec';
+
 export type JsonRenderTreeNodeType = JsonRenderProtocolElementKind;
 
 /**
@@ -23,6 +25,10 @@ export interface JsonRenderTreeNode {
   type: JsonRenderTreeNodeType;
   props?: Record<string, unknown>;
   children?: JsonRenderTreeNode[];
+  /**
+   * Protocol interaction hooks (e.g. `on.press` with `validateForm`) preserved from the flat document.
+   */
+  on?: Readonly<Record<string, unknown>>;
 }
 
 /**
@@ -34,18 +40,6 @@ export interface JsonRenderTreeSpec {
   root: JsonRenderTreeNode;
 }
 
-export interface SmzSubmitActionDefinition {
-  type: 'submit';
-  formId: string;
-}
-
-export interface SmzNavigateActionDefinition {
-  type: 'navigate';
-  to: string;
-}
-
-export type SmzActionDefinition = SmzSubmitActionDefinition | SmzNavigateActionDefinition;
-
 /**
  * Declarative validators attached to field props in **`JsonRenderTreeNode.props`**.
  */
@@ -54,4 +48,6 @@ export interface SmzValidatorsConfig {
   email?: boolean;
   minLength?: number;
   maxLength?: number;
+  min?: number;
+  max?: number;
 }

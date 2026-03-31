@@ -10,5 +10,6 @@ describe('getRendererCatalogCategoryForKind (FR-015 guard)', () => {
   it('returns a category for protocol element kinds implemented by this release', () => {
     expect(getRendererCatalogCategoryForKind('Form')).toBe('form');
     expect(getRendererCatalogCategoryForKind('Input')).toBe('field');
+    expect(getRendererCatalogCategoryForKind('Dialog')).toBe('layout');
   });
 });

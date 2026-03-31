@@ -37,18 +37,21 @@ test.describe('UI spec + ui-spec-host actions (US2)', () => {
       .poll(async () => {
         const pollEntry = await readActionLogObject(page);
 
-        return pollEntry.type;
+        return pollEntry.actionName;
       })
-      .toBe('submit');
+      .toBe('submit_form');
 
     const submitEntry = await readActionLogObject(page);
 
     expect(submitEntry).toMatchObject({
-      type: 'submit',
-      formId: 'login-form',
-      valid: true,
-      dirty: true,
-      touched: true,
+      actionName: 'submit_form',
+      params: { formId: 'login-form' },
+      formContext: {
+        formId: 'login-form',
+        valid: true,
+        dirty: true,
+        touched: true,
+      },
     });
   });
 
@@ -64,15 +67,16 @@ test.describe('UI spec + ui-spec-host actions (US2)', () => {
       .poll(async () => {
         const pollEntry = await readActionLogObject(page);
 
-        return pollEntry.type;
+        return pollEntry.actionName;
       })
       .toBe('navigate');
 
     const navigateEntry = await readActionLogObject(page);
 
-    expect(navigateEntry).toEqual({
-      type: 'navigate',
-      to: '/forgot-password',
+    expect(navigateEntry).toMatchObject({
+      actionName: 'navigate',
+      destination: '/forgot-password',
+      params: { to: '/forgot-password' },
     });
   });
 
@@ -87,16 +91,19 @@ test.describe('UI spec + ui-spec-host actions (US2)', () => {
       .poll(async () => {
         const pollEntry = await readActionLogObject(page);
 
-        return pollEntry.type;
+        return pollEntry.actionName;
       })
-      .toBe('submit');
+      .toBe('submit_form');
 
     const invalidSubmitEntry = await readActionLogObject(page);
 
     expect(invalidSubmitEntry).toMatchObject({
-      type: 'submit',
-      formId: 'login-form',
-      valid: false,
+      actionName: 'submit_form',
+      params: { formId: 'login-form' },
+      formContext: {
+        formId: 'login-form',
+        valid: false,
+      },
     });
 
     await expect(jsonColumn.getByTestId('ui-declarative-renderer-valid').getByText('Campo obrigatório.')).toHaveCount(2);

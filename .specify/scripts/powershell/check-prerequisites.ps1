@@ -105,8 +105,11 @@ if ($RequireTasks -and -not (Test-Path $paths.TASKS -PathType Leaf)) {
     exit 1
 }
 
-# Build list of available documents
+# Build list of available documents (core spec artifacts first when present)
 $docs = @()
+
+if (Test-Path $paths.FEATURE_SPEC -PathType Leaf) { $docs += 'spec.md' }
+if (Test-Path $paths.IMPL_PLAN -PathType Leaf) { $docs += 'plan.md' }
 
 # Always check these optional docs
 if (Test-Path $paths.RESEARCH) { $docs += 'research.md' }
@@ -137,6 +140,8 @@ if ($Json) {
     Write-Output "AVAILABLE_DOCS:"
     
     # Show status of each potential document
+    Test-FileExists -Path $paths.FEATURE_SPEC -Description 'spec.md' | Out-Null
+    Test-FileExists -Path $paths.IMPL_PLAN -Description 'plan.md' | Out-Null
     Test-FileExists -Path $paths.RESEARCH -Description 'research.md' | Out-Null
     Test-FileExists -Path $paths.DATA_MODEL -Description 'data-model.md' | Out-Null
     Test-DirHasFiles -Path $paths.CONTRACTS_DIR -Description 'contracts/' | Out-Null

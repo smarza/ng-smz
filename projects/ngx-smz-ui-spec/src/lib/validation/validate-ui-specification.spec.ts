@@ -93,4 +93,57 @@ describe('validateUiSpecification', () => {
 
     expect(issues.some((i) => i.code === 'UNSUPPORTED_ELEMENT_KIND')).toBe(true);
   });
+
+  it('rejects legacy props.action wire with `type` (named action wire only)', () => {
+    const issues = validateUiSpecification({
+      version: '1.0.0',
+      root: 'b',
+      elements: {
+        b: {
+          type: 'Button',
+          props: {
+            label: 'Go',
+            action: {
+              type: 'submit',
+              formId: 'f1',
+            },
+          },
+        },
+      },
+    });
+
+    expect(issues.some((i) => i.code === 'INVALID_ACTION_WIRE_SHAPE')).toBe(true);
+  });
+
+  it('reports UNKNOWN_ACTION when a versioned catalog is supplied and the name is missing', () => {
+    const issues = validateUiSpecification(
+      {
+        version: '1.0.0',
+        root: 'b',
+        elements: {
+          b: {
+            type: 'Button',
+            props: {
+              label: 'Go',
+              action: {
+                name: 'not_in_catalog',
+                params: {},
+              },
+            },
+          },
+        },
+      },
+      {
+        catalog: {
+          catalogId: 'test',
+          catalogVersion: '1',
+          actions: {
+            navigate: {},
+          },
+        },
+      },
+    );
+
+    expect(issues.some((i) => i.code === 'UNKNOWN_ACTION')).toBe(true);
+  });
 });

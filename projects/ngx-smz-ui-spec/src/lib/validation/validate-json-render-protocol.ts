@@ -1,5 +1,11 @@
+import type { ActionCatalogDefinition } from '../catalog/action-catalog.types';
 import type { UiSpecificationValidationIssue } from '../types/ui-specification-validation-issue';
 
+import {
+  validateActionAllowedOnInteractiveElementKinds,
+  validateCatalogElementKindAllowlist,
+  validatePropsCatalogNamedActions,
+} from './validate-catalog-actions';
 import { validateJsonRenderValue } from './validate-json-render-expressions';
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -111,6 +117,43 @@ function validateOptionalWatch(
   }
 }
 
+function validateInputProtocolProps(
+  props: Record<string, unknown>,
+  elementId: string,
+  issues: UiSpecificationValidationIssue[],
+): void {
+  const variant = props['variant'];
+
+  if (
+    variant !== undefined &&
+    (typeof variant !== 'string' ||
+      (variant !== 'text' &&
+        variant !== 'email' &&
+        variant !== 'password' &&
+        variant !== 'tel' &&
+        variant !== 'url' &&
+        variant !== 'search'))
+  ) {
+    pushIssue(
+      issues,
+      'INVALID_SPEC_SHAPE',
+      'Input.props.variant must be text, email, password, tel, url, or search when present.',
+      elementId,
+    );
+  }
+
+  const legacyType = props['type'];
+
+  if (legacyType !== undefined && legacyType !== 'password' && legacyType !== 'email') {
+    pushIssue(
+      issues,
+      'INVALID_SPEC_SHAPE',
+      'Input.props.type supports only legacy values "email" or "password"; use props.variant for other modes.',
+      elementId,
+    );
+  }
+}
+
 function validateOptionalOn(
   on: unknown,
   nodeId: string,
@@ -128,38 +171,6 @@ function validateOptionalOn(
 
   for (const value of Object.values(on)) {
     validateJsonRenderValue(value, nodeId, issues, 0);
-  }
-}
-
-function validateSubmitActionAgainstForms(
-  props: Record<string, unknown>,
-  nodeId: string,
-  formIds: Set<string>,
-  issues: UiSpecificationValidationIssue[],
-): void {
-  const action = props['action'];
-
-  if (!isPlainObject(action)) {
-    return;
-  }
-
-  if (action['type'] !== 'submit') {
-    return;
-  }
-
-  const formId = action['formId'];
-
-  if (typeof formId !== 'string' || formId === '') {
-    return;
-  }
-
-  if (!formIds.has(formId)) {
-    pushIssue(
-      issues,
-      'FORM_NOT_FOUND',
-      `Submit action references formId "${formId}", but no element declares that formId in props.formId.`,
-      nodeId,
-    );
   }
 }
 
@@ -191,7 +202,15 @@ export function validateProtocolFieldsOnFlatElement(
   elementId: string,
   formIds: Set<string>,
   issues: UiSpecificationValidationIssue[],
+  catalog?: ActionCatalogDefinition,
 ): void {
+  const elementType =
+    typeof element['type'] === 'string' && element['type'] !== '' ? element['type'] : undefined;
+
+  if (catalog !== undefined && elementType !== undefined) {
+    validateCatalogElementKindAllowlist(elementType, elementId, catalog, issues);
+  }
+
   validateOptionalRepeat(element['repeat'], elementId, issues);
   validateOptionalVisible(element['visible'], elementId, issues);
 
@@ -210,8 +229,14 @@ export function validateProtocolFieldsOnFlatElement(
   const props = element['props'];
 
   if (props !== undefined && isPlainObject(props)) {
+    validateActionAllowedOnInteractiveElementKinds(elementType, props, elementId, issues);
+    validatePropsCatalogNamedActions(props, elementId, formIds, catalog, issues, elementType);
+
+    if (elementType === 'Input') {
+      validateInputProtocolProps(props, elementId, issues);
+    }
+
     validateJsonRenderValue(props, elementId, issues, 0);
-    validateSubmitActionAgainstForms(props, elementId, formIds, issues);
   }
 }
 

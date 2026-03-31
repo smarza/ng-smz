@@ -1,6 +1,26 @@
 import { describe, expect, it } from 'vitest';
 
-import { validateNavigateTarget } from './navigate-target';
+import { resolveNavigateDestinationFromParams, validateNavigateTarget } from './navigate-target';
+
+describe('resolveNavigateDestinationFromParams', () => {
+  it('prefers `to` over `url` when both are set', () => {
+    expect(
+      resolveNavigateDestinationFromParams({
+        to: '/a',
+        url: '/b',
+      }),
+    ).toBe('/a');
+  });
+
+  it('falls back to `url` when `to` is absent', () => {
+    expect(resolveNavigateDestinationFromParams({ url: '/x' })).toBe('/x');
+  });
+
+  it('returns undefined when neither key is a non-empty string', () => {
+    expect(resolveNavigateDestinationFromParams({})).toBeUndefined();
+    expect(resolveNavigateDestinationFromParams({ to: '' })).toBeUndefined();
+  });
+});
 
 describe('validateNavigateTarget', () => {
   it('accepts a simple app-relative path', () => {

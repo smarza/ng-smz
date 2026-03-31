@@ -2,14 +2,31 @@
  * Field nodes are rendered by the form subtree (`Form` + `smz-form-group`); the json node host does not
  * paint them directly in the layout switch.
  */
+const DECLARATIVE_FIELD_PROTOCOL_NODE_TYPES: ReadonlySet<string> = new Set([
+  'Input',
+  'TextArea',
+  'MaskInput',
+  'ContentMask',
+  'Checkbox',
+  'CheckboxGroup',
+  'Switch',
+  'RadioGroup',
+  'InputNumber',
+  'CurrencyInput',
+  'DatePicker',
+  'ColorPicker',
+  'Select',
+  'MultiSelect',
+  'LinkedSelect',
+  'LinkedMultiSelect',
+  'FileUpload',
+  'EditableList',
+  'TagArea',
+  'AutocompleteTagArea',
+  'TreeSelect',
+  'TextButton',
+]);
+
 export function isDeclarativeFieldNodeType(type: string): boolean {
-  if (type === 'Input') {
-    return true;
-  }
-
-  if (type === 'Checkbox') {
-    return true;
-  }
-
-  return false;
+  return DECLARATIVE_FIELD_PROTOCOL_NODE_TYPES.has(type);
 }

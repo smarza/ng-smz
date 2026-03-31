@@ -70,8 +70,10 @@
         "label": "Sign in",
         "variant": "primary",
         "action": {
-          "type": "submit",
-          "formId": "login-form"
+          "name": "submit_form",
+          "params": {
+            "formId": "login-form"
+          }
         }
       }
     },
@@ -80,8 +82,10 @@
       "props": {
         "label": "Forgot password?",
         "action": {
-          "type": "navigate",
-          "to": "/forgot-password"
+          "name": "navigate",
+          "params": {
+            "to": "/forgot-password"
+          }
         }
       }
     }

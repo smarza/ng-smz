@@ -324,6 +324,8 @@ if (!result.valid) {
 }
 ```
 
+In the **SMZ / Angular stack**, canonical flat specs are validated with **`validateUiSpecification`** from `@ngx-smz/ui-spec` (optional versioned **catalog** for action names and params). Stable issue codes and behavior are documented in [catalog-registry-handler-product.md](./catalog-registry-handler-product.md) §5.3.
+
 ### Rendering a Spec (React)
 
 With `@json-render/react`, wrap the `Renderer` in providers to supply state and visibility:

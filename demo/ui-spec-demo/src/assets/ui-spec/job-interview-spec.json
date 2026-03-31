@@ -1,0 +1,238 @@
+{
+  "version": "0.1.0",
+  "root": "interview-page",
+  "state": {
+    "form": {
+      "fullName": "",
+      "email": "",
+      "phone": "",
+      "position": "dev-backend",
+      "experienceYears": 3,
+      "workModality": "hibrido",
+      "salaryExpectation": "",
+      "motivation": "",
+      "linkedinUrl": "",
+      "preferredInterviewDate": null,
+      "privacyConsent": false
+    }
+  },
+  "elements": {
+    "interview-page": {
+      "type": "Page",
+      "props": {
+        "title": "Entrevista de emprego"
+      },
+      "children": ["interview-card"]
+    },
+    "interview-card": {
+      "type": "Card",
+      "children": ["interview-heading", "interview-intro", "interview-form"]
+    },
+    "interview-heading": {
+      "type": "Heading",
+      "props": {
+        "title": "Candidatura e entrevista",
+        "subtitle": "Preencha os dados para darmos seguimento ao processo seletivo"
+      }
+    },
+    "interview-intro": {
+      "type": "Text",
+      "props": {
+        "text": "Os campos marcados como obrigatórios devem ser preenchidos. Os restantes ajudam-nos a conhecer melhor o seu perfil."
+      }
+    },
+    "interview-form": {
+      "type": "Form",
+      "props": {
+        "formId": "job-interview-form"
+      },
+      "children": [
+        "field-full-name",
+        "field-email",
+        "field-phone",
+        "field-position",
+        "field-experience-years",
+        "field-work-modality",
+        "field-interview-date",
+        "field-salary",
+        "field-motivation",
+        "field-linkedin",
+        "field-privacy",
+        "field-submit"
+      ]
+    },
+    "field-full-name": {
+      "type": "Input",
+      "props": {
+        "name": "fullName",
+        "label": "Nome completo",
+        "variant": "text",
+        "placeholder": "O seu nome e apelido",
+        "value": {
+          "$bindState": "/form/fullName"
+        },
+        "validators": {
+          "required": true,
+          "minLength": 3,
+          "maxLength": 120
+        }
+      }
+    },
+    "field-email": {
+      "type": "Input",
+      "props": {
+        "type": "email",
+        "name": "email",
+        "label": "E-mail",
+        "placeholder": "nome@empresa.com",
+        "value": {
+          "$bindState": "/form/email"
+        },
+        "validators": {
+          "required": true,
+          "email": true
+        }
+      }
+    },
+    "field-phone": {
+      "type": "Input",
+      "props": {
+        "variant": "tel",
+        "name": "phone",
+        "label": "Telefone (opcional)",
+        "placeholder": "+351 ...",
+        "value": {
+          "$bindState": "/form/phone"
+        }
+      }
+    },
+    "field-position": {
+      "type": "Select",
+      "props": {
+        "name": "position",
+        "label": "Vaga a que se candidata",
+        "options": [
+          { "id": "dev-backend", "name": "Desenvolvedor backend" },
+          { "id": "dev-frontend", "name": "Desenvolvedor frontend" },
+          { "id": "fullstack", "name": "Desenvolvedor full stack" },
+          { "id": "devops", "name": "DevOps / plataforma" },
+          { "id": "qa", "name": "QA / testes" },
+          { "id": "data", "name": "Dados / analytics" }
+        ],
+        "value": {
+          "$bindState": "/form/position"
+        },
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "field-experience-years": {
+      "type": "InputNumber",
+      "props": {
+        "name": "experienceYears",
+        "label": "Anos de experiência profissional",
+        "numberKind": "integer",
+        "value": {
+          "$bindState": "/form/experienceYears"
+        },
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "field-work-modality": {
+      "type": "RadioGroup",
+      "props": {
+        "name": "workModality",
+        "label": "Modalidade de trabalho preferida",
+        "options": [
+          { "id": "presencial", "name": "Presencial" },
+          { "id": "remoto", "name": "Remoto" },
+          { "id": "hibrido", "name": "Híbrido" }
+        ],
+        "value": {
+          "$bindState": "/form/workModality"
+        },
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "field-interview-date": {
+      "type": "DatePicker",
+      "props": {
+        "name": "preferredInterviewDate",
+        "label": "Data preferencial para a entrevista (opcional)",
+        "value": {
+          "$bindState": "/form/preferredInterviewDate"
+        }
+      }
+    },
+    "field-salary": {
+      "type": "CurrencyInput",
+      "props": {
+        "name": "salaryExpectation",
+        "label": "Pretensão salarial anual (bruta, opcional)",
+        "value": {
+          "$bindState": "/form/salaryExpectation"
+        }
+      }
+    },
+    "field-motivation": {
+      "type": "TextArea",
+      "props": {
+        "name": "motivation",
+        "label": "Por que se candidata a esta posição?",
+        "rows": 5,
+        "placeholder": "Descreva em poucas frases a sua motivação e o que valoriza na equipa.",
+        "value": {
+          "$bindState": "/form/motivation"
+        },
+        "validators": {
+          "required": true,
+          "minLength": 20,
+          "maxLength": 4000
+        }
+      }
+    },
+    "field-linkedin": {
+      "type": "Input",
+      "props": {
+        "variant": "url",
+        "name": "linkedinUrl",
+        "label": "Perfil LinkedIn (opcional)",
+        "placeholder": "https://www.linkedin.com/in/...",
+        "value": {
+          "$bindState": "/form/linkedinUrl"
+        }
+      }
+    },
+    "field-privacy": {
+      "type": "Checkbox",
+      "props": {
+        "name": "privacyConsent",
+        "label": "Autorizo o tratamento dos meus dados pessoais para efeitos de recrutamento, nos termos da política de privacidade da empresa.",
+        "checked": {
+          "$bindState": "/form/privacyConsent"
+        },
+        "validators": {
+          "required": true
+        }
+      }
+    },
+    "field-submit": {
+      "type": "Button",
+      "props": {
+        "label": "Enviar candidatura",
+        "variant": "primary",
+        "action": {
+          "name": "submit_form",
+          "params": {
+            "formId": "job-interview-form"
+          }
+        }
+      }
+    }
+  }
+}

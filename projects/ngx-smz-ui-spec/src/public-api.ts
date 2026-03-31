@@ -9,7 +9,7 @@
 export type { JsonRenderSpecificationDocument } from './lib/types/json-render-document.types';
 
 /** One entry in the `elements` map; `children` are child element ids. */
-export type { JsonRenderElementNode } from './lib/types/json-render-element.types';
+export type { JsonRenderCatalogNamedActionWire, JsonRenderElementNode } from './lib/types/json-render-element.types';
 
 /**
  * Canonical protocol element kind names (e.g. `Page`, `Form`, `Input`).
@@ -20,11 +20,17 @@ export type { JsonRenderProtocolElementKind } from './lib/catalog/json-render-pr
 /** Readonly array of all protocol element kind string literals. */
 export { JSON_RENDER_PROTOCOL_ELEMENT_KINDS, isJsonRenderProtocolElementKind } from './lib/catalog/json-render-protocol-element-kinds';
 
+/** Versioned catalog snapshot and per-action parameter contracts (validation input). */
+export type { ActionCatalogDefinition, CatalogActionParameterContract } from './lib/catalog/action-catalog.types';
+
 /** Repeat/list configuration when present on an element. */
 export type { JsonRenderRepeatConfig } from './lib/types/json-render-repeat.types';
 
 /** Structured validation issue (code, message, optional `nodeId`) for host-visible reporting. */
 export type { UiSpecificationValidationIssue } from './lib/types/ui-specification-validation-issue';
+
+/** Stable issue code constants for catalog and named-action validation. */
+export { UiSpecificationValidationIssueCode } from './lib/types/ui-specification-validation-issue';
 
 export {
   /** Factory for an element builder (protocol element id + type). */
@@ -42,8 +48,21 @@ export {
   UiSpecificationDocumentBuilder,
 } from './lib/builders/ui-specification-document-builder';
 
-/** Validates a canonical json-render UI specification (string `root` + `elements`) per **FR-013**. */
-export { validateUiSpecification } from './lib/validation/validate-ui-specification';
+/**
+ * Validates a canonical json-render UI specification (string `root` + `elements`).
+ * Pass **`options.catalog`** for **UNKNOWN_ACTION** / **ACTION_PARAMS** / **UNKNOWN_CATALOG_KIND** checks.
+ */
+export {
+  validateUiSpecification,
+  type ValidateUiSpecificationOptions,
+} from './lib/validation/validate-ui-specification';
+
+export {
+  isCatalogSubmitFormActionName,
+  validateCatalogActionReferences,
+  validateCatalogNamedActionWireShape,
+  validatePropsCatalogNamedActions,
+} from './lib/validation/validate-catalog-actions';
 
 /**
  * Published package version (npm).

@@ -9,6 +9,7 @@ import { UiDeclarativeRendererComponent } from '@ngx-smz/ui-spec-host';
 import { TabsModule } from 'primeng/tabs';
 import { catchError, finalize, of } from 'rxjs';
 
+import { DeclarativeActionHandlersService } from '../../../declarative-actions/declarative-action-handlers.service';
 import { buildLoginReferenceSpecificationThroughDocumentBuilder } from './build-login-reference-specification';
 import { UI_SPEC_DEMO_API_BASE_URL } from './ui-spec-demo-api.config';
 
@@ -23,6 +24,8 @@ export class UiSpecUiRenderDemoComponent {
   private readonly httpClient = inject(HttpClient);
 
   private readonly destroyRef = inject(DestroyRef);
+
+  private readonly declarativeActionHandlers = inject(DeclarativeActionHandlersService);
 
   protected readonly activeTab = model<string>('json');
 
@@ -95,6 +98,7 @@ export class UiSpecUiRenderDemoComponent {
 
   protected onAction(event: SmzRendererActionEvent): void {
     this.lastActionEvent.set(event);
+    this.declarativeActionHandlers.handle(event);
   }
 
   protected onStateBindingChange(event: unknown): void {
