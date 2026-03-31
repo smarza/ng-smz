@@ -121,11 +121,11 @@ description: "Task list for feature 237 — declarative renderer action delegati
 
 ### Tests for User Story 4
 
-- [ ] T027 [P] [US4] Vitest missing-handler path in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/missing-handler.spec.ts`.
+- [x] T027 [P] [US4] Vitest missing-handler path in `projects/ngx-smz-ui-spec-host/src/lib/declarative-default-actions/missing-handler.spec.ts`.
 
 ### Implementation for User Story 4
 
-- [ ] T028 [US4] Implement defined failure emission (e.g. `hostOutcome` issue code or agreed output) when lookup returns no handler in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` per `specs/237-renderer-action-delegation/contracts/default-handler-registry.md`.
+- [x] T028 [US4] Implement defined failure emission (e.g. `hostOutcome` issue code or agreed output) when lookup returns no handler in `projects/ngx-smz-ui-spec-host/src/lib/renderer/ui-declarative-renderer.component.ts` per `specs/237-renderer-action-delegation/contracts/default-handler-registry.md`.
 
 **Checkpoint**: Missing handler never silent-completes.
 

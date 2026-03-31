@@ -222,6 +222,12 @@ export class UiDeclarativeRendererComponent {
 
     const handler = this.defaultCatalogActionRegistry[name];
 
+    if (typeof handler !== 'function') {
+      this.emitHostOutcomeForMissingDefaultHandler(node, name);
+
+      return;
+    }
+
     handler(this.buildDeclarativeCatalogHandlerContext(node, resolved.params, name, forms));
   }
 
@@ -292,6 +298,22 @@ export class UiDeclarativeRendererComponent {
         return;
       }
     }
+  }
+
+  private emitHostOutcomeForMissingDefaultHandler(
+    node: JsonRenderTreeNode,
+    actionName: JsonRenderCatalogActionName,
+  ): void {
+    this.hostOutcome.emit({
+      status: 'render_unsupported',
+      issues: [
+        {
+          code: UiRenderHostPreExecutionIssueCode.MISSING_DEFAULT_HANDLER,
+          message: `No default handler registered for catalog action "${actionName}".`,
+          nodeId: node.id,
+        },
+      ],
+    });
   }
 
   private emitHostOutcomeForPreExecutionSubscriberFailure(

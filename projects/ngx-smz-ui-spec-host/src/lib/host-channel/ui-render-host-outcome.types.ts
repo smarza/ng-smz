@@ -10,6 +10,8 @@ export type UiRenderHostValidationIssue = UiSpecificationValidationIssue;
  */
 export const UiRenderHostPreExecutionIssueCode = {
   SUBSCRIBER_ERROR: 'PRE_EXECUTION_SUBSCRIBER_ERROR',
+  /** No default handler registered for a catalog action at runtime (**FR-006**, default-handler-registry contract). */
+  MISSING_DEFAULT_HANDLER: 'missing_default_handler',
 } as const;
 
 /**
