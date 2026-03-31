@@ -107,6 +107,13 @@
   font-weight: 600;
 }
 
+.ui-spec-ui-render-demo__column-title--secondary {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(71 85 105);
+}
+
 .ui-spec-ui-render-demo__outcome {
   overflow: auto;
   border-radius: 0.375rem;
@@ -125,4 +132,33 @@
 
 .ui-spec-ui-render-demo__action-log {
   min-width: 0;
+}
+
+.ui-spec-ui-render-demo__pre-exec-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-radius: 0.375rem;
+  background-color: rgb(241 245 249);
+  padding: 0.65rem 0.75rem;
+}
+
+.ui-spec-ui-render-demo__veto-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.ui-spec-ui-render-demo__veto-checkbox {
+  margin-top: 0.15rem;
+}
+
+.ui-spec-ui-render-demo__veto-help {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgb(71 85 105);
 }

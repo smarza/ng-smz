@@ -23,6 +23,18 @@ async function readActionLogObject(page: Page): Promise<Record<string, unknown>>
   return JSON.parse(raw) as Record<string, unknown>;
 }
 
+async function readLastBeforeCatalogPreExecution(page: Page): Promise<Record<string, unknown>> {
+  const pre = page.getByTestId('ui-spec-ui-render-last-before-catalog-json');
+
+  const raw = await pre.innerText();
+
+  if (raw.trim() === '') {
+    return {};
+  }
+
+  return JSON.parse(raw) as Record<string, unknown>;
+}
+
 test.describe('UI spec + ui-spec-host actions (US2)', () => {
   test('emits exactly one submit action with valid true when fields satisfy validators', async ({ page }) => {
     await gotoUiSpecUiRenderDemo(page);
@@ -107,5 +119,31 @@ test.describe('UI spec + ui-spec-host actions (US2)', () => {
     });
 
     await expect(jsonColumn.getByTestId('ui-declarative-renderer-valid').getByText('Campo obrigatório.')).toHaveCount(2);
+  });
+
+  test('cancelDefault (veto): link navigate does not emit action when veto checkbox is checked (FR-003)', async ({
+    page,
+  }) => {
+    await gotoUiSpecUiRenderDemo(page);
+
+    const jsonColumn = page.getByTestId('ui-spec-ui-render-column-json');
+
+    await page.getByTestId('ui-spec-ui-render-veto-checkbox').check();
+
+    await expect(jsonColumn.getByTestId('smz-json-link-forgot-password')).toBeVisible();
+    await jsonColumn.getByTestId('smz-json-link-forgot-password').click();
+
+    await expect(page.getByTestId('ui-spec-ui-render-last-before-catalog-json')).toBeVisible({ timeout: 15_000 });
+
+    const preExecution = await readLastBeforeCatalogPreExecution(page);
+
+    expect(preExecution).toMatchObject({
+      actionName: 'navigate',
+      defaultHandlerVetoed: true,
+    });
+
+    const actionLog = await readActionLogObject(page);
+
+    expect(actionLog['actionName']).toBeUndefined();
   });
 });

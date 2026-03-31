@@ -3,7 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, model, signal } from '@angular/core';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import type { SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
+import type { SmzBeforeCatalogActionEvent, SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
 import type { UiRenderHostOutcome } from '@ngx-smz/ui-spec-host';
 import { UiDeclarativeRendererComponent } from '@ngx-smz/ui-spec-host';
 import { TabsModule } from 'primeng/tabs';
@@ -49,6 +49,13 @@ export class UiSpecUiRenderDemoComponent {
 
   protected readonly lastActionEvent = signal<SmzRendererActionEvent | null>(null);
 
+  protected readonly lastBeforeCatalogJson = signal<string>('');
+
+  /**
+   * When true, {@link SmzBeforeCatalogActionEvent.cancelDefault} runs in the synchronous pre-execution handler (FR-003 demo).
+   */
+  protected readonly vetoDefaultCatalogHandler = signal(false);
+
   protected readonly actionLogJson = computed(() => {
     const event = this.lastActionEvent();
 
@@ -67,6 +74,7 @@ export class UiSpecUiRenderDemoComponent {
 
       if (this.previousActiveTab !== undefined && this.previousActiveTab !== currentActiveTab) {
         this.lastActionEvent.set(null);
+        this.lastBeforeCatalogJson.set('');
       }
 
       this.previousActiveTab = currentActiveTab;
@@ -99,6 +107,40 @@ export class UiSpecUiRenderDemoComponent {
   protected onAction(event: SmzRendererActionEvent): void {
     this.lastActionEvent.set(event);
     this.declarativeActionHandlers.handle(event);
+  }
+
+  protected onBeforeCatalogAction(event: SmzBeforeCatalogActionEvent): void {
+    const vetoDefault = this.vetoDefaultCatalogHandler();
+
+    if (vetoDefault) {
+      event.cancelDefault();
+    }
+
+    this.lastBeforeCatalogJson.set(
+      JSON.stringify(
+        {
+          actionName: event.actionName,
+          params: event.params,
+          metadata: event.metadata,
+          defaultHandlerVetoed: vetoDefault,
+        },
+        null,
+        2,
+      ),
+    );
+
+    // eslint-disable-next-line no-console -- demo host observability (pre-execution)
+    console.log('beforeCatalogAction', event.actionName, event.params, { defaultHandlerVetoed: vetoDefault });
+  }
+
+  protected onVetoDefaultCatalogHandlerChange(event: Event): void {
+    const input = event.target;
+
+    if (!(input instanceof HTMLInputElement)) {
+      return;
+    }
+
+    this.vetoDefaultCatalogHandler.set(input.checked);
   }
 
   protected onStateBindingChange(event: unknown): void {

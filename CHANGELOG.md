@@ -7,6 +7,10 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
 [Unreleased]
 
+### Adicionado
+- **`@ngx-smz/ui-spec-render`**: tipos e evento de pré-execução de ações de catálogo (**`SmzBeforeCatalogActionEvent`**, **`SmzBeforeCatalogActionMetadata`**) em **`json-render-events.types.ts`**, reexportados em **`public-api.ts`**, para observabilidade e **`cancelDefault()`** síncrono antes do handler por defeito.
+- **`@ngx-smz/ui-spec-host`**: saída **`beforeCatalogAction`** em **`UiDeclarativeRendererComponent`**, fluxo de cancelamento pré-execução (**FR-003**), delegação de ações por defeito para registo em **`declarative-default-actions/`**, falha estruturada quando falta handler (**FR-006**), e paridade **Link**/**Button** para **`navigate`** (**A-002**). Reexporta tipos de pré-execução e **`DeclarativeCatalogActionHandlerContext`** (e relacionados) em **`public-api.ts`**.
+
 ### Alterado
 - **`@ngx-smz/ui-spec` / `@ngx-smz/ui-spec-render`**: **`SmzOtherCatalogRendererActionName`** (evento **`SmzOtherNamedCatalogRendererActionEvent`**) passa a ser o subconjunto canónico **`JsonRenderHostOtherCatalogActionName`** (`apiCall`, `dispatch`, `export_data`, `setState`), alinhado ao que o host emite após fluxos dedicados (**`submit_form`** / **`submitForm`**, **`validateForm`**, **`navigate`**). Novos identificadores: **`JSON_RENDER_HOST_OTHER_CATALOG_ACTION_NAMES`**, **`isJsonRenderHostOtherCatalogActionName`**. O host deixa de usar asserções de tipo para esse ramo e trata **`navigate`** em **`Button`** com o mesmo destino resolvido que em **`Link`**.
 - **`@ngx-smz/ui-spec`**: testes de validação negativa passam documentos inválidos como **`unknown`** para **`validateUiSpecification`** (fronteira explícita, sem dupla asserção).
