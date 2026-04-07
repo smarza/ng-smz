@@ -27,7 +27,9 @@
       >
       @for (inputType of input.allTypes; track inputType) {
         <ng-template let-node [pTemplate]="inputType">
-          <div [innerHTML]="node.label | safeHtml" [pTooltip]="node.tooltip"></div>
+          @if (node != null) {
+            <div [innerHTML]="node.label | safeHtml" [pTooltip]="node.tooltip"></div>
+          }
         </ng-template>
       }
     </p-treeSelect>

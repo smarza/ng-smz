@@ -145,4 +145,52 @@ describe('normalizeJsonRenderTreeInput', () => {
 
     expect(issues).toEqual([]);
   });
+
+  it('preserves Card props.width on the render tree (not only title/description → Heading)', () => {
+    const spec = {
+      version: '1',
+      root: 'c',
+      elements: {
+        c: {
+          type: 'Card',
+          props: { width: 'lg' },
+          children: ['f'],
+        },
+        f: {
+          type: 'Form',
+          props: { formId: 'x' },
+          children: [],
+        },
+      },
+    };
+
+    const normalized = normalizeJsonRenderTreeInput(spec);
+
+    expect(normalized.root.type).toBe('Card');
+    expect(normalized.root.props?.['width']).toBe('lg');
+  });
+
+  it('preserves Card props.horizontalAlign on the render tree', () => {
+    const spec = {
+      version: '1',
+      root: 'c',
+      elements: {
+        c: {
+          type: 'Card',
+          props: { horizontalAlign: 'center' },
+          children: ['f'],
+        },
+        f: {
+          type: 'Form',
+          props: { formId: 'x' },
+          children: [],
+        },
+      },
+    };
+
+    const normalized = normalizeJsonRenderTreeInput(spec);
+
+    expect(normalized.root.type).toBe('Card');
+    expect(normalized.root.props?.['horizontalAlign']).toBe('center');
+  });
 });

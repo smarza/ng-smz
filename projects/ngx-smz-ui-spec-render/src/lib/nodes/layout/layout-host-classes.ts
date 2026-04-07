@@ -16,7 +16,31 @@ export const smzJsonCardHostClass =
 export const smzJsonCardWideHostClass =
   'smz-json-card smz-json-card--lg w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm';
 
+/**
+ * Horizontal placement of a width-capped Card within its parent (block flow).
+ * Omission or `start` keeps default alignment; `center` applies Tailwind `mx-auto`.
+ */
+export function smzJsonCardHorizontalAlignClass(horizontalAlign: unknown): string {
+  if (horizontalAlign === 'center') {
+    return 'mx-auto';
+  }
+
+  return '';
+}
+
 export const smzJsonHeadingHostClass = 'smz-json-heading mb-6';
+
+/**
+ * Text alignment for Heading block title and subtitle.
+ * Omission or `start` keeps default; `center` applies Tailwind `text-center`.
+ */
+export function smzJsonHeadingTextAlignClass(textAlign: unknown): string {
+  if (textAlign === 'center') {
+    return 'text-center';
+  }
+
+  return '';
+}
 
 export const smzJsonTextBodyClass = 'smz-json-text text-sm text-slate-700';
 

@@ -2272,15 +2272,28 @@ function extractUniqueTypesFromNodes(nodes: SmzTreeNode<unknown>[]): string[] {
   const types: string[] = [];
 
   function traverseAndCollectTypes(currentNode: SmzTreeNode<unknown>) {
-    if (!types.includes(currentNode.type)) {
-      types.push(currentNode.type);
+    const templateKey =
+      currentNode.type != null && String(currentNode.type).length > 0
+        ? currentNode.type
+        : 'default';
+
+    if (!types.includes(templateKey)) {
+      types.push(templateKey);
     }
 
-    currentNode.children?.forEach(childNode => traverseAndCollectTypes(childNode));
+    currentNode.children?.forEach(childNode => {
+      if (childNode != null) {
+        traverseAndCollectTypes(childNode);
+      }
+    });
   }
 
   // Inicia a travessia para cada nodo raiz no array
-  nodes.forEach(node => traverseAndCollectTypes(node));
+  nodes.forEach(node => {
+    if (node != null) {
+      traverseAndCollectTypes(node);
+    }
+  });
 
   return types;
 }

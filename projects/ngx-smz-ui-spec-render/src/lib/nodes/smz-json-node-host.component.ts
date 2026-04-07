@@ -9,9 +9,11 @@ import type { JsonRenderTreeNode } from '../types/json-render-spec.types';
 import { isDeclarativeFieldNodeType as isDeclarativeFieldProtocolNodeType } from './fields/field-node-types';
 import {
   smzJsonCardHostClass,
+  smzJsonCardHorizontalAlignClass,
   smzJsonCardWideHostClass,
   smzJsonCenteredContainerHostClass,
   smzJsonHeadingHostClass,
+  smzJsonHeadingTextAlignClass,
   smzJsonPageHostClass,
   smzJsonRowAlignClass,
   smzJsonRowGapClass,
@@ -88,16 +90,22 @@ export class SmzJsonNodeHostComponent {
 
   protected readonly stackClass = smzJsonStackHostClass;
 
-  protected readonly headingClass = smzJsonHeadingHostClass;
+  protected readonly headingClassList = computed((): string => {
+    const props = this.node().props;
+    const textAlign = smzJsonHeadingTextAlignClass(props?.['textAlign']);
+    const segments = textAlign === '' ? [smzJsonHeadingHostClass] : [smzJsonHeadingHostClass, textAlign];
+
+    return segments.join(' ');
+  });
 
   protected readonly cardClassList = computed((): string => {
-    const width = this.node().props?.['width'];
+    const props = this.node().props;
+    const width = props?.['width'];
+    const base = width === 'lg' ? smzJsonCardWideHostClass : smzJsonCardHostClass;
+    const horizontalAlign = smzJsonCardHorizontalAlignClass(props?.['horizontalAlign']);
+    const segments = horizontalAlign === '' ? [base] : [base, horizontalAlign];
 
-    if (width === 'lg') {
-      return smzJsonCardWideHostClass;
-    }
-
-    return smzJsonCardHostClass;
+    return segments.join(' ');
   });
 
   protected readonly rowClassList = computed((): string => {

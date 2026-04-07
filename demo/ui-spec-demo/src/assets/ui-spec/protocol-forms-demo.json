@@ -9,12 +9,25 @@
   "elements": {
     "page-protocol-forms": {
       "type": "Page",
-      "props": { "title": "Protocol §2 form controls" },
+      "props": { "title": "Protocol form controls" },
       "children": ["stack-protocol-forms"]
     },
     "stack-protocol-forms": {
       "type": "Stack",
-      "children": ["form-protocol-smoke"]
+      "children": ["card-protocol-forms"]
+    },
+    "card-protocol-forms": {
+      "type": "Card",
+      "props": { "width": "lg", "horizontalAlign": "center" },
+      "children": ["heading-protocol-forms", "form-protocol-smoke"]
+    },
+    "heading-protocol-forms": {
+      "type": "Heading",
+      "props": {
+        "title": "Protocol form controls",
+        "subtitle": "Smoke surface for json-render field kinds aligned with SmzControlType.",
+        "textAlign": "center"
+      }
     },
     "form-protocol-smoke": {
       "type": "Form",

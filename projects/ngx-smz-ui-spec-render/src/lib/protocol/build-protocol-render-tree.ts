@@ -144,6 +144,15 @@ function mapPage(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   };
 }
 
+function cardPropsAfterHeadingMaterialization(props: Record<string, unknown>): Record<string, unknown> {
+  const passthrough = { ...props };
+
+  delete passthrough['title'];
+  delete passthrough['description'];
+
+  return passthrough;
+}
+
 function mapCard(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
   const props = node.props ?? {};
   const title = typeof props['title'] === 'string' ? props['title'] : '';
@@ -165,9 +174,13 @@ function mapCard(node: ProtocolNestedNode, state: unknown): JsonRenderTreeNode {
     innerNodes.push(mapNestedProtocolNodeToRenderTreeNode(child, state));
   }
 
+  const cardProps = cardPropsAfterHeadingMaterialization(props);
+  const hasCardProps = Object.keys(cardProps).length > 0;
+
   return {
     id: node.id,
     type: 'Card',
+    ...(hasCardProps ? { props: cardProps } : {}),
     children: innerNodes,
   };
 }

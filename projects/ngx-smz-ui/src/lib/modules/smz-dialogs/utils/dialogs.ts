@@ -49,11 +49,11 @@ export function showPersistentDialog(
   });
 }
 
-export function showDialog<T>(
-  entity: Record<string, unknown>,
+export function showDialog<TEntity, TResponse>(
+  entity: TEntity,
   entityName: string,
   title: string,
-  confirmCallback: (data: T) => void,
+  confirmCallback: (data: TResponse) => void,
   options: InputConversionOptions = null,
   logResult: boolean = false
 ): void {
@@ -85,14 +85,14 @@ export function showDialog<T>(
       saveDependsOnValidation: true, // Habilita salvar somente se o form estiver validado
     },
     callbacks: {
-      onConfirm: (data: T): void => {
+      onConfirm: (data: TResponse): void => {
         if (logResult) {
           console.log(data);
         }
         confirmCallback(data);
       }
     }
-  } as SmzDialog<T>);
+  } as SmzDialog<TResponse>);
 }
 
 

@@ -62,7 +62,7 @@
 }
 
 @case ('Heading') {
-  <header [class]="headingClass" [attr.data-testid]="'smz-json-heading-' + node().id">
+  <header [class]="headingClassList()" [attr.data-testid]="'smz-json-heading-' + node().id">
     <h2 class="text-xl font-semibold text-slate-900">{{ headingTitle() }}</h2>
 
     @if (headingSubtitle(); as sub) {

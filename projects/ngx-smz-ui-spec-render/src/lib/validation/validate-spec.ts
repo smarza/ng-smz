@@ -92,6 +92,19 @@ function validateRequiredProps(
       });
     }
 
+    const textAlign = props['textAlign'];
+
+    if (textAlign !== undefined && textAlign !== 'start' && textAlign !== 'center') {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Heading expects props.textAlign to be "start" or "center" when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
     break;
   }
 
@@ -103,6 +116,23 @@ function validateRequiredProps(
         code: 'MISSING_REQUIRED_PROP',
         message: messageForNode(
           'Node of type Card expects props.width to be "md" or "lg" when provided.',
+          nodeId,
+        ),
+        nodeId,
+      });
+    }
+
+    const horizontalAlign = props['horizontalAlign'];
+
+    if (
+      horizontalAlign !== undefined &&
+      horizontalAlign !== 'start' &&
+      horizontalAlign !== 'center'
+    ) {
+      issues.push({
+        code: 'MISSING_REQUIRED_PROP',
+        message: messageForNode(
+          'Node of type Card expects props.horizontalAlign to be "start" or "center" when provided.',
           nodeId,
         ),
         nodeId,
