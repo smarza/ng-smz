@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @typescript-eslint/no-this-alias, no-case-declarations */
 import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, ChangeDetectorRef, ViewChild, AfterViewInit, OnDestroy } from '@angular/core';
-import { SmzSVGWrapper, SvgZoomEvent } from './models/smz-svg-wrapper';
+import { SmzSVGWrapper } from './models/smz-svg-wrapper';
 import { SmzSvgState, SmzSvgPin, SmzSvgRoot, SmzSvgTooltipData, SmzSvgFeature, SmzSvgBaseFeature } from './models/smz-svg';
-
-import { Point, SVG } from '@svgdotjs/svg.js';
+import { SVG } from '@svgdotjs/svg.js';
 import '@svgdotjs/svg.panzoom.js';
-import { OverlayPanel } from '../prime/overlaypanel/overlaypanel';
+import { Popover } from 'primeng/popover';
 import { filter } from 'rxjs';
 import { isEmpty } from '../../builders/common/utils';
 import { Container, Element } from '@svgdotjs/svg.js';
@@ -21,7 +20,7 @@ import { SmzSvgWorldCoordinates } from './models/world-coordinates';
 })
 
 export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
-  @ViewChild(OverlayPanel) public overlayPanel: OverlayPanel;
+  @ViewChild(Popover) public overlayPanel: Popover;
   @Input() public state: SmzSvgState;
   public pins: SmzSvgPin[] = [];
   public draw: SmzSVGWrapper;

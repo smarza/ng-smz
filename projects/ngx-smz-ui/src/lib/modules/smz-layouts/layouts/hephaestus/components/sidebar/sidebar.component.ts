@@ -21,7 +21,7 @@ export class HephaestusSidebarComponent implements AfterContentInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   public layout$ = inject(Store).select(UiHephaestusSelectors.layout);
   public appName$ = inject(Store).select(LayoutUiSelectors.appName);
-  public currentRoute$: Observable<any> = inject(Store).select(RouterState.state);
+  public currentRoute$: Observable<any> = inject(Store).select(RouterState.state());
   public appLayoutLogo$ = inject(Store).select(LayoutUiSelectors.appDarkLogo);
   public headerExtrasTemplate: TemplateRef<any>;
   @Input() public menu: SmzMenuItem[];

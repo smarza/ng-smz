@@ -13,12 +13,12 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
 
       <div id="smz-ui-topbar"></div>
 
-      <smz-responsive class="col grid grid-nogutter w-full items-center justify-start">
+      <smz-responsive class="col grid grid-nogutter w-full items-center justify-start gap-5">
 
         <!-- LANDSCAPE -->
         <ng-template pTemplate="landscape">
 
-          <span class="col extras-container justify-end extras-container mr-3">
+          <span class="col extras-container justify-end extras-container">
             @if (headerExtrasTemplate != null) {
               <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
             }
@@ -34,11 +34,11 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
 
 
           @if (showLocalizationSwitch) {
-            <smz-localization-switch class="mr-3"></smz-localization-switch>
+            <smz-localization-switch></smz-localization-switch>
           }
 
           @if (showTenantSwitch) {
-            <smz-tenant-switch class="mr-3"></smz-tenant-switch>
+            <smz-tenant-switch></smz-tenant-switch>
           }
 
           @if (profile != null) {
@@ -50,7 +50,7 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
         <!-- PORTRAIT -->
         <ng-template pTemplate="portrait">
 
-          <span class="col extras-container justify-end extras-container mr-3">
+          <span class="col extras-container justify-end extras-container">
             @if (headerExtrasTemplate != null) {
               <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
             }
@@ -66,7 +66,7 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
 
 
           @if (showTenantSwitch) {
-            <smz-tenant-switch class="mr-3"></smz-tenant-switch>
+            <smz-tenant-switch></smz-tenant-switch>
           }
 
           @if (profile != null) {

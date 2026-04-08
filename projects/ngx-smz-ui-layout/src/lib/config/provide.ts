@@ -7,15 +7,15 @@ export function provideSmzUILayout(initializers: (() => SmzUILayoutConfigType[])
   const features = initializers();
 
   const providers = features?.map((feature) => ({
-      provide: SMZ_UI_LAYOUT_CONFIG,
-      useValue: feature,
-      multi: false
+    provide: SMZ_UI_LAYOUT_CONFIG,
+    useValue: feature,
+    multi: false
   }));
 
   const initializer = provideAppInitializer(() => {
-      const SmzUILayoutConfig = inject(SmzUILayout);
-      features?.forEach((feature) => SmzUILayoutConfig.setConfig(feature));
-      return;
+    const SmzUILayoutConfig = inject(SmzUILayout);
+    features?.forEach((feature) => SmzUILayoutConfig.setConfig(feature));
+    return;
   });
 
   return makeEnvironmentProviders([...providers, initializer]);

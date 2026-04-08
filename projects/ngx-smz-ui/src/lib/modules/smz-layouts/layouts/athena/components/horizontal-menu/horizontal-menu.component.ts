@@ -23,7 +23,7 @@ export class AthenaHorizontalMenuComponent implements AfterContentInit, OnChange
   public appLogo$ = inject(Store).select(LayoutUiSelectors.appContentLogo);
   public layout$ = inject(Store).select(UiAthenaSelectors.layout);
   public appName$ = inject(Store).select(LayoutUiSelectors.appName);
-  public currentRoute$: Observable<any> = inject(Store).select(RouterState.state);
+  public currentRoute$: Observable<any> = inject(Store).select(RouterState.state());
   @Input() public menu: MenuItem[];
   public isAnyMenuExpanded = false;
   public menuType = MenuType;

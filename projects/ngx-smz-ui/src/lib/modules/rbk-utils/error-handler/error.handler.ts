@@ -3,7 +3,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { GlobalInjector } from '../../../common/services/global-injector';
 import { nameof } from '../../../common/models/simple-named-entity';
 
-
 export type RbkApiErrorMessageTypes = string | string[] | RbkApiErrorMessage;
 
 interface RbkApiErrorMessage { errors: string[] }

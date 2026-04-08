@@ -43,6 +43,25 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.4] - 2026-04-08
+
+### Adicionado
+- Ajustes no layout para melhorar a experiência de usuário.
+- As páginas de erro e not found do @smz-ui/core agora estão disponíveis no @smz-ui/layout e usam o layout moderno.
+- Inclusão automática do módulo de Toast @smz-ui/core Outlet.
+- Ajustes no url-checker para melhorar a performance.
+
+### Breaking Changes
+- Agora é necessário a inclusão das rotas de erro e not found no app.routes.ts.
+
+```ts
+import { ErrorsRoutes } from '@ngx-smz/layout';
+
+export const routes: Routes = [
+  ...ErrorsRoutes, // Error Page, Access Page, Not Found Page
+];
+```
+
 [21.1.3] - 2026-04-07
 
 ### Alterado

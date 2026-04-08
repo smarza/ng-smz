@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { AfterContentInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, inject, Input, OnChanges, OnInit, QueryList, SimpleChanges, TemplateRef, ViewEncapsulation } from '@angular/core';
+import { AfterContentInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, inject, Input, OnChanges, QueryList, SimpleChanges, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { MenuItem, PrimeTemplate } from 'primeng/api';
 import { LayoutUiSelectors } from '../../../../../../state/ui/layout/layout.selectors';
@@ -17,22 +17,20 @@ import { Observable } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
-export class NewAthenaHorizontalMenuComponent implements OnInit, AfterContentInit, OnChanges {
+export class NewAthenaHorizontalMenuComponent implements AfterContentInit, OnChanges {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
-  public topbarTitle$ = inject(Store).select(LayoutUiSelectors.topbarTitle);
-  public appLogo$ = inject(Store).select(LayoutUiSelectors.appContentLogo);
-  public layout$ = inject(Store).select(UiAthenaSelectors.layout);
-  public appName$ = inject(Store).select(LayoutUiSelectors.appName);
-  public currentRoute$: Observable<any> = inject(Store).select(RouterState.state);
+  public store = inject(Store);
+  public topbarTitle$ = this.store.select(LayoutUiSelectors.topbarTitle);
+  public appLogo$ = this.store.select(LayoutUiSelectors.appContentLogo);
+  public layout$ = this.store.select(UiAthenaSelectors.layout);
+  public appName$ = this.store.select(LayoutUiSelectors.appName);
+  public currentRoute$: Observable<any> = this.store.select(RouterState.state());
   @Input() public menu: MenuItem[];
   public isAnyMenuExpanded = false;
   public menuType = MenuType;
   public headerExtrasTemplate: TemplateRef<any>;
   constructor(private _eref: ElementRef) { }
 
-  ngOnInit(): void {
-
-  }
   public ngAfterContentInit() {
     this.templates.forEach((item) => {
       switch (item.getType()) {

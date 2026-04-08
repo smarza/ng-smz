@@ -16,7 +16,7 @@ import { showSwitchTenantDialog } from './show-tenant-switch-dialog';
 @Component({
   selector: 'smz-tenant-switch',
   imports: [CommonModule, SelectModule, FormsModule, SharedModule],
-  host: { class: 'w-full h-full relative' },
+  host: { class: 'h-full relative' },
   styles: [
     '.smz-tenant-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
   ],
@@ -24,7 +24,7 @@ import { showSwitchTenantDialog } from './show-tenant-switch-dialog';
   changeDetection: ChangeDetectionStrategy.Default,
   template: `
   @if ((isAuthenticated$ | async) && (isSuperuserLogged$ | async) === false && showTenantSwitch) {
-    <p-select appendTo="body" [options]="userAllowedTenants$ | async" styleClass="smz-tenant-switch-small w-full" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (onChange)="onSelectorChange($event)"></p-select>
+    <p-select appendTo="body" [options]="userAllowedTenants$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (onChange)="onSelectorChange($event)"></p-select>
   }
   `
 })

@@ -433,11 +433,9 @@
                               }
                               <!-- COM ERRORS -->
                               @if (editableContext.hasErrors) {
-                                <p-overlayPanel #errorsOverlay appendTo="body" [style]="{ width: '450px' }">
-                                  <ng-template pTemplate>
-                                    <div [innerHtml]="editableContext.errors | contentErrors"></div>
-                                  </ng-template>
-                                </p-overlayPanel>
+                                <p-popover #errorsOverlay appendTo="body" [style]="{ width: '450px' }">
+                                  <div [innerHtml]="editableContext.errors | contentErrors"></div>
+                                </p-popover>
                                 <button pButton type="button" icon="fas fa-exclamation-triangle" [disabled]="false" class="p-button-sm p-button-rounded p-button-text p-button-danger mr-2" (click)="errorsOverlay.toggle($event)"></button>
                                 <!-- CRIANDO -->
                                 @if (item._context?.isCreating) {

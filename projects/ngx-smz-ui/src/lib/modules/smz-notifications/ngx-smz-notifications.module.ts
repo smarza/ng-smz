@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { SmzNotificationsComponent } from './features/notifications/notifications.component';
 import { SmzNotificationsService } from './services/smz-notifications.service';
 import { BadgeModule } from 'primeng/badge';
-import { OverlayPanelModule } from '../prime/overlaypanel/overlaypanel';
+import { PopoverModule } from 'primeng/popover';
 import { ButtonModule } from 'primeng/button';
 import { NotificationsListComponent } from './components/list/notifications-list.component';
 import { NotificationItemComponent } from './components/item/notification-item.component';
@@ -26,7 +26,7 @@ import { ShortenPipe } from '../../common/data-pipes/pipes/shorten.pipe';
     CommonModule,
     FormsModule,
     BadgeModule,
-    OverlayPanelModule,
+    PopoverModule,
     ButtonModule,
     NgxSmzTablesModule,
     InputTextModule,

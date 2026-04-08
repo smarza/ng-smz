@@ -1,5 +1,4 @@
 import { Injectable, Pipe, PipeTransform } from '@angular/core';
-
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 
@@ -13,6 +12,7 @@ export class UrlCheckerPipe implements PipeTransform {
   public transform(routerUrl: string, menuRouterLink: string[]): boolean {
 
     const isRouterUrlInvalid = routerUrl == null || typeof routerUrl !== 'string';
+
     if (isRouterUrlInvalid) {
       return false;
     }

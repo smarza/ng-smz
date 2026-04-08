@@ -6,31 +6,30 @@ import { ErrorPagesConfigService } from './errors-pages-service';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-access',
-    standalone: true,
-    imports: [CommonModule, ButtonModule, RouterModule, RippleModule, ButtonModule],
-    template: `
-        <div class="bg-surface-50 dark:bg-surface-950 flex items-center justify-center min-h-screen min-w-[100vw] overflow-hidden">
-            <div class="flex flex-col items-center justify-center">
-                <div style="border-radius: 56px; padding: 0.3rem; background: linear-gradient(180deg, rgba(247, 149, 48, 0.4) 10%, rgba(247, 149, 48, 0) 30%)">
-                    <div class="w-full bg-surface-0 dark:bg-surface-900 py-20 px-8 sm:px-20 flex flex-col items-center" style="border-radius: 53px">
-                        <div class="gap-4 flex flex-col items-center">
-                            <div class="flex justify-center items-center border-2 border-orange-500 rounded-full" style="width: 3.2rem; height: 3.2rem">
-                                <i class="text-orange-500 !text-2xl" [ngClass]="config.access.icon"></i>
-                            </div>
-                            <h1 class="text-surface-900 dark:text-surface-0 font-bold text-4xl lg:text-5xl mb-2">{{ config.access.title }}</h1>
-                            <span class="text-muted-color mb-8">{{ config.access.message }}</span>
-                            <img [src]="config.access.imagePath" alt="Access denied" class="mb-8" width="80%" />
-                            @for (button of config.access.buttons; track button.url) {
-                              <div class="col-span-12 mt-8 text-center">
-                                <p-button [label]="button.label" [routerLink]="button.url" (onClick)="button.command()" class="mt-8" [severity]="button.severity" />
-                              </div>
-                            }
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>`
+  selector: 'app-access',
+  standalone: true,
+  imports: [CommonModule, ButtonModule, RouterModule, RippleModule, ButtonModule],
+  template: `
+  <div class="relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0">
+
+    <div class="grid justify-center items-center col-12 lg:col-6 grid-nogutter h-full bg-surface-ground">
+      <div class="grid col-8 items-center">
+        <div class="col-12 p-0 text-[5em] font-bold leading-tight text-text-color">{{ config.access.title }}</div>
+        <div class="col-4 mb-[2em] w-[30%] rounded border-b-4 border-solid border-b-[#f44336] p-0"></div>
+        <div class="col-12 mb-[2em] max-w-prose p-0 text-[1.4em] font-medium leading-relaxed text-text-color">{{ config.access.message }}</div>
+        <div class="grid grid-nogutter items-center justify-start gap-2">
+          @for (button of config.access.buttons; track button) {
+            <p-button [label]="button.label" [routerLink]="button.url" (onClick)="button.command()" class="mt-8" [severity]="button.severity" />
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 m-0 p-0 lg:col-6">
+      <img class="m-0 h-screen w-full object-cover p-0" [src]="config.access.backgroundPath" alt="" />
+    </div>
+  </div>
+`
 })
 export class AccessPageComponent {
   public readonly config = inject(ErrorPagesConfigService).config();

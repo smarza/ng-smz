@@ -5,31 +5,30 @@ import { RippleModule } from 'primeng/ripple';
 import { ErrorPagesConfigService } from './errors-pages-service';
 import { CommonModule } from '@angular/common';
 @Component({
-    selector: 'app-error',
-    imports: [CommonModule, ButtonModule, RippleModule, RouterModule, ButtonModule],
-    standalone: true,
-    template: `
-        <div class="bg-surface-50 dark:bg-surface-950 flex items-center justify-center min-h-screen min-w-[100vw] overflow-hidden">
-            <div class="flex flex-col items-center justify-center">
-                <div style="border-radius: 56px; padding: 0.3rem; background: linear-gradient(180deg, rgba(233, 30, 99, 0.4) 10%, rgba(33, 150, 243, 0) 30%)">
-                    <div class="w-full bg-surface-0 dark:bg-surface-900 py-20 px-8 sm:px-20 flex flex-col items-center" style="border-radius: 53px">
-                        <div class="gap-4 flex flex-col items-center">
-                            <div class="flex justify-center items-center border-2 border-pink-500 rounded-full" style="height: 3.2rem; width: 3.2rem">
-                                <i class="!text-2xl text-pink-500" [ngClass]="config.error.icon"></i>
-                            </div>
-                            <h1 class="text-surface-900 dark:text-surface-0 font-bold text-5xl mb-2">{{ config.error.title }}</h1>
-                            <span class="text-muted-color mb-8">{{ config.error.message }}</span>
-                            <img [src]="config.error.imagePath" alt="Error" class="mb-8" width="80%" />
-                            @for (button of config.error.buttons; track button.url) {
-                              <div class="col-span-12 mt-4 text-center">
-                                <p-button [label]="button.label" [routerLink]="button.url" (onClick)="button.command()" class="mt-8" [severity]="button.severity" />
-                              </div>
-                            }
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>`
+  selector: 'app-error',
+  imports: [CommonModule, ButtonModule, RippleModule, RouterModule, ButtonModule],
+  standalone: true,
+  template: `
+  <div class="relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0">
+
+    <div class="grid justify-center items-center col-12 lg:col-6 grid-nogutter h-full bg-surface-ground">
+      <div class="grid col-8 items-center">
+        <div class="col-12 p-0 text-[5em] font-bold leading-tight text-text-color">{{ config.error.title }}</div>
+        <div class="col-4 mb-[2em] w-[30%] rounded border-b-4 border-solid border-b-[#f44336] p-0"></div>
+        <div class="col-12 mb-[2em] max-w-prose p-0 text-[1.4em] font-medium leading-relaxed text-text-color">{{ config.error.message }}</div>
+        <div class="grid grid-nogutter items-center justify-start gap-2">
+          @for (button of config.error.buttons; track button) {
+            <p-button [label]="button.label" [routerLink]="button.url" (onClick)="button.command()" class="mt-8" [severity]="button.severity" />
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 m-0 p-0 lg:col-6">
+      <img class="m-0 h-screen w-full object-cover p-0" [src]="config.error.backgroundPath" alt="" />
+    </div>
+  </div>
+`
 })
 export class ErrorPageComponent {
   public readonly config = inject(ErrorPagesConfigService).config();

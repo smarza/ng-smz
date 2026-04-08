@@ -12,6 +12,7 @@ export interface ErrorPagesConfig {
     code: number;
     title: string;
     message: string;
+    backgroundPath: string;
     links: {
       icon: string;
       title: string;
@@ -25,6 +26,7 @@ export interface ErrorPagesConfig {
     title: string;
     message: string;
     imagePath: string;
+    backgroundPath: string;
     buttons: ErrorPageButton[];
   };
   error?: {
@@ -32,6 +34,7 @@ export interface ErrorPagesConfig {
     title: string;
     message: string;
     imagePath: string;
+    backgroundPath: string;
     buttons: ErrorPageButton[];
   };
 }
@@ -44,12 +47,13 @@ export class ErrorPagesConfigService {
       code: 404,
       title: 'Página não encontrada',
       message: 'A página que você está procurando não foi encontrada.',
+      backgroundPath: 'assets/images/pages/bg-404.jpg',
       links: [],
       buttons: [
         {
           label: 'Voltar para a home',
           url: '/',
-          command: () => {},
+          command: (): void => { },
           severity: 'warn'
         }
       ]
@@ -58,12 +62,13 @@ export class ErrorPagesConfigService {
       icon: 'pi pi-fw pi-lock',
       title: 'Acesso restrito',
       message: 'Acesso restrito',
-      imagePath: 'asset-access.svg',
+      imagePath: 'assets/images/asset-access.svg',
+      backgroundPath: 'assets/images/pages/bg-access.jpg',
       buttons: [
         {
           label: 'Voltar para a home',
           url: '/',
-          command: () => {},
+          command: (): void => { },
           severity: 'warn'
         }
       ]
@@ -72,12 +77,13 @@ export class ErrorPagesConfigService {
       icon: 'pi pi-fw pi-exclamation-circle',
       title: 'Ocorreu um erro',
       message: 'Ocorreu um erro ao carregar a página.',
-      imagePath: 'asset-error.svg',
+      imagePath: 'assets/images/asset-error.svg',
+      backgroundPath: 'assets/images/pages/bg-error.jpg',
       buttons: [
         {
           label: 'Voltar para a home',
           url: '/',
-          command: () => {},
+          command: (): void => { },
           severity: 'danger'
         },
       ]
@@ -85,7 +91,7 @@ export class ErrorPagesConfigService {
   });
 
   // Método para atualizar dinamicamente a configuração de forma merge
-  updateConfig(newConfig: Partial<ErrorPagesConfig>): void {
+  public updateConfig(newConfig: Partial<ErrorPagesConfig>): void {
     this.config.update((currentConfig) => ({
       ...currentConfig,
       ...newConfig,

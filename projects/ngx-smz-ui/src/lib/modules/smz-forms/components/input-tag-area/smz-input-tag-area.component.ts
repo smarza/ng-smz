@@ -10,23 +10,21 @@ import { NgModule, Input, OnDestroy, ChangeDetectorRef, Component, ChangeDetecti
 import { CommonModule } from '@angular/common';
 import { SmzSmartTagConfig, SmzSmartTagData, SmzSmartTagModule, SmzSmartTagOptions } from '../../directives/smart-tag.directive';
 import { TextareaModule } from 'primeng/textarea';
-import { OverlayPanel, OverlayPanelModule } from '../../../prime/overlaypanel/overlaypanel';
 import { SelectModule } from 'primeng/select';
 import { ButtonModule } from 'primeng/button';
 import { UntypedFormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { Listbox, ListboxModule } from 'primeng/listbox';
+import { Popover, PopoverModule } from 'primeng/popover';
 
 @Component({
   selector: 'smz-input-tag-area',
   template: `
 <textarea #inputArea id="inputArea" pInputTextarea smzSmartTag [(ngModel)]="ngModel" [formControl]="control" [options]="config?.options" [rows]="rows" (tagTyped)="onTag($event)" class="col-12"></textarea>
-<p-overlayPanel #overlay appendTo="body" [style]="{width: '450px'}" (onHide)="onHideOverlay()" styleClass="tag-overlay">
-  <ng-template pTemplate>
-    @if (currentTag) {
-      <p-listbox #listbox (onClick)="hide($event)" (keyup.enter)="hide($event)" styleClass="tag-dropdown" [options]="currentTag.data" [(ngModel)]="currentTagSelection" optionLabel="key"></p-listbox>
-    }
-  </ng-template>
-</p-overlayPanel>
+<p-popover #overlay appendTo="body" [style]="{width: '450px'}" (onHide)="onHideOverlay()" styleClass="tag-overlay">
+  @if (currentTag) {
+    <p-listbox #listbox (onClick)="hide($event)" (keyup.enter)="hide($event)" styleClass="tag-dropdown" [options]="currentTag.data" [(ngModel)]="currentTagSelection" optionLabel="key"></p-listbox>
+  }
+</p-popover>
 `,
   styles: [
     '.p-overlaypanel.tag-overlay .p-overlaypanel-content { padding: 0; }',
@@ -37,7 +35,7 @@ import { Listbox, ListboxModule } from 'primeng/listbox';
   standalone: false
 })
 export class SmzInputTagArea implements AfterViewInit, OnDestroy {
-    @ViewChild(OverlayPanel) public overlay: OverlayPanel;
+    @ViewChild(Popover) public overlay: Popover;
     @ViewChild('inputArea') public inputElement: ElementRef;
     @ViewChild('listbox') public listboxElement: Listbox;
     @Input() public config: SmzSmartTagConfig;
@@ -256,10 +254,10 @@ export class SmzInputTagArea implements AfterViewInit, OnDestroy {
     ReactiveFormsModule,
     TextareaModule,
     SmzSmartTagModule,
-    OverlayPanelModule,
     SelectModule,
     ButtonModule,
-    ListboxModule
+    ListboxModule,
+    PopoverModule
   ],
   exports: [SmzInputTagArea],
   declarations: [SmzInputTagArea]

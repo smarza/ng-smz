@@ -23,7 +23,6 @@ import { SkeletonModule } from 'primeng/skeleton';
 import { SmzColumnFilterComponent } from './components/smz-filter-column.component';
 import { SmzColumnFilter2Component } from './components/smz-filter-column-2.component';
 import { SmzEditableSourcePipe } from './pipes/editable-source.pipe';
-import { OverlayPanelModule } from '../prime/overlaypanel/overlaypanel';
 import { SmzContentErrorsPipe } from './pipes/content-errors.pipe';
 import { SmzTableValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
 import { ValidationMessagesPipe } from './components/validation-messages/validation-messages.pipe';
@@ -42,6 +41,7 @@ import { TextareaModule } from 'primeng/textarea';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { SelectModule } from 'primeng/select';
+import { PopoverModule } from 'primeng/popover';
 
 @NgModule({
   declarations: [
@@ -80,7 +80,7 @@ import { SelectModule } from 'primeng/select';
     TooltipModule,
     SkeletonModule,
     TextareaModule,
-    OverlayPanelModule,
+    PopoverModule,
     ReactiveFormsModule,
     ToggleSwitchModule,
     InputNumberModule,

@@ -2,8 +2,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RbkPipesModule } from '../rbk-utils/pipes/rbk-pipes.module';
-
-import { OverlayPanelModule } from '../prime/overlaypanel/overlaypanel';
 import { NgxSmzFormsModule } from '../smz-forms/smz-forms.module';
 import { TreeModule } from 'primeng/tree';
 import { NgxSmzDataPipesModule } from '../../common/data-pipes/data-pipes.module';
@@ -19,7 +17,6 @@ import { MentionableTextareaComponent } from './features/smz-comments/mentionabl
     ButtonModule,
     FormsModule,
     RbkPipesModule,
-    OverlayPanelModule,
     NgxSmzFormsModule,
     TreeModule,
     NgxSmzDataPipesModule,
