@@ -12,7 +12,7 @@ import { SmzEnvironment } from '../../../config';
 })
 export class CommentsService extends BaseApiService {
   private readonly environment = inject(SmzEnvironment);
-  private endpoint = '/api/comments';
+  private endpoint = 'api/comments';
 
   constructor(private http: HttpClient) {
     super();
