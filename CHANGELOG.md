@@ -43,6 +43,13 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.13] - 2026-04-13
+
+### Alterado
+- Foram introduzidas strings literais de classe para Tailwind JIT nos builders de diálogos e linha do tempo, permitindo um tratamento mais eficiente das utilidades de min-height e margem.
+- O método `setMinHeight` em `SmzDialogBuilder` passou a utilizar um mapeamento para classes de percentuais de viewport, melhorando a legibilidade e a manutenção do código.
+- O método `addGap` em `SmzTimelineViewBuilder` foi refatorado para usar um mapeamento semelhante para utilidades de margem, promovendo maior consistência no framework.
+
 [21.1.12] - 2026-04-13
 
 ### Alterado

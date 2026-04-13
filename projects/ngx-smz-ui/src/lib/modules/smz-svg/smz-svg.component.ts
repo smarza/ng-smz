@@ -30,12 +30,11 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   public worldCoordinates: SmzSvgWorldCoordinates;
 
   constructor(public cdf: ChangeDetectorRef) {
-
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    if (changes['state']?.currentValue != null) {
 
+    if (changes['state']?.currentValue != null) {
       if (this.hasViewInit) {
         this.initialize();
       }
@@ -597,7 +596,6 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   }
 
   public show(event: MouseEvent, content: string): void {
-
     this.tooltipContent = content;
 
     if (!this.overlayPanel.render) {

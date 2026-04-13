@@ -15,6 +15,21 @@ import { SmzUiGuidesState } from '../../standalones/smz-ui-guides/models/smz-ui-
 import { GlobalInjector } from '../../common/services/global-injector';
 import { Type } from '@angular/core';
 
+/** Literal class strings so Tailwind JIT can detect and emit arbitrary min-height utilities. */
+const smzDialogMinHeightClassByViewportPercent: Record<
+  50 | 60 | 65 | 70 | 75 | 80 | 85 | 90,
+  string
+> = {
+  50: 'min-h-[50vh]',
+  60: 'min-h-[60vh]',
+  65: 'min-h-[65vh]',
+  70: 'min-h-[70vh]',
+  75: 'min-h-[75vh]',
+  80: 'min-h-[80vh]',
+  85: 'min-h-[85vh]',
+  90: 'min-h-[90vh]',
+};
+
 export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBuilder<TResponse>> {
   protected override that = this;
   private defaultConfig = GlobalInjector.config.dialogs;
@@ -133,7 +148,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
   }
 
   public setMinHeight(percentageOfScreen: 50 | 60 | 65 | 70 | 75 | 80 | 85 | 90): SmzDialogBuilder<TResponse> {
-    this.dialogState.containerStyleClass = `min-h-[${percentageOfScreen}vh]`;
+    this.dialogState.containerStyleClass = smzDialogMinHeightClassByViewportPercent[percentageOfScreen];
     return this;
   }
 

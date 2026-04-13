@@ -2,6 +2,16 @@ import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzTimelineBuilder } from './state-builder';
 import { SmzTimelineMarker, SmzTimelineView } from '../../modules/smz-timeline/models/smz-timeline-state';
 
+/** Literal class strings so Tailwind JIT can emit margin utilities used by addGap. */
+const smzTimelineEventGapClassBySpacingScale: Record<2 | 4 | 6 | 8 | 10 | 12, string> = {
+  2: ' mb-2 block ',
+  4: ' mb-4 block ',
+  6: ' mb-6 block ',
+  8: ' mb-8 block ',
+  10: ' mb-10 block ',
+  12: ' mb-12 block ',
+};
+
 export class SmzTimelineViewBuilder<T> extends SmzBuilderUtilities<SmzTimelineViewBuilder<T>> {
   protected override that = this;
   private viewStylesRef = {
@@ -33,7 +43,7 @@ export class SmzTimelineViewBuilder<T> extends SmzBuilderUtilities<SmzTimelineVi
   }
 
   public addGap(gap: 2 | 4 | 6 | 8 | 10 | 12 = 8): SmzTimelineViewBuilder<T> {
-    this.viewStylesRef.event = ` mb-${gap} block `;
+    this.viewStylesRef.event = smzTimelineEventGapClassBySpacingScale[gap];
     return this;
   }
 
