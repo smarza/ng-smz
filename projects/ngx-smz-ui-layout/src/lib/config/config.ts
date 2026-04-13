@@ -4,57 +4,55 @@ import { Footer } from '../layout/component/app.footer';
 import { Topbar } from '../layout/component/app.topbar';
 import { LayoutConfig, LayoutState } from '../layout/service/layout.service';
 
-export type SmzUILayoutConfigType = {
-    sidebar: WritableSignal<MenuItem[]>;
-    footer: WritableSignal<Footer>;
-    topbar: WritableSignal<Topbar>;
-    layout: WritableSignal<LayoutConfig>;
-    state: WritableSignal<LayoutState>;
-    hasClaim?: (claims: string[]) => boolean;
-};
+export interface SmzUILayoutConfigType {
+  sidebar: WritableSignal<MenuItem[]>;
+  footer: WritableSignal<Footer>;
+  topbar: WritableSignal<Topbar>;
+  layout: WritableSignal<LayoutConfig>;
+  state: WritableSignal<LayoutState>;
+  hasClaim?: (claims: string[]) => boolean;
+}
 
 @Injectable({ providedIn: 'root' })
 export class SmzUILayout {
-    hasClaim = (claims: string[]) => false;
-    sidebar = signal<MenuItem[]>([]);
-    footer = signal<Footer>({});
-    topbar = signal<Topbar>({
-        showMenuToggle: true,
-        showBackButton: true,
-    });
-    layout = signal<LayoutConfig>({
-      preset: 'Aura',
-      primary: 'orange',
-      surface: null,
-      darkTheme: false,
-      menuMode: 'static'
+  public hasClaim?: (claims: string[]) => boolean;
+  public sidebar: WritableSignal<MenuItem[]> = signal<MenuItem[]>([]);
+  public footer = signal<Footer>({});
+  public topbar = signal<Topbar>({
+    showMenuToggle: true,
+    showBackButton: true,
   });
-    state = signal<LayoutState>({
-      staticMenuDesktopInactive: false,
-      overlayMenuActive: false,
-      configSidebarVisible: false,
-      staticMenuMobileActive: false,
-      menuHoverActive: false
-    });
+  public layout = signal<LayoutConfig>({
+    preset: 'Aura',
+    primary: 'orange',
+    surface: null,
+    darkTheme: false,
+    menuMode: 'static'
+  });
+  public state = signal<LayoutState>({
+    staticMenuDesktopInactive: false,
+    overlayMenuActive: false,
+    configSidebarVisible: false,
+    staticMenuMobileActive: false,
+    menuHoverActive: false
+  });
+  public setConfig(config: SmzUILayoutConfigType): void {
+    const { sidebar, footer, topbar, hasClaim } = config || {};
 
-    setConfig(config: SmzUILayoutConfigType): void {
-        const { sidebar, footer, topbar, hasClaim } = config || {};
-
-        if (sidebar) {
-            this.sidebar = sidebar;
-        };
-
-        if (footer) {
-            this.footer = footer;
-        };
-
-        if (topbar) {
-            this.topbar = topbar;
-        };
-
-        if (hasClaim) {
-            this.hasClaim = hasClaim;
-        };
-
+    if (sidebar) {
+      this.sidebar = sidebar;
     }
+
+    if (footer) {
+      this.footer = footer;
+    }
+
+    if (topbar) {
+      this.topbar = topbar;
+    }
+
+    if (hasClaim) {
+      this.hasClaim = hasClaim;
+    }
+  }
 }

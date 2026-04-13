@@ -43,6 +43,29 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.10] - 2026-04-13
+
+### Alterado
+- **`@ngx-smz/core`**: **`MenuHelperService`** agora usa **`computed`** para construir o menu e o perfil, garantindo que o menu seja atualizado quando o menu de navegação for alterado.
+
+- Breaking Changes:
+- Agora é necessário usar o **`MenuHelperService`** para construir o menu e o perfil nos apps que usam o sidebar pelo provider **`provideSmzUILayout`**.
+
+Exemplo:
+```ts
+import { MenuHelperService } from '@ngx-smz/core';
+import { appSidebar } from './layout/app.sidebar';
+
+provideAppInitializer(async () => {
+  inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar);
+});
+```
+
+[21.1.6] - 2026-04-09
+
+### Alterado
+- O painel da pagina login foi ajustado para melhorar a experiência de usuário.
+
 [21.1.5] - 2026-04-08
 
 ### Corrigido

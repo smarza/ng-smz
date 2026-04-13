@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { Injectable } from '@angular/core';
+import { Injectable, WritableSignal } from '@angular/core';
 import { Actions, ofActionSuccessful, Store } from '@ngxs/store';
 import { MenuItem } from 'primeng/api';
 import { AuthenticationActions } from '../../../../state/global/authentication/authentication.actions';
@@ -20,8 +20,9 @@ export class MenuHelperService {
   private profileCreationCallback: () => MenuCreation[];
   private menuCreationData: MenuCreation[];
   private profileCreationData: MenuCreation[];
-  private accessMenuBehavior: 'hide' | 'disable';
-  private accessProfileBehavior: 'hide' | 'disable';
+  private accessMenuBehavior: 'hide' | 'disable' = 'hide';
+  private accessProfileBehavior: 'hide' | 'disable' = 'hide';
+  private readonly sidebarNavigationTargets: WritableSignal<MenuItem[]>[] = [];
 
   constructor(private actions$: Actions, private store: Store) {
     this.actions$.pipe(ofActionSuccessful(AuthenticationActions.RemoteLoginSuccess)).subscribe(() => {
@@ -52,6 +53,8 @@ export class MenuHelperService {
     else {
       this.setupProfile();
     }
+
+    this.refreshSidebarNavigationBindings();
 
   }
 
@@ -85,36 +88,126 @@ export class MenuHelperService {
     this.notifications = [];
   }
 
+  public bindNavigationMenuToSidebar(sidebar: WritableSignal<MenuItem[]>): void {
+    const without = this.sidebarNavigationTargets.filter((s) => s !== sidebar);
+
+    this.sidebarNavigationTargets.length = 0;
+    this.sidebarNavigationTargets.push(...without, sidebar);
+    this.refreshSidebarNavigationBindings();
+  }
+
+  private refreshSidebarNavigationBindings(): void {
+    for (const target of this.sidebarNavigationTargets) {
+      const stripped = this.stripAuthorizationNavigationMenuFromMenuItems(cloneDeep(target()));
+
+      target.set(this.mergeNavigationMenuIntoMenuItems(stripped));
+    }
+  }
+
+  private stripAuthorizationNavigationMenuFromMenuItems(sidebarItems: MenuItem[]): MenuItem[] {
+    const items = cloneDeep(sidebarItems ?? []);
+
+    if (GlobalInjector?.config?.rbkUtils?.authorization?.navigationMenu == null) {
+      return items;
+    }
+
+    const navigationMenu = GlobalInjector.config.rbkUtils.authorization.navigationMenu;
+    const navigationRootChildLabels = new Set(
+      (navigationMenu.items ?? [])
+        .map((c) => c.label)
+        .filter((label): label is string => label != null)
+    );
+    const sameLabelNode = items.find((x) => x.label === navigationMenu.label);
+
+    if (sameLabelNode != null) {
+      if (sameLabelNode.items?.length) {
+        sameLabelNode.items = sameLabelNode.items.filter(
+          (child) => !navigationRootChildLabels.has(child.label)
+        );
+      }
+
+      return items;
+    }
+
+    return items.filter((x) => x.label !== navigationMenu.label);
+  }
+
+  private mergeNavigationMenuIntoMenuItems(sidebarItems: MenuItem[]): MenuItem[] {
+    const items = cloneDeep(sidebarItems ?? []);
+
+    if (GlobalInjector?.config?.rbkUtils?.authorization?.navigationMenu == null) {
+      return items;
+    }
+
+    const navigationMenu = GlobalInjector.config.rbkUtils.authorization.navigationMenu;
+    const navigationChildCreations = navigationMenu.items ?? [];
+    const withSameLabel = items.find(x => x.label === navigationMenu.label);
+
+    if (withSameLabel != null) {
+      if (withSameLabel.items == null) {
+        withSameLabel.items = [];
+      }
+
+      const mergedFromNavigation: MenuItem[] = [];
+
+      for (const creation of navigationChildCreations) {
+        const subItem = this.addMenuItemRecursive(creation, this.accessMenuBehavior);
+
+        if (subItem != null) {
+          mergedFromNavigation.push(subItem);
+        }
+      }
+
+      withSameLabel.items = sortArrayOfObjects(
+        [...withSameLabel.items, ...mergedFromNavigation],
+        'label',
+        1
+      );
+    }
+    else {
+      const item = this.addMenuItemRecursive(navigationMenu, this.accessMenuBehavior);
+
+      if (item?.items?.length > 0 || item?.command != null || item?.routerLink != null) {
+        items.push(item);
+      }
+    }
+
+    return items;
+  }
+
+  private applyAuthorizationNavigationMenuToMenuCreations(creationData: MenuCreation[]): MenuCreation[] {
+    const extras: MenuCreation[] = [];
+
+    if (GlobalInjector.config.rbkUtils.authorization.navigationMenu == null) {
+      return extras;
+    }
+
+    const navigationMenu = GlobalInjector.config.rbkUtils.authorization.navigationMenu;
+    const navigationItems = navigationMenu.items ?? [];
+    const withSameLabel = creationData.find(x => x.label === navigationMenu.label);
+
+    if (withSameLabel != null) {
+      if (withSameLabel.items == null) {
+        withSameLabel.items = [];
+      }
+
+      withSameLabel.items = sortArrayOfObjects([...withSameLabel.items, ...navigationItems], 'label', 1);
+    }
+    else {
+      extras.push(navigationMenu);
+    }
+
+    return extras;
+  }
+
   private setupMenu(): void {
-    if (this.menuCreationData == null) return;
+    if (this.menuCreationData == null) {
+      return;
+    }
+
     const creationData = this.menuCreationData;
     this.menu = [];
-    const extras = [];
-
-    if (GlobalInjector.config.rbkUtils.authorization.navigationMenu != null) {
-
-      const navigationMenu = GlobalInjector.config.rbkUtils.authorization.navigationMenu;
-
-      const withSameLabel = creationData.find(x => x.label === navigationMenu.label);
-
-      if (withSameLabel != null) {
-        // Já existe um menu com esse label criado pelo projeto
-
-        if (withSameLabel.items == null) {
-          withSameLabel.items = [];
-        }
-
-        // Merge dos itens desse menu
-        withSameLabel.items = sortArrayOfObjects([...withSameLabel.items, ...navigationMenu.items], 'label', 1);
-      }
-      else {
-        // Não existe nenhum menu com esse mesmo label no projeto
-
-        // Adicionar no extras
-        extras.push(navigationMenu);
-      }
-
-    }
+    const extras = this.applyAuthorizationNavigationMenuToMenuCreations(creationData);
 
     for (const creation of creationData) {
 
