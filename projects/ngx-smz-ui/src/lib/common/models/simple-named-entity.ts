@@ -24,7 +24,7 @@ export const nameof = <T>(name: Extract<keyof T, string>): string => name;
 
 
 // namesof<SmzRouteData, SimpleNamedEntity>('title', 'name');
-export const namesof = <T, U>(first: Extract<keyof T, string>, second: Extract<keyof U, string>): string => `${first}.${second}`;
+export const namesof = <T, U>(first: Extract<keyof T, string>, second: Extract<keyof U, string>, separator: string = '.'): string => `${first}${separator}${second}`;
 
 /*
     Map {property_name}.id properties to {property_name}Id in Javascript objects

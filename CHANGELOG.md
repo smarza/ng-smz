@@ -43,6 +43,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.11] - 2026-04-13
+
+### Alterado
+- **`@ngx-smz/core`**: **`namesof`** agora usa um separador opcional para construir o nome da propriedade.
+
 [21.1.10] - 2026-04-13
 
 ### Alterado
