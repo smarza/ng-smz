@@ -1,0 +1,40 @@
+/* THEME CUSTOMIZATIONS */
+@use './tailwind.css';
+@use 'primeicons/primeicons.css';
+@use '../../ngx-smz-ui-layout/resources/layout/legacy-layout.scss';
+@use '../../ngx-smz-ui/resources/assets/scss/fontawesome-free.scss';
+@use '../../ngx-smz-ui/resources/assets/scss/styles.scss';
+
+/* APP CUSTOMIZATION */
+@use "styles/custom-theme";
+@use "styles/custom-scroll";
+@use "styles/custom-colors";
+@use "styles/custom-table";
+@use "styles/custom-tabview";
+@use "styles/custom-menu";
+@use "styles/custom-tree";
+
+/* Definição das colunas para cada painel */
+.custom-col-span-4 {
+  grid-column: span 4;
+}
+
+.custom-col-span-8 {
+  grid-column: span 8;
+}
+
+.custom-col-span-6 {
+  grid-column: span 6;
+}
+
+.custom-col-span-12 {
+  grid-column: span 12;
+}
+
+.custom-col-span-2 {
+  grid-column: span 2;
+}
+
+.custom-col-span-3 {
+  grid-column: span 3;
+}

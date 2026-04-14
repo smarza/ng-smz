@@ -39,7 +39,7 @@ export const FormsDemo: { [key: string]: () => void } = {
           .setVisibilityFunction((formValues) => formValues.multiselect1Ids?.includes('3'))
           .group
         .radioGroup('inspectionDataLoadBehavior', 'Método de carregamento dos dados da inspeção', [
-              { id: 'giants', name: 'Via Giants' },
+              { id: 'hephaestus', name: 'Via Hephaestus' },
               { id: 'spreedsheet', name: 'Via Upload de Planilha' },
             ])
           .setVisibilityFunction((formValues) => formValues.multiselect1Ids?.includes('3'))
@@ -60,7 +60,7 @@ export const FormsDemo: { [key: string]: () => void } = {
         //   .validators().required().input
         //   .group
         // .radioGroup('inspectionDataLoadBehavior', 'Método de carregamento dos dados da inspeção', [
-        //     { id: 'giants', name: 'Via Giants' },
+        //     { id: 'hephaestus', name: 'Via Hephaestus' },
         //     { id: 'spreedsheet', name: 'Via Upload de Planilha' },
         //   ])
         //     .validators().required().input
@@ -755,7 +755,7 @@ Exame sem intercorrências.`)
                 .back
               .dataSource
             .tree
-            .addRawData(store.selectSnapshot(DemoFeatureSelectors.giants))
+            .addRawData(store.selectSnapshot(DemoFeatureSelectors.hephaestus))
           .validators().required().input
           .group
       .form
@@ -796,7 +796,7 @@ Exame sem intercorrências.`)
                 .back
               .dataSource
             .tree
-          .addRawData(store.selectSnapshot(DemoFeatureSelectors.giants))
+          .addRawData(store.selectSnapshot(DemoFeatureSelectors.hephaestus))
           .validators().required().input
           .group
       .form
@@ -838,7 +838,7 @@ Exame sem intercorrências.`)
                 .back
               .dataSource
             .tree
-          .addRawData(store.selectSnapshot(DemoFeatureSelectors.giants))
+          .addRawData(store.selectSnapshot(DemoFeatureSelectors.hephaestus))
           .validators().required().input
           .group
       .form

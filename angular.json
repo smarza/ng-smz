@@ -434,6 +434,256 @@
         }
       }
     },
+    "athena": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/athena",
+      "sourceRoot": "projects/athena/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": ["color-functions", "global-builtin", "import"]
+              }
+            },
+            "baseHref": "/athena/",
+            "outputPath": "dist/athena",
+            "index": "projects/athena/src/index.html",
+            "browser": "projects/athena/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/athena/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "canvg",
+              "raf",
+              "core-js",
+              "rgbcolor",
+              "moment",
+              "angular2-uuid",
+              "html2canvas",
+              "lodash",
+              "dompurify"
+            ],
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/athena/src/assets",
+              {
+                "glob": "**/*",
+                "input": "projects/athena/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/ngx-smz-ui/resources",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "projects/athena/src/styles.scss"
+            ],
+            "scripts": [
+              "node_modules/@svgdotjs/svg.js/dist/svg.min.js",
+              "node_modules/@svgdotjs/svg.panzoom.js/dist/svg.panzoom.min.js",
+              "node_modules/html2pdf.js/dist/html2pdf.bundle.js",
+              "node_modules/marked/marked.min.js",
+              "node_modules/prismjs/prism.js",
+              "node_modules/prismjs/components/prism-css.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10MB",
+                  "maximumError": "20MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "athena:build:production"
+            },
+            "development": {
+              "buildTarget": "athena:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/athena/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/athena/public"
+              }
+            ],
+            "styles": [
+              "projects/athena/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "hephaestus": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/hephaestus",
+      "sourceRoot": "projects/hephaestus/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": ["color-functions", "global-builtin", "import"]
+              }
+            },
+            "baseHref": "/hephaestus/",
+            "outputPath": "dist/hephaestus",
+            "index": "projects/hephaestus/src/index.html",
+            "browser": "projects/hephaestus/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/hephaestus/tsconfig.app.json",
+            "allowedCommonJsDependencies": [
+              "canvg",
+              "raf",
+              "core-js",
+              "rgbcolor",
+              "moment",
+              "angular2-uuid",
+              "html2canvas",
+              "lodash",
+              "dompurify"
+            ],
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/hephaestus/src/assets",
+              {
+                "glob": "**/*",
+                "input": "projects/hephaestus/public"
+              },
+              {
+                "glob": "**/*",
+                "input": "projects/ngx-smz-ui/resources",
+                "output": "/"
+              }
+            ],
+            "styles": [
+              "projects/hephaestus/src/styles.scss"
+            ],
+            "scripts": [
+              "node_modules/@svgdotjs/svg.js/dist/svg.min.js",
+              "node_modules/@svgdotjs/svg.panzoom.js/dist/svg.panzoom.min.js",
+              "node_modules/html2pdf.js/dist/html2pdf.bundle.js",
+              "node_modules/marked/marked.min.js",
+              "node_modules/prismjs/prism.js",
+              "node_modules/prismjs/components/prism-css.min.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10MB",
+                  "maximumError": "20MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "hephaestus:build:production"
+            },
+            "development": {
+              "buildTarget": "hephaestus:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/hephaestus/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/hephaestus/public"
+              }
+            ],
+            "styles": [
+              "projects/hephaestus/src/styles.scss"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
     "demos": {
       "projectType": "application",
       "schematics": {

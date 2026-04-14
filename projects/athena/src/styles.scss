@@ -1,0 +1,40 @@
+/* THEME CUSTOMIZATIONS */
+@use './tailwind.css';
+@use 'primeicons/primeicons.css';
+@use '../../ngx-smz-ui-layout/resources/layout/legacy-layout.scss';
+@use '../../ngx-smz-ui/resources/assets/scss/fontawesome-free.scss';
+@use '../../ngx-smz-ui/resources/assets/scss/styles.scss';
+
+/* APP CUSTOMIZATION */
+@use "styles/custom-scroll";
+@use "styles/custom-colors";
+@use "styles/custom-table";
+@use "styles/custom-tabview";
+@use "styles/custom-theme";
+@use "styles/custom-form";
+
+/* Personalizações para os components do projeto. */
+@use "styles/app-sections.scss";
+@use "styles/utils.scss";
+
+.blinking {
+  animation: blinking 1.2s infinite;
+}
+
+@keyframes blinking {
+  0% {
+    opacity: 1;
+  }
+  49% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  99% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

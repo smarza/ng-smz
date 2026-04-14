@@ -18,21 +18,11 @@
     "target": "ES2022",
     "module": "ES2022",
     "paths": {
-      "@ngx-smz/core": ["./dist/ngx-smz-ui"],
-      "@ngx-smz/layout": ["./dist/ngx-smz-ui-layout"],
-      "@ngx-smz/ui-spec-render": ["./dist/ngx-smz-ui-spec-render"],
-      "@ngx-smz/ui-spec": ["./dist/ngx-smz-ui-spec"],
-      "@ngx-smz/ui-spec-host": ["./dist/ngx-smz-ui-spec-host"],
-      "@components/*": ["./projects/cronos/src/app/ui/components/*"],
-      "@environments/*": ["./projects/cronos/src/environments/*"],
-      "@features/*": ["./projects/cronos/src/app/ui/features/*"],
-      "@models/*": ["./projects/cronos/src/app/auto-generated/models/*", "./projects/cronos/src/app/models/*"],
-      "@services/*": ["./projects/cronos/src/app/auto-generated/services/*", "./projects/cronos/src/app/services/*"],
-      "@state/*": ["./projects/cronos/src/app/auto-generated/state/*", "./projects/cronos/src/app/state/*"],
-      "@pages/*": ["./projects/cronos/src/app/ui/pages/*"],
-      "@pipes/*": ["./projects/cronos/src/app/ui/pipes/*"],
-      "@routes": ["./projects/cronos/src/routes"],
-      "@utils/*": ["./projects/cronos/src/app/utils/*"],
+      "@ngx-smz/core": ["./projects/ngx-smz-ui/src/public-api.ts"],
+      "@ngx-smz/layout": ["./projects/ngx-smz-ui-layout/src/public-api.ts"],
+      "@ngx-smz/ui-spec-render": ["./projects/ngx-smz-ui-spec-render/src/public-api.ts"],
+      "@ngx-smz/ui-spec": ["./projects/ngx-smz-ui-spec/src/public-api.ts"],
+      "@ngx-smz/ui-spec-host": ["./projects/ngx-smz-ui-spec-host/src/public-api.ts"],
     },
   },
   "angularCompilerOptions": {
@@ -50,6 +40,12 @@
     },
     {
       "path": "./projects/pwa-demo/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/hephaestus/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/athena/tsconfig.app.json"
     }
   ]
 }

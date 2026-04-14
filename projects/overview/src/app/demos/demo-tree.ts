@@ -1226,7 +1226,7 @@ export const TreeDemoData: DemoTreeNode[] = [
             key: DemoKeys.CARDS_WITH_MULTIPLE_SOURCES.toString()
           },
           {
-            label: 'Árvore de Complexidade (GCAB)', icon: 'fa-solid fa-code', type: 'Demo',
+            label: 'Árvore de Complexidade (Athena)', icon: 'fa-solid fa-code', type: 'Demo',
             demoType: 'cards',
             notes: '',
             data: CardsDemo[DemoKeys.CARDS_FLIP_COMPLEXITY],

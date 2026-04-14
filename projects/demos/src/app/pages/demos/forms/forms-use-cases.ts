@@ -52,7 +52,7 @@ function buildVisibilityCondition(): FormConfig {
         .group
 
       .radioGroup('inspectionDataLoadBehavior', 'Método de carregamento', [
-        { id: 'giants', name: 'Via Giants' },
+        { id: 'hephaestus', name: 'Via Hephaestus' },
         { id: 'spreadsheet', name: 'Via Upload de Planilha' },
       ])
         .setVisibilityFunction((formValues) => formValues.multiselect1Ids?.includes('3'))

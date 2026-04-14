@@ -19,7 +19,9 @@ module.exports = {
             "./projects/ngx-smz-ui-spec-host/tsconfig.eslint.json",
             "./projects/overview/tsconfig.app.eslint.json",
             "./projects/playground/tsconfig.app.eslint.json",
-            "./projects/pwa-demo/tsconfig.app.eslint.json"
+            "./projects/pwa-demo/tsconfig.app.eslint.json",
+            "./projects/athena/tsconfig.app.eslint.json",
+            "./projects/hephaestus/tsconfig.app.eslint.json"
         ],
         "tsconfigRootDir": __dirname
     },
@@ -190,6 +192,21 @@ module.exports = {
                 "@typescript-eslint/no-unsafe-member-access": "off",
                 "@typescript-eslint/no-unsafe-call": "off",
                 "@typescript-eslint/no-unsafe-return": "off"
+            }
+        },
+        {
+            "files": ["projects/athena/**/*.ts", "projects/hephaestus/**/*.ts"],
+            "rules": {
+                "local-rules/no-unknown-member-access": "off",
+                "@typescript-eslint/no-unsafe-assignment": "off",
+                "@typescript-eslint/no-unsafe-member-access": "off",
+                "@typescript-eslint/no-unsafe-call": "off",
+                "@typescript-eslint/no-unsafe-return": "off",
+                "@typescript-eslint/explicit-module-boundary-types": "off",
+                "@typescript-eslint/explicit-function-return-type": "off",
+                "@typescript-eslint/typedef": "off",
+                "@typescript-eslint/explicit-member-accessibility": "off",
+                "@typescript-eslint/no-non-null-assertion": "off"
             }
         }
     ]

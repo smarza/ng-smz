@@ -1,0 +1,10 @@
+.p-tree-flex-scrollable .p-tree-wrapper {
+  flex: unset !important;
+}
+
+smz-ui-tree-with-details {
+  .p-tree {
+    border: unset;
+    padding: 0;
+  }
+}

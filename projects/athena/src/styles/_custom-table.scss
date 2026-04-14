@@ -1,0 +1,23 @@
+.p-datatable .p-datatable-thead>tr>th {
+  background: var(--surface-d) !important;
+}
+
+.p-datatable .p-datatable-tbody {
+  word-break: break-all !important;
+}
+
+@media screen and (max-width: 960px) {
+  .p-datatable {
+    &.p-datatable-smz-ui-table {
+
+      .p-datatable-tbody > tr {
+
+        > td {
+          min-width: auto !important;
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+      }
+    }
+  }
+}

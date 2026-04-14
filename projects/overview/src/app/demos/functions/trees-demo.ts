@@ -160,7 +160,7 @@ export const TreesDemo:{ [key: string]: { items$: Observable<any[]>, code: () =>
   },
   //
   [DemoKeys.TREE_DATA_TRANSFORM_USING_NESTED]: {
-    items$: store.select(DemoFeatureSelectors.giants),
+    items$: store.select(DemoFeatureSelectors.hephaestus),
     code: () => {
     return new SmzTreeBuilder()
       .setTitle('Tree with Nested Data 1')

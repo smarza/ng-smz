@@ -1,0 +1,46 @@
+.layout-wrapper .topbar {
+  background-color: #970C10 !important;
+}
+
+.layout-wrapper .topbar .profile .username {
+  color: var(--surface-a) !important;
+}
+
+.layout-wrapper .topbar .profile .profile-icon-menu {
+  color: var(--surface-a) !important;
+}
+
+.layout-wrapper .topbar .profile .profile-submenu-icon {
+  color: var(--surface-a) !important;
+}
+
+smz-ui-notifications .badge-color {
+  color: var(--surface-a) !important;
+}
+
+.layout-wrapper .topbar .topbar-menu {
+  background-color: #970C10 !important;
+  border-top: 1px solid #970C10 !important;
+}
+
+.layout-wrapper .topbar .topbar-menu>li a {
+  color: var(--surface-a) !important;
+}
+
+.layout-wrapper .topbar #menu-button {
+  color: var(--surface-a) !important;
+}
+
+.layout-wrapper .topbar .switch-tenant {
+  color: var(--surface-a) !important;
+}
+
+.layout-footer {
+  img {
+    max-width: 10em !important;
+  }
+}
+
+.p-button:disabled {
+  opacity: .25 !important;
+}

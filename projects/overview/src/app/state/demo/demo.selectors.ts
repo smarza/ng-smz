@@ -191,8 +191,8 @@ export class DemoFeatureSelectors {
     return state.searchResults;
   }
 
-  public static giants(state: DemoFeatureStateModel): any[] {
-    return giantsTree;
+  public static hephaestus(state: DemoFeatureStateModel): any[] {
+    return hephaestusTree;
   }
 
   public static parentedPortalModelsTree(state: DemoFeatureStateModel): any[] {
@@ -230,7 +230,7 @@ export class DemoFeatureSelectors {
 
 const linkedData = [{ parentId: 'A', data: [{ id: 'A1', name: 'Option A1' }, { id: 'A2', name: 'Option A2' }]}, { parentId: 'B', data: [{ id: 'B1', name: 'Option B1' }, { id: 'B2', name: 'Option B2' }]}];
 
-const giantsTree = [
+const hephaestusTree = [
   {
     "name": "P-38",
     "topsideModules": [],

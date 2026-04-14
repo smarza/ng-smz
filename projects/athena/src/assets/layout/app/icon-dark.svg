@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239.46 239.46">
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="samples">
+      <g>
+        <path d="M135.72,16.12a105.07,105.07,0,0,1,87.62,87.62h16.12A121,121,0,0,0,135.72,0Z" style="fill: #fff"/>
+        <path d="M16.12,103.74a105.07,105.07,0,0,1,87.62-87.62V0A121,121,0,0,0,0,103.74Z" style="fill: #fff"/>
+        <path d="M103.74,223.34a105.07,105.07,0,0,1-87.62-87.62H0A121,121,0,0,0,103.74,239.46Z" style="fill: #fff"/>
+        <path d="M223.34,135.72a105.07,105.07,0,0,1-87.62,87.62v16.12A121,121,0,0,0,239.46,135.72Z" style="fill: #bca08a"/>
+        <g>
+          <rect x="150.93" y="151.55" width="28.8" height="28.8" transform="translate(330.67 331.91) rotate(-180)" style="fill: #bca08a"/>
+          <rect x="150.93" y="116.58" width="28.8" height="28.8" transform="translate(330.67 261.96) rotate(-180)" style="fill: #bca08a"/>
+          <rect x="150.93" y="81.61" width="28.8" height="28.8" transform="translate(330.67 192.01) rotate(-180)" style="fill: #bca08a"/>
+          <rect x="115.96" y="151.55" width="28.8" height="28.8" transform="translate(260.72 331.91) rotate(-180)" style="fill: #bca08a"/>
+          <rect x="115.96" y="116.58" width="28.8" height="28.8" transform="translate(260.72 261.96) rotate(-180)" style="fill: #bca08a"/>
+          <rect x="103.62" y="69.26" width="28.8" height="28.8" transform="translate(142.31 226.27) rotate(-135)" style="fill: #bca08a"/>
+          <rect x="80.99" y="151.55" width="28.8" height="28.8" transform="translate(190.78 331.91) rotate(-180)" style="fill: #bca08a"/>
+          <rect x="68.64" y="104.24" width="28.8" height="28.8" transform="translate(108.21 -23.97) rotate(45)" style="fill: #bca08a"/>
+          <rect x="56.3" y="56.92" width="28.8" height="28.8" transform="translate(141.4 142.64) rotate(-180)" style="fill: #bca08a"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
