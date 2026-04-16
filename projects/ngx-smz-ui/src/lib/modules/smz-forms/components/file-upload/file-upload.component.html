@@ -24,8 +24,8 @@
       </span>
       <!-- MENSAGEM DE ERRO PARA SELEÇÃO DE ARQUIVO -->
       @for (error of errors; track error) {
-        <p-message [ngStyle]="{ 'width': '100%;' }" styleClass="dialog-messages">
-          {{error}}
+        <p-message [ngStyle]="{ 'width': '100%;' }" styleClass="dialog-messages" [severity]="$any(error?.severity)">
+          {{ error?.detail ?? error?.summary ?? 'Erro desconhecido' }}
         </p-message>
       }
     </div>
