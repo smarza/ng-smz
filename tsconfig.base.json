@@ -1,0 +1,35 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+/* Shared options and paths. Libraries extend this file (not root tsconfig.json) so they do not inherit solution "references" to composite apps. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc",
+    "strict": false,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "paths": {
+      "@ngx-smz/core": ["./projects/ngx-smz-ui/src/public-api.ts"],
+      "@ngx-smz/layout": ["./projects/ngx-smz-ui-layout/src/public-api.ts"],
+      "@ngx-smz/ui-spec-render": ["./projects/ngx-smz-ui-spec-render/src/public-api.ts"],
+      "@ngx-smz/ui-spec": ["./projects/ngx-smz-ui-spec/src/public-api.ts"],
+      "@ngx-smz/ui-spec-host": ["./projects/ngx-smz-ui-spec-host/src/public-api.ts"],
+    },
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}
