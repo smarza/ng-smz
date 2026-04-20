@@ -59,7 +59,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Demos resolve @ngx-smz/* via tsconfig paths to dist/ (root tsconfig.json). Fresh CI has no dist until libraries are built.
+      # Demos resolve @ngx-smz/* via tsconfig paths. ngx-smz-ui-spec-render / ngx-smz-ui-spec-host lib builds prefer dist/* for sibling packages (see each project's tsconfig.lib.json); keep this order so dist exists before those targets.
       # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
       - name: Build workspace libraries for demos path mappings
         run: |

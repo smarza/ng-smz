@@ -1,13 +1,32 @@
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
-  "extends": "../../tsconfig.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/lib",
     "declaration": true,
     "declarationMap": true,
     "inlineSources": true,
-    "types": []
+    "types": [],
+    "paths": {
+      "@ngx-smz/core": [
+        "../../dist/ngx-smz-ui",
+        "../../projects/ngx-smz-ui/src/public-api.ts"
+      ],
+      "@ngx-smz/layout": [
+        "../../dist/ngx-smz-ui-layout",
+        "../../projects/ngx-smz-ui-layout/src/public-api.ts"
+      ],
+      "@ngx-smz/ui-spec-render": ["./src/public-api.ts"],
+      "@ngx-smz/ui-spec": [
+        "../../dist/ngx-smz-ui-spec",
+        "../../projects/ngx-smz-ui-spec/src/public-api.ts"
+      ],
+      "@ngx-smz/ui-spec-host": [
+        "../../dist/ngx-smz-ui-spec-host",
+        "../../projects/ngx-smz-ui-spec-host/src/public-api.ts"
+      ]
+    }
   },
   "exclude": [
     "**/*.spec.ts"
