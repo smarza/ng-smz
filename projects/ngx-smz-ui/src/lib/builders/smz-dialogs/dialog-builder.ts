@@ -30,6 +30,11 @@ const smzDialogMinHeightClassByViewportPercent: Record<
   90: 'min-h-[90vh]',
 };
 
+/**
+ * Fluent builder for a modal (or inline) dialog: title, feature stack (form, table, custom component, …),
+ * and button/callback configuration. Chains to {@link SmzFormBuilder} for form content via
+ * {@link SmzDialogBuilder.form} — that is the recommended entry to compose form UIs that open in dialogs.
+ */
 export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBuilder<TResponse>> {
   protected override that = this;
   private defaultConfig = GlobalInjector.config.dialogs;
@@ -96,6 +101,7 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
   public createdByUiDefinitions = false;
 
 
+  /** Shown in the dialog header. Pass `null` to clear the title. */
   public setTitle(title: string | null = null): SmzDialogBuilder<TResponse> {
     this.dialogState.title = title;
     return this;
@@ -227,11 +233,20 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     return new SmzDialogButtonsBuilder(this);
   }
 
+  /**
+   * Start dialog construction from a server-side UI definition. Mutually exclusive with manual
+   * `form()` / `component()` / … chains until the definition layer finishes hydrating state.
+   */
   public fromUiDefinition(entityName: string): SmzDialogUiDefinitionBuilder<TResponse> {
     this.createdByUiDefinitions = true;
     return new SmzDialogUiDefinitionBuilder(this, entityName);
   }
 
+  /**
+   * Appends a **form** feature and returns {@link SmzFormBuilder} to define groups/controls in the
+   * usual way. **Primary entry** for “dialog + form” product flows. Pass a prebuilt {@link SmzForm} to
+   * edit existing state, or omit/`null` to start an empty form model owned by the returned builder.
+   */
   public form(form: SmzForm<TResponse> = null): SmzFormBuilder<TResponse> {
     if (this.createdByUiDefinitions) {
       const firstFeature = this.dialogState.features[0];
@@ -254,6 +269,10 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     return new SmzFormBuilder(this, form);
   }
 
+  /**
+   * Like {@link form} but returns {@link SmzDialogFormBuilder} to set layout on the form feature
+   * container before calling {@link SmzDialogFormBuilder.form} for the {@link SmzFormBuilder} chain.
+   */
   public formFeature(): SmzDialogFormBuilder<TResponse> {
     const formFeatureItem: SmzDialogFeature = {
       type: 'form',

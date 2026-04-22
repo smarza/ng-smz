@@ -11,10 +11,11 @@ export class SmzFormConditionalTooltipBuilder<TInput, TResponse> {
     private readonly resolveMessage: (formValues: any) => string | null
   ) {
     this.inputRef.warningFunction = this.resolveMessage;
-    this.initializeTooltip();
+    this.applyWarningState();
   }
 
-  private initializeTooltip(): void {
+  /** Reassigns the warning signal; `update()` is unsafe when the builder runs inside an Angular `computed` (NG0600). */
+  private applyWarningState(): void {
     this.inputRef.warning = signal({
       value: null,
       styleClass: this.styleClass,
@@ -24,19 +25,13 @@ export class SmzFormConditionalTooltipBuilder<TInput, TResponse> {
 
   public withStyleClass(styleClass: string): SmzFormConditionalTooltipBuilder<TInput, TResponse> {
     this.styleClass = styleClass;
-    this.inputRef.warning?.update((previous) => ({
-      ...previous,
-      styleClass: this.styleClass
-    }));
+    this.applyWarningState();
     return this;
   }
 
   public withPosition(position: 'top' | 'bottom' | 'left' | 'right'): SmzFormConditionalTooltipBuilder<TInput, TResponse> {
     this.position = position;
-    this.inputRef.warning?.update((previous) => ({
-      ...previous,
-      position: this.position
-    }));
+    this.applyWarningState();
     return this;
   }
 

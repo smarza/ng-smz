@@ -1,0 +1,58 @@
+# E2E coverage — detalhes
+
+Complemento de [`e2e/COVERAGE.md`](COVERAGE.md): rotas, matrizes e referências. O **estado** (feito / por fazer) mantém-se só na checklist do `COVERAGE.md`.
+
+## Apps e portas
+
+| App | Porta | Playwright `baseURL` |
+|-----|-------|----------------------|
+| `e2e-builder-harness` | 4107 | `http://localhost:4107` — projeto `chromium-harness` |
+| `demos` | 4105 | `http://localhost:4105` |
+| `ui-spec-demo` | 4106 | `http://localhost:4106` |
+
+## Forms — rotas
+
+- **Harness:** `/harness/forms/<caseId>`, `data-testid` `harness-forms-<caseId>`
+- **Demos:** `/forms#<useCaseId>`, `data-testid` `demo-forms-<useCaseId>`
+
+Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único `label-help-tooltip-popover`.
+
+## Catálogo demos
+
+`FORMS_USE_CASES` em `projects/demos/.../forms-use-cases.ts` — **24** entradas. O que falta como E2E **dedicado** está em **`[ ]`** em [`COVERAGE.md`](COVERAGE.md). Vários controlos aparecem só no smoke de `all-inputs` até haver linha dedicada.
+
+## Mapa MVP (folha ↔ rota demos)
+
+| Folha (título abreviado) | `useCaseId` demos |
+|--------------------------|-------------------|
+| visibility-condition | `visibility-condition` |
+| text | `text` |
+| checkbox | `checkbox` |
+| checkbox-group | `checkbox-group` |
+| multiselect | `multiselect` |
+| all-inputs | `all-inputs` |
+| withHelp / withCustomTooltip / withPopover / withConditionalTooltip | `label-help-tooltip-popover` |
+
+## Ficheiros E2E (repo)
+
+**Forms:** `e2e/harness/harness-mvp-forms.spec.ts`, `e2e/forms/mvp-forms.spec.ts`
+
+**UI spec / registry / render:**
+
+- `e2e/ui-spec-protocol-forms.spec.ts`
+- `e2e/ui-spec-ui-render-actions.spec.ts`
+- `e2e/ui-spec-ui-render-keyboard.spec.ts`
+- `e2e/ui-spec-ui-render-state-binding.spec.ts`
+- `e2e/ui-spec-ui-render-tabs.spec.ts`
+- `e2e/ui-spec-registry-validate-form.spec.ts`
+- `e2e/ui-spec-registry-router.spec.ts`
+- `e2e/ui-spec-registry-set-state.spec.ts`
+- `e2e/ui-spec-registry-dispatch.spec.ts`
+- `e2e/ui-spec-registry-http.spec.ts`
+- `e2e/ui-spec-registry-export.spec.ts`
+
+## Manutenção e contratos
+
+- Helpers: `e2e/helpers/demos-forms-navigation.ts`, `e2e/helpers/harness-forms-navigation.ts`
+- Contratos: `specs/223-playwright-demo-e2e/`, p.ex. `e2e-scenario-contract.md`
+- Merge gate CI: `.github/workflows/e2e-demos.yml`

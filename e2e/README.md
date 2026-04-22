@@ -1,6 +1,6 @@
-# Playwright E2E (demos + ui-spec-demo)
+# Playwright E2E (demos + ui-spec-demo + e2e-builder-harness)
 
-End-to-end tests target two Angular apps: **`projects/demos`** (forms demos on port **4105**) and **`demo/ui-spec-demo`** (JSON render + UI spec / UI render on port **4106**). Configuration lives at the repo root: `playwright.config.ts`.
+End-to-end tests target three Angular apps: **`projects/demos`** (forms catalog on **4105**), **`demo/ui-spec-demo`** (ui-spec / UI render on **4106**), and **`projects/e2e-builder-harness`** (minimal builder-driven host on **4107**). Configuration lives at the repo root: `playwright.config.ts`.
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ End-to-end tests target two Angular apps: **`projects/demos`** (forms demos on p
 pnpm run e2e
 ```
 
-This runs `playwright test`, which starts both dev servers via `webServer` (`pnpm run start:demos` on **4105** and `pnpm run start:ui-spec-demo` on **4106**) unless servers are already running locally.
+This runs `playwright test`, which starts the three dev servers via `webServer` (`start:demos` **4105**, `start:ui-spec-demo` **4106**, `start:e2e-builder-harness` **4107**) unless they are already running locally.
 
 ### CI parity
 
@@ -36,6 +36,12 @@ pnpm run e2e:ci
 pnpm exec playwright test e2e/forms/mvp-forms.spec.ts --debug
 ```
 
+Harness (builder) forms only:
+
+```bash
+pnpm exec playwright test e2e/harness/harness-mvp-forms.spec.ts --project=chromium-harness --debug
+```
+
 ### Lint E2E TypeScript
 
 ```bash
@@ -44,13 +50,16 @@ pnpm run lint:e2e
 
 ## Extend scenarios
 
-1. Add or reuse helpers under `e2e/helpers/` (see `demos-forms-navigation.ts`).
-2. Prefer `data-testid` on **demos** wrappers (`demo-forms-{useCaseId}`) and stable roles/labels.
+1. Add or reuse helpers under `e2e/helpers/` (`demos-forms-navigation.ts` for **demos**, `harness-forms-navigation.ts` for **e2e-builder-harness**).
+2. For new **form** E2E, prefer the harness: extend `projects/e2e-builder-harness/.../harness-form-scenarios.ts` and `harness/forms/<caseId>`. Add a line in `e2e/COVERAGE.md` and tick **`[x]`** when the test exists; `e2e/COVERAGE-DETAILS.md` for routes only.
 3. Follow naming and traceability in `specs/223-playwright-demo-e2e/contracts/e2e-scenario-contract.md`.
 4. Keep merge-blocking tests **offline-safe** (no public-internet API calls); see feature spec FR-011.
+5. For **@ngx-smz/core** form E2E, update the checklists in **`e2e/COVERAGE.md`**; long-form tables and routes live in **`e2e/COVERAGE-DETAILS.md`**. Stubs: `e2e/SCENARIO_MAP.md` and `e2e/BACKLOG.md` point to `COVERAGE.md`.
 
 ## Related docs
 
+- **Coverage status (checklists):** `e2e/COVERAGE.md`
+- **Details (routes, matrix, file list):** `e2e/COVERAGE-DETAILS.md`
 - Feature spec and contracts: `specs/223-playwright-demo-e2e/`
-- Scenario map: `e2e/SCENARIO_MAP.md`
-- Backlog: `e2e/BACKLOG.md`
+- Redirect: `e2e/SCENARIO_MAP.md` → `e2e/COVERAGE.md`
+- Redirect: `e2e/BACKLOG.md` → `e2e/COVERAGE.md`

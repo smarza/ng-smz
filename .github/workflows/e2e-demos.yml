@@ -10,6 +10,7 @@ on:
       - main
     paths:
       - 'projects/demos/**'
+      - 'projects/e2e-builder-harness/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
       - 'projects/ngx-smz-ui-spec/**'
@@ -25,6 +26,7 @@ on:
   pull_request:
     paths:
       - 'projects/demos/**'
+      - 'projects/e2e-builder-harness/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
       - 'projects/ngx-smz-ui-spec/**'

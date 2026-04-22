@@ -7,6 +7,9 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 
 [Unreleased]
 
+### Corrigido
+- **`ngx-smz-ui`**: `SmzFormConditionalTooltipBuilder` volta a atribuir o `WritableSignal` de `warning` em `withStyleClass` e `withPosition` (alinhado a `SmzFormCustomTooltipBuilder`) em vez de `update()`, evitando **NG0600** quando a cadeia do builder roda durante um `computed` (ex.: form config derivado reativamente).
+
 ### Adicionado
 - **`@ngx-smz/ui-spec-render`**: tipos e evento de pré-execução de ações de catálogo (**`SmzBeforeCatalogActionEvent`**, **`SmzBeforeCatalogActionMetadata`**) em **`json-render-events.types.ts`**, reexportados em **`public-api.ts`**, para observabilidade e **`cancelDefault()`** síncrono antes do handler por defeito.
 - **`@ngx-smz/ui-spec-host`**: saída **`beforeCatalogAction`** em **`UiDeclarativeRendererComponent`**, fluxo de cancelamento pré-execução (**FR-003**), delegação de ações por defeito para registo em **`declarative-default-actions/`**, falha estruturada quando falta handler (**FR-006**), e paridade **Link**/**Button** para **`navigate`** (**A-002**). Reexporta tipos de pré-execução e **`DeclarativeCatalogActionHandlerContext`** (e relacionados) em **`public-api.ts`**.
