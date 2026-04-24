@@ -21,7 +21,7 @@ Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único 
 
 `FORMS_USE_CASES` em `projects/demos/.../forms-use-cases.ts` — **24** entradas. O que falta como E2E **dedicado** está em **`[ ]`** em [`COVERAGE.md`](COVERAGE.md). Vários controlos aparecem só no smoke de `all-inputs` até haver linha dedicada.
 
-## Mapa MVP (folha ↔ rota demos)
+## Mapa de cenários (folha ↔ rota demos)
 
 | Folha (título abreviado) | `useCaseId` demos |
 |--------------------------|-------------------|
@@ -35,7 +35,7 @@ Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único 
 
 ## Ficheiros E2E (repo)
 
-**Forms:** `e2e/harness/harness-mvp-forms.spec.ts`, `e2e/forms/mvp-forms.spec.ts`
+**Forms (builders):** a definir — um ficheiro `*.spec.ts` por classe de builder; ver convenção em [`e2e/COVERAGE.md`](COVERAGE.md).
 
 **UI spec / registry / render:**
 

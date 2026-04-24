@@ -1,57 +1,267 @@
 # E2E coverage (status)
 
-Uma linha = um teste planejado ou já existente. Marca com **`[x]`** quando o teste existir e passar no CI; deixa **`[ ]`** para o que falta.
+Uma linha = um teste e2e planejado (ou critério de cobertura) para o método / fluxo indicado. Marca com **`[x]`** quando existir spec que exercite o método no CI; deixa **`[ ]`** para o que falta.
 
 **Detalhes** (rotas, ficheiros de spec, contratos): [`e2e/COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md).
 
+Cobertura alvo: API pública dos builders em [`projects/ngx-smz-ui/.../smz-forms/`](../projects/ngx-smz-ui/src/lib/builders/smz-forms/) — `form-builder`, `form-group-builder` (inclui builders por tipo de input, validadores, lista, árvore, etc.) e `form-ui-definition-builder`, `smz-form-*-tooltip*`, `smz-form-popover-builder`.
+
+**Terminologia:** os testes e2e planeados aqui são **definitivos** (critério de conclusão da cobertura). **Não** se usa a designação *MVP*, *fase mínima* ou títulos provisórios: cada spec existente no repositório é o teste final daquele builder ou fluxo, alinhado a esta lista.
+
+## Convenção de ficheiros E2E (forms / builders)
+
+Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um builder** (uma classe de builder por ficheiro), para manter o mapeamento 1:1 entre checklist, spec e responsabilidade.
+
+- O **nome** do ficheiro segue a classe do builder em *kebab-case* com o sufixo lógico do tipo, p.ex. `SmzFormBuilder` → `smz-form-builder.spec.ts`; `SmzFormTooltipHelpBuilder` → `smz-form-tooltip-help-builder.spec.ts`.
+- O **caminho** (p.ex. `e2e/forms/`, `e2e/harness/`) fica a cargo do repositório, desde que o `testMatch` do Playwright o inclua; o importante é **não** misturar vários builders no mesmo `*.spec.ts`.
+
 ---
 
-## Forms — `SmzFormBuilder`
+## `SmzFormBuilder`
 
-**Implementado hoje:** [`e2e/harness/harness-mvp-forms.spec.ts`](harness/harness-mvp-forms.spec.ts) (`chromium-harness`, port **4107**, `caseId` em [`harness-form-scenarios.ts`](../projects/e2e-builder-harness/src/app/harness-forms/harness-form-scenarios.ts)) e o mesmo comportamento em [`e2e/forms/mvp-forms.spec.ts`](forms/mvp-forms.spec.ts) (demos, port **4105**).
+- [ ] `group` — criação de form e grupo
+- [ ] `build` — imutável + `propertyName` únicos
+- [ ] `debugMode`
+- [ ] `disableFlattenResponse` — resposta aninhada vs flat
+- [ ] `runCustomFunctionsOnLoad`
+- [ ] `emitAllOutputsOnLoad`
+- [ ] `setCustomBehavior`
+- [ ] `withNestedResponseKeySeparator` — e rejeição de separador `'.'`
+- [ ] `applyValues` — defaults por `propertyName` (e erro sem grupos)
+- [ ] `applyData` — merge (entidade simples por `id` e valores simples) e ramo `debug`
+- [ ] `setDebounceTime`
+- [ ] `emitChangesOnFocusExit` — `updateOn: blur` e `skipEmitChangesOnLoad`
+- [ ] `enableSubmitOnEnter`
+- [ ] `emitChangesOnAllChanges` — `updateOn: change`
+- [ ] `avoidEmitChangesOnLoad`
+- [ ] `showMultipleErrorsMessages`
+- [ ] `setCustomValidator` — validador ao nível do form
+- [ ] `dialog` (getter) — form criado a partir de `SmzDialogBuilder` (ver secção Dialogs)
+- [ ] `fromUiDefinition` — entrada para `SmzFormUiDefinitionBuilder`
 
-### MVP (merge-blocking — 10 folhas)
+---
 
-- [x] `visibility-condition` — texto dependente de multiselect (`harness` mesmo id)
-- [x] `text` — validação required após touch
-- [x] `checkbox` — required por checkbox
-- [x] `checkbox-group` — required no grupo
-- [x] `multiselect` — required satisfeito com opção
-- [x] `all-inputs` — smoke de vários controlos no mesmo grupo
-- [x] `withHelp` — tooltip do ícone de ajuda (`harness`: `labelHelpPopover`)
-- [x] `withCustomTooltip` — tooltip com ícone custom (`harness`: `labelHelpCustomTooltip`)
-- [x] `withPopover` — diálogo HTML (`harness`: `labelHelpPopoverDialog`)
-- [x] `withConditionalTooltip` — ícone condicionado ao valor (`harness`: `labelHelpConditional`)
+## `SmzFormGroupBuilder`
 
-### Dedicated E2E por `useCaseId` do catálogo (além do MVP)
+- [ ] `setLayout` — por breakpoint e `colType`
+- [ ] `customizeStyles` — `group.styleClass`
+- [ ] `customizeInputStyles` — `inputStyleClass`
+- [ ] `hide` — grupo oculto
+- [ ] `reorder` — ordem de `children` por `propertyName`
+- [ ] `calendar` — criação + atualização; erro `property` com `'.'`
+- [ ] `checkbox` — criação + atualização; erro `property` com `'.'`
+- [ ] `checkboxGroup` — criação; erro `property` com `'.'`
+- [ ] `dropdown` — criação + atualização; label/opções obrigatórios; erro `'.'`
+- [ ] `linkedDropdown` — `dependsOn` + opções; erro `'.'`
+- [ ] `multiselect` — criação + atualização; erro `'.'`
+- [ ] `linkedMultiselect` — criação; erro `'.'`
+- [ ] `colorPicker` — criação + atualização; erro `'.'`
+- [ ] `currency` — criação + atualização; erro `'.'`
+- [ ] `number` — criação + atualização; erro `'.'`
+- [ ] `radioGroup` — criação + atualização; erro `'.'`
+- [ ] `switch` — criação + atualização; erro `'.'`
+- [ ] `textArea` — criação + atualização; erro `'.'`
+- [ ] `contentMask` — criação + defaults de config; erro `'.'`
+- [ ] `tagArea` — criação; erro `'.'`
+- [ ] `autocompleteTagArea` — criação; erro `'.'`
+- [ ] `text` — criação + atualização; erro `'.'`
+- [ ] `text` + `validators().required` — toque e erro required
+- [ ] `textButton` — criação (callback obrigatório); erro `'.'`
+- [ ] `file` — criação + atualização; erro `'.'`
+- [ ] `list` — criação; ramo que proíbe mudar `label`/`defaultValue` quando vêm de UI definitions
+- [ ] `mask` — criação + atualização; erro `'.'`
+- [ ] `password` — criação + atualização; erro `'.'`
+- [ ] `password` (smoke) — presença no smoke agregado (não dispensa spec dedicada de API)
+- [ ] `addPasswordConfirmation` — segundo controlo e validação `MustMatch`
+- [ ] `tree` — criação + atualização; erro `'.'`
+- [ ] `form` (getter) — regresso a `SmzFormBuilder`
 
-Cada item = teste focado no catálogo [`forms-use-cases.ts`](../projects/demos/src/app/pages/demos/forms/forms-use-cases.ts) (preferir cenário no **harness** quando possível).
+---
 
-- [ ] `calendar`
-- [ ] `dropdown`
-- [ ] `linked-dropdown`
-- [ ] `linked-multiselect`
-- [ ] `color-picker`
-- [ ] `currency`
-- [ ] `number`
-- [ ] `radio-group`
-- [ ] `switch`
-- [ ] `text-button`
-- [ ] `file`
-- [ ] `list-dialog-crud`
-- [ ] `list-inline-crud`
-- [ ] `password` (além do que já aparece em `all-inputs`)
-- [ ] `password-with-confirmation`
-- [ ] `tag-area`
-- [ ] `multiple-groups`
+## `SmzFormInputBuilder` (comum a todos os tipos de input)
 
-*Smoke em `all-inputs` não conta como dedicated — mantém `[ ]` até existir spec focado no `useCaseId`.*
+- [ ] `setLayout`
+- [ ] `customizeStyles`
+- [ ] `hide`
+- [ ] `hideLabel`
+- [ ] `disable`
+- [ ] `excludeFromResponse`
+- [ ] `overrideResponseFormat`
+- [ ] `withHelp` (→ `SmzFormTooltipHelpBuilder`)
+- [ ] `withCustomTooltip`
+- [ ] `withPopover`
+- [ ] `withConditionalTooltip`
+- [ ] `setVisibilityCondition`
+- [ ] `setVisibilityFunction` — visibilidade por função (não misturar com `setVisibilityCondition`)
+- [ ] `addDataDependency` — `some` / `none` e callback
+- [ ] `validators` — cadeia até `SmzFormInputValidatorBuilder` (`required` / `length` / `range` / `custom` / `email` → subsecção)
+- [ ] `placeAt` — `after` / `before` e erros (mesmo `propertyName`, posição inválida, destino inexistente)
+- [ ] `group` (getter)
+
+### `SmzFormInputValidatorBuilder`
+
+- [ ] `required` — efeito em calendar (`showButtonBar`) quando aplicável
+- [ ] `length`
+- [ ] `range`
+- [ ] `custom`
+- [ ] `email`
+- [ ] `input` (getter) — fim da cadeia
+
+---
+
+## Builders de label / ajuda (encadeamento a partir de `with*`)
+
+### `SmzFormTooltipHelpBuilder`
+
+- [ ] instanciação a partir de `withHelp`
+- [ ] `withStyleClass`
+- [ ] `withPosition` — `top` | `bottom` | `left` | `right`
+- [ ] `input` (getter) — fim da cadeia
+
+### `SmzFormCustomTooltipBuilder`
+
+- [ ] instanciação a partir de `withCustomTooltip`
+- [ ] `withStyleClass`
+- [ ] `withPosition` — `top` | `bottom` | `left` | `right`
+- [ ] `input` (getter)
+
+### `SmzFormPopoverBuilder`
+
+- [ ] instanciação a partir de `withPopover`
+- [ ] `withButtonIcon`
+- [ ] `withButtonStyleClass`
+- [ ] `input` (getter)
+
+### `SmzFormConditionalTooltipBuilder`
+
+- [ ] instanciação + `resolveMessage`
+- [ ] `withStyleClass`
+- [ ] `withPosition` — `top` | `bottom` | `left` | `right`
+- [ ] `input` (getter)
+
+---
+
+## `SmzFormUiDefinitionBuilder`
+
+- [ ] `form` (getter) — `convertFormCreationFeature` / `convertFormUpdateFeature` / `convertFormFeature` e push de `groups` (depende de store/entidade; fluxo e2e a definir)
+
+*Nota: a cadeia `fromUiDefinition` usa também API herdada de `SmzBaseUiDefinitionBuilder` (`forEntity`, `useBehavior`, `ignore`, `rename`, `useSelector`, `override`, `reorder`, `useLayout`); e2e “UI definition” podem mapear esses requisitos quando forem desenhados.*
+
+---
+
+## `SmzFormCalendarBuilder`
+
+- [ ] `enableTouchUI` / `setDateFormat` / `useTodayAsDefaultValue` / `useTimeOnly` / `useDateAndTime`
+- [ ] (mais) herança de `SmzFormInputBuilder`
+
+## `SmzFormCheckboxBuilder`
+
+- [ ] `validators().required` + interação
+- [ ] `useLabel`
+- [ ] `group` (getter) — anotação de label com `*` quando required + `showLabel`
+
+## `SmzFormCheckboxGroupBuilder`
+
+- [ ] `addOption` + grupo required
+- [ ] (mais) múltiplas opções e reordenação
+
+## `SmzFormDropdownBuilder`
+
+- [ ] `addOption` / `showFilter` / `autofocusFilter` (e erro se filter off) / `showClear`
+- [ ] `addValueReaction` / `addStatusReaction` / `addGroupReaction` — reativo + `get group` (e conflito com `setCustomBehavior` já definido)
+- [ ] (mais) herança `SmzFormInputBuilder`
+
+## `SmzFormLinkedDropdownBuilder`
+
+- [ ] `addOption` / `showFilter` / `autofocusFilter` / `showClear`
+
+## `SmzFormMultiselectBuilder`
+
+- [ ] `addOption` + `validators().required`
+- [ ] `showFilter` / `autofocusFilter` / `showClear`
+
+## `SmzFormLinkedMultiselectBuilder`
+
+- [ ] `addOption` / `showFilter` / `autofocusFilter` / `showClear`
+
+## `SmzFormRadioGroupBuilder`
+
+- [ ] `addOption` — múltiplas opções
+
+## `SmzFormNumberBuilder`
+
+- [ ] `setFraction` / `useGrouping` / `setLocale`
+
+## `SmzFormTextAreaBuilder`
+
+- [ ] `setRows` / `setSaveFormat`
+
+## `SmzFormContentMaskBuilder`
+
+- [ ] `setRows` / `setQuickAction` / `setInputClass` / `setTagClass` / `setVariable` / `exportHtmlNewLine`
+
+## `SmzFormTextBuilder`
+
+- [ ] required após toque
+- [ ] `hideLabel` (override) / `setSaveFormat` / `autoFocus`
+
+## `SmzFormTextButtonBuilder`
+
+- [ ] `hideLabel` / `useLabel` / `useIcon` / `setPlaceholder` / `setStyle` + callback assíncrono
+
+## `SmzFormFileBuilder`
+
+- [ ] `setDefaultFile` / `acceptImages` / `acceptPdf` / `acceptXlsx` / `acceptCsv` / `accept` (exclusão mútua com outros accept)
+- [ ] `useBinaryFormat` / `maxSize` / `thumbnailSize` / `disableZoom` / `hideFileSize` / `dragIconClass` / `inputMessage` / `maxDisplayName` / `useGlobalLoader` — e `get group` (erro `useGlobalLoader` + binary)
+
+## `SmzFormListBuilder` e `SmzFormListButtonsBuilder`
+
+- [ ] `addOption` / `showFilter` / `allowBatchCreation` — (erro com input numérico no `get group`) / `height` / `useDialogEditMode` / `hideLabel` / `confirmBeforeRemoveItem` / `setEmptyMessage` / `allowOnlyUniqueData` / `setLimitCount` / `appendNewItemToEnd` / `useFractionNumberInput` / `useNumberInput` / `buttons` →
+- [ ] `SmzFormListButtonsBuilder`: `add` / `remove` / `edit` / `sort` / `move` / `clear` / `all` (e erros de combinação) / `list`
+- [ ] `get group` (classe de estilo e header hide)
+
+## `SmzFormMaskBuilder`
+
+- [ ] `mask` / `characterPattern` / `exportPattern` / `unmask`
+
+## `SmzFormPasswordBuilder`
+
+- [ ] controlo de password em smoke agregado (não cobre API completa)
+- [ ] `setFeedback`
+- [ ] `enableToggleMask`
+- [ ] `setStrengthRegex` — (junto com `addPasswordConfirmation` quando fizer sentido)
+
+## `SmzFormTagAreaBuilder`
+
+- [ ] `setRows` / `setSaveFormat` / `setTagCharacters` / `addOption`
+
+## `SmzFormAutocompleteTagAreaBuilder` e `SmzFormAutocompleteTagAreaOptionBuilder`
+
+- [ ] `setRows` / `allowCustomValues` / `setSaveFormat` / `setTagCharacters` / `addOption` (devolve option builder)
+- [ ] `setSearchTriggerLength` / `setEmptyMessage` / `setLabel` / `setSearchTrigger` / `setSearchResults` / `input` (validações: trigger + results obrigatórios)
+
+## `SmzFormTreeBuilder`
+
+- [ ] `addTreeNode` / `addParentTreeNodes` / `setTreeDependency` / `initializeDataTransformation` / `addRawData` / `addParentRawData` (erros se falta `initializeDataTransformation`)
+- [ ] `showFilter` / `setHeightInPixel` / `useChipSeparator` / `allowMultiple` / `allowCheckbox` / `setDefaultValue` / `setDefaultValues` (erros de modo) / `autofocusFilter` / `showClear` / `utilities` (erro sem dados) / `get group` (agregação `allTypes`)
+
+## Tipos com API só por herança (`SmzFormInputBuilder`)
+
+- [ ] `SmzFormColorPickerBuilder` — (apenas `SmzFormInputBuilder`)
+- [ ] `SmzFormCurrencyBuilder`
+- [ ] `SmzFormSwitchBuilder`
+
+*Smoke geral (vários controlos no mesmo grupo):* [ ] — não dispensa as linhas acima.
+
+### `getSmzTemplate` (export em `form-group-builder.ts`)
+
+- [ ] Cobertura indireta via `setLayout` / `useLayout` (UI def.) em todos os breakpoints `EXTRA_SMALL` … `EXTRA_LARGE`
 
 ---
 
 ## Dialogs — `SmzDialogBuilder`
 
-- [ ] E2E com formulário em diálogo (harness ou app dedicado a definir)
+- [ ] E2E com formulário em diálogo (harness ou app dedicado a definir) — liga a `SmzFormBuilder.dialog` e forms em diálogo
 
 ---
 
@@ -77,14 +287,4 @@ Cada item = teste focado no catálogo [`forms-use-cases.ts`](../projects/demos/s
 
 ---
 
-## Backlog (prioridade sugerida)
-
-Ordem para novos itens **`[ ]`** em Forms dedicado:
-
-1. `calendar`, `dropdown`, `radio-group`, `switch`
-2. `linked-dropdown`, `linked-multiselect`
-3. `color-picker`, `currency`, `number`
-4. listas CRUD (`list-dialog-crud`, `list-inline-crud`) — confirmar offline-safe (FR-011)
-5. `text-button`, `file`, `password-with-confirmation`, `tag-area`, `multiple-groups`
-
-*(Detalhe e contratos: [`COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md), `specs/223-playwright-demo-e2e/`.)*
+*(Contratos e detalhe: [`e2e/COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md), `specs/223-playwright-demo-e2e/`.)*

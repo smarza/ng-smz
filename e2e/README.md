@@ -32,15 +32,13 @@ pnpm run e2e:ci
 
 ### Debug a single file
 
-```bash
-pnpm exec playwright test e2e/forms/mvp-forms.spec.ts --debug
-```
-
-Harness (builder) forms only:
+Exemplo (UI spec):
 
 ```bash
-pnpm exec playwright test e2e/harness/harness-mvp-forms.spec.ts --project=chromium-harness --debug
+pnpm exec playwright test e2e/ui-spec-protocol-forms.spec.ts --project=chromium-ui-spec-demo --debug
 ```
+
+Para novos testes de forms por builder, usa o ficheiro `*.spec.ts` correspondente (ver [`e2e/COVERAGE.md`](COVERAGE.md)) e o projeto `chromium-demos` ou `chromium-harness` conforme o `testMatch` em `playwright.config.ts`.
 
 ### Lint E2E TypeScript
 
@@ -51,7 +49,7 @@ pnpm run lint:e2e
 ## Extend scenarios
 
 1. Add or reuse helpers under `e2e/helpers/` (`demos-forms-navigation.ts` for **demos**, `harness-forms-navigation.ts` for **e2e-builder-harness**).
-2. For new **form** E2E, prefer the harness: extend `projects/e2e-builder-harness/.../harness-form-scenarios.ts` and `harness/forms/<caseId>`. Add a line in `e2e/COVERAGE.md` and tick **`[x]`** when the test exists; `e2e/COVERAGE-DETAILS.md` for routes only.
+2. For new **form** E2E, one **`*.spec.ts` per builder class** (see `e2e/COVERAGE.md`); host scenarios in the harness or demos and extend `harness-form-scenarios` / `forms-use-cases` as needed. Tick **`[x]`** in `e2e/COVERAGE.md` when the test exists; `e2e/COVERAGE-DETAILS.md` for routes only.
 3. Follow naming and traceability in `specs/223-playwright-demo-e2e/contracts/e2e-scenario-contract.md`.
 4. Keep merge-blocking tests **offline-safe** (no public-internet API calls); see feature spec FR-011.
 5. For **@ngx-smz/core** form E2E, update the checklists in **`e2e/COVERAGE.md`**; long-form tables and routes live in **`e2e/COVERAGE-DETAILS.md`**. Stubs: `e2e/SCENARIO_MAP.md` and `e2e/BACKLOG.md` point to `COVERAGE.md`.

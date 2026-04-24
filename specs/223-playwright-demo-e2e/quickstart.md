@@ -28,10 +28,10 @@ Prerequisites: **Node** compatible with Angular 21, **pnpm** (workspace package 
    pnpm run start:demos
    ```
 
-2. Debug a single test file:
+2. Debug testes (ficheiros em `e2e/forms/` e convenção `e2e/COVERAGE.md`); com exemplos gerais ver `e2e/README.md`:
 
    ```bash
-   pnpm exec playwright test e2e/forms/mvp-forms.spec.ts --debug
+   pnpm exec playwright test e2e --project=chromium-demos --debug
    ```
 
 ## CI parity

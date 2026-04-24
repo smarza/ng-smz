@@ -7,7 +7,7 @@ import { SmzFormBuilder, type SmzForm } from '@ngx-smz/core';
 type FormConfig = ReturnType<SmzFormBuilder<unknown>['build']>;
 
 /**
- * Scenarios that mirror the legacy MVP Playwright tests under `e2e/forms/mvp-forms.spec.ts`
+ * Scenarios for harness Playwright tests (`e2e/harness/`, ver `e2e/COVERAGE.md`)
  * and can be used to migrate those tests to the harness.
  */
 export const HARNESS_FORM_SCENARIO_IDS = [

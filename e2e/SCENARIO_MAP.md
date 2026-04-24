@@ -2,4 +2,4 @@
 
 Estado e plano: [`e2e/COVERAGE.md`](COVERAGE.md).
 
-Rotas, mapa MVP / demos, ficheiros: [`e2e/COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md).
+Rotas, mapa de cenários (demos), ficheiros: [`e2e/COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md).
