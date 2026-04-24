@@ -2,6 +2,7 @@
  * E2E harness form scenarios: every config is built with {@link SmzFormBuilder} as the entry point
  * (same chain style as `projects/demos/.../forms-use-cases.ts`, duplicated here to avoid a runtime dependency on the demos app).
  */
+import { Validators } from '@angular/forms';
 import { SmzFormBuilder, type SmzForm } from '@ngx-smz/core';
 
 type FormConfig = ReturnType<SmzFormBuilder<unknown>['build']>;
@@ -25,6 +26,23 @@ export const HARNESS_FORM_SCENARIO_IDS = [
   'labelHelpCustomTooltip',
   'labelHelpPopoverDialog',
   'labelHelpConditional',
+  'smz-form-builder-group',
+  'smz-form-builder-duplicate-config',
+  'smz-form-builder-apply-values',
+  'smz-form-builder-apply-data',
+  'smz-form-builder-flat-response',
+  'smz-form-builder-nested-response',
+  'smz-form-builder-debug',
+  'smz-form-builder-run-custom-on-load',
+  'smz-form-builder-emit-all-outputs',
+  'smz-form-builder-custom-behavior',
+  'smz-form-builder-debounce',
+  'smz-form-builder-custom-validator',
+  'smz-form-builder-multiple-errors',
+  'smz-form-builder-blur-emit',
+  'smz-form-builder-change-emit',
+  'smz-form-builder-avoid-emit-load',
+  'smz-form-builder-submit-enter',
 ] as const;
 
 export type HarnessFormScenarioId = (typeof HARNESS_FORM_SCENARIO_IDS)[number];
@@ -41,6 +59,23 @@ export function getHarnessFormConfig(caseId: string): SmzForm<unknown> | undefin
     labelHelpCustomTooltip: buildLabelHelpCustomTooltipOnly,
     labelHelpPopoverDialog: buildLabelHelpPopoverOnly,
     labelHelpConditional: buildLabelHelpConditionalOnly,
+    'smz-form-builder-group': buildSmzFormBuilderGroup,
+    'smz-form-builder-duplicate-config': buildSmzFormBuilderDuplicateConfig,
+    'smz-form-builder-apply-values': buildSmzFormBuilderApplyValues,
+    'smz-form-builder-apply-data': buildSmzFormBuilderApplyData,
+    'smz-form-builder-flat-response': buildSmzFormBuilderFlatResponse,
+    'smz-form-builder-nested-response': buildSmzFormBuilderNestedResponse,
+    'smz-form-builder-debug': buildSmzFormBuilderDebug,
+    'smz-form-builder-run-custom-on-load': buildSmzFormBuilderRunCustomOnLoad,
+    'smz-form-builder-emit-all-outputs': buildSmzFormBuilderEmitAllOutputs,
+    'smz-form-builder-custom-behavior': buildSmzFormBuilderCustomBehavior,
+    'smz-form-builder-debounce': buildSmzFormBuilderDebounce,
+    'smz-form-builder-custom-validator': buildSmzFormBuilderCustomValidator,
+    'smz-form-builder-multiple-errors': buildSmzFormBuilderMultipleErrors,
+    'smz-form-builder-blur-emit': buildSmzFormBuilderBlurEmit,
+    'smz-form-builder-change-emit': buildSmzFormBuilderChangeEmit,
+    'smz-form-builder-avoid-emit-load': buildSmzFormBuilderAvoidEmitLoad,
+    'smz-form-builder-submit-enter': buildSmzFormBuilderSubmitEnter,
   };
 
   const build = builders[caseId];
@@ -351,5 +386,227 @@ function buildLabelHelpConditionalOnly(): FormConfig {
         .group
 
       .form
+    .build();
+}
+
+function bumpHarnessCustomBehavior(): void {
+  const globalRecord = globalThis as unknown as { smzHarnessCustomBehaviorCount?: number };
+  globalRecord.smzHarnessCustomBehaviorCount = (globalRecord.smzHarnessCustomBehaviorCount ?? 0) + 1;
+}
+
+function buildSmzFormBuilderGroup(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group('Harness group heading')
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('inGroup', 'Inside grouped layout', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderDuplicateConfig(): SmzForm<unknown> {
+  const valid = new SmzFormBuilder<unknown>()
+    .group()
+      .text('firstField', '')
+    .group
+      .text('secondField', '')
+    .group
+    .form
+    .build();
+  const invalid = structuredClone(valid) as unknown as {
+    groups: { children: { propertyName: string }[] }[];
+  };
+  invalid.groups[0].children[1].propertyName = 'firstField';
+
+  return invalid as SmzForm<unknown>;
+}
+
+function buildSmzFormBuilderApplyValues(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('preseed', 'Preseed', '')
+    .group
+    .form
+    .applyValues({ propertyName: 'preseed', value: 'from applyValues' })
+    .build();
+}
+
+function buildSmzFormBuilderApplyData(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('plainTitle', 'Plain', '')
+    .group
+      .dropdown('owner', 'Owner', [
+        { id: '1', name: 'Alice' },
+        { id: '2', name: 'Bob' },
+      ], '1')
+    .group
+    .form
+    .applyData({ plainTitle: 'Merged plain', owner: { id: '2', name: 'Bob' } }, true)
+    .build();
+}
+
+function buildSmzFormBuilderFlatResponse(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('flatA', 'A', 'one')
+    .group
+      .text('flatB', 'B', 'two')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderNestedResponse(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .withNestedResponseKeySeparator('_')
+    .disableFlattenResponse()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('parent_leaf', 'Nested key field', 'leaf-value')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderDebug(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .debugMode()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('debugField', 'Debug field', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderRunCustomOnLoad(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .runCustomFunctionsOnLoad()
+    .setCustomBehavior(() => {
+      bumpHarnessCustomBehavior();
+    })
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('customLoadField', 'Custom load', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderEmitAllOutputs(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .emitAllOutputsOnLoad()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('snapshotField', 'Snapshot', 'initial')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderCustomBehavior(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .avoidEmitChangesOnLoad()
+    .emitChangesOnAllChanges()
+    .setDebounceTime(80)
+    .setCustomBehavior(() => {
+      bumpHarnessCustomBehavior();
+    })
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('customBehaviorField', 'Custom behavior field', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderDebounce(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .avoidEmitChangesOnLoad()
+    .emitChangesOnAllChanges()
+    .setDebounceTime(750)
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('debouncedField', 'Debounced field', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderCustomValidator(): FormConfig {
+  return new SmzFormBuilder<{ title?: string }>()
+    .runCustomFunctionsOnLoad()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('title', 'Title gate', '')
+    .group
+    .form
+    .setCustomValidator((response) => ((response.data.title as string) ?? '').trim().length > 0)
+    .build();
+}
+
+function buildSmzFormBuilderMultipleErrors(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .showMultipleErrorsMessages()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('multiInvalid', 'Multi validation field', '')
+        .validators()
+          .length(5, 20)
+          .custom(Validators.pattern(/\d/), 'digit', 'Digite ao menos um número.')
+        .input
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderBlurEmit(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .emitChangesOnFocusExit()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('blurField', 'Blur field', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderChangeEmit(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .emitChangesOnAllChanges()
+    .setDebounceTime(200)
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('liveField', 'Live field', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderAvoidEmitLoad(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .avoidEmitChangesOnLoad()
+    .emitChangesOnAllChanges()
+    .setDebounceTime(120)
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('slowField', 'Slow field', '')
+    .group
+    .form
+    .build();
+}
+
+function buildSmzFormBuilderSubmitEnter(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .enableSubmitOnEnter()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .text('enterField', 'Press enter here', 'ready')
+    .group
+    .form
     .build();
 }

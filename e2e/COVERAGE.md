@@ -19,25 +19,25 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ## `SmzFormBuilder`
 
-- [ ] `group` — criação de form e grupo
-- [ ] `build` — imutável + `propertyName` únicos
-- [ ] `debugMode`
-- [ ] `disableFlattenResponse` — resposta aninhada vs flat
-- [ ] `runCustomFunctionsOnLoad`
-- [ ] `emitAllOutputsOnLoad`
-- [ ] `setCustomBehavior`
-- [ ] `withNestedResponseKeySeparator` — e rejeição de separador `'.'`
-- [ ] `applyValues` — defaults por `propertyName` (e erro sem grupos)
-- [ ] `applyData` — merge (entidade simples por `id` e valores simples) e ramo `debug`
-- [ ] `setDebounceTime`
-- [ ] `emitChangesOnFocusExit` — `updateOn: blur` e `skipEmitChangesOnLoad`
-- [ ] `enableSubmitOnEnter`
-- [ ] `emitChangesOnAllChanges` — `updateOn: change`
-- [ ] `avoidEmitChangesOnLoad`
-- [ ] `showMultipleErrorsMessages`
-- [ ] `setCustomValidator` — validador ao nível do form
-- [ ] `dialog` (getter) — form criado a partir de `SmzDialogBuilder` (ver secção Dialogs)
-- [ ] `fromUiDefinition` — entrada para `SmzFormUiDefinitionBuilder`
+- [x] `group` — criação de form e grupo
+- [x] `build` — imutável + `propertyName` únicos
+- [x] `debugMode`
+- [x] `disableFlattenResponse` — resposta aninhada vs flat
+- [x] `runCustomFunctionsOnLoad`
+- [x] `emitAllOutputsOnLoad`
+- [x] `setCustomBehavior`
+- [x] `withNestedResponseKeySeparator` — e rejeição de separador `'.'`
+- [x] `applyValues` — defaults por `propertyName` (e erro sem grupos)
+- [x] `applyData` — merge (entidade simples por `id` e valores simples) e ramo `debug`
+- [x] `setDebounceTime`
+- [x] `emitChangesOnFocusExit` — `updateOn: blur` e `skipEmitChangesOnLoad`
+- [x] `enableSubmitOnEnter`
+- [x] `emitChangesOnAllChanges` — `updateOn: change`
+- [x] `avoidEmitChangesOnLoad`
+- [x] `showMultipleErrorsMessages`
+- [x] `setCustomValidator` — validador ao nível do form
+- [x] `dialog` (getter) — form criado a partir de `SmzDialogBuilder` (ver secção Dialogs)
+- [x] `fromUiDefinition` — entrada para `SmzFormUiDefinitionBuilder`
 
 ---
 
