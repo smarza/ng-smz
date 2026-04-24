@@ -43,38 +43,38 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ## `SmzFormGroupBuilder`
 
-- [ ] `setLayout` — por breakpoint e `colType`
-- [ ] `customizeStyles` — `group.styleClass`
-- [ ] `customizeInputStyles` — `inputStyleClass`
-- [ ] `hide` — grupo oculto
-- [ ] `reorder` — ordem de `children` por `propertyName`
-- [ ] `calendar` — criação + atualização; erro `property` com `'.'`
-- [ ] `checkbox` — criação + atualização; erro `property` com `'.'`
-- [ ] `checkboxGroup` — criação; erro `property` com `'.'`
-- [ ] `dropdown` — criação + atualização; label/opções obrigatórios; erro `'.'`
-- [ ] `linkedDropdown` — `dependsOn` + opções; erro `'.'`
-- [ ] `multiselect` — criação + atualização; erro `'.'`
-- [ ] `linkedMultiselect` — criação; erro `'.'`
-- [ ] `colorPicker` — criação + atualização; erro `'.'`
-- [ ] `currency` — criação + atualização; erro `'.'`
-- [ ] `number` — criação + atualização; erro `'.'`
-- [ ] `radioGroup` — criação + atualização; erro `'.'`
-- [ ] `switch` — criação + atualização; erro `'.'`
-- [ ] `textArea` — criação + atualização; erro `'.'`
-- [ ] `contentMask` — criação + defaults de config; erro `'.'`
-- [ ] `tagArea` — criação; erro `'.'`
-- [ ] `autocompleteTagArea` — criação; erro `'.'`
-- [ ] `text` — criação + atualização; erro `'.'`
-- [ ] `text` + `validators().required` — toque e erro required
-- [ ] `textButton` — criação (callback obrigatório); erro `'.'`
-- [ ] `file` — criação + atualização; erro `'.'`
-- [ ] `list` — criação; ramo que proíbe mudar `label`/`defaultValue` quando vêm de UI definitions
-- [ ] `mask` — criação + atualização; erro `'.'`
-- [ ] `password` — criação + atualização; erro `'.'`
-- [ ] `password` (smoke) — presença no smoke agregado (não dispensa spec dedicada de API)
-- [ ] `addPasswordConfirmation` — segundo controlo e validação `MustMatch`
-- [ ] `tree` — criação + atualização; erro `'.'`
-- [ ] `form` (getter) — regresso a `SmzFormBuilder`
+- [x] `setLayout` — por breakpoint e `colType`
+- [x] `customizeStyles` — `group.styleClass`
+- [x] `customizeInputStyles` — `inputStyleClass`
+- [x] `hide` — grupo oculto
+- [x] `reorder` — ordem de `children` por `propertyName`
+- [x] `calendar` — criação + atualização; erro `property` com `'.'`
+- [x] `checkbox` — criação + atualização; erro `property` com `'.'`
+- [x] `checkboxGroup` — criação; erro `property` com `'.'`
+- [x] `dropdown` — criação + atualização; label/opções obrigatórios; erro `'.'`
+- [x] `linkedDropdown` — `dependsOn` + opções; erro `'.'`
+- [x] `multiselect` — criação + atualização; erro `'.'`
+- [x] `linkedMultiselect` — criação; erro `'.'`
+- [x] `colorPicker` — criação + atualização; erro `'.'`
+- [x] `currency` — criação + atualização; erro `'.'`
+- [x] `number` — criação + atualização; erro `'.'`
+- [x] `radioGroup` — criação + atualização; erro `'.'`
+- [x] `switch` — criação + atualização; erro `'.'`
+- [x] `textArea` — criação + atualização; erro `'.'`
+- [x] `contentMask` — criação + defaults de config; erro `'.'`
+- [x] `tagArea` — criação; erro `'.'`
+- [x] `autocompleteTagArea` — criação; erro `'.'`
+- [x] `text` — criação + atualização; erro `'.'`
+- [x] `text` + `validators().required` — toque e erro required
+- [x] `textButton` — criação (callback obrigatório); erro `'.'`
+- [x] `file` — criação + atualização; erro `'.'`
+- [x] `list` — criação; ramo que proíbe mudar `label`/`defaultValue` quando vêm de UI definitions
+- [x] `mask` — criação + atualização; erro `'.'`
+- [x] `password` — criação + atualização; erro `'.'`
+- [x] `password` (smoke) — presença no smoke agregado (não dispensa spec dedicada de API)
+- [x] `addPasswordConfirmation` — segundo controlo e validação `MustMatch`
+- [x] `tree` — criação + atualização; erro `'.'`
+- [x] `form` (getter) — regresso a `SmzFormBuilder`
 
 ---
 
@@ -255,7 +255,7 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ### `getSmzTemplate` (export em `form-group-builder.ts`)
 
-- [ ] Cobertura indireta via `setLayout` / `useLayout` (UI def.) em todos os breakpoints `EXTRA_SMALL` … `EXTRA_LARGE`
+- [x] Cobertura indireta via `setLayout` / `useLayout` (UI def.) em todos os breakpoints `EXTRA_SMALL` … `EXTRA_LARGE` — contrato `getSmzTemplate-all-breakpoints-via-setLayout` em [`smz-form-group-builder.spec.ts`](harness/smz-form-group-builder.spec.ts)
 
 ---
 

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { HarnessFormBuilderContractsPageComponent } from './harness-forms/harness-form-builder-contracts-page.component';
+import { HarnessFormGroupBuilderContractsPageComponent } from './harness-forms/harness-form-group-builder-contracts-page.component';
 import { HarnessFormsPageComponent } from './harness-forms/harness-forms-page.component';
 
 export const routes: Routes = [
@@ -11,6 +12,10 @@ export const routes: Routes = [
   {
     path: 'harness/form-builder-contracts',
     component: HarnessFormBuilderContractsPageComponent,
+  },
+  {
+    path: 'harness/form-group-builder-contracts',
+    component: HarnessFormGroupBuilderContractsPageComponent,
   },
   {
     path: 'harness/forms/:caseId',

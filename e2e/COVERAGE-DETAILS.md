@@ -14,6 +14,7 @@ Complemento de [`e2e/COVERAGE.md`](COVERAGE.md): rotas, matrizes e referências.
 
 - **Harness:** `/harness/forms/<caseId>`, `data-testid` `harness-forms-<caseId>`
 - **Harness (SmzFormBuilder contracts):** `/harness/form-builder-contracts`, `data-testid` `harness-form-builder-contracts-root` — ver [`e2e/harness/smz-form-builder.spec.ts`](harness/smz-form-builder.spec.ts)
+- **Harness (SmzFormGroupBuilder contracts):** `/harness/form-group-builder-contracts`, `data-testid` `harness-form-group-builder-contracts-root` — ver [`e2e/harness/smz-form-group-builder.spec.ts`](harness/smz-form-group-builder.spec.ts)
 - **Demos:** `/forms#<useCaseId>`, `data-testid` `demo-forms-<useCaseId>`
 
 Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único `label-help-tooltip-popover`.
@@ -36,7 +37,7 @@ Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único 
 
 ## Ficheiros E2E (repo)
 
-**Forms (builders):** [`e2e/harness/smz-form-builder.spec.ts`](harness/smz-form-builder.spec.ts) (`SmzFormBuilder`); um ficheiro `*.spec.ts` por classe de builder — ver convenção em [`e2e/COVERAGE.md`](COVERAGE.md).
+**Forms (builders):** [`e2e/harness/smz-form-builder.spec.ts`](harness/smz-form-builder.spec.ts) (`SmzFormBuilder`); [`e2e/harness/smz-form-group-builder.spec.ts`](harness/smz-form-group-builder.spec.ts) (`SmzFormGroupBuilder`); um ficheiro `*.spec.ts` por classe de builder — ver convenção em [`e2e/COVERAGE.md`](COVERAGE.md).
 
 **UI spec / registry / render:**
 

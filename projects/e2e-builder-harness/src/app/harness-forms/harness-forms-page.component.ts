@@ -68,7 +68,11 @@ export class HarnessFormsPageComponent {
     { initialValue: '' },
   );
 
-  protected readonly isFormBuilderScenario = computed(() => this.caseId().startsWith('smz-form-builder-'));
+  protected readonly isFormBuilderScenario = computed(
+    () =>
+      this.caseId().startsWith('smz-form-builder-')
+      || this.caseId().startsWith('smz-form-group-builder-'),
+  );
 
   protected readonly statusChangeCount = signal(0);
   protected readonly submitEventCount = signal(0);
