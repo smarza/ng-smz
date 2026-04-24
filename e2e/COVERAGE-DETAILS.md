@@ -16,6 +16,10 @@ Complemento de [`e2e/COVERAGE.md`](COVERAGE.md): rotas, matrizes e referências.
 - **Harness (SmzFormBuilder contracts):** `/harness/form-builder-contracts`, `data-testid` `harness-form-builder-contracts-root` — ver [`e2e/harness/smz-form-builder.spec.ts`](harness/smz-form-builder.spec.ts)
 - **Harness (SmzFormGroupBuilder contracts):** `/harness/form-group-builder-contracts`, `data-testid` `harness-form-group-builder-contracts-root` — ver [`e2e/harness/smz-form-group-builder.spec.ts`](harness/smz-form-group-builder.spec.ts)
 - **Harness (SmzFormInputBuilder contracts):** `/harness/form-input-builder-contracts`, `data-testid` `harness-form-input-builder-contracts-root` — ver [`e2e/harness/smz-form-input-builder.spec.ts`](harness/smz-form-input-builder.spec.ts)
+- **Harness (SmzFormTooltipHelpBuilder contracts):** `/harness/form-tooltip-help-builder-contracts`, `data-testid` `harness-form-tooltip-help-builder-contracts-root` — ver [`e2e/harness/smz-form-tooltip-help-builder.spec.ts`](harness/smz-form-tooltip-help-builder.spec.ts)
+- **Harness (SmzFormCustomTooltipBuilder contracts):** `/harness/form-custom-tooltip-builder-contracts`, `data-testid` `harness-form-custom-tooltip-builder-contracts-root` — ver [`e2e/harness/smz-form-custom-tooltip-builder.spec.ts`](harness/smz-form-custom-tooltip-builder.spec.ts)
+- **Harness (SmzFormPopoverBuilder contracts):** `/harness/form-popover-builder-contracts`, `data-testid` `harness-form-popover-builder-contracts-root` — ver [`e2e/harness/smz-form-popover-builder.spec.ts`](harness/smz-form-popover-builder.spec.ts)
+- **Harness (SmzFormConditionalTooltipBuilder contracts):** `/harness/form-conditional-tooltip-builder-contracts`, `data-testid` `harness-form-conditional-tooltip-builder-contracts-root` — ver [`e2e/harness/smz-form-conditional-tooltip-builder.spec.ts`](harness/smz-form-conditional-tooltip-builder.spec.ts)
 - **Demos:** `/forms#<useCaseId>`, `data-testid` `demo-forms-<useCaseId>`
 
 Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único `label-help-tooltip-popover`.
@@ -38,7 +42,7 @@ Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único 
 
 ## Ficheiros E2E (repo)
 
-**Forms (builders):** [`e2e/harness/smz-form-builder.spec.ts`](harness/smz-form-builder.spec.ts) (`SmzFormBuilder`); [`e2e/harness/smz-form-group-builder.spec.ts`](harness/smz-form-group-builder.spec.ts) (`SmzFormGroupBuilder`); [`e2e/harness/smz-form-input-builder.spec.ts`](harness/smz-form-input-builder.spec.ts) (`SmzFormInputBuilder`); um ficheiro `*.spec.ts` por classe de builder — ver convenção em [`e2e/COVERAGE.md`](COVERAGE.md).
+**Forms (builders):** [`e2e/harness/smz-form-builder.spec.ts`](harness/smz-form-builder.spec.ts) (`SmzFormBuilder`); [`e2e/harness/smz-form-group-builder.spec.ts`](harness/smz-form-group-builder.spec.ts) (`SmzFormGroupBuilder`); [`e2e/harness/smz-form-input-builder.spec.ts`](harness/smz-form-input-builder.spec.ts) (`SmzFormInputBuilder`); [`e2e/harness/smz-form-tooltip-help-builder.spec.ts`](harness/smz-form-tooltip-help-builder.spec.ts) (`SmzFormTooltipHelpBuilder`); [`e2e/harness/smz-form-custom-tooltip-builder.spec.ts`](harness/smz-form-custom-tooltip-builder.spec.ts) (`SmzFormCustomTooltipBuilder`); [`e2e/harness/smz-form-popover-builder.spec.ts`](harness/smz-form-popover-builder.spec.ts) (`SmzFormPopoverBuilder`); [`e2e/harness/smz-form-conditional-tooltip-builder.spec.ts`](harness/smz-form-conditional-tooltip-builder.spec.ts) (`SmzFormConditionalTooltipBuilder`); um ficheiro `*.spec.ts` por classe de builder — ver convenção em [`e2e/COVERAGE.md`](COVERAGE.md).
 
 **UI spec / registry / render:**
 

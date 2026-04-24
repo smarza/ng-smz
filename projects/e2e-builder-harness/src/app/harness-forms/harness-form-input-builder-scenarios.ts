@@ -14,10 +14,6 @@ export const HARNESS_FORM_INPUT_BUILDER_SCENARIO_IDS = [
   'smz-form-input-builder-disable',
   'smz-form-input-builder-exclude-from-response',
   'smz-form-input-builder-override-response-format',
-  'smz-form-input-builder-with-help',
-  'smz-form-input-builder-with-custom-tooltip',
-  'smz-form-input-builder-with-popover',
-  'smz-form-input-builder-with-conditional-tooltip',
   'smz-form-input-builder-visibility-condition',
   'smz-form-input-builder-visibility-function',
   'smz-form-input-builder-data-dependency-some',
@@ -50,10 +46,6 @@ export function getHarnessFormInputBuilderConfig(caseId: string): SmzForm<unknow
     'smz-form-input-builder-disable': buildInputDisable,
     'smz-form-input-builder-exclude-from-response': buildExcludeFromResponse,
     'smz-form-input-builder-override-response-format': buildOverrideResponseFormat,
-    'smz-form-input-builder-with-help': buildWithHelp,
-    'smz-form-input-builder-with-custom-tooltip': buildWithCustomTooltip,
-    'smz-form-input-builder-with-popover': buildWithPopover,
-    'smz-form-input-builder-with-conditional-tooltip': buildWithConditionalTooltip,
     'smz-form-input-builder-visibility-condition': buildVisibilityCondition,
     'smz-form-input-builder-visibility-function': buildVisibilityFunction,
     'smz-form-input-builder-data-dependency-some': buildDataDependencySome,
@@ -166,68 +158,6 @@ function buildOverrideResponseFormat(): FormConfig {
         '2',
       )
         .overrideResponseFormat('IdOnly')
-    .group
-    .form
-    .build();
-}
-
-function buildWithHelp(): FormConfig {
-  return new SmzFormBuilder<unknown>()
-    .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .text('helpField', 'With help icon', '')
-        .withHelp('Harness help message for input builder.')
-          .input
-    .group
-    .form
-    .build();
-}
-
-function buildWithCustomTooltip(): FormConfig {
-  return new SmzFormBuilder<unknown>()
-    .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .text('customTipField', 'Custom tooltip field', '')
-        .withCustomTooltip('Custom tooltip body.')
-          .withStyleClass('harness-probe-custom-tooltip-icon')
-          .withPosition('left')
-          .input
-    .group
-    .form
-    .build();
-}
-
-function buildWithPopover(): FormConfig {
-  return new SmzFormBuilder<unknown>()
-    .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .text('popoverField', 'Popover field', '')
-        .withPopover('<strong>Popover</strong> HTML for harness.')
-          .withButtonIcon('fa-regular fa-circle-question')
-          .withButtonStyleClass('p-button-secondary harness-probe-popover-button')
-          .input
-    .group
-    .form
-    .build();
-}
-
-function buildWithConditionalTooltip(): FormConfig {
-  return new SmzFormBuilder<unknown>()
-    .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .text('condTipField', 'Type show for conditional tooltip', '')
-        .withConditionalTooltip((formValues: { condTipField?: string } | null | undefined) => {
-          const value = formValues?.condTipField;
-
-          if (value === 'show') {
-            return 'Conditional tooltip resolved.';
-          }
-
-          return null;
-        })
-          .withStyleClass('harness-probe-conditional-tooltip-icon')
-          .withPosition('right')
-          .input
     .group
     .form
     .build();

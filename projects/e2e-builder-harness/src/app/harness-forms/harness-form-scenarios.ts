@@ -6,6 +6,16 @@ import { Validators } from '@angular/forms';
 import { SmzFormBuilder, type SmzForm } from '@ngx-smz/core';
 import { getHarnessFormGroupBuilderConfig, HARNESS_FORM_GROUP_BUILDER_SCENARIO_IDS } from './harness-form-group-builder-scenarios';
 import { getHarnessFormInputBuilderConfig, HARNESS_FORM_INPUT_BUILDER_SCENARIO_IDS } from './harness-form-input-builder-scenarios';
+import {
+  getHarnessFormCustomTooltipBuilderConfig,
+  HARNESS_FORM_CUSTOM_TOOLTIP_BUILDER_SCENARIO_IDS,
+} from './harness-form-custom-tooltip-builder-scenarios';
+import {
+  getHarnessFormConditionalTooltipBuilderConfig,
+  HARNESS_FORM_CONDITIONAL_TOOLTIP_BUILDER_SCENARIO_IDS,
+} from './harness-form-conditional-tooltip-builder-scenarios';
+import { getHarnessFormPopoverBuilderConfig, HARNESS_FORM_POPOVER_BUILDER_SCENARIO_IDS } from './harness-form-popover-builder-scenarios';
+import { getHarnessFormTooltipHelpBuilderConfig, HARNESS_FORM_TOOLTIP_HELP_BUILDER_SCENARIO_IDS } from './harness-form-tooltip-help-builder-scenarios';
 
 type FormConfig = ReturnType<SmzFormBuilder<unknown>['build']>;
 
@@ -47,6 +57,10 @@ export const HARNESS_FORM_SCENARIO_IDS = [
   'smz-form-builder-submit-enter',
   ...HARNESS_FORM_GROUP_BUILDER_SCENARIO_IDS,
   ...HARNESS_FORM_INPUT_BUILDER_SCENARIO_IDS,
+  ...HARNESS_FORM_TOOLTIP_HELP_BUILDER_SCENARIO_IDS,
+  ...HARNESS_FORM_CUSTOM_TOOLTIP_BUILDER_SCENARIO_IDS,
+  ...HARNESS_FORM_POPOVER_BUILDER_SCENARIO_IDS,
+  ...HARNESS_FORM_CONDITIONAL_TOOLTIP_BUILDER_SCENARIO_IDS,
 ] as const;
 
 export type HarnessFormScenarioId = (typeof HARNESS_FORM_SCENARIO_IDS)[number];
@@ -85,6 +99,30 @@ export function getHarnessFormConfig(caseId: string): SmzForm<unknown> | undefin
   const build = builders[caseId];
 
   if (build === undefined) {
+    const tooltipHelpConfig = getHarnessFormTooltipHelpBuilderConfig(caseId);
+
+    if (tooltipHelpConfig !== undefined) {
+      return tooltipHelpConfig;
+    }
+
+    const customTooltipConfig = getHarnessFormCustomTooltipBuilderConfig(caseId);
+
+    if (customTooltipConfig !== undefined) {
+      return customTooltipConfig;
+    }
+
+    const popoverConfig = getHarnessFormPopoverBuilderConfig(caseId);
+
+    if (popoverConfig !== undefined) {
+      return popoverConfig;
+    }
+
+    const conditionalTooltipConfig = getHarnessFormConditionalTooltipBuilderConfig(caseId);
+
+    if (conditionalTooltipConfig !== undefined) {
+      return conditionalTooltipConfig;
+    }
+
     const inputBuilderConfig = getHarnessFormInputBuilderConfig(caseId);
 
     if (inputBuilderConfig !== undefined) {

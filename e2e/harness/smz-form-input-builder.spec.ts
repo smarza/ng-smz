@@ -10,10 +10,6 @@ const harnessFormInputBuilderScenarioIds = [
   'smz-form-input-builder-disable',
   'smz-form-input-builder-exclude-from-response',
   'smz-form-input-builder-override-response-format',
-  'smz-form-input-builder-with-help',
-  'smz-form-input-builder-with-custom-tooltip',
-  'smz-form-input-builder-with-popover',
-  'smz-form-input-builder-with-conditional-tooltip',
   'smz-form-input-builder-visibility-condition',
   'smz-form-input-builder-visibility-function',
   'smz-form-input-builder-data-dependency-some',
@@ -111,37 +107,6 @@ test.describe('SmzFormInputBuilder', () => {
     const jsonText = await page.getByTestId('harness-form-last-data-json').textContent();
     const parsed = JSON.parse(jsonText ?? '{}') as { formatIdOnly?: string };
     expect(parsed.formatIdOnly).toBe('2');
-  });
-
-  test('withHelp — help icon with default question styling', async ({ page }) => {
-    await navigateToHarnessFormCase(page, 'smz-form-input-builder-with-help');
-    const helpIcon = page.locator('smz-label').filter({ hasText: 'With help icon' }).locator('.fa-circle-question');
-    await expect(helpIcon.first()).toBeVisible();
-  });
-
-  test('withCustomTooltip — custom icon class from builder', async ({ page }) => {
-    await navigateToHarnessFormCase(page, 'smz-form-input-builder-with-custom-tooltip');
-    const root = page.getByTestId(getHarnessFormsTestId('smz-form-input-builder-with-custom-tooltip'));
-    const icon = root.locator('i.harness-probe-custom-tooltip-icon').first();
-    await expect(icon).toBeAttached();
-    await expect(icon).toHaveClass(/harness-probe-custom-tooltip-icon/u);
-  });
-
-  test('withPopover — popover trigger button uses configured style class', async ({ page }) => {
-    await navigateToHarnessFormCase(page, 'smz-form-input-builder-with-popover');
-    await expect(page.locator('.harness-probe-popover-button').first()).toBeVisible();
-  });
-
-  test('withConditionalTooltip — warning icon class from builder after resolveMessage', async ({ page }) => {
-    await navigateToHarnessFormCase(page, 'smz-form-input-builder-with-conditional-tooltip');
-    const field = page.locator('#condTipField');
-    await field.fill('show');
-    await field.blur();
-    const root = page.getByTestId(getHarnessFormsTestId('smz-form-input-builder-with-conditional-tooltip'));
-    const icon = root.locator('i.harness-probe-conditional-tooltip-icon').first();
-    await expect.poll(async () => icon.count(), { timeout: 8000 }).toBe(1);
-    await expect(icon).toBeAttached();
-    await expect(icon).toHaveClass(/harness-probe-conditional-tooltip-icon/u);
   });
 
   test('setVisibilityCondition — dependent text appears when toggle matches', async ({ page }) => {

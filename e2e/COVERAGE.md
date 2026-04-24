@@ -113,31 +113,31 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ### `SmzFormTooltipHelpBuilder`
 
-- [ ] instanciação a partir de `withHelp`
-- [ ] `withStyleClass`
-- [ ] `withPosition` — `top` | `bottom` | `left` | `right`
-- [ ] `input` (getter) — fim da cadeia
+- [x] instanciação a partir de `withHelp`
+- [x] `withStyleClass`
+- [x] `withPosition` — `top` | `bottom` | `left` | `right`
+- [x] `input` (getter) — fim da cadeia
 
 ### `SmzFormCustomTooltipBuilder`
 
-- [ ] instanciação a partir de `withCustomTooltip`
-- [ ] `withStyleClass`
-- [ ] `withPosition` — `top` | `bottom` | `left` | `right`
-- [ ] `input` (getter)
+- [x] instanciação a partir de `withCustomTooltip`
+- [x] `withStyleClass`
+- [x] `withPosition` — `top` | `bottom` | `left` | `right`
+- [x] `input` (getter)
 
 ### `SmzFormPopoverBuilder`
 
-- [ ] instanciação a partir de `withPopover`
-- [ ] `withButtonIcon`
-- [ ] `withButtonStyleClass`
-- [ ] `input` (getter)
+- [x] instanciação a partir de `withPopover`
+- [x] `withButtonIcon`
+- [x] `withButtonStyleClass`
+- [x] `input` (getter)
 
 ### `SmzFormConditionalTooltipBuilder`
 
-- [ ] instanciação + `resolveMessage`
-- [ ] `withStyleClass`
-- [ ] `withPosition` — `top` | `bottom` | `left` | `right`
-- [ ] `input` (getter)
+- [x] instanciação + `resolveMessage`
+- [x] `withStyleClass`
+- [x] `withPosition` — `top` | `bottom` | `left` | `right`
+- [x] `input` (getter)
 
 ---
 
