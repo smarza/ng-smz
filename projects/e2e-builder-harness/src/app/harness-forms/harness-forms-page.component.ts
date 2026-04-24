@@ -71,7 +71,8 @@ export class HarnessFormsPageComponent {
   protected readonly isFormBuilderScenario = computed(
     () =>
       this.caseId().startsWith('smz-form-builder-')
-      || this.caseId().startsWith('smz-form-group-builder-'),
+      || this.caseId().startsWith('smz-form-group-builder-')
+      || this.caseId().startsWith('smz-form-input-builder-'),
   );
 
   protected readonly statusChangeCount = signal(0);
@@ -94,7 +95,10 @@ export class HarnessFormsPageComponent {
     response: SmzFormsResponse<unknown>,
     formHost?: { isValid: boolean } | null,
   ): void {
-    if (!this.caseId().startsWith('smz-form-builder-')) {
+    if (
+      !this.caseId().startsWith('smz-form-builder-')
+      && !this.caseId().startsWith('smz-form-input-builder-')
+    ) {
       return;
     }
 
@@ -107,7 +111,10 @@ export class HarnessFormsPageComponent {
   }
 
   protected onSubmit(_response: SmzFormsResponse<unknown>): void {
-    if (!this.caseId().startsWith('smz-form-builder-')) {
+    if (
+      !this.caseId().startsWith('smz-form-builder-')
+      && !this.caseId().startsWith('smz-form-input-builder-')
+    ) {
       return;
     }
 
@@ -115,7 +122,10 @@ export class HarnessFormsPageComponent {
   }
 
   protected onInitialStateChanged(_response: SmzFormsResponse<unknown>): void {
-    if (!this.caseId().startsWith('smz-form-builder-')) {
+    if (
+      !this.caseId().startsWith('smz-form-builder-')
+      && !this.caseId().startsWith('smz-form-input-builder-')
+    ) {
       return;
     }
 

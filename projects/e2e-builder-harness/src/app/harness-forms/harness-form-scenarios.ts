@@ -5,6 +5,7 @@
 import { Validators } from '@angular/forms';
 import { SmzFormBuilder, type SmzForm } from '@ngx-smz/core';
 import { getHarnessFormGroupBuilderConfig, HARNESS_FORM_GROUP_BUILDER_SCENARIO_IDS } from './harness-form-group-builder-scenarios';
+import { getHarnessFormInputBuilderConfig, HARNESS_FORM_INPUT_BUILDER_SCENARIO_IDS } from './harness-form-input-builder-scenarios';
 
 type FormConfig = ReturnType<SmzFormBuilder<unknown>['build']>;
 
@@ -45,6 +46,7 @@ export const HARNESS_FORM_SCENARIO_IDS = [
   'smz-form-builder-avoid-emit-load',
   'smz-form-builder-submit-enter',
   ...HARNESS_FORM_GROUP_BUILDER_SCENARIO_IDS,
+  ...HARNESS_FORM_INPUT_BUILDER_SCENARIO_IDS,
 ] as const;
 
 export type HarnessFormScenarioId = (typeof HARNESS_FORM_SCENARIO_IDS)[number];
@@ -83,6 +85,12 @@ export function getHarnessFormConfig(caseId: string): SmzForm<unknown> | undefin
   const build = builders[caseId];
 
   if (build === undefined) {
+    const inputBuilderConfig = getHarnessFormInputBuilderConfig(caseId);
+
+    if (inputBuilderConfig !== undefined) {
+      return inputBuilderConfig;
+    }
+
     return getHarnessFormGroupBuilderConfig(caseId);
   }
 

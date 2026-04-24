@@ -80,32 +80,32 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ## `SmzFormInputBuilder` (comum a todos os tipos de input)
 
-- [ ] `setLayout`
-- [ ] `customizeStyles`
-- [ ] `hide`
-- [ ] `hideLabel`
-- [ ] `disable`
-- [ ] `excludeFromResponse`
-- [ ] `overrideResponseFormat`
-- [ ] `withHelp` (→ `SmzFormTooltipHelpBuilder`)
-- [ ] `withCustomTooltip`
-- [ ] `withPopover`
-- [ ] `withConditionalTooltip`
-- [ ] `setVisibilityCondition`
-- [ ] `setVisibilityFunction` — visibilidade por função (não misturar com `setVisibilityCondition`)
-- [ ] `addDataDependency` — `some` / `none` e callback
-- [ ] `validators` — cadeia até `SmzFormInputValidatorBuilder` (`required` / `length` / `range` / `custom` / `email` → subsecção)
-- [ ] `placeAt` — `after` / `before` e erros (mesmo `propertyName`, posição inválida, destino inexistente)
-- [ ] `group` (getter)
+- [x] `setLayout`
+- [x] `customizeStyles`
+- [x] `hide`
+- [x] `hideLabel`
+- [x] `disable`
+- [x] `excludeFromResponse`
+- [x] `overrideResponseFormat`
+- [x] `withHelp` (→ `SmzFormTooltipHelpBuilder`)
+- [x] `withCustomTooltip`
+- [x] `withPopover`
+- [x] `withConditionalTooltip`
+- [x] `setVisibilityCondition`
+- [x] `setVisibilityFunction` — visibilidade por função (não misturar com `setVisibilityCondition`)
+- [x] `addDataDependency` — `some` / `none` e callback
+- [x] `validators` — cadeia até `SmzFormInputValidatorBuilder` (`required` / `length` / `range` / `custom` / `email` → subsecção)
+- [x] `placeAt` — `after` / `before` e erros (mesmo `propertyName`, posição inválida, destino inexistente)
+- [x] `group` (getter)
 
 ### `SmzFormInputValidatorBuilder`
 
-- [ ] `required` — efeito em calendar (`showButtonBar`) quando aplicável
-- [ ] `length`
-- [ ] `range`
-- [ ] `custom`
-- [ ] `email`
-- [ ] `input` (getter) — fim da cadeia
+- [x] `required` — efeito em calendar (`showButtonBar`) quando aplicável
+- [x] `length`
+- [x] `range`
+- [x] `custom`
+- [x] `email`
+- [x] `input` (getter) — fim da cadeia
 
 ---
 
