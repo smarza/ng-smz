@@ -1,4 +1,4 @@
-@import "./responsive.scss";
+@use "./responsive" as *;
 
 .smz-dialog-minimized {
   z-index: -1 !important;

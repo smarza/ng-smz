@@ -8,6 +8,15 @@ import flatten from 'lodash-es/flatten';
 import { GlobalInjector } from '../../common/services/global-injector';
 import { UntypedFormGroup } from '@angular/forms';
 import { generateGUID } from '../../common/utils/guid-generator';
+
+/**
+ * Fluent builder for the entire form model ({@link SmzForm}).
+ *
+ * **Entry point:** start with `new SmzFormBuilder<T>()` (standalone) or obtain via
+ * {@link SmzDialogBuilder.form} when the form is hosted inside a dialog. Always add at least
+ * one {@link SmzFormBuilder.group} before defining controls, then call {@link SmzFormBuilder.build}
+ * to get immutable state for `smz-form-group` / form features.
+ */
 export class SmzFormBuilder<TResponse> {
   private defaultConfig = GlobalInjector.config.dialogs;
   public formState: SmzForm<TResponse> = {
@@ -39,6 +48,10 @@ export class SmzFormBuilder<TResponse> {
 
   public createdByUiDefinitions = false;
 
+  /**
+   * @param dialogBuilderRef When non-null, this builder is owned by a dialog feature (see {@link SmzDialogBuilder.form}).
+   * @param state Optional existing {@link SmzForm} to mutate (e.g. UI definition hydration).
+   */
   constructor(public dialogBuilderRef: SmzDialogBuilder<TResponse> = null, state: SmzForm<TResponse> = null) {
     if (state !== null && state !== undefined) {
       this.formState = state;
@@ -49,11 +62,17 @@ export class SmzFormBuilder<TResponse> {
     }
   }
 
+  /** Turns on form debug logging in the form group component. */
   public debugMode(): SmzFormBuilder<TResponse> {
     this.formState.isDebug = true;
     return this;
   }
 
+  /**
+   * Appends a new form group and returns a builder to add controls, layout, and validators.
+   * @param name Optional group title; when set, the group can show a heading.
+   * @param key Optional key used to identify the group in advanced scenarios (e.g. hide/show, reactions).
+   */
   public group(name: string = null, key: string = null): SmzFormGroupBuilder<TResponse> {
     if (this.createdByUiDefinitions) {
       return new SmzFormGroupBuilder(this, this.formState.groups[this.formState.groups.length - 1]);
@@ -64,26 +83,43 @@ export class SmzFormBuilder<TResponse> {
     return new SmzFormGroupBuilder(this, group);
   }
 
+  /** If set, submitted data keeps nested object shape instead of flattening. */
   public disableFlattenResponse(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.flattenResponse = false;
     return this;
   }
 
+  /**
+   * When true, per-control custom “on load” logic runs as the form is initialized
+   * (e.g. derived defaults).
+   */
   public runCustomFunctionsOnLoad(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.runCustomFunctionsOnLoad = true;
     return this;
   }
 
+  /**
+   * Emits output events for all controls on first load, not only on user interaction
+   * (use when consumers need a full initial snapshot).
+   */
   public emitAllOutputsOnLoad(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.emitAllOutputsOnLoad = true;
     return this;
   }
 
+  /**
+   * Replaces the default “after change” behavior with a custom hook (advanced integration).
+   * Prefer control-level and group-level configuration when possible.
+   */
   public setCustomBehavior(callback: (data: SmzFormsResponse<TResponse>, config: SmzForm<TResponse>, form: UntypedFormGroup, outputEvents: Record<string, unknown>) => void): SmzFormBuilder<TResponse> {
     this.formState.functions.customBehavior = callback;
     return this;
   }
 
+  /**
+   * Sets the separator used in flattened response keys for nested data (e.g. `parent_child`).
+   * The dot (`.`) is not allowed because it is reserved for nested object paths.
+   */
   public withNestedResponseKeySeparator(separator: string): SmzFormBuilder<TResponse> {
     if (separator === '.') {
       throw Error('Separator cannot be a dot (.)');
@@ -93,6 +129,11 @@ export class SmzFormBuilder<TResponse> {
     return this;
   }
 
+  /**
+   * Sets default values on existing control definitions by `propertyName`.
+   * **Requires** at least one group with controls. Unlike {@link applyData}, values are
+   * applied directly as stored default values in the form model.
+   */
   public applyValues(...values: { propertyName: string, value: unknown }[]): SmzFormBuilder<TResponse> {
 
     if (this.formState.groups.length === 0) {
@@ -111,6 +152,10 @@ export class SmzFormBuilder<TResponse> {
     return this;
   }
 
+  /**
+   * Merges a data object into existing controls (handles simple-entity values by id).
+   * **Requires** at least one group. Set `debug` to log merge steps in the console.
+   */
   public applyData(data: Record<string, unknown>, debug: boolean = false): SmzFormBuilder<TResponse> {
 
     if (this.formState.groups.length === 0) {
@@ -165,11 +210,13 @@ export class SmzFormBuilder<TResponse> {
     return this;
   }
 
+  /** Debounce in ms for value emissions / validation feedback (form-level). */
   public setDebounceTime(debouceTime: number): SmzFormBuilder<TResponse> {
     this.formState.behaviors.debounceTime = debouceTime;
     return this;
   }
 
+  /** Binds value updates to blur so emissions fire when leaving a field, not on every keystroke. */
   public emitChangesOnFocusExit(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.updateOn = 'blur';
     this.formState.behaviors.skipEmitChangesOnLoad = true;
@@ -182,36 +229,49 @@ export class SmzFormBuilder<TResponse> {
   //   return this;
   // }
 
+  /** When appropriate for the host, allows submitting the form on Enter. */
   public enableSubmitOnEnter(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.submitOnEnter = true;
     return this;
   }
 
+  /** Emits on every `change` event (as opposed to blur/submit). */
   public emitChangesOnAllChanges(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.updateOn = 'change';
     return this;
   }
 
 
+  /** Skips the first emit pass after the form is built (avoids “dirty on load” in some UIs). */
   public avoidEmitChangesOnLoad(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.skipEmitChangesOnLoad = true;
     return this;
   }
 
+  /** When validation yields multiple issues, show all messages instead of only the first. */
   public showMultipleErrorsMessages(): SmzFormBuilder<TResponse> {
     this.formState.behaviors.showMultipleErrorMessages = true;
     return this;
   }
 
+  /**
+   * Form-level custom validator: return `true` if the form is valid for your custom rules.
+   * Works alongside Angular validators on each control.
+   */
   public setCustomValidator(callback: (data: SmzFormsResponse<TResponse>, formGroup: UntypedFormGroup) => boolean): SmzFormBuilder<TResponse> {
     this.formState.functions.customValidator = callback;
     return this;
   }
 
+  /** When this form was created from a dialog, returns the parent {@link SmzDialogBuilder}. */
   public get dialog(): SmzDialogBuilder<TResponse> {
     return this.dialogBuilderRef;
   }
 
+  /**
+   * Finalizes the form model. Throws if any duplicate `propertyName` exists across groups.
+   * The returned state is what `smz-form-group` consumes as `[config]`.
+   */
   public build(): SmzForm<TResponse> {
 
     if (!allInputsMustHaveUniquePropertyNames(this.formState.groups)) {
@@ -221,6 +281,10 @@ export class SmzFormBuilder<TResponse> {
     return this.formState;
   }
 
+  /**
+   * Switches to UI-definition–driven form construction (server or bundle definitions).
+   * Call once; further fluent API usage follows the UI definition builder.
+   */
   public fromUiDefinition(entity: string): SmzFormUiDefinitionBuilder<TResponse> {
     if (this.createdByUiDefinitions) {
       throw Error('Form already created from ui definition.');

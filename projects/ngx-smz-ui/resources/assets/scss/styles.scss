@@ -1,51 +1,50 @@
 /* EXTRAS */
-@import "./extras/extras.scss";
+@use "./extras/extras" as *;
 
 /* PRETTY JSON */
-@import "./extras/pretty-json.scss";
+@use "./extras/pretty-json" as *;
 
 /* SMZ-TABLES */
-@import "./smz-tables.scss";
+@use "./smz-tables" as *;
 
 /* SMZ-TREES */
-@import "./smz-trees.scss";
+@use "./smz-trees" as *;
 
 /* COLORS */
-@import "./extras/colors.scss";
+@use "./extras/colors" as *;
 
 /* DIVIDERS */
-@import "./extras/dividers.scss";
+@use "./extras/dividers" as *;
 
 /* PÁGINAS DE ERRO E NOTFOUND */
-@import "./pages/app-exceptions.scss";
+@use "./pages/app-exceptions" as *;
 
 /* DIALOGS */
-@import "./smz-dialogs.scss";
+@use "./smz-dialogs" as *;
 
 /* DOCKS */
-@import "./smz-dock.scss";
+@use "./smz-dock" as *;
 
 /* FORMS */
-@import "./smz-forms.scss";
+@use "./smz-forms" as *;
 
 /* DOCUMENTS */
-@import "./documents/documents.scss";
+@use "./documents/documents" as *;
 
 /* BROWSER STUFFS */
-@import "./extras/browser.scss";
+@use "./extras/browser" as *;
 
-@import "./smz-prime-fix";
+@use "./smz-prime-fix" as *;
 
 /* OVERLAY DO PRIME */
-@import "./overlay-panel/overlay-panel.scss";
+@use "./overlay-panel/overlay-panel" as *;
 
 /* FOI FEITO UM OVERRIDE DO PRIME GRID ORIGINAL PARA ADICIONAR !IMPORTANT */
-@import './prime-grid/grid';
+@use './prime-grid/grid' as *;
 
 /* PRIME ICONS */
-@import "primeicons/primeicons.css";
+@use "primeicons/primeicons.css" as *;
 
 /* ANIMATIONS */
 // @import "hover.css/css/hover-min.css";
-@import "animate.css/animate.min.css";
-
+@use "animate.css/animate.min.css" as *;

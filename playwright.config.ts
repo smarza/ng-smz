@@ -31,6 +31,14 @@ export default defineConfig({
       },
       testMatch: /(ui-spec-ui-render|ui-spec-registry-|ui-spec-protocol-).*\.spec\.ts$/,
     },
+    {
+      name: 'chromium-harness',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:4107',
+      },
+      testMatch: /harness\/.*\.spec\.ts$/,
+    },
   ],
   webServer: [
     {
@@ -42,6 +50,12 @@ export default defineConfig({
     {
       command: 'pnpm run start:ui-spec-demo',
       url: 'http://localhost:4106',
+      reuseExistingServer: !isContinuousIntegration,
+      timeout: 120_000,
+    },
+    {
+      command: 'pnpm run start:e2e-builder-harness',
+      url: 'http://localhost:4107',
       reuseExistingServer: !isContinuousIntegration,
       timeout: 120_000,
     },

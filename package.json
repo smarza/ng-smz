@@ -12,6 +12,7 @@
     "start:hephaestus": "ng serve --project hephaestus --port 4290 --no-hmr",
     "start:demos": "ng serve --project demos --port 4105 --no-hmr",
     "start:ui-spec-demo": "ng serve --project ui-spec-demo --port 4106 --no-hmr",
+    "start:e2e-builder-harness": "ng serve --project e2e-builder-harness --port 4107 --no-hmr",
     "start:pwa-demo": "ng serve --project pwa-demo --port 4206",
     "build:overview": "ng build --project overview",
     "build:demos": "ng build --project demos",

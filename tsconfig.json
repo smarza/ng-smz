@@ -17,6 +17,9 @@
     },
     {
       "path": "./projects/athena/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/e2e-builder-harness/tsconfig.app.json"
     }
   ]
 }
