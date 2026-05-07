@@ -1859,9 +1859,21 @@ export class SmzFormPasswordBuilder<TResponse> extends SmzFormInputBuilder<SmzFo
   }
 }
 
-export class SmzFormInputValidatorBuilder<TInput, TResponse> {
+export class SmzFormInputValidatorBuilder<TInput, TResponse>
+  extends SmzBuilderUtilities<SmzFormInputValidatorBuilder<TInput, TResponse>> {
+  protected override that = this;
   constructor(public inputRefBuilder: TInput, private inputRef: SmzFormsBaseControl, public groupBuilderRef: SmzFormGroupBuilder<TResponse>) {
-    inputRef.validatorsPreset = {};
+    super();
+
+    const previousValidatorsPreset = inputRef.validatorsPreset;
+    inputRef.validatorsPreset = {
+      isRequired: false,
+      max: null,
+      maxLength: null,
+      min: null,
+      minLength: null,
+      ...previousValidatorsPreset
+    };
 
     inputRef.advancedSettings = {
       validators: [],

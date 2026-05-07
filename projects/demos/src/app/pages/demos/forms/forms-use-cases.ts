@@ -89,13 +89,12 @@ function buildAllInputs(): FormConfig {
         .group
 
       .checkboxGroup('info_input4', 'I\'m required', [
-        { id: '1', name: 'Option 1' },
+        { id: '1', name: 'Option 1 1' },
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
       ])
         .setLayout('EXTRA_SMALL', 'col-4')
         .validators()
-          .required()
           .input
         .group
 
@@ -731,6 +730,80 @@ function buildMultipleGroups(): FormConfig {
     .build();
 }
 
+function buildValidatorUtilities(): FormConfig {
+  /**
+   * Altere para false e recompile o demo: chamadas dentro de .if()…endIf não rodam.
+   * Avaliação em tempo de montagem do builder, não em tempo de execução do formulário.
+   */
+  const strictBuildTimeRules = true;
+
+  return new SmzFormBuilder<{
+    demoProductCode: string;
+    demoOptionalNotes: string;
+    demoNickname: string;
+    demoWorkEmail: string;
+  }>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .text('demoProductCode', 'Código do produto', 'Ex.: AB12 (2–12 caracteres)')
+        .setLayout('EXTRA_SMALL', 'col-12')
+        .validators()
+          .length(2, 12)
+          .if(strictBuildTimeRules)
+            .required()
+          .endIf
+        .input
+        .withHelp(
+          'Sempre: .length(2, 12). Dentro de .if(strictBuildTimeRules): .required(). ' +
+            'strictBuildTimeRules está em forms-use-cases.ts (recompile após mudar).'
+        )
+        .input
+        .group
+
+      .text('demoOptionalNotes', 'Notas opcionais', 'Pode ficar vazio — não é obrigatório')
+        .setLayout('EXTRA_SMALL', 'col-12')
+        .validators()
+        .input
+        .withHelp(
+          'Somente .validators().input — sem .required(). Mostra que chamar validators() ' +
+            'não torna o campo obrigatório por causa do preset isRequired: false.'
+        )
+        .input
+        .group
+
+      .text('demoNickname', 'Apelido', 'Se strict = true: mín. 3 e máx. 32 caracteres')
+        .setLayout('EXTRA_SMALL', 'col-12')
+        .validators()
+          .if(strictBuildTimeRules)
+            .length(3, 32)
+          .endIf
+        .input
+        .withHelp(
+          'Só aplica .length(3, 32) quando strictBuildTimeRules é true. ' +
+            'Se false e recompilar, o campo não tem regra de tamanho.'
+        )
+        .input
+        .group
+
+      .text('demoWorkEmail', 'E-mail corporativo', 'Formato válido se preenchido')
+        .setLayout('EXTRA_SMALL', 'col-12')
+        .validators()
+          .if(strictBuildTimeRules)
+            .email()
+          .endIf
+        .input
+        .withHelp(
+          'Dentro de .if(strictBuildTimeRules): .email() (valida formato quando há texto). ' +
+            'Não chama .required() — vazio é aceito.'
+        )
+        .input
+        .group
+
+      .form
+    .build();
+}
+
 // ────────────────────────────────────────────────────────
 // Snippets
 // ────────────────────────────────────────────────────────
@@ -1055,12 +1128,39 @@ const SNIPPET_MULTIPLE_GROUPS = `new SmzFormBuilder<any>()
     .form
   .build();`;
 
+const SNIPPET_VALIDATOR_UTILITIES = `// strictBuildTimeRules: evaluated when the spec is built (change + rebuild), not when the user types.
+const strictBuildTimeRules = true;
+
+new SmzFormBuilder()
+  .group()
+    .text('demoProductCode', 'Código do produto', 'AB12')
+      .validators()
+        .length(2, 12)
+        .if(strictBuildTimeRules)
+          .required()
+        .endIf
+      .input
+      .withHelp('Tooltip explica o padrão .if / .endIf nos validators')
+      .input
+      .group
+    .text('demoOptionalNotes', 'Notas opcionais', '')
+      .validators().input
+      .group
+  .form
+  .build();`;
+
 export const FORMS_USE_CASES: FormUseCase[] = [
   {
     id: 'visibility-condition',
     title: 'Visibility condition',
     getConfig: buildVisibilityCondition,
     snippet: SNIPPET_VISIBILITY,
+  },
+  {
+    id: 'validator-utilities',
+    title: 'Validators: if / endIf (build-time)',
+    getConfig: buildValidatorUtilities,
+    snippet: SNIPPET_VALIDATOR_UTILITIES,
   },
   {
     id: 'all-inputs',
