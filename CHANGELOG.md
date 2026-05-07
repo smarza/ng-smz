@@ -46,6 +46,18 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.17] - 2026-05-07
+
+### Corrigido
+
+- **`@ngx-smz/core` / `ngx-smz-ui`**: `SmzFormInputValidatorBuilder` passa a fundir `validatorsPreset` com valores por omissão (`isRequired: false`, limites `null`) em vez de `= {}`, evitando que só `.validators()` sem `.required()` herde **`Validators.required`** do default global (`forms.validators.isRequired`).
+
+### Adicionado
+
+- **`@ngx-smz/core` / `ngx-smz-ui`**: `SmzFormInputValidatorBuilder` estende **`SmzBuilderUtilities`** (`if`, `ifDevelopment`, `ifProduction`, `endIf`, `for`) no encadeamento de validadores.
+- **Demos**: caso **Validators: if / endIf (build-time)** (`validator-utilities`) em `projects/demos/.../forms-use-cases.ts`.
+- **E2E**: `e2e/forms/smz-form-input-validator-builder.spec.ts` (projeto Playwright `chromium-demos`); matriz atualizada em `e2e/COVERAGE.md` e `e2e/COVERAGE-DETAILS.md`.
+
 [21.1.16] - 2026-04-16
 
 ### Corrigido

@@ -100,14 +100,19 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ### `SmzFormInputValidatorBuilder`
 
-- [x] `required` — efeito em calendar (`showButtonBar`) quando aplicável
+- [x] `required` — efeito em calendar (`showButtonBar`) quando aplicável (harness [`e2e/harness/smz-form-input-builder.spec.ts`](harness/smz-form-input-builder.spec.ts))
 - [x] `length`
 - [x] `range`
 - [x] `custom`
 - [x] `email`
 - [x] `input` (getter) — fim da cadeia
+- [x] `SmzBuilderUtilities` — `if` / `endIf` em ramo verdadeiro com `required` / `length` / `email` — demo `validator-utilities` + UI e2e [`e2e/forms/smz-form-input-validator-builder.spec.ts`](forms/smz-form-input-validator-builder.spec.ts)
+- [x] `validators().input` sem `required` — opcional com preset explícito (bloqueia default global `isRequired`); mesmo spec de UI
+- [x] encadeamento `validators`…`input`…`withHelp`…`input` — ícones de ajuda no demo; mesmo spec de UI
+- [ ] `for` — sem e2e dedicado
+- [ ] `ifDevelopment` / `ifProduction` — sem e2e dedicado
 
----
+**Nota:** métodos base (`length`, `email`, …) continuam também cobertos por cenários harness via `SmzFormInputBuilder.validators()`; o ficheiro [`e2e/forms/smz-form-input-validator-builder.spec.ts`](forms/smz-form-input-validator-builder.spec.ts) cobre a API estendida (`SmzBuilderUtilities`) e o preset após `validators()` no app **demos**.
 
 ## Builders de label / ajuda (encadeamento a partir de `with*`)
 
