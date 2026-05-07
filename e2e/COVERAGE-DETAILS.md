@@ -46,7 +46,7 @@ Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único 
 
 **UI spec / registry / render:**
 
-- `e2e/ui-spec-protocol-forms.spec.ts`
+- `e2e/ui-spec-protocol-forms.spec.ts` — smoke por kind de campo do protocolo + `Form` (`SmzFormGroup`) + props de campo comuns (`isDisabled`, …); JSON `demo/ui-spec-demo/src/assets/ui-spec/protocol-forms-demo.json`
 - `e2e/ui-spec-ui-render-actions.spec.ts`
 - `e2e/ui-spec-ui-render-keyboard.spec.ts`
 - `e2e/ui-spec-ui-render-state-binding.spec.ts`

@@ -75,7 +75,9 @@ Referência: `projects/ngx-smz-ui/src/lib/modules/smz-forms/models/control-types
 | 19 | `TREE` (campo árvore) | **Coberto**: kind `TreeSelect` + `props.treeNodes` (nós `TreeNode`-compatíveis) | Parcial (dados hierárquicos; `Tree` como componente de página difere de campo) |
 | 20 | `TEXT_BUTTON` | **Coberto**: kind `TextButton` (callback de validação do SMZ preenchido no runtime com no-op declarativo) | Não (padrão SMZ específico) |
 
-**Demonstração agregada (Phase 7 / T066):** `demo/ui-spec-demo` → rota `demos/protocol-forms`, JSON `demo/ui-spec-demo/src/assets/ui-spec/protocol-forms-demo.json`, E2E `e2e/ui-spec-protocol-forms.spec.ts`.
+**Demonstração agregada (Phase 7 / T066) — smoke completo por kind de campo + `Form` (SmzFormGroup):** `demo/ui-spec-demo` → rota `/protocol-forms`, JSON [`demo/ui-spec-demo/src/assets/ui-spec/protocol-forms-demo.json`](../demo/ui-spec-demo/src/assets/ui-spec/protocol-forms-demo.json), E2E [`e2e/ui-spec-protocol-forms.spec.ts`](../../../e2e/ui-spec-protocol-forms.spec.ts). O JSON inclui **um nó** por kind de protocolo alinhado a `SmzControlType` (incl. `FileUpload`, `EditableList`, `ContentMask`, `LinkedMultiSelect`, `AutocompleteTagArea`, variantes `Input` `tel` / `url` / `search`), props de **`Form`** para o grupo raiz (título, `setLayout`, estilos, `hide`) e `props` de campo comuns (`isDisabled`, `isVisible`, `hideLabel`, `inputStyleClass`) implementados em [`form-factory.ts`](../src/lib/forms/form-factory.ts).
+
+**Fase seguinte (props avançadas por controlo, fora do smoke mínimo):** `visibilityDependsOn` / `visibilityFunction`, tooltips, `advancedSettings` / opções de `List` e `File`, confirmação de password, e restantes ramos de `SmzForm*Builder` — incrementos por família, com a mesma disciplina de validação de protocolo + actualização de `form-factory.ts`.
 
 **Direção de produto:** ou **estender** `Input` com `props.type` / `variant` alinhado a `SmzControlType`, ou **novos kinds** por família (`Select`, `DatePicker`, `FileUpload`, …) para alinhar com json-render e com a documentação genérica (`TextField`, `Select`, … em `json-render-documentation.md`).
 

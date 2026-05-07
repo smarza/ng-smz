@@ -273,7 +273,7 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ## UI spec / json-render (`ui-spec-demo`, port **4106**)
 
-- [x] [`ui-spec-protocol-forms.spec.ts`](ui-spec-protocol-forms.spec.ts)
+- [x] [`ui-spec-protocol-forms.spec.ts`](ui-spec-protocol-forms.spec.ts) — kinds de campo + `Form`/grupo + amostra `isDisabled` (ver `protocol-forms-demo.json`)
 - [x] [`ui-spec-ui-render-actions.spec.ts`](ui-spec-ui-render-actions.spec.ts)
 - [x] [`ui-spec-ui-render-keyboard.spec.ts`](ui-spec-ui-render-keyboard.spec.ts)
 - [x] [`ui-spec-ui-render-state-binding.spec.ts`](ui-spec-ui-render-state-binding.spec.ts)

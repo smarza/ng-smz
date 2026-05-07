@@ -32,7 +32,7 @@ export class AuthenticationSelectors {
 
     @Selector([AuthenticationState])
     public static username(state: AuthenticationStateModel<BaseUserData>): string {
-      return state.userdata.username;
+      return state.userdata?.username ?? 'anonymous';
     }
 
     @Selector([AuthenticationState])

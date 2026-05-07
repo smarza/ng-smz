@@ -83,6 +83,75 @@ export function createAngularValidatorsFromDeclarative(config: SmzValidatorsConf
 
 type GroupBuilder = ReturnType<SmzFormBuilder<Record<string, unknown>>['group']>;
 
+const FORM_GROUP_LAYOUT_BREAKPOINTS = [
+  'EXTRA_SMALL',
+  'SMALL',
+  'MEDIUM',
+  'LARGE',
+  'EXTRA_LARGE',
+] as const;
+
+const FORM_GROUP_LAYOUT_COLS = [
+  'col-1',
+  'col-2',
+  'col-3',
+  'col-4',
+  'col-5',
+  'col-6',
+  'col-7',
+  'col-8',
+  'col-9',
+  'col-10',
+  'col-11',
+  'col-12',
+] as const;
+
+type FormGroupLayoutBreakpoint = (typeof FORM_GROUP_LAYOUT_BREAKPOINTS)[number];
+type FormGroupLayoutCol = (typeof FORM_GROUP_LAYOUT_COLS)[number];
+
+function isFormGroupLayoutBreakpoint(value: string): value is FormGroupLayoutBreakpoint {
+  return (FORM_GROUP_LAYOUT_BREAKPOINTS as readonly string[]).includes(value);
+}
+
+function isFormGroupLayoutCol(value: string): value is FormGroupLayoutCol {
+  return (FORM_GROUP_LAYOUT_COLS as readonly string[]).includes(value);
+}
+
+type ValidatorWithSmzFieldInput = {
+  input: {
+    disable: (condition?: boolean) => unknown;
+    hide: (condition?: boolean) => unknown;
+    hideLabel: () => unknown;
+    customizeStyles: (styleClass: string) => unknown;
+    group: GroupBuilder;
+  };
+};
+
+function finishFieldWithCommonProps(validatorBuilder: ValidatorWithSmzFieldInput, fieldNode: JsonRenderTreeNode): GroupBuilder {
+  const input = validatorBuilder.input;
+  const fieldProps = fieldNode.props ?? {};
+
+  if (fieldProps['isVisible'] === false) {
+    input.hide();
+  }
+
+  if (fieldProps['isDisabled'] === true) {
+    input.disable();
+  }
+
+  if (fieldProps['hideLabel'] === true) {
+    input.hideLabel();
+  }
+
+  const inputStyleClass = fieldProps['inputStyleClass'];
+
+  if (typeof inputStyleClass === 'string' && inputStyleClass !== '') {
+    input.customizeStyles(inputStyleClass);
+  }
+
+  return input.group;
+}
+
 interface NamedEntityJson {
   readonly id: string;
   readonly name: string;
@@ -165,7 +234,7 @@ function appendPlainTextFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: Js
     validatorBuilder = validatorBuilder.length(minLength, maxLength);
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendEmailFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -194,7 +263,7 @@ function appendEmailFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRe
     validatorBuilder = validatorBuilder.length(minLength, maxLength);
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendPasswordFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -219,7 +288,7 @@ function appendPasswordFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: Jso
     validatorBuilder = validatorBuilder.length(minLength, maxLength);
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function resolveInputVariant(fieldNode: JsonRenderTreeNode): 'email' | 'text' | 'password' | 'tel' | 'url' | 'search' {
@@ -290,7 +359,7 @@ function appendTextAreaFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: Jso
     validatorBuilder = validatorBuilder.length(minLength, maxLength);
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendMaskInputFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -313,7 +382,7 @@ function appendMaskInputFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: Js
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendContentMaskFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -341,7 +410,7 @@ function appendContentMaskFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: 
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendCheckboxGroupFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -365,7 +434,7 @@ function appendCheckboxGroupFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendSwitchFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -386,7 +455,7 @@ function appendSwitchFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonR
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendRadioGroupFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -411,7 +480,7 @@ function appendRadioGroupFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: J
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendInputNumberFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -441,7 +510,7 @@ function appendInputNumberFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: 
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendCurrencyFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -462,7 +531,7 @@ function appendCurrencyFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: Jso
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendDatePickerFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -488,7 +557,7 @@ function appendDatePickerFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: J
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendColorPickerFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -509,7 +578,7 @@ function appendColorPickerFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: 
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -534,7 +603,7 @@ function appendSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonR
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendMultiSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -558,7 +627,7 @@ function appendMultiSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: 
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendLinkedSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -587,7 +656,7 @@ function appendLinkedSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode:
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendLinkedMultiSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -615,7 +684,7 @@ function appendLinkedMultiSelectFieldToSmzForm(groupBuilder: GroupBuilder, field
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendFileUploadFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -634,7 +703,7 @@ function appendFileUploadFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: J
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendEditableListFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -657,7 +726,7 @@ function appendEditableListFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode:
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendTagAreaFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -678,7 +747,7 @@ function appendTagAreaFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: Json
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendAutocompleteTagAreaFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -699,7 +768,7 @@ function appendAutocompleteTagAreaFieldToSmzForm(groupBuilder: GroupBuilder, fie
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendTreeSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -729,7 +798,7 @@ function appendTreeSelectFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: J
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendTextButtonFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: JsonRenderTreeNode): GroupBuilder {
@@ -757,7 +826,7 @@ function appendTextButtonFieldToSmzForm(groupBuilder: GroupBuilder, fieldNode: J
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 function appendCheckboxFieldToSmzForm(
@@ -781,7 +850,7 @@ function appendCheckboxFieldToSmzForm(
     validatorBuilder = validatorBuilder.required();
   }
 
-  return validatorBuilder.input.group;
+  return finishFieldWithCommonProps(validatorBuilder, fieldNode);
 }
 
 /**
@@ -798,7 +867,56 @@ export function buildSmzFormFromFormSubtree(formNode: JsonRenderTreeNode): SmzFo
   builder.formState.formId = formId;
   builder.disableFlattenResponse();
 
-  let groupBuilder = builder.group().setLayout('EXTRA_SMALL', 'col-12');
+  const formProps = formNode.props ?? {};
+  const groupHeading = getStringProp(formProps, 'groupHeading');
+  const groupKey = getStringProp(formProps, 'groupKey');
+  let groupBuilder: GroupBuilder;
+
+  if (groupHeading !== undefined && groupHeading !== '') {
+    groupBuilder =
+      groupKey !== undefined ? builder.group(groupHeading, groupKey) : builder.group(groupHeading);
+  }
+  else if (groupKey !== undefined) {
+    groupBuilder = builder.group(null, groupKey);
+  }
+  else {
+    groupBuilder = builder.group();
+  }
+
+  if (typeof formProps['groupShowHeading'] === 'boolean') {
+    groupBuilder.group.showName = formProps['groupShowHeading'];
+  }
+
+  const layoutBp = formProps['groupLayoutBreakpoint'];
+  const layoutCol = formProps['groupLayoutCol'];
+
+  if (
+    typeof layoutBp === 'string' &&
+    isFormGroupLayoutBreakpoint(layoutBp) &&
+    typeof layoutCol === 'string' &&
+    isFormGroupLayoutCol(layoutCol)
+  ) {
+    groupBuilder = groupBuilder.setLayout(layoutBp, layoutCol);
+  }
+  else {
+    groupBuilder = groupBuilder.setLayout('EXTRA_SMALL', 'col-12');
+  }
+
+  const groupStyleClass = getStringProp(formProps, 'groupStyleClass');
+
+  if (groupStyleClass !== undefined && groupStyleClass !== '') {
+    groupBuilder = groupBuilder.customizeStyles(groupStyleClass);
+  }
+
+  const groupInputStyleClass = getStringProp(formProps, 'groupInputStyleClass');
+
+  if (groupInputStyleClass !== undefined && groupInputStyleClass !== '') {
+    groupBuilder = groupBuilder.customizeInputStyles(groupInputStyleClass);
+  }
+
+  if (formProps['groupHidden'] === true) {
+    groupBuilder = groupBuilder.hide();
+  }
 
   for (const child of formNode.children ?? []) {
     switch (child.type) {

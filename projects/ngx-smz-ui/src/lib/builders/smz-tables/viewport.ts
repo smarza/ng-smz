@@ -48,7 +48,7 @@ export class SmzTableViewportBuilder<TData> extends SmzBuilderUtilities<SmzTable
     }
 
     const store = GlobalInjector.instance.get(Store);
-    const username: string = store.selectSnapshot(AuthenticationSelectors.username);
+    const username: string = store.selectSnapshot(AuthenticationSelectors.username) ?? 'anonymous';
 
     this.tableBuilderRef.tableState.viewport.state.persistance = 'auto';
     this.tableBuilderRef.tableState.viewport.state.auto.key = `${username}_${key}`;

@@ -59,6 +59,37 @@ function buildBasicTable(): SmzTableState {
     .build();
 }
 
+function buildViewportPersistenceTable(): SmzTableState {
+  return new SmzTableBuilder()
+    .setTitle('Viewport persistence (per user)')
+    .enableGlobalFilter()
+    .enableClearFilters()
+    .enableColumnVisibility()
+    .usePagination()
+    .setPaginationDefaultRows(10)
+    .useStrippedStyle()
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+
+      .text('category', 'Category', '10em')
+        .setFilter(SmzFilterType.MULTI_SELECT_STRING)
+        .columns
+
+      .text('price', 'Price', '8em')
+        .columns
+
+      .text('stock', 'Stock', '6em')
+        .columns
+
+      .table
+    .viewport()
+      .usePersistenceByUser('basic-table')
+      .saveTriggerOnChange()
+      .table
+    .build();
+}
+
 function buildColumnsWithFilterTable(): SmzTableState {
   return new SmzTableBuilder()
     .setTitle('Columns with Filters')
@@ -374,6 +405,31 @@ const SNIPPET_BASIC = `new SmzTableBuilder()
     .table
   .build();`;
 
+const SNIPPET_VIEWPORT_PERSISTENCE = `// Persists sort, filters, and column visibility in localStorage (key: NGXS username + 'basic-table'). Default save is onDestroy.
+new SmzTableBuilder()
+  .setTitle('Viewport persistence (per user)')
+  .enableGlobalFilter()
+  .enableClearFilters()
+  .enableColumnVisibility()
+  .usePagination()
+  .setPaginationDefaultRows(10)
+  .useStrippedStyle()
+  .columns()
+    .text('name', 'Product', '16em')
+      .columns
+    .text('category', 'Category', '10em')
+      .setFilter(SmzFilterType.MULTI_SELECT_STRING)
+      .columns
+    .text('price', 'Price', '8em')
+      .columns
+    .text('stock', 'Stock', '6em')
+      .columns
+    .table
+  .viewport()
+    .usePersistenceByUser('basic-table')
+    .table
+  .build();`;
+
 const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder()
   .setTitle('Columns with Filters')
   .enableGlobalFilter()
@@ -576,6 +632,13 @@ export const TABLE_USE_CASES: TableUseCase[] = [
     getConfig: buildBasicTable,
     getData: () => SAMPLE_PRODUCTS,
     snippet: SNIPPET_BASIC,
+  },
+  {
+    id: 'viewport-persistence',
+    title: 'Viewport persistence (per user)',
+    getConfig: buildViewportPersistenceTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_VIEWPORT_PERSISTENCE,
   },
   {
     id: 'columns-with-filter',

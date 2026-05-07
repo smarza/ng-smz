@@ -1643,6 +1643,31 @@ Control when validation runs with `validateOn`:
 - `blur` — Validate when field loses focus (default for Input, Textarea)
 - `submit` — Validate only on form submission
 
+## Form node: `SmzFormGroup` and common field props (SMZ / `@ngx-smz/ui-spec-render`)
+
+In the SMZ stack, a protocol element with `type: "Form"` becomes one `SmzFormGroup` (and `smz-form-group` is fed a built `SmzForm`). The function `buildSmzFormFromFormSubtree` in `projects/ngx-smz-ui-spec-render/src/lib/forms/form-factory.ts` maps:
+
+**`Form.props` (group — optional except `formId`)**
+
+- `formId` (required) — form identity used by the host and submit actions.
+- `groupHeading` — group title; when set, the group can show a heading in the form UI.
+- `groupKey` — optional `SmzFormGroup.key` for advanced host logic.
+- `groupShowHeading` — boolean override for whether the group heading is shown.
+- `groupLayoutBreakpoint` and `groupLayoutCol` — together select the template passed to `SmzFormGroupBuilder.setLayout` (for example `EXTRA_SMALL` + `col-12`). If either is missing, the default `EXTRA_SMALL` + `col-12` is used.
+- `groupStyleClass` / `groupInputStyleClass` — passed to `customizeStyles` / `customizeInputStyles` on the group builder.
+- `groupHidden` — when `true`, calls `SmzFormGroupBuilder.hide()`.
+
+**Field `props` (any protocol field kind that the form factory appends to the group)**
+
+After validators are applied, the factory applies optional `SmzFormInputBuilder` APIs:
+
+- `isVisible` — when `false`, the control is hidden (`hide()` on the input builder).
+- `isDisabled` — when `true`, the control is disabled.
+- `hideLabel` — when `true`, hides the field label.
+- `inputStyleClass` — CSS class on the field (`customizeStyles` on the input builder).
+
+`@ngx-smz/ui-spec` validates shapes for `Form` group props and for these field keys on supported field element types.
+
 ## Form-Level Validation
 
 Use the built-in `validateForm` action to validate all registered fields at once. This is useful for a "Submit" button that should validate the entire form before proceeding:

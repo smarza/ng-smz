@@ -117,6 +117,143 @@ function validateOptionalWatch(
   }
 }
 
+const FORM_GROUP_LAYOUT_BREAKPOINTS = new Set([
+  'EXTRA_SMALL',
+  'SMALL',
+  'MEDIUM',
+  'LARGE',
+  'EXTRA_LARGE',
+]);
+
+const FORM_GROUP_LAYOUT_COLS = new Set([
+  'col-1',
+  'col-2',
+  'col-3',
+  'col-4',
+  'col-5',
+  'col-6',
+  'col-7',
+  'col-8',
+  'col-9',
+  'col-10',
+  'col-11',
+  'col-12',
+]);
+
+const FIELD_ELEMENT_TYPES_WITH_COMMON_PROPS = new Set([
+  'Input',
+  'TextArea',
+  'MaskInput',
+  'ContentMask',
+  'Checkbox',
+  'CheckboxGroup',
+  'Switch',
+  'RadioGroup',
+  'InputNumber',
+  'CurrencyInput',
+  'DatePicker',
+  'ColorPicker',
+  'Select',
+  'MultiSelect',
+  'LinkedSelect',
+  'LinkedMultiSelect',
+  'FileUpload',
+  'EditableList',
+  'TagArea',
+  'AutocompleteTagArea',
+  'TreeSelect',
+  'TextButton',
+]);
+
+/**
+ * Optional `Form` props mapping to `SmzFormGroupBuilder` (layout, styles, visibility).
+ */
+function validateFormProtocolProps(
+  props: Record<string, unknown>,
+  elementId: string,
+  issues: UiSpecificationValidationIssue[],
+): void {
+  if (props['groupShowHeading'] !== undefined && typeof props['groupShowHeading'] !== 'boolean') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Form.props.groupShowHeading must be a boolean when present.', elementId);
+  }
+
+  if (props['groupHidden'] !== undefined && typeof props['groupHidden'] !== 'boolean') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Form.props.groupHidden must be a boolean when present.', elementId);
+  }
+
+  const groupHeading = props['groupHeading'];
+  if (groupHeading !== undefined && typeof groupHeading !== 'string') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Form.props.groupHeading must be a string when present.', elementId);
+  }
+
+  const groupKey = props['groupKey'];
+  if (groupKey !== undefined && typeof groupKey !== 'string') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Form.props.groupKey must be a string when present.', elementId);
+  }
+
+  const layoutBp = props['groupLayoutBreakpoint'];
+  const layoutCol = props['groupLayoutCol'];
+  const hasLayoutPair =
+    (layoutBp !== undefined && layoutBp !== null) || (layoutCol !== undefined && layoutCol !== null);
+
+  if (hasLayoutPair) {
+    if (typeof layoutBp !== 'string' || !FORM_GROUP_LAYOUT_BREAKPOINTS.has(layoutBp)) {
+      pushIssue(
+        issues,
+        'INVALID_SPEC_SHAPE',
+        'Form.props.groupLayoutBreakpoint must be EXTRA_SMALL, SMALL, MEDIUM, LARGE, or EXTRA_LARGE when group layout is set.',
+        elementId,
+      );
+    }
+
+    if (typeof layoutCol !== 'string' || !FORM_GROUP_LAYOUT_COLS.has(layoutCol)) {
+      pushIssue(
+        issues,
+        'INVALID_SPEC_SHAPE',
+        'Form.props.groupLayoutCol must be col-1 … col-12 when group layout is set.',
+        elementId,
+      );
+    }
+  }
+
+  const groupStyleClass = props['groupStyleClass'];
+  if (groupStyleClass !== undefined && typeof groupStyleClass !== 'string') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Form.props.groupStyleClass must be a string when present.', elementId);
+  }
+
+  const groupInputStyleClass = props['groupInputStyleClass'];
+  if (groupInputStyleClass !== undefined && typeof groupInputStyleClass !== 'string') {
+    pushIssue(
+      issues,
+      'INVALID_SPEC_SHAPE',
+      'Form.props.groupInputStyleClass must be a string when present.',
+      elementId,
+    );
+  }
+}
+
+function validateCommonFieldProtocolProps(
+  props: Record<string, unknown>,
+  elementId: string,
+  issues: UiSpecificationValidationIssue[],
+): void {
+  if (props['isDisabled'] !== undefined && typeof props['isDisabled'] !== 'boolean') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Field props.isDisabled must be a boolean when present.', elementId);
+  }
+
+  if (props['isVisible'] !== undefined && typeof props['isVisible'] !== 'boolean') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Field props.isVisible must be a boolean when present.', elementId);
+  }
+
+  if (props['hideLabel'] !== undefined && typeof props['hideLabel'] !== 'boolean') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Field props.hideLabel must be a boolean when present.', elementId);
+  }
+
+  if (props['inputStyleClass'] !== undefined && typeof props['inputStyleClass'] !== 'string') {
+    pushIssue(issues, 'INVALID_SPEC_SHAPE', 'Field props.inputStyleClass must be a string when present.', elementId);
+  }
+}
+
 function validateInputProtocolProps(
   props: Record<string, unknown>,
   elementId: string,
@@ -234,6 +371,14 @@ export function validateProtocolFieldsOnFlatElement(
 
     if (elementType === 'Input') {
       validateInputProtocolProps(props, elementId, issues);
+    }
+
+    if (elementType === 'Form') {
+      validateFormProtocolProps(props, elementId, issues);
+    }
+
+    if (elementType !== undefined && FIELD_ELEMENT_TYPES_WITH_COMMON_PROPS.has(elementType)) {
+      validateCommonFieldProtocolProps(props, elementId, issues);
     }
 
     validateJsonRenderValue(props, elementId, issues, 0);

@@ -31,13 +31,22 @@
     },
     "form-protocol-smoke": {
       "type": "Form",
-      "props": { "formId": "protocol-forms-smoke" },
+      "props": {
+        "formId": "protocol-forms-smoke",
+        "groupHeading": "SmzFormGroup (protocol smoke)",
+        "groupLayoutBreakpoint": "EXTRA_SMALL",
+        "groupLayoutCol": "col-12"
+      },
       "children": [
         "field-text-plain",
+        "field-input-tel",
+        "field-input-url",
+        "field-input-search",
         "field-email",
         "field-password",
         "field-textarea",
         "field-mask",
+        "field-content-mask",
         "field-checkbox",
         "field-switch",
         "field-radio",
@@ -51,9 +60,14 @@
         "field-checkbox-group",
         "field-region",
         "field-city",
+        "field-linked-multiselect",
+        "field-file",
+        "field-editable-list",
         "field-tags",
+        "field-autocomplete-tags",
         "field-tree",
         "field-text-button",
+        "field-disabled-sample",
         "btn-submit-protocol"
       ]
     },
@@ -64,6 +78,33 @@
         "label": "Plain text",
         "variant": "text",
         "value": { "$bindState": "/demo/prefill" }
+      }
+    },
+    "field-input-tel": {
+      "type": "Input",
+      "props": {
+        "name": "phoneTel",
+        "label": "Telephone (tel variant)",
+        "variant": "tel",
+        "defaultValue": ""
+      }
+    },
+    "field-input-url": {
+      "type": "Input",
+      "props": {
+        "name": "websiteUrl",
+        "label": "Website (url variant)",
+        "variant": "url",
+        "defaultValue": ""
+      }
+    },
+    "field-input-search": {
+      "type": "Input",
+      "props": {
+        "name": "searchQuery",
+        "label": "Search (search variant)",
+        "variant": "search",
+        "defaultValue": ""
       }
     },
     "field-email": {
@@ -98,6 +139,15 @@
         "name": "phone",
         "label": "Phone mask",
         "mask": "99-99999",
+        "defaultValue": ""
+      }
+    },
+    "field-content-mask": {
+      "type": "ContentMask",
+      "props": {
+        "name": "contentMaskField",
+        "label": "Content mask",
+        "rows": 2,
         "defaultValue": ""
       }
     },
@@ -244,11 +294,58 @@
         ]
       }
     },
+    "field-linked-multiselect": {
+      "type": "LinkedMultiSelect",
+      "props": {
+        "name": "regionTeams",
+        "label": "Region teams (linked multiselect)",
+        "dependsOnPropertyName": "region",
+        "defaultValue": [],
+        "options": [
+          {
+            "parentId": "north",
+            "data": [
+              { "id": "nTeamA", "name": "North team A" },
+              { "id": "nTeamB", "name": "North team B" }
+            ]
+          },
+          {
+            "parentId": "south",
+            "data": [
+              { "id": "sTeamA", "name": "South team A" }
+            ]
+          }
+        ]
+      }
+    },
+    "field-file": {
+      "type": "FileUpload",
+      "props": {
+        "name": "attachment",
+        "label": "File upload"
+      }
+    },
+    "field-editable-list": {
+      "type": "EditableList",
+      "props": {
+        "name": "codeList",
+        "label": "Editable list",
+        "defaultValue": ["one", "two"]
+      }
+    },
     "field-tags": {
       "type": "TagArea",
       "props": {
         "name": "tagArea",
         "label": "Tag area",
+        "defaultValue": ""
+      }
+    },
+    "field-autocomplete-tags": {
+      "type": "AutocompleteTagArea",
+      "props": {
+        "name": "autocompleteTagArea",
+        "label": "Autocomplete tag area",
         "defaultValue": ""
       }
     },
@@ -270,6 +367,16 @@
         "label": "Lookup code",
         "placeholder": "Enter code",
         "defaultValue": ""
+      }
+    },
+    "field-disabled-sample": {
+      "type": "Input",
+      "props": {
+        "name": "disabledFieldSample",
+        "label": "Disabled field (common props sample)",
+        "variant": "text",
+        "defaultValue": "read only",
+        "isDisabled": true
       }
     },
     "btn-submit-protocol": {
