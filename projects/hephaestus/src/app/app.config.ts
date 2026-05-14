@@ -11,7 +11,7 @@ import { UiBuilder } from './global/smz-ui-config-builder';
 import { NgxsModule, Store } from '@ngxs/store';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { environment } from '../environments/environment';
-import { provideSmzUILayout, SMZ_UI_LAYOUT_CONFIG } from '@ngx-smz/layout';
+import { configureSmzUILayout, SMZ_UI_LAYOUT_CONFIG } from '@ngx-smz/layout';
 import { appSidebar } from './layout/app.sidebar';
 import { appFooter } from './layout/app.footer';
 import { appTopbar } from './layout/app.topbar';
@@ -56,15 +56,18 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useFactory: (): string => 'pt-BR' },
     provideSmzCoreLogging(() => [{ logging: appLoggingCore }]),
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
-    provideSmzUILayout(() => [
-      {
-        sidebar: appSidebar,
-        footer: appFooter,
-        topbar: appTopbar,
-        layout: appLayout,
-        state: appLayoutState
-      }
-    ]),
+    configureSmzUILayout()
+      .withSidebar(appSidebar)
+      .withFooter(appFooter)
+      .withTopbar(appTopbar)
+      .withLayout(appLayout)
+      .withLayoutState(appLayoutState)
+      .withMenuAuthorization(() => {
+        const accessControlService = inject(AccessControlService);
+
+        return (claims: string[]): boolean => accessControlService.hasClaim(claims);
+      })
+      .build(),
     provideAppInitializer(async () => {
       const store = inject(Store);
 
@@ -93,10 +96,6 @@ export const appConfig: ApplicationConfig = {
 
       // Atualização do perfil do usuário na barra de navegação
       config.topbar.update((state) => ({ ...state, features: [profile] }));
-
-      // Injeção do serviço de controle de acesso para que o layout possa usar
-      const accessControlService = inject(AccessControlService);
-      config.hasClaim = (claims: string[]): boolean => accessControlService.hasClaim(claims);
     })
   ],
 };

@@ -1,8 +1,9 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
+import { Injectable, computed, signal, WritableSignal } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { Footer } from '../layout/component/app.footer';
 import { Topbar } from '../layout/component/app.topbar';
 import { LayoutConfig, LayoutState } from '../layout/service/layout.service';
+import { cloneMenuItemsWithClaimVisibility } from './sidebar-claims-visibility';
 
 export interface SmzUILayoutConfigType {
   sidebar: WritableSignal<MenuItem[]>;
@@ -15,8 +16,22 @@ export interface SmzUILayoutConfigType {
 
 @Injectable({ providedIn: 'root' })
 export class SmzUILayout {
-  public hasClaim?: (claims: string[]) => boolean;
-  public sidebar: WritableSignal<MenuItem[]> = signal<MenuItem[]>([]);
+
+  /**
+   * Writable menu graph from the host (`SMZ_UI_LAYOUT_CONFIG.sidebar`). Mutations here trigger {@link sidebar}.
+   */
+  public sidebarWritable: WritableSignal<MenuItem[]> = signal<MenuItem[]>([]);
+
+  /**
+   * Menu prepared for shells such as Hephaestus: entries denied by {@link SmzUILayoutConfigType.hasClaim}
+   * use `visible: false` so templates only need visibility rules.
+   */
+  public readonly sidebar = computed(() =>
+    cloneMenuItemsWithClaimVisibility(this.sidebarWritable(), this.layoutFeature?.hasClaim)
+  );
+
+  private layoutFeature: SmzUILayoutConfigType | null = null;
+
   public footer = signal<Footer>({});
   public topbar = signal<Topbar>({
     showMenuToggle: true,
@@ -37,10 +52,12 @@ export class SmzUILayout {
     menuHoverActive: false
   });
   public setConfig(config: SmzUILayoutConfigType): void {
-    const { sidebar, footer, topbar, hasClaim } = config || {};
+    const { sidebar, footer, topbar } = config || {};
+
+    this.layoutFeature = config ?? null;
 
     if (sidebar) {
-      this.sidebar = sidebar;
+      this.sidebarWritable = sidebar;
     }
 
     if (footer) {
@@ -49,10 +66,6 @@ export class SmzUILayout {
 
     if (topbar) {
       this.topbar = topbar;
-    }
-
-    if (hasClaim) {
-      this.hasClaim = hasClaim;
     }
   }
 }

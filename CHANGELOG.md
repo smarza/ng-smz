@@ -46,6 +46,29 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.20] - 2026-05-14
+
+Este release melhora o pacote de layout para quem monta aplicações com menu lateral e permissões: o projeto continua a definir **quem pode ver o quê** através de um callback (`hasClaim`), mas o shell Hephaestus só precisa respeitar **`visible`** nos itens — o pacote prepara o menu por ti. Em paralelo, o registo do layout no `app.config` ganha uma API mais legível (métodos por zona: sidebar, footer, topbar, etc.) e podes ligar a autorização sem um `provideAppInitializer` extra só para isso. A versão do **`@ngx-smz/core`** sobe em conjunto para manter o mesmo número de release; as mudanças descritas abaixo são sobretudo no **`@ngx-smz/layout`**.
+
+### Adicionado
+
+- **`@ngx-smz/layout`**: **`configureSmzUILayout()`** e **`SmzUILayoutProvisionBuilder`** — API fluente para registar o layout: **`withSidebar`**, **`withFooter`**, **`withTopbar`**, **`withLayout`**, **`withLayoutState`**, **`withMenuAuthorization`** (opcional); mantém **`withFeatures`** para objetos já montados ou vários features.
+- **`@ngx-smz/layout`**: segundo argumento opcional em **`provideSmzUILayout(initializers, resolveHasClaim?)`** — factory com contexto de injeção para definir **`SMZ_UI_LAYOUT_CONFIG.hasClaim`** sem um **`provideAppInitializer`** separado no host.
+- **`@ngx-smz/layout`**: helper **`cloneMenuItemsWithClaimVisibility`** (`sidebar-claims-visibility.ts`) — clona a árvore de menu e marca entradas sem acesso com **`visible: false`** segundo **`hasClaim`**.
+
+### Alterado
+
+- **`@ngx-smz/layout`**: **`SmzUILayout`** expõe o grafo editável como **`sidebarWritable`** (`WritableSignal`) e o menu preparado para shells (ex.: Hephaestus) como **`sidebar`** — **`computed`** que aplica a visibilidade por claims; **`hasClaim`** é lido no objeto de feature (**`layoutFeature`**) para refletir atribuições tardias no mesmo **`SMZ_UI_LAYOUT_CONFIG`**.
+- **`@ngx-smz/layout`**: **`AppMenu`** passa a usar **`inject(SmzUILayout).sidebar`**; **`AppMenuitem`** filtra sub-itens por **`visible !== false`** em vez de **`hasClaim`** no template (autorização concentrada no **`computed`** / callback injectado).
+
+### Alterado (breaking)
+
+- **`@ngx-smz/layout`**: **`SmzUILayout.sidebar`** deixa de ser **`WritableSignal`** — mutações devem ir para **`sidebarWritable`** ou para o signal injectado em **`SMZ_UI_LAYOUT_CONFIG.sidebar`** (referência partilhada). Leitura para UI: **`sidebar()`** (menu já filtrado por claims quando **`hasClaim`** está definido).
+
+### Notas
+
+- **`@ngx-smz/core`**: **21.1.20** alinhada à **`@ngx-smz/layout`** neste release; sem mudanças funcionais em **`ngx-smz-ui`** para as entradas acima.
+
 [21.1.19] - 2026-05-14
 
 ### Adicionado
