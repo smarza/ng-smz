@@ -46,6 +46,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.19] - 2026-05-14
+
+### Adicionado
+- **`@ngx-smz/core`**: **`SmzFormConditionalTooltipBuilder`** adiciona **`withTestId`** para definir o **`data-testid`** do elemento.
+
 [21.1.17] - 2026-05-07
 
 ### Corrigido

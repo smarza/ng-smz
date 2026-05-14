@@ -69,6 +69,23 @@ export class SmzFormBuilder<TResponse> {
   }
 
   /**
+   * Sets {@link SmzForm.formTestId}: exposed on the root {@code <form>} as {@code data-testid}.
+   * Pass a blank string to clear a previously set id.
+   */
+  public withFormTestId(testId: string): SmzFormBuilder<TResponse> {
+    const trimmed = testId?.trim();
+
+    if (trimmed === '' || trimmed === undefined) {
+      this.formState.formTestId = undefined;
+    }
+    else {
+      this.formState.formTestId = trimmed;
+    }
+
+    return this;
+  }
+
+  /**
    * Appends a new form group and returns a builder to add controls, layout, and validators.
    * @param name Optional group title; when set, the group can show a heading.
    * @param key Optional key used to identify the group in advanced scenarios (e.g. hide/show, reactions).

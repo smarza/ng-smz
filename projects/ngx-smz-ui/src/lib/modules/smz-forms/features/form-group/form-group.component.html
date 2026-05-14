@@ -1,7 +1,7 @@
 @if (config != null) {
   <div class="smz_form_grid_container">
     @if (viewdata?.form != null && !configHasErrors) {
-      <form focusFirstInput [focus]="!config.behaviors.avoidFocusOnLoad" [formGroup]="viewdata.form" class="smz_form__wrapper" (submit)="$event.preventDefault()" (keydown.enter)="onEnter($event)">
+      <form focusFirstInput [focus]="!config.behaviors.avoidFocusOnLoad" [formGroup]="viewdata.form" class="smz_form__wrapper" [attr.data-testid]="config.formTestId ?? null" (submit)="$event.preventDefault()" (keydown.enter)="onEnter($event)">
         <ng-container *ngTemplateOutlet="groupTemplate"></ng-container>
       </form>
     }
