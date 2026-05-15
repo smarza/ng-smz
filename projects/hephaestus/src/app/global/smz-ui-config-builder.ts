@@ -7,8 +7,11 @@ import { SSO_LOGIN_PATH } from '../ui/features/login-sso/sso.routes';
 import { AUTHENTICATED_ROOT_PATH } from '../../routes';
 import { getInitialProteusState, PROTEUS_STATE_NAME, ProteusState } from '../ui/features/proteus/state/proteus.state';
 import { CustomUserTableBuilder } from './functions/custom-user-table-state';
+import { getInitialPlantsState, PLANTS_STATE_NAME, PlantsState } from '../ui/features/home/state/plants/plants.state';
+import { PlantsActions } from '../ui/features/home/state/plants/plants.actions';
 
 export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
+  .debugMode()
   .setApplicationName('GIANTS')
   .setDialogsConfigManually(smzDialogsConfig)
   .layouts(smzLayoutsConfig)
@@ -51,6 +54,13 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
     .allowGoToLogin()
     .builder
   .states()
+
+  // PLANTS
+  .addDatabase(PLANTS_STATE_NAME)
+    .setState(PlantsState)
+    .setClearFunction(getInitialPlantsState)
+    .setLoadAction(PlantsActions.LoadAll)
+    .state
 
   // PROTEUS
   .addFeature(PROTEUS_STATE_NAME)

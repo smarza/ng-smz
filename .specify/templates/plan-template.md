@@ -40,7 +40,7 @@ Align with `.specify/memory/constitution.md` (ng-smz). Typical gates:
 - **Static typing (Principle XII)**: No unsafe `as any` / `as unknown` / double assertions to silence errors; do not type known spec/config/UI schema literals as `unknown`; use `unknown` only at real boundaries with safe narrowing; prefer real contracts (`satisfies`, guards, unions, generics). Runtime behavior preserved except documented correctness fixes.
 - **Docs**: Public API additions/changes have short, human-readable documentation.
 - **Tests**: New or changed behavior covered by **Vitest** (unit); user journeys by **Playwright** (E2E) when applicable. Note any legacy exemption in Complexity Tracking.
-- **CHANGELOG**: User-visible **@ngx-smz/core** / **@ngx-smz/layout** / **@ngx-smz/ui-spec** / **@ngx-smz/ui-spec-render** / **@ngx-smz/ui-spec-host** updates reflected in root `CHANGELOG.md` (concise, objective).
+- **CHANGELOG**: User-visible **@ngx-smz/core** → `projects/ngx-smz-ui/CHANGELOG.md`; **@ngx-smz/layout** → `projects/ngx-smz-ui-layout/CHANGELOG.md`; **@ngx-smz/ui-spec** / **@ngx-smz/ui-spec-render** / **@ngx-smz/ui-spec-host** (and related workspace notes) → root `CHANGELOG.md` (concise, objective).
 - **CI / path mappings**: If **demos** (or merge-blocking E2E) gains a new dependency on a path-mapped `dist/` library, **`.github/workflows/e2e-demos.yml`** build steps and `paths:` filters MUST be updated (see constitution Principle XI).
 - **Commits**: Regular commits per successful stage or task group.
 

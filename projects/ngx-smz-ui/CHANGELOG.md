@@ -1,0 +1,164 @@
+# Changelog — @ngx-smz/core
+
+Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Keep a Changelog](https://keepachangelog.com), [SemVer](https://semver.org).
+
+**Histórico antigo** (monólito do repositório, muitas entradas mistas com layout ou outros pacotes): [`docs/CHANGELOG-legacy-unified.md`](../../docs/CHANGELOG-legacy-unified.md) — pesquisar por **`@ngx-smz/core`** / **`ngx-smz-ui`**.
+
+[Unreleased]
+
+### Corrigido
+
+- **`ngx-smz-ui`**: `SmzFormConditionalTooltipBuilder` volta a atribuir o `WritableSignal` de `warning` em `withStyleClass` e `withPosition` (alinhado a `SmzFormCustomTooltipBuilder`) em vez de `update()`, evitando **NG0600** quando a cadeia do builder roda durante um `computed` (ex.: form config derivado reativamente).
+
+[21.1.21] - 2026-05-14
+
+### Corrigido
+
+- **`@ngx-smz/core`**: `extractRfc9110ProblemDetails` não adiciona detalhes de validação ao array de mensagens de erro.
+
+[21.1.20] - 2026-05-14
+
+### Notas
+
+- **`@ngx-smz/core`**: **21.1.20** publicada alinhada à **`@ngx-smz/layout`**; sem mudanças funcionais na biblioteca **core** listadas neste intervalo — ver [`../ngx-smz-ui-layout/CHANGELOG.md`](../ngx-smz-ui-layout/CHANGELOG.md) para o pacote de layout.
+
+[21.1.19] - 2026-05-14
+
+### Adicionado
+
+- **`@ngx-smz/core`**: **`SmzFormConditionalTooltipBuilder`** adiciona **`withTestId`** para definir o **`data-testid`** do elemento.
+
+[21.1.17] - 2026-05-07
+
+### Corrigido
+
+- **`@ngx-smz/core` / `ngx-smz-ui`**: `SmzFormInputValidatorBuilder` passa a fundir `validatorsPreset` com valores por omissão (`isRequired: false`, limites `null`) em vez de `= {}`, evitando que só `.validators()` sem `.required()` herde **`Validators.required`** do default global (`forms.validators.isRequired`).
+
+### Adicionado
+
+- **`@ngx-smz/core` / `ngx-smz-ui`**: `SmzFormInputValidatorBuilder` estende **`SmzBuilderUtilities`** (`if`, `ifDevelopment`, `ifProduction`, `endIf`, `for`) no encadeamento de validadores.
+- **Demos**: caso **Validators: if / endIf (build-time)** (`validator-utilities`) em `projects/demos/.../forms-use-cases.ts`.
+- **E2E**: `e2e/forms/smz-form-input-validator-builder.spec.ts` (projeto Playwright `chromium-demos`); matriz atualizada em `e2e/COVERAGE.md` e `e2e/COVERAGE-DETAILS.md`.
+
+[21.1.16] - 2026-04-16
+
+### Corrigido
+
+- Correção do erro ao tentar exibir a mensagem de erro em um input de arquivo.
+
+[21.1.15] - 2026-04-14
+
+### Adicionado
+
+- **`@ngx-smz/core`**: **`SmzHelpDialogService`** foi adicionado recurso para exibir a ajuda em um dialog.
+
+[21.1.13] - 2026-04-13
+
+### Alterado
+
+- Foram introduzidas strings literais de classe para Tailwind JIT nos builders de diálogos e linha do tempo, permitindo um tratamento mais eficiente das utilidades de min-height e margem.
+- O método `setMinHeight` em `SmzDialogBuilder` passou a utilizar um mapeamento para classes de percentuais de viewport, melhorando a legibilidade e a manutenção do código.
+- O método `addGap` em `SmzTimelineViewBuilder` foi refatorado para usar um mapeamento semelhante para utilidades de margem, promovendo maior consistência no framework.
+
+[21.1.12] - 2026-04-13
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`ThemeManagerService`** agora usa o **`DOCUMENT`** para criar o link do css.
+
+[21.1.11] - 2026-04-13
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`namesof`** agora usa um separador opcional para construir o nome da propriedade.
+
+[21.1.10] - 2026-04-13
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`MenuHelperService`** agora usa **`computed`** para construir o menu e o perfil, garantindo que o menu seja atualizado quando o menu de navegação for alterado.
+
+- Breaking Changes:
+- Agora é necessário usar o **`MenuHelperService`** para construir o menu e o perfil nos apps que usam o sidebar pelo provider **`provideSmzUILayout`**.
+
+Exemplo:
+
+```ts
+import { MenuHelperService } from '@ngx-smz/core';
+import { appSidebar } from './layout/app.sidebar';
+
+provideAppInitializer(async () => {
+  inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar);
+});
+```
+
+[21.1.6] - 2026-04-09
+
+### Alterado
+
+- O painel da pagina login foi ajustado para melhorar a experiência de usuário.
+
+[21.1.5] - 2026-04-08
+
+### Corrigido
+
+- Correção do erro ao tentar acessar o endpoint de comentários.
+
+[21.1.3] - 2026-04-07
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`showDialog`** foi tipado para **`showDialog<TEntity, TResponse>`**.
+
+[21.1.1] - 2026-03-20
+
+### Adicionado
+
+- Nova função `withHelp(message: string)` no builder do formulário para adicionar um help tooltip.
+- Nova função `withCustomTooltip(message: string)` no builder do formulário para adicionar um custom tooltip.
+- Nova função `withPopover(content: string)` no builder do formulário para adicionar um popover.
+
+[21.1.0] - 2026-03-18
+
+### Adicionado
+
+- Nova função `useErrorHandlingAsDialog()` no builder do http behaviors para usar o tratamento de erros como dialog.
+- Nova função `useRfc9110ProblemDetails()` no builder do http behaviors para usar o tratamento de erros como rfc9110 problem details.
+- Nova função `useCustomProblemDetails(extractor: (error: unknown) => string[])` no builder do http behaviors para usar um extractor customizado para o tratamento de erros.
+
+### Alterado
+
+- useErrorToastNotifications foi renomeada para useErrorHandlingAsToast.
+
+[21.0.5] - 2026-03-17
+
+### Corrigido
+
+- Versão estável do pacote @ngx-smz/core.
+
+[21.0.3] - 2026-03-17
+
+### Corrigido
+
+- Correção do erro ao emitir os outputs na primeira inicialização.
+
+[21.0.2] - 2026-03-17
+
+### Adicionado
+
+- Nova propriedade `emitAllOutputsOnLoad` no builder do formulário para emitir todos os outputs na primeira inicialização.
+
+[19.6.1] - 2026-02-05
+
+### Corrigido
+
+- Correção do erro ao tentar parsear um blob que não é um JSON.
+
+[19.6.0] - 2026-02-05
+
+### Atualizado
+
+- @ngx-smz/layout e @ngx-smz/core agora possuem a mesma versão.
+- A flag `useLegacyThemeManager` foi removida do pacote @ngx-smz/core.
+
+*Versões anteriores a **19.6.0** (incluindo era Angular 21 alpha e pacotes 19.x): ver [`docs/CHANGELOG-legacy-unified.md`](../../docs/CHANGELOG-legacy-unified.md).*

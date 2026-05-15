@@ -34,6 +34,8 @@
     "lint:ui-spec-host": "npx eslint projects/ngx-smz-ui-spec-host/src/**/*.ts",
     "build-prod-smz-ui": "ng build ngx-smz-ui --configuration=production",
     "build-prod-smz-ui-layout": "ng build ngx-smz-ui-layout --configuration=production",
+    "publish:core": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-smz-library.ps1 -Package core",
+    "publish:layout": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-smz-library.ps1 -Package layout",
     "windows:delete-node-modules": "npx rimraf ./**/node_modules",
     "lint:smz-ui": "npx eslint projects/ngx-smz-ui/src/**/*.ts",
     "lint:smz-ui-layout": "npx eslint projects/ngx-smz-ui-layout/src/**/*.ts",
