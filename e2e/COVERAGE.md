@@ -292,4 +292,17 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ---
 
+## Layout — sidebar (`@ngx-smz/layout`)
+
+Cenários E2E a definir para o shell Prime (`app-menu` / `app-menuitem`), `SmzUILayout.sidebar` e **`cloneMenuItemsWithClaimVisibility`** (`projects/ngx-smz-ui-layout/src/lib/config/sidebar-claims-visibility.ts`). O host deve expor **`withMenuAuthorization`** / `hasClaim` e um menu estável (p.ex. app **hephaestus** com grupo de teste “sem acesso”, ou **demos** com `data-testid` acordados).
+
+- [ ] Grupo de menu **omitido** quando **todos** os filhos ficam invisíveis por claims (pai sem `claims` e filhos negados — não renderizar cabeçalho nem âncora vazia)
+- [ ] Itens com claims satisfeitos **continuam visíveis** junto com rotas irmãs
+- [ ] Navegação por **`routerLink`** a partir de um item leaf da sidebar (URL / `router-outlet` ou título de página assertável)
+- [ ] (Opcional) Separador raiz vs itens; submenus aninhados (expandir/colapsar) se fizer parte do contrato visual
+
+Implementação: novo `*.spec.ts` sob `e2e/` + projeto Playwright / `baseURL` documentados em [`e2e/COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md) quando existirem.
+
+---
+
 *(Contratos e detalhe: [`e2e/COVERAGE-DETAILS.md`](COVERAGE-DETAILS.md), `specs/223-playwright-demo-e2e/`.)*
