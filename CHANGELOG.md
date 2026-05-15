@@ -46,6 +46,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org).
 ### Alterado
 - **`@ngx-smz/ui-spec-render`**: `validateSpec` delega validação estrutural e de protocolo a **`validateUiSpecification`** (`@ngx-smz/ui-spec`, **A-002**); mantém regras específicas do catálogo **SMZ** (`smz.*`, props obrigatórias, alvo de navegação). Peer **`@ngx-smz/ui-spec`** adicionado.
 
+[21.1.21] - 2026-05-14
+
+### Corrigido
+- **`@ngx-smz/core`**: `extractRfc9110ProblemDetails` não adiciona detalhes de validação ao array de mensagens de erro.
+
 [21.1.20] - 2026-05-14
 
 Este release melhora o pacote de layout para quem monta aplicações com menu lateral e permissões: o projeto continua a definir **quem pode ver o quê** através de um callback (`hasClaim`), mas o shell Hephaestus só precisa respeitar **`visible`** nos itens — o pacote prepara o menu por ti. Em paralelo, o registo do layout no `app.config` ganha uma API mais legível (métodos por zona: sidebar, footer, topbar, etc.) e podes ligar a autorização sem um `provideAppInitializer` extra só para isso. A versão do **`@ngx-smz/core`** sobe em conjunto para manter o mesmo número de release; as mudanças descritas abaixo são sobretudo no **`@ngx-smz/layout`**.

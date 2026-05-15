@@ -129,7 +129,6 @@ export function extractRfc9110ProblemDetails(error: unknown): string[] {
       return errorMessages;
     }
 
-    errorMessages.push(validationDetail);
     errorMessages.push(...errorItems);
 
     return errorMessages;
