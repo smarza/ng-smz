@@ -272,7 +272,7 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ## Tables — `smz-tables` / colunas / estado
 
-- [ ] E2E (harness ou host a definir)
+- [x] [`tables/table-viewport-persistence.spec.ts`](tables/table-viewport-persistence.spec.ts) — viewport persistence (per user): global filter, sort, column visibility, pagination page + page size, combined reload
 
 ---
 

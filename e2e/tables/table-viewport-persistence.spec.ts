@@ -1,0 +1,182 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import {
+  clearViewportPersistenceStorage,
+  getDemoTableUseCaseTestId,
+  navigateToTableUseCase,
+  VIEWPORT_PERSISTENCE_STORAGE_KEY,
+} from '../helpers/demos-table-navigation';
+
+const useCaseId = 'viewport-persistence';
+
+function getSection(page: Page): Locator {
+  return page.getByTestId(getDemoTableUseCaseTestId(useCaseId));
+}
+
+function getTable(section: Locator): Locator {
+  return section.locator('table');
+}
+
+function getGlobalFilterInput(section: Locator): Locator {
+  return section.getByPlaceholder('Pesquisa Global');
+}
+
+function getPaginator(section: Locator): Locator {
+  return section.locator('.p-paginator');
+}
+
+function getActivePageButton(section: Locator): Locator {
+  return getPaginator(section).locator('.p-paginator-page-selected');
+}
+
+function getRowsPerPageDropdown(section: Locator): Locator {
+  return getPaginator(section).locator('.p-paginator-rpp-dropdown');
+}
+
+async function goToPage(section: Locator, pageNumber: number): Promise<void> {
+  const pageButton = getPaginator(section).getByRole('button', { name: String(pageNumber), exact: true });
+
+  await pageButton.click();
+  await expect(getActivePageButton(section)).toContainText(String(pageNumber));
+}
+
+async function setRowsPerPage(section: Locator, rows: number): Promise<void> {
+  const page = section.page();
+
+  await getRowsPerPageDropdown(section).click();
+  await page.getByRole('option', { name: String(rows), exact: true }).click();
+}
+
+async function hideColumn(section: Locator, columnLabel: string): Promise<void> {
+  const page = section.page();
+
+  await section.locator('.p-multiselect').click();
+  await page.locator('.p-multiselect-overlay li').filter({ hasText: columnLabel }).click();
+  await page.keyboard.press('Escape');
+}
+
+async function openViewportPersistenceDemo(page: Page): Promise<Locator> {
+  await navigateToTableUseCase(page, useCaseId);
+
+  const section = getSection(page);
+
+  await expect(getTable(section).locator('tbody tr')).toHaveCount(10);
+
+  return section;
+}
+
+async function reloadAndWaitForDemo(page: Page): Promise<Locator> {
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+
+  const section = getSection(page);
+
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toBeVisible();
+
+  return section;
+}
+
+test.describe('Table viewport persistence (per user)', () => {
+  test.describe.configure({ mode: 'serial' });
+
+  test.beforeEach(async ({ page }) => {
+    await openViewportPersistenceDemo(page);
+    await clearViewportPersistenceStorage(page);
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    await expect(getSection(page)).toBeVisible();
+  });
+
+  test('global filter persists after reload', async ({ page }) => {
+    const section = getSection(page);
+    const globalFilterInput = getGlobalFilterInput(section);
+
+    await globalFilterInput.fill('Notebook');
+    await expect(getTable(section).locator('tbody tr')).toHaveCount(1);
+
+    const reloadedSection = await reloadAndWaitForDemo(page);
+
+    await expect(getGlobalFilterInput(reloadedSection)).toHaveValue('Notebook');
+    await expect(getTable(reloadedSection).locator('tbody tr')).toHaveCount(1);
+  });
+
+  test('pagination page and page size persist after reload', async ({ page }) => {
+    const section = getSection(page);
+
+    await goToPage(section, 2);
+    await setRowsPerPage(section, 5);
+    await goToPage(section, 2);
+
+    await expect(getTable(section).locator('tbody tr')).toHaveCount(5);
+
+    const storedState = await page.evaluate((storageKey) => {
+      return localStorage.getItem(storageKey);
+    }, VIEWPORT_PERSISTENCE_STORAGE_KEY);
+
+    expect(storedState).toContain('"pagination"');
+
+    const reloadedSection = await reloadAndWaitForDemo(page);
+
+    await expect(getActivePageButton(reloadedSection)).toContainText('2');
+    await expect(getRowsPerPageDropdown(reloadedSection)).toContainText('5');
+    await expect(getTable(reloadedSection).locator('tbody tr')).toHaveCount(5);
+  });
+
+  test('sort persists after reload when save is triggered', async ({ page }) => {
+    const section = getSection(page);
+    const productHeader = getTable(section).locator('th').filter({ hasText: 'Product' });
+
+    await productHeader.click();
+    await expect(productHeader).toHaveAttribute('aria-sort', /ascending|descending/);
+
+    await getGlobalFilterInput(section).fill('a');
+    await getGlobalFilterInput(section).fill('');
+
+    const reloadedSection = await reloadAndWaitForDemo(page);
+    const reloadedProductHeader = getTable(reloadedSection).locator('th').filter({ hasText: 'Product' });
+
+    await expect(reloadedProductHeader).toHaveAttribute('aria-sort', /ascending|descending/);
+  });
+
+  test('column visibility persists after reload', async ({ page }) => {
+    const section = getSection(page);
+
+    await hideColumn(section, 'Stock');
+
+    await expect(getTable(section).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+
+    const reloadedSection = await reloadAndWaitForDemo(page);
+
+    await expect(getTable(reloadedSection).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+    await expect(getTable(reloadedSection).locator('th').filter({ hasText: 'Product' })).toHaveCount(1);
+  });
+
+  test('combined viewport state persists after reload', async ({ page }) => {
+    const section = getSection(page);
+
+    await hideColumn(section, 'Stock');
+    await expect(getTable(section).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+
+    await goToPage(section, 2);
+    await setRowsPerPage(section, 5);
+    await goToPage(section, 2);
+    await getGlobalFilterInput(section).fill('a');
+
+    const productHeader = getTable(section).locator('th').filter({ hasText: 'Product' });
+
+    await productHeader.click();
+    await getGlobalFilterInput(section).fill('ab');
+    await getGlobalFilterInput(section).fill('a');
+
+    const reloadedSection = await reloadAndWaitForDemo(page);
+
+    await expect(getGlobalFilterInput(reloadedSection)).toHaveValue('a');
+    await expect(getActivePageButton(reloadedSection)).toContainText('2');
+    await expect(getRowsPerPageDropdown(reloadedSection)).toContainText('5');
+    await expect(getTable(reloadedSection).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+
+    const reloadedProductHeader = getTable(reloadedSection).locator('th').filter({ hasText: 'Product' });
+
+    await expect(reloadedProductHeader).toHaveAttribute('aria-sort', /ascending|descending/);
+  });
+});
