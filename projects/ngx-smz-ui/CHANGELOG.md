@@ -6,9 +6,16 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.2.0] - 2026-05-25
+
+### Adicionado
+
+- **`@ngx-smz/core` / `smz-tables`**: persistência de viewport passa a incluir **paginação** (página atual e tamanho de página) em `SmzTableViewportStateData`, além de filtros, ordenação e visibilidade de colunas; suporta `usePersistenceGlobally`, `usePersistenceByUser` e `useManualPersistence`.
+
 ### Corrigido
 
-- **`ngx-smz-ui`**: `SmzFormConditionalTooltipBuilder` volta a atribuir o `WritableSignal` de `warning` em `withStyleClass` e `withPosition` (alinhado a `SmzFormCustomTooltipBuilder`) em vez de `update()`, evitando **NG0600** quando a cadeia do builder roda durante um `computed` (ex.: form config derivado reativamente).
+- **`@ngx-smz/core`**: `SmzFormConditionalTooltipBuilder` volta a atribuir o `WritableSignal` de `warning` em `withStyleClass` e `withPosition` (alinhado a `SmzFormCustomTooltipBuilder`) em vez de `update()`, evitando **NG0600** quando a cadeia do builder roda durante um `computed` (ex.: form config derivado reativamente).
+- **`@ngx-smz/core` / `smz-tables`**: restauração de viewport não grava estado parcial no `localStorage` durante a inicialização da tabela (`isRestoringViewport`); sort vazio (`field: null`) deixa de resetar a página ao restaurar paginação persistida.
 
 [21.1.21] - 2026-05-14
 
