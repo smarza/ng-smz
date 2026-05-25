@@ -6,7 +6,10 @@
 
 @for (cached of cachedUseCases; track cached.useCase.id) {
 
-  <section class="demos-demo-section">
+  <section
+    class="demos-demo-section"
+    [attr.data-testid]="'demo-table-' + cached.useCase.id"
+  >
     <h2 id="{{ cached.useCase.id }}">{{ cached.useCase.title }}</h2>
 
     <div class="demos-demo-section__example">

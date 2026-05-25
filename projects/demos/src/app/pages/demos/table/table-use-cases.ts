@@ -405,7 +405,7 @@ const SNIPPET_BASIC = `new SmzTableBuilder()
     .table
   .build();`;
 
-const SNIPPET_VIEWPORT_PERSISTENCE = `// Persists sort, filters, and column visibility in localStorage (key: NGXS username + 'basic-table'). Default save is onDestroy.
+const SNIPPET_VIEWPORT_PERSISTENCE = `// Persists sort, filters, column visibility, and pagination (page + page size) in localStorage (key: NGXS username + 'basic-table'). Default save is onDestroy.
 new SmzTableBuilder()
   .setTitle('Viewport persistence (per user)')
   .enableGlobalFilter()
