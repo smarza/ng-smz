@@ -48,20 +48,19 @@ async function setRowsPerPage(section: Locator, rows: number): Promise<void> {
 
 async function hideColumn(section: Locator, columnLabel: string): Promise<void> {
   const page = section.page();
+  const multiselect = section.locator('.p-multiselect');
+  const panel = page.locator('.p-multiselect-overlay');
 
-  await section.locator('.p-multiselect').click();
-  await page.locator('.p-multiselect-overlay li').filter({ hasText: columnLabel }).click();
-  await page.keyboard.press('Escape');
+  await multiselect.click();
+  await panel.waitFor({ state: 'visible' });
+  await panel.locator('li').filter({ hasText: columnLabel }).click();
+  await multiselect.click();
+  await panel.waitFor({ state: 'hidden' });
 }
 
-async function openViewportPersistenceDemo(page: Page): Promise<Locator> {
-  await navigateToTableUseCase(page, useCaseId);
-
-  const section = getSection(page);
-
-  await expect(getTable(section).locator('tbody tr')).toHaveCount(10);
-
-  return section;
+async function waitForTableReady(section: Locator): Promise<void> {
+  await expect(getPaginator(section)).toBeVisible();
+  await expect(getTable(section)).toBeVisible();
 }
 
 async function reloadAndWaitForDemo(page: Page): Promise<Locator> {
@@ -72,6 +71,7 @@ async function reloadAndWaitForDemo(page: Page): Promise<Locator> {
 
   await section.scrollIntoViewIfNeeded();
   await expect(section).toBeVisible();
+  await waitForTableReady(section);
 
   return section;
 }
@@ -80,11 +80,17 @@ test.describe('Table viewport persistence (per user)', () => {
   test.describe.configure({ mode: 'serial' });
 
   test.beforeEach(async ({ page }) => {
-    await openViewportPersistenceDemo(page);
+    await navigateToTableUseCase(page, useCaseId);
     await clearViewportPersistenceStorage(page);
     await page.reload();
     await page.waitForLoadState('networkidle');
-    await expect(getSection(page)).toBeVisible();
+
+    const section = getSection(page);
+
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toBeVisible();
+    await waitForTableReady(section);
+    await expect(getTable(section).locator('tbody tr')).toHaveCount(10);
   });
 
   test('global filter persists after reload', async ({ page }) => {
@@ -109,9 +115,10 @@ test.describe('Table viewport persistence (per user)', () => {
 
     await expect(getTable(section).locator('tbody tr')).toHaveCount(5);
 
-    const storedState = await page.evaluate((storageKey) => {
-      return localStorage.getItem(storageKey);
-    }, VIEWPORT_PERSISTENCE_STORAGE_KEY);
+    const storedState = await page.evaluate(
+      (storageKey) => localStorage.getItem(storageKey),
+      VIEWPORT_PERSISTENCE_STORAGE_KEY,
+    );
 
     expect(storedState).toContain('"pagination"');
 

@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.2.1] - 2026-05-26
+
+### Corrigido
+
+- **`@ngx-smz/core` / `smz-tables`**: restauração de viewport persistido deixa de exibir a lista completa antes de aplicar filtros, ordenação e paginação — a tabela permanece oculta (`isViewportInitializing`) até `initializeState()` concluir; sort, paginação e busca global são pré-hidratados no `build()` / `ngOnInit` quando há dados salvos.
+
 [21.2.0] - 2026-05-25
 
 ### Adicionado
