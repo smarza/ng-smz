@@ -114,7 +114,7 @@
                 @if (context.state.rowExpansion.isEnabled) {
                   <th [ngStyle]="context.state.rowExpansion.ngStyle"></th>
                 }
-                @for (col of columns; track col) {
+                @for (col of columns; track col.field) {
                   @if (context.state.viewport.resizableColumns) {
                     @if (col.isOrderable) {
                       <th [pSortableColumn]="col.sortField" pResizableColumn [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
@@ -239,7 +239,7 @@
                     <div class="grid grid-nogutter items-center justify-start">
                       <p-tableHeaderCheckbox class="mr-4"></p-tableHeaderCheckbox>
                       @if (selectedItems?.length > 0) {
-                        @for (batchItem of context.state.actions.batchActions.items; track batchItem) {
+                        @for (batchItem of context.state.actions.batchActions.items; track batchItem.label) {
                           @if (batchItem.visible) {
                             <button pButton [label]="batchItem.label" class="p-button-rounded p-button-text p-button-plain animate__animated animate__fadeIn" [ngClass]="batchItem.styleClass" [icon]="batchItem.icon" (click)="batchItem.command(selectedItems); selectedItems = [];" [disabled]="batchItem.disabled" [pTooltip]="batchItem.tooltip"></button>
                           }
@@ -284,7 +284,7 @@
                     }
                   </td>
                 }
-                @for (col of columns; track col) {
+                @for (col of columns; track col.field) {
                   @if (clonedData.showSkeleton) {
                     <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngStyle]="col.content.ngStyle"><p-skeleton width="100%" height="1rem"></p-skeleton></td>
                   } @else {

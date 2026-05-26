@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.2.2] - 2026-05-26
+
+### Corrigido
+
+- **`@ngx-smz/core` / `smz-tables`**: `@for` de colunas e ações usa chaves estáveis (`col.field`, `action.label`, etc.) em vez de `track` por identidade de objeto, eliminando o aviso **NG0956** quando o pipe `tableContext` recria o contexto após `updateColumnsVisibility`.
+
 [21.2.1] - 2026-05-26
 
 ### Corrigido

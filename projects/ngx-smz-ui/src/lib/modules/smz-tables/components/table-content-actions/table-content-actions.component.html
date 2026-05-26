@@ -1,4 +1,4 @@
-@for (action of col.actions; track action) {
+@for (action of col.actions; track action.icon) {
   @if (action.condition(item)) {
     <i [ngClass]="action.icon + ' ' + action.styleClass" class="cursor-pointer" (click)="action.callback(item)" [pTooltip]="action.tooltip != null ? action.tooltip(item) : null"></i>
   }

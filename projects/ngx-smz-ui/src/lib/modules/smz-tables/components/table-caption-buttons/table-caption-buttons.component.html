@@ -1,4 +1,4 @@
-@for (action of buttons; track action) {
+@for (action of buttons; track action.label) {
   @if (action.visibilityCondition()) {
     <button pButton type="button" [ngClass]="action.styleClass" [icon]="action.icon" [label]="action.label" (click)="action.callback()" [disabled]="!(action.activationCondition() && action.claimsWithAccess | rbkCanAccess)" [pTooltip]="action.tooltip != null ? action.tooltip() : null"></button>
   }
