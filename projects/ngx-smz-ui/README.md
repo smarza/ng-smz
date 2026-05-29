@@ -26,6 +26,33 @@ ng build ngx-smz-ui
 
 This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
 
+## PDF export setup
+
+`SmzDocumentBuilder` and `smz-document-viewer` use **`html2pdf.js`** and **`jspdf`** as **peer dependencies**. Install them in the host application:
+
+```bash
+npm install html2pdf.js@^0.14.0 jspdf@^4.2.0
+```
+
+Do **not** add `html2pdf.bundle.js` to `angular.json` → `scripts`. The library imports `html2pdf.js` as an ES/CJS module; the Angular bundler resolves `html2canvas`, `jspdf`, and `dompurify` from `node_modules`.
+
+If the build warns about CommonJS dependencies, add them to `allowedCommonJsDependencies` in `angular.json`:
+
+```json
+[
+  "html2pdf.js",
+  "html2canvas",
+  "jspdf",
+  "dompurify",
+  "canvg",
+  "raf",
+  "core-js",
+  "rgbcolor"
+]
+```
+
+See the **demos** app route `/document` for working examples of the `html2pdf` renderer.
+
 ### Publishing the Library
 
 Once the project is built, you can publish your library by following these steps:

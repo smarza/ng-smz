@@ -344,6 +344,8 @@
               "moment",
               "angular2-uuid",
               "html2canvas",
+              "html2pdf.js",
+              "jspdf",
               "lodash",
               "dompurify"
             ],
@@ -366,7 +368,6 @@
             "scripts": [
               "node_modules/@svgdotjs/svg.js/dist/svg.min.js",
               "node_modules/@svgdotjs/svg.panzoom.js/dist/svg.panzoom.min.js",
-              "node_modules/html2pdf.js/dist/html2pdf.bundle.js",
               "node_modules/marked/marked.min.js",
               "node_modules/prismjs/prism.js",
               "node_modules/prismjs/components/prism-css.min.js"
@@ -469,6 +470,8 @@
               "moment",
               "angular2-uuid",
               "html2canvas",
+              "html2pdf.js",
+              "jspdf",
               "lodash",
               "dompurify"
             ],
@@ -491,7 +494,6 @@
             "scripts": [
               "node_modules/@svgdotjs/svg.js/dist/svg.min.js",
               "node_modules/@svgdotjs/svg.panzoom.js/dist/svg.panzoom.min.js",
-              "node_modules/html2pdf.js/dist/html2pdf.bundle.js",
               "node_modules/marked/marked.min.js",
               "node_modules/prismjs/prism.js",
               "node_modules/prismjs/components/prism-css.min.js"
@@ -594,6 +596,8 @@
               "moment",
               "angular2-uuid",
               "html2canvas",
+              "html2pdf.js",
+              "jspdf",
               "lodash",
               "dompurify"
             ],
@@ -616,7 +620,6 @@
             "scripts": [
               "node_modules/@svgdotjs/svg.js/dist/svg.min.js",
               "node_modules/@svgdotjs/svg.panzoom.js/dist/svg.panzoom.min.js",
-              "node_modules/html2pdf.js/dist/html2pdf.bundle.js",
               "node_modules/marked/marked.min.js",
               "node_modules/prismjs/prism.js",
               "node_modules/prismjs/components/prism-css.min.js"
@@ -728,7 +731,17 @@
             "browser": "projects/demos/src/main.ts",
             "tsConfig": "projects/demos/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "allowedCommonJsDependencies": ["chart.js", "html2pdf.js"],
+            "allowedCommonJsDependencies": [
+              "chart.js",
+              "html2pdf.js",
+              "html2canvas",
+              "jspdf",
+              "dompurify",
+              "canvg",
+              "raf",
+              "core-js",
+              "rgbcolor"
+            ],
             "assets": [
               {
                 "glob": "**/*",
@@ -747,9 +760,6 @@
             ],
             "styles": [
               "projects/demos/src/styles.scss"
-            ],
-            "scripts": [
-              "node_modules/html2pdf.js/dist/html2pdf.bundle.js"
             ]
           },
           "configurations": {

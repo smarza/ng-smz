@@ -6,6 +6,44 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.3.0] - 2026-05-29
+
+### Alterado (breaking)
+
+- **`@ngx-smz/core` / `smz-documents`**: exportação PDF via `html2pdf.js` passa a usar **import de módulo** (`import html2pdf from 'html2pdf.js'`) em vez de variável global `window.html2pdf`. **Não** é mais necessário (nem suportado como setup padrão) carregar `html2pdf.bundle.js` em `angular.json` → `scripts`.
+- **Peer dependencies** mínimas atualizadas: `html2pdf.js >=0.14.0`, `jspdf >=4.0.0` (alinhado a `html2pdf.js@0.14.x`, que corrige vulnerabilidades XSS da série 0.10.x e usa `jspdf ^4.0.0`).
+
+#### Migração (consumidores)
+
+1. Atualizar `@ngx-smz/core` para `21.3.0+`.
+2. Atualizar dependências do projeto:
+   ```json
+   {
+     "html2pdf.js": "^0.14.0",
+     "jspdf": "^4.2.0"
+   }
+   ```
+3. **Remover** de `angular.json` → `architect.build.options.scripts`:
+   ```json
+   "node_modules/html2pdf.js/dist/html2pdf.bundle.js"
+   ```
+4. Adicionar (ou manter) em `allowedCommonJsDependencies` do `@angular/build`:
+   ```json
+   [
+     "html2pdf.js",
+     "html2canvas",
+     "jspdf",
+     "dompurify",
+     "canvg",
+     "raf",
+     "core-js",
+     "rgbcolor"
+   ]
+   ```
+5. `npm install` (ou `pnpm install`) + `ng build` — o aviso esbuild `duplicate-case` em `angular:script/global:scripts.js` (causado por `html2canvas` inline no bundle) deixa de aparecer nos scripts globais.
+
+A API pública (`SmzDocumentBuilder`, renderer `'html2pdf' | 'jspdf'`, `html2pdfOptions`, `setQuality`, etc.) permanece inalterada.
+
 [21.2.2] - 2026-05-26
 
 ### Corrigido
