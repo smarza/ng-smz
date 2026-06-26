@@ -1,3 +1,5 @@
+import { buildServerApiUrl } from '../http/build-server-api-url';
+
 export interface AuthenticationEndpointsRoutes {
   login: string;
   refreshToken: string;
@@ -47,9 +49,7 @@ export function buildAuthenticationEndpointsRoutes(basePath: string = DEFAULT_AU
   );
 }
 
+/** @deprecated Use {@link buildServerApiUrl} from `@ngx-smz/core`. */
 export function buildAuthenticationUrl(serverUrl: string, route: string): string {
-  const base = serverUrl.replace(/\/+$/, '');
-  const path = route.replace(/^\/+/, '');
-
-  return `${base}/${path}`;
+  return buildServerApiUrl(serverUrl, route);
 }

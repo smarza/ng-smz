@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 import { LoginResponse } from './models';
 import { map } from 'rxjs/operators';
 import { GlobalInjector } from '../../../common/services/global-injector';
-import { buildAuthenticationUrl } from './authentication-endpoints.routes';
+import { buildServerApiUrl } from '../http/build-server-api-url';
 import { SmzEnvironment } from '../../../config/config';
 
 export interface LoginPayload { username: string, password: string, extraProperties: {[name: string]: string} }
@@ -25,7 +25,7 @@ export class AuthService extends BaseApiService {
       data = { ...data, ...extraProperties };
     }
 
-    const url = buildAuthenticationUrl(
+    const url = buildServerApiUrl(
       this.environment.serverUrl,
       GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.login,
     );
@@ -52,7 +52,7 @@ export class AuthService extends BaseApiService {
       data = { ...data, ...extraProperties };
     }
 
-    const url = buildAuthenticationUrl(
+    const url = buildServerApiUrl(
       this.environment.serverUrl,
       GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.refreshToken,
     );

@@ -18,6 +18,7 @@ import { SmzUiNotificationsBuilder } from './notifications-builder';
 import { SmzUiTablesBuilder } from './tables-builder';
 import { SmzUiLocalizationBuilder } from './localization-builder';
 import { DEFAULT_AUTHENTICATION_ENDPOINTS_ROUTES } from '../../modules/rbk-utils/auth/authentication-endpoints.routes';
+import { DEFAULT_AUTHORIZATION_ENDPOINTS_ROUTES } from '../../modules/rbk-utils/auth/authorization-endpoints.routes';
 
 export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
   protected override that = this;
@@ -208,6 +209,9 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         }
       },
       authorization: {
+        endpointsRoutes: {
+          ...DEFAULT_AUTHORIZATION_ENDPOINTS_ROUTES,
+        },
         navigationMenu: null,
         allowMultipleRolesPerUser: false,
         profileMenu: [],

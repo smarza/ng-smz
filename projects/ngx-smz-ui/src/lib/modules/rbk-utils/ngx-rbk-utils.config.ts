@@ -10,6 +10,7 @@ import { HttpBehaviorParameters } from './http/base-api.service';
 import { SmzUiLocale } from '../../state/database/ui-localization/ui-localization.state';
 import { SmzMenuItem } from '../smz-menu/models/smz-menu-item';
 import { AuthenticationEndpointsRoutes } from './auth/authentication-endpoints.routes';
+import { AuthorizationEndpointsRoutes } from './auth/authorization-endpoints.routes';
 
 export class NgxRbkUtilsConfig {
   public debugMode: boolean;
@@ -142,6 +143,7 @@ export class NgxRbkUtilsConfig {
     callback?: (error: CustomError, store: Store) => void
   };
   public authorization: {
+    endpointsRoutes: AuthorizationEndpointsRoutes;
     navigationMenu: MenuCreation,
     profileMenu: MenuCreation[],
     allowMultipleRolesPerUser: boolean;

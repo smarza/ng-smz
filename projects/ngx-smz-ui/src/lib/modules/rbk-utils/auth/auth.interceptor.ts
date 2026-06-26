@@ -12,7 +12,7 @@ import { GlobalInjector } from '../../../common/services/global-injector';
 import { NgxSmzUiConfig } from '../../../ngx-smz-ui.config';
 import { DiagnosticsService } from '../error-handler/diagnostic.service';
 import { AuthenticationSelectors } from '../../../state/global/authentication/authentication.selectors';
-import { buildAuthenticationUrl } from './authentication-endpoints.routes';
+import { buildServerApiUrl } from '../http/build-server-api-url';
 import { SmzEnvironment } from '../../../config/config';
 
 @Injectable()
@@ -68,7 +68,7 @@ export class AuthInterceptor implements HttpInterceptor {
         // checks if a url is to an admin api or not
         if (error.status === 401) {
           // check if the response is from the token refresh end point
-          const url = buildAuthenticationUrl(
+          const url = buildServerApiUrl(
             this.environment.serverUrl,
             this.config.rbkUtils.authentication.endpointsRoutes.refreshToken,
           );

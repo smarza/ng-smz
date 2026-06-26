@@ -8,6 +8,7 @@ import { SmzUiRolesCrudBuilder } from './crud-roles-builder';
 import { SmzUiTenantCrudBuilder } from './crud-tenant-builder';
 import { SmzUiUsersCrudBuilder } from './crud-users-builder';
 import { SmzUiBuilder } from './ui-builder';
+import { AuthorizationEndpointsRoutes, buildAuthorizationEndpointsRoutes } from '../../modules/rbk-utils/auth/authorization-endpoints.routes';
 
 export class SmzUiAuthorizationBuilder<TData> extends SmzBuilderUtilities<SmzUiAuthorizationBuilder<TData>> {
   protected override that = this;
@@ -21,6 +22,16 @@ export class SmzUiAuthorizationBuilder<TData> extends SmzBuilderUtilities<SmzUiA
 
     this._menu = { label: 'Admin', icon: 'fa-solid fa-user-gear', items: [] };
 
+  }
+
+  public setEndpointRoute(key: keyof AuthorizationEndpointsRoutes, route: string): SmzUiAuthorizationBuilder<TData> {
+    this._builder._state.rbkUtils.authorization.endpointsRoutes[key] = route;
+    return this.that;
+  }
+
+  public overrideAuthorizationUrl(path: string = 'authorization'): SmzUiAuthorizationBuilder<TData> {
+    this._builder._state.rbkUtils.authorization.endpointsRoutes = buildAuthorizationEndpointsRoutes(path);
+    return this.that;
   }
 
   public setMenuLabel(label: string): SmzUiAuthorizationBuilder<TData> {

@@ -6,6 +6,33 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.4.1] - 2026-06-26
+
+### Adicionado
+
+- **`@ngx-smz/core` / authorization**: rotas HTTP de authorization centralizadas em `rbkUtils.authorization.endpointsRoutes` (`AuthorizationEndpointsRoutes`), com defaults em `DEFAULT_AUTHORIZATION_ENDPOINTS_ROUTES` e helper `buildAuthorizationEndpointsRoutes`.
+- **`@ngx-smz/core`**: helper compartilhado `buildServerApiUrl` para montagem `serverUrl + rota` (usado por authentication e authorization); `buildAuthenticationUrl` permanece como alias **deprecated**.
+- **`SmzUiAuthorizationBuilder`**: `setEndpointRoute(key, route)` e `overrideAuthorizationUrl(path)` para customização de rotas de authorization (claims, roles, users, tenants).
+
+### Alterado
+
+- **`AuthorizationService`**: deixa de concatenar o prefixo fixo `api/authorization`; monta URLs a partir de `authorization.endpointsRoutes` via `buildServerApiUrl`.
+- **`AuthenticationService`**, **`AuthService`** e **`AuthInterceptor`**: passam a usar `buildServerApiUrl` internamente (comportamento de URL inalterado).
+
+Os valores padrão das rotas de authorization permanecem equivalentes ao comportamento anterior (ex.: `api/authorization/users/set-roles`).
+
+#### Migração (consumidores — authorization)
+
+1. Atualizar `@ngx-smz/core` para `21.4.1+`.
+2. Via builder — override pontual ou prefixo comum:
+
+   ```typescript
+   .authorization()
+     .setEndpointRoute('updateUserRoles', 'api/authentication/user/set-roles')
+     .setEndpointRoute('addClaimsToUser', 'api/authentication/user/add-claims')
+     .overrideAuthorizationUrl('auth')  // troca todas as rotas de authorization
+   ```
+
 [21.4.0] - 2026-06-26
 
 ### Adicionado
@@ -22,7 +49,7 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 Os valores padrão das rotas permanecem equivalentes ao comportamento anterior (ex.: `api/authentication/login`, `api/authentication/user/register`).
 
-#### Migração (consumidores)
+#### Migração (consumidores — autenticação)
 
 1. Atualizar `@ngx-smz/core` para `21.4.0+`.
 2. Substituir config manual que usava `login.url` / `refreshToken.url`:

@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs/internal/Observable';
 import { BaseApiService } from '../../rbk-utils/http/base-api.service';
-import { buildAuthenticationUrl } from '../../rbk-utils/auth/authentication-endpoints.routes';
+import { buildServerApiUrl } from '../../rbk-utils/http/build-server-api-url';
 import { RedefinePassword } from '../models/redefine-password';
 import { RequestPasswordReset } from '../models/request-password-reset';
 import { ResendEmailConfirmation } from '../models/resend-email-confirmation';
@@ -28,7 +28,7 @@ export class AuthenticationService extends BaseApiService {
   }
 
   private buildUrl(route: string): string {
-    return buildAuthenticationUrl(this.environment.serverUrl, route);
+    return buildServerApiUrl(this.environment.serverUrl, route);
   }
 
   public sendResetPasswordEmail(data: RequestPasswordReset): Observable<void> {
