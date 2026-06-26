@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.4.2] - 2026-06-26
+
+### Corrigido
+
+- **`AuthenticationService`** e **`AuthorizationService`**: leitura de `endpointsRoutes` via `GlobalInjector.config` em vez de `inject(NgxSmzUiConfig)`, eliminando **NG0201** na inicialização (`NgxSmzUiConfig` não é provider Angular; alinhado a `AuthService` e `BaseApiService`).
+
 [21.4.1] - 2026-06-26
 
 ### Adicionado

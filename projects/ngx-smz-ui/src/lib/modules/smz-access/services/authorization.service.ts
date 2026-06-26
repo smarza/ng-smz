@@ -19,14 +19,13 @@ import { CreateTenant } from '../models/create-tenant';
 import { UpdateTenant } from '../models/update-tenant';
 import { BaseApiService } from '../../rbk-utils/http/base-api.service';
 import { buildServerApiUrl } from '../../rbk-utils/http/build-server-api-url';
+import { GlobalInjector } from '../../../common/services/global-injector';
 import { SmzEnvironment } from '../../../config/config';
-import { NgxSmzUiConfig } from '../../../ngx-smz-ui.config';
 
 
 @Injectable({ providedIn: 'root' })
 export class AuthorizationService extends BaseApiService {
   private readonly environment = inject(SmzEnvironment);
-  private readonly config = inject(NgxSmzUiConfig);
 
   constructor(private http: HttpClient) {
     super();
@@ -37,115 +36,115 @@ export class AuthorizationService extends BaseApiService {
   }
 
   public getAllClaims(): Observable<ClaimDetails[]> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.getAllClaims;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.getAllClaims;
 
     return this.http.get<ClaimDetails[]>(this.buildUrl(route), this.generateDefaultHeaders({}));
   }
 
   public createClaim(data: CreateClaim): Observable<ClaimDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.createClaim;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.createClaim;
 
     return this.http.post<ClaimDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public updateClaim(data: UpdateClaim): Observable<ClaimDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.updateClaim;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.updateClaim;
 
     return this.http.put<ClaimDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public deleteClaim(id: string): Observable<void> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.deleteClaim;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.deleteClaim;
 
     return this.http.delete<void>(`${this.buildUrl(route)}/${id}`, this.generateDefaultHeaders({}));
   }
 
   public protectClaim(data: ProtectClaim): Observable<ClaimDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.protectClaim;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.protectClaim;
 
     return this.http.post<ClaimDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public unprotectClaim(data: UnprotectClaim): Observable<ClaimDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.unprotectClaim;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.unprotectClaim;
 
     return this.http.post<ClaimDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public getAllRoles(): Observable<RolesDetails[]> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.getAllRoles;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.getAllRoles;
 
     return this.http.get<RolesDetails[]>(this.buildUrl(route), this.generateDefaultHeaders({}));
   }
 
   public createRole(data: CreateRole): Observable<RolesDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.createRole;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.createRole;
 
     return this.http.post<RolesDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public updateRole(data: RenameRole): Observable<RolesDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.updateRole;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.updateRole;
 
     return this.http.put<RolesDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public deleteRole(id: string): Observable<void> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.deleteRole;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.deleteRole;
 
     return this.http.delete<void>(`${this.buildUrl(route)}/${id}`, this.generateDefaultHeaders({}));
   }
 
   public updateRoleClaims(data: UpdateRoleClaims): Observable<RolesDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.updateRoleClaims;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.updateRoleClaims;
 
     return this.http.post<RolesDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public getAllUsers(): Observable<UserDetails[]> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.getAllUsers;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.getAllUsers;
 
     return this.http.get<UserDetails[]>(this.buildUrl(route), this.generateDefaultHeaders({}));
   }
 
   public updateUserRoles(data: ReplaceUserRoles): Observable<UserDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.updateUserRoles;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.updateUserRoles;
 
     return this.http.post<UserDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public addClaimsToUser(data: AddClaimsOverride): Observable<UserDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.addClaimsToUser;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.addClaimsToUser;
 
     return this.http.post<UserDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public removeClaimsFromUser(data: RemoveClaimsOverride): Observable<UserDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.removeClaimsFromUser;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.removeClaimsFromUser;
 
     return this.http.post<UserDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public getAllTenants(): Observable<TenantDetails[]> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.getAllTenants;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.getAllTenants;
 
     return this.http.get<TenantDetails[]>(this.buildUrl(route), this.generateDefaultHeaders({}));
   }
 
   public createTenant(data: CreateTenant): Observable<TenantDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.createTenant;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.createTenant;
 
     return this.http.post<TenantDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public updateTenant(data: UpdateTenant): Observable<TenantDetails> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.updateTenant;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.updateTenant;
 
     return this.http.put<TenantDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public deleteTenant(id: string): Observable<void> {
-    const route = this.config.rbkUtils.authorization.endpointsRoutes.deleteTenant;
+    const route = GlobalInjector.config.rbkUtils.authorization.endpointsRoutes.deleteTenant;
 
     return this.http.delete<void>(`${this.buildUrl(route)}/${id}`, this.generateDefaultHeaders({}));
   }

@@ -15,13 +15,12 @@ import { DeleteUser } from '../models/delete-user';
 import { DeativateUser } from '../models/deativate-user';
 import { ActivateUser } from '../models/activate-user';
 import { JwtResponse } from '../models/jwt-response';
+import { GlobalInjector } from '../../../common/services/global-injector';
 import { SmzEnvironment } from '../../../config/config';
-import { NgxSmzUiConfig } from '../../../ngx-smz-ui.config';
 
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService extends BaseApiService {
   private readonly environment = inject(SmzEnvironment);
-  private readonly config = inject(NgxSmzUiConfig);
 
   constructor(private http: HttpClient) {
     super();
@@ -32,69 +31,69 @@ export class AuthenticationService extends BaseApiService {
   }
 
   public sendResetPasswordEmail(data: RequestPasswordReset): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.resetPassword;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.resetPassword;
 
     return this.http.post<void>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public redefinePassword(data: RedefinePassword): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.redefinePassword;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.redefinePassword;
 
     return this.http.post<void>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public resendEmailConfirmation(data: ResendEmailConfirmation): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.resendConfirmation;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.resendConfirmation;
 
     return this.http.post<void>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public confirmEmail(): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.confirmEmail;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.confirmEmail;
 
     return this.http.get<void>(this.buildUrl(route), this.generateDefaultHeaders({}));
   }
 
   public switchTenant(data: SwitchTenant): Observable<JwtResponse> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.switchTenant;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.switchTenant;
 
     return this.http.post<JwtResponse>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   // Todo
   public changePassword(data: ChangePassword): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.changePassword;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.changePassword;
 
     return this.http.post<void>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   // Todo
   public registerAnonymously(data: Register): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.register;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.register;
 
     return this.http.post<void>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public createUser<TMetadata extends { [key: string]: string; }>(data: CreateUser<TMetadata>): Observable<UserDetails> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.createUser;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.createUser;
 
     return this.http.post<UserDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public deleteUser(data: DeleteUser): Observable<void> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.deleteUser;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.deleteUser;
 
     return this.http.post<void>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public deactivateUser(data: DeativateUser): Observable<UserDetails> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.deactivateUser;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.deactivateUser;
 
     return this.http.post<UserDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
 
   public activateUser(data: ActivateUser): Observable<UserDetails> {
-    const route = this.config.rbkUtils.authentication.endpointsRoutes.activateUser;
+    const route = GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.activateUser;
 
     return this.http.post<UserDetails>(this.buildUrl(route), data, this.generateDefaultHeaders({}));
   }
