@@ -20,6 +20,7 @@ export * from './auth/guards/can-access.pipe';
 export * from './auth/guards/can-access-any.pipe';
 export * from './auth/guards/access-control.module';
 export * from './auth/auth.service';
+export * from './auth/authentication-endpoints.routes';
 export * from './auth/models';
 
 export * from './error-handler/error.handler';

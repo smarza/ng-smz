@@ -17,6 +17,7 @@ import { SmzUiHttpBehaviorsBuilder } from './http-behaviors-builder';
 import { SmzUiNotificationsBuilder } from './notifications-builder';
 import { SmzUiTablesBuilder } from './tables-builder';
 import { SmzUiLocalizationBuilder } from './localization-builder';
+import { DEFAULT_AUTHENTICATION_ENDPOINTS_ROUTES } from '../../modules/rbk-utils/auth/authentication-endpoints.routes';
 
 export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
   protected override that = this;
@@ -121,7 +122,6 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         useSingleTenantAplication: false,
         allowTenantSwitching: false,
         login: {
-          url: '/api/authentication/login',
           route: 'login',
           errorHandlingType: 'toast',
           responsePropertyName: 'accessToken',
@@ -137,7 +137,6 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
           }
         },
         refreshToken: {
-          url: '/api/authentication/refresh-token',
           errorHandlingType: 'toast',
           responsePropertyName: 'refreshToken',
           loadingBehavior: 'global',
@@ -145,7 +144,10 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         },
         accessTokenClaims: [
           { claimName: 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name', propertyName: 'username', type: 'string' },
-        ]
+        ],
+        endpointsRoutes: {
+          ...DEFAULT_AUTHENTICATION_ENDPOINTS_ROUTES,
+        },
       },
       state: {
         database: {

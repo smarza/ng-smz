@@ -6,6 +6,48 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.4.0] - 2026-06-26
+
+### Adicionado
+
+- **`@ngx-smz/core` / autenticação**: rotas HTTP de autenticação centralizadas em `rbkUtils.authentication.endpointsRoutes` (`AuthenticationEndpointsRoutes`), com defaults em `DEFAULT_AUTHENTICATION_ENDPOINTS_ROUTES` e helpers `buildAuthenticationUrl` / `buildAuthenticationEndpointsRoutes` (exportados em `@ngx-smz/core`).
+- **`SmzUiAuthenticationBuilder`**: `setEndpointRoute(key, route)` para override pontual de uma rota.
+- **`SmzUiAuthenticationLoginBuilder`**: `overrideAuthenticationUrl(path)` passa a atualizar **todos** os endpoints de autenticação (não só login e refresh-token).
+
+### Alterado (breaking)
+
+- **`NgxRbkUtilsConfig`**: removidos `authentication.login.url` e `authentication.refreshToken.url`; as URLs passam a vir de `authentication.endpointsRoutes.login` e `authentication.endpointsRoutes.refreshToken`. Comportamento HTTP de login/refresh (loading, error handling, `responsePropertyName`, etc.) permanece em `authentication.login` / `authentication.refreshToken`.
+- **`AuthenticationService`**: deixa de concatenar o prefixo fixo `api/authentication`; monta URLs como `serverUrl + rota completa` a partir de `endpointsRoutes`. Removidos `login()` e `refreshToken()` (fluxo de login/refresh continua em `AuthService`).
+- **`AuthService`** e **`AuthInterceptor`**: leem login/refresh de `endpointsRoutes` via `buildAuthenticationUrl`.
+
+Os valores padrão das rotas permanecem equivalentes ao comportamento anterior (ex.: `api/authentication/login`, `api/authentication/user/register`).
+
+#### Migração (consumidores)
+
+1. Atualizar `@ngx-smz/core` para `21.4.0+`.
+2. Substituir config manual que usava `login.url` / `refreshToken.url`:
+
+   ```typescript
+   authentication: {
+     endpointsRoutes: {
+       login: 'api/auth/login',
+       refreshToken: 'api/auth/refresh-token',
+       // demais rotas apenas se customizadas
+     },
+   }
+   ```
+
+   Rotas devem ser **somente path** (sem `serverUrl` / `authenticationApi`).
+
+3. Via builder — override pontual ou prefixo comum:
+
+   ```typescript
+   .authentication()
+     .setEndpointRoute('register', 'api/v2/auth/signup')
+     .login()
+       .overrideAuthenticationUrl('auth')
+   ```
+
 [21.3.0] - 2026-05-29
 
 ### Alterado (breaking)

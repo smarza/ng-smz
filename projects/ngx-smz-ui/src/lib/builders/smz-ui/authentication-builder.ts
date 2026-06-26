@@ -2,11 +2,17 @@
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationLoginBuilder } from './authentication-login-builder';
 import { SmzUiBuilder } from './ui-builder';
+import { AuthenticationEndpointsRoutes } from '../../modules/rbk-utils/auth/authentication-endpoints.routes';
 
 export class SmzUiAuthenticationBuilder extends SmzBuilderUtilities<SmzUiAuthenticationBuilder> {
   protected override that = this;
   constructor(private _builder: SmzUiBuilder) {
     super();
+  }
+
+  public setEndpointRoute(key: keyof AuthenticationEndpointsRoutes, route: string): SmzUiAuthenticationBuilder {
+    this._builder._state.rbkUtils.authentication.endpointsRoutes[key] = route;
+    return this.that;
   }
 
   public setLocalStoragePrefix(prefix: string): SmzUiAuthenticationBuilder {

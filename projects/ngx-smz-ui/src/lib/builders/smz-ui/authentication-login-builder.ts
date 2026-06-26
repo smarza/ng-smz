@@ -3,6 +3,7 @@ import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { LoginResponse } from '../../modules/rbk-utils/auth/models';
+import { buildAuthenticationEndpointsRoutes } from '../../modules/rbk-utils/auth/authentication-endpoints.routes';
 import { SmzGenericMenuBuilder } from '../smz-menu/generic-menu-builder';
 
 export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAuthenticationLoginBuilder> {
@@ -18,8 +19,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   }
 
   public overrideAuthenticationUrl(path: string = 'authentication'): SmzUiAuthenticationLoginBuilder {
-    this._state.rbkUtils.authentication.login.url = `/api/${path}/login`;
-    this._state.rbkUtils.authentication.refreshToken.url = `/api/${path}/refresh-token`;
+    this._state.rbkUtils.authentication.endpointsRoutes = buildAuthenticationEndpointsRoutes(path);
     return this.that;
   }
 
