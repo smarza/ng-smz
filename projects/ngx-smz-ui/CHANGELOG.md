@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.4.3] - 2026-07-01
+
+### Corrigido
+
+- **`smz-ui-table` / tamanhos**: integração com o input **`size`** do PrimeNG Table (`small` / `large`); classes de densidade (`p-datatable-xs`, `p-datatable-sm`, `p-datatable-lg`) aplicadas via **`[class]`** em vez de **`[styleClass]`**; estilos SCSS de **`sm`** e **`xs`** reativados em `smz-tables.scss`.
+
 [21.4.2] - 2026-06-26
 
 ### Corrigido
