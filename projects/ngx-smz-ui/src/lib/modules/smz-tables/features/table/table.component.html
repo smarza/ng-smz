@@ -69,6 +69,9 @@
                   @if (context.state.caption.rowSelection.isButtonVisible) {
                     <button pButton [label]="context.state.locale.rowSelection.label" class="p-button-outlined" icon="fa-solid fa-check-double" (click)="onRowSelection(context)" [disabled]="clonedData.showSkeleton"></button>
                   }
+                  @if (context.state.rowExpansion.isButtonVisible) {
+                    <button pButton [label]="context.state.rowExpansion.label" class="p-button-outlined" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton"></button>
+                  }
                   @if (context.state.caption.clearFilters.isButtonVisible) {
                     <button pButton [label]="context.state.locale.clearFilters.label" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton"></button>
                   }
@@ -279,7 +282,13 @@
                     [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'grid grid-nogutter justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
                     [ngStyle]="context.state.rowExpansion.ngStyle"
                     >
-                    <p-toggleButton [(ngModel)]="item._isExpanded" [onIcon]="'fa-solid fa-chevron-down'" [offIcon]="'fa-solid fa-chevron-right'" (onChange)="item._isNew = false"></p-toggleButton>
+                    <button
+                      pButton
+                      type="button"
+                      class="p-button-text p-button-rounded p-button-sm smz-table-row-expansion-toggle"
+                      [icon]="item._isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"
+                      (click)="item._isExpanded = !item._isExpanded; item._isNew = false"
+                    ></button>
                     @if (context.state.rowExpansion.highlightNewItems && item._isNew) {
                       <div class="rounded bg-cyan-400 text-sm text-white px-2 py-0 smz-table-new-tag" (click)="item._isNew = false">{{ context.state.rowExpansion.highlightLabel }}</div>
                     }

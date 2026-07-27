@@ -730,6 +730,14 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     }
   }
 
+  public onRowExpansion(context: SmzTableContext): void {
+    context.state.rowExpansion.isEnabled = !context.state.rowExpansion.isEnabled;
+
+    if (context.state.rowExpansion.callback != null) {
+      context.state.rowExpansion.callback();
+    }
+  }
+
   public onPage(event: { first: number, rows: number }): void {
     this.state.pagination.state = event;
     this.state.pagination.rows = event.rows;

@@ -1,9 +1,9 @@
 import { ApplicationConfig, importProvidersFrom, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { NgxsModule } from '@ngxs/store';
-import { NgxSmzUiModule, buildState, provideSmzCoreLogging } from '@ngx-smz/core';
+import { NgxSmzFaqsModule, NgxSmzUiModule, buildState, provideSmzCoreLogging } from '@ngx-smz/core';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
@@ -13,11 +13,16 @@ import { UiBuilder } from './globals/smz-ui-config-builder';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
+import { smzFaqsDemoConfig } from './pages/demos/faqs/faqs-demo.config';
+import { faqsDemoInterceptor } from './pages/demos/faqs/faqs-demo.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(
+      withInterceptors([faqsDemoInterceptor]),
+      withInterceptorsFromDi(),
+    ),
     provideRouter(routes),
     provideAnimationsAsync(),
     providePrimeNG({
@@ -30,6 +35,7 @@ export const appConfig: ApplicationConfig = {
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
     importProvidersFrom(
       NgxSmzUiModule.forRoot(UiBuilder),
+      NgxSmzFaqsModule.forRoot(smzFaqsDemoConfig),
       NgxsModule.forRoot(buildState(), { developmentMode: true }),
       NgxsRouterPluginModule.forRoot(),
     ),

@@ -35,7 +35,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       // { path: 'drag-drop', label: 'Drag & Drop' },
       // { path: 'easy-table', label: 'Easy Table' },
       // { path: 'export-dialog', label: 'Export Dialog' },
-      // { path: 'faqs', label: 'FAQs' },
+      { path: 'faqs', label: 'FAQs' },
       { path: 'forms', label: 'Forms' },
       { path: 'gauge', label: 'Gauge' },
       // { path: 'html-viewer', label: 'HTML Viewer' },

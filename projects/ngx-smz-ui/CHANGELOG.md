@@ -6,6 +6,24 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.5.1] - 2026-07-27
+
+### Corrigido
+
+- **`NgxSmzFaqsModule` / busca**: migração do markup legado (`div.p-inputgroup` / `span.p-inputgroup-addon`) para os componentes PrimeNG 21 `p-inputgroup` e `p-inputgroup-addon`, restaurando o layout horizontal do campo de busca.
+- **`NgxSmzFaqsModule` / accordion**: cada painel passa a usar `value` único (`item.id`), conteúdo envolvido em `p-accordion-content` e suporte a `[multiple]="true"`, corrigindo abertura sincronizada de todos os itens e o colapso via chevron.
+- **`smz-faqs` / tema**: fallbacks CSS para tokens Aura (`--p-surface-0`, `--p-primary-color`, etc.) quando variáveis legadas Athena (`--surface-f`, `--primary-color`) não existem; botão flutuante com `z-index` corrigido.
+
+[21.5.0] - 2026-07-08
+
+### Adicionado
+
+- **`smz-ui-table` / `allowRowExpansion()`**: botão na caption (label configurável) para alternar a coluna de expansão de linha, no mesmo padrão de `allowUserMultiSelection()`; callback via `setRowExpansionCallback()`.
+
+### Corrigido
+
+- **`smz-ui-table` / expansão de linha**: botão por linha substituído de `p-toggleButton` por `pButton` icon-only (chevron), corrigindo renderização visual com ícones Font Awesome; estilo `.smz-table-row-expansion-toggle` em `smz-tables.scss`.
+
 [21.4.3] - 2026-07-01
 
 ### Corrigido

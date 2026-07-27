@@ -5,6 +5,8 @@ import { FaqsContentComponent } from './components/faqs-content/faqs-content.com
 import { ButtonModule } from 'primeng/button';
 import { AccordionModule } from 'primeng/accordion';
 import { InputTextModule } from 'primeng/inputtext';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { SearchFaqsPipe } from './pipes/search-faqs.pipe';
 import { FormsModule } from '@angular/forms';
 import { HighlightSearch } from './pipes/highlight.pipe';
@@ -57,6 +59,8 @@ export const ngxsModuleForFeatureFaqsDbState = NgxsModule.forFeature([FaqsDbStat
     ButtonModule,
     AccordionModule,
     InputTextModule,
+    InputGroupModule,
+    InputGroupAddonModule,
     FormsModule,
     ngxsModuleForFeatureFaqsDbState,
     RbkAccessControlModule

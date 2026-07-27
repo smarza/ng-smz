@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.demos-demo-section {
+  margin-bottom: 2.5rem;
+}
+
+.faqs-demo-description {
+  margin: 0 0 1rem;
+  color: var(--text-color-secondary, #64748b);
+  line-height: 1.5;
+}
+
+.faqs-demo-callout {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0 0 2.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--surface-border, #e2e8f0);
+  border-radius: 0.5rem;
+  background: var(--surface-ground, #f8fafc);
+}
+
+.faqs-demo-callout__icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  font-size: 1.5rem;
+  color: var(--primary-color, #3b82f6);
+}
+
+.faqs-demo-callout__body {
+  min-width: 0;
+}
+
+.faqs-demo-callout__body strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.faqs-demo-callout__body p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-color-secondary, #64748b);
+}

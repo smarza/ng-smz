@@ -33,8 +33,8 @@ smz-faqs {
         position: relative;
         height: 100%;
         box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.24);
-        color: var(--text-color);
-        background-color: var(--surface-f);
+        color: var(--text-color, var(--p-text-color, #0f172a));
+        background-color: var(--surface-f, var(--p-surface-0, #ffffff));
     }
 
     .layout-config .layout-config-content-wrapper .layout-config-button {
@@ -43,11 +43,11 @@ smz-faqs {
         width: 52px;
         height: 52px;
         line-height: 52px;
-        background-color: var(--primary-color);
+        background-color: var(--primary-color, var(--p-primary-color, #0ea5e9));
         text-align: center;
-        color: var(--primary-color-text);
+        color: var(--primary-color-text, var(--p-primary-contrast-color, #ffffff));
         left: -51px;
-        z-index: -1;
+        z-index: 1;
         overflow: hidden;
         cursor: pointer;
         outline: 0 none;
@@ -82,7 +82,7 @@ smz-faqs {
         right: 20px;
         top: 20px;
         z-index: 999;
-        background-color: var(--primary-color);
+        background-color: var(--primary-color, var(--p-primary-color, #0ea5e9));
         border-radius: 50%;
         cursor: pointer;
         transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
@@ -92,10 +92,11 @@ smz-faqs {
         overflow: auto;
         height: 100%;
         padding: 4rem 2rem 2rem 2rem;
+        background-color: var(--surface-f, var(--p-surface-0, #ffffff));
     }
 
     .layout-config .layout-config-close i {
-        color: var(--primary-color-text);
+        color: var(--primary-color-text, var(--p-primary-contrast-color, #ffffff));
         line-height: inherit;
         font-size: 14px;
     }

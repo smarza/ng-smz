@@ -118,6 +118,11 @@
 }
 
 smz-ui-table {
+  .smz-table-row-expansion-toggle {
+    width: 2rem;
+    height: 2rem;
+  }
+
   .p-datatable-scrollable-both .p-datatable-thead > tr > th,
   .p-datatable-scrollable-both .p-datatable-tbody > tr > td,
   .p-datatable-scrollable-both .p-datatable-tfoot > tr > td,

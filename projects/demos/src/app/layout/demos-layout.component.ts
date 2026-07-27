@@ -15,6 +15,7 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { NgxSmzFaqsModule } from '@ngx-smz/core';
 import { DEMO_NAV_SECTIONS } from './demo-nav.config';
 import { DemosTocService } from './demos-toc.service';
 
@@ -29,7 +30,7 @@ const TOC_NAVIGATION_GRACE_MS = 900;
 @Component({
   selector: 'app-demos-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, NgxSmzFaqsModule],
   templateUrl: './demos-layout.component.html',
   styleUrl: './demos-layout.component.scss',
 })

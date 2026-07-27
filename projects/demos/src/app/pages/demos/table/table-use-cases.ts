@@ -381,6 +381,33 @@ function buildEstimatedWidthTable(): SmzTableState {
     .build();
 }
 
+function buildRowExpansionTable(): SmzTableState {
+  return new SmzTableBuilder()
+    .setTitle('Row Expansion')
+    .enableGlobalFilter()
+    .enableClearFilters()
+    .usePagination()
+    .setPaginationDefaultRows(10)
+    .useStrippedStyle()
+    .allowDefaultRowExpansion()
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+
+      .text('category', 'Category', '10em')
+        .setFilter(SmzFilterType.MULTI_SELECT_STRING)
+        .columns
+
+      .currency('price', 'Price', '10em')
+        .columns
+
+      .text('stock', 'Stock', '6em')
+        .columns
+
+      .table
+    .build();
+}
+
 // ────────────────────────────────────────────────────────
 // Snippets
 // ────────────────────────────────────────────────────────
@@ -625,6 +652,28 @@ new SmzTableBuilder()
     .table
   .build();`;
 
+const SNIPPET_ROW_EXPANSION = `// Expand rows to show extra content via pTemplate="rowContent" on smz-ui-table.
+new SmzTableBuilder()
+  .setTitle('Row Expansion')
+  .enableGlobalFilter()
+  .usePagination()
+  .useStrippedStyle()
+  .allowDefaultRowExpansion()
+  .columns()
+    .text('name', 'Product', '16em').columns
+    .text('category', 'Category', '10em').columns
+    .currency('price', 'Price', '10em').columns
+    .text('stock', 'Stock', '6em').columns
+    .table
+  .build();
+
+// Template:
+// <smz-ui-table [state]="state" [items]="items">
+//   <ng-template pTemplate="rowContent" let-row>
+//     <div>Extra details for {{ row.name }}</div>
+//   </ng-template>
+// </smz-ui-table>`;
+
 export const TABLE_USE_CASES: TableUseCase[] = [
   {
     id: 'basic',
@@ -709,5 +758,12 @@ export const TABLE_USE_CASES: TableUseCase[] = [
     getConfig: buildEstimatedWidthTable,
     getData: () => SAMPLE_PRODUCTS,
     snippet: SNIPPET_ESTIMATED_WIDTH,
+  },
+  {
+    id: 'row-expansion',
+    title: 'Row expansion',
+    getConfig: buildRowExpansionTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_ROW_EXPANSION,
   },
 ];

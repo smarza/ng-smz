@@ -44,6 +44,17 @@ export const routes: Routes = [
           import('./pages/demos/timeline/timeline-demo.component').then((m) => m.TimelineDemoComponent),
       },
       {
+        path: 'faqs',
+        loadComponent: () =>
+          import('./pages/demos/faqs/faqs-demo.component').then((m) => m.FaqsDemoComponent),
+        data: {
+          faqs: {
+            enabled: true,
+            tag: 'demo',
+          },
+        },
+      },
+      {
         path: 'gauge',
         loadComponent: () =>
           import('./pages/demos/gauge/gauge-demo.component').then((m) => m.GaugeDemoComponent),

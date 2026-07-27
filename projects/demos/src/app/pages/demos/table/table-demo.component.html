@@ -17,7 +17,37 @@
         <smz-ui-table
           [state]="cached.state"
           [items]="cached.data"
-        />
+        >
+          @if (cached.useCase.id === 'row-expansion') {
+            <ng-template pTemplate="rowContent" let-row>
+              <div class="demos-table-row-details">
+                <h4 class="demos-table-row-details__title">{{ row.name }}</h4>
+
+                <dl class="demos-table-row-details__list">
+                  <div class="demos-table-row-details__item">
+                    <dt>Category</dt>
+                    <dd>{{ row.category }}</dd>
+                  </div>
+
+                  <div class="demos-table-row-details__item">
+                    <dt>Rating</dt>
+                    <dd>{{ row.rating }} / 5</dd>
+                  </div>
+
+                  <div class="demos-table-row-details__item">
+                    <dt>Added on</dt>
+                    <dd>{{ row.date | date: 'mediumDate' }}</dd>
+                  </div>
+
+                  <div class="demos-table-row-details__item">
+                    <dt>Status</dt>
+                    <dd>{{ row.active ? 'Active' : 'Inactive' }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </ng-template>
+          }
+        </smz-ui-table>
       </div>
     </div>
 
