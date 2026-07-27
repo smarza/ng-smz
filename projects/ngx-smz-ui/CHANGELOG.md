@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.5.2] - 2026-07-27
+
+### Corrigido
+
+- **`peerDependencies`**: ranges de `@angular/*`, `@ngxs/*` e `primeng` restringidos a `>=21.0.0 <22.0.0`, evitando que o npm resolva PrimeNG 22 (que exige `@angular/cdk@^22`) em apps Angular 21.
+
 [21.5.1] - 2026-07-27
 
 ### Corrigido
