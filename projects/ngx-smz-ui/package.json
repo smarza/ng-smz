@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/core",
-  "version": "21.5.2",
+  "version": "21.5.3",
   "peerDependencies": {
     "@angular/animations": ">=21.0.0 <22.0.0",
     "@angular/common": ">=21.0.0 <22.0.0",

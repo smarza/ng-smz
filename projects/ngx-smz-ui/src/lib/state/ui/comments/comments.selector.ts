@@ -1,10 +1,34 @@
 import { createSelector } from '@ngxs/store';
 import { cloneDeep } from 'lodash-es';
 import { CommentsUiState, CommentsUiStateModel } from './comments.state';
-import { sortArray } from '../../../common/utils/utils';
 import { DbData } from '../../../modules/smz-faqs/models/faqs';
 import { TreeNode } from 'primeng/api';
 import { SmzCommentsDetails } from '../../../modules/smz-comments/models/comments-details';
+
+function toComparableCommentDate(details: SmzCommentsDetails | null | undefined): number {
+  if (details == null) {
+    return 0;
+  }
+
+  const rawValue = details.lastUpdated ?? details.timestamp ?? details.date;
+
+  if (rawValue == null) {
+    return 0;
+  }
+
+  return new Date(rawValue).getTime();
+}
+
+function sortCommentsByDateDescending(
+  items: TreeNode<SmzCommentsDetails>[],
+): TreeNode<SmzCommentsDetails>[] {
+  return [...items].sort((firstNode, secondNode) => {
+    const firstDate = toComparableCommentDate(firstNode.data);
+    const secondDate = toComparableCommentDate(secondNode.data);
+
+    return secondDate - firstDate;
+  });
+}
 
 export class CommentsUiSelector {
   public static comments(id: string): (state: CommentsUiStateModel) => DbData<TreeNode<SmzCommentsDetails>[]> {
@@ -14,7 +38,7 @@ export class CommentsUiSelector {
       const data = raw != null ? (cloneDeep(raw) as DbData<TreeNode<SmzCommentsDetails>[]>) : null;
 
       if (data != null) {
-        return { ...data, items: sortArray(data.items, 'data.date', -1) };
+        return { ...data, items: sortCommentsByDateDescending(data.items) };
       }
       return {
         items: [],

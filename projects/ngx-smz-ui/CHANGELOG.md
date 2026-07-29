@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.5.3] - 2026-07-29
+
+### Corrigido
+
+- **`smz-comments` / data do comentário**: suporte a `lastUpdated` e `timestamp` (ordem `lastUpdated` → `timestamp` → `date`) na renderização e na ordenação, compatível com APIs antigas e novas.
+
 [21.5.2] - 2026-07-27
 
 ### Corrigido

@@ -7,6 +7,7 @@ import { SmzPresets } from '../../../smz-dialogs/models/smz-presets';
 import { SmzDialogsService } from '../../../smz-dialogs/services/smz-dialogs.service';
 import { CommentsDialogs } from './../../functions/comments.dialogs';
 import { CreateComment } from './../../models/create-comment';
+import { resolveCommentDate, SmzCommentsDetails } from './../../models/comments-details';
 
 @Component({
   selector: 'smz-comments',
@@ -25,8 +26,8 @@ import { CreateComment } from './../../models/create-comment';
             <div class="grid grid-nogutter items-center justify-start gap-2">
               <!-- DISPLAY NAME -->
               <div class="font-bold leading-4">{{ node.data.displayName }}</div>
-              <!-- DATE -->
-              <div class="text-xs pt-px">{{ node.data.date | simpleCalendar : 'fromNow' }}</div>
+              <!-- DATE: lastUpdated → timestamp → date -->
+              <div class="text-xs pt-px">{{ resolveCommentDate(node.data) | simpleCalendar : 'fromNow' }}</div>
             </div>
             <!-- MESSAGE -->
             <div [innerHTML]="node.label | safeHtml"></div>
@@ -53,6 +54,8 @@ export class SmzCommentsComponent {
   @Input() public state: SmzCommentsState;
   @Input() public data: TreeNode<SmzCommentsDetails>[] = [];
   // public users: string[] = ['john.doe', 'jane.doe', 'jim.beam'];
+
+  public readonly resolveCommentDate = resolveCommentDate;
 
   constructor(public cdf: ChangeDetectorRef, private dialogs: SmzDialogsService, private store: Store) {
 
@@ -102,8 +105,4 @@ export interface SmzCommentsState {
   }
 }
 
-export interface SmzCommentsDetails {
-  username: string;
-  avatar: string;
-  date: Date;
-}
+export type { SmzCommentsDetails } from './../../models/comments-details';
