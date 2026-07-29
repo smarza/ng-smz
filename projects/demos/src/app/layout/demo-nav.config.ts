@@ -27,7 +27,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
     items: [
       { path: 'cards', label: 'Cards' },
       { path: 'chart', label: 'Chart' },
-      // { path: 'comments', label: 'Comments' },
+      { path: 'comments', label: 'Comments' },
       // { path: 'data-info', label: 'Data Info' },
       { path: 'dialogs', label: 'Dialogs' },
       // { path: 'dock', label: 'Dock' },
@@ -43,6 +43,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       // { path: 'menu', label: 'Menu' },
       // { path: 'messages', label: 'Messages' },
       { path: 'multi-tables', label: 'Multi Tables' },
+      { path: 'notifications', label: 'Notifications' },
       // { path: 'responsive', label: 'Responsive' },
       // { path: 'side-content', label: 'Side Content' },
       // { path: 'submit', label: 'Submit' },

@@ -24,7 +24,7 @@
               <smz-notification-item [item]="item" [showDate]="true"></smz-notification-item>
             </div>
             @if (item._showActions) {
-              <div class="grid grid-nogutter items-center justify-start gap-4 flex-col pl-4 animate__animated animate__fadeIn relative">
+              <div class="grid grid-nogutter items-center justify-start gap-4 flex-col pl-4 animate__animated animate__fadeIn relative" clickStopPropagation>
                 @if (item.status !== status.ARCHIVED) {
                   <i #archiveButton pTooltip="Arquivar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-box-archive p-button-rounded p-button-text p-button-plain relative text-gray-500" (click)="archive([item])"></i>
                 }

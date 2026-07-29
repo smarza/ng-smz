@@ -15,12 +15,18 @@ import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { smzFaqsDemoConfig } from './pages/demos/faqs/faqs-demo.config';
 import { faqsDemoInterceptor } from './pages/demos/faqs/faqs-demo.interceptor';
+import { commentsDemoInterceptor } from './pages/demos/comments/comments-demo.interceptor';
+import { notificationsDemoInterceptor } from './pages/demos/notifications/notifications-demo.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(
-      withInterceptors([faqsDemoInterceptor]),
+      withInterceptors([
+        faqsDemoInterceptor,
+        commentsDemoInterceptor,
+        notificationsDemoInterceptor,
+      ]),
       withInterceptorsFromDi(),
     ),
     provideRouter(routes),
@@ -34,10 +40,11 @@ export const appConfig: ApplicationConfig = {
     provideSmzCoreLogging(() => [{ logging: appLoggingCore }]),
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
     importProvidersFrom(
+      // Keep this group order: Ui → forRoot → router plugin → feature modules
       NgxSmzUiModule.forRoot(UiBuilder),
-      NgxSmzFaqsModule.forRoot(smzFaqsDemoConfig),
       NgxsModule.forRoot(buildState(), { developmentMode: true }),
       NgxsRouterPluginModule.forRoot(),
+      NgxSmzFaqsModule.forRoot(smzFaqsDemoConfig),
     ),
     {
       provide: HIGHLIGHT_OPTIONS,

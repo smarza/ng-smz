@@ -15,4 +15,11 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .setLoader(SmzLoader.CUBE)
   .builder
   .authentication()
-  .builder;
+  .builder
+  .notifications()
+    .setUpdateRate(60000)
+    .setItemsPerPage(5)
+    .setPagination([5, 10])
+    .setZIndex(2000)
+    .setWidth('28rem')
+    .builder;
