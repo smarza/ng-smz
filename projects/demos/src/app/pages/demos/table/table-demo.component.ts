@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { NgxSmzTablesModule, PrimeConfigService, SmzTableState } from '@ngx-smz/core';
 import { TABLE_USE_CASES, TableUseCase } from './table-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
@@ -13,7 +14,7 @@ interface CachedTableUseCase {
 @Component({
   selector: 'app-table-demo',
   standalone: true,
-  imports: [NgxSmzTablesModule, DemoCodeBlockComponent],
+  imports: [NgxSmzTablesModule, DemoCodeBlockComponent, DatePipe],
   templateUrl: './table-demo.component.html',
   styleUrl: './table-demo.component.scss',
 })

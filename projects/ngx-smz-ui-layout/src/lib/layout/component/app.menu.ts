@@ -1,9 +1,8 @@
-import { Component, inject, WritableSignal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
-import { MenuItem } from 'primeng/api';
 import { AppMenuitem } from './app.menuitem';
-import { SMZ_UI_LAYOUT_CONFIG } from '../../config/provide';
+import { SmzUILayout } from '../../config/config';
 
 @Component({
   selector: 'app-menu',
@@ -11,7 +10,7 @@ import { SMZ_UI_LAYOUT_CONFIG } from '../../config/provide';
   imports: [AppMenuitem, RouterModule],
   template: `<ul class="layout-menu">
     @for (item of model(); track item; let i = $index) {
-      @if (!item.separator && hasClaim(item['claims'])) {
+      @if (!item.separator && item.visible !== false) {
         <li app-menuitem [item]="item" [index]="i" [root]="true"></li>
       }
       @if (item.separator) {
@@ -21,6 +20,5 @@ import { SMZ_UI_LAYOUT_CONFIG } from '../../config/provide';
   </ul>`
 })
 export class AppMenu {
-  public model: WritableSignal<MenuItem[]> = inject(SMZ_UI_LAYOUT_CONFIG).sidebar;
-  public hasClaim = inject(SMZ_UI_LAYOUT_CONFIG).hasClaim;
+  protected readonly model = inject(SmzUILayout).sidebar;
 }

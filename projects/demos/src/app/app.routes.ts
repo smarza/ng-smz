@@ -24,6 +24,11 @@ export const routes: Routes = [
           import('./pages/demos/table/table-demo.component').then((m) => m.TableDemoComponent),
       },
       {
+        path: 'comments',
+        loadComponent: () =>
+          import('./pages/demos/comments/comments-demo.component').then((m) => m.CommentsDemoComponent),
+      },
+      {
         path: 'dialogs',
         loadComponent: () =>
           import('./pages/demos/dialog/dialog-demo.component').then((m) => m.DialogDemoComponent),
@@ -44,6 +49,17 @@ export const routes: Routes = [
           import('./pages/demos/timeline/timeline-demo.component').then((m) => m.TimelineDemoComponent),
       },
       {
+        path: 'faqs',
+        loadComponent: () =>
+          import('./pages/demos/faqs/faqs-demo.component').then((m) => m.FaqsDemoComponent),
+        data: {
+          faqs: {
+            enabled: true,
+            tag: 'demo',
+          },
+        },
+      },
+      {
         path: 'gauge',
         loadComponent: () =>
           import('./pages/demos/gauge/gauge-demo.component').then((m) => m.GaugeDemoComponent),
@@ -52,6 +68,13 @@ export const routes: Routes = [
         path: 'multi-tables',
         loadComponent: () =>
           import('./pages/demos/multi-tables/multi-tables-demo.component').then((m) => m.MultiTablesDemoComponent),
+      },
+      {
+        path: 'notifications',
+        loadComponent: () =>
+          import('./pages/demos/notifications/notifications-demo.component').then(
+            (m) => m.NotificationsDemoComponent,
+          ),
       },
       {
         path: 'document',

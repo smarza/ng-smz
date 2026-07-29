@@ -23,6 +23,7 @@ function buildVisibilityCondition(): FormConfig {
     check2: boolean,
     check3: boolean
   }>()
+  .withFormTestId('visibility-condition')
     .group()
       .setLayout('EXTRA_SMALL', 'col-12')
 

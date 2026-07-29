@@ -12,6 +12,16 @@
   --demos-hover: #f1f5f9;
   --demos-input-bg: #f1f5f9;
   --demos-header-height: 4rem;
+
+  /*
+   * Tokens legados (Athena / PrimeNG clássico) usados por módulos como smz-faqs.
+   * O demos usa Aura, que não define essas variáveis — sem elas o painel fica transparente.
+   */
+  --surface-f: #ffffff;
+  --surface-a: #ffffff;
+  --text-color: #0f172a;
+  --primary-color: #0ea5e9;
+  --primary-color-text: #ffffff;
 }
 
 /* TOC: âncoras ficam visíveis abaixo do header ao clicar nos links "On this page" */

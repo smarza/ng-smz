@@ -9,7 +9,11 @@ import moment from 'moment';
 @Injectable()
 export class SimpleCalendarPipe implements PipeTransform {
 
-  public transform(data: Date, method: 'fromNow' | 'calendar'): string {
+  public transform(data: Date | string | null | undefined, method: 'fromNow' | 'calendar'): string {
+    if (data == null) {
+      return '-';
+    }
+
     switch (method) {
     case 'fromNow':
       return moment(data).fromNow();

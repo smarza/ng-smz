@@ -15,6 +15,8 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { NgxSmzFaqsModule, NotificationsUiActions, SmzNotificationsModule } from '@ngx-smz/core';
+import { Store } from '@ngxs/store';
 import { DEMO_NAV_SECTIONS } from './demo-nav.config';
 import { DemosTocService } from './demos-toc.service';
 
@@ -29,7 +31,13 @@ const TOC_NAVIGATION_GRACE_MS = 900;
 @Component({
   selector: 'app-demos-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    NgxSmzFaqsModule,
+    SmzNotificationsModule,
+  ],
   templateUrl: './demos-layout.component.html',
   styleUrl: './demos-layout.component.scss',
 })
@@ -40,6 +48,7 @@ export class DemosLayoutComponent implements OnInit {
   private readonly location = inject(Location);
   private readonly destroyRef = inject(DestroyRef);
   private readonly ngZone = inject(NgZone);
+  private readonly store = inject(Store);
 
   private scrollObserver: IntersectionObserver | null = null;
   private setupRetryIndex = 0;
@@ -51,6 +60,9 @@ export class DemosLayoutComponent implements OnInit {
   }
 
   public ngOnInit(): void {
+    // Demo sem login: carrega a inbox para o sino aparecer no header.
+    this.store.dispatch(new NotificationsUiActions.LoadAll({}));
+
     this.syncActiveFromFragment();
     this.scrollToFragment();
     this.scheduleSetupTocScrollSync(0);

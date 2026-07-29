@@ -1,4 +1,4 @@
-import { Component, HostBinding, inject, Input } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Subscription } from 'rxjs';
@@ -7,7 +7,6 @@ import { CommonModule } from '@angular/common';
 import { RippleModule } from 'primeng/ripple';
 import { MenuItem } from 'primeng/api';
 import { LayoutService } from '../service/layout.service';
-import { SMZ_UI_LAYOUT_CONFIG } from '../../config/provide';
 
 @Component({
     // eslint-disable-next-line @angular-eslint/component-selector
@@ -56,7 +55,7 @@ import { SMZ_UI_LAYOUT_CONFIG } from '../../config/provide';
           @if (item.items && item.visible !== false) {
             <ul [@children]="submenuAnimation">
               @for (child of item.items; track child; let i = $index) {
-                @if (hasClaim(child['claims'])) {
+                @if (child.visible !== false) {
                   <li app-menuitem [item]="child" [index]="i" [parentKey]="key" [class]="child['badgeClass']"></li>
                 }
               }
@@ -91,8 +90,6 @@ export class AppMenuitem {
     @Input() @HostBinding('class.layout-root-menuitem') root!: boolean;
 
     @Input() parentKey!: string;
-
-    public hasClaim = inject(SMZ_UI_LAYOUT_CONFIG).hasClaim;
 
     active = false;
 

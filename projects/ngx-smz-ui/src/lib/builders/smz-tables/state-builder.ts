@@ -989,6 +989,27 @@ export class SmzTableBuilder<TData> extends SmzBuilderUtilities<SmzTableBuilder<
 
     });
 
+    if (this.tableState.viewport.state.persistance !== 'none'
+      && this.tableState.viewport.state.data != null
+      && this.tableState.pagination?.isVisible) {
+
+      if (this.tableState.viewport.state.data.pagination != null) {
+        this.tableState.pagination.state = {
+          first: this.tableState.viewport.state.data.pagination.first,
+          rows: this.tableState.viewport.state.data.pagination.rows,
+        };
+        this.tableState.pagination.rows = this.tableState.viewport.state.data.pagination.rows;
+      }
+    }
+
+    if (this.tableState.viewport.state.persistance !== 'none'
+      && this.tableState.viewport.state.data != null
+      && this.tableState.viewport.state.data.sort?.field != null) {
+
+      this.tableState.sort.field = this.tableState.viewport.state.data.sort.field;
+      this.tableState.sort.order = this.tableState.viewport.state.data.sort.order;
+    }
+
     const selectionWidth = this.tableState.caption.rowSelection.columnWidth;
     this.tableState.caption.rowSelection.ngStyle = applyTableContentNgStyle(this.tableState, null, selectionWidth);
 

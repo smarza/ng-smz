@@ -20,12 +20,15 @@
             [value]="clonedData.items"
             [(selection)]="selectedItems"
             [tableStyleClass]="context.state.styles.tableStyleClass"
-            [styleClass]="'p-datatable-smz-ui-table' + (context.state.styles.showGrid ? ' p-datatable-gridlines' : '') + (context.state.styles.size === 'extra-small' ? ' p-datatable-xs' : '') + (context.state.styles.size === 'small' ? ' p-datatable-sm' : '') + (context.state.styles.size === 'large' ? ' p-datatable-lg' : '')"
+            [size]="context.state.styles.size === 'extra-small' ? 'small' : context.state.styles.size === 'small' ? 'small' : context.state.styles.size === 'large' ? 'large' : undefined"
+            [class]="'p-datatable-smz-ui-table' + (context.state.styles.showGrid ? ' p-datatable-gridlines' : '') + (context.state.styles.size === 'extra-small' ? ' p-datatable-xs' : '') + (context.state.styles.size === 'small' ? ' p-datatable-sm' : '') + (context.state.styles.size === 'large' ? ' p-datatable-lg' : '')"
             [rowHover]="context.state.actions.rowBehavior.hoverable"
             [rows]="context.state.pagination.rows"
+            [first]="context.state.pagination.state.first"
             [showCurrentPageReport]="context.state.pagination.pageReport.isVisible"
             [rowsPerPageOptions]="context.state.pagination.rowsPerPageOptions"
-            [loading]="loading"
+            [loading]="loading || isViewportInitializing"
+            [style.visibility]="isViewportInitializing ? 'hidden' : null"
             [paginator]="context.state.pagination.isVisible"
             paginatorDropdownAppendTo="body"
             [currentPageReportTemplate]="context.state.locale.paginator.template"
@@ -65,6 +68,9 @@
                   }
                   @if (context.state.caption.rowSelection.isButtonVisible) {
                     <button pButton [label]="context.state.locale.rowSelection.label" class="p-button-outlined" icon="fa-solid fa-check-double" (click)="onRowSelection(context)" [disabled]="clonedData.showSkeleton"></button>
+                  }
+                  @if (context.state.rowExpansion.isButtonVisible) {
+                    <button pButton [label]="context.state.rowExpansion.label" class="p-button-outlined" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton"></button>
                   }
                   @if (context.state.caption.clearFilters.isButtonVisible) {
                     <button pButton [label]="context.state.locale.clearFilters.label" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton"></button>
@@ -112,7 +118,7 @@
                 @if (context.state.rowExpansion.isEnabled) {
                   <th [ngStyle]="context.state.rowExpansion.ngStyle"></th>
                 }
-                @for (col of columns; track col) {
+                @for (col of columns; track col.field) {
                   @if (context.state.viewport.resizableColumns) {
                     @if (col.isOrderable) {
                       <th [pSortableColumn]="col.sortField" pResizableColumn [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
@@ -237,7 +243,7 @@
                     <div class="grid grid-nogutter items-center justify-start">
                       <p-tableHeaderCheckbox class="mr-4"></p-tableHeaderCheckbox>
                       @if (selectedItems?.length > 0) {
-                        @for (batchItem of context.state.actions.batchActions.items; track batchItem) {
+                        @for (batchItem of context.state.actions.batchActions.items; track batchItem.label) {
                           @if (batchItem.visible) {
                             <button pButton [label]="batchItem.label" class="p-button-rounded p-button-text p-button-plain animate__animated animate__fadeIn" [ngClass]="batchItem.styleClass" [icon]="batchItem.icon" (click)="batchItem.command(selectedItems); selectedItems = [];" [disabled]="batchItem.disabled" [pTooltip]="batchItem.tooltip"></button>
                           }
@@ -276,13 +282,19 @@
                     [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'grid grid-nogutter justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
                     [ngStyle]="context.state.rowExpansion.ngStyle"
                     >
-                    <p-toggleButton [(ngModel)]="item._isExpanded" [onIcon]="'fa-solid fa-chevron-down'" [offIcon]="'fa-solid fa-chevron-right'" (onChange)="item._isNew = false"></p-toggleButton>
+                    <button
+                      pButton
+                      type="button"
+                      class="p-button-text p-button-rounded p-button-sm smz-table-row-expansion-toggle"
+                      [icon]="item._isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"
+                      (click)="item._isExpanded = !item._isExpanded; item._isNew = false"
+                    ></button>
                     @if (context.state.rowExpansion.highlightNewItems && item._isNew) {
                       <div class="rounded bg-cyan-400 text-sm text-white px-2 py-0 smz-table-new-tag" (click)="item._isNew = false">{{ context.state.rowExpansion.highlightLabel }}</div>
                     }
                   </td>
                 }
-                @for (col of columns; track col) {
+                @for (col of columns; track col.field) {
                   @if (clonedData.showSkeleton) {
                     <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngStyle]="col.content.ngStyle"><p-skeleton width="100%" height="1rem"></p-skeleton></td>
                   } @else {

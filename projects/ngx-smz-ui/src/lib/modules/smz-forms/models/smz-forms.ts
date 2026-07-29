@@ -11,6 +11,8 @@ export interface SmzForm<T>
     context?: SmzFormContext<T>;
     isDebug?: boolean;
     formId?: string;
+    /** If set, root `<form>` of `smz-form-group` gets `data-testid` with this value. */
+    formTestId?: string;
     behaviors?: SmzFormsBehaviorsConfig;
     functions?: SmzFormCustomFunctions<T>;
     groups: SmzFormGroup[];

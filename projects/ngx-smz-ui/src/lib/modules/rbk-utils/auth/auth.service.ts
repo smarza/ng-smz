@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { LoginResponse } from './models';
 import { map } from 'rxjs/operators';
 import { GlobalInjector } from '../../../common/services/global-injector';
+import { buildServerApiUrl } from '../http/build-server-api-url';
 import { SmzEnvironment } from '../../../config/config';
 
 export interface LoginPayload { username: string, password: string, extraProperties: {[name: string]: string} }
@@ -24,7 +25,10 @@ export class AuthService extends BaseApiService {
       data = { ...data, ...extraProperties };
     }
 
-    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.authentication.login.url}`;
+    const url = buildServerApiUrl(
+      this.environment.serverUrl,
+      GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.login,
+    );
 
     return this.http.post<any>(url, data,
       this.generateDefaultHeaders({
@@ -48,7 +52,10 @@ export class AuthService extends BaseApiService {
       data = { ...data, ...extraProperties };
     }
 
-    const url = `${this.environment.serverUrl}${GlobalInjector.config.rbkUtils.authentication.refreshToken.url}`;
+    const url = buildServerApiUrl(
+      this.environment.serverUrl,
+      GlobalInjector.config.rbkUtils.authentication.endpointsRoutes.refreshToken,
+    );
 
     return this.http.post<LoginResponse>(url, data,
       this.generateDefaultHeaders({

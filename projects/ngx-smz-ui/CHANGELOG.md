@@ -1,0 +1,332 @@
+# Changelog — @ngx-smz/core
+
+Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Keep a Changelog](https://keepachangelog.com), [SemVer](https://semver.org).
+
+**Histórico antigo** (monólito do repositório, muitas entradas mistas com layout ou outros pacotes): [`docs/CHANGELOG-legacy-unified.md`](../../docs/CHANGELOG-legacy-unified.md) — pesquisar por **`@ngx-smz/core`** / **`ngx-smz-ui`**.
+
+[Unreleased]
+
+[21.5.3] - 2026-07-29
+
+### Corrigido
+
+- **`smz-comments` / data do comentário**: suporte a `lastUpdated` e `timestamp` (ordem `lastUpdated` → `timestamp` → `date`) na renderização e na ordenação, compatível com APIs antigas e novas.
+
+[21.5.2] - 2026-07-27
+
+### Corrigido
+
+- **`peerDependencies`**: ranges de `@angular/*`, `@ngxs/*` e `primeng` restringidos a `>=21.0.0 <22.0.0`, evitando que o npm resolva PrimeNG 22 (que exige `@angular/cdk@^22`) em apps Angular 21.
+
+[21.5.1] - 2026-07-27
+
+### Corrigido
+
+- **`NgxSmzFaqsModule` / busca**: migração do markup legado (`div.p-inputgroup` / `span.p-inputgroup-addon`) para os componentes PrimeNG 21 `p-inputgroup` e `p-inputgroup-addon`, restaurando o layout horizontal do campo de busca.
+- **`NgxSmzFaqsModule` / accordion**: cada painel passa a usar `value` único (`item.id`), conteúdo envolvido em `p-accordion-content` e suporte a `[multiple]="true"`, corrigindo abertura sincronizada de todos os itens e o colapso via chevron.
+- **`smz-faqs` / tema**: fallbacks CSS para tokens Aura (`--p-surface-0`, `--p-primary-color`, etc.) quando variáveis legadas Athena (`--surface-f`, `--primary-color`) não existem; botão flutuante com `z-index` corrigido.
+
+[21.5.0] - 2026-07-08
+
+### Adicionado
+
+- **`smz-ui-table` / `allowRowExpansion()`**: botão na caption (label configurável) para alternar a coluna de expansão de linha, no mesmo padrão de `allowUserMultiSelection()`; callback via `setRowExpansionCallback()`.
+
+### Corrigido
+
+- **`smz-ui-table` / expansão de linha**: botão por linha substituído de `p-toggleButton` por `pButton` icon-only (chevron), corrigindo renderização visual com ícones Font Awesome; estilo `.smz-table-row-expansion-toggle` em `smz-tables.scss`.
+
+[21.4.3] - 2026-07-01
+
+### Corrigido
+
+- **`smz-ui-table` / tamanhos**: integração com o input **`size`** do PrimeNG Table (`small` / `large`); classes de densidade (`p-datatable-xs`, `p-datatable-sm`, `p-datatable-lg`) aplicadas via **`[class]`** em vez de **`[styleClass]`**; estilos SCSS de **`sm`** e **`xs`** reativados em `smz-tables.scss`.
+
+[21.4.2] - 2026-06-26
+
+### Corrigido
+
+- **`AuthenticationService`** e **`AuthorizationService`**: leitura de `endpointsRoutes` via `GlobalInjector.config` em vez de `inject(NgxSmzUiConfig)`, eliminando **NG0201** na inicialização (`NgxSmzUiConfig` não é provider Angular; alinhado a `AuthService` e `BaseApiService`).
+
+[21.4.1] - 2026-06-26
+
+### Adicionado
+
+- **`@ngx-smz/core` / authorization**: rotas HTTP de authorization centralizadas em `rbkUtils.authorization.endpointsRoutes` (`AuthorizationEndpointsRoutes`), com defaults em `DEFAULT_AUTHORIZATION_ENDPOINTS_ROUTES` e helper `buildAuthorizationEndpointsRoutes`.
+- **`@ngx-smz/core`**: helper compartilhado `buildServerApiUrl` para montagem `serverUrl + rota` (usado por authentication e authorization); `buildAuthenticationUrl` permanece como alias **deprecated**.
+- **`SmzUiAuthorizationBuilder`**: `setEndpointRoute(key, route)` e `overrideAuthorizationUrl(path)` para customização de rotas de authorization (claims, roles, users, tenants).
+
+### Alterado
+
+- **`AuthorizationService`**: deixa de concatenar o prefixo fixo `api/authorization`; monta URLs a partir de `authorization.endpointsRoutes` via `buildServerApiUrl`.
+- **`AuthenticationService`**, **`AuthService`** e **`AuthInterceptor`**: passam a usar `buildServerApiUrl` internamente (comportamento de URL inalterado).
+
+Os valores padrão das rotas de authorization permanecem equivalentes ao comportamento anterior (ex.: `api/authorization/users/set-roles`).
+
+#### Migração (consumidores — authorization)
+
+1. Atualizar `@ngx-smz/core` para `21.4.1+`.
+2. Via builder — override pontual ou prefixo comum:
+
+   ```typescript
+   .authorization()
+     .setEndpointRoute('updateUserRoles', 'api/authentication/user/set-roles')
+     .setEndpointRoute('addClaimsToUser', 'api/authentication/user/add-claims')
+     .overrideAuthorizationUrl('auth')  // troca todas as rotas de authorization
+   ```
+
+[21.4.0] - 2026-06-26
+
+### Adicionado
+
+- **`@ngx-smz/core` / autenticação**: rotas HTTP de autenticação centralizadas em `rbkUtils.authentication.endpointsRoutes` (`AuthenticationEndpointsRoutes`), com defaults em `DEFAULT_AUTHENTICATION_ENDPOINTS_ROUTES` e helpers `buildAuthenticationUrl` / `buildAuthenticationEndpointsRoutes` (exportados em `@ngx-smz/core`).
+- **`SmzUiAuthenticationBuilder`**: `setEndpointRoute(key, route)` para override pontual de uma rota.
+- **`SmzUiAuthenticationLoginBuilder`**: `overrideAuthenticationUrl(path)` passa a atualizar **todos** os endpoints de autenticação (não só login e refresh-token).
+
+### Alterado (breaking)
+
+- **`NgxRbkUtilsConfig`**: removidos `authentication.login.url` e `authentication.refreshToken.url`; as URLs passam a vir de `authentication.endpointsRoutes.login` e `authentication.endpointsRoutes.refreshToken`. Comportamento HTTP de login/refresh (loading, error handling, `responsePropertyName`, etc.) permanece em `authentication.login` / `authentication.refreshToken`.
+- **`AuthenticationService`**: deixa de concatenar o prefixo fixo `api/authentication`; monta URLs como `serverUrl + rota completa` a partir de `endpointsRoutes`. Removidos `login()` e `refreshToken()` (fluxo de login/refresh continua em `AuthService`).
+- **`AuthService`** e **`AuthInterceptor`**: leem login/refresh de `endpointsRoutes` via `buildAuthenticationUrl`.
+
+Os valores padrão das rotas permanecem equivalentes ao comportamento anterior (ex.: `api/authentication/login`, `api/authentication/user/register`).
+
+#### Migração (consumidores — autenticação)
+
+1. Atualizar `@ngx-smz/core` para `21.4.0+`.
+2. Substituir config manual que usava `login.url` / `refreshToken.url`:
+
+   ```typescript
+   authentication: {
+     endpointsRoutes: {
+       login: 'api/auth/login',
+       refreshToken: 'api/auth/refresh-token',
+       // demais rotas apenas se customizadas
+     },
+   }
+   ```
+
+   Rotas devem ser **somente path** (sem `serverUrl` / `authenticationApi`).
+
+3. Via builder — override pontual ou prefixo comum:
+
+   ```typescript
+   .authentication()
+     .setEndpointRoute('register', 'api/v2/auth/signup')
+     .login()
+       .overrideAuthenticationUrl('auth')
+   ```
+
+[21.3.0] - 2026-05-29
+
+### Alterado (breaking)
+
+- **`@ngx-smz/core` / `smz-documents`**: exportação PDF via `html2pdf.js` passa a usar **import de módulo** (`import html2pdf from 'html2pdf.js'`) em vez de variável global `window.html2pdf`. **Não** é mais necessário (nem suportado como setup padrão) carregar `html2pdf.bundle.js` em `angular.json` → `scripts`.
+- **Peer dependencies** mínimas atualizadas: `html2pdf.js >=0.14.0`, `jspdf >=4.0.0` (alinhado a `html2pdf.js@0.14.x`, que corrige vulnerabilidades XSS da série 0.10.x e usa `jspdf ^4.0.0`).
+
+#### Migração (consumidores)
+
+1. Atualizar `@ngx-smz/core` para `21.3.0+`.
+2. Atualizar dependências do projeto:
+   ```json
+   {
+     "html2pdf.js": "^0.14.0",
+     "jspdf": "^4.2.0"
+   }
+   ```
+3. **Remover** de `angular.json` → `architect.build.options.scripts`:
+   ```json
+   "node_modules/html2pdf.js/dist/html2pdf.bundle.js"
+   ```
+4. Adicionar (ou manter) em `allowedCommonJsDependencies` do `@angular/build`:
+   ```json
+   [
+     "html2pdf.js",
+     "html2canvas",
+     "jspdf",
+     "dompurify",
+     "canvg",
+     "raf",
+     "core-js",
+     "rgbcolor"
+   ]
+   ```
+5. `npm install` (ou `pnpm install`) + `ng build` — o aviso esbuild `duplicate-case` em `angular:script/global:scripts.js` (causado por `html2canvas` inline no bundle) deixa de aparecer nos scripts globais.
+
+A API pública (`SmzDocumentBuilder`, renderer `'html2pdf' | 'jspdf'`, `html2pdfOptions`, `setQuality`, etc.) permanece inalterada.
+
+[21.2.2] - 2026-05-26
+
+### Corrigido
+
+- **`@ngx-smz/core` / `smz-tables`**: `@for` de colunas e ações usa chaves estáveis (`col.field`, `action.label`, etc.) em vez de `track` por identidade de objeto, eliminando o aviso **NG0956** quando o pipe `tableContext` recria o contexto após `updateColumnsVisibility`.
+
+[21.2.1] - 2026-05-26
+
+### Corrigido
+
+- **`@ngx-smz/core` / `smz-tables`**: restauração de viewport persistido deixa de exibir a lista completa antes de aplicar filtros, ordenação e paginação — a tabela permanece oculta (`isViewportInitializing`) até `initializeState()` concluir; sort, paginação e busca global são pré-hidratados no `build()` / `ngOnInit` quando há dados salvos.
+
+[21.2.0] - 2026-05-25
+
+### Adicionado
+
+- **`@ngx-smz/core` / `smz-tables`**: persistência de viewport passa a incluir **paginação** (página atual e tamanho de página) em `SmzTableViewportStateData`, além de filtros, ordenação e visibilidade de colunas; suporta `usePersistenceGlobally`, `usePersistenceByUser` e `useManualPersistence`.
+
+### Corrigido
+
+- **`@ngx-smz/core`**: `SmzFormConditionalTooltipBuilder` volta a atribuir o `WritableSignal` de `warning` em `withStyleClass` e `withPosition` (alinhado a `SmzFormCustomTooltipBuilder`) em vez de `update()`, evitando **NG0600** quando a cadeia do builder roda durante um `computed` (ex.: form config derivado reativamente).
+- **`@ngx-smz/core` / `smz-tables`**: restauração de viewport não grava estado parcial no `localStorage` durante a inicialização da tabela (`isRestoringViewport`); sort vazio (`field: null`) deixa de resetar a página ao restaurar paginação persistida.
+
+[21.1.21] - 2026-05-14
+
+### Corrigido
+
+- **`@ngx-smz/core`**: `extractRfc9110ProblemDetails` não adiciona detalhes de validação ao array de mensagens de erro.
+
+[21.1.20] - 2026-05-14
+
+### Notas
+
+- **`@ngx-smz/core`**: **21.1.20** publicada alinhada à **`@ngx-smz/layout`**; sem mudanças funcionais na biblioteca **core** listadas neste intervalo — ver [`../ngx-smz-ui-layout/CHANGELOG.md`](../ngx-smz-ui-layout/CHANGELOG.md) para o pacote de layout.
+
+[21.1.19] - 2026-05-14
+
+### Adicionado
+
+- **`@ngx-smz/core`**: **`SmzFormConditionalTooltipBuilder`** adiciona **`withTestId`** para definir o **`data-testid`** do elemento.
+
+[21.1.17] - 2026-05-07
+
+### Corrigido
+
+- **`@ngx-smz/core` / `ngx-smz-ui`**: `SmzFormInputValidatorBuilder` passa a fundir `validatorsPreset` com valores por omissão (`isRequired: false`, limites `null`) em vez de `= {}`, evitando que só `.validators()` sem `.required()` herde **`Validators.required`** do default global (`forms.validators.isRequired`).
+
+### Adicionado
+
+- **`@ngx-smz/core` / `ngx-smz-ui`**: `SmzFormInputValidatorBuilder` estende **`SmzBuilderUtilities`** (`if`, `ifDevelopment`, `ifProduction`, `endIf`, `for`) no encadeamento de validadores.
+- **Demos**: caso **Validators: if / endIf (build-time)** (`validator-utilities`) em `projects/demos/.../forms-use-cases.ts`.
+- **E2E**: `e2e/forms/smz-form-input-validator-builder.spec.ts` (projeto Playwright `chromium-demos`); matriz atualizada em `e2e/COVERAGE.md` e `e2e/COVERAGE-DETAILS.md`.
+
+[21.1.16] - 2026-04-16
+
+### Corrigido
+
+- Correção do erro ao tentar exibir a mensagem de erro em um input de arquivo.
+
+[21.1.15] - 2026-04-14
+
+### Adicionado
+
+- **`@ngx-smz/core`**: **`SmzHelpDialogService`** foi adicionado recurso para exibir a ajuda em um dialog.
+
+[21.1.13] - 2026-04-13
+
+### Alterado
+
+- Foram introduzidas strings literais de classe para Tailwind JIT nos builders de diálogos e linha do tempo, permitindo um tratamento mais eficiente das utilidades de min-height e margem.
+- O método `setMinHeight` em `SmzDialogBuilder` passou a utilizar um mapeamento para classes de percentuais de viewport, melhorando a legibilidade e a manutenção do código.
+- O método `addGap` em `SmzTimelineViewBuilder` foi refatorado para usar um mapeamento semelhante para utilidades de margem, promovendo maior consistência no framework.
+
+[21.1.12] - 2026-04-13
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`ThemeManagerService`** agora usa o **`DOCUMENT`** para criar o link do css.
+
+[21.1.11] - 2026-04-13
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`namesof`** agora usa um separador opcional para construir o nome da propriedade.
+
+[21.1.10] - 2026-04-13
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`MenuHelperService`** agora usa **`computed`** para construir o menu e o perfil, garantindo que o menu seja atualizado quando o menu de navegação for alterado.
+
+- Breaking Changes:
+- Agora é necessário usar o **`MenuHelperService`** para construir o menu e o perfil nos apps que usam o sidebar pelo provider **`provideSmzUILayout`**.
+
+Exemplo:
+
+```ts
+import { MenuHelperService } from '@ngx-smz/core';
+import { appSidebar } from './layout/app.sidebar';
+
+provideAppInitializer(async () => {
+  inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar);
+});
+```
+
+[21.1.6] - 2026-04-09
+
+### Alterado
+
+- O painel da pagina login foi ajustado para melhorar a experiência de usuário.
+
+[21.1.5] - 2026-04-08
+
+### Corrigido
+
+- Correção do erro ao tentar acessar o endpoint de comentários.
+
+[21.1.3] - 2026-04-07
+
+### Alterado
+
+- **`@ngx-smz/core`**: **`showDialog`** foi tipado para **`showDialog<TEntity, TResponse>`**.
+
+[21.1.1] - 2026-03-20
+
+### Adicionado
+
+- Nova função `withHelp(message: string)` no builder do formulário para adicionar um help tooltip.
+- Nova função `withCustomTooltip(message: string)` no builder do formulário para adicionar um custom tooltip.
+- Nova função `withPopover(content: string)` no builder do formulário para adicionar um popover.
+
+[21.1.0] - 2026-03-18
+
+### Adicionado
+
+- Nova função `useErrorHandlingAsDialog()` no builder do http behaviors para usar o tratamento de erros como dialog.
+- Nova função `useRfc9110ProblemDetails()` no builder do http behaviors para usar o tratamento de erros como rfc9110 problem details.
+- Nova função `useCustomProblemDetails(extractor: (error: unknown) => string[])` no builder do http behaviors para usar um extractor customizado para o tratamento de erros.
+
+### Alterado
+
+- useErrorToastNotifications foi renomeada para useErrorHandlingAsToast.
+
+[21.0.5] - 2026-03-17
+
+### Corrigido
+
+- Versão estável do pacote @ngx-smz/core.
+
+[21.0.3] - 2026-03-17
+
+### Corrigido
+
+- Correção do erro ao emitir os outputs na primeira inicialização.
+
+[21.0.2] - 2026-03-17
+
+### Adicionado
+
+- Nova propriedade `emitAllOutputsOnLoad` no builder do formulário para emitir todos os outputs na primeira inicialização.
+
+[19.6.1] - 2026-02-05
+
+### Corrigido
+
+- Correção do erro ao tentar parsear um blob que não é um JSON.
+
+[19.6.0] - 2026-02-05
+
+### Atualizado
+
+- @ngx-smz/layout e @ngx-smz/core agora possuem a mesma versão.
+- A flag `useLegacyThemeManager` foi removida do pacote @ngx-smz/core.
+
+*Versões anteriores a **19.6.0** (incluindo era Angular 21 alpha e pacotes 19.x): ver [`docs/CHANGELOG-legacy-unified.md`](../../docs/CHANGELOG-legacy-unified.md).*

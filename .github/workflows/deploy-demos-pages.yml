@@ -1,0 +1,83 @@
+# Publish the demos app to GitHub Pages (https://smarza.github.io/ng-smz/).
+# Pages source must be "GitHub Actions" (build_type: workflow).
+
+name: Deploy Demos (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'projects/demos/**'
+      - 'projects/ngx-smz-ui/**'
+      - 'projects/ngx-smz-ui-layout/**'
+      - 'projects/ngx-smz-ui-spec/**'
+      - 'projects/ngx-smz-ui-spec-host/**'
+      - 'projects/ngx-smz-ui-spec-render/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-demos-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Pnpm version: single source of truth is root package.json "packageManager". Do not set pnpm/action-setup "version" here (conflicts with packageManager).
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Demos resolve @ngx-smz/* via tsconfig paths. Keep this order so dist exists before dependent targets.
+      # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
+      - name: Build workspace libraries for demos path mappings
+        run: |
+          pnpm exec ng build ngx-smz-ui --configuration development
+          pnpm exec ng build ngx-smz-ui-layout --configuration development
+          pnpm exec ng build ngx-smz-ui-spec --configuration development
+          pnpm exec ng build ngx-smz-ui-spec-render --configuration development
+          pnpm exec ng build ngx-smz-ui-spec-host --configuration development
+
+      - name: Build demos for GitHub Pages
+        run: pnpm exec ng build demos --configuration production --base-href /ng-smz/
+
+      # GitHub Pages serves 404.html for unknown paths; copy index.html so Angular deep links work.
+      - name: Add SPA fallback (404.html)
+        run: cp dist/demos/browser/index.html dist/demos/browser/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/demos/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

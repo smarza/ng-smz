@@ -67,7 +67,13 @@ Prefer minimal solutions that are easy to maintain; avoid unnecessary abstractio
 
 ### VIII. Changelog for Published Packages
 
-The repository root **CHANGELOG.md** MUST stay current with the latest additions, changes, and fixes affecting **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, and **@ngx-smz/ui-spec-host**. Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When packages ship in the same release line, the changelog MUST make it clear what applies to which package where it differs.
+User-visible additions, changes, and fixes MUST be recorded in the appropriate changelog file:
+
+- **@ngx-smz/core** → `projects/ngx-smz-ui/CHANGELOG.md`
+- **@ngx-smz/layout** → `projects/ngx-smz-ui-layout/CHANGELOG.md`
+- **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, plus demos/tooling that ships with those features → repository root **`CHANGELOG.md`** (workspace index; same file MUST stay current for those packages when they have unreleased or version-tagged entries there).
+
+Entries MUST be concise and objective (factual, user-facing deltas), not marketing copy. When multiple packages change in one effort, each affected changelog MUST be updated. Older monolithic history is preserved in **`docs/CHANGELOG-legacy-unified.md`** for lookup only; **do not** append new releases there.
 
 ### IX. Regular Commits
 
@@ -80,7 +86,7 @@ Before work is considered complete:
 - ESLint on the affected scope MUST report **zero problems** (errors and warnings).
 - TypeScript build for affected projects MUST succeed.
 - Relevant **Vitest** and **Playwright** suites MUST pass when tests exist for the change.
-- Changes to **@ngx-smz/core**, **@ngx-smz/layout**, **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, or **@ngx-smz/ui-spec-host** MUST update **CHANGELOG.md** when the change is user-visible or version-worthy, per Principle VIII.
+- Changes to **@ngx-smz/core** MUST update **`projects/ngx-smz-ui/CHANGELOG.md`**; **@ngx-smz/layout** MUST update **`projects/ngx-smz-ui-layout/CHANGELOG.md`**; **@ngx-smz/ui-spec** / **@ngx-smz/ui-spec-render** / **@ngx-smz/ui-spec-host** (and related demos/tooling notes) MUST update the root **`CHANGELOG.md`** when the change is user-visible or version-worthy, per Principle VIII.
 - Changes to **@ngx-smz/ui-spec** MUST NOT add workspace library imports or local package dependencies (per **Principle XIII**).
 - Library changes MUST be validated via at least one consumer build/run (e.g. **demos**) when behavior or public API is touched, unless the spec documents a narrower validation.
 - If a change introduces or moves **demos** (or another consumer) dependencies on path-mapped `dist/` libraries, merge-blocking CI that builds or serves those apps MUST be updated per Principle XI.

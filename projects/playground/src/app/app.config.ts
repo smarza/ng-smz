@@ -4,7 +4,7 @@ import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScroll
 import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
-import { provideSmzUILayout, SMZ_UI_LAYOUT_CONFIG } from '@ngx-smz/layout';
+import { configureSmzUILayout } from '@ngx-smz/layout';
 import { NgxsModule } from '@ngxs/store';
 import { buildState, MenuHelperService, NgxSmzUiModule, provideSmzCoreLogging } from '@ngx-smz/core';
 import { UiBuilder } from './globais/smz-ui-config-builder';
@@ -34,20 +34,15 @@ export const appConfig: ApplicationConfig = {
       ]),
     provideSmzCoreLogging(() => [{ logging: appLoggingCore }]),
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
-    provideSmzUILayout(() => [
-      {
-        sidebar: appSidebar,
-        footer: appFooter,
-        topbar: appTopbar,
-        layout: appLayout,
-        state: appLayoutState
-      }
-    ]),
+    configureSmzUILayout()
+      .withSidebar(appSidebar)
+      .withFooter(appFooter)
+      .withTopbar(appTopbar)
+      .withLayout(appLayout)
+      .withLayoutState(appLayoutState)
+      .build(),
     provideAppInitializer(async () => {
       inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar);
-
-      const config = inject(SMZ_UI_LAYOUT_CONFIG);
-      config.hasClaim = (claims: string[]) => true;
     })
   ]
 };

@@ -9,6 +9,7 @@ Complemento de [`e2e/COVERAGE.md`](COVERAGE.md): rotas, matrizes e referências.
 | `e2e-builder-harness` | 4107 | `http://localhost:4107` — projeto `chromium-harness` |
 | `demos` | 4105 | `http://localhost:4105` |
 | `ui-spec-demo` | 4106 | `http://localhost:4106` |
+| `hephaestus` | 4290 | *(roadmap E2E sidebar)* `http://localhost:4290` — ainda sem projeto dedicado em `playwright.config`; ver checklist em [`COVERAGE.md`](COVERAGE.md) secção **Layout — sidebar** |
 
 ## Forms — rotas
 
@@ -58,6 +59,13 @@ Label no harness: quatro `caseId` (`labelHelpPopover`, …) em vez de um único 
 - `e2e/ui-spec-registry-dispatch.spec.ts`
 - `e2e/ui-spec-registry-http.spec.ts`
 - `e2e/ui-spec-registry-export.spec.ts`
+
+## Layout — sidebar (roadmap)
+
+Comportamento alvo: **`@ngx-smz/layout`** + autorização por claims no menu (`sidebar-claims-visibility`). Estado da checklist: [`COVERAGE.md`](COVERAGE.md) → **Layout — sidebar**.
+
+- **Host candidato:** `projects/hephaestus` — menu de teste em `src/app/layout/app.sidebar.ts` (grupo só com item sem claim).
+- **Ao implementar:** registar projeto Playwright (ou estender gate existente), `baseURL` na tabela **Apps e portas**, e ancorar testes com `data-testid` / roles estáveis na sidebar do host (evitar strings de documentação como único seletor).
 
 ## Manutenção e contratos
 

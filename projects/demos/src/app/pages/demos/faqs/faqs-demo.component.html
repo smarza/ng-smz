@@ -1,0 +1,39 @@
+<h1 class="demos-page-title">FAQs</h1>
+
+<p class="demos-page-lead">
+  Painel flutuante de perguntas frequentes com
+  <code>NgxSmzFaqsModule</code>
+  e componente
+  <code>smz-faqs</code>.
+  Ativado por rota via
+  <code>data.faqs</code>,
+  com busca, accordion e CRUD opcional por claim.
+</p>
+
+<div class="faqs-demo-callout">
+  <i class="fa-solid fa-circle-question faqs-demo-callout__icon" aria-hidden="true"></i>
+
+  <div class="faqs-demo-callout__body">
+    <strong>Experimente agora</strong>
+
+    <p>
+      Clique no botão de ajuda (?) na borda direita da tela para abrir o painel com FAQs de exemplo.
+      O botão só aparece nesta rota porque
+      <code>data.faqs.enabled</code>
+      está ativo.
+    </p>
+  </div>
+</div>
+
+@for (useCase of useCases; track useCase.id) {
+
+  <section class="demos-demo-section">
+    <h2 id="{{ useCase.id }}">{{ useCase.title }}</h2>
+
+    <p class="faqs-demo-description">{{ useCase.description }}</p>
+
+    <h3>Código</h3>
+
+    <app-demo-code-block [code]="useCase.snippet" />
+  </section>
+}

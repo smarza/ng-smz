@@ -9,6 +9,8 @@ import { CustomError } from './error-handler/error.handler';
 import { HttpBehaviorParameters } from './http/base-api.service';
 import { SmzUiLocale } from '../../state/database/ui-localization/ui-localization.state';
 import { SmzMenuItem } from '../smz-menu/models/smz-menu-item';
+import { AuthenticationEndpointsRoutes } from './auth/authentication-endpoints.routes';
+import { AuthorizationEndpointsRoutes } from './auth/authorization-endpoints.routes';
 
 export class NgxRbkUtilsConfig {
   public debugMode: boolean;
@@ -59,6 +61,7 @@ export class NgxRbkUtilsConfig {
     feature: { [name: string]: DatabaseStateParameters };
   };
   public authentication: {
+    endpointsRoutes: AuthenticationEndpointsRoutes;
     localStoragePrefix: string;
     authenticatedRoot: string;
     nonAuthenticatedRoot: string;
@@ -66,7 +69,6 @@ export class NgxRbkUtilsConfig {
     useSingleTenantAplication: boolean;
     allowTenantSwitching: boolean;
     login: {
-      url: string;
       route: string;
       superuserRoute?: string;
       loadingBehavior: 'global' | 'local' | 'none';
@@ -85,7 +87,6 @@ export class NgxRbkUtilsConfig {
       }
     };
     refreshToken: {
-      url: string;
       loadingBehavior: 'global' | 'local' | 'none';
       errorHandlingType: 'toast' | 'dialog' | 'none';
       responsePropertyName: string; // this is used in the login and refresh token endpoint responses
@@ -142,6 +143,7 @@ export class NgxRbkUtilsConfig {
     callback?: (error: CustomError, store: Store) => void
   };
   public authorization: {
+    endpointsRoutes: AuthorizationEndpointsRoutes;
     navigationMenu: MenuCreation,
     profileMenu: MenuCreation[],
     allowMultipleRolesPerUser: boolean;

@@ -1,14 +1,20 @@
-# Changelog
+# Changelog — workspace ng-smz
 
-Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
+Índice dos registos de alterações por pacote publicável e secção para o **resto do monorepo** (json-render / **ui-spec**, demos, tooling).
 
-O formato é baseado no [Keep a Changelog](https://keepachangelog.com),
-e este projeto adere ao [Versionamento Semântico](https://semver.org).
+O formato segue [Keep a Changelog](https://keepachangelog.com) e [Semantic Versioning](https://semver.org).
+
+## Onde documentar o quê
+
+| Pacote | Ficheiro |
+|--------|----------|
+| **@ngx-smz/core** | [`projects/ngx-smz-ui/CHANGELOG.md`](projects/ngx-smz-ui/CHANGELOG.md) |
+| **@ngx-smz/layout** | [`projects/ngx-smz-ui-layout/CHANGELOG.md`](projects/ngx-smz-ui-layout/CHANGELOG.md) |
+| **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, demos, CI, scripts | Secção **[Unreleased]** abaixo (e futuras secções versionadas neste ficheiro, se aplicável) |
+
+Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [`docs/CHANGELOG-legacy-unified.md`](docs/CHANGELOG-legacy-unified.md).
 
 [Unreleased]
-
-### Corrigido
-- **`ngx-smz-ui`**: `SmzFormConditionalTooltipBuilder` volta a atribuir o `WritableSignal` de `warning` em `withStyleClass` e `withPosition` (alinhado a `SmzFormCustomTooltipBuilder`) em vez de `update()`, evitando **NG0600** quando a cadeia do builder roda durante um `computed` (ex.: form config derivado reativamente).
 
 ### Adicionado
 - **`@ngx-smz/ui-spec-render`**: tipos e evento de pré-execução de ações de catálogo (**`SmzBeforeCatalogActionEvent`**, **`SmzBeforeCatalogActionMetadata`**) em **`json-render-events.types.ts`**, reexportados em **`public-api.ts`**, para observabilidade e **`cancelDefault()`** síncrono antes do handler por defeito.

@@ -1,0 +1,26 @@
+<h1 class="demos-page-title">Comments</h1>
+
+<p class="demos-page-lead">
+  Seção de comentários em árvore com
+  <code>SmzCommentsBuilder</code>
+  e componente
+  <code>smz-comments-section</code>.
+  Neste demo os dados são mockados via interceptor HTTP.
+</p>
+
+@for (cached of cachedUseCases; track cached.useCase.id) {
+
+  <section class="demos-demo-section">
+    <h2 id="{{ cached.useCase.id }}">{{ cached.useCase.title }}</h2>
+
+    <p class="comments-demo-description">{{ cached.useCase.description }}</p>
+
+    <div class="demos-demo-section__example">
+      <smz-comments-section [state]="cached.state"></smz-comments-section>
+    </div>
+
+    <h3>Código</h3>
+
+    <app-demo-code-block [code]="cached.useCase.snippet" />
+  </section>
+}

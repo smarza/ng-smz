@@ -1,18 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, no-var, no-case-declarations */
 import { ElementRef, Injectable } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { jsPDF, jsPDFOptions } from 'jspdf';
-import * as html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
+import html2pdf from 'html2pdf.js';
 import { cloneDeep } from 'lodash-es';
 import { ApplicationActions } from '../../../state/global/application/application.actions';
 import { SmzDocumentState } from '../models/smz-document';
-
-declare var html2pdf: any;
-
-import * as html2pdf from 'html2pdf.js';
 import { SmzJsPdfUtils } from './jspdf-utils';
-
-window['html2canvas'] = html2canvas;
 
 const INITIAL_ZOOM = 1;
 
@@ -87,20 +81,22 @@ export class SmzDocumentsService {
         switch (state.renderer) {
         case 'html2pdf':
           // console.log('1 Document html2pdfOptions', state.export.html2pdfOptions);
-          const html2pdfData = html2pdf()
+          const html2pdfWorker = html2pdf()
               .from(element.nativeElement)
-              .set(state.export.html2pdfOptions)
-              .toPdf().get('pdf').then(function (pdf) {
+              .set(state.export.html2pdfOptions as object)
+              .toPdf();
 
-                if (state.summary.showPageNumbers) {
-                  SmzJsPdfUtils.addPageNumbers(pdf, state);
-                }
+          html2pdfWorker.get('pdf').then((pdf) => {
 
-              });
+            if (state.summary.showPageNumbers) {
+              SmzJsPdfUtils.addPageNumbers(pdf, state);
+            }
+
+          });
 
           switch (action) {
           case 'open': {
-            html2pdfData.outputPdf()
+            html2pdfWorker.outputPdf()
                   .then((pdf) => {
                     const base64Pdf = btoa(pdf);
                     window.open(base64Pdf, '_blank');
@@ -111,7 +107,7 @@ export class SmzDocumentsService {
           }
           // case 'print': this.pdfMakeService.pdfMake.createPdf(document).print(); break;
           case 'download': {
-            html2pdfData.save()
+            html2pdfWorker.save()
                   .then(() => { resolve('Resolved'); });
 
             break;

@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.demos-demo-section {
+  margin-bottom: 2.5rem;
+}
+
+.comments-demo-description {
+  margin: 0 0 1rem;
+  color: var(--text-color-secondary, #64748b);
+  line-height: 1.5;
+}
+
+.demos-demo-section__example {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--demos-border, #e2e8f0);
+  border-radius: 0.5rem;
+  background: var(--demos-header-bg, #f8fafc);
+}

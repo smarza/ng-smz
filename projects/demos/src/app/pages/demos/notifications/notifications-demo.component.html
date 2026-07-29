@@ -1,0 +1,39 @@
+<h1 class="demos-page-title">Notifications</h1>
+
+<p class="demos-page-lead">
+  Sino de notificações com
+  <code>SmzNotificationsModule</code>
+  e
+  <code>smz-ui-notifications</code>.
+  Ativado via
+  <code>.notifications()</code>
+  no
+  <code>SmzUiBuilder</code>,
+  com inbox HTTP/NGXS (neste demo, mockada).
+</p>
+
+<div class="notifications-demo-callout">
+  <i class="fa-solid fa-bell notifications-demo-callout__icon" aria-hidden="true"></i>
+
+  <div class="notifications-demo-callout__body">
+    <strong>Experimente agora</strong>
+
+    <p>
+      Clique no sino no canto superior direito do header. Use as pastas Caixa de Entrada / Arquivados,
+      marque como vista, arquive ou exclua. Os dados são locais (interceptor).
+    </p>
+  </div>
+</div>
+
+@for (useCase of useCases; track useCase.id) {
+
+  <section class="demos-demo-section">
+    <h2 id="{{ useCase.id }}">{{ useCase.title }}</h2>
+
+    <p class="notifications-demo-description">{{ useCase.description }}</p>
+
+    <h3>Código</h3>
+
+    <app-demo-code-block [code]="useCase.snippet" />
+  </section>
+}
