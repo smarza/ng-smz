@@ -15,6 +15,7 @@ on:
       - 'projects/ngx-smz-ui-spec/**'
       - 'projects/ngx-smz-ui-spec-host/**'
       - 'projects/ngx-smz-ui-spec-render/**'
+      - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/deploy-demos-pages.yml'
