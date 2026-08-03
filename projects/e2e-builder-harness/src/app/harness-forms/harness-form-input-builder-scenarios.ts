@@ -16,6 +16,7 @@ export const HARNESS_FORM_INPUT_BUILDER_SCENARIO_IDS = [
   'smz-form-input-builder-override-response-format',
   'smz-form-input-builder-visibility-condition',
   'smz-form-input-builder-visibility-function',
+  'smz-form-input-builder-visibility-function-dropdown',
   'smz-form-input-builder-data-dependency-some',
   'smz-form-input-builder-data-dependency-none',
   'smz-form-input-builder-validator-length',
@@ -48,6 +49,7 @@ export function getHarnessFormInputBuilderConfig(caseId: string): SmzForm<unknow
     'smz-form-input-builder-override-response-format': buildOverrideResponseFormat,
     'smz-form-input-builder-visibility-condition': buildVisibilityCondition,
     'smz-form-input-builder-visibility-function': buildVisibilityFunction,
+    'smz-form-input-builder-visibility-function-dropdown': buildVisibilityFunctionDropdown,
     'smz-form-input-builder-data-dependency-some': buildDataDependencySome,
     'smz-form-input-builder-data-dependency-none': buildDataDependencyNone,
     'smz-form-input-builder-validator-length': buildValidatorLength,
@@ -184,6 +186,29 @@ function buildVisibilityFunction(): FormConfig {
       .group
       .text('visFnText', 'Visible when driver is checked', '')
         .setVisibilityFunction((formValues: { visFnDriver?: boolean }) => formValues.visFnDriver === true)
+    .group
+    .form
+    .build();
+}
+
+/**
+ * Regression: DROPDOWN has a controlTypes preset merged via mergeClone (JSON),
+ * which must not strip visibilityFunction.
+ */
+function buildVisibilityFunctionDropdown(): FormConfig {
+  return new SmzFormBuilder<{
+    visFnDropdownDriver: boolean;
+    visFnRegionId: string;
+  }>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .checkbox('visFnDropdownDriver', 'Show region dropdown', false)
+      .group
+      .dropdown('visFnRegion', 'Visible dropdown when driver is checked', [
+        { id: 'br', name: 'Brazil' },
+        { id: 'us', name: 'United States' },
+      ])
+        .setVisibilityFunction((formValues) => formValues.visFnDropdownDriver === true)
     .group
     .form
     .build();

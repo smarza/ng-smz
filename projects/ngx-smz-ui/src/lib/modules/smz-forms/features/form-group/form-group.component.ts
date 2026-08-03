@@ -115,9 +115,18 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
               // console.log(presetControlType, group.children[index]);
               const child = group.children[index];
               const inputRef = group.children[index]._inputFormControl;
+
+              // mergeClone uses JSON serialization and drops functions/signals.
+              // Restore non-serializable input fields after applying the control-type preset.
               group.children[index] = {
                 ...mergeClone(presetControlType, { ...group.children[index], _inputFormControl: null }),
-                _inputFormControl: inputRef
+                _inputFormControl: inputRef,
+                visibilityFunction: child.visibilityFunction,
+                warningFunction: child.warningFunction,
+                dataDependency: child.dataDependency,
+                warning: child.warning,
+                tooltip: child.tooltip,
+                popover: child.popover,
               };
 
               if (group.children[index]?.advancedSettings?.validators?.length > 0) {
@@ -295,6 +304,7 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
     private callVisibilityFunctions(): void {
       const formValues = this.viewdata.getData()?.data;
+      let visibilityChanged = false;
 
       for (const group of this.config.groups) {
         for (const input of group.children.filter(x => x.visibilityFunction != null)) {
@@ -302,12 +312,22 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
             console.log(`UpdateVisibilityDependsOnFormData called for ${input.propertyName} | Before: ${input.isVisible}`);
           }
 
-          input.isVisible = input.visibilityFunction(formValues);
+          const nextVisible = input.visibilityFunction(formValues);
+
+          if (input.isVisible !== nextVisible) {
+            visibilityChanged = true;
+          }
+
+          input.isVisible = nextVisible;
 
           if (this.config.isDebug) {
             console.log(`UpdateVisibilityDependsOnFormData called for ${input.propertyName} | After: ${input.isVisible}`);
           }
         }
+      }
+
+      if (visibilityChanged) {
+        this.cdf.markForCheck();
       }
     }
 

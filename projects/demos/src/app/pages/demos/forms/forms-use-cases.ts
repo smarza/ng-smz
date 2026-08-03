@@ -290,6 +290,119 @@ function buildLinkedDropdown(): FormConfig {
     .build();
 }
 
+function buildDropdownVisibilityCondition(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .dropdown('category', 'Category', [
+        { id: 'A', name: 'General' },
+        { id: 'B', name: 'Premium' },
+        { id: 'C', name: 'Enterprise' },
+      ], 'A')
+        .validators()
+          .required()
+          .input
+        .group
+
+      .text('premiumNotes', 'Premium notes', '')
+        .setVisibilityCondition('category', false, ['B'])
+        .validators()
+          .required()
+          .input
+        .group
+
+      .text('paidPlanNotes', 'Notes for Premium or Enterprise', '')
+        .setVisibilityCondition('category', false, ['B', 'C'])
+        .group
+
+      .form
+    .build();
+}
+
+function buildVisibleDropdownCondition(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .checkbox('showRegion', 'Select a region', false)
+        .group
+
+      .dropdown('region', 'Region', [
+        { id: 'br', name: 'Brazil' },
+        { id: 'us', name: 'United States' },
+        { id: 'eu', name: 'Europe' },
+      ])
+        .setVisibilityCondition('showRegion', false, [true])
+        .validators()
+          .required()
+          .input
+        .group
+
+      .form
+    .build();
+}
+
+function buildDropdownVisibilityFunction(): FormConfig {
+  return new SmzFormBuilder<{
+    categoryId: string;
+    premiumNotes: string;
+    paidPlanNotes: string;
+  }>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .dropdown('category', 'Category', [
+        { id: 'A', name: 'General' },
+        { id: 'B', name: 'Premium' },
+        { id: 'C', name: 'Enterprise' },
+      ], 'A')
+        .validators()
+          .required()
+          .input
+        .group
+
+      .text('premiumNotes', 'Premium notes', '')
+        .setVisibilityFunction((formValues) => formValues.categoryId === 'B')
+        .validators()
+          .required()
+          .input
+        .group
+
+      .text('paidPlanNotes', 'Notes for Premium or Enterprise', '')
+        .setVisibilityFunction((formValues) => ['B', 'C'].includes(formValues.categoryId))
+        .group
+
+      .form
+    .build();
+}
+
+function buildVisibleDropdownFunction(): FormConfig {
+  return new SmzFormBuilder<{
+    showRegion: boolean;
+    regionId: string;
+  }>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .checkbox('showRegion', 'Select a region', false)
+        .group
+
+      .dropdown('region', 'Region', [
+        { id: 'br', name: 'Brazil' },
+        { id: 'us', name: 'United States' },
+        { id: 'eu', name: 'Europe' },
+      ])
+        .setVisibilityFunction((formValues) => formValues.showRegion === true)
+        .validators()
+          .required()
+          .input
+        .group
+
+      .form
+    .build();
+}
+
 function buildMultiselect(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
@@ -906,6 +1019,80 @@ const SNIPPET_LINKED_DROPDOWN = `new SmzFormBuilder<any>()
     .form
   .build();`;
 
+const SNIPPET_DROPDOWN_VISIBILITY_CONDITION = `// Show/hide fields from dropdown option ids (value compared to option.id).
+// reversed=false → visible when the dropdown matches one of the conditions.
+new SmzFormBuilder<any>()
+  .group()
+    .dropdown('category', 'Category', [
+      { id: 'A', name: 'General' },
+      { id: 'B', name: 'Premium' },
+      { id: 'C', name: 'Enterprise' },
+    ], 'A')
+      .validators().required().input
+      .group
+    .text('premiumNotes', 'Premium notes', '')
+      .setVisibilityCondition('category', false, ['B'])
+      .validators().required().input
+      .group
+    .text('paidPlanNotes', 'Notes for Premium or Enterprise', '')
+      .setVisibilityCondition('category', false, ['B', 'C'])
+      .group
+    .form
+  .build();`;
+
+const SNIPPET_VISIBLE_DROPDOWN_CONDITION = `// setVisibilityCondition on the dropdown itself (driven by another control).
+new SmzFormBuilder<any>()
+  .group()
+    .checkbox('showRegion', 'Select a region', false)
+      .group
+    .dropdown('region', 'Region', [
+      { id: 'br', name: 'Brazil' },
+      { id: 'us', name: 'United States' },
+      { id: 'eu', name: 'Europe' },
+    ])
+      .setVisibilityCondition('showRegion', false, [true])
+      .validators().required().input
+      .group
+    .form
+  .build();`;
+
+const SNIPPET_DROPDOWN_VISIBILITY_FUNCTION = `// Same idea as setVisibilityCondition, using a function over flattened form values.
+// With flattenResponse, dropdown id is available as categoryId.
+new SmzFormBuilder<any>()
+  .group()
+    .dropdown('category', 'Category', [
+      { id: 'A', name: 'General' },
+      { id: 'B', name: 'Premium' },
+      { id: 'C', name: 'Enterprise' },
+    ], 'A')
+      .validators().required().input
+      .group
+    .text('premiumNotes', 'Premium notes', '')
+      .setVisibilityFunction((formValues) => formValues.categoryId === 'B')
+      .validators().required().input
+      .group
+    .text('paidPlanNotes', 'Notes for Premium or Enterprise', '')
+      .setVisibilityFunction((formValues) => ['B', 'C'].includes(formValues.categoryId))
+      .group
+    .form
+  .build();`;
+
+const SNIPPET_VISIBLE_DROPDOWN_FUNCTION = `// setVisibilityFunction on the dropdown itself (driven by another control).
+new SmzFormBuilder<any>()
+  .group()
+    .checkbox('showRegion', 'Select a region', false)
+      .group
+    .dropdown('region', 'Region', [
+      { id: 'br', name: 'Brazil' },
+      { id: 'us', name: 'United States' },
+      { id: 'eu', name: 'Europe' },
+    ])
+      .setVisibilityFunction((formValues) => formValues.showRegion === true)
+      .validators().required().input
+      .group
+    .form
+  .build();`;
+
 const SNIPPET_MULTISELECT = `new SmzFormBuilder<any>()
   .group()
     .multiselect('input1', "I'm required", options)
@@ -1198,6 +1385,30 @@ export const FORMS_USE_CASES: FormUseCase[] = [
     title: 'Linked dropdown',
     getConfig: buildLinkedDropdown,
     snippet: SNIPPET_LINKED_DROPDOWN,
+  },
+  {
+    id: 'dropdown-visibility-condition',
+    title: 'Dropdown visibility condition',
+    getConfig: buildDropdownVisibilityCondition,
+    snippet: SNIPPET_DROPDOWN_VISIBILITY_CONDITION,
+  },
+  {
+    id: 'visible-dropdown-condition',
+    title: 'Visible dropdown (setVisibilityCondition)',
+    getConfig: buildVisibleDropdownCondition,
+    snippet: SNIPPET_VISIBLE_DROPDOWN_CONDITION,
+  },
+  {
+    id: 'dropdown-visibility-function',
+    title: 'Dropdown visibility function',
+    getConfig: buildDropdownVisibilityFunction,
+    snippet: SNIPPET_DROPDOWN_VISIBILITY_FUNCTION,
+  },
+  {
+    id: 'visible-dropdown-function',
+    title: 'Visible dropdown (setVisibilityFunction)',
+    getConfig: buildVisibleDropdownFunction,
+    snippet: SNIPPET_VISIBLE_DROPDOWN_FUNCTION,
   },
   {
     id: 'multiselect',

@@ -12,6 +12,7 @@ const harnessFormInputBuilderScenarioIds = [
   'smz-form-input-builder-override-response-format',
   'smz-form-input-builder-visibility-condition',
   'smz-form-input-builder-visibility-function',
+  'smz-form-input-builder-visibility-function-dropdown',
   'smz-form-input-builder-data-dependency-some',
   'smz-form-input-builder-data-dependency-none',
   'smz-form-input-builder-validator-length',
@@ -121,6 +122,16 @@ test.describe('SmzFormInputBuilder', () => {
     await expect(page.getByText('Visible when driver is checked', { exact: true })).toHaveCount(0);
     await page.locator('p-checkbox#visFnDriver').click();
     await expect(page.getByText('Visible when driver is checked', { exact: true })).toBeVisible();
+  });
+
+  // Regression: DROPDOWN controlTypes preset is mergeClone'd (JSON) and must keep visibilityFunction.
+  test('setVisibilityFunction — dropdown tracks checkbox state (preset-safe)', async ({ page }) => {
+    await navigateToHarnessFormCase(page, 'smz-form-input-builder-visibility-function-dropdown');
+    await expect(page.getByText('Visible dropdown when driver is checked', { exact: true })).toHaveCount(0);
+    await expect(page.locator('p-select#visFnRegion')).toHaveCount(0);
+    await page.locator('p-checkbox#visFnDropdownDriver').click();
+    await expect(page.getByText('Visible dropdown when driver is checked', { exact: true })).toBeVisible();
+    await expect(page.locator('p-select#visFnRegion')).toBeVisible();
   });
 
   test('addDataDependency — some runs when driver matches value', async ({ page }) => {
