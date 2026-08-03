@@ -19,6 +19,20 @@
   }
 }
 
+.demos-table-row-click-feedback {
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--text-color, #212529);
+  background: var(--surface-100, #f8f9fa);
+  border: 1px solid var(--surface-border, #dee2e6);
+  border-radius: 0.375rem;
+
+  code {
+    font-size: 0.8em;
+  }
+}
+
 .demos-table-row-details {
   padding: 0.75rem 1rem;
   background: var(--surface-100, #f8f9fa);

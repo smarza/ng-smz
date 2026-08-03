@@ -92,7 +92,7 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 - [x] `withPopover`
 - [x] `withConditionalTooltip`
 - [x] `setVisibilityCondition`
-- [x] `setVisibilityFunction` — visibilidade por função (não misturar com `setVisibilityCondition`)
+- [x] `setVisibilityFunction` — visibilidade por função (não misturar com `setVisibilityCondition`); inclui regressão em **dropdown** (preset `controlTypes` + `mergeClone` não pode remover a callback) — harness `smz-form-input-builder-visibility-function-dropdown`
 - [x] `addDataDependency` — `some` / `none` e callback
 - [x] `validators` — cadeia até `SmzFormInputValidatorBuilder` (`required` / `length` / `range` / `custom` / `email` → subsecção)
 - [x] `placeAt` — `after` / `before` e erros (mesmo `propertyName`, posição inválida, destino inexistente)

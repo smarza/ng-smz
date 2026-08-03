@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { SmzFilterType, SmzTableBuilder, SmzTableState } from '@ngx-smz/core';
 
 export interface TableUseCase {
@@ -7,6 +8,9 @@ export interface TableUseCase {
   getData: () => unknown[];
   snippet: string;
 }
+
+/** Last row clicked in the setRowClickCallback demo (null until the user clicks). */
+export const tableRowClickDemoFeedback = signal<string | null>(null);
 
 interface SampleProduct {
   name: string;
@@ -179,6 +183,33 @@ function buildMenuActionsTable(): SmzTableState {
         .columns
 
       .currency('price', 'Price', '8em')
+        .columns
+
+      .table
+    .build();
+}
+
+function buildRowClickCallbackTable(): SmzTableState {
+  return new SmzTableBuilder()
+    .setTitle('Row click callback')
+    .enableGlobalFilter()
+    .usePagination()
+    .setPaginationDefaultRows(10)
+    .useStrippedStyle()
+    .setRowClickCallback((product: SampleProduct) => {
+      tableRowClickDemoFeedback.set(`${product.name} · ${product.category}`);
+    })
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+
+      .text('category', 'Category', '10em')
+        .columns
+
+      .currency('price', 'Price', '8em')
+        .columns
+
+      .text('stock', 'Stock', '6em')
         .columns
 
       .table
@@ -530,6 +561,23 @@ new SmzTableBuilder()
     .table
   .build();`;
 
+const SNIPPET_ROW_CLICK_CALLBACK = `// Makes rows clickable and runs a callback with the row data.
+new SmzTableBuilder()
+  .setTitle('Row click callback')
+  .enableGlobalFilter()
+  .usePagination()
+  .useStrippedStyle()
+  .setRowClickCallback((product) => {
+    console.log('Row clicked', product);
+  })
+  .columns()
+    .text('name', 'Product', '16em').columns
+    .text('category', 'Category', '10em').columns
+    .currency('price', 'Price', '8em').columns
+    .text('stock', 'Stock', '6em').columns
+    .table
+  .build();`;
+
 const SNIPPET_MULTI_SELECTION = `// Checkbox selection with callback.
 new SmzTableBuilder()
   .setTitle('Multi Selection')
@@ -709,6 +757,13 @@ export const TABLE_USE_CASES: TableUseCase[] = [
     getConfig: buildMenuActionsTable,
     getData: () => SAMPLE_PRODUCTS,
     snippet: SNIPPET_MENU_ACTIONS,
+  },
+  {
+    id: 'row-click-callback',
+    title: 'Row click callback',
+    getConfig: buildRowClickCallbackTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_ROW_CLICK_CALLBACK,
   },
   {
     id: 'multi-selection',

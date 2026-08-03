@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.5.4] - 2026-08-03
+
+### Corrigido
+
+- **`smz-form-group` / `setVisibilityFunction`**: ao aplicar presets de `controlTypes` (ex.: `DROPDOWN`), `mergeClone` serializa com JSON e removia callbacks/`signals`. `visibilityFunction`, `warningFunction`, `dataDependency` e tooltips/popover passam a ser restaurados após o merge; `markForCheck` quando a visibilidade muda.
+
 [21.5.3] - 2026-07-29
 
 ### Corrigido
