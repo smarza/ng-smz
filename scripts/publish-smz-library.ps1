@@ -9,6 +9,7 @@
 
 .PARAMETER Package
   core  -> @ngx-smz/core  (projects/ngx-smz-ui, dist/ngx-smz-ui)
+           Preferir: npm run publish:smz-ui  (scripts/publish-smz-ui.mjs, auth por token)
   layout -> @ngx-smz/layout (projects/ngx-smz-ui-layout, dist/ngx-smz-ui-layout)
 
 .PARAMETER SkipBuild

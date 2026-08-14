@@ -43,6 +43,10 @@ yarn-error.log
 *.user
 *.suo
 
+# Local npm publish credentials (never commit)
+.npm-token
+.env
+
 # Miscellaneous
 /.angular/cache
 .sass-cache/
