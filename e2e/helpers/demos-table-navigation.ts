@@ -14,6 +14,45 @@ export function getDemoTableUseCaseTestId(useCaseId: string): string {
 }
 
 /**
+ * Hierarchical table `data-testid` derived from the builder root (`withTableTestId`).
+ */
+export function getTableTestId(root: string, suffix?: string): string {
+  if (suffix == null || suffix === '') {
+    return root;
+  }
+
+  return `${root}-${suffix}`;
+}
+
+/**
+ * Row `data-testid` (`{root}-row-{rowId}`).
+ */
+export function getTableRowTestId(root: string, rowId: string): string {
+  return getTableTestId(root, `row-${rowId}`);
+}
+
+/**
+ * Cell `data-testid` (`{root}-cell-{rowId}-{field}`).
+ */
+export function getTableCellTestId(root: string, rowId: string, field: string): string {
+  return getTableTestId(root, `cell-${rowId}-${field}`);
+}
+
+/**
+ * Column header `data-testid` (`{root}-column-{field}`).
+ */
+export function getTableColumnTestId(root: string, field: string): string {
+  return getTableTestId(root, `column-${field}`);
+}
+
+/**
+ * Row menu trigger `data-testid` (`{root}-row-menu-{rowId}`).
+ */
+export function getTableRowMenuTestId(root: string, rowId: string): string {
+  return getTableTestId(root, `row-menu-${rowId}`);
+}
+
+/**
  * Opens the table demo page (no fragment).
  */
 export async function openTableDemo(page: Page): Promise<void> {

@@ -5,6 +5,7 @@
         @for (customButton of context.customButtons; track customButton) {
           @if (customButton.visible == null || customButton.visible) {
             <p-button
+              [attr.data-testid]="buildCustomButtonTestId(customButton)"
               [label]="customButton.name"
               [styleClass]="customButton.class"
               [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled"
@@ -18,6 +19,7 @@
       }
       @if (context.behaviors.showCancelButton) {
         <p-button
+          [attr.data-testid]="buildDialogTestId('cancel')"
           [label]="context.builtInButtons.cancelName"
           [styleClass]="context.builtInButtons.cancelClass"
           (onClick)="close()">
@@ -26,6 +28,7 @@
       <!-- DependsOnValidation -->
       @if (context.behaviors.showConfirmButton) {
         <p-button
+          [attr.data-testid]="buildDialogTestId('confirm')"
           [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
           [dialogId]="context.id"
           [label]="context.builtInButtons.confirmName"
@@ -37,6 +40,7 @@
       <!-- DependsOnValidation -->
       @if (context.behaviors.showOkButton) {
         <p-button
+          [attr.data-testid]="buildDialogTestId('ok')"
           [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
           [dialogId]="context.id"
           [label]="context.builtInButtons.okName"
@@ -48,6 +52,7 @@
       <!-- DependsOnValidation -->
       @if (context.behaviors.showSaveButton) {
         <p-button
+          [attr.data-testid]="buildDialogTestId('save')"
           [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
           [dialogId]="context.id"
           [label]="context.builtInButtons.saveName"
@@ -62,6 +67,7 @@
           <!-- DependsOnValidation -->
           @if (customButton.visible == null || customButton.visible) {
             <p-button
+              [attr.data-testid]="buildCustomButtonTestId(customButton)"
               [label]="customButton.name"
               [styleClass]="customButton.class"
               [disabled]="context.isGlobalDisabled || customButton.disabled"

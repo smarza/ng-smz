@@ -6,6 +6,13 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.6.0] - 2026-08-14
+
+### Adicionado
+
+- **`SmzDialogBuilder.withDialogTestId`**: define `dialogTestId` e expõe `data-testid` hierárquicos no shell do diálogo (`{id}`, `{id}-confirm`, `{id}-close`, …). Botões custom/topbar aceitam `withTestId`.
+- **`SmzTableBuilder.withTableTestId`**: define `tableTestId` e expõe `data-testid` hierárquicos na tabela (`{id}`, `{id}-search`, `{id}-column-{field}`, `{id}-row-{id}`, `{id}-cell-{id}-{field}`, `{id}-row-menu-{id}`, …). Botões de caption aceitam `withTestId`.
+
 [21.5.4] - 2026-08-03
 
 ### Corrigido

@@ -1,6 +1,7 @@
 @if (state | tableContext; as context) {
   @if ((context.state.emptyFeedback != null && (context.state.emptyFeedback.extraInfo || context.state.emptyFeedback.image || context.state.emptyFeedback.actionButtons)) && (items != null && items.length === 0) && context.state.emptyFeedback.isFeatured) {
     <smz-data-info
+      [attr.data-testid]="buildTableTestId('empty')"
       [image]="context.state.emptyFeedback.image"
       [message]="context.state.emptyFeedback.message"
       [callbackInfo]="context.state.emptyFeedback.extraInfo"
@@ -51,33 +52,34 @@
             >
             @if (context.state.caption.isVisible) {
               <ng-template pTemplate="caption">
-                <div class="grid grid-nogutter items-center gap-2" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
+                <div class="grid grid-nogutter items-center gap-2" [attr.data-testid]="buildTableTestId('caption')" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
                   @if (context.state.caption.title != null) {
-                    <div class="col database-title" [innerHTML]="context.state.caption.title"></div>
+                    <div class="col database-title" [attr.data-testid]="buildTableTestId('title')" [innerHTML]="context.state.caption.title"></div>
                   }
                   <ng-container *ngTemplateOutlet="captionTemplate; context: { $implicit: dt }"></ng-container>
-                  <smz-table-caption-buttons [buttons]="context.state.caption.buttons"></smz-table-caption-buttons>
+                  <smz-table-caption-buttons [buttons]="context.state.caption.buttons" [tableTestId]="state.tableTestId"></smz-table-caption-buttons>
                   @if (context.state.caption.exportToPdf.isButtonVisible) {
-                    <button pButton [label]="context.state.locale.exportToPdf.label" class="p-button-outlined" icon="fa-solid fa-file-pdf" (click)="exportToPdf(context, clonedData.items)" [disabled]="clonedData.showSkeleton"></button>
+                    <button pButton [attr.data-testid]="buildTableTestId('export-pdf')" [label]="context.state.locale.exportToPdf.label" class="p-button-outlined" icon="fa-solid fa-file-pdf" (click)="exportToPdf(context, clonedData.items)" [disabled]="clonedData.showSkeleton"></button>
                   }
                   @if (context.state.caption.exportToExcel.isButtonVisible) {
-                    <button pButton [label]="context.state.locale.exportToExcel.label" class="p-button-outlined" icon="fa-solid fa-file-excel" (click)="exportToExcel(table, context, clonedData.items)" [disabled]="clonedData.showSkeleton"></button>
+                    <button pButton [attr.data-testid]="buildTableTestId('export-excel')" [label]="context.state.locale.exportToExcel.label" class="p-button-outlined" icon="fa-solid fa-file-excel" (click)="exportToExcel(table, context, clonedData.items)" [disabled]="clonedData.showSkeleton"></button>
                   }
                   @if (context.state.editable.creation.isButtonVisible) {
-                    <button pButton [label]="context.state.editable.creation.buttonLabel" class="p-button-outlined" icon="fa-solid fa-plus" (click)="editableService.onRowCreateInit(table, context.columns)" [disabled]="clonedData.showSkeleton || editableService.isEditing || editableService.isCreating || context.state.editable.creation.isButtonDisabled"></button>
+                    <button pButton [attr.data-testid]="buildTableTestId('create')" [label]="context.state.editable.creation.buttonLabel" class="p-button-outlined" icon="fa-solid fa-plus" (click)="editableService.onRowCreateInit(table, context.columns)" [disabled]="clonedData.showSkeleton || editableService.isEditing || editableService.isCreating || context.state.editable.creation.isButtonDisabled"></button>
                   }
                   @if (context.state.caption.rowSelection.isButtonVisible) {
-                    <button pButton [label]="context.state.locale.rowSelection.label" class="p-button-outlined" icon="fa-solid fa-check-double" (click)="onRowSelection(context)" [disabled]="clonedData.showSkeleton"></button>
+                    <button pButton [attr.data-testid]="buildTableTestId('row-selection')" [label]="context.state.locale.rowSelection.label" class="p-button-outlined" icon="fa-solid fa-check-double" (click)="onRowSelection(context)" [disabled]="clonedData.showSkeleton"></button>
                   }
                   @if (context.state.rowExpansion.isButtonVisible) {
-                    <button pButton [label]="context.state.rowExpansion.label" class="p-button-outlined" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton"></button>
+                    <button pButton [attr.data-testid]="buildTableTestId('row-expansion')" [label]="context.state.rowExpansion.label" class="p-button-outlined" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton"></button>
                   }
                   @if (context.state.caption.clearFilters.isButtonVisible) {
-                    <button pButton [label]="context.state.locale.clearFilters.label" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton"></button>
+                    <button pButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton"></button>
                   }
                   @if (context.state.caption.columnVisibility.showDropdownSelector) {
                     <p-multiSelect
                       #columnMultiselect
+                      [attr.data-testid]="buildTableTestId('column-visibility')"
                       class="ml-2 col-12 md:col-2"
                       styleClass="w-full"
                       [options]="context.hideableColumns"
@@ -95,7 +97,7 @@
                   @if (context.state.caption.globalFilter.isVisible) {
                     <p-iconfield class="col-12" [ngClass]="{ 'md:col-2': !context.state.caption.globalFilter.expanded }">
                       <p-inputicon styleClass="pi pi-search" />
-                      <input #inputGlobal [(ngModel)]="globalSearchInput" pInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" />
+                      <input #inputGlobal [(ngModel)]="globalSearchInput" pInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" [attr.data-testid]="buildTableTestId('search')" />
                     </p-iconfield>
                   }
                 </div>
@@ -121,23 +123,23 @@
                 @for (col of columns; track col.field) {
                   @if (context.state.viewport.resizableColumns) {
                     @if (col.isOrderable) {
-                      <th [pSortableColumn]="col.sortField" pResizableColumn [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
+                      <th [pSortableColumn]="col.sortField" pResizableColumn [attr.data-testid]="buildColumnTestId(col.field)" [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
                         <ng-container *ngTemplateOutlet="headerContent"></ng-container>
                       </th>
                     }
                     @if (!col.isOrderable) {
-                      <th pResizableColumn [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
+                      <th pResizableColumn [attr.data-testid]="buildColumnTestId(col.field)" [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
                         <ng-container *ngTemplateOutlet="headerContent"></ng-container>
                       </th>
                     }
                   } @else {
                     @if (col.isOrderable) {
-                      <th [pSortableColumn]="col.sortField" [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
+                      <th [pSortableColumn]="col.sortField" [attr.data-testid]="buildColumnTestId(col.field)" [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
                         <ng-container *ngTemplateOutlet="headerContent"></ng-container>
                       </th>
                     }
                     @if (!col.isOrderable) {
-                      <th [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
+                      <th [attr.data-testid]="buildColumnTestId(col.field)" [ngStyle]="col.content.ngStyle" [ngClass]="col.headerStyleClass">
                         <ng-container *ngTemplateOutlet="headerContent"></ng-container>
                       </th>
                     }
@@ -263,6 +265,7 @@
                 [expandRowOnClick]="context.state.actions.rowBehavior.expandRowOnClick"
                 [item]="item"
                 class="p-selectable-row"
+                [attr.data-testid]="buildRowTestId(item, rowIndex)"
                 [ngClass]="{ 'highlight-row': item?.id === state.actions.rowBehavior.highlights, 'preserve-in-small': state.actions.rowBehavior.preserveLayoutInSmallDevices }"
                 >
                 @if (context.state.caption.rowSelection.isEnabled && !clonedData.showSkeleton) {
@@ -298,7 +301,7 @@
                   @if (clonedData.showSkeleton) {
                     <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngStyle]="col.content.ngStyle"><p-skeleton width="100%" height="1rem"></p-skeleton></td>
                   } @else {
-                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }" [ngStyle]="col.content.ngStyle">
+                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [attr.data-testid]="buildCellTestId(item, rowIndex, col.field)" [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }" [ngStyle]="col.content.ngStyle">
                       <span class="p-column-title">{{ col.header }}</span>
                       <p-cellEditor>
                         <!-- CELULAR COM EDITOR -->
@@ -467,7 +470,7 @@
                         }
                         <!-- MENU -->
                         @if (context.state.actions.menu.isVisible && !editing) {
-                          <smz-menu [callback]="context.state.actions.menu.callback" [items]="context.state.actions.menu.items" [data]="item" [behavior]="context.state.actions.menu.behavior" [ngClass]="{ 'ml-2': context.state.actions.customActions.isVisible }" [icon]="context.state.actions.menu.styles.icon" [styleClass]="context.state.actions.menu.styles.styleClass" [buttonClass]="context.state.actions.menu.styles.buttonClass"></smz-menu>
+                          <smz-menu [callback]="context.state.actions.menu.callback" [items]="context.state.actions.menu.items" [data]="item" [behavior]="context.state.actions.menu.behavior" [ngClass]="{ 'ml-2': context.state.actions.customActions.isVisible }" [icon]="context.state.actions.menu.styles.icon" [styleClass]="context.state.actions.menu.styles.styleClass" [buttonClass]="context.state.actions.menu.styles.buttonClass" [testId]="buildRowMenuTestId(item, rowIndex)"></smz-menu>
                         }
                       }
                     </div>

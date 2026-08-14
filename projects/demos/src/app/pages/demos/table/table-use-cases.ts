@@ -13,6 +13,7 @@ export interface TableUseCase {
 export const tableRowClickDemoFeedback = signal<string | null>(null);
 
 interface SampleProduct {
+  id: string;
   name: string;
   category: string;
   price: number;
@@ -23,22 +24,23 @@ interface SampleProduct {
 }
 
 const SAMPLE_PRODUCTS: SampleProduct[] = [
-  { name: 'Notebook Pro', category: 'Electronics', price: 4599.90, stock: 12, rating: 4.5, date: new Date(2024, 0, 15), active: true },
-  { name: 'Wireless Mouse', category: 'Accessories', price: 129.90, stock: 85, rating: 4.2, date: new Date(2024, 1, 20), active: true },
-  { name: 'Mechanical Keyboard', category: 'Accessories', price: 349.90, stock: 34, rating: 4.8, date: new Date(2024, 2, 10), active: true },
-  { name: 'Monitor 27"', category: 'Electronics', price: 2199.00, stock: 8, rating: 4.6, date: new Date(2024, 3, 5), active: false },
-  { name: 'USB-C Hub', category: 'Accessories', price: 189.90, stock: 120, rating: 3.9, date: new Date(2024, 4, 12), active: true },
-  { name: 'Webcam HD', category: 'Electronics', price: 299.90, stock: 45, rating: 4.1, date: new Date(2024, 5, 8), active: true },
-  { name: 'Headset Gamer', category: 'Audio', price: 459.90, stock: 22, rating: 4.7, date: new Date(2024, 6, 1), active: false },
-  { name: 'Desk Lamp', category: 'Office', price: 89.90, stock: 60, rating: 3.5, date: new Date(2024, 7, 18), active: true },
-  { name: 'SSD 1TB', category: 'Storage', price: 549.90, stock: 30, rating: 4.9, date: new Date(2024, 8, 25), active: true },
-  { name: 'Standing Desk', category: 'Office', price: 1899.00, stock: 5, rating: 4.3, date: new Date(2024, 9, 3), active: true },
-  { name: 'Bluetooth Speaker', category: 'Audio', price: 199.90, stock: 50, rating: 4.0, date: new Date(2024, 10, 14), active: false },
-  { name: 'External HDD 2TB', category: 'Storage', price: 389.90, stock: 18, rating: 4.4, date: new Date(2024, 11, 22), active: true },
+  { id: 'notebook-pro', name: 'Notebook Pro', category: 'Electronics', price: 4599.90, stock: 12, rating: 4.5, date: new Date(2024, 0, 15), active: true },
+  { id: 'wireless-mouse', name: 'Wireless Mouse', category: 'Accessories', price: 129.90, stock: 85, rating: 4.2, date: new Date(2024, 1, 20), active: true },
+  { id: 'mechanical-keyboard', name: 'Mechanical Keyboard', category: 'Accessories', price: 349.90, stock: 34, rating: 4.8, date: new Date(2024, 2, 10), active: true },
+  { id: 'monitor-27', name: 'Monitor 27"', category: 'Electronics', price: 2199.00, stock: 8, rating: 4.6, date: new Date(2024, 3, 5), active: false },
+  { id: 'usb-c-hub', name: 'USB-C Hub', category: 'Accessories', price: 189.90, stock: 120, rating: 3.9, date: new Date(2024, 4, 12), active: true },
+  { id: 'webcam-hd', name: 'Webcam HD', category: 'Electronics', price: 299.90, stock: 45, rating: 4.1, date: new Date(2024, 5, 8), active: true },
+  { id: 'headset-gamer', name: 'Headset Gamer', category: 'Audio', price: 459.90, stock: 22, rating: 4.7, date: new Date(2024, 6, 1), active: false },
+  { id: 'desk-lamp', name: 'Desk Lamp', category: 'Office', price: 89.90, stock: 60, rating: 3.5, date: new Date(2024, 7, 18), active: true },
+  { id: 'ssd-1tb', name: 'SSD 1TB', category: 'Storage', price: 549.90, stock: 30, rating: 4.9, date: new Date(2024, 8, 25), active: true },
+  { id: 'standing-desk', name: 'Standing Desk', category: 'Office', price: 1899.00, stock: 5, rating: 4.3, date: new Date(2024, 9, 3), active: true },
+  { id: 'bluetooth-speaker', name: 'Bluetooth Speaker', category: 'Audio', price: 199.90, stock: 50, rating: 4.0, date: new Date(2024, 10, 14), active: false },
+  { id: 'external-hdd-2tb', name: 'External HDD 2TB', category: 'Storage', price: 389.90, stock: 18, rating: 4.4, date: new Date(2024, 11, 22), active: true },
 ];
 
 function buildBasicTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('basic')
     .setTitle('Basic Table')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -65,6 +67,7 @@ function buildBasicTable(): SmzTableState {
 
 function buildViewportPersistenceTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('viewport-persistence')
     .setTitle('Viewport persistence (per user)')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -96,6 +99,7 @@ function buildViewportPersistenceTable(): SmzTableState {
 
 function buildColumnsWithFilterTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('columns-with-filter')
     .setTitle('Columns with Filters')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -127,6 +131,7 @@ function buildColumnsWithFilterTable(): SmzTableState {
 
 function buildDataTransformTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('data-transform')
     .setTitle('Data Transform')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -153,6 +158,7 @@ function buildDataTransformTable(): SmzTableState {
 
 function buildMenuActionsTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('menu-actions')
     .setTitle('Menu Actions')
     .enableGlobalFilter()
     .usePagination()
@@ -191,6 +197,7 @@ function buildMenuActionsTable(): SmzTableState {
 
 function buildRowClickCallbackTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('row-click-callback')
     .setTitle('Row click callback')
     .enableGlobalFilter()
     .usePagination()
@@ -218,6 +225,7 @@ function buildRowClickCallbackTable(): SmzTableState {
 
 function buildMultiSelectionTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('multi-selection')
     .setTitle('Multi Selection')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -245,6 +253,7 @@ function buildMultiSelectionTable(): SmzTableState {
 
 function buildGridStyleTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('grid-style')
     .setTitle('Grid Style')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -277,6 +286,7 @@ function buildGridStyleTable(): SmzTableState {
 
 function buildSizeSmallTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('size-small')
     .setTitle('Size: Small')
     .enableGlobalFilter()
     .usePagination()
@@ -303,6 +313,7 @@ function buildSizeSmallTable(): SmzTableState {
 
 function buildSizeLargeTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('size-large')
     .setTitle('Size: Large')
     .enableGlobalFilter()
     .usePagination()
@@ -332,6 +343,7 @@ function buildConditionalColumnsTable(): SmzTableState {
   const showDate = false;
 
   return new SmzTableBuilder()
+    .withTableTestId('conditional-columns')
     .setTitle('Conditional Columns')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -364,6 +376,7 @@ function buildConditionalColumnsTable(): SmzTableState {
 
 function buildEmptyFeedbackTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('empty-feedback')
     .setTitle('Empty State Feedback')
     .enableGlobalFilter()
     .setEmptyFeedbackMessage('No products found')
@@ -387,6 +400,7 @@ function buildEmptyFeedbackTable(): SmzTableState {
 
 function buildEstimatedWidthTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('estimated-width')
     .setTitle('Estimated Column Width')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -414,6 +428,7 @@ function buildEstimatedWidthTable(): SmzTableState {
 
 function buildRowExpansionTable(): SmzTableState {
   return new SmzTableBuilder()
+    .withTableTestId('row-expansion')
     .setTitle('Row Expansion')
     .enableGlobalFilter()
     .enableClearFilters()
@@ -444,6 +459,7 @@ function buildRowExpansionTable(): SmzTableState {
 // ────────────────────────────────────────────────────────
 
 const SNIPPET_BASIC = `new SmzTableBuilder()
+  .withTableTestId('basic')
   .setTitle('Basic Table')
   .enableGlobalFilter()
   .enableClearFilters()
@@ -465,6 +481,7 @@ const SNIPPET_BASIC = `new SmzTableBuilder()
 
 const SNIPPET_VIEWPORT_PERSISTENCE = `// Persists sort, filters, column visibility, and pagination (page + page size) in localStorage (key: NGXS username + 'basic-table'). Default save is onDestroy.
 new SmzTableBuilder()
+  .withTableTestId('viewport-persistence')
   .setTitle('Viewport persistence (per user)')
   .enableGlobalFilter()
   .enableClearFilters()
@@ -489,6 +506,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder()
+  .withTableTestId('columns-with-filter')
   .setTitle('Columns with Filters')
   .enableGlobalFilter()
   .enableClearFilters()
@@ -514,6 +532,7 @@ const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder()
 
 const SNIPPET_DATA_TRANSFORM = `// Customize column content using dataTransform.
 new SmzTableBuilder()
+  .withTableTestId('data-transform')
   .setTitle('Data Transform')
   .enableGlobalFilter()
   .usePagination()
@@ -536,6 +555,7 @@ new SmzTableBuilder()
 
 const SNIPPET_MENU_ACTIONS = `// Row context menu with icons and callbacks.
 new SmzTableBuilder()
+  .withTableTestId('menu-actions')
   .setTitle('Menu Actions')
   .enableGlobalFilter()
   .usePagination()
@@ -563,6 +583,7 @@ new SmzTableBuilder()
 
 const SNIPPET_ROW_CLICK_CALLBACK = `// Makes rows clickable and runs a callback with the row data.
 new SmzTableBuilder()
+  .withTableTestId('row-click-callback')
   .setTitle('Row click callback')
   .enableGlobalFilter()
   .usePagination()
@@ -580,6 +601,7 @@ new SmzTableBuilder()
 
 const SNIPPET_MULTI_SELECTION = `// Checkbox selection with callback.
 new SmzTableBuilder()
+  .withTableTestId('multi-selection')
   .setTitle('Multi Selection')
   .enableGlobalFilter()
   .usePagination()
@@ -598,6 +620,7 @@ new SmzTableBuilder()
 
 const SNIPPET_GRID_STYLE = `// Grid lines, sorted by price descending, column visibility toggle.
 new SmzTableBuilder()
+  .withTableTestId('grid-style')
   .setTitle('Grid Style')
   .enableGlobalFilter()
   .enableClearFilters()
@@ -618,6 +641,7 @@ new SmzTableBuilder()
 
 const SNIPPET_SIZE_SMALL = `// Dense layout using setSize('small').
 new SmzTableBuilder()
+  .withTableTestId('size-small')
   .setTitle('Size: Small')
   .usePagination()
   .useGridStyle()
@@ -633,6 +657,7 @@ new SmzTableBuilder()
 
 const SNIPPET_SIZE_LARGE = `// Spacious layout using setSize('large').
 new SmzTableBuilder()
+  .withTableTestId('size-large')
   .setTitle('Size: Large')
   .usePagination()
   .useGridStyle()
@@ -651,6 +676,7 @@ const showRating = true;
 const showDate = false;
 
 new SmzTableBuilder()
+  .withTableTestId('conditional-columns')
   .setTitle('Conditional Columns')
   .usePagination()
   .useStrippedStyle()
@@ -669,6 +695,7 @@ new SmzTableBuilder()
 
 const SNIPPET_EMPTY_FEEDBACK = `// Custom message, extra info, and action button for empty state.
 new SmzTableBuilder()
+  .withTableTestId('empty-feedback')
   .setTitle('Empty State Feedback')
   .setEmptyFeedbackMessage('No products found')
   .setEmptyFeedbackExtraInfo('Try adjusting your search or add new products.')
@@ -684,6 +711,7 @@ new SmzTableBuilder()
 
 const SNIPPET_ESTIMATED_WIDTH = `// Auto-estimate column widths with a max cap.
 new SmzTableBuilder()
+  .withTableTestId('estimated-width')
   .setTitle('Estimated Column Width')
   .enableGlobalFilter()
   .usePagination()
@@ -702,6 +730,7 @@ new SmzTableBuilder()
 
 const SNIPPET_ROW_EXPANSION = `// Expand rows to show extra content via pTemplate="rowContent" on smz-ui-table.
 new SmzTableBuilder()
+  .withTableTestId('row-expansion')
   .setTitle('Row Expansion')
   .enableGlobalFilter()
   .usePagination()

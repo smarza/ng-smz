@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, guard-for-in, no-cond-assign */
-import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
+import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
 import { PrimeTemplate, FilterMetadata } from 'primeng/api';
 import { SmzContentType, SmzExportableContentType } from '../../models/content-types';
 import { SmzFilterType } from '../../models/filter-types';
@@ -25,6 +25,7 @@ import { isBoolean } from 'lodash-es';
 import { ApplicationActions } from '../../../../state/global/application/application.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { Table } from 'primeng/table';
+import { buildSmzTableTestId, resolveSmzTableRowId } from '../../models/smz-table-test-ids';
 
 @Component({
   selector: 'smz-ui-table',
@@ -42,6 +43,12 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   @Input() public state: SmzTableState;
   @Input() public items: any[] = [];
   @Input() public loading = false;
+
+  @HostBinding('attr.data-testid')
+  public get hostTestId(): string | null {
+    return this.buildTableTestId();
+  }
+
   @Output() public selectionChange: EventEmitter<any> = new EventEmitter<any>();
   @Output() public filterChange: EventEmitter<any> = new EventEmitter<any>();
   @Output() public columnVisibilityChange: EventEmitter<string[]> = new EventEmitter<string[]>();
@@ -103,6 +110,26 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     this.editableService.createEvent = this.create;
     this.editableService.updateEvent = this.update;
     this.editableService.deleteEvent = this.delete;
+  }
+
+  public buildTableTestId(suffix?: string): string | null {
+    return buildSmzTableTestId(this.state?.tableTestId, suffix);
+  }
+
+  public buildColumnTestId(field: string): string | null {
+    return this.buildTableTestId(`column-${field}`);
+  }
+
+  public buildRowTestId(item: { id?: unknown }, rowIndex: number): string | null {
+    return this.buildTableTestId(`row-${resolveSmzTableRowId(item, rowIndex)}`);
+  }
+
+  public buildCellTestId(item: { id?: unknown }, rowIndex: number, field: string): string | null {
+    return this.buildTableTestId(`cell-${resolveSmzTableRowId(item, rowIndex)}-${field}`);
+  }
+
+  public buildRowMenuTestId(item: { id?: unknown }, rowIndex: number): string | null {
+    return this.buildTableTestId(`row-menu-${resolveSmzTableRowId(item, rowIndex)}`);
   }
 
   public ngOnInit(): void {

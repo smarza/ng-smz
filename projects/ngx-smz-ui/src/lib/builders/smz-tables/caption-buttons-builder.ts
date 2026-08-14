@@ -64,6 +64,23 @@ export class SmzCaptionButtonBuilder<TData> {
     return this;
   }
 
+  /**
+   * Sets a stable key for `data-testid` (`{tableTestId}-caption-{testId}`).
+   * Pass a blank string to clear a previously set id.
+   */
+  public withTestId(testId: string): SmzCaptionButtonBuilder<TData> {
+    const trimmed = testId?.trim();
+
+    if (trimmed === '' || trimmed === undefined) {
+      this.actionRef.testId = undefined;
+    }
+    else {
+      this.actionRef.testId = trimmed;
+    }
+
+    return this;
+  }
+
   public callback(callback: () => boolean): SmzCaptionButtonBuilder<TData> {
 
     if (this.actionRef.callback !== null && this.actionRef.callback !== undefined) {

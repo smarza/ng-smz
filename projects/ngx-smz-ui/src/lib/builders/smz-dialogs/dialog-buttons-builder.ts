@@ -108,6 +108,23 @@ export class SmzDialogCustomButtonBuilder<TResponse> {
     return this;
   }
 
+  /**
+   * Sets a stable key for `data-testid` (`{dialogTestId}-custom-{testId}`).
+   * Pass a blank string to clear a previously set id.
+   */
+  public withTestId(testId: string): SmzDialogCustomButtonBuilder<TResponse> {
+    const trimmed = testId?.trim();
+
+    if (trimmed === '' || trimmed === undefined) {
+      this.button.testId = undefined;
+    }
+    else {
+      this.button.testId = trimmed;
+    }
+
+    return this;
+  }
+
   public blockUi(successAction: () => void, erroredAction: (error: unknown) => void): SmzDialogCustomButtonBuilder<TResponse> {
     this.button.blockUi = { successAction, erroredAction };
     return this;
@@ -276,6 +293,23 @@ export class SmzDialogTopbarButtonBuilder<TResponse> {
 
   public setTooltip(tooltip: string): SmzDialogTopbarButtonBuilder<TResponse> {
     this.buttonConfig.tooltip = tooltip;
+    return this;
+  }
+
+  /**
+   * Sets a stable key for `data-testid` (`{dialogTestId}-topbar-{testId}`).
+   * Pass a blank string to clear a previously set id.
+   */
+  public withTestId(testId: string): SmzDialogTopbarButtonBuilder<TResponse> {
+    const trimmed = testId?.trim();
+
+    if (trimmed === '' || trimmed === undefined) {
+      this.buttonConfig.testId = undefined;
+    }
+    else {
+      this.buttonConfig.testId = trimmed;
+    }
+
     return this;
   }
 

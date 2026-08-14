@@ -256,6 +256,23 @@ export class SmzTableBuilder<TData> extends SmzBuilderUtilities<SmzTableBuilder<
 
   }
 
+  /**
+   * Sets {@link SmzTableState.tableTestId}: exposed as hierarchical `data-testid` values on the table shell.
+   * Pass a blank string to clear a previously set id.
+   */
+  public withTableTestId(testId: string): SmzTableBuilder<TData> {
+    const trimmed = testId?.trim();
+
+    if (trimmed === '' || trimmed === undefined) {
+      this.tableState.tableTestId = undefined;
+    }
+    else {
+      this.tableState.tableTestId = trimmed;
+    }
+
+    return this;
+  }
+
   public setTitle(title: string): SmzTableBuilder<TData> {
     this.tableState.caption.isVisible = true;
     this.tableState.caption.title = title;

@@ -21,7 +21,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4105',
       },
-      testMatch: /(forms|tables)\/.*\.spec\.ts$/,
+      testMatch: /(forms|tables|dialogs)\/.*\.spec\.ts$/,
     },
     {
       name: 'chromium-ui-spec-demo',
@@ -42,19 +42,19 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'pnpm run start:demos',
+      command: 'npm run start:demos',
       url: 'http://localhost:4105',
       reuseExistingServer: !isContinuousIntegration,
       timeout: 120_000,
     },
     {
-      command: 'pnpm run start:ui-spec-demo',
+      command: 'npm run start:ui-spec-demo',
       url: 'http://localhost:4106',
       reuseExistingServer: !isContinuousIntegration,
       timeout: 120_000,
     },
     {
-      command: 'pnpm run start:e2e-builder-harness',
+      command: 'npm run start:e2e-builder-harness',
       url: 'http://localhost:4107',
       reuseExistingServer: !isContinuousIntegration,
       timeout: 120_000,

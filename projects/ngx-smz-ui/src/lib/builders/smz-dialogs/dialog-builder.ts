@@ -100,6 +100,22 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
 
   public createdByUiDefinitions = false;
 
+  /**
+   * Sets {@link SmzDialog.dialogTestId}: exposed as hierarchical `data-testid` values on the dialog shell.
+   * Pass a blank string to clear a previously set id.
+   */
+  public withDialogTestId(testId: string): SmzDialogBuilder<TResponse> {
+    const trimmed = testId?.trim();
+
+    if (trimmed === '' || trimmed === undefined) {
+      this.dialogState.dialogTestId = undefined;
+    }
+    else {
+      this.dialogState.dialogTestId = trimmed;
+    }
+
+    return this;
+  }
 
   /** Shown in the dialog header. Pass `null` to clear the title. */
   public setTitle(title: string | null = null): SmzDialogBuilder<TResponse> {

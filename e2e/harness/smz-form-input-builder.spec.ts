@@ -203,12 +203,9 @@ test.describe('SmzFormInputBuilder', () => {
 
   test('placeAt — moves control before referenced property', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-place-at');
-    const order = await page.evaluate(() => {
-      const root = document.querySelector('[data-testid^="harness-forms-smz-form-input-builder-place-at"]') ?? document.body;
-      const nodes = root.querySelectorAll('.input__control__wrapper');
-      return Array.from(nodes).map((n) => (n.querySelector('label')?.textContent?.trim() ?? ''));
-    });
-    expect(order).toEqual(['Third', 'First', 'Second']);
+    const formRoot = page.getByTestId(getHarnessFormsTestId('smz-form-input-builder-place-at'));
+    const fieldLabels = formRoot.locator('.input__control__wrapper label');
+    await expect(fieldLabels).toHaveText(['Third', 'First', 'Second']);
   });
 
   test('group getter — second field after returning from input.group', async ({ page }) => {

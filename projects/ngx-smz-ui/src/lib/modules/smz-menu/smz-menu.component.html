@@ -2,7 +2,7 @@
 @switch (behavior) {
   @case ('overlay') {
     <smz-menu-items #actionMenu [popup]="true" [model]="menuItems" appendTo="body"></smz-menu-items>
-    <p-button id="action-button" type="button" [ngClass]="buttonClass" [styleClass]="styleClass" [icon]="icon" (onClick)="toggle($event, actionMenu)"></p-button>
+    <p-button id="action-button" type="button" [attr.data-testid]="testId" [ngClass]="buttonClass" [styleClass]="styleClass" [icon]="icon" (onClick)="toggle($event, actionMenu)"></p-button>
   }
   @case ('inline') {
     <div class="grid grid-nogutter items-center justify-start">

@@ -1,7 +1,6 @@
 {
   "name": "ngx-smz-ui-workspace",
   "version": "0.0.0",
-  "_playwrightSetup": "One-time browsers: pnpm exec playwright install chromium",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -41,8 +40,10 @@
     "lint:smz-ui-layout": "npx eslint projects/ngx-smz-ui-layout/src/**/*.ts",
     "lint:demos": "npx eslint projects/demos/src/**/*.ts",
     "lint:ui-spec-demo": "npx eslint demo/ui-spec-demo/src/**/*.ts",
+    "postinstall": "node scripts/install-playwright-browsers.mjs",
+    "install:browsers": "node scripts/install-playwright-browsers.mjs",
     "e2e": "playwright test",
-    "e2e:ui": "playwright test --ui",
+    "e2e:ui": "node scripts/run-e2e-ui.mjs",
     "e2e:ci": "cross-env CI=true playwright test",
     "lint:e2e": "npx eslint e2e/**/*.ts",
     "cursor:skills": "node scripts/ensure-cursor-ui-spec-skills.mjs"

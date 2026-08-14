@@ -117,12 +117,9 @@ test.describe('SmzFormGroupBuilder', () => {
 
   test('reorder — children order follows reorder()', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-group-builder-reorder');
-    const order = await page.evaluate(() => {
-      const root = document.querySelector('[class*="harness-form-section"]') ?? document.body;
-      const nodes = root.querySelectorAll('.input__control__wrapper');
-      return Array.from(nodes).map((n) => (n.querySelector('label')?.textContent?.trim() ?? ''));
-    });
-    expect(order).toEqual(['Third', 'First', 'Second']);
+    const formRoot = page.getByTestId(getHarnessFormsTestId('smz-form-group-builder-reorder'));
+    const fieldLabels = formRoot.locator('.input__control__wrapper label');
+    await expect(fieldLabels).toHaveText(['Third', 'First', 'Second']);
   });
 
   test('text — relabel and default from second .text()', async ({ page }) => {

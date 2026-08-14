@@ -6,6 +6,7 @@ export * from './services/help-dialog.service';
 export * from './models/smz-dialogs';
 export * from './models/smz-presets';
 export * from './models/smz-dialog-helpers';
+export * from './models/smz-dialog-test-ids';
 
 export { Confirmable } from './decorators/confirmable.decorator';
 

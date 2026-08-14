@@ -7,6 +7,11 @@ import { SmzTableCaptionButton, SmzTableColumn, SmzTableContextColumn } from './
 import { WritableSignal } from '@angular/core';
 
 export interface SmzTableState {
+  /**
+   * If set, the table shell and chrome expose hierarchical `data-testid` values
+   * derived from this root (`{tableTestId}`, `{tableTestId}-search`, `{tableTestId}-row-{id}`, …).
+   */
+  tableTestId?: string;
   source?: {
     items$?: Observable<any[]>;
     signalItems: WritableSignal<any[]> | null;

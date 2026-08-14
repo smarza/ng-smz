@@ -22,6 +22,7 @@ function openHeaderWithTitle(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
       .debugMode()
+      .withDialogTestId('header-title')
       .setTitle('Header With Title Demo')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -50,6 +51,7 @@ function openHeaderWithTitle(service: SmzDialogsService): void {
 function openHeaderHidden(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('header-hidden')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
       .hideHeader()
@@ -64,6 +66,7 @@ function openHeaderHidden(service: SmzDialogsService): void {
 function openHeaderWithMaximize(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('header-maximize')
       .setTitle('Maximize Demo')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -75,6 +78,7 @@ function openHeaderWithMaximize(service: SmzDialogsService): void {
 function openHeaderWithMinimize(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('header-minimize')
       .setTitle('Minimize Demo')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -90,6 +94,7 @@ function openHeaderWithMinimize(service: SmzDialogsService): void {
 function openCloseOnEscape(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('close-on-escape')
       .setTitle('Close On Escape')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -101,6 +106,7 @@ function openCloseOnEscape(service: SmzDialogsService): void {
 function openConfirmOnEnter(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('confirm-on-enter')
       .setTitle('Confirm On Enter')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -117,6 +123,7 @@ function openConfirmOnEnter(service: SmzDialogsService): void {
 function openDismissableMask(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('dismissable-mask')
       .setTitle('Dismissable Mask')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -128,6 +135,7 @@ function openDismissableMask(service: SmzDialogsService): void {
 function openOpenMaximized(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('open-maximized')
       .setTitle('Open Maximized')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -139,6 +147,7 @@ function openOpenMaximized(service: SmzDialogsService): void {
 function openHideRestoreButton(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('hide-restore')
       .setTitle('Hide Restore Button')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -155,6 +164,7 @@ function openHideRestoreButton(service: SmzDialogsService): void {
 function openBuiltInButtons(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('builtin-buttons')
       .setTitle('Built-in Buttons')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -176,6 +186,7 @@ function openBuiltInButtons(service: SmzDialogsService): void {
 function openSaveButton(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('save-button')
       .setTitle('Save Button')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -192,6 +203,7 @@ function openSaveButton(service: SmzDialogsService): void {
 function openRenamedButtons(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('renamed-buttons')
       .setTitle('Renamed Buttons')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -210,6 +222,7 @@ function openRenamedButtons(service: SmzDialogsService): void {
 function openStyledButtons(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('styled-buttons')
       .setTitle('Styled Buttons')
       .buttons()
         .custom('OUTLINED DANGER')
@@ -238,6 +251,7 @@ function openStyledButtons(service: SmzDialogsService): void {
 function openTopbarButtons(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('topbar-buttons')
       .setTitle('Topbar Buttons')
       .buttons()
         .topbar()
@@ -259,9 +273,11 @@ function openTopbarButtons(service: SmzDialogsService): void {
 function openCloseDialogButton(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('close-dialog')
       .setTitle('Close Dialog Button')
       .buttons()
         .custom('CLOSE')
+          .withTestId('close')
           .closeDialog()
           .buttons
         .dialog
@@ -272,6 +288,7 @@ function openCloseDialogButton(service: SmzDialogsService): void {
 function openDependsOnValidation(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('depends-validation')
       .setTitle('Depends On Validation')
       .form()
         .group()
@@ -298,6 +315,7 @@ function openDependsOnValidation(service: SmzDialogsService): void {
 function openHiddenFooter(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('hidden-footer')
       .setTitle('Hidden Footer')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -313,6 +331,7 @@ function openHiddenFooter(service: SmzDialogsService): void {
 function openMessage(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('message')
       .setTitle('Message Content')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-6')
@@ -350,6 +369,7 @@ const language = 'typescript';
 
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('markdown')
       .setTitle('Dialog with Markdown')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-8')
@@ -361,10 +381,12 @@ const language = 'typescript';
 function openWithForm(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('with-form')
       .setTitle('Dialog with Form')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-6')
       .form()
+        .withFormTestId('with-form-form')
         .group('Personal Info')
           .setLayout('EXTRA_SMALL', 'col-12')
           .text('name', 'Nome')
@@ -395,6 +417,7 @@ function openWithForm(service: SmzDialogsService): void {
 function openWithFormAndCalendar(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('form-calendar')
       .setTitle('Form with Calendar')
       .setLayout('EXTRA_SMALL', 'col-12')
       .setLayout('EXTRA_LARGE', 'col-6')
@@ -428,6 +451,7 @@ function openWithFormAndCalendar(service: SmzDialogsService): void {
 function openConditionalDialog(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
+      .withDialogTestId('conditional')
       .if(true)
         .setTitle('Title inside first if')
         .endIf
@@ -450,12 +474,14 @@ function openConditionalDialog(service: SmzDialogsService): void {
 // ────────────────────────────────────────────────────────
 
 const SNIPPET_HEADER_TITLE = `new SmzDialogBuilder<void>()
+  .withDialogTestId('header-title')
   .setTitle('Header With Title Demo')
   .setLayout('EXTRA_SMALL', 'col-12')
   .setLayout('EXTRA_LARGE', 'col-8')
   .build();`;
 
 const SNIPPET_HEADER_HIDDEN = `new SmzDialogBuilder<void>()
+  .withDialogTestId('header-hidden')
   .hideHeader()
   .buttons()
     .ok().buttons
@@ -463,21 +489,25 @@ const SNIPPET_HEADER_HIDDEN = `new SmzDialogBuilder<void>()
   .build();`;
 
 const SNIPPET_HEADER_MAXIMIZE = `new SmzDialogBuilder<void>()
+  .withDialogTestId('header-maximize')
   .setTitle('Maximize Demo')
   .allowMaximize()
   .build();`;
 
 const SNIPPET_HEADER_MINIMIZE = `new SmzDialogBuilder<void>()
+  .withDialogTestId('header-minimize')
   .setTitle('Minimize Demo')
   .allowMinimize('DEMO A')
   .build();`;
 
 const SNIPPET_CLOSE_ON_ESCAPE = `new SmzDialogBuilder<void>()
+  .withDialogTestId('close-on-escape')
   .setTitle('Close On Escape')
   .closeOnEscape()
   .build();`;
 
 const SNIPPET_CONFIRM_ON_ENTER = `new SmzDialogBuilder<void>()
+  .withDialogTestId('confirm-on-enter')
   .setTitle('Confirm On Enter')
   .confirmOnEnter()
   .buttons()
@@ -488,22 +518,26 @@ const SNIPPET_CONFIRM_ON_ENTER = `new SmzDialogBuilder<void>()
   .build();`;
 
 const SNIPPET_DISMISSABLE_MASK = `new SmzDialogBuilder<void>()
+  .withDialogTestId('dismissable-mask')
   .setTitle('Dismissable Mask')
   .dismissableMask()
   .build();`;
 
 const SNIPPET_OPEN_MAXIMIZED = `new SmzDialogBuilder<void>()
+  .withDialogTestId('open-maximized')
   .setTitle('Open Maximized')
   .openMaximized()
   .build();`;
 
 const SNIPPET_HIDE_RESTORE = `new SmzDialogBuilder<void>()
+  .withDialogTestId('hide-restore')
   .setTitle('Hide Restore Button')
   .openMaximized()
   .hideRestoreButton()
   .build();`;
 
 const SNIPPET_BUILTIN_BUTTONS = `new SmzDialogBuilder<void>()
+  .withDialogTestId('builtin-buttons')
   .setTitle('Built-in Buttons')
   .buttons()
     .cancel().callback(() => { /* demo: cancel */ }).buttons
@@ -513,6 +547,7 @@ const SNIPPET_BUILTIN_BUTTONS = `new SmzDialogBuilder<void>()
   .build();`;
 
 const SNIPPET_SAVE_BUTTON = `new SmzDialogBuilder<void>()
+  .withDialogTestId('save-button')
   .setTitle('Save Button')
   .buttons()
     .cancel().buttons
@@ -522,6 +557,7 @@ const SNIPPET_SAVE_BUTTON = `new SmzDialogBuilder<void>()
 
 const SNIPPET_RENAMED_BUTTONS = `// Rename built-in buttons with custom labels.
 new SmzDialogBuilder<void>()
+  .withDialogTestId('renamed-buttons')
   .setTitle('Renamed Buttons')
   .buttons()
     .cancel('NO').buttons
@@ -531,6 +567,7 @@ new SmzDialogBuilder<void>()
 
 const SNIPPET_STYLED_BUTTONS = `// Multiple custom buttons with PrimeNG styling classes.
 new SmzDialogBuilder<void>()
+  .withDialogTestId('styled-buttons')
   .setTitle('Styled Buttons')
   .buttons()
     .custom('OUTLINED DANGER').setClass('p-button-outlined p-button-danger').buttons
@@ -541,6 +578,7 @@ new SmzDialogBuilder<void>()
 
 const SNIPPET_TOPBAR_BUTTONS = `// Buttons in the dialog header (topbar).
 new SmzDialogBuilder<void>()
+  .withDialogTestId('topbar-buttons')
   .setTitle('Topbar Buttons')
   .buttons()
     .topbar()
@@ -558,14 +596,16 @@ new SmzDialogBuilder<void>()
   .build();`;
 
 const SNIPPET_CLOSE_DIALOG = `new SmzDialogBuilder<void>()
+  .withDialogTestId('close-dialog')
   .setTitle('Close Dialog Button')
   .buttons()
-    .custom('CLOSE').closeDialog().buttons
+    .custom('CLOSE').withTestId('close').closeDialog().buttons
     .dialog
   .build();`;
 
 const SNIPPET_DEPENDS_VALIDATION = `// Button only enabled when form is valid.
 new SmzDialogBuilder<void>()
+  .withDialogTestId('depends-validation')
   .setTitle('Depends On Validation')
   .form()
     .group()
@@ -582,11 +622,13 @@ new SmzDialogBuilder<void>()
   .build();`;
 
 const SNIPPET_HIDDEN_FOOTER = `new SmzDialogBuilder<void>()
+  .withDialogTestId('hidden-footer')
   .setTitle('Hidden Footer')
   .hideFooter()
   .build();`;
 
 const SNIPPET_MESSAGE = `new SmzDialogBuilder<void>()
+  .withDialogTestId('message')
   .setTitle('Message Content')
   .message([
     'First line of the message.',
@@ -606,13 +648,16 @@ const SNIPPET_MARKDOWN = `const markdown = \`## Markdown __rulez__!
 > Blockquote to the max\`;
 
 new SmzDialogBuilder<void>()
+  .withDialogTestId('markdown')
   .setTitle('Dialog with Markdown')
   .markdown(markdown)
   .build();`;
 
 const SNIPPET_WITH_FORM = `new SmzDialogBuilder<void>()
+  .withDialogTestId('with-form')
   .setTitle('Dialog with Form')
   .form()
+    .withFormTestId('with-form-form')
     .group('Personal Info')
       .text('name', 'Nome').validators().required().input.group
       .text('email', 'Email').validators().required().email().input.group
@@ -630,6 +675,7 @@ const SNIPPET_WITH_FORM = `new SmzDialogBuilder<void>()
 
 const SNIPPET_FORM_CALENDAR = `// Form with calendar, dropdown, and keyboard shortcuts.
 new SmzDialogBuilder<void>()
+  .withDialogTestId('form-calendar')
   .setTitle('Form with Calendar')
   .closeOnEscape()
   .dismissableMask()
@@ -649,6 +695,7 @@ new SmzDialogBuilder<void>()
 
 const SNIPPET_CONDITIONAL = `// Conditional builder using .if() / .endIf.
 new SmzDialogBuilder<void>()
+  .withDialogTestId('conditional')
   .if(true)
     .setTitle('Title inside first if')
     .endIf

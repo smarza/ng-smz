@@ -21,6 +21,7 @@ export class SmzMenuComponent {
   @Input() public styleClass = '';
   @Input() public icon = 'pi pi-bars';
   @Input() public behavior: 'overlay' | 'inline' = 'overlay';
+  @Input() public testId: string | null = null;
   public menuItems: any[] = [];
   public toggle(event: any, actionMenu: Menu): void {
     const items = this.callback != null ? this.callback(this.data) : this.items;

@@ -70,6 +70,12 @@ export interface SmzDialog<T>
     */
     domElementId?: string;
 
+    /**
+     * If set, the dialog shell and built-in chrome expose hierarchical `data-testid` values
+     * derived from this root (`{dialogTestId}`, `{dialogTestId}-confirm`, …).
+     */
+    dialogTestId?: string;
+
     contentClass?: string;
     contentStyleClass?: string;
     containerStyleClass?: string;
@@ -213,6 +219,11 @@ export interface SmzDialogCustomButton<T>
     visible?: boolean;
     disabled?: boolean;
     tooltip?: string;
+    /**
+     * Optional stable key for `data-testid` (`{dialogTestId}-custom-{testId}`).
+     * When omitted, the button `name` is slugified.
+     */
+    testId?: string;
     blockUi?: {
         successAction: unknown;
         erroredAction: unknown;
@@ -226,6 +237,11 @@ export interface SmzDialogTopbarButton
     onClick: () => void;
     visible?: boolean;
     tooltip?: string;
+    /**
+     * Optional stable key for `data-testid` (`{dialogTestId}-topbar-{testId}`).
+     * When omitted, the button index is used.
+     */
+    testId?: string;
 }
 
 export interface SmzDialogTable {

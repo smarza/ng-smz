@@ -3,6 +3,7 @@
 /* eslint-disable @angular-eslint/directive-selector -- confirmOnEnter is custom directive name */
 import { ChangeDetectorRef, Component, DestroyRef, Directive, ElementRef, HostListener, inject, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { SmzDynamicDialogConfig, SmzDialogCustomButton } from '../../models/smz-dialogs';
+import { buildSmzDialogCustomButtonTestId, buildSmzDialogTestId } from '../../models/smz-dialog-test-ids';
 import { DynamicDialogRef } from '../../dynamicdialog/dynamicdialog-ref';
 import { SmzDialogsVisibilityService } from '../../services/smz-dialogs-visibility.service';
 import { Actions, ofActionErrored, ofActionSuccessful, Store } from '@ngxs/store';
@@ -46,6 +47,14 @@ export class DialogFooterComponent implements OnInit {
         private store: Store) { }
 
   public ngOnInit(): void {
+  }
+
+  public buildDialogTestId(suffix: string): string | null {
+    return buildSmzDialogTestId(this.dialogConfig.data?.dialogTestId, suffix);
+  }
+
+  public buildCustomButtonTestId(button: SmzDialogCustomButton<unknown>): string | null {
+    return buildSmzDialogCustomButtonTestId(this.dialogConfig.data?.dialogTestId, button);
   }
 
   public close(): void {

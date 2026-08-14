@@ -11,7 +11,10 @@
 
   @for (useCase of section.useCases; track useCase.id) {
 
-    <section class="demos-demo-section">
+    <section
+      class="demos-demo-section"
+      [attr.data-testid]="'demo-dialog-' + useCase.id"
+    >
       <h3 id="{{ useCase.id }}">{{ useCase.title }}</h3>
 
       <p class="demos-demo-description">{{ useCase.description }}</p>
@@ -19,6 +22,7 @@
       <div class="demos-demo-section__example">
         <button
           class="demos-open-button"
+          [attr.data-testid]="'demo-dialog-' + useCase.id + '-open'"
           (click)="openDialog(useCase.open)"
         >
           Abrir dialog

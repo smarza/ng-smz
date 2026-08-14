@@ -2,6 +2,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   clearViewportPersistenceStorage,
   getDemoTableUseCaseTestId,
+  getTableColumnTestId,
+  getTableTestId,
   navigateToTableUseCase,
   VIEWPORT_PERSISTENCE_STORAGE_KEY,
 } from '../helpers/demos-table-navigation';
@@ -13,15 +15,15 @@ function getSection(page: Page): Locator {
 }
 
 function getTable(section: Locator): Locator {
-  return section.locator('table');
+  return section.getByTestId(getTableTestId(useCaseId));
 }
 
 function getGlobalFilterInput(section: Locator): Locator {
-  return section.getByPlaceholder('Pesquisa Global');
+  return section.getByTestId(getTableTestId(useCaseId, 'search'));
 }
 
 function getPaginator(section: Locator): Locator {
-  return section.locator('.p-paginator');
+  return getTable(section).locator('.p-paginator');
 }
 
 function getActivePageButton(section: Locator): Locator {
@@ -48,7 +50,7 @@ async function setRowsPerPage(section: Locator, rows: number): Promise<void> {
 
 async function hideColumn(section: Locator, columnLabel: string): Promise<void> {
   const page = section.page();
-  const multiselect = section.locator('.p-multiselect');
+  const multiselect = section.getByTestId(getTableTestId(useCaseId, 'column-visibility'));
   const panel = page.locator('.p-multiselect-overlay');
 
   await multiselect.click();
@@ -131,7 +133,7 @@ test.describe('Table viewport persistence (per user)', () => {
 
   test('sort persists after reload when save is triggered', async ({ page }) => {
     const section = getSection(page);
-    const productHeader = getTable(section).locator('th').filter({ hasText: 'Product' });
+    const productHeader = getTable(section).getByTestId(getTableColumnTestId(useCaseId, 'name'));
 
     await productHeader.click();
     await expect(productHeader).toHaveAttribute('aria-sort', /ascending|descending/);
@@ -140,7 +142,7 @@ test.describe('Table viewport persistence (per user)', () => {
     await getGlobalFilterInput(section).fill('');
 
     const reloadedSection = await reloadAndWaitForDemo(page);
-    const reloadedProductHeader = getTable(reloadedSection).locator('th').filter({ hasText: 'Product' });
+    const reloadedProductHeader = getTable(reloadedSection).getByTestId(getTableColumnTestId(useCaseId, 'name'));
 
     await expect(reloadedProductHeader).toHaveAttribute('aria-sort', /ascending|descending/);
   });
@@ -150,26 +152,26 @@ test.describe('Table viewport persistence (per user)', () => {
 
     await hideColumn(section, 'Stock');
 
-    await expect(getTable(section).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+    await expect(getTable(section).getByTestId(getTableColumnTestId(useCaseId, 'stock'))).toHaveCount(0);
 
     const reloadedSection = await reloadAndWaitForDemo(page);
 
-    await expect(getTable(reloadedSection).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
-    await expect(getTable(reloadedSection).locator('th').filter({ hasText: 'Product' })).toHaveCount(1);
+    await expect(getTable(reloadedSection).getByTestId(getTableColumnTestId(useCaseId, 'stock'))).toHaveCount(0);
+    await expect(getTable(reloadedSection).getByTestId(getTableColumnTestId(useCaseId, 'name'))).toHaveCount(1);
   });
 
   test('combined viewport state persists after reload', async ({ page }) => {
     const section = getSection(page);
 
     await hideColumn(section, 'Stock');
-    await expect(getTable(section).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+    await expect(getTable(section).getByTestId(getTableColumnTestId(useCaseId, 'stock'))).toHaveCount(0);
 
     await goToPage(section, 2);
     await setRowsPerPage(section, 5);
     await goToPage(section, 2);
     await getGlobalFilterInput(section).fill('a');
 
-    const productHeader = getTable(section).locator('th').filter({ hasText: 'Product' });
+    const productHeader = getTable(section).getByTestId(getTableColumnTestId(useCaseId, 'name'));
 
     await productHeader.click();
     await getGlobalFilterInput(section).fill('ab');
@@ -180,9 +182,9 @@ test.describe('Table viewport persistence (per user)', () => {
     await expect(getGlobalFilterInput(reloadedSection)).toHaveValue('a');
     await expect(getActivePageButton(reloadedSection)).toContainText('2');
     await expect(getRowsPerPageDropdown(reloadedSection)).toContainText('5');
-    await expect(getTable(reloadedSection).locator('th').filter({ hasText: 'Stock' })).toHaveCount(0);
+    await expect(getTable(reloadedSection).getByTestId(getTableColumnTestId(useCaseId, 'stock'))).toHaveCount(0);
 
-    const reloadedProductHeader = getTable(reloadedSection).locator('th').filter({ hasText: 'Product' });
+    const reloadedProductHeader = getTable(reloadedSection).getByTestId(getTableColumnTestId(useCaseId, 'name'));
 
     await expect(reloadedProductHeader).toHaveAttribute('aria-sort', /ascending|descending/);
   });

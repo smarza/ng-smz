@@ -194,6 +194,11 @@ export interface SmzTableCaptionButton {
   activationCondition: () => boolean;
   callback: () => void;
   claimsWithAccess: string;
+  /**
+   * Optional stable key for `data-testid` (`{tableTestId}-caption-{testId}`).
+   * When omitted, the button `label` is slugified.
+   */
+  testId?: string;
 }
 
 export interface SmzTableContextColumn extends SmzTableColumn { }

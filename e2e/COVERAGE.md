@@ -266,13 +266,14 @@ Cada ficheiro de teste e2e que cubra builders **deve conter apenas testes de um 
 
 ## Dialogs — `SmzDialogBuilder`
 
-- [ ] E2E com formulário em diálogo (harness ou app dedicado a definir) — liga a `SmzFormBuilder.dialog` e forms em diálogo
+- [x] [`dialogs/smz-dialog-builder.spec.ts`](dialogs/smz-dialog-builder.spec.ts) — `withDialogTestId` + IDs derivados (root, title, close, cancel, confirm, ok, maximize/restore, custom) no app **demos** `/dialogs`
 
 ---
 
 ## Tables — `smz-tables` / colunas / estado
 
 - [x] [`tables/table-viewport-persistence.spec.ts`](tables/table-viewport-persistence.spec.ts) — viewport persistence (per user): global filter, sort, column visibility, pagination page + page size, combined reload
+- [x] [`tables/smz-table-builder.spec.ts`](tables/smz-table-builder.spec.ts) — `withTableTestId` + IDs derivados (root, search, column, row, cell, row-menu) no app **demos** `/table`
 
 ---
 

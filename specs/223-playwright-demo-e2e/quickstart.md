@@ -4,11 +4,7 @@ Prerequisites: **Node** compatible with Angular 21, **pnpm** (workspace package 
 
 ## One-time setup
 
-1. Install Playwright browsers (Chromium for merge parity with CI):
-
-   ```bash
-   pnpm exec playwright install chromium
-   ```
+1. Install workspace dependencies from the repository root (`pnpm install` or `npm install`). **`postinstall`** downloads Playwright **Chromium**. If the browser is missing, run `pnpm run install:browsers`.
 
 2. Run the suite (starts **demos** via Playwright `webServer` unless a dev server is already up):
 
