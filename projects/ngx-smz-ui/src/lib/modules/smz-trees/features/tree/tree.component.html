@@ -99,7 +99,9 @@
                       [label]="toolbar.treeExpandButtons.expandLabel"
                       icon="fa-solid fa-angles-down"
                       (click)="expandAll()"
-                      [pTooltip]="">
+                      [pTooltip]="toolbar.treeExpandButtons.expandLabel != null && toolbar.treeExpandButtons.expandLabel !== '' 
+                        ? toolbar.treeExpandButtons.expandLabel 
+                        : 'Expandir árvore'">
                     </button>
                   }
                   @if (toolbar.treeExpandButtons.isVisible === true) {
@@ -111,9 +113,42 @@
                       [label]="toolbar.treeExpandButtons.collapseLabel"
                       icon="fa-solid fa-angles-up"
                       (click)="collapseAll()"
-                      [pTooltip]="">
+                      [pTooltip]="toolbar.treeExpandButtons.collapseLabel != null && toolbar.treeExpandButtons.collapseLabel !== '' 
+                        ? toolbar.treeExpandButtons.collapseLabel 
+                        : 'Colapsar árvore'">
                     </button>
                   }
+                  @if (toolbar.treeSelectionButtons?.isVisible === true) {
+
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
+                      [label]="toolbar.treeSelectionButtons.selectAllLabel"
+                      icon="fa-solid fa-check-double"
+                      (click)="selectAll()"
+                      [disabled]="state.selection?.mode === 'single'"
+                      [pTooltip]="state.selection?.mode === 'single' 
+                        ? 'Disponível apenas em seleção múltipla' 
+                        : (toolbar.treeSelectionButtons.selectAllLabel != null && toolbar.treeSelectionButtons.selectAllLabel !== '' ? toolbar.treeSelectionButtons.selectAllLabel : 'Selecionar tudo')">
+                    </button>
+
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
+                      [label]="toolbar.treeSelectionButtons.clearSelectionLabel"
+                      icon="fa-solid fa-eraser"
+                      (click)="clearSelection()"
+                      [disabled]="!hasSelection"
+                      [pTooltip]="toolbar.treeSelectionButtons.clearSelectionLabel != null && toolbar.treeSelectionButtons.clearSelectionLabel !== '' 
+                        ? toolbar.treeSelectionButtons.clearSelectionLabel 
+                        : 'Limpar seleção'">
+                    </button>
+                  }
+
                   @if (actionsTemplate != null) {
                     <div class="grid grid-nogutter items-center justify-start">
                       <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: dt }"></ng-container>

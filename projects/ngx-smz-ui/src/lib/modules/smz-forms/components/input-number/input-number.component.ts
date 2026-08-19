@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { FormControl, UntypedFormGroup } from '@angular/forms';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzNumberControl } from '../../models/control-types';
+import { SmzFormValidationMessagesService } from '../../services/smz-form-validation-messages.service';
 
 @Component({
   selector: 'smz-input-number',
@@ -9,6 +10,8 @@ import { SmzNumberControl } from '../../models/control-types';
   standalone: false
 })
 export class InputNumberComponent {
+  private validationMessagesService = inject(SmzFormValidationMessagesService);
+
   @Input() public input: SmzNumberControl;
   @Input() public control: FormControl;
   @Input() public behaviors: SmzFormsBehaviorsConfig;
@@ -17,6 +20,18 @@ export class InputNumberComponent {
   public onInput(event: { value: unknown }): void {
     if (this.form.updateOn !== 'blur') {
       this.control.setValue(event.value);
+      this.control.updateValueAndValidity();
+    }
+  }
+
+  public onInputMaskBlur(): void {
+    this.control.markAsTouched();
+    this.control.updateValueAndValidity();
+    this.validationMessagesService.notifyViewRefresh();
+  }
+
+  public onInputMaskInput(): void {
+    if (this.form.updateOn !== 'blur') {
       this.control.updateValueAndValidity();
     }
   }

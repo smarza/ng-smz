@@ -13,8 +13,10 @@ export class SmzFormValidationMessagesService {
   private readonly validationMessagesByPropertyName = new Map<string, ValidationMessage[]>();
   private readonly messagesByPropertyNameSignal = signal<Record<string, string[]>>({});
   private readonly controlMessagesSignals = new WeakMap<AbstractControl, Signal<string[]>>();
+  private readonly viewRefreshSignal = signal(0);
 
   public readonly messagesByPropertyName = this.messagesByPropertyNameSignal.asReadonly();
+  public readonly viewRefreshTick = this.viewRefreshSignal.asReadonly();
 
   public initialize(config: SmzForm<unknown>, form: UntypedFormGroup): void {
     this.resetState();
@@ -38,6 +40,14 @@ export class SmzFormValidationMessagesService {
     this.subscriptions.add(this.form.statusChanges.subscribe(() => {
       this.refreshAllMessages();
     }));
+
+    this.subscriptions.add(this.form.valueChanges.subscribe(() => {
+      this.refreshAllMessages();
+    }));
+  }
+
+  public notifyViewRefresh(): void {
+    this.viewRefreshSignal.update(value => value + 1);
   }
 
   public getMessagesSignalByControl(control: AbstractControl): Signal<string[]> {
@@ -110,6 +120,7 @@ export class SmzFormValidationMessagesService {
     this.subscriptions = new Subscription();
     this.validationMessagesByPropertyName.clear();
     this.messagesByPropertyNameSignal.set({});
+    this.viewRefreshSignal.set(0);
     this.form = null;
   }
 }

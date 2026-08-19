@@ -6,12 +6,21 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.6.1] - 2026-08-19
+
+### Corrigido
+
+- **`smz-ui-tree` / expandir e colapsar**: os botões da toolbar (`useTreeExpandButtons` / `useNodeExpandButtons`) voltam a atualizar a árvore. O PrimeNG 21 Tree é OnPush e ignorava a mutação in-place de `node.expanded`.
+- **`smz-ui-tree` / selecionar tudo e limpar seleção**: novos botões na toolbar via `useTreeSelectionButtons()` para facilitar testes e fluxos de seleção em árvores.
+
 [21.6.0] - 2026-08-14
 
 ### Adicionado
 
 - **`SmzDialogBuilder.withDialogTestId`**: define `dialogTestId` e expõe `data-testid` hierárquicos no shell do diálogo (`{id}`, `{id}-confirm`, `{id}-close`, …). Botões custom/topbar aceitam `withTestId`.
 - **`SmzTableBuilder.withTableTestId`**: define `tableTestId` e expõe `data-testid` hierárquicos na tabela (`{id}`, `{id}-search`, `{id}-column-{field}`, `{id}-row-{id}`, `{id}-cell-{id}-{field}`, `{id}-row-menu-{id}`, …). Botões de caption aceitam `withTestId`.
+
+Guia E2E (catálogo de suffixes, builders e locators): [`docs/e2e-test-ids.md`](docs/e2e-test-ids.md).
 
 [21.5.4] - 2026-08-03
 
