@@ -18,7 +18,9 @@
       characterPattern="([0-9])"
       [id]="input.propertyName"
       [pAutoFocus]="input.autoFocus"
-      [formControl]="control">
+      [formControl]="control"
+      (onBlur)="onInputMaskBlur()"
+      (onInput)="onInputMaskInput()">
     </p-inputMask>
   }
   @if (input.useFraction) {
