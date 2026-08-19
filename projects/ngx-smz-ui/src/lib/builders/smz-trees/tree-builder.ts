@@ -34,6 +34,11 @@ export class SmzTreeBuilder {
           collapseLabel: '',
           expandLabel: ''
         },
+        treeSelectionButtons: {
+          isVisible: false,
+          selectAllLabel: '',
+          clearSelectionLabel: '',
+        },
       },
     },
     footer: {
@@ -196,6 +201,16 @@ export class SmzTreeToolbarBuilder {
       collapseLabel: collapseLabel,
       expandLabel: expandLabel
     };
+    return this;
+  }
+
+  public useTreeSelectionButtons(selectAllLabel: string = '', clearSelectionLabel: string = ''): SmzTreeToolbarBuilder {
+    this.treeBuilderRef.treeState.header.toolbar.treeSelectionButtons = {
+      isVisible: true,
+      selectAllLabel: selectAllLabel,
+      clearSelectionLabel: clearSelectionLabel,
+    };
+
     return this;
   }
 

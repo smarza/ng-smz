@@ -28,6 +28,11 @@ export interface SmzTreeState {
         collapseTooltip?: string,
         disabledTooltip?: string
       };
+      treeSelectionButtons?: {
+        isVisible?: boolean,
+        selectAllLabel?: string,
+        clearSelectionLabel?: string
+      };
       items?: SmzTreeToolbarButton[]
     }
   };

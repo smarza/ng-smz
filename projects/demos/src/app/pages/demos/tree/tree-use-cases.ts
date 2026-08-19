@@ -54,6 +54,11 @@ function buildCheckboxTree(): SmzTreeState {
       .flatWithRoot('Select Items', 'id', 'name', { expanded: true })
       .tree
     .enableFilter()
+    .toolbar('rounded-outlined')
+      .setAlignment('end')
+      .useTreeExpandButtons()
+      .useTreeSelectionButtons()
+      .tree
     .build();
 }
 
@@ -90,6 +95,7 @@ function buildGroupedTree(): SmzTreeState {
     .toolbar('rounded-outlined')
       .setAlignment('end')
       .useTreeExpandButtons()
+      .useTreeSelectionButtons()
       .tree
     .build();
 }
@@ -161,6 +167,11 @@ const SNIPPET_CHECKBOX = `new SmzTreeBuilder()
     .flatWithRoot('Select Items', 'id', 'name', { expanded: true })
     .tree
   .enableFilter()
+  .toolbar('rounded-outlined')
+    .setAlignment('end')
+    .useTreeExpandButtons()
+    .useTreeSelectionButtons()
+    .tree
   .build();`;
 
 const SNIPPET_GROUPED = `// Group data by country, then by company.
@@ -196,6 +207,7 @@ new SmzTreeBuilder()
   .toolbar('rounded-outlined')
     .setAlignment('end')
     .useTreeExpandButtons()
+    .useTreeSelectionButtons()
     .tree
   .build();`;
 

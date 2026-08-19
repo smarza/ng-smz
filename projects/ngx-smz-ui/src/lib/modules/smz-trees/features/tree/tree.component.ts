@@ -7,7 +7,7 @@ import { SmzTreeNode } from '../../models/tree-node';
 import { SmzTreeContext, SmzTreeState } from '../../models/tree-state';
 import { getTreeNodeFromKey, isArray, uuidv4 } from '../../../../common/utils/utils';
 import { TreeHelperService } from '../../services/tree-helper.service';
-import { SmzNodeHelper } from '../../models/node-helper';
+import { SmzNodeHelper, resolveTreeNodeSelection } from '../../models/node-helper';
 import { Tree, TreeNodeCollapseEvent, TreeNodeDropEvent, TreeNodeExpandEvent, TreeNodeSelectEvent, TreeNodeUnSelectEvent } from 'primeng/tree';
 import { Menu } from 'primeng/menu';
 import { SmzTreeDynamicMenuBuilder } from '../../../../builders/smz-trees/tree-builder';
@@ -33,6 +33,14 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   public primeSelection: TreeNode<any> | TreeNode<any>[] | any[] | any = [];
   @Input() public selection: string[] = [];
   @Input() public selectionKey = 'key';
+
+  public get hasSelection(): boolean {
+    if (isArray(this.primeSelection)) {
+      return this.primeSelection.length > 0;
+    }
+
+    return this.primeSelection != null;
+  }
 
   // Evento emitido quando o array de nodes selecionados é atualizado
   @Output() public selectedNodes = new EventEmitter<SmzTreeNode<unknown>[]>();
@@ -355,9 +363,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
 
 
   public expandAll(): void {
-    this.treeItems?.forEach(node => {
-      this.expandRecursive(node, true);
-    });
+    this.setAllNodesExpanded(true);
 
     setTimeout(() => {
       this.treeExpanded.emit();
@@ -365,9 +371,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   }
 
   public collapseAll(): void {
-    this.treeItems?.forEach(node => {
-      this.expandRecursive(node, false);
-    });
+    this.setAllNodesExpanded(false);
 
     setTimeout(() => {
       this.nodeCollapsed.emit(null);
@@ -377,6 +381,8 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   public expandNode(): void {
     if (this.primeSelection != null) {
       this.expandRecursive(this.primeSelection as SmzTreeNode, true);
+      this.refreshTreeView();
+
       setTimeout(() => {
         this.nodeExpanded.emit({ node: this.primeSelection as SmzTreeNode });
       }, 200);
@@ -386,10 +392,63 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   public collapseNode(): void {
     if (this.primeSelection != null) {
       this.expandRecursive(this.primeSelection as SmzTreeNode, false);
+      this.refreshTreeView();
+
       setTimeout(() => {
         this.nodeCollapsed.emit({ node: this.primeSelection as SmzTreeNode });
       }, 200);
     }
+  }
+
+  private collectSelectableNodeKeys(nodes: SmzTreeNode<unknown>[] | null | undefined): string[] {
+    const keys: string[] = [];
+
+    if (nodes == null) {
+      return keys;
+    }
+
+    const traverse = (node: SmzTreeNode<unknown>): void => {
+      if (node.key != null && node.selectable !== false) {
+        keys.push(String(node.key));
+      }
+
+      if (node.children != null) {
+        node.children.forEach((childNode) => traverse(childNode));
+      }
+    };
+
+    nodes.forEach((node) => traverse(node));
+
+    return keys;
+  }
+
+  public selectAll(): void {
+    const selectionMode = this.state?.selection?.mode ?? 'single';
+
+    if (selectionMode === 'single') {
+      return;
+    }
+
+    const selectedKeys = this.collectSelectableNodeKeys(this.treeItems);
+    const expandNodes = this.state?.selection?.expandNodes ?? true;
+
+    this.primeSelection = resolveTreeNodeSelection(this.treeItems, selectedKeys, expandNodes);
+
+    this.refreshTreeView();
+
+    this.selectedNodes.emit(this.primeSelection as SmzTreeNode<unknown>[]);
+    this.selectionChange.emit(null);
+  }
+
+  public clearSelection(): void {
+    const selectionMode = this.state?.selection?.mode ?? 'single';
+
+    this.primeSelection = selectionMode === 'single' ? null : [];
+
+    this.selectedNodes.emit(selectionMode === 'single' ? [] : (this.primeSelection as SmzTreeNode<unknown>[]));
+    this.selectionChange.emit(null);
+
+    this.cdr.markForCheck();
   }
 
   // Método que recebe o evento de arrastar do prime e repassa para o nosso serviço de drag and drop.
@@ -445,10 +504,75 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
 
   private expandRecursive(node: SmzTreeNode, isExpand: boolean): void {
     node.expanded = isExpand;
+
     if (node.children) {
       node.children.forEach(childNode => {
         this.expandRecursive(childNode, isExpand);
       });
+    }
+  }
+
+  private setAllNodesExpanded(isExpand: boolean): void {
+    this.treeItems?.forEach((node) => {
+      this.expandRecursive(node, isExpand);
+    });
+
+    this.refreshTreeView();
+  }
+
+  // PrimeNG Tree (OnPush) ignores in-place `expanded` mutations. Replacing the root
+  // node objects forces p-treeNode to recreate and read the new expansion state.
+  private refreshTreeView(): void {
+    if (this.treeItems == null) {
+      return;
+    }
+
+    this.treeItems = this.treeItems.map((node) => this.cloneRootNode(node));
+    this.rematchPrimeSelection();
+    this.cdr.markForCheck();
+  }
+
+  private cloneRootNode(node: SmzTreeNode<unknown>): SmzTreeNode<unknown> {
+    const clonedRootNode: SmzTreeNode<unknown> = { ...node };
+
+    if (clonedRootNode.children != null) {
+      clonedRootNode.children.forEach((childNode) => {
+        childNode.parent = clonedRootNode;
+      });
+    }
+
+    return clonedRootNode;
+  }
+
+  private rematchPrimeSelection(): void {
+    if (this.primeSelection == null || this.treeItems == null) {
+      return;
+    }
+
+    if (isArray(this.primeSelection)) {
+      this.primeSelection = (this.primeSelection as SmzTreeNode<unknown>[]).map((selectedNode) => {
+        if (selectedNode?.key == null) {
+          return selectedNode;
+        }
+
+        const matchedNode = getTreeNodeFromKey(this.treeItems, selectedNode.key);
+
+        return matchedNode ?? selectedNode;
+      });
+
+      return;
+    }
+
+    const selectedNode = this.primeSelection as SmzTreeNode<unknown>;
+
+    if (selectedNode?.key == null) {
+      return;
+    }
+
+    const matchedNode = getTreeNodeFromKey(this.treeItems, selectedNode.key);
+
+    if (matchedNode != null) {
+      this.primeSelection = matchedNode;
     }
   }
 
