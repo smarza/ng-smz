@@ -1,0 +1,42 @@
+<h1 class="demos-page-title">Return to attempted route</h1>
+
+<p class="demos-page-lead">
+  Com
+  <code>returnToAttemptedRoute()</code>
+  ligado, o
+  <code>RbkAuthGuard</code>
+  grava a URL interceptada e, após um
+  <code>RemoteLoginSuccess</code>, o
+  <code>BoilerplateService</code>
+  devolve o usuário para o mesmo path e query params.
+  <code>authenticatedRoot</code>
+  continua como fallback quando não há URL gravada.
+</p>
+
+<p>
+  Os dois links abaixo apontam para a mesma rota protegida. Sem sessão, o guard redireciona para o login.
+  O fluxo de formulário dispara
+  <code>RemoteLoginSuccess</code>
+  direto. O fluxo SSO usa
+  <code>window.location.href</code>
+  como no Athena e volta pelo mock em
+  <code>/assets/ssomock.html</code>.
+</p>
+
+<div class="login-return-hub__actions">
+  <a
+    data-testid="login-return-form-link"
+    routerLink="/login-return/target"
+    [queryParams]="{ tab: 'details', id: '42' }"
+  >
+    Abrir rota protegida (login formulário)
+  </a>
+
+  <a
+    data-testid="login-return-sso-link"
+    routerLink="/login-return/target"
+    [queryParams]="{ tab: 'details', id: '42', mode: 'sso' }"
+  >
+    Abrir rota protegida (login SSO)
+  </a>
+</div>

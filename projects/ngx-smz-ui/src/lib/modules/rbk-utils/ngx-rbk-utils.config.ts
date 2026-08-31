@@ -65,6 +65,8 @@ export class NgxRbkUtilsConfig {
     localStoragePrefix: string;
     authenticatedRoot: string;
     nonAuthenticatedRoot: string;
+    /** When true, a successful remote login restores the URL captured by `RbkAuthGuard`. */
+    returnToAttemptedRoute?: boolean;
     allowSuperuser: boolean;
     useSingleTenantAplication: boolean;
     allowTenantSwitching: boolean;

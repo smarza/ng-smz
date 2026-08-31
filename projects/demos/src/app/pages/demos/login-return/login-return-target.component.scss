@@ -1,0 +1,19 @@
+.login-return-target__params {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.login-return-target__param {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.5rem;
+}
+
+.login-return-target__param dt {
+  font-weight: 600;
+}
+
+.login-return-target__param dd {
+  margin: 0;
+}

@@ -1,20 +1,21 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { CanActivate, ActivatedRouteSnapshot } from '@angular/router';
+import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthenticationSelectors } from '../../../state/global/authentication/authentication.selectors';
 import { AuthenticationActions } from '../../../state/global/authentication/authentication.actions';
 import { ToastActions } from '../../../state/global/application/application.actions.toast';
 import { Navigate } from '@ngxs/router-plugin';
 import { firstValueFrom } from 'rxjs';
 import { GlobalInjector } from '../../../common/services/global-injector';
+import { captureAttemptedRoute, composeAttemptedRoute } from './attempted-route';
 
 @Injectable({ providedIn: 'root' })
 export class RbkAuthGuard implements CanActivate {
   constructor(private store: Store) {
   }
 
-  public async canActivate(snapshot: ActivatedRouteSnapshot): Promise<boolean> {
+  public async canActivate(snapshot: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {
     if (GlobalInjector.config.debugMode) console.groupCollapsed(`RbkAuthGuard on route /${snapshot.routeConfig.path}`);
 
     let isAuthenticated = this.store.selectSnapshot(AuthenticationSelectors.isAuthenticated);
@@ -62,6 +63,11 @@ export class RbkAuthGuard implements CanActivate {
 
     if (!isAuthenticated) {
       if (GlobalInjector.config.debugMode) console.log('[RbkAuthGuard] Could not login locally using localstorage, redirecting user to landing page');
+
+      if (GlobalInjector.config.rbkUtils.authentication.returnToAttemptedRoute === true) {
+        const attemptedRoute = composeAttemptedRoute(state.url, snapshot.fragment);
+        captureAttemptedRoute(attemptedRoute);
+      }
 
       this.store.dispatch(new Navigate([GlobalInjector.config.rbkUtils.authentication.nonAuthenticatedRoot]));
       // this.store.dispatch(new ToastActions.Error('Usuário não autenticado, redirecionando para ' + GlobalInjector.config.authentication.nonAuthenticatedRoot));

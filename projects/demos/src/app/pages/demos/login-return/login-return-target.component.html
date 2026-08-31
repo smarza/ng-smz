@@ -1,0 +1,27 @@
+<h1 class="demos-page-title" data-testid="login-return-target-title">Rota protegida</h1>
+
+<p class="demos-page-lead">
+  Esta página só abre com sessão autenticada. Os query params abaixo devem ser os mesmos da URL tentada antes do login.
+</p>
+
+<dl class="login-return-target__params" data-testid="login-return-query-params">
+
+  @for (parameter of queryParameters(); track parameter.name) {
+
+    <div class="login-return-target__param">
+      <dt>{{ parameter.name }}</dt>
+      <dd [attr.data-testid]="'login-return-query-' + parameter.name">{{ parameter.value }}</dd>
+    </div>
+
+  }
+
+</dl>
+
+<button
+  pButton
+  type="button"
+  data-testid="login-return-logout-button"
+  label="Sair"
+  class="p-button-secondary"
+  (click)="logout()"
+></button>

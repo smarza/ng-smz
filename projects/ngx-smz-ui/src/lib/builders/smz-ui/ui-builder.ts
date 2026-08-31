@@ -119,6 +119,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         localStoragePrefix: 'ui-demo',
         authenticatedRoot: '/home',
         nonAuthenticatedRoot: '/login',
+        returnToAttemptedRoute: false,
         allowSuperuser: false,
         useSingleTenantAplication: false,
         allowTenantSwitching: false,

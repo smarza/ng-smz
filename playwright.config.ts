@@ -21,7 +21,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4105',
       },
-      testMatch: /(forms|tables|dialogs)\/.*\.spec\.ts$/,
+      testMatch: /(forms|tables|dialogs|login-return)\/.*\.spec\.ts$/,
     },
     {
       name: 'chromium-ui-spec-demo',

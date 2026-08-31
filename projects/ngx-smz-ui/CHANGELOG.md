@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.7.0] - 2026-08-24
+
+### Adicionado
+
+- **Autenticação / `returnToAttemptedRoute()`**: após um login remoto bem-sucedido, a lib pode devolver o usuário à rota interceptada pelo `RbkAuthGuard` (path, query e fragment), em vez de sempre ir para `authenticatedRoot`. Opt-in no builder; `authenticatedRoot` continua como fallback. A URL tentada fica em `sessionStorage` para sobreviver a round-trips SSO.
+
 [21.6.1] - 2026-08-19
 
 ### Corrigido
