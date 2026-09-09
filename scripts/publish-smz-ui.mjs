@@ -5,24 +5,45 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repositoryRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packageLabel = '@ngx-smz/core';
-const buildScriptName = 'build-prod-smz-ui';
-const distFolderPath = path.join(repositoryRoot, 'dist', 'ngx-smz-ui');
-const distPackageJsonPath = path.join(distFolderPath, 'package.json');
 const localTokenFilePath = path.join(repositoryRoot, '.npm-token');
 const localEnvFilePath = path.join(repositoryRoot, '.env');
 const npmRegistryUrl = 'https://registry.npmjs.org/';
 const npmRegistryAuthEntry = '//registry.npmjs.org/:_authToken';
 
+const packageDefinitions = {
+  core: {
+    label: '@ngx-smz/core',
+    buildScriptName: 'build-prod-smz-ui',
+    distFolderName: 'ngx-smz-ui',
+    sourcePackageJsonPath: path.join(repositoryRoot, 'projects', 'ngx-smz-ui', 'package.json'),
+    logPrefix: 'publish:smz-ui',
+  },
+  layout: {
+    label: '@ngx-smz/layout',
+    buildScriptName: 'build-prod-smz-ui-layout',
+    distFolderName: 'ngx-smz-ui-layout',
+    sourcePackageJsonPath: path.join(repositoryRoot, 'projects', 'ngx-smz-ui-layout', 'package.json'),
+    logPrefix: 'publish:layout',
+  },
+};
+
 const cliFlags = parseCliFlags(process.argv.slice(2));
+const selectedPackage = packageDefinitions[cliFlags.packageName];
+const packageLabel = selectedPackage.label;
+const buildScriptName = selectedPackage.buildScriptName;
+const distFolderPath = path.join(repositoryRoot, 'dist', selectedPackage.distFolderName);
+const distPackageJsonPath = path.join(distFolderPath, 'package.json');
+const sourcePackageJsonPath = selectedPackage.sourcePackageJsonPath;
+const logPrefix = selectedPackage.logPrefix;
+
 let temporaryDirectoryPathToCleanup = null;
 
 function logMessage(message) {
-  console.log(`[publish:smz-ui] ${message}`);
+  console.log(`[${logPrefix}] ${message}`);
 }
 
 function fail(message, exitCode = 1) {
-  console.error(`[publish:smz-ui] ${message}`);
+  console.error(`[${logPrefix}] ${message}`);
   process.exit(exitCode);
 }
 
@@ -31,6 +52,7 @@ function parseCliFlags(argumentsList) {
     dryRun: false,
     skipBuild: false,
     tag: '',
+    packageName: 'core',
   };
 
   for (let index = 0; index < argumentsList.length; index += 1) {
@@ -46,6 +68,22 @@ function parseCliFlags(argumentsList) {
       continue;
     }
 
+    if (argument === '--package') {
+      const packageValue = argumentsList[index + 1];
+
+      if (packageValue == null || packageValue.startsWith('--')) {
+        fail('Flag --package requer um valor (core | layout).');
+      }
+
+      if (packageDefinitions[packageValue] == null) {
+        fail(`Pacote desconhecido: ${packageValue}. Use: core | layout`);
+      }
+
+      flags.packageName = packageValue;
+      index += 1;
+      continue;
+    }
+
     if (argument === '--tag') {
       const tagValue = argumentsList[index + 1];
 
@@ -58,7 +96,9 @@ function parseCliFlags(argumentsList) {
       continue;
     }
 
-    fail(`Argumento desconhecido: ${argument}\nUso: npm run publish:smz-ui -- [--dry-run] [--skip-build] [--tag <dist-tag>]`);
+    fail(
+      `Argumento desconhecido: ${argument}\nUso: node scripts/publish-smz-ui.mjs [--package core|layout] [--dry-run] [--skip-build] [--tag <dist-tag>]`,
+    );
   }
 
   return flags;
@@ -401,7 +441,9 @@ function publishFromDist(userconfigPath) {
   logMessage(`Pasta:  ${distFolderPath}`);
 
   if (cliFlags.dryRun === false && isVersionAlreadyPublished(packageName, packageVersion)) {
-    fail(`${packageName}@${packageVersion} ja existe no npm. Incrementa a version em projects/ngx-smz-ui/package.json.`);
+    fail(
+      `${packageName}@${packageVersion} ja existe no npm. Incrementa a version em ${sourcePackageJsonPath}.`,
+    );
   }
 
   const publishArguments = ['publish', '--userconfig', userconfigPath, '--registry', npmRegistryUrl];

@@ -9,8 +9,9 @@
 
 .PARAMETER Package
   core  -> @ngx-smz/core  (projects/ngx-smz-ui, dist/ngx-smz-ui)
-           Preferir: npm run publish:smz-ui  (scripts/publish-smz-ui.mjs, auth por token)
+           Preferir: npm run publish:core  (scripts/publish-smz-ui.mjs, auth por token)
   layout -> @ngx-smz/layout (projects/ngx-smz-ui-layout, dist/ngx-smz-ui-layout)
+           Preferir: npm run publish:layout  (mesmo script Node, auth por token)
 
 .PARAMETER SkipBuild
   Apenas publica a pasta dist (útil se já compilaste).

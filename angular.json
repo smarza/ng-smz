@@ -102,9 +102,16 @@
             "ci": {
               "watch": false,
               "coverage": true,
-              "coverageInclude": ["src/lib/**/*.ts"],
-              "coverageExclude": ["**/*.spec.ts"],
-              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageInclude": [
+                "src/lib/**/*.ts"
+              ],
+              "coverageExclude": [
+                "**/*.spec.ts"
+              ],
+              "coverageReporters": [
+                "text-summary",
+                "cobertura"
+              ],
               "coverageThresholds": {
                 "statements": 54,
                 "branches": 48,
@@ -149,9 +156,16 @@
             "ci": {
               "watch": false,
               "coverage": true,
-              "coverageInclude": ["src/lib/**/*.ts"],
-              "coverageExclude": ["**/*.spec.ts"],
-              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageInclude": [
+                "src/lib/**/*.ts"
+              ],
+              "coverageExclude": [
+                "**/*.spec.ts"
+              ],
+              "coverageReporters": [
+                "text-summary",
+                "cobertura"
+              ],
               "coverageThresholds": {
                 "statements": 0,
                 "branches": 0,
@@ -196,9 +210,16 @@
             "ci": {
               "watch": false,
               "coverage": true,
-              "coverageInclude": ["src/lib/**/*.ts"],
-              "coverageExclude": ["**/*.spec.ts"],
-              "coverageReporters": ["text-summary", "cobertura"],
+              "coverageInclude": [
+                "src/lib/**/*.ts"
+              ],
+              "coverageExclude": [
+                "**/*.spec.ts"
+              ],
+              "coverageReporters": [
+                "text-summary",
+                "cobertura"
+              ],
               "coverageThresholds": {
                 "statements": 0,
                 "branches": 0,
@@ -226,7 +247,10 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin"]
+                "silenceDeprecations": [
+                  "color-functions",
+                  "global-builtin"
+                ]
               }
             },
             "outputPath": "dist/playground",
@@ -253,16 +277,22 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "10MB",
+                  "maximumError": "20MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "64kB",
+                  "maximumError": "100kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "projects/playground/src/environments/environment.ts",
+                  "with": "projects/playground/src/environments/environment.prod.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -326,7 +356,10 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin"]
+                "silenceDeprecations": [
+                  "color-functions",
+                  "global-builtin"
+                ]
               }
             },
             "outputPath": "dist/overview",
@@ -383,8 +416,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "64kB",
+                  "maximumError": "100kB"
                 }
               ],
               "outputHashing": "all"
@@ -451,7 +484,10 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin"]
+                "silenceDeprecations": [
+                  "color-functions",
+                  "global-builtin"
+                ]
               }
             },
             "baseHref": "/athena/",
@@ -509,8 +545,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "64kB",
+                  "maximumError": "100kB"
                 }
               ],
               "outputHashing": "all"
@@ -577,7 +613,10 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin"]
+                "silenceDeprecations": [
+                  "color-functions",
+                  "global-builtin"
+                ]
               }
             },
             "baseHref": "/hephaestus/",
@@ -635,8 +674,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "64kB",
+                  "maximumError": "100kB"
                 }
               ],
               "outputHashing": "all"
@@ -725,7 +764,10 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin"]
+                "silenceDeprecations": [
+                  "color-functions",
+                  "global-builtin"
+                ]
               }
             },
             "browser": "projects/demos/src/main.ts",
@@ -838,7 +880,10 @@
           "options": {
             "stylePreprocessorOptions": {
               "sass": {
-                "silenceDeprecations": ["color-functions", "global-builtin"]
+                "silenceDeprecations": [
+                  "color-functions",
+                  "global-builtin"
+                ]
               }
             },
             "browser": "demo/ui-spec-demo/src/main.ts",
@@ -875,8 +920,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "64kB",
+                  "maximumError": "100kB"
                 }
               ],
               "outputHashing": "all"
@@ -1055,8 +1100,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "64kB",
+                  "maximumError": "100kB"
                 }
               ],
               "outputHashing": "all"

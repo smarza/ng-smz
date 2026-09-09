@@ -29,7 +29,7 @@ import { WritableSignal } from '@angular/core';
 //   MIN-WIDTH PODE SER PX
 //   MIN-WIDTH PODE SER AUTO
 
-export class SmzTableBuilder<TData> extends SmzBuilderUtilities<SmzTableBuilder<TData>>{
+export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBuilder<TData>>{
   protected override that = this;
   public tableState: SmzTableState = {
     isValid: true,

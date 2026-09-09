@@ -3,12 +3,12 @@ import { Footer } from '@ngx-smz/layout';
 
 export const appFooter: WritableSignal<Footer> = signal<Footer>({
     leftLogoPath: {
-        light: 'assets/images/logos/ativo.svg',
-        dark: 'assets/images/logos/horizontal-dark.svg'
+        light: 'assets/layout/app/horizontal-light.svg',
+        dark: 'assets/layout/app/horizontal-dark.svg'
     },
     rightLogoPath: {
-        light: 'cronos-footer-light.svg',
-        dark: 'assets/images/logos/TecgrafBrancoHorizontal.svg'
+        light: 'assets/layout/company/TecgrafAzulHorizontal.svg',
+        dark: 'assets/layout/company/TecgrafBrancoHorizontal.svg'
     },
     version: '(2.131.0)',
     copyright: 'Tecgraf PUC-Rio | Petrobras'

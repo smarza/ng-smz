@@ -6,5 +6,6 @@ export const appLayout: WritableSignal<LayoutConfig> = signal<LayoutConfig>({
   primary: 'orange',
   surface: null,
   darkTheme: false,
-  menuMode: 'static'
+  menuMode: 'static',
+  showSidebar: false
 });

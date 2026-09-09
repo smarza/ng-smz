@@ -88,17 +88,19 @@ import { PageTitleService } from '../service/page-title.service';
             <app-configurator></app-configurator>
           </div>
         }
-        @for (feature of topbar.features; track feature) {
-          <p-menu #menu [model]="feature.menuItems" [popup]="true" />
-          @if (feature.avatar && feature.avatar() != null) {
-            <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-full" (click)="menu.toggle($event)" [pTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
+        @if (topbar.showProfileMenu !== false) {
+          @for (feature of topbar.features; track feature) {
+            <p-menu #menu [model]="feature.menuItems" [popup]="true" />
+            @if (feature.avatar && feature.avatar() != null) {
+              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-full" (click)="menu.toggle($event)" [pTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
+            }
+            @else {
+            <button type="button" class="layout-topbar-action" (click)="menu.toggle($event)" [pTooltip]="feature.tooltip">
+              <i [ngClass]="feature.icon()"></i>
+            </button>
           }
-          @else {
-          <button type="button" class="layout-topbar-action" (click)="menu.toggle($event)" [pTooltip]="feature.tooltip">
-            <i [ngClass]="feature.icon()"></i>
-          </button>
         }
-      }
+        }
     </div>
   </div>
   </div>
@@ -128,6 +130,8 @@ export interface Topbar
   showBackButton?: boolean;
   showConfigurator?: boolean;
   showDarkModeToggle?: boolean;
+  /** When false, hides profile/feature menus on the right of the topbar. Defaults to visible when omitted. */
+  showProfileMenu?: boolean;
   logoPath?: {
     light?: string;
     dark?: string;

@@ -28,13 +28,13 @@ import { FileUploadEvent, FileUploadHandlerEvent } from 'primeng/fileupload';
       @if (!formComponent.isValid) {
         <i class="fa-solid fa-xmark text-red-500 text-2xl" pTooltip="Com erros"></i>
       }
-      <i class="fa-solid fa-cash-register text-gray-100 text-2xl" [ngClass]="{ 'text-blue-500': formComponent?.viewdata?.hasChanges }" [pTooltip]="formComponent?.viewdata?.hasChanges ? 'Modificado' : 'Não modificado'"></i>
+      <i class="fa-solid fa-cash-register text-gray-100 text-2xl" [ngClass]="{ 'text-blue-500': formComponent?.viewdata?.hasChangesFromInitialState }" [pTooltip]="formComponent?.viewdata?.hasChangesFromInitialState ? 'Modificado' : 'Não modificado'"></i>
       <div class="col"></div>
       <smz-ui-form-submit [form]="formComponent" (save)="onSave($event)"></smz-ui-form-submit>
     </div>
   }
   
-  <smz-form-group [config]="form" #formComponent (onChange)="onStatusChanges($event)"></smz-form-group>
+  <smz-form-group [config]="form" #formComponent (statusChanges)="onStatusChanges($event)"></smz-form-group>
   
   <!-- <p-fileUpload chooseLabel="Choose" [customUpload]="true" (uploadHandler)="onUpload($event)"></p-fileUpload> -->
   `,

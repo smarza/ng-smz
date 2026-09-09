@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { AuthenticationActions, BoilerplateService, NewAthenaLayoutModule, NgxSmzFaqsModule, RbkAccessControlModule } from '@ngx-smz/core';
+import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule } from '@ngx-smz/core';
 import { FilterMatchMode } from 'primeng/api';
 import { PrimeNG } from 'primeng/config';
 import { MenuCreation, MenuHelperService, ThemeManagerService } from '@ngx-smz/core';
@@ -13,19 +13,14 @@ import { SmzUILayout } from '@ngx-smz/layout';
   selector: 'app-root',
   imports: [
     RouterOutlet,
-    NewAthenaLayoutModule,
     ProteusModule,
     ToastModule,
-    // FontAwesomeModule,
     RbkAccessControlModule,
     NgxSmzFaqsModule
   ],
   template: `
-    <smz-ui-new-athena-layout [menu]="smzUILayout.sidebar()" [profile]="menuService.profile">
-      <router-outlet></router-outlet>
-      <ng-template pTemplate="headerExtras"></ng-template>
-      <smz-faqs></smz-faqs>
-    </smz-ui-new-athena-layout>
+    <router-outlet></router-outlet>
+    <smz-faqs></smz-faqs>
 `
 })
 export class AppComponent {

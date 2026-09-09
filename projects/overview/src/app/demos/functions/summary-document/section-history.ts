@@ -29,7 +29,7 @@ export const ReportSectionHistory: ReportSummaryBuilder<any> = (builder, data): 
       _
         .if(row.type === 'title')
           .row()
-            .for(row.data, (__, value: string, i: number) => (
+            .for(row.data as unknown as string[], (__, value: string, i: number) => (
               __
                 // TÍTULO DO GRÁFICO
                 .subTitle(value ?? '')

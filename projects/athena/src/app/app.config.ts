@@ -2,7 +2,6 @@ import { ApplicationConfig, LOCALE_ID, importProvidersFrom, inject, provideAppIn
 import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import ptBr from '@angular/common/locales/pt';
-import 'moment/locale/pt-br';
 import moment from 'moment';
 import { registerLocaleData } from '@angular/common';
 import { NgxSmzUiModule, buildState, LayoutUiActions, provideSmzEnvironment, PrimeConfigService, AuthenticationActions, AccessControlService, NewAthenaProviderModule, NgxSmzFaqsModule, MenuHelperService } from '@ngx-smz/core';
@@ -16,7 +15,7 @@ import { appFooter } from './layout/app.footer';
 import { appTopbar } from './layout/app.topbar';
 import { appLayoutState } from './layout/app.state';
 import { appLayout } from './layout/app.layout';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { withFetch } from '@angular/common/http';
 import { providePrimeNG } from 'primeng/config';
 import { AthenaPreset } from './layout/app.theme';
@@ -25,6 +24,7 @@ import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
 import { smzAthenaConfig } from './global/deprecated/smz-layouts-config';
 import { smzFaqsConfig } from './global/deprecated/smz-faqs-config';
+import { athenaDevApiMockInterceptor } from './global/dev-api-mock.interceptor';
 
 registerLocaleData(ptBr);
 moment.locale('pt-br');
@@ -39,7 +39,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
-    provideHttpClient(withFetch()),
+    provideHttpClient(withFetch(), withInterceptors([athenaDevApiMockInterceptor])),
     providePrimeNG({ theme: { preset: AthenaPreset, options: { darkModeSelector: '.app-dark' } } }),
     importProvidersFrom(
       [

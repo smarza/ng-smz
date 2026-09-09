@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './home.component';
-import { NgxSmzMultiTablesModule, NgxSmzCardsModule, NgxSmzTablesModule, NgxSmzTreesModule, NgxSmzDialogsModule, NgxSmzFormsModule, SmzChartModule, NgxSmzDocumentsModule, NgCloneModule, NgVarModule, NgxSmzMenuModule, NgxSmzUiBlockModule, NgxSmzCommentsModule, NgxSmzTimelineModule, NgxSmzDataPipesModule, StandaloneInjectComponentDirective } from '@ngx-smz/core';
+import { NgxSmzMultiTablesModule, NgxSmzCardsModule, NgxSmzTablesModule, NgxSmzTreesModule, NgxSmzDialogsModule, NgxSmzFormsModule, SmzChartModule, NgxSmzDocumentsModule, NgCloneModule, NgVarModule, NgxSmzMenuModule, NgxSmzUiBlockModule, NgxSmzCommentsModule, SmzTimelineComponent, NgxSmzDataPipesModule, StandaloneInjectComponentDirective } from '@ngx-smz/core';
 import { ButtonModule } from 'primeng/button';
 import { CommonModule } from '@angular/common';
 import { RbkAuthGuard, NgxSmzUiGuidesModule } from '@ngx-smz/core';
@@ -95,7 +95,7 @@ const routes: Routes = [
     NgxSmzUiBlockModule,
     NgxSmzCommentsModule,
     NgxSmzCardsModule,
-    NgxSmzTimelineModule,
+    SmzTimelineComponent,
     NgxSmzDataPipesModule,
     FrontCardComponent,
     BackCardComponent,
