@@ -125,7 +125,11 @@ export class SmzDialogCustomButtonBuilder<TResponse> {
     return this;
   }
 
-  public blockUi(successAction: () => void, erroredAction: (error: unknown) => void): SmzDialogCustomButtonBuilder<TResponse> {
+  /**
+   * NGXS action types listened via `ofActionSuccessful` / `ofActionErrored` while the button blocks the UI.
+   * Pass action classes (constructors), not plain callbacks.
+   */
+  public blockUi(successAction: unknown, erroredAction: unknown): SmzDialogCustomButtonBuilder<TResponse> {
     this.button.blockUi = { successAction, erroredAction };
     return this;
   }

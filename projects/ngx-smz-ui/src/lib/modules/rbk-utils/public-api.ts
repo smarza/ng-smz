@@ -15,6 +15,7 @@ export * from './utils/state/feature-state.guard';
 
 export * from './auth/auth.guard';
 export * from './auth/auth.handler';
+export * from './auth/attempted-route';
 export * from './auth/guards/can-access-if.directive';
 export * from './auth/guards/can-access.pipe';
 export * from './auth/guards/can-access-any.pipe';

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>SSO Mock</title>
+  </head>
+  <body>
+    <p>Redirecionando do SSO mock...</p>
+    <script>
+      const currentUrl = new URL(window.location.href);
+      const successfulUrl = currentUrl.searchParams.get('successfulUrl');
+
+      if (!successfulUrl) {
+        document.body.textContent = 'O parâmetro successfulUrl não foi fornecido.';
+      } else {
+        const decodedUrl = decodeURIComponent(successfulUrl);
+        const redirectUrl = new URL(decodedUrl);
+        redirectUrl.searchParams.set('globalSessionId', 'SECAO123');
+        window.location.href = redirectUrl.toString();
+      }
+    </script>
+  </body>
+</html>

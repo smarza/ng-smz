@@ -218,7 +218,8 @@ export class SmzDropdownEditableBuilder<TColumn extends SmzBaseColumnBuilder<TCo
     return this;
   }
 
-  public setSelector(selector: () => unknown): SmzDropdownEditableBuilder<TColumn, TData> {
+  /** NGXS selector (or any selector function) used to load dropdown options. */
+  public setSelector(selector: unknown): SmzDropdownEditableBuilder<TColumn, TData> {
     const data: SmzDropdownEditable = this.editableRef.data as SmzDropdownEditable;
 
     data.sourceType = 'selector';

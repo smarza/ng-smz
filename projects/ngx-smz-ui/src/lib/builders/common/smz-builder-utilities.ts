@@ -140,7 +140,7 @@ export class SmzBuilderUtilities<T> {
    * @param callback - A função de callback a ser executada em cada item.
    * @returns O estado final do builder após a aplicação do callback em todos os itens.
    */
-  public for(items: unknown[], callback: (builder: T, item: unknown, index: number) => T): T {
+  public for<TItem>(items: TItem[], callback: (builder: T, item: TItem, index: number) => T): T {
     let result = this.that;
 
     items.forEach((item, i) => {

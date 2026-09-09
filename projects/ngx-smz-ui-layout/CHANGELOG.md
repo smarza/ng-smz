@@ -6,6 +6,13 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+[21.2.0] - 2026-09-09
+
+### Adicionado
+
+- **`LayoutConfig.showSidebar`** — quando `false`, o `AppLayout` não renderiza a sidebar e aplica a classe `layout-sidebar-hidden`, zerando o `margin-left: 22rem` do modo `static` em desktop. Omitido ou `true` mantém o comportamento anterior (sem breaking change).
+- **`Topbar.showProfileMenu`** — quando `false`, oculta os menus de profile/features à direita da topbar (`features`). Omitido ou `true` mantém o comportamento anterior.
+
 [21.1.21] - 2026-05-14
 
 ### Corrigido

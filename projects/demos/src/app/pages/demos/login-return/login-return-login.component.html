@@ -1,0 +1,38 @@
+<h1 class="demos-page-title">Login</h1>
+
+<p class="demos-page-lead">
+  Página de login isolada da demo. O SSO mock devolve
+  <code>globalSessionId</code>
+  para esta mesma rota; a deep link original permanece no
+  <code>sessionStorage</code>.
+</p>
+
+@if (isCompletingSsoCallback) {
+
+  <p data-testid="login-return-sso-completing">Concluindo login SSO...</p>
+
+} @else if (isSsoLoginView) {
+
+  <p>Simula o botão que envia o usuário ao provedor SSO externo.</p>
+
+  <button
+    pButton
+    type="button"
+    data-testid="login-return-sso-button"
+    label="LOGIN SSO"
+    (click)="signInWithSso()"
+  ></button>
+
+} @else {
+
+  <p>Login por formulário. Não chama API: dispara <code>RemoteLoginSuccess</code> com um JWT de demo.</p>
+
+  <button
+    pButton
+    type="button"
+    data-testid="login-return-form-button"
+    label="Entrar"
+    (click)="signInWithForm()"
+  ></button>
+
+}

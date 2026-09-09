@@ -82,6 +82,7 @@
                       [attr.data-testid]="buildTableTestId('column-visibility')"
                       class="ml-2 col-12 md:col-2"
                       styleClass="w-full"
+                      appendTo="body"
                       [options]="context.hideableColumns"
                       [(ngModel)]="selectedColumns"
                       [placeholder]="context.state.locale.columnVisibility.placeholder"

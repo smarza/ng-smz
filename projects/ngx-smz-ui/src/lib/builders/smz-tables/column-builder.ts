@@ -155,7 +155,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
-  public addTooltip(tooltip: (item: unknown) => string): T {
+  public addTooltip(tooltip: (item: TData) => string): T {
     this.columnRef.content.tooltip = tooltip;
     return this.that;
   }
@@ -209,7 +209,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
-  public setExportTransform(callback: (data: unknown, row: unknown, index: number) => string): T {
+  public setExportTransform(callback: (data: any, row: TData, index: number) => string): T {
 
     if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {
       throw new Error(`You need to setExportAs before setExportTransform for the field ${this.columnRef.field}`);

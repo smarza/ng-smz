@@ -32,6 +32,16 @@ export class SmzUiAuthenticationBuilder extends SmzBuilderUtilities<SmzUiAuthent
     return this.that;
   }
 
+  /**
+   * After a successful remote login, navigate back to the route the auth guard intercepted
+   * (including query parameters) instead of always using `authenticatedRoot`.
+   * `authenticatedRoot` remains the fallback when no attempted route was stored.
+   */
+  public returnToAttemptedRoute(): SmzUiAuthenticationBuilder {
+    this._builder._state.rbkUtils.authentication.returnToAttemptedRoute = true;
+    return this.that;
+  }
+
   public mapAccessTokenData(from: string, to: string, type: 'array' | 'string' | 'boolean'): SmzUiAuthenticationBuilder {
     this._builder._state.rbkUtils.authentication.accessTokenClaims.push({ claimName: from, propertyName: to, type });
     return this.that;

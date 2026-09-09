@@ -3,7 +3,7 @@ import { SmzTenantSwitchComponent } from '@ngx-smz/core';
 import { Topbar } from '@ngx-smz/layout';
 
 export const appTopbar: WritableSignal<Topbar> = signal<Topbar>({
-  showMenuToggle: true,
+  showMenuToggle: false,
   showBackButton: true,
   logoPath: {
     light: 'horizontal-light.svg',

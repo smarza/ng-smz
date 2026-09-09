@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { RbkAuthGuard } from '@ngx-smz/core';
 import { DemosLayoutComponent } from './layout/demos-layout.component';
 import { HomeComponent } from './pages/home/home.component';
 
@@ -80,6 +81,28 @@ export const routes: Routes = [
         path: 'document',
         loadComponent: () =>
           import('./pages/demos/document/document-demo.component').then((m) => m.DocumentDemoComponent),
+      },
+      {
+        path: 'login-return',
+        loadComponent: () =>
+          import('./pages/demos/login-return/login-return-hub.component').then(
+            (m) => m.LoginReturnHubComponent,
+          ),
+      },
+      {
+        path: 'login-return/login',
+        loadComponent: () =>
+          import('./pages/demos/login-return/login-return-login.component').then(
+            (m) => m.LoginReturnLoginComponent,
+          ),
+      },
+      {
+        path: 'login-return/target',
+        canActivate: [RbkAuthGuard],
+        loadComponent: () =>
+          import('./pages/demos/login-return/login-return-target.component').then(
+            (m) => m.LoginReturnTargetComponent,
+          ),
       },
     ],
   },

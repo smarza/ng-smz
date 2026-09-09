@@ -15,7 +15,11 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .setLoader(SmzLoader.CUBE)
   .builder
   .authentication()
-  .builder
+    .setLocalStoragePrefix('demos')
+    .setAuthenticatedRoot('/login-return')
+    .setNonAuthenticatedRoot('/login-return/login')
+    .returnToAttemptedRoute()
+    .builder
   .notifications()
     .setUpdateRate(60000)
     .setItemsPerPage(5)

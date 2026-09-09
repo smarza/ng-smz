@@ -9,6 +9,8 @@ export interface LayoutConfig
   surface?: string | undefined | null;
   darkTheme?: boolean;
   menuMode?: string;
+  /** When false, the sidebar is not rendered and main content uses full width. Defaults to true. */
+  showSidebar?: boolean;
 }
 
 export interface LayoutState

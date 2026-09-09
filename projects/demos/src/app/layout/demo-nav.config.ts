@@ -19,6 +19,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
     label: 'Intro',
     items: [
       { path: '', label: 'Início' },
+      { path: 'login-return', label: 'Login return' },
     ],
   },
   {
