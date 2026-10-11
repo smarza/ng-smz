@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.8.0] - 2026-10-11
+
+### Alterado
+
+- **`smz-ui-table` / colunas `custom`, `icon` e `dataTransform`**: o callback de `dataTransform` e de `setFilterableData` recebe o tipo da propriedade a partir do nome literal do campo e de `TData`, inclusive em caminhos aninhados. Tabela sem tipo, campo vindo de `nameof` ou de uma variável `string`, e um nome que não existe na linha continuam com o valor aberto (`any`). Um callback que anota um tipo diferente da propriedade passa a falhar na compilação.
+
 [21.7.2] - 2026-10-11
 
 ### Corrigido

@@ -11,6 +11,7 @@ import { GlobalInjector } from '../../common/services/global-injector';
 import { LOCALE_ID } from '@angular/core';
 import { getCurrencySymbol, getLocaleCurrencyCode } from '@angular/common';
 import { SmzHeaderActionsBuilder } from './column-header-action-builder';
+import { ColumnFieldName, ColumnFieldValue } from './column-field-value';
 
 export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TData>, TData> {
   protected that: T;
@@ -327,9 +328,9 @@ export class SmzTextColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzTextCol
 
 }
 
-export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCustomColumnBuilder<TData>, TData> {
+export class SmzCustomColumnBuilder<TData, TField extends string = string> extends SmzBaseColumnBuilder<SmzCustomColumnBuilder<TData, TField>, TData> {
   protected override that = this;
-  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: TField, header: string, width: string = 'auto') {
     super(tableRef, parentRef, SmzContentType.CUSTOM, SmzFilterType.NONE, field, header, false, width);
 
     this.columnRef.export.exportAs = SmzExportableContentType.NONE;
@@ -337,7 +338,7 @@ export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCusto
     this.columnRef.filter.isGlobalFilterable = false;
   }
 
-  public setFilter(type: SmzFilterType): SmzCustomColumnBuilder<TData> {
+  public setFilter(type: SmzFilterType): this {
     this.columnRef.filter.type = type;
 
     if (type === SmzFilterType.TEXT) {
@@ -363,12 +364,12 @@ export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCusto
     return this;
   }
 
-  public enableSort(): SmzCustomColumnBuilder<TData> {
+  public enableSort(): this {
     this.columnRef.isOrderable = true;
     return this;
   }
 
-  public forceGlobalFilter(): SmzCustomColumnBuilder<TData> {
+  public forceGlobalFilter(): this {
 
     if (this.columnRef.filter.isGlobalFilterable) {
       throw Error(`You can remove the call forceGlobalFilter because the field ${this.columnRef.field} is already on global filter.`);
@@ -378,7 +379,9 @@ export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCusto
     return this;
   }
 
-  public setFilterableData(getFilterableDataCallback: (data: unknown, row: unknown, index: number) => string): SmzCustomColumnBuilder<TData> {
+  public setFilterableData(
+    getFilterableDataCallback: (data: ColumnFieldValue<TData, TField>, row: TData, index: number) => string
+  ): this {
     this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
     this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
     (this.columnRef.content.data as SmzCustomContent).getFilterableData = getFilterableDataCallback;
@@ -387,9 +390,9 @@ export class SmzCustomColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzCusto
 
 }
 
-export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconColumnBuilder<TData>, TData> {
+export class SmzIconColumnBuilder<TData, TField extends string = string> extends SmzBaseColumnBuilder<SmzIconColumnBuilder<TData, TField>, TData> {
   protected override that = this;
-  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: string, header: string, width: string = 'auto') {
+  constructor(protected override tableRef: SmzTableBuilder<TData>, protected override parentRef: SmzColumnCollectionBuilder<TData>, field: TField, header: string, width: string = 'auto') {
     super(tableRef, parentRef, SmzContentType.ICON, SmzFilterType.NONE, field, header, false, width);
 
     this.columnRef.export.exportAs = SmzExportableContentType.NONE;
@@ -397,12 +400,12 @@ export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconCol
     this.columnRef.filter.isGlobalFilterable = false;
   }
 
-  public addIconConfiguration(icon: string, value: unknown, styleClass: string | null = null, tooltip: string | null = null): SmzIconColumnBuilder<TData> {
+  public addIconConfiguration(icon: string, value: unknown, styleClass: string | null = null, tooltip: string | null = null): this {
     if (this.columnRef.content.type !== SmzContentType.ICON) throw new Error('You can use this option for Icon columns only');
     (this.columnRef.content.data as SmzIconContent).matches.push({ icon, value, class: styleClass, tooltip });
     return this;
   }
-  public setFilter(type: SmzFilterType): SmzIconColumnBuilder<TData> {
+  public setFilter(type: SmzFilterType): this {
     this.columnRef.filter.type = type;
 
     if (this.columnRef.filterField !== this.columnRef.field) {
@@ -419,7 +422,7 @@ export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconCol
     return this;
   }
 
-  public forceGlobalFilter(): SmzIconColumnBuilder<TData> {
+  public forceGlobalFilter(): this {
 
     if (this.columnRef.filter.isGlobalFilterable) {
       throw Error(`You can remove the call forceGlobalFilter because the field ${this.columnRef.field} is already on global filter.`);
@@ -429,7 +432,9 @@ export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconCol
     return this;
   }
 
-  public setFilterableData(getFilterableDataCallback: (data: unknown, row: unknown, index: number) => string): SmzIconColumnBuilder<TData> {
+  public setFilterableData(
+    getFilterableDataCallback: (data: ColumnFieldValue<TData, TField>, row: TData, index: number) => string
+  ): this {
     this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
     this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
     (this.columnRef.content.data as SmzIconContent).getFilterableData = getFilterableDataCallback;
@@ -438,14 +443,14 @@ export class SmzIconColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzIconCol
 
 }
 
-export class SmzDataTransformColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzDataTransformColumnBuilder<TData>, TData> {
+export class SmzDataTransformColumnBuilder<TData, TField extends string = string> extends SmzBaseColumnBuilder<SmzDataTransformColumnBuilder<TData, TField>, TData> {
   protected override that = this;
   constructor(
     protected override tableRef: SmzTableBuilder<TData>,
     protected override parentRef: SmzColumnCollectionBuilder<TData>,
-    field: string,
+    field: TField,
     header: string,
-    callback: (data: unknown, row: unknown, index: number) => string,
+    callback: (data: ColumnFieldValue<TData, TField>, row: TData, index: number) => string,
     width: string = 'auto'
   ) {
     super(tableRef, parentRef, SmzContentType.DATA_TRANSFORM, SmzFilterType.NONE, field, header, false, width);
@@ -456,7 +461,7 @@ export class SmzDataTransformColumnBuilder<TData> extends SmzBaseColumnBuilder<S
     this.columnRef.export.exportAs = SmzExportableContentType.TEXT;
   }
 
-  public setFilter(type: SmzFilterType): SmzDataTransformColumnBuilder<TData> {
+  public setFilter(type: SmzFilterType): this {
     this.columnRef.filter.type = type;
 
     if (this.columnRef.filterField !== this.columnRef.field) {
@@ -513,13 +518,13 @@ export class SmzDataTransformColumnBuilder<TData> extends SmzBaseColumnBuilder<S
     return this;
   }
 
-  public filterWithTransformedData(): SmzDataTransformColumnBuilder<TData> {
+  public filterWithTransformedData(): this {
     this.columnRef.filterField = `_filterable_${this.columnRef.field}`;
     this.columnRef.globalFilterField = `_filterable_${this.columnRef.field}`;
     return this;
   }
 
-  public ignoreTransformOnExport(): SmzDataTransformColumnBuilder<TData> {
+  public ignoreTransformOnExport(): this {
 
     if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {
       throw new Error(`You need to setExportAs before ignoreTransformOnExport for the field ${this.columnRef.field}`);
@@ -530,7 +535,9 @@ export class SmzDataTransformColumnBuilder<TData> extends SmzBaseColumnBuilder<S
     return this;
   }
 
-  public setFilterableData(getFilterableDataCallback: (data: unknown, row: unknown, index: number) => string): SmzDataTransformColumnBuilder<TData> {
+  public setFilterableData(
+    getFilterableDataCallback: (data: ColumnFieldValue<TData, TField>, row: TData, index: number) => string
+  ): this {
     (this.columnRef.content.data as SmzDataTransform).getFilterableData = getFilterableDataCallback;
     return this.filterWithTransformedData();
   }
@@ -547,12 +554,12 @@ export class SmzColumnCollectionBuilder<TData> extends SmzBuilderUtilities<SmzCo
     return new SmzTextColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
-  public custom(field: string, header: string, width: string = 'auto'): SmzCustomColumnBuilder<TData> {
-    return new SmzCustomColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
+  public custom<TField extends ColumnFieldName<TData>>(field: TField, header: string, width: string = 'auto'): SmzCustomColumnBuilder<TData, TField> {
+    return new SmzCustomColumnBuilder<TData, TField>(this.tableRefBuilder, this, field, header, width);
   }
 
-  public icon(field: string, header: string, width: string = 'auto'): SmzIconColumnBuilder<TData> {
-    return new SmzIconColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
+  public icon<TField extends ColumnFieldName<TData>>(field: TField, header: string, width: string = 'auto'): SmzIconColumnBuilder<TData, TField> {
+    return new SmzIconColumnBuilder<TData, TField>(this.tableRefBuilder, this, field, header, width);
   }
 
   public date(field: string, header: string, width: string = 'auto'): SmzDateColumnBuilder<TData> {
@@ -563,9 +570,13 @@ export class SmzColumnCollectionBuilder<TData> extends SmzBuilderUtilities<SmzCo
     return new SmzCurrencyColumnBuilder<TData>(this.tableRefBuilder, this, field, header, width);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public dataTransform(field: string, header: string, callback: (data: any, row: TData, index: number) => string, width: string = 'auto'): SmzDataTransformColumnBuilder<TData> {
-    return new SmzDataTransformColumnBuilder<TData>(this.tableRefBuilder, this, field, header, callback, width);
+  public dataTransform<TField extends ColumnFieldName<TData>>(
+    field: TField,
+    header: string,
+    callback: (data: ColumnFieldValue<TData, NoInfer<TField>>, row: TData, index: number) => string,
+    width: string = 'auto'
+  ): SmzDataTransformColumnBuilder<TData, TField> {
+    return new SmzDataTransformColumnBuilder<TData, TField>(this.tableRefBuilder, this, field, header, callback, width);
   }
 
   public get table(): SmzTableBuilder<TData> {

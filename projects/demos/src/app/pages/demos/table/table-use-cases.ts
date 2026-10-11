@@ -39,7 +39,7 @@ const SAMPLE_PRODUCTS: SampleProduct[] = [
 ];
 
 function buildBasicTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('basic')
     .setTitle('Basic Table')
     .enableGlobalFilter()
@@ -66,7 +66,7 @@ function buildBasicTable(): SmzTableState {
 }
 
 function buildViewportPersistenceTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('viewport-persistence')
     .setTitle('Viewport persistence (per user)')
     .enableGlobalFilter()
@@ -98,7 +98,7 @@ function buildViewportPersistenceTable(): SmzTableState {
 }
 
 function buildColumnsWithFilterTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('columns-with-filter')
     .setTitle('Columns with Filters')
     .enableGlobalFilter()
@@ -130,7 +130,7 @@ function buildColumnsWithFilterTable(): SmzTableState {
 }
 
 function buildDataTransformTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('data-transform')
     .setTitle('Data Transform')
     .enableGlobalFilter()
@@ -142,14 +142,49 @@ function buildDataTransformTable(): SmzTableState {
       .text('name', 'Product', '16em')
         .columns
 
-      .dataTransform('price', 'Formatted Price', (price: number) => `R$ ${price.toFixed(2)}`, '10em')
+      .dataTransform('price', 'Formatted Price', (price) => `R$ ${price.toFixed(2)}`, '10em')
         .columns
 
-      .dataTransform('stock', 'Availability', (stock: number) => stock > 20 ? 'In Stock' : 'Low Stock', '10em')
+      .dataTransform('stock', 'Availability', (stock) => stock > 20 ? 'In Stock' : 'Low Stock', '10em')
         .setFilter(SmzFilterType.MULTI_SELECT_STRING)
         .columns
 
-      .dataTransform('rating', 'Rating', (rating: number) => `${'★'.repeat(Math.round(rating))}${'☆'.repeat(5 - Math.round(rating))}`, '10em')
+      .dataTransform('rating', 'Rating', (rating) => `${'★'.repeat(Math.round(rating))}${'☆'.repeat(5 - Math.round(rating))}`, '10em')
+        .columns
+
+      .table
+    .build();
+}
+
+function buildFilterableDataTable(): SmzTableState {
+  return new SmzTableBuilder<SampleProduct>()
+    .withTableTestId('filterable-data')
+    .setTitle('Filterable data')
+    .enableGlobalFilter()
+    .enableClearFilters()
+    .usePagination()
+    .setPaginationDefaultRows(10)
+    .useStrippedStyle()
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+
+      .text('category', 'Category', '10em')
+        .columns
+
+      .dataTransform('rating', 'Rating', (rating) => `${'★'.repeat(Math.round(rating))}${'☆'.repeat(5 - Math.round(rating))}`, '10em')
+        .setFilter(SmzFilterType.MULTI_SELECT_STRING)
+        .setFilterableData((rating) => {
+          if (rating >= 4.5) {
+            return 'Excellent';
+          }
+
+          if (rating >= 4) {
+            return 'Good';
+          }
+
+          return 'Fair';
+        })
         .columns
 
       .table
@@ -157,7 +192,7 @@ function buildDataTransformTable(): SmzTableState {
 }
 
 function buildMenuActionsTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('menu-actions')
     .setTitle('Menu Actions')
     .enableGlobalFilter()
@@ -196,7 +231,7 @@ function buildMenuActionsTable(): SmzTableState {
 }
 
 function buildRowClickCallbackTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('row-click-callback')
     .setTitle('Row click callback')
     .enableGlobalFilter()
@@ -224,7 +259,7 @@ function buildRowClickCallbackTable(): SmzTableState {
 }
 
 function buildMultiSelectionTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('multi-selection')
     .setTitle('Multi Selection')
     .enableGlobalFilter()
@@ -252,7 +287,7 @@ function buildMultiSelectionTable(): SmzTableState {
 }
 
 function buildGridStyleTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('grid-style')
     .setTitle('Grid Style')
     .enableGlobalFilter()
@@ -285,7 +320,7 @@ function buildGridStyleTable(): SmzTableState {
 }
 
 function buildSizeSmallTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('size-small')
     .setTitle('Size: Small')
     .enableGlobalFilter()
@@ -312,7 +347,7 @@ function buildSizeSmallTable(): SmzTableState {
 }
 
 function buildSizeLargeTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('size-large')
     .setTitle('Size: Large')
     .enableGlobalFilter()
@@ -342,7 +377,7 @@ function buildConditionalColumnsTable(): SmzTableState {
   const showRating = true;
   const showDate = false;
 
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('conditional-columns')
     .setTitle('Conditional Columns')
     .enableGlobalFilter()
@@ -375,7 +410,7 @@ function buildConditionalColumnsTable(): SmzTableState {
 }
 
 function buildEmptyFeedbackTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('empty-feedback')
     .setTitle('Empty State Feedback')
     .enableGlobalFilter()
@@ -399,7 +434,7 @@ function buildEmptyFeedbackTable(): SmzTableState {
 }
 
 function buildEstimatedWidthTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('estimated-width')
     .setTitle('Estimated Column Width')
     .enableGlobalFilter()
@@ -416,7 +451,7 @@ function buildEstimatedWidthTable(): SmzTableState {
         .setFilter(SmzFilterType.MULTI_SELECT_STRING)
         .columns
 
-      .dataTransform('price', 'Price Info', (price: number) => `R$ ${price.toFixed(2)} (${price > 500 ? 'Premium' : 'Standard'})`, 'auto')
+      .dataTransform('price', 'Price Info', (price) => `R$ ${price.toFixed(2)} (${price > 500 ? 'Premium' : 'Standard'})`, 'auto')
         .columns
 
       .text('stock', 'Stock', '80px')
@@ -427,7 +462,7 @@ function buildEstimatedWidthTable(): SmzTableState {
 }
 
 function buildRowExpansionTable(): SmzTableState {
-  return new SmzTableBuilder()
+  return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('row-expansion')
     .setTitle('Row Expansion')
     .enableGlobalFilter()
@@ -458,7 +493,7 @@ function buildRowExpansionTable(): SmzTableState {
 // Snippets
 // ────────────────────────────────────────────────────────
 
-const SNIPPET_BASIC = `new SmzTableBuilder()
+const SNIPPET_BASIC = `new SmzTableBuilder<SampleProduct>()
   .withTableTestId('basic')
   .setTitle('Basic Table')
   .enableGlobalFilter()
@@ -480,7 +515,7 @@ const SNIPPET_BASIC = `new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_VIEWPORT_PERSISTENCE = `// Persists sort, filters, column visibility, and pagination (page + page size) in localStorage (key: NGXS username + 'basic-table'). Default save is onDestroy.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('viewport-persistence')
   .setTitle('Viewport persistence (per user)')
   .enableGlobalFilter()
@@ -505,7 +540,7 @@ new SmzTableBuilder()
     .table
   .build();`;
 
-const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder()
+const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder<SampleProduct>()
   .withTableTestId('columns-with-filter')
   .setTitle('Columns with Filters')
   .enableGlobalFilter()
@@ -530,8 +565,8 @@ const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder()
     .table
   .build();`;
 
-const SNIPPET_DATA_TRANSFORM = `// Customize column content using dataTransform.
-new SmzTableBuilder()
+const SNIPPET_DATA_TRANSFORM = `// price, stock and rating are inferred from SampleProduct. No parameter annotation.
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('data-transform')
   .setTitle('Data Transform')
   .enableGlobalFilter()
@@ -541,20 +576,51 @@ new SmzTableBuilder()
     .text('name', 'Product', '16em')
       .columns
     .dataTransform('price', 'Formatted Price',
-      (price: number) => \`R$ \${price.toFixed(2)}\`, '10em')
+      (price) => \`R$ \${price.toFixed(2)}\`, '10em')
       .columns
     .dataTransform('stock', 'Availability',
-      (stock: number) => stock > 20 ? 'In Stock' : 'Low Stock', '10em')
+      (stock) => stock > 20 ? 'In Stock' : 'Low Stock', '10em')
       .setFilter(SmzFilterType.MULTI_SELECT_STRING)
       .columns
     .dataTransform('rating', 'Rating',
-      (rating: number) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating)), '10em')
+      (rating) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating)), '10em')
+      .columns
+    .table
+  .build();`;
+
+const SNIPPET_FILTERABLE_DATA = `// The cell shows stars. Call setFilter before setFilterableData so the filter searches the label.
+new SmzTableBuilder<SampleProduct>()
+  .withTableTestId('filterable-data')
+  .setTitle('Filterable data')
+  .enableGlobalFilter()
+  .enableClearFilters()
+  .usePagination()
+  .setPaginationDefaultRows(10)
+  .useStrippedStyle()
+  .columns()
+    .text('name', 'Product', '16em')
+      .columns
+    .text('category', 'Category', '10em')
+      .columns
+    .dataTransform('rating', 'Rating', (rating) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating)), '10em')
+      .setFilter(SmzFilterType.MULTI_SELECT_STRING)
+      .setFilterableData((rating) => {
+        if (rating >= 4.5) {
+          return 'Excellent';
+        }
+
+        if (rating >= 4) {
+          return 'Good';
+        }
+
+        return 'Fair';
+      })
       .columns
     .table
   .build();`;
 
 const SNIPPET_MENU_ACTIONS = `// Row context menu with icons and callbacks.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('menu-actions')
   .setTitle('Menu Actions')
   .enableGlobalFilter()
@@ -582,7 +648,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_ROW_CLICK_CALLBACK = `// Makes rows clickable and runs a callback with the row data.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('row-click-callback')
   .setTitle('Row click callback')
   .enableGlobalFilter()
@@ -600,7 +666,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_MULTI_SELECTION = `// Checkbox selection with callback.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('multi-selection')
   .setTitle('Multi Selection')
   .enableGlobalFilter()
@@ -619,7 +685,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_GRID_STYLE = `// Grid lines, sorted by price descending, column visibility toggle.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('grid-style')
   .setTitle('Grid Style')
   .enableGlobalFilter()
@@ -640,7 +706,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_SIZE_SMALL = `// Dense layout using setSize('small').
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('size-small')
   .setTitle('Size: Small')
   .usePagination()
@@ -656,7 +722,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_SIZE_LARGE = `// Spacious layout using setSize('large').
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('size-large')
   .setTitle('Size: Large')
   .usePagination()
@@ -675,7 +741,7 @@ const SNIPPET_CONDITIONAL_COLUMNS = `// Show or hide columns based on runtime co
 const showRating = true;
 const showDate = false;
 
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('conditional-columns')
   .setTitle('Conditional Columns')
   .usePagination()
@@ -694,7 +760,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_EMPTY_FEEDBACK = `// Custom message, extra info, and action button for empty state.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('empty-feedback')
   .setTitle('Empty State Feedback')
   .setEmptyFeedbackMessage('No products found')
@@ -710,7 +776,7 @@ new SmzTableBuilder()
   .build();`;
 
 const SNIPPET_ESTIMATED_WIDTH = `// Auto-estimate column widths with a max cap.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('estimated-width')
   .setTitle('Estimated Column Width')
   .enableGlobalFilter()
@@ -722,14 +788,14 @@ new SmzTableBuilder()
     .text('category', 'Category', 'auto')
       .setFilter(SmzFilterType.MULTI_SELECT_STRING).columns
     .dataTransform('price', 'Price Info',
-      (price: number) => \`R$ \${price.toFixed(2)} (\${price > 500 ? 'Premium' : 'Standard'})\`, 'auto')
+      (price) => \`R$ \${price.toFixed(2)} (\${price > 500 ? 'Premium' : 'Standard'})\`, 'auto')
       .columns
     .text('stock', 'Stock', '80px').columns
     .table
   .build();`;
 
 const SNIPPET_ROW_EXPANSION = `// Expand rows to show extra content via pTemplate="rowContent" on smz-ui-table.
-new SmzTableBuilder()
+new SmzTableBuilder<SampleProduct>()
   .withTableTestId('row-expansion')
   .setTitle('Row Expansion')
   .enableGlobalFilter()
@@ -779,6 +845,13 @@ export const TABLE_USE_CASES: TableUseCase[] = [
     getConfig: buildDataTransformTable,
     getData: () => SAMPLE_PRODUCTS,
     snippet: SNIPPET_DATA_TRANSFORM,
+  },
+  {
+    id: 'filterable-data',
+    title: 'Filterable data',
+    getConfig: buildFilterableDataTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_FILTERABLE_DATA,
   },
   {
     id: 'menu-actions',
