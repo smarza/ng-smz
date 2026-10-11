@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.7.2] - 2026-10-11
+
+### Corrigido
+
+- **`smz-ui-table` / filtro global**: colunas com `globalFilterField` dedicado (por exemplo `_filterable_number`, gravado por `setFilterableData`) passam esse caminho em `globalFilterFields`. O PrimeNG passa a ler o valor normalizado com `resolveFieldData`, então uma busca por `308124` encontra o dado filtrável de um número exibido como `308.124`.
+
 [21.7.1] - 2026-10-11
 
 ### Corrigido

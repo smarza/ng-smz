@@ -59,9 +59,17 @@ export class SmzTableContextPipe implements PipeTransform {
       }
 
       if (column.filter.isGlobalFilterable) {
-        globalFilter.push(column.field);
-        // TODO: Global filter customizado, não é compatível com o globalFilterFields do primeNG
-        // globalFilter.push(`${column.field}:${column.globalFilterField}`);
+        const globalFilterField = column.globalFilterField;
+        const hasDedicatedGlobalFilterField = globalFilterField != null
+          && globalFilterField !== ''
+          && globalFilterField !== column.field;
+
+        if (hasDedicatedGlobalFilterField) {
+          globalFilter.push(globalFilterField);
+        }
+        else {
+          globalFilter.push(column.field);
+        }
       }
 
       columns.push(contextColumn);
