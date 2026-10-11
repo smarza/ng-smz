@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.7.1] - 2026-10-11
+
+### Corrigido
+
+- **`smz-input-list-batch-crud` / NG0912**: o selector deixa de coincidir com `smz-input-list-dialog-crud`, evitando a colisão de component ID entre `InputListBatchCrudComponent` e `InputListDialogCrudComponent`.
+
 [21.7.0] - 2026-08-24
 
 ### Adicionado

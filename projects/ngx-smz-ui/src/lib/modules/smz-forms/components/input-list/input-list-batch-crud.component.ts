@@ -11,7 +11,7 @@ import { SmzForm } from '../../models/smz-forms';
 import { FormGroupComponent } from '../../features/form-group/form-group.component';
 
 @Component({
-  selector: 'smz-input-list-dialog-crud',
+  selector: 'smz-input-list-batch-crud',
   template: `
     @if (form != null) {
       <div class="grid grid-nogutter items-start justify-start">
