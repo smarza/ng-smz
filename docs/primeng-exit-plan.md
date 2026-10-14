@@ -1,0 +1,77 @@
+# Plano: remover a dependência do PrimeNG
+
+## Contexto
+
+- As próximas versões major do PrimeNG deixam de ser open source (PrimeUI, licença comercial). Releases já publicadas continuam MIT.
+- A lib está em `primeng ^21.0.0`. Não há urgência legal, mas há um prazo: sem atualizações depois da 21.x.
+- Escopo medido: ~260 arquivos em `ngx-smz-ui`, ~22 em `ngx-smz-ui-layout`, ~40 nos apps (`demos`, `overview`, `playground`, `athena`, `hephaestus`, ...), ~60 módulos `primeng/*`.
+
+## Branch
+
+Todo o plano é executado no branch `feat/primeng-exit`, criado a partir da `main`. Nenhuma fase é feita direto na `main`.
+
+## Decisões
+
+1. Sem bibliotecas externas de componentes. Permitido: Angular e `@angular/cdk`.
+2. Nova lib só de componentes (`@ngx-smz/ui-kit`, nome provisório). A `ngx-smz-ui` (core) passa a depender dela e os componentes antigos recebem `@deprecated` aos poucos.
+3. Os builders da core mantêm a API pública. Por dentro, passam a renderizar componentes do ui-kit.
+4. Estilo apenas com Tailwind (v3.4 hoje), sem CSS próprio nos componentes. Classes só com nomes semânticos (`bg-primary`, `rounded-control`, `h-control`), nunca cores cruas.
+5. Tema = um arquivo de variáveis CSS + um preset Tailwind que as mapeia. Um tema global por app (sem escopo por elemento). Plugar = importar o arquivo; desplugar = remover o import e cair nos valores padrão.
+
+## Status
+
+- **Fase 0: concluída.** `primeng 21.1.3`, `@primeuix/themes 2.0.3`, `primeicons 7.0.0`, `primeflex 4.0.0` e `tailwindcss-primeui 0.6.1` fixados sem `^` (`package.json`, `package-lock.json`, `pnpm-lock.yaml`).
+- **Fase 1: concluída.** Projeto `projects/ngx-smz-ui-kit` (`@ngx-smz/ui-kit`) com preset Tailwind, tema padrão (claro e escuro), `smzVariants`, `SmzTemplateDirective`, tipos próprios (`SmzMenuItem`, `SmzTreeNode`, `SmzFilterMetadata`/`SmzFilterMatchMode`) e `smzButton`. Página de prova de conceito em `demos` (`/ui-kit`). Catraca contra novos imports do Prime: `npm run check:primeng` (baseline em `scripts/primeng-baseline.json`).
+- Próximo: Fase 2 (componentes simples).
+
+### Aprendizados da Fase 1
+
+- **Cores levam o prefixo `ui-`** (`bg-ui-primary`, `text-ui-fg`, `border-ui-line`). `primary` sem prefixo colide com o `tailwindcss-primeui`, que ganha do preset do kit. As demais utilidades (`rounded-control`, `h-control`, `px-control-x`, `shadow-card`, `font-ui`, `text-ui-md`) não colidem.
+- **Bordas:** não combinar `border-transparent` e `border-ui-*` na mesma lista de classes, porque o Tailwind decide a ordem no CSS gerado. A cor da borda entra por variante (solid e text usam `border-transparent`; outlined usa `border-ui-<severity>`).
+- **App consumidor:** adicionar o preset do kit em `presets` e as classes do kit em `content` (o Tailwind v3 ignora `content` de presets). Em lib publicada, usar `...require('@ngx-smz/ui-kit/tailwind.content')`; no monorepo, o glob do código-fonte.
+- **Tema:** importar `themes/default.css` (ou um tema próprio com os mesmos `--smz-*`). Modo escuro via `data-smz-mode="dark"` na raiz.
+- **ESLint:** o prefixo de seletor de diretiva passou a aceitar `smz` além de `fury`.
+
+## Tokens do tema
+
+| Grupo | Exemplos |
+|---|---|
+| Cores semânticas | `primary`, `surface-0..3`, `text`, `text-muted`, `border`, `danger`, `success`, `warning`, `focus-ring` |
+| Tipografia | família, tamanhos, pesos, altura de linha |
+| Densidade | altura do controle (`sm/md/lg`), paddings, gaps, larguras de dialog e drawer |
+| Forma | raio (controle, card, overlay), espessura da borda |
+| Elevação | sombras de card, popover, dialog |
+| Movimento | durações e easing |
+
+Tokens por componente (`--smz-button-radius`) só quando necessário. Começar sem eles.
+
+## Riscos a validar cedo
+
+- **Tailwind em lib publicada:** o Tailwind v3 só gera classes que encontra no `content`. Entregar um preset do ui-kit que inclua seu próprio caminho e validar no app `demos` antes de migrar componentes.
+- **Variantes** (`severity`, `size`, `outlined`): padronizar uma função própria que combina classes por variante, antes do primeiro componente.
+- **Tema do layout:** `ngx-smz-ui-layout/.../app.configurator.ts` depende de `@primeuix/themes`; há muitas classes `--p-*`/`p-*` em templates. Criar o mapeamento de tokens antes da fase final.
+
+## Fases
+
+**Fase 0 — Estabilizar.** Fixar `primeng`, `@primeuix/themes` e `primeicons` em `21.x` sem `^`.
+
+**Fase 1 — Fundação.**
+- Criar o projeto `ngx-smz-ui-kit`, o preset Tailwind, o tema padrão e a função de variantes.
+- Criar tipos próprios (`SmzMenuItem`, `SmzTreeNode`, `SmzFilterMetadata`, ...) e parar de expor tipos do PrimeNG na API pública da core.
+- Substituir `PrimeTemplate`/`SharedModule` por diretivas próprias de template.
+- Lint proibindo novos `import ... from 'primeng/*'` fora de uma pasta de adaptadores.
+- Prova de conceito: um componente simples no `demos`, validando o fluxo de Tailwind + tema.
+
+**Fase 2 — Componentes simples.** `button`, `tooltip`, `ripple`, `inputtext`, `textarea`, `checkbox`, `radiobutton`, `toggleswitch`, `badge`, `tag`, `divider`, `skeleton`, `progressbar`, `message`. Trocar `primeicons` por fonte de ícones própria (46 ícones usados hoje).
+
+**Fase 3 — Overlays (CDK).** `dialog`, `dynamicdialog`, `confirmdialog`, `drawer`, `popover`, `menu`, `toast`.
+
+**Fase 4 — Formulários ricos.** `select`, `multiselect`, `listbox`, `selectbutton`, `inputnumber`, `datepicker`, `autocomplete`, `inputmask`, `fileupload`. O `datepicker` é o item mais custoso.
+
+**Fase 5 — Dados.** `smz-ui-table` primeiro (filtros, ordenação, paginação, seleção, estado), depois `tree`, `treetable`, `dataview`, `picklist`, `scroller`.
+
+**Fase 6 — Remoção.** Tirar `providePrimeNG`, `@primeuix/themes`, `primeflex`, `tailwindcss-primeui` e `primeng`. Migrar os apps de demo, atualizar `AGENTS.md` e o CHANGELOG. Remover os componentes `@deprecated` da core numa major futura.
+
+## Uso atual (referência)
+
+Imports por módulo, maiores: `api` 136, `button` 61, `utils` 25, `config` 17, `tooltip` 16, `inputtext` 15, `drawer` 14, `ripple` 13, `select` 11, `table` 9, `selectbutton` 9, `popover` 8. Em `primeng/api`: `MenuItem` 55, `SharedModule` 30, `PrimeTemplate` 30, `TreeNode` 28.

@@ -69,6 +69,29 @@
         }
       }
     },
+    "ngx-smz-ui-kit": {
+      "projectType": "library",
+      "root": "projects/ngx-smz-ui-kit",
+      "sourceRoot": "projects/ngx-smz-ui-kit/src",
+      "prefix": "smz",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/ngx-smz-ui-kit/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngx-smz-ui-kit/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngx-smz-ui-kit/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
     "ngx-smz-ui-spec-render": {
       "projectType": "library",
       "root": "projects/ngx-smz-ui-spec-render",

@@ -3,12 +3,14 @@ import PrimeUI from 'tailwindcss-primeui';
 
 export default {
   presets: [
-    require('../../dist/ngx-smz-ui/tailwind.preset.js')
+    require('../../dist/ngx-smz-ui/tailwind.preset.js'),
+    require('../ngx-smz-ui-kit/tailwind.preset.js'),
   ],
   content: [
     'projects/demos/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui-layout/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui/src/**/*.{html,ts,tsx,js,jsx,mjs}',
+    'projects/ngx-smz-ui-kit/src/**/*.{html,ts}',
   ],
   plugins: [PrimeUI],
   theme: {

@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/ngx-smz-ui-kit",
+  "assets": [
+    "./tailwind.preset.js",
+    "./tailwind.content.js",
+    "./themes/*.css"
+  ],
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  }
+}

@@ -1,0 +1,39 @@
+<h1 class="demos-page-title">UI Kit (novo)</h1>
+
+<p class="demos-page-lead">
+  Prova de conceito do <code>&#64;ngx-smz/ui-kit</code>: componentes sem PrimeNG, estilizados apenas com Tailwind
+  e tokens de tema (<code>--smz-*</code>).
+</p>
+
+<section class="demos-demo-section">
+  <h2 id="button">Button</h2>
+
+  <div class="mb-4">
+    <button smzButton severity="secondary" variant="outlined" size="sm" (click)="toggleDarkMode()">
+      {{ darkMode() ? 'Tema claro' : 'Tema escuro' }}
+    </button>
+  </div>
+
+  <div class="rounded-card border border-ui-line bg-ui-surface-1 p-4 shadow-card">
+    @for (variant of variants; track variant) {
+      <p class="mb-2 mt-4 font-ui text-ui-sm text-ui-fg-muted first:mt-0">{{ variant }}</p>
+      <div class="flex flex-wrap items-center gap-3">
+        @for (severity of severities; track severity) {
+          <button smzButton [severity]="severity" [variant]="variant">{{ severity }}</button>
+        }
+        <button smzButton [variant]="variant" disabled>disabled</button>
+      </div>
+    }
+
+    <p class="mb-2 mt-4 font-ui text-ui-sm text-ui-fg-muted">sizes</p>
+    <div class="flex flex-wrap items-center gap-3">
+      @for (size of sizes; track size) {
+        <button smzButton [size]="size">{{ size }}</button>
+      }
+    </div>
+  </div>
+
+  <h3>Código</h3>
+
+  <app-demo-code-block [code]="snippet" />
+</section>
