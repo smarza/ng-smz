@@ -30,7 +30,7 @@
     <div [ngClass]="col.content.styleClass">
       @if ((col.content.data['matches'] | contentIconMatches : (item | tableContent : col.field : col.content.type).result); as match) {
         @if (match != null) {
-          <i [ngClass]="match.icon + ' ' + match.class" [pTooltip]="match.tooltip"></i>
+          <i [ngClass]="match.icon + ' ' + match.class" [smzTooltip]="match.tooltip"></i>
         }
       }
     </div>

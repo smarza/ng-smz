@@ -9,7 +9,7 @@ import { MustBeUnique } from '../../../../../lib/common/utils/custom-validations
   template: `
     @if (form != null) {
       <smz-form-group #formComponent [config]="form" clickStopPropagation></smz-form-group>
-      <button pButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="pi pi-check" label="Confirmar" styleClass="mr-2"></button>
+      <button smzButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="pi pi-check" label="Confirmar" styleClass="mr-2"></button>
     }
     `,
   standalone: false

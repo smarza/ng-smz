@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
     standalone: true,
     selector: 'app-notifications-widget',
-    imports: [ButtonModule, MenuModule],
+    imports: [SmzButtonComponent, MenuModule],
     template: `<div class="card">
         <div class="flex items-center justify-between mb-6">
             <div class="font-semibold text-xl">Notifications</div>
             <div>
-                <button pButton type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text p-button-plain" (click)="menu.toggle($event)"></button>
+                <button smzButton type="button" icon="pi pi-ellipsis-v" (click)="menu.toggle($event)" [rounded]="true" variant="text" styleClass="p-button-plain"></button>
                 <p-menu #menu [popup]="true" [model]="items"></p-menu>
             </div>
         </div>

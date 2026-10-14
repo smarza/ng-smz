@@ -45,7 +45,7 @@
         <div class="grid grid-nogutter items-center justify-start gap-1">
           @for (button of buttons; track button; let i = $index) {
             @if (button.visible) {
-              <button pButton type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [pTooltip]="button.tooltip" class="p-button-outlined p-button-sm px-3 py-2" [ngClass]="button.styleClass"></button>
+              <button smzButton type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [smzTooltip]="button.tooltip" class="px-3 py-2" [styleClass]="button.styleClass" variant="outlined" size="sm"></button>
             }
           }
         </div>
@@ -97,7 +97,7 @@
         <div class="grid grid-nogutter items-center justify-start gap-1">
           @for (button of buttons; track button; let i = $index) {
             @if (button.visible) {
-              <button pButton type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [pTooltip]="button.tooltip" class="p-button-outlined p-button-sm px-3 py-2" [ngClass]="button.styleClass"></button>
+              <button smzButton type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [smzTooltip]="button.tooltip" class="px-3 py-2" [styleClass]="button.styleClass" variant="outlined" size="sm"></button>
             }
           }
         </div>

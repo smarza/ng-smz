@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/directive-selector -- legacy selector */
-import { Directive, HostBinding, OnInit, ViewChild } from '@angular/core';
-import { Tooltip } from 'primeng/tooltip';
+import { Directive, HostBinding, OnInit, inject } from '@angular/core';
+import { SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @Directive({
   selector: '[appTooltipTouchSupport]',
@@ -10,12 +10,9 @@ export class TooltipTouchSupportDirective implements OnInit {
   @HostBinding('tabindex') public tabindex = '0';
   @HostBinding('style.outline') public outline = '0';
   @HostBinding('style.cursor') public cursor = 'pointer';
-  @ViewChild(Tooltip) public pTooltip: Tooltip;
-  constructor(public tooltip: Tooltip) {
-  }
+  public readonly tooltip = inject(SmzTooltipDirective);
+
   public ngOnInit(): void {
-    this.tooltip.tooltipPosition = 'bottom';
-    this.tooltip.tooltipEvent = 'focus';
-    this.tooltip.escape = false;
+    this.tooltip.configure({ tooltipPosition: 'bottom', tooltipEvent: 'focus', escape: false });
   }
 }

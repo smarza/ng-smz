@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment -- EventEmitter from template */
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 
-import { ButtonModule } from 'primeng/button';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { FormsModule } from '@angular/forms';
 import { BehaviorSubject, debounceTime } from 'rxjs';
@@ -9,11 +8,12 @@ import { Store } from '@ngxs/store';
 import { isNullOrEmptyString } from '../../../../common/utils/utils';
 import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomplete-tag.directive';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-autocomplete-selector',
   imports: [
-    ButtonModule,
+    SmzButtonComponent,
     AutoCompleteModule,
     FormsModule
   ],

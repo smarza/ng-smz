@@ -1,4 +1,5 @@
-import { Directive, computed, input } from '@angular/core';
+import { Directive, booleanAttribute, computed, input } from '@angular/core';
+import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
 
 export type SmzInputSize = 'sm' | 'md' | 'lg';
@@ -35,10 +36,15 @@ const textareaClasses = smzVariants({
 })
 export class SmzInputTextDirective {
   public readonly size = input<SmzInputSize>('md');
-  public readonly invalid = input(false);
+  public readonly invalid = input(false, { transform: booleanAttribute });
+
+  private readonly staticClass = smzStaticHostClass();
 
   protected readonly classes = computed(() =>
-    inputClasses({ size: this.size(), invalid: String(this.invalid()) as 'true' | 'false' }),
+    smzMergeClasses(
+      inputClasses({ size: this.size(), invalid: String(this.invalid()) as 'true' | 'false' }),
+      this.staticClass,
+    ),
   );
 }
 
@@ -48,9 +54,11 @@ export class SmzInputTextDirective {
   host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null' },
 })
 export class SmzTextareaDirective {
-  public readonly invalid = input(false);
+  public readonly invalid = input(false, { transform: booleanAttribute });
+
+  private readonly staticClass = smzStaticHostClass();
 
   protected readonly classes = computed(() =>
-    textareaClasses({ invalid: String(this.invalid()) as 'true' | 'false' }),
+    smzMergeClasses(textareaClasses({ invalid: String(this.invalid()) as 'true' | 'false' }), this.staticClass),
   );
 }

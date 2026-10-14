@@ -1,14 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { RippleModule } from 'primeng/ripple';
 import { ErrorPagesConfigService } from './errors-pages-service';
 import { CommonModule } from '@angular/common';
+import { SmzButtonComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-access',
   standalone: true,
-  imports: [CommonModule, ButtonModule, RouterModule, RippleModule, ButtonModule],
+  imports: [CommonModule, SmzButtonComponent, RouterModule, SmzRippleDirective, SmzButtonComponent],
   template: `
   <div class="relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0">
 
@@ -19,7 +18,7 @@ import { CommonModule } from '@angular/common';
         <div class="col-12 mb-[2em] max-w-prose p-0 text-[1.4em] font-medium leading-relaxed text-text-color">{{ config.access.message }}</div>
         <div class="grid grid-nogutter items-center justify-start gap-2">
           @for (button of config.access.buttons; track button) {
-            <p-button [label]="button.label" [routerLink]="button.url" (onClick)="button.command()" class="mt-8" [severity]="button.severity" />
+            <button smzButton [label]="button.label" [routerLink]="button.url" (click)="button.command()" class="mt-8" [severity]="button.severity"></button>
           }
         </div>
       </div>

@@ -10,7 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   template: `
   <p-iconfield class="p-input-icon-left w-full p-input-icon-right">
     <p-inputicon styleClass="pi pi-search" />
-    <input class="w-full" type="text" pInputText [placeholder]="state.locale.globalSearch.placeholder" [(ngModel)]="value" (ngModelChange)="onSearchChange($event)"/>
+    <input class="w-full" type="text" smzInputText [placeholder]="state.locale.globalSearch.placeholder" [(ngModel)]="value" (ngModelChange)="onSearchChange($event)"/>
     @if (value != null && value !== '') {
       <i class="pi pi-times cursor-pointer" (click)="clear()"></i>
     }

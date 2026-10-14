@@ -1,6 +1,7 @@
 module.exports = {
   presets: [
-    require('../../dist/ngx-smz-ui/tailwind.preset.js')
+    require('../../dist/ngx-smz-ui/tailwind.preset.js'),
+    require('../ngx-smz-ui-kit/tailwind.preset.js'),
   ],
   prefix: '',
   important: true,
@@ -47,6 +48,7 @@ module.exports = {
   },
   content: [
     'projects/overview/src/**/*.{html,ts,tsx,js,jsx,mjs}',
+    'projects/ngx-smz-ui-kit/src/**/*.{html,ts}',
     // 'dist/ngx-smz-ui/**/*.{html,ts,tsx,js,jsx,mjs}'
   ],
 };

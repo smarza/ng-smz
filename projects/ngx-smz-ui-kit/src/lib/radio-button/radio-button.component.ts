@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, forwardRef, input, output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { SmzValueAccessor } from '../core/value-accessor';
 
@@ -6,10 +6,10 @@ import { SmzValueAccessor } from '../core/value-accessor';
  * Radio do ui-kit. Substitui o `p-radiobutton` do PrimeNG.
  * Cada radio do grupo usa o mesmo controle de formulario e o mesmo `name`.
  *
- * <smz-radio-button formControlName="tipo" name="tipo" value="a" label="A" />
+ * <ui-radio-button formControlName="tipo" name="tipo" value="a" label="A" />
  */
 @Component({
-  selector: 'smz-radio-button',
+  selector: 'ui-radio-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzRadioButtonComponent), multi: true }],
   host: { class: 'inline-flex' },
@@ -46,10 +46,12 @@ export class SmzRadioButtonComponent extends SmzValueAccessor<unknown> {
   public readonly value = input<unknown>(undefined);
   public readonly name = input<string>('');
   public readonly label = input<string | null | undefined>('');
+  public readonly clicked = output<{ value: unknown }>();
 
   protected readonly checked = computed(() => this.current() === this.value());
 
   protected select(): void {
     this.commit(this.value());
+    this.clicked.emit({ value: this.value() });
   }
 }

@@ -9,14 +9,8 @@
     [popover]="input.popover?.()">
     </smz-label>
     <div class="col-12 flex justify-start items-center gap-1 flex-gap-1">
-        <p-checkbox
-            class="smz__input_value"
-            [name]="input.propertyName"
-            [id]="input.propertyName"
-            [formControl]="control"
-            (onChange)="emitChange(input, formId, $event)"
-            [binary]="true">
-        </p-checkbox>
+        <ui-checkbox class="smz__input_value" [name]="input.propertyName" [id]="input.propertyName" [formControl]="control" (changed)="emitChange(input, formId, $event)" [binary]="true">
+        </ui-checkbox>
         <label [for]="input.propertyName" class="text-sm">{{input.name}}</label>
     </div>
     <smz-validation-messages [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>

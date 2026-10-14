@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 
-import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
     standalone: true,
     selector: 'app-best-selling-widget',
-    imports: [ButtonModule, MenuModule],
+    imports: [SmzButtonComponent, MenuModule],
     template: ` <div class="card">
         <div class="flex justify-between items-center mb-6">
             <div class="font-semibold text-xl">Best Selling Products</div>
             <div>
-                <button pButton type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text p-button-plain" (click)="menu.toggle($event)"></button>
+                <button smzButton type="button" icon="pi pi-ellipsis-v" (click)="menu.toggle($event)" [rounded]="true" variant="text" styleClass="p-button-plain"></button>
                 <p-menu #menu [popup]="true" [model]="items"></p-menu>
             </div>
         </div>

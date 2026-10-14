@@ -41,10 +41,10 @@ test.describe('SmzFormPopoverBuilder', () => {
     const triggerButton = root
       .locator('smz-label')
       .filter({ hasText: 'Popover default field' })
-      .locator('p-button button')
+      .locator('button[smzbutton]')
       .first();
     await expect(triggerButton).toBeVisible();
-    await expect(triggerButton).toHaveClass(/p-button-primary/u);
+    await expect(triggerButton).toHaveClass(/text-ui-primary/u);
   });
 
   test('withButtonIcon — icon class includes probe token', async ({ page }) => {
@@ -58,7 +58,7 @@ test.describe('SmzFormPopoverBuilder', () => {
     const root = page.getByTestId(getHarnessFormsTestId('smz-form-popover-builder-with-button-style-class'));
     const trigger = root.locator('.harness-probe-popover-builder-btn').first();
     await expect(trigger).toBeAttached();
-    await expect(trigger).toHaveClass(/p-button-secondary/u);
+    await expect(trigger).toHaveClass(/text-ui-fg/u);
   });
 
   test('input getter — second text after withPopover chain', async ({ page }) => {

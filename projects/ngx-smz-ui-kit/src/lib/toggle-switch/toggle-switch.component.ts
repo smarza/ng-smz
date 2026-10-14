@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, forwardRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, forwardRef, input, output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { SmzValueAccessor } from '../core/value-accessor';
 
 /**
  * Interruptor. Substitui o `p-toggleswitch` do PrimeNG.
  *
- * <smz-toggle-switch formControlName="ativo" />
+ * <ui-toggle-switch formControlName="ativo" />
  */
 @Component({
-  selector: 'smz-toggle-switch',
+  selector: 'ui-toggle-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzToggleSwitchComponent), multi: true }],
   host: { class: 'inline-flex' },
@@ -16,6 +16,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
     <button
       type="button"
       role="switch"
+      [attr.name]="name() || null"
       class="relative inline-flex h-6 w-11 items-center rounded-full border border-transparent transition-colors duration-ui
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
       [class]="current() ? 'bg-ui-primary' : 'bg-ui-line-strong'"
@@ -32,7 +33,11 @@ import { SmzValueAccessor } from '../core/value-accessor';
   `,
 })
 export class SmzToggleSwitchComponent extends SmzValueAccessor<boolean> {
+  public readonly name = input<string>('');
+  public readonly changed = output<{ checked: boolean }>();
+
   protected toggle(): void {
     this.commit(!this.current());
+    this.changed.emit({ checked: !!this.current() });
   }
 }

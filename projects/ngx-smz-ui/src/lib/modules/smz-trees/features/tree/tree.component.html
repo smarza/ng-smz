@@ -53,97 +53,37 @@
                 }
                 <div class="grid grid-nogutter justify-start items-center gap-2">
                   @for (button of state.header.toolbar.items; track button; let i = $index) {
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': button.color === 'secondary', 'p-button-success': button.color === 'success', 'p-button-info': button.color === 'info', 'p-button-warning': button.color === 'warning', 'p-button-help': button.color === 'help', 'p-button-danger': button.color === 'danger' }"
-                      [label]="button.label"
-                      [icon]="button.icon"
-                      (click)="onToolbarButtonClick($event, button, treeItems)"
-                      [pTooltip]="button.tooltip">
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': button.color === 'secondary', 'p-button-success': button.color === 'success', 'p-button-info': button.color === 'info', 'p-button-warning': button.color === 'warning', 'p-button-help': button.color === 'help', 'p-button-danger': button.color === 'danger' }" [label]="button.label" [icon]="button.icon" (click)="onToolbarButtonClick($event, button, treeItems)" [smzTooltip]="button.tooltip">
                     </button>
                   }
                   @if (toolbar.nodeExpandButtons.isVisible === true) {
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
-                      [label]="toolbar.nodeExpandButtons.expandLabel"
-                      icon="fa-solid fa-angle-down"
-                      (click)="expandNode()"
-                      [pTooltip]="selection != null ? toolbar.nodeExpandButtons.expandTooltip : toolbar.nodeExpandButtons.disabledTooltip"
-                      [disabled]="selection == null">
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }" [label]="toolbar.nodeExpandButtons.expandLabel" icon="fa-solid fa-angle-down" (click)="expandNode()" [smzTooltip]="selection != null ? toolbar.nodeExpandButtons.expandTooltip : toolbar.nodeExpandButtons.disabledTooltip" [disabled]="selection == null">
                     </button>
                   }
                   @if (toolbar.nodeExpandButtons.isVisible === true) {
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
-                      [label]="toolbar.nodeExpandButtons.collapseLabel"
-                      icon="fa-solid fa-angle-up"
-                      (click)="collapseNode()"
-                      [pTooltip]="selection != null ? toolbar.nodeExpandButtons.collapseTooltip : toolbar.nodeExpandButtons.disabledTooltip"
-                      [disabled]="selection == null">
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }" [label]="toolbar.nodeExpandButtons.collapseLabel" icon="fa-solid fa-angle-up" (click)="collapseNode()" [smzTooltip]="selection != null ? toolbar.nodeExpandButtons.collapseTooltip : toolbar.nodeExpandButtons.disabledTooltip" [disabled]="selection == null">
                     </button>
                   }
                   @if (toolbar.treeExpandButtons.isVisible === true) {
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
-                      [label]="toolbar.treeExpandButtons.expandLabel"
-                      icon="fa-solid fa-angles-down"
-                      (click)="expandAll()"
-                      [pTooltip]="toolbar.treeExpandButtons.expandLabel != null && toolbar.treeExpandButtons.expandLabel !== '' 
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }" [label]="toolbar.treeExpandButtons.expandLabel" icon="fa-solid fa-angles-down" (click)="expandAll()" [smzTooltip]="toolbar.treeExpandButtons.expandLabel != null && toolbar.treeExpandButtons.expandLabel !== '' 
                         ? toolbar.treeExpandButtons.expandLabel 
                         : 'Expandir árvore'">
                     </button>
                   }
                   @if (toolbar.treeExpandButtons.isVisible === true) {
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
-                      [label]="toolbar.treeExpandButtons.collapseLabel"
-                      icon="fa-solid fa-angles-up"
-                      (click)="collapseAll()"
-                      [pTooltip]="toolbar.treeExpandButtons.collapseLabel != null && toolbar.treeExpandButtons.collapseLabel !== '' 
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }" [label]="toolbar.treeExpandButtons.collapseLabel" icon="fa-solid fa-angles-up" (click)="collapseAll()" [smzTooltip]="toolbar.treeExpandButtons.collapseLabel != null && toolbar.treeExpandButtons.collapseLabel !== '' 
                         ? toolbar.treeExpandButtons.collapseLabel 
                         : 'Colapsar árvore'">
                     </button>
                   }
                   @if (toolbar.treeSelectionButtons?.isVisible === true) {
 
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
-                      [label]="toolbar.treeSelectionButtons.selectAllLabel"
-                      icon="fa-solid fa-check-double"
-                      (click)="selectAll()"
-                      [disabled]="state.selection?.mode === 'single'"
-                      [pTooltip]="state.selection?.mode === 'single' 
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }" [label]="toolbar.treeSelectionButtons.selectAllLabel" icon="fa-solid fa-check-double" (click)="selectAll()" [disabled]="state.selection?.mode === 'single'" [smzTooltip]="state.selection?.mode === 'single' 
                         ? 'Disponível apenas em seleção múltipla' 
                         : (toolbar.treeSelectionButtons.selectAllLabel != null && toolbar.treeSelectionButtons.selectAllLabel !== '' ? toolbar.treeSelectionButtons.selectAllLabel : 'Selecionar tudo')">
                     </button>
 
-                    <button
-                      pButton
-                      pRipple
-                      type="button"
-                      [ngClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }"
-                      [label]="toolbar.treeSelectionButtons.clearSelectionLabel"
-                      icon="fa-solid fa-eraser"
-                      (click)="clearSelection()"
-                      [disabled]="!hasSelection"
-                      [pTooltip]="toolbar.treeSelectionButtons.clearSelectionLabel != null && toolbar.treeSelectionButtons.clearSelectionLabel !== '' 
+                    <button smzButton smzRipple type="button" [styleClass]="{ 'p-button-text': toolbar.buttonType.endsWith('borderless'), 'p-button-outlined': toolbar.buttonType.endsWith('outlined'), 'p-button-rounded': toolbar.buttonType.startsWith('rounded'), 'p-button-secondary': true }" [label]="toolbar.treeSelectionButtons.clearSelectionLabel" icon="fa-solid fa-eraser" (click)="clearSelection()" [disabled]="!hasSelection" [smzTooltip]="toolbar.treeSelectionButtons.clearSelectionLabel != null && toolbar.treeSelectionButtons.clearSelectionLabel !== '' 
                         ? toolbar.treeSelectionButtons.clearSelectionLabel 
                         : 'Limpar seleção'">
                     </button>
@@ -158,7 +98,7 @@
                 @if (state.filter.show) {
                   <p-iconfield class="col-12" [ngClass]="state.filter.styleClass">
                     <p-inputicon styleClass="pi pi-search" />
-                    <input #inputGlobal pInputText type="text" (input)="dt._filter(inputGlobal.value)" [placeholder]="state.filter.textPlaceholder" />
+                    <input #inputGlobal smzInputText type="text" (input)="dt._filter(inputGlobal.value)" [placeholder]="state.filter.textPlaceholder" />
                   </p-iconfield>
                 }
               </div>
@@ -187,7 +127,7 @@
                 <div>{{ node.label }}</div>
               }
               @if (state.menu.behavior === 'row-menu') {
-                <p-button clickStopPropagation (onClick)="onRowMenuOpen(node, rowMenu, $event)" [icon]="state.menu.rowMenuIcon" [rounded]="true" [text]="true" [severity]="state.menu.rowMenuIconSeverity"/>
+                <button smzButton clickStopPropagation (click)="onRowMenuOpen(node, rowMenu, $event)" [icon]="state.menu.rowMenuIcon" [rounded]="true" [text]="true" [severity]="state.menu.rowMenuIconSeverity"></button>
               }
             </div>
           </ng-template>
@@ -196,7 +136,7 @@
           <div class="grid grid-nogutter items-center justify-start gap-2">
             <div>{{ node.label }}</div>
             @if (state.menu.behavior === 'row-menu') {
-              <p-button clickStopPropagation (onClick)="onRowMenuOpen(node, rowMenu, $event)" [icon]="state.menu.rowMenuIcon" [rounded]="true" [text]="true" [severity]="state.menu.rowMenuIconSeverity"/>
+              <button smzButton clickStopPropagation (click)="onRowMenuOpen(node, rowMenu, $event)" [icon]="state.menu.rowMenuIcon" [rounded]="true" [text]="true" [severity]="state.menu.rowMenuIconSeverity"></button>
             }
           </div>
         </ng-template>

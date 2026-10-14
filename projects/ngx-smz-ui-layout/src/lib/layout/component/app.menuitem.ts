@@ -4,21 +4,21 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
-import { RippleModule } from 'primeng/ripple';
 import { MenuItem } from 'primeng/api';
 import { LayoutService } from '../service/layout.service';
+import { SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 @Component({
     // eslint-disable-next-line @angular-eslint/component-selector
     selector: '[app-menuitem]',
-    imports: [CommonModule, RouterModule, RippleModule],
+    imports: [CommonModule, RouterModule, SmzRippleDirective],
     template: `
         <ng-container>
           @if (root && item.visible !== false) {
             <div class="layout-menuitem-root-text">{{ item.label }}</div>
           }
           @if ((!item.routerLink || item.items) && item.visible !== false) {
-            <a [attr.href]="item.url" (click)="itemClick($event)" [ngClass]="item.styleClass" [attr.target]="item.target" tabindex="0" pRipple>
+            <a [attr.href]="item.url" (click)="itemClick($event)" [ngClass]="item.styleClass" [attr.target]="item.target" tabindex="0" smzRipple>
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>
               @if (item.items) {
@@ -42,7 +42,7 @@ import { LayoutService } from '../service/layout.service';
               [queryParams]="item.queryParams"
               [attr.target]="item.target"
               tabindex="0"
-              pRipple
+              smzRipple
               >
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>

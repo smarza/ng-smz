@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SmzInfoDateComponent } from './smz-info-date.component';
 import { SmzInfoDatePipe } from './smz-info-date.pipe';
-import { TooltipModule } from 'primeng/tooltip';
+import { SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -11,7 +11,7 @@ import { TooltipModule } from 'primeng/tooltip';
   ],
   imports: [
     CommonModule,
-    TooltipModule
+    SmzTooltipDirective
   ],
   exports: [SmzInfoDateComponent]
 })

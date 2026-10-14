@@ -4,7 +4,7 @@ export type SmzDividerLayout = 'horizontal' | 'vertical';
 
 /** Linha separadora. Substitui o `p-divider` do PrimeNG (sem conteudo central). */
 @Component({
-  selector: 'smz-divider',
+  selector: 'ui-divider',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'separator',

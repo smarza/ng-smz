@@ -25,7 +25,7 @@
               class="p-submenu-header"
               [attr.data-automationid]="submenu.automationId"
               [ngClass]="{'hidden': submenu.visible === false}"
-              pTooltip
+              smzTooltip
               [tooltipOptions]="submenu.tooltipOptions"
               role="none"
               >
@@ -54,7 +54,7 @@
                     [ngClass]="{'hidden': (item.visible === false || submenu.visible === false)}"
                     [ngStyle]="item.style"
                     [class]="item.styleClass"
-                    pTooltip
+                    smzTooltip
                     [tooltipOptions]="item.tooltipOptions"
                     role="none"
                   ></li>
@@ -78,7 +78,7 @@
                   [ngClass]="{'hidden': item.visible === false}"
                   [ngStyle]="item.style"
                   [class]="item.styleClass"
-                  pTooltip
+                  smzTooltip
                   [tooltipOptions]="item.tooltipOptions"
                   role="none"
                 ></li>

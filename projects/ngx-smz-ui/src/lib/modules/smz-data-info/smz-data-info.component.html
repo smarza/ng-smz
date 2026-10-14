@@ -12,11 +12,11 @@
     <div class="grid grid-nogutter items-center justify-center mt-2 gap-2">
       <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: { } }"></ng-container>
       @if (callbackLabel != null) {
-        <button pButton type="button" class="p-button" [label]="callbackLabel" (click)="clicked.emit($event)"></button>
+        <button smzButton type="button" [label]="callbackLabel" (click)="clicked.emit($event)"></button>
       }
       @if (actions) {
         @for (action of actions; track action) {
-          <button pButton type="button" class="p-button" [label]="action.label" [icon]="action.icon" (click)="action.callback($event)"></button>
+          <button smzButton type="button" [label]="action.label" [icon]="action.icon" (click)="action.callback($event)"></button>
         }
       }
     </div>

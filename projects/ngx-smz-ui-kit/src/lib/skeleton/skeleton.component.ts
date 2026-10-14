@@ -4,7 +4,7 @@ export type SmzSkeletonShape = 'rectangle' | 'circle';
 
 /** Placeholder de carregamento. Substitui o `p-skeleton` do PrimeNG. */
 @Component({
-  selector: 'smz-skeleton',
+  selector: 'ui-skeleton',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'aria-hidden': 'true',

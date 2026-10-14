@@ -113,14 +113,14 @@ test.describe('SmzFormInputBuilder', () => {
   test('setVisibilityCondition — dependent text appears when toggle matches', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-visibility-condition');
     await expect(page.getByText('Appears when toggle is on', { exact: true })).toHaveCount(0);
-    await page.locator('p-checkbox#visCondToggle').click();
+    await page.locator('ui-checkbox#visCondToggle').click();
     await expect(page.getByText('Appears when toggle is on', { exact: true })).toBeVisible();
   });
 
   test('setVisibilityFunction — text tracks checkbox state', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-visibility-function');
     await expect(page.getByText('Visible when driver is checked', { exact: true })).toHaveCount(0);
-    await page.locator('p-checkbox#visFnDriver').click();
+    await page.locator('ui-checkbox#visFnDriver').click();
     await expect(page.getByText('Visible when driver is checked', { exact: true })).toBeVisible();
   });
 
@@ -129,7 +129,7 @@ test.describe('SmzFormInputBuilder', () => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-visibility-function-dropdown');
     await expect(page.getByText('Visible dropdown when driver is checked', { exact: true })).toHaveCount(0);
     await expect(page.locator('p-select#visFnRegion')).toHaveCount(0);
-    await page.locator('p-checkbox#visFnDropdownDriver').click();
+    await page.locator('ui-checkbox#visFnDropdownDriver').click();
     await expect(page.getByText('Visible dropdown when driver is checked', { exact: true })).toBeVisible();
     await expect(page.locator('p-select#visFnRegion')).toBeVisible();
   });
@@ -138,7 +138,7 @@ test.describe('SmzFormInputBuilder', () => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-data-dependency-some');
     const target = page.locator('#depTargetSome');
     await expect(target).toBeEnabled();
-    await page.locator('p-checkbox#depDriverSomeCb').click();
+    await page.locator('ui-checkbox#depDriverSomeCb').click();
     await expect.poll(async () => target.isDisabled(), { timeout: 8000 }).toBe(true);
   });
 

@@ -9,17 +9,16 @@
 import { NgModule, Input, OnDestroy, ChangeDetectorRef, Component, ChangeDetectionStrategy, ViewChild, ElementRef, ViewEncapsulation, Optional, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SmzSmartTagConfig, SmzSmartTagData, SmzSmartTagModule, SmzSmartTagOptions } from '../../directives/smart-tag.directive';
-import { TextareaModule } from 'primeng/textarea';
 import { SelectModule } from 'primeng/select';
-import { ButtonModule } from 'primeng/button';
 import { UntypedFormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { Listbox, ListboxModule } from 'primeng/listbox';
 import { Popover, PopoverModule } from 'primeng/popover';
+import { SmzButtonComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-tag-area',
   template: `
-<textarea #inputArea id="inputArea" pInputTextarea smzSmartTag [(ngModel)]="ngModel" [formControl]="control" [options]="config?.options" [rows]="rows" (tagTyped)="onTag($event)" class="col-12"></textarea>
+<textarea #inputArea id="inputArea" smzTextarea smzSmartTag [(ngModel)]="ngModel" [formControl]="control" [options]="config?.options" [rows]="rows" (tagTyped)="onTag($event)" class="col-12"></textarea>
 <p-popover #overlay appendTo="body" [style]="{width: '450px'}" (onHide)="onHideOverlay()" styleClass="tag-overlay">
   @if (currentTag) {
     <p-listbox #listbox (onClick)="hide($event)" (keyup.enter)="hide($event)" styleClass="tag-dropdown" [options]="currentTag.data" [(ngModel)]="currentTagSelection" optionLabel="key"></p-listbox>
@@ -252,10 +251,10 @@ export class SmzInputTagArea implements AfterViewInit, OnDestroy {
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    TextareaModule,
+    SmzTextareaDirective,
     SmzSmartTagModule,
     SelectModule,
-    ButtonModule,
+    SmzButtonComponent,
     ListboxModule,
     PopoverModule
   ],

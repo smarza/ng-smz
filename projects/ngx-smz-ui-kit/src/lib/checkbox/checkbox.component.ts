@@ -1,15 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { SmzValueAccessor } from '../core/value-accessor';
 
 /**
  * Checkbox do ui-kit. Substitui o `p-checkbox` do PrimeNG.
  *
- * - Booleano: `<smz-checkbox formControlName="ativo" label="Ativo" />`
- * - Grupo (modelo e um array): `<smz-checkbox formControlName="itens" value="a" label="A" />`
+ * - Booleano: `<ui-checkbox formControlName="ativo" label="Ativo" />`
+ * - Grupo (modelo e um array): `<ui-checkbox formControlName="itens" value="a" label="A" />`
  */
 @Component({
-  selector: 'smz-checkbox',
+  selector: 'ui-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzCheckboxComponent), multi: true }],
   host: { class: 'inline-flex' },
@@ -21,6 +21,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
       <input
         type="checkbox"
         class="peer sr-only"
+        [name]="name()"
         [checked]="checked()"
         [disabled]="disabled()"
         (change)="toggle()"
@@ -48,7 +49,9 @@ export class SmzCheckboxComponent extends SmzValueAccessor<unknown> {
   /** Valor deste item quando o modelo e um array (modo grupo). */
   public readonly value = input<unknown>(undefined);
   /** Forca o modo booleano mesmo com `value` informado. Mantido por compatibilidade com o Prime. */
-  public readonly binary = input(false);
+  public readonly binary = input(false, { transform: booleanAttribute });
+  public readonly name = input<string>('');
+  public readonly changed = output<{ checked: boolean; value: unknown }>();
 
   private readonly groupMode = computed(() => this.value() !== undefined && !this.binary());
 
@@ -66,11 +69,13 @@ export class SmzCheckboxComponent extends SmzValueAccessor<unknown> {
   protected toggle(): void {
     if (!this.groupMode()) {
       this.commit(!this.checked());
+      this.changed.emit({ checked: !!this.current(), value: this.current() });
       return;
     }
 
     const model = Array.isArray(this.current()) ? (this.current() as unknown[]) : [];
     const item = this.value();
     this.commit(model.includes(item) ? model.filter((entry) => entry !== item) : [...model, item]);
+    this.changed.emit({ checked: this.checked(), value: this.current() });
   }
 }

@@ -10,13 +10,8 @@
   </smz-label>
   <div class="col-12 flex justify-start items-center gap-1 flex-gap-1">
     @for (option of input.options; track option) {
-      <p-checkbox
-        class="smz__input_value"
-        [name]="input.propertyName"
-        [id]="input.propertyName"
-        [value]="option.id"
-        [formControl]="control">
-      </p-checkbox>
+      <ui-checkbox class="smz__input_value" [name]="input.propertyName" [id]="input.propertyName" [value]="option.id" [formControl]="control">
+      </ui-checkbox>
       <label [for]="input.propertyName" class="text-sm">{{option.name}}</label>
     }
   </div>

@@ -1,10 +1,76 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
+import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
 
 export type SmzButtonSeverity = 'primary' | 'secondary' | 'danger' | 'success' | 'warning';
 export type SmzButtonVariant = 'solid' | 'outlined' | 'text';
 export type SmzButtonSize = 'sm' | 'md' | 'lg';
 export type SmzButtonIconPosition = 'left' | 'right';
+
+/** Severidades aceitas por compatibilidade com o vocabulario antigo (PrimeNG). */
+export type SmzButtonLegacySeverity = 'info' | 'warn' | 'help' | 'error' | 'contrast' | 'plain' | 'ghost';
+
+const LEGACY_SEVERITY: Record<SmzButtonLegacySeverity, { severity: SmzButtonSeverity; variant?: SmzButtonVariant }> = {
+  info: { severity: 'primary' },
+  warn: { severity: 'warning' },
+  help: { severity: 'secondary' },
+  error: { severity: 'danger' },
+  contrast: { severity: 'secondary' },
+  plain: { severity: 'secondary', variant: 'text' },
+  ghost: { severity: 'secondary', variant: 'text' },
+};
+
+const SEVERITIES: SmzButtonSeverity[] = ['primary', 'secondary', 'danger', 'success', 'warning'];
+
+interface ParsedStyleClass {
+  severity?: SmzButtonSeverity;
+  variant?: SmzButtonVariant;
+  size?: SmzButtonSize;
+  rounded?: boolean;
+  extra: string;
+}
+
+/**
+ * Interpreta strings de classe no vocabulario antigo (`p-button-outlined p-button-sm px-3`).
+ * Tokens `p-button-*` viram props; os demais seguem como classes extras.
+ */
+export type SmzStyleClass = string | SmzStyleClass[] | Record<string, unknown> | null | undefined;
+
+export function smzNormalizeStyleClass(value: SmzStyleClass): string {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map((entry) => smzNormalizeStyleClass(entry)).filter(Boolean).join(' ');
+  return Object.entries(value).filter(([, enabled]) => !!enabled).map(([name]) => name).join(' ');
+}
+
+export function smzParseButtonStyleClass(styleClass: SmzStyleClass): ParsedStyleClass {
+  const parsed: ParsedStyleClass = { extra: '' };
+  const extra: string[] = [];
+
+  for (const token of smzNormalizeStyleClass(styleClass).split(/\s+/).filter(Boolean)) {
+    if (token === 'p-button' || token === 'p-button-icon-only' || token === 'p-button-raised') continue;
+    if (!token.startsWith('p-button-')) {
+      extra.push(token);
+      continue;
+    }
+
+    const name = token.slice('p-button-'.length);
+    if (name === 'text' || name === 'link') parsed.variant = 'text';
+    else if (name === 'outlined') parsed.variant = 'outlined';
+    else if (name === 'rounded') parsed.rounded = true;
+    else if (name === 'sm' || name === 'small') parsed.size = 'sm';
+    else if (name === 'lg' || name === 'large') parsed.size = 'lg';
+    else if (SEVERITIES.includes(name as SmzButtonSeverity)) parsed.severity = name as SmzButtonSeverity;
+    else if (name in LEGACY_SEVERITY) {
+      const legacy = LEGACY_SEVERITY[name as SmzButtonLegacySeverity];
+      parsed.severity = legacy.severity;
+      if (legacy.variant) parsed.variant = parsed.variant ?? legacy.variant;
+    }
+  }
+
+  parsed.extra = extra.join(' ');
+  return parsed;
+}
 
 const buttonClasses = smzVariants({
   base:
@@ -22,8 +88,9 @@ const buttonClasses = smzVariants({
     severity: { primary: '', secondary: '', danger: '', success: '', warning: '' },
     rounded: { true: 'rounded-full', false: 'rounded-control' },
     loading: { true: 'pointer-events-none opacity-75', false: '' },
+    iconOnly: { true: 'aspect-square !px-0', false: '' },
   },
-  defaults: { size: 'md', variant: 'solid', severity: 'primary', rounded: 'false', loading: 'false' },
+  defaults: { size: 'md', variant: 'solid', severity: 'primary', rounded: 'false', loading: 'false', iconOnly: 'false' },
   compound: [
     { when: { variant: 'solid', severity: 'primary' }, class: 'bg-ui-primary text-ui-on-primary hover:bg-ui-primary-hover active:bg-ui-primary-active' },
     { when: { variant: 'solid', severity: 'secondary' }, class: 'bg-ui-surface-3 text-ui-fg hover:bg-ui-line active:bg-ui-line-strong' },
@@ -49,6 +116,8 @@ const buttonClasses = smzVariants({
  * Botao do ui-kit. Substitui o `pButton` / `p-button` do PrimeNG.
  *
  * <button smzButton label="Excluir" icon="pi pi-trash" severity="danger" variant="outlined"></button>
+ *
+ * `styleClass` aceita o vocabulario antigo (`p-button-outlined p-button-sm`) alem de classes livres.
  */
 @Component({
   selector: 'button[smzButton], a[smzButton]',
@@ -80,19 +149,41 @@ export class SmzButtonComponent {
   public readonly label = input<string | null | undefined>('');
   public readonly icon = input<string | null | undefined>('');
   public readonly iconPosition = input<SmzButtonIconPosition>('left');
-  public readonly severity = input<SmzButtonSeverity>('primary');
-  public readonly variant = input<SmzButtonVariant>('solid');
-  public readonly size = input<SmzButtonSize>('md');
-  public readonly rounded = input(false);
-  public readonly loading = input(false);
+  public readonly severity = input<SmzButtonSeverity | SmzButtonLegacySeverity | null | undefined>(undefined);
+  public readonly variant = input<SmzButtonVariant | null | undefined>(undefined);
+  public readonly size = input<SmzButtonSize | null | undefined>(undefined);
+  /** Atalhos do vocabulario antigo: equivalem a `variant="text"` e `variant="outlined"`. */
+  public readonly text = input(false, { transform: booleanAttribute });
+  public readonly outlined = input(false, { transform: booleanAttribute });
+  public readonly rounded = input(false, { transform: booleanAttribute });
+  public readonly loading = input(false, { transform: booleanAttribute });
+  public readonly styleClass = input<SmzStyleClass>('');
 
-  protected readonly classes = computed(() =>
-    buttonClasses({
-      severity: this.severity(),
-      variant: this.variant(),
-      size: this.size(),
-      rounded: String(this.rounded()) as 'true' | 'false',
+  private readonly staticClass = smzStaticHostClass();
+
+  protected readonly classes = computed(() => {
+    const parsed = smzParseButtonStyleClass(this.styleClass());
+
+    const legacy = this.severity() && this.severity() in LEGACY_SEVERITY
+      ? LEGACY_SEVERITY[this.severity() as SmzButtonLegacySeverity]
+      : undefined;
+    const severity = (legacy?.severity ?? (this.severity() as SmzButtonSeverity | undefined)) ?? parsed.severity ?? 'primary';
+    const variant =
+      this.variant() ??
+      (this.text() ? 'text' : this.outlined() ? 'outlined' : undefined) ??
+      parsed.variant ??
+      legacy?.variant ??
+      'solid';
+
+    const base = buttonClasses({
+      severity,
+      variant,
+      size: this.size() ?? parsed.size ?? 'md',
+      rounded: String(this.rounded() || !!parsed.rounded) as 'true' | 'false',
       loading: String(this.loading()) as 'true' | 'false',
-    }),
-  );
+      iconOnly: String(!this.label() && !!this.icon()) as 'true' | 'false',
+    });
+
+    return smzMergeClasses(base, `${parsed.extra} ${this.staticClass}`);
+  });
 }

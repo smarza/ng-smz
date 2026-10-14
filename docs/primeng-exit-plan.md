@@ -22,11 +22,20 @@ Todo o plano é executado no branch `feat/primeng-exit`, criado a partir da `mai
 
 - **Fase 0: concluída.** `primeng 21.1.3`, `@primeuix/themes 2.0.3`, `primeicons 7.0.0`, `primeflex 4.0.0` e `tailwindcss-primeui 0.6.1` fixados sem `^` (`package.json`, `package-lock.json`, `pnpm-lock.yaml`).
 - **Fase 1: concluída.** Projeto `projects/ngx-smz-ui-kit` (`@ngx-smz/ui-kit`) com preset Tailwind, tema padrão (claro e escuro), `smzVariants`, `SmzTemplateDirective`, tipos próprios (`SmzMenuItem`, `SmzTreeNode`, `SmzFilterMetadata`/`SmzFilterMatchMode`) e `smzButton`. Página de prova de conceito em `demos` (`/ui-kit`). Catraca contra novos imports do Prime: `npm run check:primeng` (baseline em `scripts/primeng-baseline.json`).
-- **Fase 2: componentes criados, uso na core ainda não migrado.** No kit: `smzButton` (agora componente com `label`, `icon`, `iconPosition`, `rounded`, `loading`), `smzTooltip`, `smzRipple`, `smzInputText`, `smzTextarea`, `smz-checkbox` (booleano e grupo), `smz-radio-button`, `smz-toggle-switch`, `smz-badge`, `smz-tag`, `smz-divider`, `smz-skeleton`, `smz-progress-bar`, `smz-message`, `smz-icon`. Demonstrados em `/ui-kit` no `demos`.
+- **Fase 2: concluída** (componentes criados e usos migrados na core, no layout e nos apps; build de kit/core/layout e e2e de demos e harness verdes, 165 testes). O texto abaixo descreve o que foi entregue; o item "Falta" já foi resolvido, exceto a decisão da fonte de ícones.
+- **Fase 2 (detalhe):** No kit: `smzButton` (agora componente com `label`, `icon`, `iconPosition`, `rounded`, `loading`), `smzTooltip`, `smzRipple`, `smzInputText`, `smzTextarea`, `smz-checkbox` (booleano e grupo), `smz-radio-button`, `smz-toggle-switch`, `smz-badge`, `smz-tag`, `smz-divider`, `smz-skeleton`, `smz-progress-bar`, `smz-message`, `smz-icon`. Demonstrados em `/ui-kit` no `demos`.
 - **Falta na Fase 2:** trocar os usos na core, no layout e nos apps (`pButton` 47 arquivos, `pTooltip` 27, `pInputText` 20, `pRipple` 15, ...) e decidir a fonte de ícones (hoje `smz-icon` e `icon=""` aceitam qualquer classe, como `pi pi-*`; a core já traz o Font Awesome Free).
 - Próximo: migrar os usos da Fase 2 e depois a Fase 3 (overlays).
 
 ### Notas da Fase 2
+
+- **Ordem de build:** `ngx-smz-ui-kit` → `ngx-smz-ui` → `ngx-smz-ui-layout`. A core e o layout resolvem o kit (e o layout resolve a core) pelo `dist/` (`paths` em `tsconfig.lib.json`).
+- **Seletores de elemento do kit usam o prefixo `ui-`** (`ui-checkbox`, `ui-tag`, ...) porque a core já tem `smz-checkbox` e `smz-radio-button`.
+- **Vocabulário antigo continua aceito** no botão e nos componentes de exibição: `styleClass="p-button-outlined p-button-sm"` (também array ou objeto), `severity` `info/warn/help/error`, `text`/`outlined` booleanos. Consumidores e builders que passam `p-button-*` seguem funcionando.
+- **Conflito de classes:** `smzMergeClasses` resolve padding, altura, arredondamento e gap entre as classes do componente e as passadas pelo consumidor (inclusive a `class` estática, lida com `smzStaticHostClass`).
+- **Apps:** cada app precisa do preset e do `content` do kit no `tailwind.config.js`, e do tema e de `@angular/cdk/overlay-prebuilt.css` nos estilos. Já feito em demos, overview, playground, athena, hephaestus e e2e-builder-harness (este ganhou um `tailwind.config.js`).
+- **Pré-existente:** `athena` e `hephaestus` não compilam (TS2345 em `SmzTableBuilder<UserDetails>`), com ou sem estas mudanças.
+- **Testes e2e:** seletores dos testes passaram de `p-checkbox` para `ui-checkbox`, e as asserções de classe de `p-button-*` para as classes do kit.
 
 - O tooltip usa o CDK Overlay: o app precisa incluir `@angular/cdk/overlay-prebuilt.css` nos estilos (no `demos`, em `styles.scss`).
 - Controles de formulário usam `SmzValueAccessor` (base de `ControlValueAccessor`) e funcionam com `formControlName`, `formControl` e `ngModel`.

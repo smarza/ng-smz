@@ -291,6 +291,8 @@
               }
             ],
             "styles": [
+              "projects/ngx-smz-ui-kit/themes/default.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/playground/src/styles.scss"
             ],
             "scripts": []
@@ -419,6 +421,8 @@
               }
             ],
             "styles": [
+              "projects/ngx-smz-ui-kit/themes/default.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/overview/src/styles.scss"
             ],
             "scripts": [
@@ -548,6 +552,8 @@
               }
             ],
             "styles": [
+              "projects/ngx-smz-ui-kit/themes/default.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/athena/src/styles.scss"
             ],
             "scripts": [
@@ -677,6 +683,8 @@
               }
             ],
             "styles": [
+              "projects/ngx-smz-ui-kit/themes/default.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/hephaestus/src/styles.scss"
             ],
             "scripts": [
@@ -1110,6 +1118,8 @@
               }
             ],
             "styles": [
+              "projects/ngx-smz-ui-kit/themes/default.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/e2e-builder-harness/src/styles.scss"
             ]
           },

@@ -9,26 +9,26 @@ import { FileUploadEvent, FileUploadHandlerEvent } from 'primeng/fileupload';
   template: `
   @if (formComponent) {
     <div class="grid grid-nogutter items-center justify-start gap-2">
-      <button pButton pRipple type="button" label="Ver Resposta" (click)="log()"></button>
+      <button smzButton smzRipple type="button" label="Ver Resposta" (click)="log()"></button>
       @if (form != null) {
-        <button pButton pRipple type="button" label="Anular Config" class="p-button-danger" (click)="clear()"></button>
+        <button smzButton smzRipple type="button" label="Anular Config" (click)="clear()" severity="danger"></button>
       }
       @if (form == null && node != null) {
-        <button pButton pRipple type="button" label="Recriar Config" class="p-button-success" (click)="build()"></button>
+        <button smzButton smzRipple type="button" label="Recriar Config" (click)="build()" severity="success"></button>
       }
       @if (form != null) {
-        <button pButton pRipple type="button" label="Logar Form" class="p-button-success" (click)="logForm()"></button>
+        <button smzButton smzRipple type="button" label="Logar Form" (click)="logForm()" severity="success"></button>
       }
       @if (!formComponent.viewdata?.form?.touched) {
-        <i class="fa-solid fa-face-meh text-2xl" pTooltip="Ainda não foi tocado"></i>
+        <i class="fa-solid fa-face-meh text-2xl" smzTooltip="Ainda não foi tocado"></i>
       }
       @if (formComponent.isValid) {
-        <i class="fa-solid fa-check text-green-500 text-2xl" pTooltip="Válido"></i>
+        <i class="fa-solid fa-check text-green-500 text-2xl" smzTooltip="Válido"></i>
       }
       @if (!formComponent.isValid) {
-        <i class="fa-solid fa-xmark text-red-500 text-2xl" pTooltip="Com erros"></i>
+        <i class="fa-solid fa-xmark text-red-500 text-2xl" smzTooltip="Com erros"></i>
       }
-      <i class="fa-solid fa-cash-register text-gray-100 text-2xl" [ngClass]="{ 'text-blue-500': formComponent?.viewdata?.hasChangesFromInitialState }" [pTooltip]="formComponent?.viewdata?.hasChangesFromInitialState ? 'Modificado' : 'Não modificado'"></i>
+      <i class="fa-solid fa-cash-register text-gray-100 text-2xl" [ngClass]="{ 'text-blue-500': formComponent?.viewdata?.hasChangesFromInitialState }" [smzTooltip]="formComponent?.viewdata?.hasChangesFromInitialState ? 'Modificado' : 'Não modificado'"></i>
       <div class="col"></div>
       <smz-ui-form-submit [form]="formComponent" (save)="onSave($event)"></smz-ui-form-submit>
     </div>

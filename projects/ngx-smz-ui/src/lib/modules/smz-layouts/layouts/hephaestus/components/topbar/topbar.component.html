@@ -5,7 +5,7 @@
         <i [ngClass]="layout.sidebarState == sideBaseStateActive ? layout.topbarMenuIcon.toClose : layout.topbarMenuIcon.toOpen"></i>
       </a>
       @if (layout.enableNavigationBack) {
-        <button pButton type="button" label="Voltar" icon="fa-solid fa-angle-left" class="p-button-rounded p-button-text p-button-plain" (click)="navigateBack()"></button>
+        <button smzButton type="button" label="Voltar" icon="fa-solid fa-angle-left" (click)="navigateBack()" [rounded]="true" variant="text" styleClass="p-button-plain"></button>
       }
       <span class="topbar-separator"></span>
       <span class="viewname ng-star-inserted" style="text-transform: uppercase;">{{ topbarTitle$ | async }}</span>

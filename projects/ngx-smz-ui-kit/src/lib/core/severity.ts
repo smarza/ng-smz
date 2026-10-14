@@ -1,5 +1,22 @@
 export type SmzSeverity = 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
 
+/** Severidades do vocabulario antigo (PrimeNG), aceitas por compatibilidade. */
+export type SmzLegacySeverity = 'info' | 'warn' | 'error' | 'help' | 'contrast';
+
+const LEGACY: Record<SmzLegacySeverity, SmzSeverity> = {
+  info: 'primary',
+  warn: 'warning',
+  error: 'danger',
+  help: 'secondary',
+  contrast: 'secondary',
+};
+
+export function smzNormalizeSeverity(value: string | null | undefined, fallback: SmzSeverity = 'primary'): SmzSeverity {
+  if (!value) return fallback;
+  if (value in LEGACY) return LEGACY[value as SmzLegacySeverity];
+  return (value in SMZ_SOLID_TONE ? value : fallback) as SmzSeverity;
+}
+
 /** Fundo solido por severidade (badge, tag). Strings literais para o Tailwind encontrar no scan. */
 export const SMZ_SOLID_TONE: Record<SmzSeverity, string> = {
   primary: 'bg-ui-primary text-ui-on-primary',

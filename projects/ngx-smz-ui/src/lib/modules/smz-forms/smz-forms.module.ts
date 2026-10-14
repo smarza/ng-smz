@@ -20,19 +20,14 @@ import { InputTreeComponent } from './components/input-tree/input-tree.component
 import { DatePickerModule } from 'primeng/datepicker';
 import { SelectModule } from 'primeng/select';
 import { FileUploadModule } from 'primeng/fileupload';
-import { InputTextModule } from 'primeng/inputtext';
-import { RadioButtonModule } from 'primeng/radiobutton';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { ColorPickerModule } from 'primeng/colorpicker';
-import { TextareaModule } from 'primeng/textarea';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { InputNumberModule } from 'primeng/inputnumber';
 
 import { NgGroupByPipeModule } from '../../common/pipes/group-by.pipe';
 import { FormFocusFirstInputDirective } from './directives/form-focus-first-input.directive';
 import { InjectContentAppModule } from '../../common/modules/inject-content/inject-content.module';
 import { PasswordModule } from 'primeng/password';
-import { CheckboxModule } from 'primeng/checkbox';
 import { CheckBoxComponent } from './components/checkbox/checkbox.component';
 import { CheckBoxGroupComponent } from './components/checkbox-group/checkbox-group.component';
 import { InputSwitchComponent } from './components/input-switch/input-switch.component';
@@ -46,7 +41,6 @@ import { LinkedDropdownComponent } from './components/linked-dropdown/linked-dro
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { SmzTemplatesPipeModule } from '../../common/pipes/templates.pipe';
 import { ValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
-import { TooltipModule } from 'primeng/tooltip';
 import { LinkedMultiSelectComponent } from './components/linked-multi-select/linked-multi-select.component';
 
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
@@ -66,7 +60,6 @@ import { InputListInlineCrudComponent } from './components/input-list/input-list
 import { DialogService } from 'primeng/dynamicdialog';
 import { InputListBatchCrudComponent } from './components/input-list/input-list-batch-crud.component';
 import { InputTextButtonComponent } from './components/input-text-button/input-text-button.component';
-import { ButtonModule } from 'primeng/button';
 import { FormSubmitComponent } from './features/form-submit/form-submit.component';
 import { AutoFocusModule } from 'primeng/autofocus';
 import { TreeSelectModule } from 'primeng/treeselect';
@@ -75,9 +68,9 @@ import { SmzAutocompleteSelectorComponent } from './components/input-autocomplet
 import { SmzSmartTagModule } from './directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagModule } from './directives/smart-autocomplete-tag.directive';
 import { GetCurrentMultiselectOptionsPipe } from './components/linked-multi-select/get-current-multiselect-options.pipe';
-import { MessageModule } from 'primeng/message';
 import { LabelComponent } from './components/label.component';
 import { PopoverModule } from 'primeng/popover';
+import { SmzButtonComponent, SmzCheckboxComponent, SmzInputTextDirective, SmzMessageComponent, SmzRadioButtonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
   behaviors: {
@@ -227,7 +220,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
   imports: [
     CommonModule,
     DatePickerModule,
-    CheckboxModule,
+    SmzCheckboxComponent,
     ClickStopPropagationModule,
     ColorPickerModule,
     SelectModule,
@@ -236,22 +229,22 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     InjectContentAppModule,
     InputMaskModule,
     InputNumberModule,
-    ToggleSwitchModule,
-    TextareaModule,
-    InputTextModule,
+    SmzToggleSwitchComponent,
+    SmzTextareaDirective,
+    SmzInputTextDirective,
     ListboxModule,
     MultiSelectModule,
     NgGroupByPipeModule,
     PasswordModule,
-    RadioButtonModule,
+    SmzRadioButtonComponent,
     ReactiveFormsModule,
     SmzTemplatesPipeModule,
-    TooltipModule,
-    MessageModule,
+    SmzTooltipDirective,
+    SmzMessageComponent,
     SafeContentPipeModule,
     SmzInputTagAreaModule,
     NgxSmzDataPipesModule,
-    ButtonModule,
+    SmzButtonComponent,
     AutoFocusModule,
     TreeSelectModule,
     SmzAutocompleteSelectorComponent,

@@ -2,19 +2,19 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { ButtonModule } from 'primeng/button';
 import { SmzUiBlockService } from '../smz-ui-block/smz-ui-block.service';
 import { SmzFormsResponse } from '../smz-forms/models/smz-forms';
 import { SmzSubmitState } from './smz-submit';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
-  imports: [CommonModule, ButtonModule],
+  imports: [CommonModule, SmzButtonComponent],
   selector: 'smz-ui-submit',
   template: `
   @if (state != null && response != null) {
     <div class="grid grid-nogutter items-center justify-start gap-2">
-      <button pButton pRipple type="button" [icon]="saveIcon" [ngClass]="saveStyleClass" [disabled]="!response.isValid || !response.hasUnsavedChanges" (click)="submitSave()" [label]="saveLabel"></button>
-      <button pButton pRipple type="button" [icon]="resetIcon" [ngClass]="resetStyleClass" [disabled]="!response.hasUnsavedChanges" (click)="cancel()" [label]="resetLabel"></button>
+      <button smzButton smzRipple type="button" [icon]="saveIcon" [styleClass]="saveStyleClass" [disabled]="!response.isValid || !response.hasUnsavedChanges" (click)="submitSave()" [label]="saveLabel"></button>
+      <button smzButton smzRipple type="button" [icon]="resetIcon" [styleClass]="resetStyleClass" [disabled]="!response.hasUnsavedChanges" (click)="cancel()" [label]="resetLabel"></button>
     </div>
   }
   `

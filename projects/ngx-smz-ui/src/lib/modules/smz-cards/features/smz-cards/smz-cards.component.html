@@ -16,7 +16,7 @@
                 }
                 <p-iconfield class="p-input-icon-left  mb-2 md:mb-0">
                   <p-inputicon styleClass="pi pi-search" />
-                  <input type="search" pInputText [placeholder]="state.locale.globalSearch.placeholder" (input)="dataView.filter($any($event.target).value)">
+                  <input type="search" smzInputText [placeholder]="state.locale.globalSearch.placeholder" (input)="dataView.filter($any($event.target).value)">
                 </p-iconfield>
                 @if (state.sources.length > 0) {
                   <p-select appendTo="body" [options]="state.sources" dataKey="key" [(ngModel)]="state.selectedSource" optionLabel="label" (onChange)="updateMainSource($event)"></p-select>

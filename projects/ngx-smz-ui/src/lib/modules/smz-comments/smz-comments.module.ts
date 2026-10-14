@@ -8,13 +8,13 @@ import { NgxSmzDataPipesModule } from '../../common/data-pipes/data-pipes.module
 import { SmzCommentsComponent } from './features/smz-comments/smz-comments.component';
 import { SmzCommentsSectionComponent } from './features/smz-comments-section/smz-comments-section.component';
 import { SmzMessagesModule } from '../smz-messages/smz-messages.module';
-import { ButtonModule } from 'primeng/button';
 import { MentionableTextareaComponent } from './features/smz-comments/mentionable-textarea.component';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
     CommonModule,
-    ButtonModule,
+    SmzButtonComponent,
     FormsModule,
     RbkPipesModule,
     NgxSmzFormsModule,

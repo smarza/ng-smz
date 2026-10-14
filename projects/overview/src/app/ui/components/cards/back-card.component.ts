@@ -2,12 +2,12 @@ import { ChangeDetectorRef, Component, Input, ViewEncapsulation } from '@angular
 
 import { SmzCardsFlipCardDemoData } from '../../../demos/data/cards/flip-card-data';
 import { ClickStopPropagationModule, FlipCardTemplate, NgxSmzServerImageModule, NgxSmzServerImageToBase64Module, SmzFlipCardContext } from '@ngx-smz/core';
-import { ButtonModule } from 'primeng/button';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-back-card',
   standalone: true,
-  imports: [NgxSmzServerImageModule, NgxSmzServerImageToBase64Module, ButtonModule, ClickStopPropagationModule],
+  imports: [NgxSmzServerImageModule, NgxSmzServerImageToBase64Module, SmzButtonComponent, ClickStopPropagationModule],
   host: { class: 'w-full h-full relative' },
   encapsulation: ViewEncapsulation.None,
   styles: [`
@@ -27,8 +27,8 @@ import { ButtonModule } from 'primeng/button';
         draggable="false"
       >
     <div class="absolute inset-0 p-5 grid grid-nogutter items-end justify-center">
-      <button pButton clickStopPropagation type="button" label="Help" class="p-button-rounded p-button-help"></button>
-      <button pButton clickStopPropagation type="button" label="Log State" class="p-button-rounded p-button-help" (click)="log()"></button>
+      <button smzButton clickStopPropagation type="button" label="Help" [rounded]="true" styleClass="p-button-help"></button>
+      <button smzButton clickStopPropagation type="button" label="Log State" (click)="log()" [rounded]="true" styleClass="p-button-help"></button>
     </div>
   `,
 })

@@ -7,7 +7,11 @@
     "declaration": true,
     "declarationMap": true,
     "inlineSources": true,
-    "types": []
+    "types": [],
+    "paths": {
+      "@ngx-smz/core": ["../../dist/ngx-smz-ui"],
+      "@ngx-smz/ui-kit": ["../../dist/ngx-smz-ui-kit"]
+    }
   },
   "exclude": [
     "**/*.spec.ts"

@@ -90,7 +90,7 @@
               @for (button of buttonsData; track button; let i = $index) {
                 1
                 @if (button.visible) {
-                  <button pButton clickStopPropagation type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [pTooltip]="button.tooltip" class="p-button-sm px-3 py-2" [ngClass]="button.styleClass + ' ' + buttons.styleClass"></button>
+                  <button smzButton clickStopPropagation type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [smzTooltip]="button.tooltip" class="px-3 py-2" [styleClass]="button.styleClass + ' ' + buttons.styleClass" size="sm"></button>
                 }
               }
             </div>

@@ -4,7 +4,7 @@ import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzRadioControl } from '../../models/control-types';
 import { SmzFormsVisibilityService } from '../../services/smz-forms-visibility.service';
 import { SmzDialogsVisibilityService } from '../../../smz-dialogs/services/smz-dialogs-visibility.service';
-import { RadioButtonClickEvent } from 'primeng/radiobutton';
+
 
 @Component({
   selector: 'smz-radio-button',
@@ -24,7 +24,7 @@ export class RadioButtonComponent implements OnInit {
       this.formsService.registryDependsOnData(this.input, this.formId);
     }
 
-    public emitChange(input: SmzRadioControl<any>, formId: string, event: RadioButtonClickEvent): void {
+    public emitChange(input: SmzRadioControl<any>, formId: string, event: { value: unknown }): void {
       this.formsService.setValue(input, formId, event);
       this.dialogVisibility.setValue(input, formId, event);
     }

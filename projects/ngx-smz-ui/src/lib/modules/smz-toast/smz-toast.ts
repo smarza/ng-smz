@@ -2,17 +2,16 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, inject, Input, NgZone, Output } from '@angular/core';
 import { MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
-import { ProgressBarModule } from 'primeng/progressbar';
 import { ToastModule } from 'primeng/toast';
+import { SmzButtonComponent, SmzProgressBarComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-toast',
   standalone: true,
   imports: [
     ToastModule,
-    ButtonModule,
-    ProgressBarModule
+    SmzButtonComponent,
+    SmzProgressBarComponent
   ],
   template: `
   <!-- <p-toast /> -->
@@ -24,7 +23,7 @@ import { ToastModule } from 'primeng/toast';
       <div class="p-toast-message-text">
         <div class="p-toast-summary">{{ message.summary }}</div>
         <div class="p-toast-detail">{{ message.detail }}</div>
-        <!-- <p-progressBar [value]="message.progress()" [style]="{ height: '6px' }" [showValue]="false"></p-progressBar> -->
+        <!-- <ui-progress-bar [value]="message.progress()" [style]="{ height: '6px' }" [showValue]="false"></ui-progress-bar> -->
       </div>
     </ng-template>
 </p-toast>

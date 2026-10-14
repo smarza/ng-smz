@@ -14,7 +14,7 @@ const SEVERITY_TONE: Record<SmzMessageSeverity, SmzSeverity> = {
 
 /** Mensagem inline. Substitui o `p-message` do PrimeNG. */
 @Component({
-  selector: 'smz-message',
+  selector: 'ui-message',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { role: 'alert', '[class]': 'classes()' },
   template: `
@@ -25,14 +25,14 @@ const SEVERITY_TONE: Record<SmzMessageSeverity, SmzSeverity> = {
   `,
 })
 export class SmzMessageComponent {
-  public readonly severity = input<SmzMessageSeverity>('info');
+  public readonly severity = input<SmzMessageSeverity | string | null | undefined>('info');
   public readonly text = input<string | null | undefined>('');
   public readonly icon = input<string | null | undefined>('');
 
   protected readonly classes = computed(() =>
     smzCx(
       'flex items-start gap-2 rounded-control border px-3 py-2 font-ui text-ui-md',
-      SMZ_SOFT_TONE[SEVERITY_TONE[this.severity()]],
+      SMZ_SOFT_TONE[SEVERITY_TONE[(this.severity() as SmzMessageSeverity) in SEVERITY_TONE ? (this.severity() as SmzMessageSeverity) : 'info']],
     ),
   );
 }

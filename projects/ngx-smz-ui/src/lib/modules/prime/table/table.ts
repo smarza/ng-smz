@@ -31,12 +31,10 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BlockableUI, FilterMatchMode, FilterMetadata, FilterOperator, FilterService, OverlayService, PrimeTemplate, SelectItem, SharedModule, SortMeta, TableState, TranslationKeys } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
 import { ConnectedOverlayScrollHandler, DomHandler } from 'primeng/dom';
 import { SelectModule } from 'primeng/select';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { InputTextModule } from 'primeng/inputtext';
 import { PaginatorModule } from 'primeng/paginator';
 import { Scroller, ScrollerModule } from 'primeng/scroller';
 import { ScrollerOptions } from 'primeng/api';
@@ -45,8 +43,8 @@ import { ObjectUtils, UniqueComponentId, ZIndexUtils } from 'primeng/utils';
 import { Subject, Subscription } from 'rxjs';
 import { isArray } from '../../../common/utils/utils';
 import { SmzTableContextColumn } from '../../smz-tables/models/table-column';
-import { CheckboxModule } from 'primeng/checkbox';
 import { PrimeNG } from 'primeng/config';
+import { SmzButtonComponent, SmzCheckboxComponent, SmzInputTextDirective } from '@ngx-smz/ui-kit';
 
 @Injectable()
 export class TableService {
@@ -4484,15 +4482,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
                       ></p-columnFilterFormElement>
                       <div>
                         @if (showRemoveIcon) {
-                          <button
-                            type="button"
-                            pButton
-                            icon="pi pi-trash"
-                            class="p-column-filter-remove-button p-button-text p-button-danger p-button-sm"
-                            (click)="removeConstraint(fieldConstraint)"
-                            pRipple
-                            [label]="removeRuleButtonLabel"
-                          ></button>
+                          <button type="button" smzButton icon="pi pi-trash" class="p-column-filter-remove-button" (click)="removeConstraint(fieldConstraint)" smzRipple [label]="removeRuleButtonLabel" variant="text" severity="danger" size="sm"></button>
                         }
                       </div>
                     </div>
@@ -4500,15 +4490,15 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
                 </div>
                 @if (isShowAddConstraint) {
                   <div class="p-column-filter-add-rule">
-                    <button type="button" pButton [label]="addRuleButtonLabel" icon="pi pi-plus" class="p-column-filter-add-button p-button-text p-button-sm" (click)="addConstraint()" pRipple></button>
+                    <button type="button" smzButton [label]="addRuleButtonLabel" icon="pi pi-plus" class="p-column-filter-add-button" (click)="addConstraint()" smzRipple variant="text" size="sm"></button>
                   </div>
                 }
                 <div class="p-column-filter-buttonbar">
                   @if (showClearButton) {
-                    <button type="button" pButton class="p-button-outlined p-button-sm" (click)="clearFilter()" [label]="clearButtonLabel" pRipple></button>
+                    <button type="button" smzButton (click)="clearFilter()" [label]="clearButtonLabel" smzRipple variant="outlined" size="sm"></button>
                   }
                   @if (showApplyButton) {
-                    <button type="button" pButton (click)="applyFilter()" class="p-button-sm" [label]="applyButtonLabel" pRipple></button>
+                    <button type="button" smzButton (click)="applyFilter()" [label]="applyButtonLabel" smzRipple size="sm"></button>
                   }
                 </div>
               }
@@ -5042,7 +5032,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
         } @else {
           @switch (type) {
             @case ('text') {
-              <input type="text" pInputText [value]="filterConstraint?.value" (input)="onModelChange($any($event.target).value)" (keydown.enter)="onTextInputEnterKeyDown($any($event))" [attr.placeholder]="placeholder" />
+              <input type="text" smzInputText [value]="filterConstraint?.value" (input)="onModelChange($any($event.target).value)" (keydown.enter)="onTextInputEnterKeyDown($any($event))" [attr.placeholder]="placeholder" />
             }
             @case ('numeric') {
               <p-inputNumber
@@ -5064,7 +5054,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
               ></p-inputNumber>
             }
             @case ('boolean') {
-              <p-checkbox [ngModel]="filterConstraint?.value" [binary]="false" (ngModelChange)="onModelChange($event)"></p-checkbox>
+              <ui-checkbox [ngModel]="filterConstraint?.value" [binary]="false" (ngModelChange)="onModelChange($event)"></ui-checkbox>
             }
             @case ('date') {
               <p-datePicker [placeholder]="placeholder" [ngModel]="filterConstraint?.value" (ngModelChange)="onModelChange($event)" [showTime]="showTime"></p-datePicker>
@@ -5153,11 +5143,11 @@ export class ColumnFilterFormElement implements OnInit {
   imports: [
     CommonModule,
     PaginatorModule,
-    InputTextModule,
+    SmzInputTextDirective,
     SelectModule,
-    CheckboxModule,
+    SmzCheckboxComponent,
     FormsModule,
-    ButtonModule,
+    SmzButtonComponent,
     SelectButtonModule,
     DatePickerModule,
     InputNumberModule,

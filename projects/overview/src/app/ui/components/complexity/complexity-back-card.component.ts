@@ -1,13 +1,13 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 
 import { ClickStopPropagationModule, NgxSmzServerImageModule, SimpleEntity, SmzDialogsService } from '@ngx-smz/core';
-import { ButtonModule } from 'primeng/button';
 import { Store } from '@ngxs/store';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-complexity-back-card',
   standalone: true,
-  imports: [NgxSmzServerImageModule, ButtonModule, ClickStopPropagationModule],
+  imports: [NgxSmzServerImageModule, SmzButtonComponent, ClickStopPropagationModule],
   host: { class: 'w-full h-full relative' },
   encapsulation: ViewEncapsulation.None,
   styles: [`
@@ -19,7 +19,7 @@ import { Store } from '@ngxs/store';
       <div class="text-4xl font-bold mx-auto">{{ data.name }}</div>
     </div>
     <div class="absolute inset-0 p-5 grid grid-nogutter items-end justify-center">
-      <button pButton clickStopPropagation type="button" label="Escolher" class="p-button-rounded p-button-help" (click)="submit()"></button>
+      <button smzButton clickStopPropagation type="button" label="Escolher" (click)="submit()" [rounded]="true" styleClass="p-button-help"></button>
     </div>
   `,
 })

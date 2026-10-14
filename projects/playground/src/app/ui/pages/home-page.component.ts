@@ -1,15 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { SMZ_UI_LAYOUT_CONFIG } from '@ngx-smz/layout';
-import { ButtonModule } from 'primeng/button';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
     selector: 'app-home-page',
-    imports: [ButtonModule],
+    imports: [SmzButtonComponent],
     template: `
         <h1>Home Page</h1>
         <div class="text-red-500">Red</div>
-        <button pButton type="button" label="Toggle Menu Visibility" (click)="toggleMenuVisibility()"></button>
+        <button smzButton type="button" label="Toggle Menu Visibility" (click)="toggleMenuVisibility()"></button>
     `
 })
 export class HomePageComponent {

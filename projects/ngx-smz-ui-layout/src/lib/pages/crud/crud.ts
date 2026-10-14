@@ -3,22 +3,17 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { Table, TableModule } from 'primeng/table';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { RippleModule } from 'primeng/ripple';
 import { ToastModule } from 'primeng/toast';
 import { ToolbarModule } from 'primeng/toolbar';
 import { RatingModule } from 'primeng/rating';
-import { InputTextModule } from 'primeng/inputtext';
-import { TextareaModule } from 'primeng/textarea';
 import { SelectModule } from 'primeng/select';
-import { RadioButtonModule } from 'primeng/radiobutton';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { DialogModule } from 'primeng/dialog';
-import { TagModule } from 'primeng/tag';
 import { InputIconModule } from 'primeng/inputicon';
 import { IconFieldModule } from 'primeng/iconfield';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { Product, ProductService } from '../service/product.service';
+import { SmzButtonComponent, SmzInputTextDirective, SmzRadioButtonComponent, SmzRippleDirective, SmzTagComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
 
 interface Column {
     field: string;
@@ -38,18 +33,18 @@ interface ExportColumn {
         CommonModule,
         TableModule,
         FormsModule,
-        ButtonModule,
-        RippleModule,
+        SmzButtonComponent,
+        SmzRippleDirective,
         ToastModule,
         ToolbarModule,
         RatingModule,
-        InputTextModule,
-        TextareaModule,
+        SmzInputTextDirective,
+        SmzTextareaDirective,
         SelectModule,
-        RadioButtonModule,
+        SmzRadioButtonComponent,
         InputNumberModule,
         DialogModule,
-        TagModule,
+        SmzTagComponent,
         InputIconModule,
         IconFieldModule,
         ConfirmDialogModule
@@ -57,12 +52,12 @@ interface ExportColumn {
     template: `
         <p-toolbar styleClass="mb-6">
           <ng-template #start>
-            <p-button label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (onClick)="openNew()" />
-            <p-button severity="secondary" label="Delete" icon="pi pi-trash" outlined (onClick)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length" />
+            <button smzButton label="New" icon="pi pi-plus" severity="secondary" class="mr-2" (click)="openNew()"></button>
+            <button smzButton severity="secondary" label="Delete" icon="pi pi-trash" outlined (click)="deleteSelectedProducts()" [disabled]="!selectedProducts || !selectedProducts.length"></button>
           </ng-template>
         
           <ng-template #end>
-            <p-button label="Export" icon="pi pi-upload" severity="secondary" (onClick)="exportCSV()" />
+            <button smzButton label="Export" icon="pi pi-upload" severity="secondary" (click)="exportCSV()"></button>
           </ng-template>
         </p-toolbar>
         
@@ -86,7 +81,7 @@ interface ExportColumn {
               <h5 class="m-0">Manage Products</h5>
               <p-iconfield>
                 <p-inputicon styleClass="pi pi-search" />
-                <input pInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..." />
+                <input smzInputText type="text" (input)="onGlobalFilter(dt, $event)" placeholder="Search..." />
               </p-iconfield>
             </div>
           </ng-template>
@@ -136,11 +131,11 @@ interface ExportColumn {
                 <p-rating [(ngModel)]="product.rating" [readonly]="true" />
               </td>
               <td>
-                <p-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)" />
+                <ui-tag [value]="product.inventoryStatus" [severity]="getSeverity(product.inventoryStatus)"></ui-tag>
               </td>
               <td>
-                <p-button icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)" />
-                <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)" />
+                <button smzButton icon="pi pi-pencil" class="mr-2" [rounded]="true" [outlined]="true" (click)="editProduct(product)"></button>
+                <button smzButton icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" (click)="deleteProduct(product)"></button>
               </td>
             </tr>
           </ng-template>
@@ -154,14 +149,14 @@ interface ExportColumn {
               }
               <div>
                 <label for="name" class="block font-bold mb-3">Name</label>
-                <input type="text" pInputText id="name" [(ngModel)]="product.name" required autofocus fluid />
+                <input type="text" smzInputText id="name" [(ngModel)]="product.name" required autofocus fluid />
                 @if (submitted && !product.name) {
                   <small class="text-red-500">Name is required.</small>
                 }
               </div>
               <div>
                 <label for="description" class="block font-bold mb-3">Description</label>
-                <textarea id="description" pTextarea [(ngModel)]="product.description" required rows="3" cols="20" fluid></textarea>
+                <textarea id="description" smzTextarea [(ngModel)]="product.description" required rows="3" cols="20" fluid></textarea>
               </div>
         
               <div>
@@ -173,19 +168,19 @@ interface ExportColumn {
                 <span class="block font-bold mb-4">Category</span>
                 <div class="grid grid-cols-12 gap-4">
                   <div class="flex items-center gap-2 col-span-6">
-                    <p-radiobutton id="category1" name="category" value="Accessories" [(ngModel)]="product.category" />
+                    <ui-radio-button id="category1" name="category" value="Accessories" [(ngModel)]="product.category"></ui-radio-button>
                     <label for="category1">Accessories</label>
                   </div>
                   <div class="flex items-center gap-2 col-span-6">
-                    <p-radiobutton id="category2" name="category" value="Clothing" [(ngModel)]="product.category" />
+                    <ui-radio-button id="category2" name="category" value="Clothing" [(ngModel)]="product.category"></ui-radio-button>
                     <label for="category2">Clothing</label>
                   </div>
                   <div class="flex items-center gap-2 col-span-6">
-                    <p-radiobutton id="category3" name="category" value="Electronics" [(ngModel)]="product.category" />
+                    <ui-radio-button id="category3" name="category" value="Electronics" [(ngModel)]="product.category"></ui-radio-button>
                     <label for="category3">Electronics</label>
                   </div>
                   <div class="flex items-center gap-2 col-span-6">
-                    <p-radiobutton id="category4" name="category" value="Fitness" [(ngModel)]="product.category" />
+                    <ui-radio-button id="category4" name="category" value="Fitness" [(ngModel)]="product.category"></ui-radio-button>
                     <label for="category4">Fitness</label>
                   </div>
                 </div>
@@ -205,8 +200,8 @@ interface ExportColumn {
           </ng-template>
         
           <ng-template #footer>
-            <p-button label="Cancel" icon="pi pi-times" text (click)="hideDialog()" />
-            <p-button label="Save" icon="pi pi-check" (click)="saveProduct()" />
+            <button smzButton label="Cancel" icon="pi pi-times" text (click)="hideDialog()"></button>
+            <button smzButton label="Save" icon="pi pi-check" (click)="saveProduct()"></button>
           </ng-template>
         </p-dialog>
         

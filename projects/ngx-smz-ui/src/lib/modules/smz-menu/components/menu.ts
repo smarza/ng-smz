@@ -29,11 +29,10 @@ import { DomHandler, ConnectedOverlayScrollHandler } from 'primeng/dom';
 import { MenuItem, OverlayService } from 'primeng/api';
 import { ZIndexUtils } from 'primeng/utils';
 import { RouterModule } from '@angular/router';
-import { RippleModule } from 'primeng/ripple';
-import { TooltipModule } from 'primeng/tooltip';
 import { SmzMenuItem } from '../models/smz-menu-item';
 import { ConfirmableFunction, CriticalConfirmableFunction } from '../../smz-dialogs/decorators/confirmable.decorator';
 import { PrimeNG } from 'primeng/config';
+import { SmzRippleDirective, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smzMenuItemContent]',
@@ -425,7 +424,7 @@ export class Menu implements OnDestroy {
 }
 
 @NgModule({
-  imports: [CommonModule, RouterModule, RippleModule, TooltipModule],
+  imports: [CommonModule, RouterModule, SmzRippleDirective, SmzTooltipDirective],
   exports: [Menu, RouterModule],
   declarations: [Menu, MenuItemContent],
 })

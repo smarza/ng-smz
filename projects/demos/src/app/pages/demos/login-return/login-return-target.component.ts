@@ -4,12 +4,12 @@ import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { AuthenticationActions } from '@ngx-smz/core';
 import { map } from 'rxjs/operators';
-import { ButtonModule } from 'primeng/button';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-login-return-target',
   standalone: true,
-  imports: [ButtonModule],
+  imports: [SmzButtonComponent],
   templateUrl: './login-return-target.component.html',
   styleUrl: './login-return-target.component.scss',
 })

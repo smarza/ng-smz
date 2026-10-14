@@ -12,7 +12,7 @@
       }
 
       @if (!behaviors.showMultipleErrorMessages) {
-        <span class="col-12 error-message asterisk" [pTooltip]="messages | describeArray">{{ uiConfig.dialogs.forms.multipleErrorMessagesLabel }} *</span>
+        <span class="col-12 error-message asterisk" [smzTooltip]="messages | describeArray">{{ uiConfig.dialogs.forms.multipleErrorMessagesLabel }} *</span>
       }
     }
   }

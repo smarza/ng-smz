@@ -10,13 +10,13 @@ import { ZIndexUtils } from 'primeng/utils';
 import { DynamicDialogRef } from './dynamicdialog-ref';
 import { SmzDynamicDialogConfig } from '../models/smz-dialogs';
 import { SmzDockService } from '../../smz-dock/services/smz-dock.service';
-import { TooltipModule } from 'primeng/tooltip';
 import { DialogOverlayPanel } from './dialog-overlay-panel';
 import { SafeContentPipeModule } from '../../../common/pipes/safe-html.pipe';
 import { AutoFocusModule } from 'primeng/autofocus';
 import { PrimeNG } from 'primeng/config';
 import { SmzDialogTopbarButton } from '../models/smz-dialogs';
 import { buildSmzDialogTestId, buildSmzDialogTopbarButtonTestId } from '../models/smz-dialog-test-ids';
+import { SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 const showAnimation = animation([
   style({ transform: '{{transform}}', opacity: 0 }),
@@ -52,7 +52,7 @@ const hideAnimation = animation([
           <div class="p-dialog-header-icons flex gap-3" [ngClass]="{ 'disable-a': dialogConfig.data._context.isGlobalDisabled }">
             @for (topbarButton of dialogConfig.data.topbarButtons; track $index) {
               @if (topbarButton.visible) {
-                <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildTopbarButtonTestId(topbarButton, $index)" (click)="topbarButton.onClick()" [pTooltip]="topbarButton.tooltip">
+                <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildTopbarButtonTestId(topbarButton, $index)" (click)="topbarButton.onClick()" [smzTooltip]="topbarButton.tooltip">
                   <span [ngClass]="topbarButton.class"></span>
                 </button>
               }
@@ -466,7 +466,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 }
 
 @NgModule({
-  imports: [CommonModule, TooltipModule, SafeContentPipeModule, AutoFocusModule],
+  imports: [CommonModule, SmzTooltipDirective, SafeContentPipeModule, AutoFocusModule],
   declarations: [DynamicDialogComponent, DynamicDialogContent, DynamicDialogFooter]
 })
 export class DynamicDialogModule { }

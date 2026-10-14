@@ -3,11 +3,11 @@
   <div class="smz-dialog-container">
     <div [ngClass]="config.data.featureContainerClass ?? 'grid grid-nogutter items-start justify-start'">
 
-      <!-- <p-progressBar *ngIf="config.data._context.isLoading" mode="indeterminate" [ngStyle]="{ 'width': '100%;' }" styleClass="dialog-loading"></p-progressBar> -->
+      <!-- <ui-progress-bar *ngIf="config.data._context.isLoading" mode="indeterminate" [ngStyle]="{ 'width': '100%;' }" class="dialog-loading"></ui-progress-bar> -->
       @for (error of config.data._context.apiErrors; track error) {
-        <p-message [ngStyle]="{ 'width': '100%;' }" styleClass="dialog-messages">
+        <ui-message [ngStyle]="{ 'width': '100%;' }" class="dialog-messages">
           {{error}}
-        </p-message>
+        </ui-message>
       }
 
       @for (feature of config.data._context.injectables; track feature) {

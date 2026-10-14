@@ -10,19 +10,12 @@
 
       <input
         type="text"
-        pInputText
+        smzInputText
         [(ngModel)]="keywords"
         [placeholder]="manager.config.placeholders.searchPlaceholder"
       />
 
-      <button
-        pButton
-        type="button"
-        icon="fa-solid fa-xmark"
-        class="p-button-warn"
-        [disabled]="keywords === ''"
-        (click)="keywords = ''"
-      ></button>
+      <button smzButton type="button" icon="fa-solid fa-xmark" [disabled]="keywords === ''" (click)="keywords = ''" styleClass="p-button-warn"></button>
     </p-inputgroup>
   </div>
 
@@ -66,7 +59,7 @@
     @if ((manager.config.creationClaim | rbkCanAccess) && formConfig != null) {
       <h3>{{ manager.config.placeholders.creationTitle }}</h3>
       <smz-form-group #creationComponent [config]="formConfig"></smz-form-group>
-      <button pButton type="button" class="p-button p-button-ghost" label="ENVIAR" [disabled]="!creationComponent.isValid" (click)="create(creationComponent)"></button>
+      <button smzButton type="button" label="ENVIAR" [disabled]="!creationComponent.isValid" (click)="create(creationComponent)" styleClass="p-button-ghost"></button>
     }
   </div>
 </div>

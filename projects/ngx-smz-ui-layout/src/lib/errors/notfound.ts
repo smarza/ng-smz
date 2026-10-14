@@ -1,14 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
-import { RippleModule } from 'primeng/ripple';
 import { ErrorPagesConfigService } from './errors-pages-service';
 import { CommonModule } from '@angular/common';
+import { SmzButtonComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-notfound',
   standalone: true,
-  imports: [CommonModule, RouterModule, ButtonModule, RippleModule],
+  imports: [CommonModule, RouterModule, SmzButtonComponent, SmzRippleDirective],
   template: `
   <div class="relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0">
 
@@ -39,13 +38,7 @@ import { CommonModule } from '@angular/common';
 
         <div class="col-12 grid grid-nogutter items-center justify-start gap-2">
           @for (button of config.notfound.buttons; track button.url) {
-            <p-button
-              [label]="button.label"
-              [routerLink]="button.url"
-              (onClick)="button.command()"
-              class="mt-8"
-              [severity]="button.severity"
-            />
+            <button smzButton [label]="button.label" [routerLink]="button.url" (click)="button.command()" class="mt-8" [severity]="button.severity"></button>
           }
         </div>
       </div>

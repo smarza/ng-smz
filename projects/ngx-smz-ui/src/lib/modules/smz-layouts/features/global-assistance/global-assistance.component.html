@@ -7,51 +7,22 @@
       }
     </h5>
     <div class="grid grid-nogutter gap-2">
-      <p-toggleswitch
-        class="col-12"
-        [(ngModel)]="globalIsLoading"
-        (onChange)="changeGlobalLoading($event, 5)"
-      ></p-toggleswitch>
-      <p-toggleswitch
-        class="col-12"
-        [(ngModel)]="globalIsLoading"
-        (onChange)="changeGlobalLoading($event, 60)"
-      ></p-toggleswitch>
+      <ui-toggle-switch class="col-12" [(ngModel)]="globalIsLoading" (changed)="changeGlobalLoading($event, 5)"></ui-toggle-switch>
+      <ui-toggle-switch class="col-12" [(ngModel)]="globalIsLoading" (changed)="changeGlobalLoading($event, 60)"></ui-toggle-switch>
       @for (loader of loaders; track loader) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="loader.name"
-          class="p-button-outlined mr-2 mb-2"
-          (click)="onSetGlobalLoader(loader.id)"
-        ></button>
+        <button smzButton smzRipple type="button" [label]="loader.name" class="mr-2 mb-2" (click)="onSetGlobalLoader(loader.id)" variant="outlined"></button>
       }
     </div>
     <h5>Toast Messages</h5>
     <div class="grid grid-nogutter gap-2">
       @for (toast of toasts; track toast) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="toast.name"
-          class="p-button-outlined mr-2 mb-2"
-          (click)="onShowToast(toast.id)"
-        ></button>
+        <button smzButton smzRipple type="button" [label]="toast.name" class="mr-2 mb-2" (click)="onShowToast(toast.id)" variant="outlined"></button>
       }
     </div>
     <h5>Toast Positions</h5>
     <div class="grid grid-nogutter gap-2">
       @for (toastPosition of toastPositions; track toastPosition) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="toastPosition.name"
-          class="p-button-outlined mr-2 mb-2"
-          (click)="onSetToastPosition(toastPosition.id)"
-        ></button>
+        <button smzButton smzRipple type="button" [label]="toastPosition.name" class="mr-2 mb-2" (click)="onSetToastPosition(toastPosition.id)" variant="outlined"></button>
       }
     </div>
     <h5>Assistance Positions</h5>
@@ -60,14 +31,7 @@
         assistancePosition of assistancePositions;
         track assistancePosition
       ) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="assistancePosition.name"
-          class="p-button-outlined mr-2 mb-2"
-          (click)="onSetAssistancePosition(assistancePosition.id)"
-        ></button>
+        <button smzButton smzRipple type="button" [label]="assistancePosition.name" class="mr-2 mb-2" (click)="onSetAssistancePosition(assistancePosition.id)" variant="outlined"></button>
       }
     </div>
     <h5>Assistance Button Positions</h5>
@@ -76,45 +40,22 @@
         assistanceButtonPosition of assistanceButtonPositions;
         track assistanceButtonPosition
       ) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="assistanceButtonPosition.name"
-          class="p-button-outlined mr-2 mb-2"
-          (click)="onSetAssistanceButtonPosition(assistanceButtonPosition.id)"
-        ></button>
+        <button smzButton smzRipple type="button" [label]="assistanceButtonPosition.name" class="mr-2 mb-2" (click)="onSetAssistanceButtonPosition(assistanceButtonPosition.id)" variant="outlined"></button>
       }
     </div>
     <h5>Content Themes</h5>
     <div class="grid grid-nogutter gap-2">
       @for (content of contentThemes; track content) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="content.name"
-          class="mr-2 mb-2"
-          [ngClass]="{
+        <button smzButton smzRipple type="button" [label]="content.name" class="mr-2 mb-2" [styleClass]="{
             'p-button-outlined': content.tone === 'light',
             'p-button-secondary': content.tone === 'dark',
-          }"
-          (click)="onSetContentTheme(content.id)"
-        ></button>
+          }" (click)="onSetContentTheme(content.id)"></button>
       }
     </div>
     <h5>Color Schemas</h5>
     <div class="grid grid-nogutter gap-2">
       @for (schema of colorSchemes; track schema) {
-        <button
-          pButton
-          pRipple
-          type="button"
-          [label]="schema.name"
-          class="p-button-outlined mr-2 mb-2"
-          [ngStyle]="{ background: schema.color, color: schema.constrast }"
-          (click)="onSetColorSchema(schema.id)"
-        ></button>
+        <button smzButton smzRipple type="button" [label]="schema.name" class="mr-2 mb-2" [ngStyle]="{ background: schema.color, color: schema.constrast }" (click)="onSetColorSchema(schema.id)" variant="outlined"></button>
       }
     </div>
   }

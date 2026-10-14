@@ -3,12 +3,10 @@ import { NgModule } from '@angular/core';
 import { GlobalAssistanceComponent } from './global-assistance.component';
 import { SharedModule } from 'primeng/api';
 import { DrawerModule } from 'primeng/drawer';
-import { ButtonModule } from 'primeng/button';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { FormsModule } from '@angular/forms';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { InputTextModule } from 'primeng/inputtext';
 import { InputBlurDetectionModule } from '../../../../common/input-detection/input-detection.module';
+import { SmzButtonComponent, SmzInputTextDirective, SmzToggleSwitchComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [GlobalAssistanceComponent],
@@ -17,10 +15,10 @@ import { InputBlurDetectionModule } from '../../../../common/input-detection/inp
     FormsModule,
     SharedModule,
     DrawerModule,
-    ButtonModule,
+    SmzButtonComponent,
     SelectButtonModule,
-    ToggleSwitchModule ,
-    InputTextModule,
+    SmzToggleSwitchComponent ,
+    SmzInputTextDirective,
     InputBlurDetectionModule
   ],
   exports: [GlobalAssistanceComponent]

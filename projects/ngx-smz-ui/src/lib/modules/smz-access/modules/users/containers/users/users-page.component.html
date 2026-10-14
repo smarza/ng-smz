@@ -6,7 +6,7 @@
     <ng-template pTemplate="caption" let-primeTable>
       @for (action of (uiConfig.rbkUtils.authorization.users.pageActions | smzFlattenMenu : null); track action) {
         @if (action.visible) {
-          <button pButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [ngClass]="action.styleClass" [disabled]="action.disabled"></button>
+          <button smzButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [styleClass]="action.styleClass" [disabled]="action.disabled"></button>
         }
       }
 

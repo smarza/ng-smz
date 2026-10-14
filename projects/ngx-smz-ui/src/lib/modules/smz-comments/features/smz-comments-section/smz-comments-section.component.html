@@ -10,8 +10,8 @@
           }
         </div>
         <div class="grid col-6 justify-end">
-          <button pButton type="button" class="p-button p-button-outlined mr-2" [label]="state.locale.refreshButton" (click)="loadComments()"></button>
-          <button pButton type="button" class="p-button p-button-success" [label]="state.locale.createButton" (click)="showCreateDialog(null)"></button>
+          <button smzButton type="button" class="mr-2" [label]="state.locale.refreshButton" (click)="loadComments()" variant="outlined"></button>
+          <button smzButton type="button" [label]="state.locale.createButton" (click)="showCreateDialog(null)" severity="success"></button>
         </div>
       </div>
       <div class="grid">
@@ -27,8 +27,7 @@
           <h2>{{ state.locale.title }}</h2>
         </div>
         <div class="grid col-6 justify-end">
-          <button pButton type="button" class="p-button p-button-outlined" label="CARREGAR COMENTÁRIOS"
-          (click)="loadComments()"></button>
+          <button smzButton type="button" label="CARREGAR COMENTÁRIOS" (click)="loadComments()" variant="outlined"></button>
         </div>
       </div>
       <div class="grid">

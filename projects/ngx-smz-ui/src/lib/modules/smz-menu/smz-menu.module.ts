@@ -1,21 +1,20 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
 import { SharedModule } from 'primeng/api';
 import { SmzMenuComponent } from './smz-menu.component';
 import { SmzMenuPipe } from './pipes/smz-menu.pipe';
 import { SmzMenuModule } from './components/menu';
 import { SmzFlattenMenuPipe } from './pipes/smz-flatten-menu.pipe';
 import { SmzMenuItemActionsDirective } from './directives/menu-item-actions.directive';
-import { TooltipModule } from 'primeng/tooltip';
+import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
     CommonModule,
-    ButtonModule,
+    SmzButtonComponent,
     SharedModule,
     SmzMenuModule,
-    TooltipModule
+    SmzTooltipDirective
   ],
   exports: [
     SmzMenuComponent,

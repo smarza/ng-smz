@@ -7,18 +7,17 @@ import { LayoutService } from '../service/layout.service';
 import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
 import { ComponentInjectorDirective } from '../../shared/component-injector/directives/component-injector.directive';
 import { InjectableComponent } from '../../shared/component-injector/interfaces/injectable';
-import { TooltipModule } from 'primeng/tooltip';
 import { PrimeNG } from 'primeng/config';
 import { MenuModule } from 'primeng/menu';
-import { ButtonModule } from 'primeng/button';
 import { MenuItem } from 'primeng/api';
 import { NavigationService } from '../service/navigation.service';
 import { PageTitleService } from '../service/page-title.service';
+import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, ComponentInjectorDirective, TooltipModule, MenuModule, ButtonModule],
+  imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, MenuModule, SmzButtonComponent],
   template: `
   @if (data(); as topbar) {
     <div class="layout-topbar">
@@ -66,7 +65,7 @@ import { PageTitleService } from '../service/page-title.service';
                 <ng-template [componentInjector]="item.component"></ng-template>
               }
               @else {
-              <button type="button" class="layout-topbar-action" (click)="item.callback()" [routerLink]="item.routerLink" [pTooltip]="item.tooltip">
+              <button type="button" class="layout-topbar-action" (click)="item.callback()" [routerLink]="item.routerLink" [smzTooltip]="item.tooltip">
                 <i [ngClass]="item.icon"></i>
                 <span>{{ item.label }}</span>
               </button>
@@ -76,13 +75,13 @@ import { PageTitleService } from '../service/page-title.service';
       </div>
       <div class="layout-config-menu">
         @if (topbar.showDarkModeToggle) {
-          <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()" pTooltip="Dark/Light">
+          <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()" smzTooltip="Dark/Light">
             <i [ngClass]="{ 'pi ': true, 'pi-moon': layoutService.isDarkTheme(), 'pi-sun': !layoutService.isDarkTheme() }"></i>
           </button>
         }
         @if (topbar.showConfigurator) {
           <div class="relative">
-            <button class="layout-topbar-action layout-topbar-action-highlight" pTooltip="Configurações" pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
+            <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações" pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
               <i class="pi pi-palette"></i>
             </button>
             <app-configurator></app-configurator>
@@ -92,10 +91,10 @@ import { PageTitleService } from '../service/page-title.service';
           @for (feature of topbar.features; track feature) {
             <p-menu #menu [model]="feature.menuItems" [popup]="true" />
             @if (feature.avatar && feature.avatar() != null) {
-              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-full" (click)="menu.toggle($event)" [pTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
+              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-full" (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
             }
             @else {
-            <button type="button" class="layout-topbar-action" (click)="menu.toggle($event)" [pTooltip]="feature.tooltip">
+            <button type="button" class="layout-topbar-action" (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip">
               <i [ngClass]="feature.icon()"></i>
             </button>
           }

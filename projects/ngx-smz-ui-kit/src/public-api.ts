@@ -21,3 +21,5 @@ export * from './lib/skeleton/skeleton.component';
 export * from './lib/progress-bar/progress-bar.component';
 export * from './lib/message/message.component';
 export * from './lib/icon/icon.component';
+export * from './lib/core/merge';
+export * from './lib/badge/badge.directive';

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { SMZ_SOLID_TONE, SmzSeverity } from '../core/severity';
+import { SMZ_SOLID_TONE, SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } from '../core/severity';
 import { smzCx } from '../core/variants';
 
 /** Etiqueta de status. Substitui o `p-tag` do PrimeNG. */
 @Component({
-  selector: 'smz-tag',
+  selector: 'ui-tag',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'classes()' },
   template: `
@@ -16,7 +16,7 @@ import { smzCx } from '../core/variants';
 })
 export class SmzTagComponent {
   public readonly value = input<string | number | null | undefined>('');
-  public readonly severity = input<SmzSeverity>('primary');
+  public readonly severity = input<SmzSeverity | SmzLegacySeverity | null | undefined>('primary');
   public readonly icon = input<string | null | undefined>('');
   public readonly rounded = input(false);
 
@@ -24,7 +24,7 @@ export class SmzTagComponent {
     smzCx(
       'inline-flex items-center gap-1 px-2 py-0.5 font-ui text-ui-xs font-medium',
       this.rounded() ? 'rounded-full' : 'rounded-control',
-      SMZ_SOLID_TONE[this.severity()],
+      SMZ_SOLID_TONE[smzNormalizeSeverity(this.severity())],
     ),
   );
 }

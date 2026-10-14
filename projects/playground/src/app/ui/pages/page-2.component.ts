@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
     selector: 'app-page-2',
-    imports: [ButtonModule],
+    imports: [SmzButtonComponent],
     template: `
         <h1>Page 2</h1>
     `

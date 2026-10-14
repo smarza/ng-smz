@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { RippleModule } from 'primeng/ripple';
+import { SmzButtonComponent, SmzDividerComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 @Component({
     selector: 'pricing-widget',
-    imports: [DividerModule, ButtonModule, RippleModule],
+    imports: [SmzDividerComponent, SmzButtonComponent, SmzRippleDirective],
     template: `
         <div id="pricing" class="py-6 px-6 lg:px-20 my-2 md:my-6">
             <div class="text-center mb-6">
@@ -23,9 +21,9 @@ import { RippleModule } from 'primeng/ripple';
                                 <span class="text-5xl font-bold mr-2 text-surface-900 dark:text-surface-0">$0</span>
                                 <span class="text-surface-600 dark:text-surface-200">per month</span>
                             </div>
-                            <button pButton pRipple label="Get Started" class="p-button-rounded border-0 ml-4 font-light leading-tight bg-blue-500 text-white"></button>
+                            <button smzButton smzRipple label="Get Started" class="border-0 ml-4 font-light leading-tight bg-blue-500 text-white" [rounded]="true"></button>
                         </div>
-                        <p-divider class="w-full bg-surface-200"></p-divider>
+                        <ui-divider class="w-full bg-surface-200"></ui-divider>
                         <ul class="my-8 list-none p-0 flex text-surface-900 dark:text-surface-0 flex-col px-8">
                             <li class="py-2">
                                 <i class="pi pi-fw pi-check text-xl text-cyan-500 mr-2"></i>
@@ -56,9 +54,9 @@ import { RippleModule } from 'primeng/ripple';
                                 <span class="text-5xl font-bold mr-2 text-surface-900 dark:text-surface-0">$1</span>
                                 <span class="text-surface-600 dark:text-surface-200">per month</span>
                             </div>
-                            <button pButton pRipple label="Get Started" class="p-button-rounded border-0 ml-4 font-light leading-tight bg-blue-500 text-white"></button>
+                            <button smzButton smzRipple label="Get Started" class="border-0 ml-4 font-light leading-tight bg-blue-500 text-white" [rounded]="true"></button>
                         </div>
-                        <p-divider class="w-full bg-surface-200"></p-divider>
+                        <ui-divider class="w-full bg-surface-200"></ui-divider>
                         <ul class="my-8 list-none p-0 flex text-surface-900 dark:text-surface-0 flex-col px-8">
                             <li class="py-2">
                                 <i class="pi pi-fw pi-check text-xl text-cyan-500 mr-2"></i>
@@ -89,9 +87,9 @@ import { RippleModule } from 'primeng/ripple';
                                 <span class="text-5xl font-bold mr-2 text-surface-900 dark:text-surface-0">$5</span>
                                 <span class="text-surface-600 dark:text-surface-200">per month</span>
                             </div>
-                            <button pButton pRipple label="Try Free" class="p-button-rounded border-0 ml-4 font-light leading-tight bg-blue-500 text-white"></button>
+                            <button smzButton smzRipple label="Try Free" class="border-0 ml-4 font-light leading-tight bg-blue-500 text-white" [rounded]="true"></button>
                         </div>
-                        <p-divider class="w-full bg-surface-200"></p-divider>
+                        <ui-divider class="w-full bg-surface-200"></ui-divider>
                         <ul class="my-8 list-none p-0 flex text-surface-900 dark:text-surface-0 flex-col px-8">
                             <li class="py-2">
                                 <i class="pi pi-fw pi-check text-xl text-cyan-500 mr-2"></i>

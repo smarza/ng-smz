@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
  * A origem dos glifos e do app; o componente so padroniza a marcacao.
  */
 @Component({
-  selector: 'smz-icon',
+  selector: 'ui-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex items-center justify-center' },
   template: '<i [class]="name()" aria-hidden="true"></i>',

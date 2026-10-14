@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './home.component';
 import { NgxSmzMultiTablesModule, NgxSmzCardsModule, NgxSmzTablesModule, NgxSmzTreesModule, NgxSmzDialogsModule, NgxSmzFormsModule, SmzChartModule, NgxSmzDocumentsModule, NgCloneModule, NgVarModule, NgxSmzMenuModule, NgxSmzUiBlockModule, NgxSmzCommentsModule, SmzTimelineComponent, NgxSmzDataPipesModule, StandaloneInjectComponentDirective } from '@ngx-smz/core';
-import { ButtonModule } from 'primeng/button';
 import { CommonModule } from '@angular/common';
 import { RbkAuthGuard, NgxSmzUiGuidesModule } from '@ngx-smz/core';
 import { CodeBlockModule } from '../../components/code-block/code-block.module';
@@ -22,7 +21,6 @@ import { DemoInjectable3Component } from './components/demo-injectable/demo-inje
 import { DemoInjectable4Component } from './components/demo-injectable/demo-injectable-4.component';
 import { DemoInjectable5Component } from './components/demo-injectable/demo-injectable-5.component';
 import { DemoCardsComponent } from './components/demo-cards/demo-cards.component';
-import { TooltipModule } from 'primeng/tooltip';
 import { FormsModule } from '@angular/forms';
 import { DemoTimelineComponent } from './components/demo-timeline/demo-timeline.component';
 import { FrontCardComponent } from '../../components/cards/front-card.component';
@@ -33,6 +31,7 @@ import { ResultsTableModule } from '../../components/results-table/results-table
 import { DemoMultiTablesComponent } from './components/demo-multi-tables/demo-multi-tables.component';
 import { FileUploadModule } from 'primeng/fileupload';
 import { DemoDynamicComponent } from './components/demo-dynamic/demo-dynamic.component';
+import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 const data: any = {
   layout: {
@@ -77,7 +76,7 @@ const routes: Routes = [
   imports: [
     CommonModule,
     RouterModule.forChild(routes),
-    ButtonModule,
+    SmzButtonComponent,
     FormsModule,
     NgxSmzFormsModule,
     NgxSmzDialogsModule,
@@ -91,7 +90,7 @@ const routes: Routes = [
     NgCloneModule,
     NgVarModule,
     NgxSmzMenuModule,
-    TooltipModule,
+    SmzTooltipDirective,
     NgxSmzUiBlockModule,
     NgxSmzCommentsModule,
     NgxSmzCardsModule,

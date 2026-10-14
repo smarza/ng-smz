@@ -4,11 +4,10 @@ import {CommonModule} from '@angular/common';
 import {PrimeTemplate,SharedModule} from 'primeng/api';
 import {MessageService} from 'primeng/api';
 import {ObjectUtils, UniqueComponentId} from 'primeng/utils';
-import {RippleModule} from 'primeng/ripple';
 import {Subscription} from 'rxjs';
 import { ZIndexUtils } from 'primeng/utils';
-import {ProgressBarModule} from 'primeng/progressbar';
 import { PrimeNG } from 'primeng/config';
+import { SmzProgressBarComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 export interface Message {
     severity?: string;
@@ -44,13 +43,13 @@ export interface Message {
               </div>
               @if (showProgress) {
                 <div class="absolute bottom-2 left-2 right-3">
-                  <p-progressBar [value]="progress" class="w-full" [ngClass]="[ 'toast-progress-' + message.severity ]" [showValue]="false"></p-progressBar>
+                  <ui-progress-bar [value]="progress" class="w-full" [ngClass]="[ 'toast-progress-' + message.severity ]" [showValue]="false"></ui-progress-bar>
                 </div>
               }
             }
             <ng-container *ngTemplateOutlet="template; context: {$implicit: message}"></ng-container>
             @if (message.closable !== false) {
-              <button type="button" class="p-toast-icon-close p-link" (click)="onCloseIconClick($event)" (keydown.enter)="onCloseIconClick($event)" pRipple>
+              <button type="button" class="p-toast-icon-close p-link" (click)="onCloseIconClick($event)" (keydown.enter)="onCloseIconClick($event)" smzRipple>
                 <span class="p-toast-icon-close-icon pi pi-times"></span>
               </button>
             }
@@ -408,7 +407,7 @@ export class Toast implements OnInit,AfterContentInit,OnDestroy, AfterViewInit {
 }
 
 @NgModule({
-  imports: [CommonModule,RippleModule, ProgressBarModule],
+  imports: [CommonModule,SmzRippleDirective, SmzProgressBarComponent],
   exports: [Toast,SharedModule],
   declarations: [Toast,ToastItem]
 })

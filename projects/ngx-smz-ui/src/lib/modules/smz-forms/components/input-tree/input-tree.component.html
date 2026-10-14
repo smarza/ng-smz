@@ -28,7 +28,7 @@
       @for (inputType of input.allTypes; track inputType) {
         <ng-template let-node [pTemplate]="inputType">
           @if (node != null) {
-            <div [innerHTML]="node.label | safeHtml" [pTooltip]="node.tooltip"></div>
+            <div [innerHTML]="node.label | safeHtml" [smzTooltip]="node.tooltip"></div>
           }
         </ng-template>
       }

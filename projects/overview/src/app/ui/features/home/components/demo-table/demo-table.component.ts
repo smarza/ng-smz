@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
   standalone: false,
   selector: 'app-demo-table',
   template: `
-  <button pButton label="Extract Viewport" (click)="getViewport()" class="p-button-ghost"></button>
+  <button smzButton label="Extract Viewport" (click)="getViewport()" styleClass="p-button-ghost"></button>
   <smz-ui-table table [items]="items$ | async" [state]="state">
     <ng-template pTemplate="rowContent" let-item>
       <div class="grid grid-nogutter justify-start items-start">

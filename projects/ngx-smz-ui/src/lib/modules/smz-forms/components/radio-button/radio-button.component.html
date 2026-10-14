@@ -10,14 +10,8 @@
   </smz-label>
   <div class="col-12 flex justify-start items-center gap-1 flex-gap-1">
     @for (option of input.options; track option) {
-      <p-radioButton
-        class="smz__input_value"
-        [name]="input.propertyName"
-        [id]="input.propertyName"
-        [value]="option.id"
-        [formControl]="control"
-        (onClick)="emitChange(input, formId, $event)">
-      </p-radioButton>
+      <ui-radio-button class="smz__input_value" [name]="input.propertyName" [id]="input.propertyName" [value]="option.id" [formControl]="control" (clicked)="emitChange(input, formId, $event)">
+      </ui-radio-button>
       <label [for]="input.propertyName">{{option.name}}</label>
     }
   </div>
