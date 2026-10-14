@@ -7,7 +7,7 @@ import { GlobalLoaderModule } from '../global-loader/global-loader.module';
 import { NgxSmzDockModule } from '../../../smz-dock/smz-dock.module';
 import { NgxSmzUiBlockModule } from '../../../smz-ui-block/smz-ui-block.module';
 import { SmzExportDialogModule } from '../../../smz-export-dialog/smz-export-dialog.module';
-import { ToastModule } from 'primeng/toast';
+import { SmzToastContainerComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [OutletComponent],
@@ -19,7 +19,7 @@ import { ToastModule } from 'primeng/toast';
     NgxSmzDockModule,
     NgxSmzUiBlockModule,
     SmzExportDialogModule,
-    ToastModule
+    SmzToastContainerComponent
   ],
   exports: [OutletComponent]
 })

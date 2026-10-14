@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable, NgZone, signal, WritableSignal } from '@angular/core';
-import { MessageService } from 'primeng/api';
 import { isWithinTime } from '../utils/utils';
 import { GlobalInjector } from '../../../common/services/global-injector';
 import { Message } from '../../smz-toast/toast';
+import { SmzMessageService } from '@ngx-smz/ui-kit';
 
 @Injectable({providedIn: 'root'})
 export class ToastService {
   public lastMessage: Message;
   public lastUpdated: Date;
-  constructor(private messageService: MessageService, private zone: NgZone) {
+  constructor(private messageService: SmzMessageService, private zone: NgZone) {
 
     if (GlobalInjector.config.rbkUtils.toastConfig == null || GlobalInjector.config.rbkUtils.toastConfig.debounceDistinctDelay == null) {
       throw Error('You need to set the \'debounceDistinctDelay\' at rbkconfig.rbkUtils.toastConfig.');

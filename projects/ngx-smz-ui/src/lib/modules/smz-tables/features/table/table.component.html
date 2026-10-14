@@ -443,9 +443,9 @@
                               }
                               <!-- COM ERRORS -->
                               @if (editableContext.hasErrors) {
-                                <p-popover #errorsOverlay appendTo="body" [style]="{ width: '450px' }">
+                                <ui-popover #errorsOverlay appendTo="body" [style]="{ width: '450px' }">
                                   <div [innerHtml]="editableContext.errors | contentErrors"></div>
-                                </p-popover>
+                                </ui-popover>
                                 <button smzButton type="button" icon="fas fa-exclamation-triangle" [disabled]="false" class="mr-2" (click)="errorsOverlay.toggle($event)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 <!-- CRIANDO -->
                                 @if (item._context?.isCreating) {

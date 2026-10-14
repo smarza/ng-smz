@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { MenubarModule } from 'primeng/menubar';
 import { SharedModule } from 'primeng/api';
 import { HephaestusLayoutComponent } from './layout.component';
 import { OutletModule } from '../../features/outlet/outlet.module';
@@ -15,7 +14,6 @@ import { SmzTenantSwitchComponent } from '../../features/tenant-switch/tenant-sw
   imports: [
     CommonModule,
     SharedModule,
-    MenubarModule,
     OutletModule,
     SmzDiamontTopbarModule,
     SmzDiamontSidebarModule,

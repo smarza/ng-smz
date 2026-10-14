@@ -12,18 +12,17 @@ import { SmzSmartTagConfig, SmzSmartTagData, SmzSmartTagModule, SmzSmartTagOptio
 import { SelectModule } from 'primeng/select';
 import { UntypedFormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { Listbox, ListboxModule } from 'primeng/listbox';
-import { Popover, PopoverModule } from 'primeng/popover';
-import { SmzButtonComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzPopoverComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-tag-area',
   template: `
 <textarea #inputArea id="inputArea" smzTextarea smzSmartTag [(ngModel)]="ngModel" [formControl]="control" [options]="config?.options" [rows]="rows" (tagTyped)="onTag($event)" class="col-12"></textarea>
-<p-popover #overlay appendTo="body" [style]="{width: '450px'}" (onHide)="onHideOverlay()" styleClass="tag-overlay">
+<ui-popover #overlay appendTo="body" [style]="{width: '450px'}" (hidden)="onHideOverlay()" styleClass="tag-overlay">
   @if (currentTag) {
     <p-listbox #listbox (onClick)="hide($event)" (keyup.enter)="hide($event)" styleClass="tag-dropdown" [options]="currentTag.data" [(ngModel)]="currentTagSelection" optionLabel="key"></p-listbox>
   }
-</p-popover>
+</ui-popover>
 `,
   styles: [
     '.p-overlaypanel.tag-overlay .p-overlaypanel-content { padding: 0; }',
@@ -34,7 +33,7 @@ import { SmzButtonComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
   standalone: false
 })
 export class SmzInputTagArea implements AfterViewInit, OnDestroy {
-    @ViewChild(Popover) public overlay: Popover;
+    @ViewChild(SmzPopoverComponent) public overlay: SmzPopoverComponent;
     @ViewChild('inputArea') public inputElement: ElementRef;
     @ViewChild('listbox') public listboxElement: Listbox;
     @Input() public config: SmzSmartTagConfig;
@@ -256,7 +255,7 @@ export class SmzInputTagArea implements AfterViewInit, OnDestroy {
     SelectModule,
     SmzButtonComponent,
     ListboxModule,
-    PopoverModule
+    SmzPopoverComponent
   ],
   exports: [SmzInputTagArea],
   declarations: [SmzInputTagArea]

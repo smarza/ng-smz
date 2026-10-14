@@ -17,7 +17,7 @@
       mask="9?9999999999999999999999999999999"
       characterPattern="([0-9])"
       [id]="input.propertyName"
-      [pAutoFocus]="input.autoFocus"
+      [smzAutoFocus]="input.autoFocus"
       [formControl]="control"
       (onBlur)="onInputMaskBlur()"
       (onInput)="onInputMaskInput()">
@@ -32,7 +32,7 @@
       [maxFractionDigits]="input.maxFractionDigits"
       [useGrouping]="input.useGrouping"
       [id]="input.propertyName"
-      [pAutoFocus]="input.autoFocus"
+      [smzAutoFocus]="input.autoFocus"
       (onInput)="onInput($event)">
     </p-inputNumber>
   }

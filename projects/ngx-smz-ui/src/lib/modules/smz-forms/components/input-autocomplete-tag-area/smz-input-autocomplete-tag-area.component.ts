@@ -1,12 +1,12 @@
 /* eslint-disable @angular-eslint/component-class-suffix -- legacy name SmzInputAutocompleteTagArea */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return -- ViewChild/ElementRef and DOM APIs */
 import { Input, OnDestroy, ChangeDetectorRef, Component, ChangeDetectionStrategy, ViewChild, ElementRef, ViewEncapsulation, Optional } from '@angular/core';
-import { Popover } from 'primeng/popover';
 import { NgModel } from '@angular/forms';
 import { SmzAutocompleteSelectorComponent } from './smz-autocomplete-selector-component';
 import { SmzAutocompleteTagAreaControl } from '../../models/control-types';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomplete-tag.directive';
+import { SmzPopoverComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-autocomplete-tag-area',
@@ -19,7 +19,7 @@ import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomple
       <smz-validation-messages [input]="input" [control]="$any(control)" [behaviors]="behaviors"></smz-validation-messages>
     </div>
 
-    <p-popover #overlay appendTo="body" [style]="{width: '450px'}" (onHide)="onHideOverlay()" styleClass="tag-overlay">
+    <ui-popover #overlay appendTo="body" [style]="{width: '450px'}" (hidden)="onHideOverlay()" styleClass="tag-overlay">
       <ng-template pTemplate>
         @if (currentOption) {
           <smz-autocomplete-selector
@@ -32,7 +32,7 @@ import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomple
           </smz-autocomplete-selector>
         }
       </ng-template>
-    </p-popover>
+    </ui-popover>
     `,
   styles: [
     '.p-overlaypanel.autocomplete-tag-overlay { box-shadow: unset; }',
@@ -44,7 +44,7 @@ import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomple
   standalone: false
 })
 export class SmzInputAutocompleteTagArea implements OnDestroy {
-    @ViewChild(Popover) public overlay: Popover;
+    @ViewChild(SmzPopoverComponent) public overlay: SmzPopoverComponent;
     @ViewChild('inputArea') public inputElement: ElementRef;
     @ViewChild('elementSelector') public selectorElement: SmzAutocompleteSelectorComponent;
 

@@ -15,11 +15,11 @@ import {
 } from '@ngx-smz/core';
 
 import { RouterOutlet } from '@angular/router';
-import { ToastModule } from 'primeng/toast';
 import { SmzUILayout } from '@ngx-smz/layout';
 import { Store } from '@ngxs/store';
 import { CommonModule } from '@angular/common';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
+import { SmzToastContainerComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
@@ -27,7 +27,7 @@ import { ProteusModule } from './ui/features/proteus/proteus.module';
     RouterOutlet,
     HephaestusLayoutModule,
     GlobalLoaderModule,
-    ToastModule,
+    SmzToastContainerComponent,
     SmzToastComponent,
     NgxSmzDockModule,
     NgxSmzUiBlockModule,

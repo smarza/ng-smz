@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix, @angular-eslint/no-output-on-prefix */
 import { Directive, OnDestroy, AfterViewInit, ElementRef, HostListener, Input, Output, EventEmitter, NgZone } from '@angular/core';
-import { DomHandler } from 'primeng/dom';
 import { generateGUID } from '../../../common/utils/guid-generator';
 import { SmzDragEventData } from '../models/drag-event';
 import { SmzDraggableService } from '../services/smz-draggable.service';
+import { SmzDomHandler } from '@ngx-smz/ui-kit';
 
 @Directive({
   selector: '[smzDroppable]',
@@ -32,7 +32,7 @@ export class SmzDroppable implements AfterViewInit, OnDestroy {
     ngAfterViewInit() {
       if (!this.smzDroppableDisabled) {
         this.bindDragOverListener();
-        DomHandler.addClass(this.el.nativeElement, 'smz-droppable');
+        SmzDomHandler.addClass(this.el.nativeElement, 'smz-droppable');
       }
 
       this.el.nativeElement.setAttribute('key', this.key);
@@ -64,7 +64,7 @@ export class SmzDroppable implements AfterViewInit, OnDestroy {
     @HostListener('drop', ['$event'])
     drop(event) {
       this.counter = 0;
-      DomHandler.removeClass(this.el.nativeElement, this.enterStyles);
+      SmzDomHandler.removeClass(this.el.nativeElement, this.enterStyles);
       if (this.allowDrop()) {
         event.preventDefault();
         this.onDrop.emit({...this.smzDraggableService.current.context, event });
@@ -85,7 +85,7 @@ export class SmzDroppable implements AfterViewInit, OnDestroy {
       }
 
       if (this.allowDrop()) {
-        DomHandler.addClass(this.el.nativeElement, this.enterStyles);
+        SmzDomHandler.addClass(this.el.nativeElement, this.enterStyles);
       }
 
       this.onDragEnter.emit({...this.smzDraggableService.current.context, event });
@@ -98,7 +98,7 @@ export class SmzDroppable implements AfterViewInit, OnDestroy {
       this.counter--;
 
       if (this.counter === 0) {
-        DomHandler.removeClass(this.el.nativeElement, this.enterStyles);
+        SmzDomHandler.removeClass(this.el.nativeElement, this.enterStyles);
       }
 
       this.onDragLeave.emit({...this.smzDraggableService.current.context, event });

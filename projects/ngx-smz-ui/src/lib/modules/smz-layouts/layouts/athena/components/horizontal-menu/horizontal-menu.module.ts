@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { AthenaHorizontalMenuComponent } from './horizontal-menu.component';
-import { DrawerModule } from 'primeng/drawer';
 import { RouterModule } from '@angular/router';
 import { HasChildPipe } from './pipes/has-child.pipe';
 import { MenuItemActionsModule } from '../../../../../../common/menu-item-actions/menu-item-actions.module';
 import { AthenaHorizontalMenuNodeComponent } from './components/menu-node.component';
 import { IsVisiblePipeModule } from '../../../../../../common/is-visible-pipe/is-visible.pipe';
 import { UrlCheckerPipeModule } from '../../../../../../common/url-checker/url-checker.pipe';
+import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -18,7 +18,7 @@ import { UrlCheckerPipeModule } from '../../../../../../common/url-checker/url-c
   imports: [
     CommonModule,
     RouterModule,
-    DrawerModule,
+    SmzDrawerComponent,
     MenuItemActionsModule,
     IsVisiblePipeModule,
     UrlCheckerPipeModule

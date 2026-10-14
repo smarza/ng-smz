@@ -2,12 +2,11 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { HephaestusAssistanceComponent } from './assistance.component';
 import { SharedModule } from 'primeng/api';
-import { DrawerModule } from 'primeng/drawer';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { FormsModule } from '@angular/forms';
 import { InputBlurDetectionModule } from '../../../../../../common/input-detection/input-detection.module';
 import { GlobalAssistanceModule } from '../../../../features/global-assistance/global-assistance.module';
-import { SmzButtonComponent, SmzInputTextDirective, SmzToggleSwitchComponent } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzDrawerComponent, SmzInputTextDirective, SmzToggleSwitchComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [HephaestusAssistanceComponent],
@@ -15,7 +14,7 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzToggleSwitchComponent } f
     CommonModule,
     FormsModule,
     SharedModule,
-    DrawerModule,
+    SmzDrawerComponent,
     SmzButtonComponent,
     SelectButtonModule,
     SmzToggleSwitchComponent,

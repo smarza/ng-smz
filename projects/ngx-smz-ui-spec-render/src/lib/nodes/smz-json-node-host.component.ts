@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, forwardRef, input, output, signal } from '@angular/core';
 import { NgxSmzFormsModule } from '@ngx-smz/core';
-import { DialogModule } from 'primeng/dialog';
 
 import { getRendererCatalogCategoryForKind } from '../registry/node-registry';
 import type { SmzRenderContext } from '../render-context/smz-render-context';
@@ -27,6 +26,7 @@ import {
   smzJsonTextMutedClass,
 } from './layout/layout-host-classes';
 import { resolveSmzJsonDialogWidthRem } from './smz-json-dialog-presets';
+import { SmzDialogComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-json-node-host',
@@ -34,7 +34,7 @@ import { resolveSmzJsonDialogWidthRem } from './smz-json-dialog-presets';
   imports: [
     CommonModule,
     NgxSmzFormsModule,
-    DialogModule,
+    SmzDialogComponent,
     forwardRef(() => SmzJsonNodeHostComponent),
   ],
   templateUrl: './smz-json-node-host.component.html',

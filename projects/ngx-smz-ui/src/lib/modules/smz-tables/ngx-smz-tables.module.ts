@@ -35,8 +35,7 @@ import { SmzTableHeaderActionsComponent } from './components/table-header-action
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { SelectModule } from 'primeng/select';
-import { PopoverModule } from 'primeng/popover';
-import { SmzButtonComponent, SmzInputTextDirective, SmzSkeletonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzInputTextDirective, SmzPopoverComponent, SmzSkeletonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -75,7 +74,7 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzSkeletonComponent, SmzTex
     SmzTooltipDirective,
     SmzSkeletonComponent,
     SmzTextareaDirective,
-    PopoverModule,
+    SmzPopoverComponent,
     ReactiveFormsModule,
     SmzToggleSwitchComponent,
     InputNumberModule,

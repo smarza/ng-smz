@@ -8,16 +8,15 @@ import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
 import { ComponentInjectorDirective } from '../../shared/component-injector/directives/component-injector.directive';
 import { InjectableComponent } from '../../shared/component-injector/interfaces/injectable';
 import { PrimeNG } from 'primeng/config';
-import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
 import { NavigationService } from '../service/navigation.service';
 import { PageTitleService } from '../service/page-title.service';
-import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzMenuListComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, MenuModule, SmzButtonComponent],
+  imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent],
   template: `
   @if (data(); as topbar) {
     <div class="layout-topbar">
@@ -89,7 +88,7 @@ import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
         }
         @if (topbar.showProfileMenu !== false) {
           @for (feature of topbar.features; track feature) {
-            <p-menu #menu [model]="feature.menuItems" [popup]="true" />
+            <ui-menu #menu [model]="feature.menuItems" [popup]="true"></ui-menu>
             @if (feature.avatar && feature.avatar() != null) {
               <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-full" (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
             }

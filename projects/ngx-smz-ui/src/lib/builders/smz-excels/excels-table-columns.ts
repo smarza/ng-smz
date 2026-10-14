@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call -- cloneDeep(defaultColumn) */
 import { cloneDeep } from 'lodash-es';
-import { ObjectUtils } from 'primeng/utils';
 import { SmzExcelDataDefinitions, SmzExcelFontDefinitions, SmzExcelSortOrderDefinitions } from '../../modules/smz-excels/models/smz-excel-definitions';
 import { SmzExcelColumn, SmzExcelState, SmzExcelTableSheet } from '../../modules/smz-excels/models/smz-excel-table';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzExcelsTableColumnAutoDetectBuilder, SmzExcelsTableColumnDateBuilder, SmzExcelsTableColumnHyperlinkBuilder, SmzExcelsTableColumnNumberBuilder, SmzExcelsTableColumnTextBuilder } from './excels-table-base-column-content';
 import { SmzExcelsTablesBuilder } from './excels-tables';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export class SmzExcelsTableColumnsBuilder extends SmzBuilderUtilities<SmzExcelsTableColumnsBuilder> {
 
@@ -136,7 +136,7 @@ export class SmzExcelsTableColumnsBuilder extends SmzBuilderUtilities<SmzExcelsT
     try {
       this.dataPropertiesRef.forEach((propertyPath, index) => {
         this.sheetStateRef.columns[index].data = items
-          .map((x: unknown) => (ObjectUtils.resolveFieldData(x, propertyPath) as unknown)?.toString() ?? '');
+          .map((x: unknown) => (SmzObjectUtils.resolveFieldData(x, propertyPath) as unknown)?.toString() ?? '');
       });
     }
     catch (error) {

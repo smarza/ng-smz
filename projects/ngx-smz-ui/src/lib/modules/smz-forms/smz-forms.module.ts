@@ -57,11 +57,9 @@ import { TransferValueAccessor } from './directives/transfer-value-acessor';
 import { InputContentMaskTextPipe } from './components/input-content-mask/input-content-mask.pipe';
 import { InputListDialogCrudComponent } from './components/input-list/input-list-dialog-crud.component';
 import { InputListInlineCrudComponent } from './components/input-list/input-list-inline-crud.component';
-import { DialogService } from 'primeng/dynamicdialog';
 import { InputListBatchCrudComponent } from './components/input-list/input-list-batch-crud.component';
 import { InputTextButtonComponent } from './components/input-text-button/input-text-button.component';
 import { FormSubmitComponent } from './features/form-submit/form-submit.component';
-import { AutoFocusModule } from 'primeng/autofocus';
 import { TreeSelectModule } from 'primeng/treeselect';
 import { SmzInputAutocompleteTagArea } from './components/input-autocomplete-tag-area/smz-input-autocomplete-tag-area.component';
 import { SmzAutocompleteSelectorComponent } from './components/input-autocomplete-tag-area/smz-autocomplete-selector-component';
@@ -69,8 +67,7 @@ import { SmzSmartTagModule } from './directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagModule } from './directives/smart-autocomplete-tag.directive';
 import { GetCurrentMultiselectOptionsPipe } from './components/linked-multi-select/get-current-multiselect-options.pipe';
 import { LabelComponent } from './components/label.component';
-import { PopoverModule } from 'primeng/popover';
-import { SmzButtonComponent, SmzCheckboxComponent, SmzInputTextDirective, SmzMessageComponent, SmzRadioButtonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzAutoFocusDirective, SmzButtonComponent, SmzCheckboxComponent, SmzDialogService, SmzInputTextDirective, SmzMessageComponent, SmzPopoverComponent, SmzRadioButtonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
   behaviors: {
@@ -245,16 +242,16 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     SmzInputTagAreaModule,
     NgxSmzDataPipesModule,
     SmzButtonComponent,
-    AutoFocusModule,
+    SmzAutoFocusDirective,
     TreeSelectModule,
     SmzAutocompleteSelectorComponent,
     SmzSmartTagModule,
     SmzSmartAutocompleteTagModule,
     LabelComponent,
-    PopoverModule
+    SmzPopoverComponent
   ],
   providers: [
-    DialogService,
+    SmzDialogService,
     provideHttpClient(withInterceptorsFromDi())
   ]
 })

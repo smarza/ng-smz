@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix, @angular-eslint/no-output-on-prefix */
 import { Directive, OnDestroy, AfterViewInit, ElementRef, HostListener, Input, Output, EventEmitter, NgZone } from '@angular/core';
-import { DomHandler } from 'primeng/dom';
 import { SmzDragEventData } from '../models/drag-event';
 import { SmzDraggableService } from '../services/smz-draggable.service';
 import { deepCloneNode } from '../utils/clone-node';
 import { createPlaceholderElement, dragImportantProperties, matchElementSize } from '../utils/drag-ref';
 import { extendStyles, toggleNativeDragInteractions, toggleVisibility } from '../utils/styling';
+import { SmzDomHandler } from '@ngx-smz/ui-kit';
 
 @Directive({
   selector: '[smzDraggable]',
@@ -59,14 +59,14 @@ export class SmzDraggable implements AfterViewInit, OnDestroy {
     ngAfterViewInit() {
       if (!this.smzDraggableDisabled) {
         this.el.nativeElement.draggable = true;
-        DomHandler.addClass(this.el.nativeElement, 'smz-draggable');
+        SmzDomHandler.addClass(this.el.nativeElement, 'smz-draggable');
         this.bindMouseListeners();
       }
     }
 
     bindDragListener() {
       if (!this.dragListener) {
-        DomHandler.addClass(this.el.nativeElement, this.draggingStyles);
+        SmzDomHandler.addClass(this.el.nativeElement, this.draggingStyles);
         this.zone.runOutsideAngular(() => {
           this.dragListener = this.drag.bind(this);
           this.el.nativeElement.addEventListener('drag', this.dragListener);
@@ -76,7 +76,7 @@ export class SmzDraggable implements AfterViewInit, OnDestroy {
 
     unbindDragListener() {
       if (this.dragListener) {
-        DomHandler.removeClass(this.el.nativeElement, this.draggingStyles);
+        SmzDomHandler.removeClass(this.el.nativeElement, this.draggingStyles);
         this.zone.runOutsideAngular(() => {
           this.el.nativeElement.removeEventListener('drag', this.dragListener);
           this.dragListener = null;
@@ -205,7 +205,7 @@ export class SmzDraggable implements AfterViewInit, OnDestroy {
     }
 
     allowDrag(): boolean {
-      if (this.dragHandle && this.handle) return DomHandler.matches(this.handle, this.dragHandle);
+      if (this.dragHandle && this.handle) return SmzDomHandler.matches(this.handle, this.dragHandle);
       else return true;
     }
 

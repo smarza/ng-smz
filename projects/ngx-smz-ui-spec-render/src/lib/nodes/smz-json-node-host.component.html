@@ -45,20 +45,11 @@
 }
 
 @case ('Dialog') {
-  <p-dialog
-    [header]="dialogHeader()"
-    [modal]="dialogModal()"
-    [style]="dialogStyle()"
-    [closable]="true"
-    [dismissableMask]="dialogDismissableMask()"
-    [visible]="dialogVisible()"
-    (visibleChange)="onDialogVisibleChange($event)"
-    [attr.data-testid]="'smz-json-node-dialog-' + node().id"
-  >
+  <ui-dialog [header]="dialogHeader()" [modal]="dialogModal()" [style]="dialogStyle()" [closable]="true" [dismissableMask]="dialogDismissableMask()" [visible]="dialogVisible()" (visibleChange)="onDialogVisibleChange($event)" [attr.data-testid]="'smz-json-node-dialog-' + node().id">
     @for (child of node().children ?? []; track child.id) {
       <smz-json-node-host [node]="child" [context]="context()"></smz-json-node-host>
     }
-  </p-dialog>
+  </ui-dialog>
 }
 
 @case ('Heading') {

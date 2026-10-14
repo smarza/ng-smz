@@ -8,7 +8,7 @@ import { TableHelperService } from '../services/table-helper.service';
 import { applyTableContentNgStyle } from '../../../builders/smz-tables/state-builder';
 import { SmzContentType, SmzCustomContent, SmzDataTransform, SmzIconContent } from '../models/content-types';
 import { SmzTableContentPipe } from './table-content.pipe';
-import { ObjectUtils } from 'primeng/utils';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 @Pipe({
   name: 'cloneTableItems',
@@ -141,7 +141,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
 
         if (column.content.type === SmzContentType.DATA_TRANSFORM) {
           items.map((item, index) => {
-            const itemResolved = ObjectUtils.resolveFieldData(item, column.field);
+            const itemResolved = SmzObjectUtils.resolveFieldData(item, column.field);
             const columnContent = column.content.data as SmzDataTransform;
 
             // DOM Data
@@ -164,7 +164,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
             const columnContent = column.content.data as SmzCustomContent;
 
             if (columnContent.getFilterableData != null) {
-              const itemResolved = ObjectUtils.resolveFieldData(item, column.field);
+              const itemResolved = SmzObjectUtils.resolveFieldData(item, column.field);
 
               // Filterable Data
               const filterableData = columnContent.getFilterableData(itemResolved, item, index);
@@ -181,7 +181,7 @@ export class SmzCloneTableItemsPipe implements PipeTransform {
             const columnContent = column.content.data as SmzIconContent;
 
             if (columnContent.getFilterableData != null) {
-              const itemResolved = ObjectUtils.resolveFieldData(item, column.field);
+              const itemResolved = SmzObjectUtils.resolveFieldData(item, column.field);
 
               // Filterable Data
               const filterableData = columnContent.getFilterableData(itemResolved, item, index);

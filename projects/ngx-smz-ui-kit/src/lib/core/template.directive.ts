@@ -12,6 +12,11 @@ import { Directive, TemplateRef, inject, input } from '@angular/core';
 export class SmzTemplateDirective {
   public readonly template = inject<TemplateRef<unknown>>(TemplateRef);
   public readonly name = input.required<string>({ alias: 'smzTemplate' });
+
+  /** Compatibilidade com `PrimeTemplate.getType()`. */
+  public getType(): string {
+    return this.name();
+  }
 }
 
 export function smzFindTemplate(

@@ -1,7 +1,7 @@
 import { Selector } from "@ngxs/store";
 import { DemoItem, Plant } from "../../models/demo";
 import { DemoFeatureState, DemoFeatureStateModel } from "./demo.state";
-import { TreeNode } from "primeng/api";
+import { TreeNode } from 'primeng/api';
 import { FontAwesomeMigrations } from "../../demos/data/icons/fontawesome-migration";
 import { SpecialIcons } from "../../demos/data/icons/especial-icons";
 import { cloneDeep, uniqBy } from "lodash-es";

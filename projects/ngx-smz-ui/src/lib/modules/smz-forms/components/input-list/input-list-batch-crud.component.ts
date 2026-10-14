@@ -4,11 +4,11 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call -- dialog ref */
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormControl, ValidatorFn } from '@angular/forms';
-import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { DialogCrudStateService } from '../../../smz-dialogs/state/dialogs/dialog-crud-state.service';
 import { SmzControlType, SmzTextControl } from '../../models/control-types';
 import { SmzForm } from '../../models/smz-forms';
 import { FormGroupComponent } from '../../features/form-group/form-group.component';
+import { SmzDialogConfig } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-list-batch-crud',
@@ -28,7 +28,7 @@ import { FormGroupComponent } from '../../features/form-group/form-group.compone
 export class InputListBatchCrudComponent implements OnInit {
   @ViewChild('formComponent') public formComponent: FormGroupComponent;
   public form: SmzForm<any> = null;
-  constructor(public dialogCrudService: DialogCrudStateService, public config: DynamicDialogConfig) { }
+  constructor(public dialogCrudService: DialogCrudStateService, public config: SmzDialogConfig) { }
 
   public ngOnInit(): void {
     this.form = this.createEditForm(true, this.config.data.value);

@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { ModuleWithProviders, NgModule } from '@angular/core';
-import { MenubarModule } from 'primeng/menubar';
 import { SharedModule } from 'primeng/api';
 import { AthenaLayoutComponent } from './layout.component';
 import { OutletModule } from '../../features/outlet/outlet.module';
@@ -21,7 +20,6 @@ export const ngxsModuleForFeatureUiAthenaLayoutState = NgxsModule.forFeature([Ui
   imports: [
     CommonModule,
     SharedModule,
-    MenubarModule,
     OutletModule,
     SmzAthenaTopbarModule,
     SmzAthenaFooterModule,

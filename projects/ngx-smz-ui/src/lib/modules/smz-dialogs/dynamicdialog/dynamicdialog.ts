@@ -5,18 +5,19 @@ import { trigger, style, transition, animate, AnimationEvent, animation, useAnim
 import { DynamicDialogContent, DynamicDialogFooter } from './dynamicdialogcontent';
 import { DynamicDialogConfig } from './dynamicdialog-config';
 import { CommonModule } from '@angular/common';
-import { DomHandler } from 'primeng/dom';
-import { ZIndexUtils } from 'primeng/utils';
 import { DynamicDialogRef } from './dynamicdialog-ref';
 import { SmzDynamicDialogConfig } from '../models/smz-dialogs';
 import { SmzDockService } from '../../smz-dock/services/smz-dock.service';
 import { DialogOverlayPanel } from './dialog-overlay-panel';
 import { SafeContentPipeModule } from '../../../common/pipes/safe-html.pipe';
-import { AutoFocusModule } from 'primeng/autofocus';
-import { PrimeNG } from 'primeng/config';
 import { SmzDialogTopbarButton } from '../models/smz-dialogs';
 import { buildSmzDialogTestId, buildSmzDialogTopbarButtonTestId } from '../models/smz-dialog-test-ids';
-import { SmzTooltipDirective } from '@ngx-smz/ui-kit';
+// TEMP(primeng-exit): compartilha a pilha de z-index com os overlays do PrimeNG ate as Fases 4-5 trocarem select/datepicker.
+import { ZIndexUtils } from 'primeng/utils';
+import { SmzAutoFocusDirective, SmzDomHandler, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+
+/** Z-index base dos dialogs modais (mesmo valor padrao do PrimeNG). */
+const MODAL_Z_INDEX = 1100;
 
 const showAnimation = animation([
   style({ transform: '{{transform}}', opacity: 0 }),
@@ -42,7 +43,7 @@ const hideAnimation = animation([
 }
 <div #mask id="dialog-mask" [attr.data-testid]="buildDialogTestId('mask')" [ngClass]="{'p-dialog-mask-free': dialogConfig.data.behaviors.showAsLinkedOverlayPanel, 'p-component-overlay p-component-overlay-enter' : config.modal !== false && !dialogConfig.data.behaviors.showAsLinkedOverlayPanel, 'p-dialog-mask-scrollblocker': config.modal !== false, 'smz-dialog-minimized': minimized }" class="smz_form_grid_container p-dialog-mask">
   @if (visible) {
-    <div #dialogContainer id="dialog-container" [attr.data-testid]="buildDialogTestId()" [pAutoFocus]="config.autoFocus" [ngClass]="{'p-dialog p-dynamic-dialog p-component': true, 'p-dialog-rtl': config.rtl, 'p-dialog-maximized': maximized}" [ngStyle]="config.style" class="{{ config.styleClass }} {{ dialogConfig?.data?.containerStyleClass }}"
+    <div #dialogContainer id="dialog-container" [attr.data-testid]="buildDialogTestId()" [smzAutoFocus]="config.autoFocus" [ngClass]="{'p-dialog p-dynamic-dialog p-component': true, 'p-dialog-rtl': config.rtl, 'p-dialog-maximized': maximized}" [ngStyle]="config.style" class="{{ config.styleClass }} {{ dialogConfig?.data?.containerStyleClass }}"
       [@animation]="{value: 'visible', params: {transform: transformOptions, transition: config.transitionOptions || '150ms cubic-bezier(0, 0, 0.2, 1)'}}"
       (@animation.start)="onAnimationStart($event)" (@animation.done)="onAnimationEnd($event)" role="dialog"
       [style.width]="config.width" [style.height]="config.height">
@@ -111,7 +112,6 @@ const hideAnimation = animation([
   standalone: false
 })
 export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy {
-  private readonly primeConfig = inject(PrimeNG);
 
   public visible = true;
 
@@ -232,7 +232,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     if (this.config.autoZIndex === false || !this.container) {
       return;
     }
-    ZIndexUtils.set('modal', this.container, (this.config.baseZIndex ?? 0) + this.primeConfig.zIndex.modal);
+    ZIndexUtils.set('modal', this.container, (this.config.baseZIndex ?? 0) + MODAL_Z_INDEX);
     this.wrapper.style.zIndex = String(parseInt(this.container.style.zIndex, 10) - 1);
   }
 
@@ -252,7 +252,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
     case 'void':
       if (this.wrapper && this.config.modal !== false) {
-        DomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
+        SmzDomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
       }
       break;
     }
@@ -306,10 +306,10 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
     if (!this.config.modal) {
       if (this.maximized) {
-        DomHandler.addClass(document.body, 'p-overflow-hidden');
+        SmzDomHandler.addClass(document.body, 'p-overflow-hidden');
       }
       else {
-        DomHandler.removeClass(document.body, 'p-overflow-hidden');
+        SmzDomHandler.removeClass(document.body, 'p-overflow-hidden');
       }
     }
 
@@ -326,7 +326,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     }
 
     if (this.config.modal !== false) {
-      DomHandler.addClass(document.body, 'p-overflow-hidden');
+      SmzDomHandler.addClass(document.body, 'p-overflow-hidden');
     }
   }
 
@@ -337,7 +337,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       }
 
       if (this.config.modal !== false) {
-        DomHandler.removeClass(document.body, 'p-overflow-hidden');
+        SmzDomHandler.removeClass(document.body, 'p-overflow-hidden');
       }
 
       if (!(this.cd as ViewRef).destroyed) {
@@ -353,7 +353,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       if (!this.container) {
         return;
       }
-      const focusableElements = DomHandler.getFocusableElements(this.container) as HTMLElement[];
+      const focusableElements = SmzDomHandler.getFocusableElements(this.container) as HTMLElement[];
 
       if (focusableElements?.length > 0) {
         const first = focusableElements[0];
@@ -390,7 +390,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     if (!this.container) {
       return;
     }
-    const focusable = DomHandler.findSingle(this.container, '[autofocus]') as HTMLElement | null;
+    const focusable = SmzDomHandler.findSingle(this.container, '[autofocus]') as HTMLElement | null;
     if (focusable) {
       this.zone.runOutsideAngular(() => {
         setTimeout(() => focusable.focus(), 5);
@@ -466,7 +466,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 }
 
 @NgModule({
-  imports: [CommonModule, SmzTooltipDirective, SafeContentPipeModule, AutoFocusModule],
+  imports: [CommonModule, SmzTooltipDirective, SafeContentPipeModule, SmzAutoFocusDirective],
   declarations: [DynamicDialogComponent, DynamicDialogContent, DynamicDialogFooter]
 })
 export class DynamicDialogModule { }

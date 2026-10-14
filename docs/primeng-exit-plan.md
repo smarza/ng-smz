@@ -25,7 +25,15 @@ Todo o plano é executado no branch `feat/primeng-exit`, criado a partir da `mai
 - **Fase 2: concluída** (componentes criados e usos migrados na core, no layout e nos apps; build de kit/core/layout e e2e de demos e harness verdes, 165 testes). O texto abaixo descreve o que foi entregue; o item "Falta" já foi resolvido, exceto a decisão da fonte de ícones.
 - **Fase 2 (detalhe):** No kit: `smzButton` (agora componente com `label`, `icon`, `iconPosition`, `rounded`, `loading`), `smzTooltip`, `smzRipple`, `smzInputText`, `smzTextarea`, `smz-checkbox` (booleano e grupo), `smz-radio-button`, `smz-toggle-switch`, `smz-badge`, `smz-tag`, `smz-divider`, `smz-skeleton`, `smz-progress-bar`, `smz-message`, `smz-icon`. Demonstrados em `/ui-kit` no `demos`.
 - **Falta na Fase 2:** trocar os usos na core, no layout e nos apps (`pButton` 47 arquivos, `pTooltip` 27, `pInputText` 20, `pRipple` 15, ...) e decidir a fonte de ícones (hoje `smz-icon` e `icon=""` aceitam qualquer classe, como `pi pi-*`; a core já traz o Font Awesome Free).
-- Próximo: migrar os usos da Fase 2 e depois a Fase 3 (overlays).
+- **Fase 3: concluída** (overlays). No kit: `SmzDialogService`/`SmzDialogRef`/`SmzDialogConfig` e `ui-dialog` (CDK Overlay), `ui-drawer`, `ui-popover`, `ui-menu` (popup, inline e `showAt`), `ui-toast` com `SmzMessageService`, `ui-toolbar`, `ui-block-ui`, `smzAutoFocus` e as utilidades `SmzDomHandler`, `SmzObjectUtils`, `SmzZIndex`, `smzUniqueId`. Os forks de menu e toast saíram da core; o dialog fork (`dynamicdialog`) agora usa só utilidades do kit. As páginas de exemplo do layout (`pages/`, código não exportado nem usado, da época do Sakai) foram removidas.
+- Próximo: Fase 4 (formulários ricos).
+
+### Notas da Fase 3
+
+- **Temporário (`TEMP(primeng-exit)`):** o `dynamicdialog` ainda usa o `ZIndexUtils` do PrimeNG para compartilhar a pilha de z-index com o `p-select` e o `p-datepicker` (senão o painel do select abre atrás do dialog). Sai na Fase 4.
+- **Breaking na API pública da core:** deixaram de existir `Toast`, `ToastItem`, `ToastModule` e `SmzToastModule` (o tipo `Message` continua, como alias de `SmzToastMessage`) e o componente `smz-menu-items`. Apps usam `<smz-ui-toast>` ou `<ui-toast>`, e `SmzMessageService` no lugar de `MessageService`.
+- **Pendente de fases seguintes:** `p-contextMenu` (acoplado ao `p-tree`, Fase 5) e o `pTemplate`/`PrimeTemplate` das próprias components (acoplado aos componentes Prime que ainda existem).
+- O `ui-dialog`, `ui-drawer` e `ui-popover` repassam o `data-testid` do hospedeiro para o painel.
 
 ### Notas da Fase 2
 

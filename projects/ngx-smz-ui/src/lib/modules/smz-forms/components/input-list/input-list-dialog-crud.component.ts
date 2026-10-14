@@ -4,11 +4,11 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call -- getData */
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types -- callback */
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { MustBeUnique } from '../../../../../lib/common/utils/custom-validations';
 import { DialogCrudStateService } from '../../../smz-dialogs/state/dialogs/dialog-crud-state.service';
 import { SmzControlType, SmzListControl, SmzTextControl } from '../../models/control-types';
 import { SmzForm } from '../../models/smz-forms';
+import { SmzDialogConfig } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-list-dialog-crud',
@@ -28,7 +28,7 @@ import { SmzForm } from '../../models/smz-forms';
 export class InputListDialogCrudComponent implements OnInit {
   @ViewChild('formComponent') public formComponent: any;
   public form: SmzForm<any> = null;
-  constructor(public dialogCrudService: DialogCrudStateService, public config: DynamicDialogConfig) { }
+  constructor(public dialogCrudService: DialogCrudStateService, public config: SmzDialogConfig) { }
 
   public ngOnInit(): void {
     this.form = this.createEditForm(this.config.data.input, this.config.data.value);

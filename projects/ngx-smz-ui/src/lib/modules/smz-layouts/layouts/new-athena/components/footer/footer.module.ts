@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { NewAthenaFooterComponent } from './footer.component';
-import { DrawerModule } from 'primeng/drawer';
+import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [NewAthenaFooterComponent],
   imports: [
     CommonModule,
-    DrawerModule,
+    SmzDrawerComponent,
   ],
   exports: [NewAthenaFooterComponent]
 })

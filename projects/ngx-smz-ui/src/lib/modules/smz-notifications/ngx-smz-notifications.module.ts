@@ -2,8 +2,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { SmzNotificationsComponent } from './features/notifications/notifications.component';
 import { SmzNotificationsService } from './services/smz-notifications.service';
-import { SmzBadgeDirective, SmzButtonComponent, SmzInputTextDirective, SmzTooltipDirective } from '@ngx-smz/ui-kit';
-import { PopoverModule } from 'primeng/popover';
+import { SmzBadgeDirective, SmzButtonComponent, SmzInputTextDirective, SmzPopoverComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 import { NotificationsListComponent } from './components/list/notifications-list.component';
 import { NotificationItemComponent } from './components/item/notification-item.component';
 import { NgxSmzTablesModule } from '../smz-tables/ngx-smz-tables.module';
@@ -23,7 +22,7 @@ import { ShortenPipe } from '../../common/data-pipes/pipes/shorten.pipe';
     CommonModule,
     FormsModule,
     SmzBadgeDirective,
-    PopoverModule,
+    SmzPopoverComponent,
     SmzButtonComponent,
     NgxSmzTablesModule,
     SmzInputTextDirective,

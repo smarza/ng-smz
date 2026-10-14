@@ -2,14 +2,13 @@
 import { Component, Input } from '@angular/core';
 import { LabelTooltip } from '../models/label-tooltip';
 import { CommonModule } from '@angular/common';
-import { PopoverModule } from 'primeng/popover';
 import { LabelPopover } from '../models/label-popover';
-import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzPopoverComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-label',
   standalone: true,
-  imports: [SmzTooltipDirective, CommonModule, PopoverModule, SmzButtonComponent],
+  imports: [SmzTooltipDirective, CommonModule, SmzPopoverComponent, SmzButtonComponent],
   host: { class: 'flex flex-row items-center' },
   template: `
     @if(showLabel) {
@@ -24,11 +23,11 @@ import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
       }
 
       @if(popover != null) {
-        <p-popover #op>
+        <ui-popover #op>
             <ng-template #content>
                 <div [innerHTML]="popover.content"></div>
             </ng-template>
-        </p-popover>
+        </ui-popover>
         <button smzButton [icon]="popover.buttonIcon" [rounded]="true" [text]="true" [styleClass]="popover.buttonStyleClass" (click)="op.show($event)"></button>
       }
 

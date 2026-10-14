@@ -4,13 +4,13 @@ import { SmzSVGWrapper } from './models/smz-svg-wrapper';
 import { SmzSvgState, SmzSvgPin, SmzSvgRoot, SmzSvgTooltipData, SmzSvgFeature, SmzSvgBaseFeature } from './models/smz-svg';
 import { SVG } from '@svgdotjs/svg.js';
 import '@svgdotjs/svg.panzoom.js';
-import { Popover } from 'primeng/popover';
 import { filter } from 'rxjs';
 import { isEmpty } from '../../builders/common/utils';
 import { Container, Element } from '@svgdotjs/svg.js';
 import { GetElementById } from './utils/smz-svg-helper';
 import { toDecimal, Wait } from '../../common/utils/utils';
 import { SmzSvgWorldCoordinates } from './models/world-coordinates';
+import { SmzPopoverComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-svg',
@@ -20,7 +20,7 @@ import { SmzSvgWorldCoordinates } from './models/world-coordinates';
 })
 
 export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
-  @ViewChild(Popover) public overlayPanel: Popover;
+  @ViewChild(SmzPopoverComponent) public overlayPanel: SmzPopoverComponent;
   @Input() public state: SmzSvgState;
   public pins: SmzSvgPin[] = [];
   public draw: SmzSVGWrapper;
@@ -598,7 +598,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
   public show(event: MouseEvent, content: string): void {
     this.tooltipContent = content;
 
-    if (!this.overlayPanel.render) {
+    if (!this.overlayPanel.overlayVisible) {
       this.overlayPanel.show(event);
     }
 
@@ -606,7 +606,7 @@ export class SmzSvgComponent implements OnChanges, AfterViewInit, OnDestroy {
 
   public hide(): void {
 
-    if (this.overlayPanel.render) {
+    if (this.overlayPanel.overlayVisible) {
       this.overlayPanel.hide();
     }
 

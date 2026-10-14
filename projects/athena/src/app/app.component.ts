@@ -6,15 +6,15 @@ import { PrimeNG } from 'primeng/config';
 import { MenuCreation, MenuHelperService, ThemeManagerService } from '@ngx-smz/core';
 import { RouterOutlet } from '@angular/router';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
-import { ToastModule } from 'primeng/toast';
 import { SmzUILayout } from '@ngx-smz/layout';
+import { SmzToastContainerComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
   imports: [
     RouterOutlet,
     ProteusModule,
-    ToastModule,
+    SmzToastContainerComponent,
     RbkAccessControlModule,
     NgxSmzFaqsModule
   ],

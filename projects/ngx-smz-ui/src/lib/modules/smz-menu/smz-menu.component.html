@@ -1,7 +1,7 @@
 
 @switch (behavior) {
   @case ('overlay') {
-    <smz-menu-items #actionMenu [popup]="true" [model]="menuItems" appendTo="body"></smz-menu-items>
+    <ui-menu #actionMenu [popup]="true" [model]="menuItems" appendTo="body"></ui-menu>
     <button smzButton id="action-button" type="button" [attr.data-testid]="testId" [styleClass]="[buttonClass, styleClass]" [icon]="icon" (click)="toggle($event, actionMenu)"></button>
   }
   @case ('inline') {

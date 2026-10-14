@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { DrawerModule } from 'primeng/drawer';
 import { SharedModule } from 'primeng/api';
 
 import { SmzSideContentComponent } from './smz-side-content.component';
+import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
     CommonModule,
-    DrawerModule,
+    SmzDrawerComponent,
     SharedModule,
   ],
   exports: [

@@ -8,6 +8,13 @@ import {
   SmzButtonSize,
   SmzButtonVariant,
   SmzCheckboxComponent,
+  SmzDialogComponent,
+  SmzDrawerComponent,
+  SmzMenuItem,
+  SmzMenuListComponent,
+  SmzMessageService,
+  SmzPopoverComponent,
+  SmzTemplateDirective,
   SmzDividerComponent,
   SmzIconComponent,
   SmzInputTextDirective,
@@ -32,7 +39,12 @@ import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo
     SmzBadgeComponent,
     SmzButtonComponent,
     SmzCheckboxComponent,
+    SmzDialogComponent,
     SmzDividerComponent,
+    SmzDrawerComponent,
+    SmzMenuListComponent,
+    SmzPopoverComponent,
+    SmzTemplateDirective,
     SmzIconComponent,
     SmzInputTextDirective,
     SmzMessageComponent,
@@ -55,6 +67,20 @@ export class UiKitDemoComponent {
   public readonly tones: SmzSeverity[] = ['primary', 'secondary', 'success', 'warning', 'danger'];
   public readonly variants: SmzButtonVariant[] = ['solid', 'outlined', 'text'];
   public readonly sizes: SmzButtonSize[] = ['sm', 'md', 'lg'];
+
+  private readonly messages = inject(SmzMessageService);
+
+  public readonly dialogVisible = signal(false);
+  public readonly drawerVisible = signal(false);
+  public readonly menuItems: SmzMenuItem[] = [
+    { label: 'Arquivo', items: [
+      { label: 'Novo', icon: 'pi pi-plus', command: () => this.toast('success', 'Novo item') },
+      { label: 'Abrir', icon: 'pi pi-folder-open', command: () => this.toast('info', 'Abrir') },
+    ] },
+    { separator: true },
+    { label: 'Excluir', icon: 'pi pi-trash', command: () => this.toast('error', 'Excluir') },
+    { label: 'Desabilitado', disabled: true },
+  ];
 
   public readonly darkMode = signal(false);
   public readonly loading = signal(false);
@@ -81,6 +107,10 @@ export class UiKitDemoComponent {
     else {
       document.documentElement.removeAttribute('data-smz-mode');
     }
+  }
+
+  public toast(severity: string, summary: string): void {
+    this.messages.add({ severity, summary, detail: 'Mensagem de exemplo do ui-toast.' });
   }
 
   public simulateLoading(): void {

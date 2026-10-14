@@ -10,10 +10,9 @@ import { ContextMenuModule } from 'primeng/contextmenu';
 import { SharedModule } from 'primeng/api';
 import { NgxSmzMenuModule } from '../smz-menu/smz-menu.module';
 import { SmzDataTransformTreePipe } from './pipes/data-transform-tree.pipe';
-import { MenuModule } from 'primeng/menu';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
-import { SmzButtonComponent, SmzInputTextDirective, SmzSkeletonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzInputTextDirective, SmzMenuListComponent, SmzSkeletonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -35,7 +34,7 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzSkeletonComponent, SmzToo
     SmzInputTextDirective,
     SmzSkeletonComponent,
     NgxSmzMenuModule,
-    MenuModule,
+    SmzMenuListComponent,
     IconFieldModule,
     InputIconModule
   ],

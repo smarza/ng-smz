@@ -104,6 +104,30 @@
   </section>
 
   <section>
+    <h2 id="overlays" class="mb-3 text-ui-lg">Overlays</h2>
+    <div class="flex flex-wrap items-center gap-3">
+      <button smzButton label="Dialog" (click)="dialogVisible.set(true)"></button>
+      <button smzButton label="Drawer" variant="outlined" (click)="drawerVisible.set(true)"></button>
+      <button smzButton label="Popover" variant="outlined" severity="secondary" (click)="pop.toggle($event)"></button>
+      <button smzButton label="Menu" variant="outlined" severity="secondary" (click)="menu.toggle($event)"></button>
+      <button smzButton label="Toast" variant="outlined" severity="success" (click)="toast('success', 'Salvo com sucesso')"></button>
+      <button smzButton label="Toast erro" variant="outlined" severity="danger" (click)="toast('error', 'Algo deu errado')"></button>
+    </div>
+    <ui-popover #pop [style]="{ width: '18rem' }">Conteudo do popover ancorado ao botao.</ui-popover>
+    <ui-menu #menu [model]="menuItems" [popup]="true" />
+    <ui-dialog header="Dialog de exemplo" [(visible)]="dialogVisible" [style]="{ width: '28rem' }" [dismissableMask]="true">
+      Conteudo do dialog.
+      <ng-template smzTemplate="footer">
+        <button smzButton label="Cancelar" variant="text" severity="secondary" (click)="dialogVisible.set(false)"></button>
+        <button smzButton label="Confirmar" (click)="dialogVisible.set(false)"></button>
+      </ng-template>
+    </ui-dialog>
+    <ui-drawer header="Drawer de exemplo" position="right" [(visible)]="drawerVisible">
+      <p class="p-4">Conteudo do drawer.</p>
+    </ui-drawer>
+  </section>
+
+  <section>
     <h2 id="progress" class="mb-3 text-ui-lg">Progress bar, skeleton e ícone</h2>
     <ui-progress-bar [value]="progress()" />
     <div class="mt-3 flex items-center gap-3">

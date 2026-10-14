@@ -20,12 +20,12 @@ import { SmzExcelsBuilder } from '../../../../builders/smz-excels/excels-builder
 import { SmzExcelState } from '../../../smz-excels/models/smz-excel-table';
 import { AuthenticationSelectors } from '../../../../state/global/authentication/authentication.selectors';
 import { SmzExcelFontDefinitions, SmzExcelThemeDefinitions } from '../../../smz-excels/models/smz-excel-definitions';
-import { ObjectUtils } from 'primeng/utils';
 import { isBoolean } from 'lodash-es';
 import { ApplicationActions } from '../../../../state/global/application/application.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { Table } from 'primeng/table';
 import { buildSmzTableTestId, resolveSmzTableRowId } from '../../models/smz-table-test-ids';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-table',
@@ -746,7 +746,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
 
   private resolveData(data: any, field: string): { result: string } {
     if (data == null) return { result: '' };
-    return { result: ObjectUtils.resolveFieldData(data, field) };
+    return { result: SmzObjectUtils.resolveFieldData(data, field) };
   }
 
   public onRowSelection(context: SmzTableContext): void {

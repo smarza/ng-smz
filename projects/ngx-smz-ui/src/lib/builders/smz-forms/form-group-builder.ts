@@ -19,7 +19,6 @@ import { SmzFormViewdata } from '../../modules/smz-forms/models/form-viewdata';
 import { Observable } from 'rxjs';
 import sortBy from 'lodash-es/sortBy';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
-import { ObjectUtils } from 'primeng/utils';
 import { SmzDataSourceTreeBuilder } from '../smz-trees/data-source-tree-builder';
 import { getFirstElement, isArray } from '../../common/utils/utils';
 import { SmzTreeNodeUtilityBuilder } from '../smz-trees/tree-nodes-utility-builder';
@@ -31,6 +30,7 @@ import { SmzFormCustomTooltipBuilder } from './smz-form-custom-tooltip-builder';
 import { SmzFormPopoverBuilder } from './smz-form-popover-builder';
 import { SmzFormTooltipHelpBuilder } from './smz-form-tooltip-help-builder';
 import { SmzFormConditionalTooltipBuilder } from './smz-form-conditional-tooltip-builder';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export { SmzFormCustomTooltipBuilder, SmzFormPopoverBuilder, SmzFormTooltipHelpBuilder, SmzFormConditionalTooltipBuilder };
 
@@ -1117,10 +1117,10 @@ export class SmzFormDropdownBuilder<T, TResponse> extends SmzFormInputBuilder<Sm
         let inputValue;
 
         if (this.groupBuilderRef.formBuilderRef.formState.behaviors.flattenResponse) {
-          inputValue = ObjectUtils.resolveFieldData(data.data, `${this._dropdownInput.propertyName}Id`);
+          inputValue = SmzObjectUtils.resolveFieldData(data.data, `${this._dropdownInput.propertyName}Id`);
         }
         else {
-          inputValue = ObjectUtils.resolveFieldData(data.data, this._dropdownInput.propertyName)?.id;
+          inputValue = SmzObjectUtils.resolveFieldData(data.data, this._dropdownInput.propertyName)?.id;
         }
 
         if (this.groupBuilderRef.formBuilderRef.formState.isDebug) {

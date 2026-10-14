@@ -1,4 +1,3 @@
-import { ObjectUtils } from 'primeng/utils';
 import { SmzContentType, SmzCustomContent, SmzDataTransform, SmzExportableContentType, SmzIconContent } from '../../modules/smz-tables/models/content-types';
 import { SmzEditableType } from '../../modules/smz-tables/models/editable-types';
 import { SmzFilterType } from '../../modules/smz-tables/models/filter-types';
@@ -12,6 +11,7 @@ import { LOCALE_ID } from '@angular/core';
 import { getCurrencySymbol, getLocaleCurrencyCode } from '@angular/common';
 import { SmzHeaderActionsBuilder } from './column-header-action-builder';
 import { ColumnFieldName, ColumnFieldValue } from './column-field-value';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TData>, TData> {
   protected that: T;
@@ -72,7 +72,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
           exportAs: undefined,
           isExportable: true,
           /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature */
-          dataCallback: (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : ObjectUtils.resolveFieldData(item, field),
+          dataCallback: (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : SmzObjectUtils.resolveFieldData(item, field),
           header
         },
         editable: {
@@ -530,8 +530,8 @@ export class SmzDataTransformColumnBuilder<TData, TField extends string = string
       throw new Error(`You need to setExportAs before ignoreTransformOnExport for the field ${this.columnRef.field}`);
     }
 
-    /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature, ObjectUtils */
-    this.columnRef.export.dataCallback = (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : ObjectUtils.resolveFieldData(item, this.columnRef.field);
+    /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature, SmzObjectUtils */
+    this.columnRef.export.dataCallback = (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : SmzObjectUtils.resolveFieldData(item, this.columnRef.field);
     return this;
   }
 

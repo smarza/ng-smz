@@ -1,8 +1,9 @@
 /* eslint-disable max-len -- long clipPath template strings */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call -- DOM APIs */
-import { DomHandler } from 'primeng/dom';
-import { ZIndexUtils } from 'primeng/utils';
 import { SmzDialogOverlayPanel } from '../models/smz-dialogs';
+// TEMP(primeng-exit): compartilha a pilha de z-index com os overlays do PrimeNG ate as Fases 4-5 trocarem select/datepicker.
+import { ZIndexUtils } from 'primeng/utils';
+import { SmzDomHandler } from '@ngx-smz/ui-kit';
 
 export class DialogOverlayPanel {
   private target: HTMLElement;
@@ -19,7 +20,7 @@ export class DialogOverlayPanel {
   }
 
   public kill(): void {
-    DomHandler.removeClass(this.target, 'pointer-events-none');
+    SmzDomHandler.removeClass(this.target, 'pointer-events-none');
   }
 
   public initializeOverlay(): void {
@@ -36,7 +37,7 @@ export class DialogOverlayPanel {
 
   private handleOverlayClip(): void {
 
-    DomHandler.addClass(this.target, 'pointer-events-none');
+    SmzDomHandler.addClass(this.target, 'pointer-events-none');
 
     const position = this.target.getBoundingClientRect();
     const screen = this.mask.getBoundingClientRect();
@@ -70,7 +71,7 @@ export class DialogOverlayPanel {
     this.overlayClip.style.zIndex = this.mask.style.zIndex;
     this.container.style.setProperty('width', this.config.width);
     this.container.style.setProperty('height', this.config.height);
-    DomHandler.addClass(this.container, 'p-overlaypanel');
+    SmzDomHandler.addClass(this.container, 'p-overlaypanel');
   }
 
   private handleOverlayDepth(): void {
@@ -108,7 +109,7 @@ export class DialogOverlayPanel {
     this.container.style.setProperty('--overlayArrowLeft', `${arrowLeft}px`);
 
     if (containerOffset.top < targetOffsetTop) {
-      DomHandler.addClass(this.container, 'p-overlaypanel-flipped');
+      SmzDomHandler.addClass(this.container, 'p-overlaypanel-flipped');
     }
 
   }

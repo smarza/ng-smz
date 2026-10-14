@@ -3,14 +3,14 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RbkPipesModule } from '../rbk-utils/pipes/rbk-pipes.module';
 import { SmzSvgComponent } from './smz-svg.component';
-import { PopoverModule } from 'primeng/popover';
+import { SmzPopoverComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     RbkPipesModule,
-    PopoverModule
+    SmzPopoverComponent
   ],
   exports: [
     SmzSvgComponent

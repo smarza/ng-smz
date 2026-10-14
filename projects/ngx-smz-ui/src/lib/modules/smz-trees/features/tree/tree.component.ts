@@ -9,8 +9,8 @@ import { getTreeNodeFromKey, isArray, uuidv4 } from '../../../../common/utils/ut
 import { TreeHelperService } from '../../services/tree-helper.service';
 import { SmzNodeHelper, resolveTreeNodeSelection } from '../../models/node-helper';
 import { Tree, TreeNodeCollapseEvent, TreeNodeDropEvent, TreeNodeExpandEvent, TreeNodeSelectEvent, TreeNodeUnSelectEvent } from 'primeng/tree';
-import { Menu } from 'primeng/menu';
 import { SmzTreeDynamicMenuBuilder } from '../../../../builders/smz-trees/tree-builder';
+import { SmzMenuListComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-tree',
@@ -301,7 +301,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     this.selectionChange.emit(event.node);
   }
 
-  public onRowMenuOpen(node: TreeNode, menuComponent: Menu, event: any): void {
+  public onRowMenuOpen(node: TreeNode, menuComponent: SmzMenuListComponent, event: any): void {
     if (this.state.menu.isVisible) {
       this.menuItems = this.convertMenu(this.state.menu.getDynamicItems(new SmzTreeDynamicMenuBuilder(), node), node);
       menuComponent.toggle(event);
