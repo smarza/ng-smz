@@ -8,7 +8,7 @@ import { SmzCardsState } from '@ngx-smz/core';
   template: `
   @if (state != null) {
     <smz-ui-cards [state]="state">
-      <ng-template pTemplate="header" let-node>
+      <ng-template smzTemplate="header" let-node>
         <span>Header Template Here</span>
       </ng-template>
     </smz-ui-cards>

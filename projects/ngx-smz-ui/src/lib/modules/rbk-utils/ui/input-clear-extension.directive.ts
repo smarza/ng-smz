@@ -1,7 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector */
 import { Directive, Input, OnInit, EventEmitter, OnDestroy } from '@angular/core';
-import { TreeTable } from 'primeng/treetable';
-import { Table } from 'primeng/table';
 import { takeWhile } from 'rxjs/operators';
 
 @Directive({
@@ -9,7 +7,7 @@ import { takeWhile } from 'rxjs/operators';
   standalone: false
 })
 export class InputClearExtensionDirective implements OnInit, OnDestroy {
-    @Input() public rbkInputClearExtension: { table: TreeTable | Table, component: any };
+    @Input() public rbkInputClearExtension: { table: any, component: any };
     private isDirectiveActive = true;
 
     constructor() {

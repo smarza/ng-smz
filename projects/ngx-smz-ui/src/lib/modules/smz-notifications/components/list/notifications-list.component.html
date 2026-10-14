@@ -2,7 +2,7 @@
 
   <smz-ui-table #smzTable [items]="(notifications$ | async) | filterBy : ['status'] : currentFolder.status" [state]="tableState" [loading]="hasRuningRequest" (selectionChange)="onSelect($event)">
 
-    <ng-template pTemplate="caption" let-primeTable>
+    <ng-template smzTemplate="caption" let-primeTable>
       @if (uiConfig.rbkUtils.notifications.showRefreshButton) {
         <button smzButton smzRipple type="button" icon="fa-solid fa-rotate" smzTooltip="Atualizar" class="mr-3" (click)="refresh()" [rounded]="true" variant="text" styleClass="p-button-plain"></button>
       }
@@ -15,7 +15,7 @@
     </ng-template>
 
     <!-- CONTEÚDOS COM OVERRIDE -->
-    <ng-template pTemplate="content" let-item let-col="col">
+    <ng-template smzTemplate="content" let-item let-col="col">
 
       @switch (col.field) {
         @case ('searchData') {

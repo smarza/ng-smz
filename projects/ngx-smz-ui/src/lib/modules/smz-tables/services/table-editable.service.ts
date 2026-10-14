@@ -4,8 +4,7 @@ import { isSimpleNamedEntity, removeElementFromArray, setNestedObject } from '..
 import { EditableChanges, EditableRowContext } from '../models/editable-model';
 import { SmzEditableType } from '../models/editable-types';
 import { SmzTableState } from '../models/table-state';
-// import { Table } from '../../prime/table/table';
-import { Table } from 'primeng/table';
+import { Table } from '../ui-table/ui-table';
 import { SmzTransactionsService } from './smz-transactions.service';
 import { takeWhile } from 'rxjs/operators';
 import { TableFormsService } from './table-forms.service';

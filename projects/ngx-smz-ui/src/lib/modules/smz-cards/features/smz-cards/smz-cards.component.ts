@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, ElementRef, inject, Input, OnInit, QueryList, Renderer2, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { isEmpty } from 'lodash-es';
-import { PrimeTemplate } from 'primeng/api';
 import { SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
-import { SmzDataViewComponent } from '@ngx-smz/ui-kit';
+import { SmzDataViewComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-cards',
@@ -18,7 +17,7 @@ export class SmzCardsComponent implements OnInit, AfterContentInit, AfterViewIni
   private readonly renderer = inject(Renderer2);
   private readonly cdr = inject(ChangeDetectorRef);
   @ViewChild(SmzDataViewComponent) public dataView: SmzDataViewComponent;
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @Input() public state: SmzCardsState<any>;
   public headerTemplate: TemplateRef<any>;
   public contentTemplates: { type: string, template: TemplateRef<any> }[] = [];

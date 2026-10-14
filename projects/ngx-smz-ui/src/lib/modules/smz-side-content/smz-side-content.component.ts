@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/no-output-on-prefix */
 import { AfterContentInit, Component, ContentChildren, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { PrimeTemplate } from 'primeng/api';
 import { LayoutUiActions } from '../../state/ui/layout/layout.actions';
 import { SmzSideContent, SmzSideContentDefault } from './models/side-content';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-side-content',
@@ -14,7 +14,7 @@ import { SmzSideContent, SmzSideContentDefault } from './models/side-content';
 })
 
 export class SmzSideContentComponent implements OnInit, AfterContentInit, OnChanges, OnDestroy {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @Input() public config: SmzSideContent;
   @Input() public visible = false;
   @Input() public position: 'left' | 'right';

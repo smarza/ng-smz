@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { SharedModule } from 'primeng/api';
 import { NewAthenaLayoutComponent } from './layout.component';
 import { OutletModule } from '../../features/outlet/outlet.module';
 import { SmzAthenaTopbarModule } from './components/topbar/topbar.module';
@@ -8,12 +7,13 @@ import { SmzAthenaFooterModule } from './components/footer/footer.module';
 import { AthenaAssistanceModule } from './components/assistance/assistance.module';
 import { SmzAthenaHorizontalMenuModule } from './components/horizontal-menu/horizontal-menu.module';
 import { SmzTenantSwitchComponent } from '../../features/tenant-switch/tenant-switch.component';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [NewAthenaLayoutComponent],
   imports: [
     CommonModule,
-    SharedModule,
+    SmzTemplateDirective,
     OutletModule,
     SmzAthenaTopbarModule,
     SmzAthenaFooterModule,
@@ -23,7 +23,7 @@ import { SmzTenantSwitchComponent } from '../../features/tenant-switch/tenant-sw
   ],
   exports: [
     NewAthenaLayoutComponent,
-    SharedModule
+    SmzTemplateDirective
   ]
 })
 export class NewAthenaLayoutModule { }

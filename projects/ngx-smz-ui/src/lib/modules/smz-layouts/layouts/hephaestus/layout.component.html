@@ -1,6 +1,6 @@
 <smz-ui-outlet>
 
-  <ng-template pTemplate="layout">
+  <ng-template smzTemplate="layout">
 
     @if (state$ | async; as state) {
       <div class="layout-wrapper" [ngClass]="state.wrapperClass">
@@ -9,7 +9,7 @@
           @if (routerListener.data.layout.mode === 'full' || routerListener.data.layout.mode === 'topbar-only') {
             <smz-ui-hephaestus-topbar [notifications]="notifications" [profile]="profile">
               @if (headerExtrasTemplate != null) {
-                <ng-template pTemplate="headerExtras">
+                <ng-template smzTemplate="headerExtras">
                   <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
                 </ng-template>
               }
@@ -25,7 +25,7 @@
             @if (!routerListener.data.layout.hideFooter) {
               <smz-ui-hephaestus-footer>
                 @if (footerExtrasTemplate != null) {
-                  <ng-template pTemplate="footerExtras">
+                  <ng-template smzTemplate="footerExtras">
                     <ng-container *ngTemplateOutlet="footerExtrasTemplate"></ng-container>
                   </ng-template>
                 }
@@ -42,7 +42,7 @@
 
   </ng-template>
 
-  <ng-template #content pTemplate="content">
+  <ng-template #content smzTemplate="content">
     <ng-content></ng-content>
   </ng-template>
 

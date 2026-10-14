@@ -794,7 +794,7 @@ new SmzTableBuilder<SampleProduct>()
     .table
   .build();`;
 
-const SNIPPET_ROW_EXPANSION = `// Expand rows to show extra content via pTemplate="rowContent" on smz-ui-table.
+const SNIPPET_ROW_EXPANSION = `// Expand rows to show extra content via smzTemplate="rowContent" on smz-ui-table.
 new SmzTableBuilder<SampleProduct>()
   .withTableTestId('row-expansion')
   .setTitle('Row Expansion')
@@ -812,7 +812,7 @@ new SmzTableBuilder<SampleProduct>()
 
 // Template:
 // <smz-ui-table [state]="state" [items]="items">
-//   <ng-template pTemplate="rowContent" let-row>
+//   <ng-template smzTemplate="rowContent" let-row>
 //     <div>Extra details for {{ row.name }}</div>
 //   </ng-template>
 // </smz-ui-table>`;

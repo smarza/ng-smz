@@ -12,7 +12,6 @@ import { SmzRawTypeComponent } from './components/types/raw/raw-type.component';
 import { SmzCardsContentSelectorDirective } from './directives/content-selector.directive';
 import { NgxSmzMenuModule } from '../smz-menu/smz-menu.module';
 import { SafeContentPipeModule } from '../../common/pipes/safe-html.pipe';
-import { SharedModule } from 'primeng/api';
 import { SmzInfoATypeComponent } from './components/types/info-a/info-a-type.component';
 import { NgxSmzDataPipesModule } from '../../common/data-pipes/data-pipes.module';
 import { ButtonActionsDirective } from './directives/button-actions.directive';
@@ -24,11 +23,11 @@ import { SmzFlipCardTypeComponent } from './components/types/flip-card/flip-card
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
 import { SmzCardsResetContextPipe } from './pipes/reset-context.pipe';
 import { NgVarModule } from '../../common/directives/ng-var/ng-var.module';
-import { SmzButtonComponent, SmzDataViewComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzSelectComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzDataViewComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzSelectComponent, SmzTemplateDirective, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 @NgModule({
   imports: [
     CommonModule,
-    SharedModule,
+    SmzTemplateDirective,
     SmzDataViewComponent,
     SmzButtonComponent,
     SmzInputTextDirective,
@@ -45,7 +44,7 @@ import { SmzButtonComponent, SmzDataViewComponent, SmzIconFieldComponent, SmzInp
     SmzIconFieldComponent,
     SmzInputIconComponent
   ],
-  exports: [SmzCardsComponent, SmzGridItemComponent, SharedModule],
+  exports: [SmzCardsComponent, SmzGridItemComponent, SmzTemplateDirective],
   declarations: [
     // Features
     SmzCardsComponent,

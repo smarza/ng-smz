@@ -3,7 +3,7 @@
 
   <smz-ui-table #smzdt [items]="users" [state]="tableState" [loading]="false">
 
-    <ng-template pTemplate="caption" let-primeTable>
+    <ng-template smzTemplate="caption" let-primeTable>
       @for (action of (uiConfig.rbkUtils.authorization.users.pageActions | smzFlattenMenu : null); track action) {
         @if (action.visible) {
           <button smzButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [styleClass]="action.styleClass" [disabled]="action.disabled"></button>
@@ -18,7 +18,7 @@
     </ng-template>
 
     <!-- CONTEÚDOS COM OVERRIDE -->
-    <ng-template pTemplate="content" let-item let-col="col">
+    <ng-template smzTemplate="content" let-item let-col="col">
 
       @switch (col.field) {
         @case ('displayName') {

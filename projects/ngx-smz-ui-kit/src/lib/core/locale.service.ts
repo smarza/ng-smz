@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Injectable, signal } from '@angular/core';
+import { Subject } from 'rxjs';
 
 /** Textos e calendario localizados usados pelos componentes do kit. Mesmas chaves do `Translation` do PrimeNG. */
 export interface SmzTranslation {
@@ -126,6 +127,39 @@ const DEFAULTS: SmzTranslation = {
   emptyFilterMessage: 'No results found',
 };
 
+/** Chaves de traducao usadas pelos componentes (mesmos valores do `TranslationKeys` do PrimeNG). */
+export const SmzTranslationKeys = {
+  STARTS_WITH: 'startsWith',
+  CONTAINS: 'contains',
+  NOT_CONTAINS: 'notContains',
+  ENDS_WITH: 'endsWith',
+  EQUALS: 'equals',
+  NOT_EQUALS: 'notEquals',
+  NO_FILTER: 'noFilter',
+  LT: 'lt',
+  LTE: 'lte',
+  GT: 'gt',
+  GTE: 'gte',
+  IS: 'is',
+  IS_NOT: 'isNot',
+  BEFORE: 'before',
+  AFTER: 'after',
+  CLEAR: 'clear',
+  APPLY: 'apply',
+  MATCH_ALL: 'matchAll',
+  MATCH_ANY: 'matchAny',
+  ADD_RULE: 'addRule',
+  REMOVE_RULE: 'removeRule',
+  ACCEPT: 'accept',
+  REJECT: 'reject',
+  CHOOSE: 'choose',
+  UPLOAD: 'upload',
+  CANCEL: 'cancel',
+  PENDING: 'pending',
+  EMPTY_MESSAGE: 'emptyMessage',
+  EMPTY_FILTER_MESSAGE: 'emptyFilterMessage',
+} as const;
+
 /**
  * Textos e nomes de calendario dos componentes do kit. O app (ou a core) chama `setTranslation` com o locale ativo.
  * Substitui `PrimeNG.setTranslation` / `getTranslation`.
@@ -137,8 +171,19 @@ export class SmzLocaleService {
   /** Traducao atual (signal: componentes reagem a mudancas de idioma). */
   public readonly translation = this.state.asReadonly();
 
+  /** Emite quando a traducao muda (para componentes que guardam rotulos em cache). */
+  public readonly translationObserver = new Subject<SmzTranslation>();
+
+  /** Modos de filtro oferecidos por tipo de coluna (`text`, `numeric`, `date`). */
+  public filterMatchModeOptions: Record<string, string[]> = {
+    text: ['startsWith', 'contains', 'notContains', 'endsWith', 'equals', 'notEquals'],
+    numeric: ['equals', 'notEquals', 'lt', 'lte', 'gt', 'gte'],
+    date: ['dateIs', 'dateIsNot', 'dateBefore', 'dateAfter'],
+  };
+
   public setTranslation(translation: SmzTranslation | null | undefined): void {
     this.state.set({ ...DEFAULTS, ...(translation ?? {}) });
+    this.translationObserver.next(this.state());
   }
 
   public getTranslation<T = string>(key: string): T {

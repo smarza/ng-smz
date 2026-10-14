@@ -8,17 +8,17 @@
             <ng-container *ngVar="items | treeItems : state as treeItems">
               <smz-ui-tree #treeComponent [items]="treeItems" [state]="state.tree.state" (selectionChange)="selectionChanged($event)" [styleClass]="state.tree.styleClass">
                 @if (headerTemplate != null) {
-                  <ng-template pTemplate="header">
+                  <ng-template smzTemplate="header">
                     <ng-container *ngTemplateOutlet="headerTemplate; context: { $implicit: state, component: treeContainer, items: treeItems }"></ng-container>
                   </ng-template>
                 }
                 @if (toolbarTemplate != null) {
-                  <ng-template pTemplate="toolbar">
+                  <ng-template smzTemplate="toolbar">
                     <ng-container *ngTemplateOutlet="toolbarTemplate; context: { $implicit: state, component: treeContainer, items: treeItems }"></ng-container>
                   </ng-template>
                 }
                 @for (content of contentTemplates; track content) {
-                  <ng-template let-node [pTemplate]="'type:' + content.type">
+                  <ng-template let-node [smzTemplate]="'type:' + content.type">
                     <ng-container *ngTemplateOutlet="content.template; context: { $implicit: node }"></ng-container>
                   </ng-template>
                 }

@@ -11,13 +11,13 @@ import { Observable } from 'rxjs';
   template: `
   <button smzButton label="Extract Viewport" (click)="getViewport()" styleClass="p-button-ghost"></button>
   <smz-ui-table table [items]="items$ | async" [state]="state">
-    <ng-template pTemplate="rowContent" let-item>
+    <ng-template smzTemplate="rowContent" let-item>
       <div class="grid grid-nogutter justify-start items-start">
         <div [innerHTML]="item | prettyjson: [true, 3]"></div>
       </div>
     </ng-template>
     <!-- CONTEÚDOS COM OVERRIDE -->
-    <ng-template pTemplate="content" let-item let-col="col">
+    <ng-template smzTemplate="content" let-item let-col="col">
   
       @switch (col.field) {
         @case ('status.name') {

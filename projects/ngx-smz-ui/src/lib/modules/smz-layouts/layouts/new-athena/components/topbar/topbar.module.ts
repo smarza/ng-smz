@@ -3,9 +3,8 @@ import { NgModule } from '@angular/core';
 import { NewAthenaTopbarComponent } from './topbar.component';
 import { RouterModule } from '@angular/router';
 import { AthenaTopbarActionsModule } from '../topbar-actions/topbar-actions.module';
-import { SharedModule } from 'primeng/api';
 import { SmzResponsiveComponent } from '../../../../../smz-responsive/smz-responsive.component';
-import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
+import { SmzDrawerComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [NewAthenaTopbarComponent],
@@ -14,7 +13,7 @@ import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
     RouterModule,
     SmzDrawerComponent,
     AthenaTopbarActionsModule,
-    SharedModule,
+    SmzTemplateDirective,
     SmzResponsiveComponent
   ],
   exports: [NewAthenaTopbarComponent]

@@ -171,7 +171,7 @@ test.describe('SmzFormGroupBuilder', () => {
 
   test('tree — relabel on second .tree() call', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-group-builder-tree');
-    await expect(page.locator('p-treeselect').getByText('Tree field renamed', { exact: true })).toBeVisible();
+    await expect(page.locator('ui-tree-select').getByText('Tree field renamed', { exact: true })).toBeVisible();
   });
 
   test('password (smoke) — password field mount', async ({ page }) => {

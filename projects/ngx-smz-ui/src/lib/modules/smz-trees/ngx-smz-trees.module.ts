@@ -1,16 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
 import { FormsModule } from '@angular/forms';
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
 import { NgxSmzDataInfoModule } from '../smz-data-info/smz-data-info.module';
 import { SmzTreeComponent } from './features/tree/tree.component';
-import { TreeModule } from 'primeng/tree';
-import { ContextMenuModule } from 'primeng/contextmenu';
-import { SharedModule } from 'primeng/api';
 import { NgxSmzMenuModule } from '../smz-menu/smz-menu.module';
 import { SmzDataTransformTreePipe } from './pipes/data-transform-tree.pipe';
-import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective, SmzMenuListComponent, SmzSkeletonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective, SmzMenuListComponent, SmzSkeletonComponent, SmzTemplateDirective, SmzTooltipDirective, SmzUiTreeComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -19,15 +15,14 @@ import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzIn
   ],
   imports: [
     CommonModule,
-    SharedModule,
-    TableModule,
+    SmzTemplateDirective,
     SmzButtonComponent,
     FormsModule,
     ClickStopPropagationModule,
     NgxSmzDataInfoModule,
     SmzTooltipDirective,
-    ContextMenuModule,
-    TreeModule,
+    SmzMenuListComponent,
+    SmzUiTreeComponent,
     SmzTooltipDirective,
     SmzInputTextDirective,
     SmzSkeletonComponent,
@@ -38,7 +33,7 @@ import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzIn
   ],
   exports: [
     SmzTreeComponent,
-    SharedModule
+    SmzTemplateDirective
   ],
 })
 export class NgxSmzTreesModule { }

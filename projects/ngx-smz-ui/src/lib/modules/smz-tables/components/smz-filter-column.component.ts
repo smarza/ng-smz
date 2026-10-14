@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectorRef, Component, ContentChildren, ElementRef, Input, QueryList, Renderer2, TemplateRef, ViewChild, OnDestroy } from '@angular/core';
-import { PrimeTemplate } from 'primeng/api';
-import { ColumnFilter } from 'primeng/table';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
+import { ColumnFilter } from '../ui-table/ui-table';
 
 @Component({
   selector: 'smz-column-filter',
@@ -19,13 +19,13 @@ import { ColumnFilter } from 'primeng/table';
       <!-- TODO: [showTime]="showTime" -->
 
       @if (headerTemplate) {
-        <ng-template pTemplate="header">
+        <ng-template smzTemplate="header">
           <ng-container *ngTemplateOutlet="headerTemplate"></ng-container>
         </ng-template>
       }
 
       @if (filterTemplate) {
-        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+        <ng-template smzTemplate="filter" let-value let-filter="filterCallback">
           <ng-container *ngTemplateOutlet="filterTemplate; context: { $implicit: value, filter: filter }"></ng-container>
         </ng-template>
       }
@@ -36,7 +36,7 @@ import { ColumnFilter } from 'primeng/table';
 })
 
 export class SmzColumnFilterComponent implements AfterContentInit, OnDestroy {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @ViewChild(ColumnFilter) public columnFilter: ColumnFilter;
   @Input() public currency: string;
   @Input() public display = 'menu';

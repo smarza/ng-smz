@@ -1,20 +1,17 @@
 import { inject, Injectable } from '@angular/core';
-import { FilterService } from 'primeng/api';
 import { SimpleNamedEntity } from '../models/simple-named-entity';
 import { GlobalInjector } from './global-injector';
 import moment from 'moment';
-import { PrimeNG } from 'primeng/config';
-import { SmzFilterMatchMode, SmzLocaleService } from '@ngx-smz/ui-kit';
+import { SmzFilterMatchMode, SmzFilterService, SmzLocaleService } from '@ngx-smz/ui-kit';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PrimeConfigService {
 
-  private readonly primeConfig = inject(PrimeNG);
   private readonly smzLocale = inject(SmzLocaleService);
 
-  constructor(private filterUtils: FilterService) { }
+  constructor(private filterUtils: SmzFilterService) { }
   public init(): void {
     this.filters();
     this.setFilterMatchModeOptions();
@@ -112,7 +109,7 @@ export class PrimeConfigService {
   }
 
   private setFilterMatchModeOptions(): void {
-    this.primeConfig.filterMatchModeOptions = {
+    this.smzLocale.filterMatchModeOptions = {
       text: [
         SmzFilterMatchMode.CONTAINS,
         SmzFilterMatchMode.STARTS_WITH,
@@ -139,7 +136,6 @@ export class PrimeConfigService {
   }
 
   private setTranslation(): void {
-    this.primeConfig.setTranslation(GlobalInjector.config.locale.translation);
     this.smzLocale.setTranslation(GlobalInjector.config.locale.translation);
   }
 

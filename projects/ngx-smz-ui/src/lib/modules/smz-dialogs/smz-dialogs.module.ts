@@ -1,7 +1,6 @@
 import { NgModule, ModuleWithProviders } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { TableModule } from 'primeng/table';
 import { NgxSmzFormsModule } from '../smz-forms/smz-forms.module';
 import { InjectContentAppModule } from '../../common/modules/inject-content/inject-content.module';
 import { DialogContentManagerComponent } from './features/dialog-content-manager/dialog-content-manager.component';
@@ -43,7 +42,6 @@ import { SmzAutoFocusDirective, SmzButtonComponent, SmzMessageComponent, SmzProg
     CommonModule,
     ReactiveFormsModule,
     // ngxsModuleForFeatureDialogsState,
-    TableModule,
     SmzButtonComponent,
     SmzToolbarComponent,
     SmzMessageComponent,

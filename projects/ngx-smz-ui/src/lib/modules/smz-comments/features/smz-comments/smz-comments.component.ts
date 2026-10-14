@@ -14,8 +14,8 @@ import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
   template: `
   <!-- <mentionable-textarea [users]="users" class="w-full"></mentionable-textarea> -->
   @if (data.length > 0) {
-    <p-tree [value]="data">
-      <ng-template let-node pTemplate="default">
+    <ui-tree [value]="data">
+      <ng-template let-node smzTemplate="default">
         <!-- CONTAINER -->
         <div class="grid grid-nogutter items-start justify-start flex-nowrap gap-3 mb-3 py-1">
           <!-- AVATAR -->
@@ -38,7 +38,7 @@ import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
           </div>
         </div>
       </ng-template>
-    </p-tree>
+    </ui-tree>
   } @else {
     <smz-icon-message [icon]="'far fa-comment'" [message]="state.locale.emptyMessage" [comment]="state.locale.firstMessage"></smz-icon-message>
   }

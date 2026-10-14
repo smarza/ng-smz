@@ -6,7 +6,7 @@
       [message]="context.state.emptyFeedback.message"
       [callbackInfo]="context.state.emptyFeedback.extraInfo"
       [actions]="context.state.emptyFeedback.actionButtons">
-      <ng-template pTemplate="actions">
+      <ng-template smzTemplate="actions">
         <ng-container *ngTemplateOutlet="emptyActionsTemplate; context: { $implicit: {} }"></ng-container>
       </ng-template>
     </smz-data-info>
@@ -51,7 +51,7 @@
             (selectionChange)="emitSelection($event)"
             >
             @if (context.state.caption.isVisible) {
-              <ng-template pTemplate="caption">
+              <ng-template smzTemplate="caption">
                 <div class="grid grid-nogutter items-center gap-2" [attr.data-testid]="buildTableTestId('caption')" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
                   @if (context.state.caption.title != null) {
                     <div class="col database-title" [attr.data-testid]="buildTableTestId('title')" [innerHTML]="context.state.caption.title"></div>
@@ -94,7 +94,7 @@
                 }
               </ng-template>
             }
-            <ng-template pTemplate="header" let-columns>
+            <ng-template smzTemplate="header" let-columns>
               <tr [ngClass]="{ 'invisible-header': !context.state.header.isVisible }">
                 @if (context.state.caption.rowSelection.isEnabled) {
                   <th [ngStyle]="context.state.caption.rowSelection.ngStyle">
@@ -159,12 +159,12 @@
                           @case (filterTypes.dropdown) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField + '.id'" matchMode="dropdown" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
                                   <ui-select appendTo="body" [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id"></ui-select>
                                 </ng-template>
                               </smz-column-filter>
@@ -173,12 +173,12 @@
                           @case (filterTypes.multiselect) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField" matchMode="in" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
                                   <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
@@ -187,12 +187,12 @@
                           @case (filterTypes.multiselect_array) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField" matchMode="array-some" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
                                   <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : true" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
@@ -201,12 +201,12 @@
                           @case (filterTypes.multiselect_string) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField" matchMode="multiselectByString" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
                                   <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField : filterField : null : true : false : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
@@ -242,7 +242,7 @@
                 </tr>
               }
             </ng-template>
-            <ng-template pTemplate="body" let-item let-editing="editing" let-rowIndex="rowIndex" let-columns="columns">
+            <ng-template smzTemplate="body" let-item let-editing="editing" let-rowIndex="rowIndex" let-columns="columns">
               <tr #editableRowElement
                 [pEditableRow]="item"
                 tableItemAction
@@ -285,7 +285,7 @@
                       <span class="p-column-title">{{ col.header }}</span>
                       <p-cellEditor>
                         <!-- CELULAR COM EDITOR -->
-                        <ng-template pTemplate="input">
+                        <ng-template smzTemplate="input">
                           @switch (col.editable.type) {
                             @case (editableTypes.none) {
                               <smz-table-content class="cursor-default" [ngClass]="col.content.contentStyleClass" [col]="col" [contentTypes]="contentTypes" [item]="item" [rowIndex]="rowIndex" [contentTemplate]="contentTemplate"></smz-table-content>
@@ -363,7 +363,7 @@
                           }
                         </ng-template>
                         <!-- CELULAR COM CONTEÚDO -->
-                        <ng-template pTemplate="output">
+                        <ng-template smzTemplate="output">
                           <smz-table-content
                             [col]="col"
                             [smzTooltip]="col.content.tooltip != null ? col.content.tooltip(item) : null"
@@ -453,7 +453,7 @@
                 </tr>
               }
             </ng-template>
-            <ng-template pTemplate="emptymessage" let-columns>
+            <ng-template smzTemplate="emptymessage" let-columns>
               <tr>
                 <td [attr.colspan]="columns.length + ((context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) ? 1 : 0) + (context.state.caption.rowSelection.isEnabled ? 1 : 0) + (context.state.rowExpansion.isEnabled ? 1 : 0)" [ngStyle]="{ 'text-align': 'center' }">
                   <div [innerHtml]="context.state.emptyFeedback.message"></div>

@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment -- timer().subscribe and Message from primeng */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment -- timer().subscribe and Message */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access -- Message.detail */
-import { Message } from 'primeng/api/message';
+import { SmzToastMessage as Message } from '@ngx-smz/ui-kit';
 import { Observable, Subscription, timer } from 'rxjs';
 
 export function debounceDistinctMessage(delay: number): (source: Observable<Message>) => Observable<Message> {

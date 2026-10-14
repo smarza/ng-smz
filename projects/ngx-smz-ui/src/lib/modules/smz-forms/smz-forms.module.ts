@@ -51,14 +51,13 @@ import { InputListInlineCrudComponent } from './components/input-list/input-list
 import { InputListBatchCrudComponent } from './components/input-list/input-list-batch-crud.component';
 import { InputTextButtonComponent } from './components/input-text-button/input-text-button.component';
 import { FormSubmitComponent } from './features/form-submit/form-submit.component';
-import { TreeSelectModule } from 'primeng/treeselect';
 import { SmzInputAutocompleteTagArea } from './components/input-autocomplete-tag-area/smz-input-autocomplete-tag-area.component';
 import { SmzAutocompleteSelectorComponent } from './components/input-autocomplete-tag-area/smz-autocomplete-selector-component';
 import { SmzSmartTagModule } from './directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagModule } from './directives/smart-autocomplete-tag.directive';
 import { GetCurrentMultiselectOptionsPipe } from './components/linked-multi-select/get-current-multiselect-options.pipe';
 import { LabelComponent } from './components/label.component';
-import { SmzAutoFocusDirective, SmzButtonComponent, SmzCheckboxComponent, SmzColorPickerComponent, SmzDatePickerComponent, SmzDialogService, SmzInputMaskComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzListboxComponent, SmzMessageComponent, SmzMultiSelectComponent, SmzPasswordComponent, SmzPopoverComponent, SmzRadioButtonComponent, SmzSelectComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzAutoFocusDirective, SmzButtonComponent, SmzCheckboxComponent, SmzColorPickerComponent, SmzDatePickerComponent, SmzDialogService, SmzInputMaskComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzListboxComponent, SmzMessageComponent, SmzMultiSelectComponent, SmzPasswordComponent, SmzPopoverComponent, SmzRadioButtonComponent, SmzSelectComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective, SmzTreeSelectComponent } from '@ngx-smz/ui-kit';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
   behaviors: {
@@ -233,7 +232,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     NgxSmzDataPipesModule,
     SmzButtonComponent,
     SmzAutoFocusDirective,
-    TreeSelectModule,
+    SmzTreeSelectComponent,
     SmzAutocompleteSelectorComponent,
     SmzSmartTagModule,
     SmzSmartAutocompleteTagModule,

@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, guard-for-in, no-cond-assign */
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
-import { PrimeTemplate } from 'primeng/api';
 import { SmzContentType, SmzExportableContentType } from '../../models/content-types';
 import { SmzFilterType } from '../../models/filter-types';
 import { SmzTableState, SmzTableContext, SmzTableViewportStateData } from '../../models/table-state';
@@ -8,7 +7,6 @@ import { SmzTableColumn } from '../../models/table-column';
 import { SmzEditableType } from '../../models/editable-types';
 import { TableEditableService } from '../../services/table-editable.service';
 import { TableFormsService } from '../../services/table-forms.service';
-// import { Table } from '../../../prime/table/table';
 import { shorten, uuidv4 } from '../../../../common/utils/utils';
 import { TableHelperService } from '../../services/table-helper.service';
 import { SmzExportableColumn, SmzExportDialogData } from '../../../smz-export-dialog/smz-export-dialog.model';
@@ -23,9 +21,9 @@ import { SmzExcelFontDefinitions, SmzExcelThemeDefinitions } from '../../../smz-
 import { isBoolean } from 'lodash-es';
 import { ApplicationActions } from '../../../../state/global/application/application.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
-import { Table } from 'primeng/table';
+import { Table } from '../../ui-table/ui-table';
 import { buildSmzTableTestId, resolveSmzTableRowId } from '../../models/smz-table-test-ids';
-import { SmzFilterMetadata, SmzObjectUtils } from '@ngx-smz/ui-kit';
+import { SmzFilterMetadata, SmzObjectUtils, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-table',
@@ -37,7 +35,7 @@ import { SmzFilterMetadata, SmzObjectUtils } from '@ngx-smz/ui-kit';
 export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentInit, OnChanges, OnDestroy {
   public uiConfig = GlobalInjector.config;
   public tableKey = uuidv4();
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @ViewChild('dt') public table: Table<any>;
   @ViewChild('columnMultiselect') public columnMultiselect: any;
   @Input() public state: SmzTableState;

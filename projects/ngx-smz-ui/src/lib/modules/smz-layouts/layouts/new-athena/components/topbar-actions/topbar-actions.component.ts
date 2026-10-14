@@ -16,7 +16,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
       <smz-responsive class="col grid grid-nogutter w-full items-center justify-start gap-5">
 
         <!-- LANDSCAPE -->
-        <ng-template pTemplate="landscape">
+        <ng-template smzTemplate="landscape">
 
           <span class="col extras-container justify-end extras-container">
             @if (headerExtrasTemplate != null) {
@@ -48,7 +48,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
         </ng-template>
 
         <!-- PORTRAIT -->
-        <ng-template pTemplate="portrait">
+        <ng-template smzTemplate="portrait">
 
           <span class="col extras-container justify-end extras-container">
             @if (headerExtrasTemplate != null) {

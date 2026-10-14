@@ -12,10 +12,10 @@ import { Store } from '@ngxs/store';
     <div style="height: 675px;">
       <ng-container *ngClone="items$ | async as items">
         <smz-ui-tree #smzTree [items]="items" [state]="state" [selection]="selection" (selectedNodes)="selectionChanged($event)">
-          <ng-template pTemplate="type:AuditTemplate" let-node>
+          <ng-template smzTemplate="type:AuditTemplate" let-node>
             <span (click)="log(smzTree)">Template => {{ node.label }}</span>
           </ng-template>
-          <ng-template pTemplate="type:disk" let-node>
+          <ng-template smzTemplate="type:disk" let-node>
             <span>disk => {{ node.label }}</span>
           </ng-template>
         </smz-ui-tree>

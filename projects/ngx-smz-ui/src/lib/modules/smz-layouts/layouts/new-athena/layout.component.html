@@ -1,6 +1,6 @@
 <smz-ui-outlet>
 
-  <ng-template pTemplate="layout">
+  <ng-template smzTemplate="layout">
 
     @if (state$ | async; as state) {
       <div class="layout-wrapper" [ngClass]="state.wrapperClass">
@@ -8,12 +8,12 @@
         @if (routerListener.data.layout.mode === 'full' || routerListener.data.layout.mode === 'topbar-only') {
           <smz-ui-new-athena-topbar [notifications]="notifications" [profile]="profile">
             @if (headerExtrasLandscapeTemplate != null) {
-              <ng-template pTemplate="headerExtrasLandscape">
+              <ng-template smzTemplate="headerExtrasLandscape">
                 <ng-container *ngTemplateOutlet="headerExtrasLandscapeTemplate"></ng-container>
               </ng-template>
             }
             @if (headerExtrasPortraitTemplate != null) {
-              <ng-template pTemplate="headerExtrasPortrait">
+              <ng-template smzTemplate="headerExtrasPortrait">
                 <ng-container *ngTemplateOutlet="headerExtrasPortraitTemplate"></ng-container>
               </ng-template>
             }
@@ -36,7 +36,7 @@
           @if (!routerListener.data.layout.hideFooter) {
             <smz-ui-new-athena-footer>
               @if (footerExtrasTemplate != null) {
-                <ng-template pTemplate="footerExtras">
+                <ng-template smzTemplate="footerExtras">
                   <ng-container *ngTemplateOutlet="footerExtrasTemplate"></ng-container>
                 </ng-template>
               }
@@ -48,7 +48,7 @@
 
   </ng-template>
 
-  <ng-template #content pTemplate="content">
+  <ng-template #content smzTemplate="content">
     <ng-content></ng-content>
   </ng-template>
 

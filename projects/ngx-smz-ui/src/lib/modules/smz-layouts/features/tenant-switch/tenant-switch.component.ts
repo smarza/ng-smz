@@ -9,13 +9,12 @@ import { FormsModule } from '@angular/forms';
 import { SwitchTenant } from '../../../smz-access/models/switch-tenant';
 import { AuthenticationActions } from '../../../../state/global/authentication/authentication.actions';
 import { AuthenticationSelectors } from '../../../../state/global/authentication/authentication.selectors';
-import { SharedModule } from 'primeng/api';
 import { showSwitchTenantDialog } from './show-tenant-switch-dialog';
-import { SmzSelectChangeEvent, SmzSelectComponent } from '@ngx-smz/ui-kit';
+import { SmzSelectChangeEvent, SmzSelectComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-tenant-switch',
-  imports: [CommonModule, SmzSelectComponent, FormsModule, SharedModule],
+  imports: [CommonModule, SmzSelectComponent, FormsModule, SmzTemplateDirective],
   host: { class: 'h-full relative' },
   styles: [
     '.smz-tenant-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'

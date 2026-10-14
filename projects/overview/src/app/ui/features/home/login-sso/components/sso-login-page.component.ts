@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationActions, GlobalInjector, NgxSmzFormsModule, SimpleEntity, SmzFormBuilder, SmzLoginBuilder, SmzLoginModule, SmzLoginState, SmzTextPattern, TenantsSelectors, getFirst, nameof } from '@ngx-smz/core';
-import { SharedModule } from 'primeng/api';
 import { NavigateToExternalSsoUrl } from '../sso-redirect-function';
 import { ActivatedRoute } from '@angular/router';
 import { SsoSessionLoginPayload, UsernameLoginPayload } from '../sso-login-payload';
@@ -9,7 +8,7 @@ import { SsoAuthActions } from '../states/sso-auth.actions';
 import { Location } from '@angular/common';
 import { SsoLoginEnviroment, ssoEnvironment } from '../sso.environment';
 import { environment } from '../../../../../../environments/environment';
-import { SmzButtonComponent } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 interface SsoSessionLoginData {
   tenant?: SimpleEntity<string>;
@@ -25,7 +24,7 @@ interface UsernameLoginData {
   selector: 'sso-login-page',
   template: '@if (state != null) {<smz-ui-login [state]="state"></smz-ui-login>}',
   imports: [
-    SharedModule,
+    SmzTemplateDirective,
     SmzButtonComponent,
     NgxSmzFormsModule,
     SmzLoginModule

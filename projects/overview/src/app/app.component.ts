@@ -22,7 +22,7 @@ import { SmzButtonComponent } from '@ngx-smz/ui-kit';
   template: `
 <smz-ui-new-athena-layout [profile]="menuService.profile">
   <router-outlet></router-outlet>
-  <ng-template pTemplate="headerExtras">
+  <ng-template smzTemplate="headerExtras">
     <div class="col grid grid-nogutter items-center justify-start flex-nowrap gap-4">
       <div class="col">mega</div>
       <div>search</div>

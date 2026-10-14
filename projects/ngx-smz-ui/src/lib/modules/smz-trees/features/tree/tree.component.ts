@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
-import { PrimeTemplate, TreeDragDropService } from 'primeng/api';
 import { SmzTreeDragEvent, SmzTreeDragResult } from '../../models/drag-and-drop';
 import { SmzTreeMenuItem } from '../../models/tree-menu-item';
 import { SmzTreeNode } from '../../models/tree-node';
@@ -8,21 +7,19 @@ import { SmzTreeContext, SmzTreeState } from '../../models/tree-state';
 import { getTreeNodeFromKey, isArray, uuidv4 } from '../../../../common/utils/utils';
 import { TreeHelperService } from '../../services/tree-helper.service';
 import { SmzNodeHelper, resolveTreeNodeSelection } from '../../models/node-helper';
-import { Tree, TreeNodeCollapseEvent, TreeNodeDropEvent, TreeNodeExpandEvent, TreeNodeSelectEvent, TreeNodeUnSelectEvent } from 'primeng/tree';
 import { SmzTreeDynamicMenuBuilder } from '../../../../builders/smz-trees/tree-builder';
-import { SmzMenuListComponent, SmzUiMenuItem, SmzUiTreeNode } from '@ngx-smz/ui-kit';
+import { SmzMenuListComponent, SmzTemplateDirective, SmzTreeDropEvent, SmzTreeNodeEvent, SmzUiMenuItem, SmzUiTreeComponent, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-tree',
   templateUrl: './tree.component.html',
   changeDetection: ChangeDetectionStrategy.Default,
-  providers: [TreeDragDropService],
   standalone: false
 })
 export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   public treeKey = uuidv4();
-  @ViewChild(Tree) public dt: Tree;
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ViewChild(SmzUiTreeComponent) public dt: SmzUiTreeComponent;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @Input() public state: SmzTreeState;
   @Input() public items: unknown[] = [];
   public treeItems: SmzTreeNode<unknown>[] = [];
@@ -267,11 +264,11 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     // }
   }
 
-  public onUnselected(event: TreeNodeUnSelectEvent): void {
+  public onUnselected(event: SmzTreeNodeEvent): void {
     this.selectedNodes.emit(this.primeSelection);
   }
 
-  public onSelected(event: TreeNodeSelectEvent): void {
+  public onSelected(event: SmzTreeNodeEvent): void {
 
     // TODO: O prime 17 não atualiza o objeto com a seleção no mesmo ciclo.
     setTimeout(() => {
@@ -285,15 +282,15 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     }, 0);
   }
 
-  public onExpanded(event: TreeNodeExpandEvent): void {
+  public onExpanded(event: SmzTreeNodeEvent): void {
     this.nodeExpanded.emit({ node: event.node });
   }
 
-  public onCollapsed(event: TreeNodeCollapseEvent): void {
+  public onCollapsed(event: SmzTreeNodeEvent): void {
     this.nodeCollapsed.emit({ node: event.node });
   }
 
-  public onContextMenuOpen(event: TreeNodeCollapseEvent): void {
+  public onContextMenuOpen(event: SmzTreeNodeEvent): void {
     if (this.state.menu.isVisible) {
       this.menuItems = this.convertMenu(this.state.menu.getDynamicItems(new SmzTreeDynamicMenuBuilder(), event.node), event.node);
       this.cdr.markForCheck();
@@ -455,7 +452,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   // Inicialmente ele verifica se a operação é permitida e envia o accept para o prime, entretanto
   // o dados do evento só podem ser lidos depois de um tempo pre-definido porque o parent do nó
   // só é atualizado depois que a ui processa a operação.
-  public onDropped(event: TreeNodeDropEvent): void {
+  public onDropped(event: SmzTreeDropEvent): void {
     const isAllowed = this.check(event);
 
     if (isAllowed) {
@@ -520,7 +517,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     this.refreshTreeView();
   }
 
-  // PrimeNG Tree (OnPush) ignores in-place `expanded` mutations. Replacing the root
+  // PrimeNG SmzUiTreeComponent (OnPush) ignores in-place `expanded` mutations. Replacing the root
   // node objects forces p-treeNode to recreate and read the new expansion state.
   private refreshTreeView(): void {
     if (this.treeItems == null) {
@@ -586,7 +583,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
 
 
   // Método que verifica se uma operação é permitida ou não, baseado nas regras da configuração
-  public check(event: TreeNodeDropEvent): boolean {
+  public check(event: SmzTreeDropEvent): boolean {
     // console.log(`D&D: Dropped [${event.dragNode.label} (${event.dragNode.type})] into [${event.dropNode.label} (${event.dropNode.type})], index=${event.index}`);
 
     // if (event.dropNode.data.isVirtual == null) {

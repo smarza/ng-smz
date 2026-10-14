@@ -8,7 +8,7 @@ import { SmzTimelineState } from '@ngx-smz/core';
   template: `
   @if (state != null) {
     <smz-ui-timeline [state]="state">
-      <ng-template pTemplate="header" let-node>
+      <ng-template smzTemplate="header" let-node>
         <span>teste</span>
       </ng-template>
     </smz-ui-timeline>

@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectionStrategy, Component, ContentChildren, inject, Input, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { PrimeTemplate } from 'primeng/api';
 import { LayoutUiSelectors } from '../../../../../../state/ui/layout/layout.selectors';
 import { UiAthenaActions } from '../../state/ui-layout.actions';
 import { SmzNotification } from '../../../../core/models/notifications';
 import { UiAthenaSelectors } from '../../state/ui-layout.selectors';
 import { MenuType } from '../../../../core/models/menu-types';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
-import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
+import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-athena-topbar',
@@ -18,7 +17,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
   standalone: false
 })
 export class AthenaTopbarComponent implements AfterContentInit {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   public topbarTitle$ = inject(Store).select(LayoutUiSelectors.topbarTitle);
   public appLogo$ = inject(Store).select(LayoutUiSelectors.appContentLogo);
   public layout$ = inject(Store).select(UiAthenaSelectors.layout);

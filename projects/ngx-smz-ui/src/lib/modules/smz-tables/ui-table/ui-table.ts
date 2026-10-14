@@ -30,15 +30,37 @@ import {
   ViewEncapsulation
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FilterService, OverlayService, PrimeTemplate, SharedModule, TableState, TranslationKeys } from 'primeng/api';
-import { PaginatorModule } from 'primeng/paginator';
-import { Scroller, ScrollerModule } from 'primeng/scroller';
-import { ScrollerOptions } from 'primeng/api';
 import { Subject, Subscription } from 'rxjs';
 import { isArray } from '../../../common/utils/utils';
-import { SmzTableContextColumn } from '../../smz-tables/models/table-column';
-import { PrimeNG } from 'primeng/config';
-import { SmzBlockableUi, SmzButtonComponent, SmzCheckboxComponent, SmzConnectedOverlayScrollHandler, SmzDatePickerComponent, SmzDomHandler, SmzFilterMatchMode, SmzFilterMetadata, SmzFilterOperator, SmzInputNumberComponent, SmzInputTextDirective, SmzObjectUtils, SmzSelectButtonComponent, SmzSelectComponent, SmzSelectItem, SmzSortMeta, SmzZIndex, smzUniqueId } from '@ngx-smz/ui-kit';
+import { SmzTableContextColumn } from '../models/table-column';
+import { SmzFilterService, SmzLocaleService, SmzPaginatorComponent, SmzTemplateDirective, SmzTranslationKeys, SmzBlockableUi, SmzButtonComponent, SmzCheckboxComponent, SmzConnectedOverlayScrollHandler, SmzDatePickerComponent, SmzDomHandler, SmzFilterMatchMode, SmzFilterMetadata, SmzFilterOperator, SmzInputNumberComponent, SmzInputTextDirective, SmzObjectUtils, SmzSelectButtonComponent, SmzSelectComponent, SmzSelectItem, SmzSortMeta, SmzZIndex, smzUniqueId } from '@ngx-smz/ui-kit';
+
+/** Estado persistido da tabela (storage de sessao/local). */
+export interface TableState {
+  first?: number;
+  rows?: number;
+  sortField?: string;
+  sortOrder?: number;
+  multiSortMeta?: SmzSortMeta[];
+  filters?: { [s: string]: SmzFilterMetadata | SmzFilterMetadata[] };
+  columnWidths?: string;
+  tableWidth?: string;
+  columnOrder?: string[];
+  expandedRowKeys?: { [s: string]: boolean };
+  selection?: any;
+  selectionKeys?: any;
+}
+
+/** Notificacao de cliques em overlays (para que paineis de filtro nao fechem ao interagir com outros overlays). */
+@Injectable({ providedIn: 'root' })
+export class TableOverlayService {
+  private clickSource = new Subject<any>();
+  clickObservable = this.clickSource.asObservable();
+
+  add(event: any): void {
+    this.clickSource.next(event);
+  }
+}
 
 @Injectable()
 export class TableService {
@@ -94,7 +116,7 @@ export class TableService {
           #container
           [ngStyle]="style"
           [class]="styleClass"
-          [ngClass]="{ 'p-datatable p-component': true, 'p-datatable-hoverable-rows': rowHover || selectionMode, 'p-datatable-scrollable': scrollable, 'p-datatable-flex-scrollable': scrollable && scrollHeight === 'flex' }"
+          [ngClass]="{ 'p-datatable p-component': true, 'p-datatable-hoverable-rows': rowHover || selectionMode, 'p-datatable-scrollable': scrollable, 'p-datatable-flex-scrollable': scrollable && scrollHeight === 'flex', 'p-datatable-striped': stripedRows, 'p-datatable-sm': size === 'small', 'p-datatable-lg': size === 'large' }"
           [attr.id]="id"
           >
           @if (loading && showLoader) {
@@ -108,57 +130,24 @@ export class TableService {
             </div>
           }
           @if (paginator && (paginatorPosition === 'top' || paginatorPosition == 'both')) {
-            <p-paginator
+            <ui-paginator
               [rows]="rows"
               [first]="first"
               [totalRecords]="totalRecords"
               [pageLinkSize]="pageLinks"
-              styleClass="p-paginator-top"
+              styleClass="smz-paginator-top"
               [alwaysShow]="alwaysShowPaginator"
-              (onPageChange)="onPageChange($event)"
+              (pageChanged)="onPageChange($event)"
               [rowsPerPageOptions]="rowsPerPageOptions"
-              [templateLeft]="paginatorLeftTemplate"
-              [templateRight]="paginatorRightTemplate"
-              [dropdownAppendTo]="paginatorDropdownAppendTo"
-              [dropdownScrollHeight]="paginatorDropdownScrollHeight"
               [currentPageReportTemplate]="currentPageReportTemplate"
               [showFirstLastIcon]="showFirstLastIcon"
-              [dropdownItemTemplate]="paginatorDropdownItemTemplate"
               [showCurrentPageReport]="showCurrentPageReport"
-              [showJumpToPageDropdown]="showJumpToPageDropdown"
-              [showJumpToPageInput]="showJumpToPageInput"
               [showPageLinks]="showPageLinks"
-            ></p-paginator>
+            ></ui-paginator>
           }
 
           <div #wrapper class="p-datatable-wrapper" [ngStyle]="{ maxHeight: virtualScroll ? '' : scrollHeight }">
-            @if (virtualScroll) {
-              <p-scroller
-                #scroller
-                [items]="processedData"
-                [columns]="columns"
-                [style]="{ height: scrollHeight !== 'flex' ? scrollHeight : undefined }"
-                [scrollHeight]="scrollHeight !== 'flex' ? undefined : '100%'"
-                [itemSize]="virtualScrollItemSize || _virtualRowHeight"
-                [step]="rows"
-                [delay]="lazy ? virtualScrollDelay : 0"
-                [inline]="true"
-                [lazy]="lazy"
-                (onLazyLoad)="onLazyItemLoad($event)"
-                [loaderDisabled]="true"
-                [showSpacer]="false"
-                [showLoader]="$any(loadingBodyTemplate)"
-                [options]="virtualScrollOptions"
-                [autoSize]="true"
-                >
-                <ng-template pTemplate="content" let-items let-scrollerOptions="options">
-                  <ng-container *ngTemplateOutlet="buildInTable; context: { $implicit: items, options: scrollerOptions }"></ng-container>
-                </ng-template>
-              </p-scroller>
-            }
-            @if (!virtualScroll) {
-              <ng-container *ngTemplateOutlet="buildInTable; context: { $implicit: processedData, options: { columns } }"></ng-container>
-            }
+            <ng-container *ngTemplateOutlet="buildInTable; context: { $implicit: processedData, options: { columns } }"></ng-container>
 
             <ng-template #buildInTable let-items let-scrollerOptions="options">
               <table
@@ -205,27 +194,20 @@ export class TableService {
           </div>
 
           @if (paginator && (paginatorPosition === 'bottom' || paginatorPosition == 'both')) {
-            <p-paginator
+            <ui-paginator
               [rows]="rows"
               [first]="first"
               [totalRecords]="totalRecords"
               [pageLinkSize]="pageLinks"
-              styleClass="p-paginator-bottom"
+              styleClass="smz-paginator-bottom"
               [alwaysShow]="alwaysShowPaginator"
-              (onPageChange)="onPageChange($event)"
+              (pageChanged)="onPageChange($event)"
               [rowsPerPageOptions]="rowsPerPageOptions"
-              [templateLeft]="paginatorLeftTemplate"
-              [templateRight]="paginatorRightTemplate"
-              [dropdownAppendTo]="paginatorDropdownAppendTo"
-              [dropdownScrollHeight]="paginatorDropdownScrollHeight"
               [currentPageReportTemplate]="currentPageReportTemplate"
               [showFirstLastIcon]="showFirstLastIcon"
-              [dropdownItemTemplate]="paginatorDropdownItemTemplate"
               [showCurrentPageReport]="showCurrentPageReport"
-              [showJumpToPageDropdown]="showJumpToPageDropdown"
-              [showJumpToPageInput]="showJumpToPageInput"
               [showPageLinks]="showPageLinks"
-            ></p-paginator>
+            ></ui-paginator>
           }
 
           @if (summaryTemplate) {
@@ -248,13 +230,13 @@ export class TableService {
   providers: [TableService],
   changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['./table.css'],
+  styleUrls: ['./ui-table.css'],
   host: {
     class: 'p-element'
   },
   standalone: false
 })
-export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlockableUi, OnChanges, OnDestroy {
+export class Table<RowData = any> implements OnInit, AfterViewInit, AfterContentInit, SmzBlockableUi, OnChanges, OnDestroy {
     @Input() frozenColumns: any[];
 
     @Input() frozenValue: any[];
@@ -357,7 +339,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
 
     @Input() virtualScrollItemSize: number;
 
-    @Input() virtualScrollOptions: ScrollerOptions;
+    @Input() virtualScrollOptions: any;
 
     @Input() virtualScrollDelay = 250;
 
@@ -388,6 +370,10 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
     @Input() showLoader = true;
 
     @Input() rowHover: boolean;
+
+    @Input() stripedRows: boolean;
+
+    @Input() size: 'small' | 'large' | null | undefined;
 
     @Input() customSort: boolean;
 
@@ -471,9 +457,9 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
 
     @ViewChild('tfoot') tableFooterViewChild: ElementRef;
 
-    @ViewChild('scroller') scroller: Scroller;
+    scroller: any;
 
-    @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+    @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
 
     /* @deprecated */
     _virtualRowHeight = 28;
@@ -620,9 +606,9 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
     styleElement: any;
 
     responsiveStyleElement: any;
-    filterService = inject(FilterService);
+    filterService = inject(SmzFilterService);
 
-    constructor(public el: ElementRef, public zone: NgZone, public tableService: TableService, public cd: ChangeDetectorRef, public overlayService: OverlayService) {}
+    constructor(public el: ElementRef, public zone: NgZone, public tableService: TableService, public cd: ChangeDetectorRef, public overlayService: TableOverlayService) {}
 
     ngOnInit() {
       if (this.lazy && this.lazyLoadOnInit) {
@@ -1670,6 +1656,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
                 }
                 else {
                   column = this.findColumnByKey(columnKey);
+                  filterFieldValuePath = columnKey;
                 }
 
                 if (!column) {
@@ -3951,7 +3938,7 @@ export class CancelEditableRow {
   standalone: false
 })
 export class CellEditor implements AfterContentInit {
-    @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+    @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
 
     inputTemplate: TemplateRef<any>;
 
@@ -4558,9 +4545,9 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     @ViewChild('icon') icon: ElementRef;
 
-    @ContentChildren(PrimeTemplate) templates: QueryList<any>;
+    @ContentChildren(SmzTemplateDirective) templates: QueryList<any>;
 
-    constructor(public el: ElementRef, public dt: Table, public renderer: Renderer2, public config: PrimeNG, public overlayService: OverlayService) {}
+    constructor(public el: ElementRef, public dt: Table, public renderer: Renderer2, public config: SmzLocaleService, public overlayService: TableOverlayService) {}
 
     overlaySubscription: Subscription;
 
@@ -4618,8 +4605,8 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     generateOperatorOptions() {
       this.operatorOptions = [
-        { label: this.config.getTranslation(TranslationKeys.MATCH_ALL), value: SmzFilterOperator.AND },
-        { label: this.config.getTranslation(TranslationKeys.MATCH_ANY), value: SmzFilterOperator.OR }
+        { label: this.config.getTranslation(SmzTranslationKeys.MATCH_ALL), value: SmzFilterOperator.AND },
+        { label: this.config.getTranslation(SmzTranslationKeys.MATCH_ANY), value: SmzFilterOperator.OR }
       ];
     }
 
@@ -4776,7 +4763,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
       case 'visible':
         this.overlay = event.element;
         document.body.appendChild(this.overlay);
-        SmzZIndex.set('overlay', this.overlay, this.config.zIndex.overlay);
+        SmzZIndex.set('overlay', this.overlay, 1000);
         SmzDomHandler.absolutePosition(this.overlay, this.icon.nativeElement);
         this.bindDocumentClickListener();
         this.bindDocumentResizeListener();
@@ -4850,23 +4837,23 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
     }
 
     get applyButtonLabel(): string {
-      return this.config.getTranslation(TranslationKeys.APPLY);
+      return this.config.getTranslation(SmzTranslationKeys.APPLY);
     }
 
     get clearButtonLabel(): string {
-      return this.config.getTranslation(TranslationKeys.CLEAR);
+      return this.config.getTranslation(SmzTranslationKeys.CLEAR);
     }
 
     get addRuleButtonLabel(): string {
-      return this.config.getTranslation(TranslationKeys.ADD_RULE);
+      return this.config.getTranslation(SmzTranslationKeys.ADD_RULE);
     }
 
     get removeRuleButtonLabel(): string {
-      return this.config.getTranslation(TranslationKeys.REMOVE_RULE);
+      return this.config.getTranslation(SmzTranslationKeys.REMOVE_RULE);
     }
 
     get noFilterLabel(): string {
-      return this.config.getTranslation(TranslationKeys.NO_FILTER);
+      return this.config.getTranslation(SmzTranslationKeys.NO_FILTER);
     }
 
     hasFilter(): boolean {
@@ -5115,7 +5102,8 @@ export class ColumnFilterFormElement implements OnInit {
 @NgModule({
   imports: [
     CommonModule,
-    PaginatorModule,
+    SmzPaginatorComponent,
+    SmzTemplateDirective,
     SmzInputTextDirective,
     SmzSelectComponent,
     SmzCheckboxComponent,
@@ -5123,12 +5111,11 @@ export class ColumnFilterFormElement implements OnInit {
     SmzButtonComponent,
     SmzSelectButtonComponent,
     SmzDatePickerComponent,
-    SmzInputNumberComponent,
-    ScrollerModule
+    SmzInputNumberComponent
   ],
   exports: [
     Table,
-    SharedModule,
+    SmzTemplateDirective,
     SortableColumn,
     FrozenColumn,
     RowGroupHeader,
@@ -5151,8 +5138,7 @@ export class ColumnFilterFormElement implements OnInit {
     SaveEditableRow,
     CancelEditableRow,
     ColumnFilter,
-    ColumnFilterFormElement,
-    ScrollerModule
+    ColumnFilterFormElement
   ],
   declarations: [
     Table,

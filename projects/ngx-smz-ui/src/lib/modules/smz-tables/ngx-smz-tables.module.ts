@@ -1,12 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SmzTableComponent } from './features/table/table.component';
-// import { TableModule } from '../prime/table/table';
-import { TableModule } from 'primeng/table';
+import { TableModule } from './ui-table/ui-table';
 import { NgxSmzDataPipesModule } from '../../common/data-pipes/data-pipes.module';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { SmzTableContextPipe } from './pipes/table-context.pipe';
-import { SharedModule } from 'primeng/api';
 import { SmzTableContentPipe } from './pipes/table-content.pipe';
 import { SmzContentIconMatchesPipe } from './pipes/content-icon-matches.pipe';
 import { SmzFilterObjectPipe } from './pipes/filter-object.pipe';
@@ -28,7 +26,7 @@ import { SmzTableContentActionsComponent } from './components/table-content-acti
 import { SmzTableCaptionButtonsComponent } from './components/table-caption-buttons/table-caption-buttons.component';
 import { RbkAccessControlModule } from '../rbk-utils/auth/guards/access-control.module';
 import { SmzTableHeaderActionsComponent } from './components/table-header-actions/table-header-actions.component';
-import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzPopoverComponent, SmzSelectComponent, SmzSkeletonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzPopoverComponent, SmzSelectComponent, SmzSkeletonComponent, SmzTemplateDirective, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -52,7 +50,7 @@ import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzI
   ],
   imports: [
     CommonModule,
-    SharedModule,
+    SmzTemplateDirective,
     TableModule,
     SmzButtonComponent,
     SmzInputTextDirective,
@@ -80,7 +78,7 @@ import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzI
   exports: [
     SmzTableComponent,
     SmzSincronizeTablePipe,
-    SharedModule
+    SmzTemplateDirective
   ],
 })
 export class NgxSmzTablesModule {

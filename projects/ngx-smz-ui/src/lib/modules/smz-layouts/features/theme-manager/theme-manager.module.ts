@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ThemeManagerComponent } from './theme-manager.component';
-import { SharedModule } from 'primeng/api';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [ThemeManagerComponent],
   imports: [
     CommonModule,
-    SharedModule,
+    SmzTemplateDirective,
   ],
   exports: [ThemeManagerComponent]
 })

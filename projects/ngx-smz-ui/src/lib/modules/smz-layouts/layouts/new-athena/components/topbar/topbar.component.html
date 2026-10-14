@@ -1,7 +1,7 @@
 @if (layout$ | async; as layout) {
   <smz-responsive class="grid grid-nogutter w-full items-center justify-start">
     <!-- LANDSCAPE -->
-    <ng-template pTemplate="landscape">
+    <ng-template smzTemplate="landscape">
       <div class="topbar clearfix">
         <div class="w-full h-full grid grid-nogutter items-center justify-start flex-nowrap" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerLandscapeTemplate" [profile]="profile" [notifications]="notifications">
           <a class="topbar-logo">
@@ -21,7 +21,7 @@
         </div>
       </ng-template>
       <!-- PORTRAIT -->
-      <ng-template pTemplate="portrait">
+      <ng-template smzTemplate="portrait">
         <div class="topbar clearfix">
           <div class="w-full h-full grid grid-nogutter items-center justify-start flex-nowrap" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerPortraitTemplate" [profile]="profile" [notifications]="notifications">
             <a class="topbar-logo max-w-[100px]">

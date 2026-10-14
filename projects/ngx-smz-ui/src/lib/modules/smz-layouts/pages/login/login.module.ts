@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SharedModule } from 'primeng/api';
 import { NgxSmzFormsModule } from '../../../smz-forms/smz-forms.module';
 import { SmzRouteData } from '../../core/models/route-layout-data';
 import { SmzLoginModule } from '../../features/login/login.module';
@@ -9,7 +8,7 @@ import { LoginComponent } from './login.component';
 import { RbkDatabaseStateGuard } from '../../../rbk-utils/utils/state/database-state.guard';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { TENANTS_STATE_NAME } from '../../../smz-access/state/tenants/tenants.state';
-import { SmzButtonComponent } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 const data: SmzRouteData = {
   layout: {
@@ -36,7 +35,7 @@ export const routerModuleForChildLoginModule = RouterModule.forChild(routes);
   declarations: [LoginComponent],
   imports: [
     CommonModule,
-    SharedModule,
+    SmzTemplateDirective,
     routerModuleForChildLoginModule,
     SmzButtonComponent,
     NgxSmzFormsModule,
@@ -44,7 +43,7 @@ export const routerModuleForChildLoginModule = RouterModule.forChild(routes);
   ],
   exports: [
     LoginComponent,
-    SharedModule
+    SmzTemplateDirective
   ]
 })
 export class LoginModule {

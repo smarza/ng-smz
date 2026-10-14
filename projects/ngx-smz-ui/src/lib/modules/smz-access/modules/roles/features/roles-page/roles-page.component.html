@@ -1,11 +1,11 @@
 <smz-ui-table [items]="roles$ | async" [state]="tableState">
 
-  <ng-template pTemplate="caption">
+  <ng-template smzTemplate="caption">
     <button smzButton type="button" class="mx-1" label="CRIAR" (click)="showCreationDialog()" [disabled]="!(canCreateClaims | rbkCanAccessAny)" severity="primary"></button>
   </ng-template>
 
   <!-- CONTEÚDOS COM OVERRIDE -->
-  <ng-template pTemplate="content" let-item let-col="col">
+  <ng-template smzTemplate="content" let-item let-col="col">
 
     @switch (col.field) {
       @case ('claims') {
