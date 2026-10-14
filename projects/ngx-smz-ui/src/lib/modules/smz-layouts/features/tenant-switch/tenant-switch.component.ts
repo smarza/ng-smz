@@ -2,7 +2,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GlobalInjector } from '../../../../common/services/global-injector';
-import { SelectChangeEvent, SelectModule } from 'primeng/select';
 import { TenantsSelectors } from '../../../smz-access/state/tenants/tenants.selectors';
 import { Store } from '@ngxs/store';
 import { TenantDetails } from '../../../smz-access/models/tenant-details';
@@ -12,10 +11,11 @@ import { AuthenticationActions } from '../../../../state/global/authentication/a
 import { AuthenticationSelectors } from '../../../../state/global/authentication/authentication.selectors';
 import { SharedModule } from 'primeng/api';
 import { showSwitchTenantDialog } from './show-tenant-switch-dialog';
+import { SmzSelectChangeEvent, SmzSelectComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-tenant-switch',
-  imports: [CommonModule, SelectModule, FormsModule, SharedModule],
+  imports: [CommonModule, SmzSelectComponent, FormsModule, SharedModule],
   host: { class: 'h-full relative' },
   styles: [
     '.smz-tenant-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
@@ -24,7 +24,7 @@ import { showSwitchTenantDialog } from './show-tenant-switch-dialog';
   changeDetection: ChangeDetectionStrategy.Default,
   template: `
   @if ((isAuthenticated$ | async) && (isSuperuserLogged$ | async) === false && showTenantSwitch) {
-    <p-select appendTo="body" [options]="userAllowedTenants$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (onChange)="onSelectorChange($event)"></p-select>
+    <ui-select appendTo="body" [options]="userAllowedTenants$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (changed)="onSelectorChange($event)"></ui-select>
   }
   `
 })
@@ -43,7 +43,7 @@ export class SmzTenantSwitchComponent implements OnInit {
   public ngOnInit(): void {
   }
 
-  public onSelectorChange(event: SelectChangeEvent): void {
+  public onSelectorChange(event: SmzSelectChangeEvent): void {
 
     if (event.originalEvent == null) {
       // Evento não foi trigado pelo usuário

@@ -83,6 +83,43 @@
     <pre class="mt-4 overflow-auto rounded-control bg-ui-surface-3 p-3 text-ui-xs">{{ form.value | json }}</pre>
   </section>
 
+  <section [formGroup]="form">
+    <h2 id="rich-forms" class="mb-3 text-ui-lg">Formularios ricos</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Select (filtro)
+        <ui-select id="rich-country" formControlName="country" [options]="countries" optionLabel="name" dataKey="id" [filter]="true" [showClear]="true" placeholder="Escolha um pais" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Multi select
+        <ui-multi-select formControlName="tags" [options]="tagOptions" optionLabel="name" dataKey="id" placeholder="Escolha tags" [filter]="true" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Select button
+        <ui-select-button formControlName="mode" [options]="modes" optionLabel="label" optionValue="value" [allowEmpty]="false" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Input number (moeda)
+        <ui-input-number formControlName="price" mode="currency" currency="BRL" locale="pt-BR" [showButtons]="true" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Date picker (data e hora)
+        <ui-date-picker formControlName="when" [showTime]="true" [showButtonBar]="true" [showIcon]="true" dateFormat="dd/mm/yy" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Input mask
+        <ui-input-mask formControlName="phone" mask="(99) 99999-9999" [unmask]="true" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Password
+        <ui-password formControlName="secret" [toggleMask]="true" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Autocomplete
+        <ui-auto-complete formControlName="fruit" [suggestions]="fruits" [dropdown]="true" (completeMethod)="searchFruits($event.query)" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Color picker
+        <ui-color-picker formControlName="color" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Icon field
+        <ui-icon-field><ui-input-icon styleClass="pi pi-search" /><input smzInputText formControlName="search" placeholder="Buscar" /></ui-icon-field>
+      </label>
+    </div>
+    <pre class="mt-4 overflow-auto rounded-control bg-ui-surface-3 p-3 text-ui-xs">{{ form.value | json }}</pre>
+  </section>
+
   <section>
     <h2 id="status" class="mb-3 text-ui-lg">Badge, tag, message e divider</h2>
     <div class="flex flex-wrap items-center gap-3">

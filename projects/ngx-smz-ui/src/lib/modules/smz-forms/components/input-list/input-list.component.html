@@ -9,23 +9,9 @@
 </smz-label>
 
 <div class="input_inner__wrapper">
-  <p-listbox
-    [options]="input.listBoxOptions"
-    [metaKeySelection]="false"
-    [checkbox]="false"
-    [filter]="input.showFilter"
-    optionLabel="name"
-    dataKey="id"
-    [listStyle]="{'height': input.height ? input.height : '200px'}"
-    [style]="{'width':'100%'}"
-    [styleClass]="input.styleClass"
-    [disabled]="input.isDisabled"
-    (onClick)="onClick($event)"
-    [readonly]="isInlineEditingEnabled"
-    [emptyMessage]="input.emptyMessage"
-    [(ngModel)]="current">
+  <ui-listbox [options]="input.listBoxOptions" [metaKeySelection]="false" [checkbox]="false" [filter]="input.showFilter" optionLabel="name" dataKey="id" [listStyle]="{'height': input.height ? input.height : '200px'}" [style]="{'width':'100%'}" [styleClass]="input.styleClass" [disabled]="input.isDisabled" (clicked)="onClick($event)" [readonly]="isInlineEditingEnabled" [emptyMessage]="input.emptyMessage" [(ngModel)]="current">
 
-    <ng-template pTemplate="header">
+    <ng-template smzTemplate="header">
       <div class="smz__list-header">
         @if (input.showAddButton && !input.allowBatchCreation) {
           <button smzButton type="button" icon="pi pi-plus" clickStopPropagation class="p-nocustom" (click)="onAdd()" [disabled]="input.limitCount != null && input.listBoxOptions?.length >= input.limitCount" smzTooltip="Adicionar novo item" [rounded]="true" variant="text"></button>
@@ -42,7 +28,7 @@
       </div>
     </ng-template>
 
-    <ng-template let-item pTemplate="item">
+    <ng-template let-item smzTemplate="item">
       <div class="grid grid-nogutter items-center w-full justify-between">
         @if (!isInlineEditingEnabled || (isInlineEditingEnabled && current !== item)) {
           @if (input.crud?.inputType === 'float') {
@@ -92,7 +78,7 @@
       </div>
     </ng-template>
 
-    <ng-template pTemplate="footer">
+    <ng-template smzTemplate="footer">
       @if (input.listBoxOptions.length === 0 && input.validatorsPreset?.isRequired) {
         <span class="col-12 smz__footer-message">*Campo obrigatório</span>
       }
@@ -103,5 +89,5 @@
         <span class="col-12 smz__footer-message">*Limite ultrapassado</span>
       }
     </ng-template>
-  </p-listbox>
+  </ui-listbox>
 </div>

@@ -5,8 +5,6 @@ import { SmzTableComponent } from './features/table/table.component';
 import { TableModule } from 'primeng/table';
 import { NgxSmzDataPipesModule } from '../../common/data-pipes/data-pipes.module';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { DatePickerModule } from 'primeng/datepicker';
 import { SmzTableContextPipe } from './pipes/table-context.pipe';
 import { SharedModule } from 'primeng/api';
 import { SmzTableContentPipe } from './pipes/table-content.pipe';
@@ -22,7 +20,6 @@ import { SmzEditableSourcePipe } from './pipes/editable-source.pipe';
 import { SmzContentErrorsPipe } from './pipes/content-errors.pipe';
 import { SmzTableValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
 import { ValidationMessagesPipe } from './components/validation-messages/validation-messages.pipe';
-import { InputNumberModule } from 'primeng/inputnumber';
 import { NgxSmzMenuModule } from '../smz-menu/smz-menu.module';
 import { ToggleButtonModule } from 'primeng/togglebutton';
 import { SmzSincronizeTablePipe } from './pipes/sincronize-table.pipe';
@@ -32,10 +29,7 @@ import { SmzTableContentActionsComponent } from './components/table-content-acti
 import { SmzTableCaptionButtonsComponent } from './components/table-caption-buttons/table-caption-buttons.component';
 import { RbkAccessControlModule } from '../rbk-utils/auth/guards/access-control.module';
 import { SmzTableHeaderActionsComponent } from './components/table-header-actions/table-header-actions.component';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { SelectModule } from 'primeng/select';
-import { SmzButtonComponent, SmzInputTextDirective, SmzPopoverComponent, SmzSkeletonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzPopoverComponent, SmzSelectComponent, SmzSkeletonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -64,9 +58,9 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzPopoverComponent, SmzSkel
     SmzButtonComponent,
     SmzInputTextDirective,
     NgxSmzDataPipesModule,
-    MultiSelectModule,
-    SelectModule,
-    DatePickerModule,
+    SmzMultiSelectComponent,
+    SmzSelectComponent,
+    SmzDatePickerComponent,
     FormsModule,
     TableItemActionsModule,
     ClickStopPropagationModule,
@@ -77,13 +71,13 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzPopoverComponent, SmzSkel
     SmzPopoverComponent,
     ReactiveFormsModule,
     SmzToggleSwitchComponent,
-    InputNumberModule,
+    SmzInputNumberComponent,
     NgxSmzMenuModule,
     ToggleButtonModule,
     NgVarModule,
     RbkAccessControlModule,
-    IconFieldModule,
-    InputIconModule
+    SmzIconFieldComponent,
+    SmzInputIconComponent
   ],
   exports: [
     SmzTableComponent,

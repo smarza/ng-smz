@@ -6,7 +6,7 @@ export type SmzInputSize = 'sm' | 'md' | 'lg';
 
 const base =
   'w-full border bg-ui-surface-1 font-ui text-ui-fg placeholder:text-ui-fg-subtle transition-colors duration-ui ' +
-  'focus:outline-none focus:ring-2 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50';
+  'focus:outline-none focus:ring-2 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger';
 
 const invalidVariant = { true: 'border-ui-danger', false: 'border-ui-line-strong' };
 

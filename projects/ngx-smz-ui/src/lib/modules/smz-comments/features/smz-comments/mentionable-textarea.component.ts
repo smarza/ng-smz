@@ -2,11 +2,10 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { ListboxModule } from 'primeng/listbox';
-import { SmzTextareaDirective } from '@ngx-smz/ui-kit';
+import { SmzListboxComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
 
 @Component({
-  imports: [FormsModule, SmzTextareaDirective, ListboxModule],
+  imports: [FormsModule, SmzTextareaDirective, SmzListboxComponent],
   selector: 'mentionable-textarea',
   template: `
     <div class="w-full">

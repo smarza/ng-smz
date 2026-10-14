@@ -1,7 +1,6 @@
 import { Injector, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { ListboxModule } from 'primeng/listbox';
 
 import { FormGroupComponent } from './features/form-group/form-group.component';
 
@@ -17,21 +16,13 @@ import { ColorPickerComponent } from './components/color-picker/color-picker.com
 import { InputTextAreaComponent } from './components/input-text-area/input-text-area.component';
 import { InputTreeComponent } from './components/input-tree/input-tree.component';
 
-import { DatePickerModule } from 'primeng/datepicker';
-import { SelectModule } from 'primeng/select';
-import { FileUploadModule } from 'primeng/fileupload';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { ColorPickerModule } from 'primeng/colorpicker';
-import { InputNumberModule } from 'primeng/inputnumber';
 
 import { NgGroupByPipeModule } from '../../common/pipes/group-by.pipe';
 import { FormFocusFirstInputDirective } from './directives/form-focus-first-input.directive';
 import { InjectContentAppModule } from '../../common/modules/inject-content/inject-content.module';
-import { PasswordModule } from 'primeng/password';
 import { CheckBoxComponent } from './components/checkbox/checkbox.component';
 import { CheckBoxGroupComponent } from './components/checkbox-group/checkbox-group.component';
 import { InputSwitchComponent } from './components/input-switch/input-switch.component';
-import { InputMaskModule } from 'primeng/inputmask';
 
 import { InputMaskComponent } from './components/input-mask/input-mask.component';
 import { SmzFormsConfig } from './smz-forms.config';
@@ -67,7 +58,7 @@ import { SmzSmartTagModule } from './directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagModule } from './directives/smart-autocomplete-tag.directive';
 import { GetCurrentMultiselectOptionsPipe } from './components/linked-multi-select/get-current-multiselect-options.pipe';
 import { LabelComponent } from './components/label.component';
-import { SmzAutoFocusDirective, SmzButtonComponent, SmzCheckboxComponent, SmzDialogService, SmzInputTextDirective, SmzMessageComponent, SmzPopoverComponent, SmzRadioButtonComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzAutoFocusDirective, SmzButtonComponent, SmzCheckboxComponent, SmzColorPickerComponent, SmzDatePickerComponent, SmzDialogService, SmzInputMaskComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzListboxComponent, SmzMessageComponent, SmzMultiSelectComponent, SmzPasswordComponent, SmzPopoverComponent, SmzRadioButtonComponent, SmzSelectComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
   behaviors: {
@@ -195,7 +186,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     CheckBoxComponent,
     CheckBoxGroupComponent,
     ColorPickerComponent,
-    SelectModule,
+    SmzSelectComponent,
     FileUploadComponent,
     FormGroupComponent,
     InputCurrencyComponent,
@@ -216,23 +207,22 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
   ],
   imports: [
     CommonModule,
-    DatePickerModule,
+    SmzDatePickerComponent,
     SmzCheckboxComponent,
     ClickStopPropagationModule,
-    ColorPickerModule,
-    SelectModule,
-    FileUploadModule,
+    SmzColorPickerComponent,
+    SmzSelectComponent,
     FormsModule,
     InjectContentAppModule,
-    InputMaskModule,
-    InputNumberModule,
+    SmzInputMaskComponent,
+    SmzInputNumberComponent,
     SmzToggleSwitchComponent,
     SmzTextareaDirective,
     SmzInputTextDirective,
-    ListboxModule,
-    MultiSelectModule,
+    SmzListboxComponent,
+    SmzMultiSelectComponent,
     NgGroupByPipeModule,
-    PasswordModule,
+    SmzPasswordComponent,
     SmzRadioButtonComponent,
     ReactiveFormsModule,
     SmzTemplatesPipeModule,

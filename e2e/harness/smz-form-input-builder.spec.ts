@@ -128,10 +128,10 @@ test.describe('SmzFormInputBuilder', () => {
   test('setVisibilityFunction — dropdown tracks checkbox state (preset-safe)', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-visibility-function-dropdown');
     await expect(page.getByText('Visible dropdown when driver is checked', { exact: true })).toHaveCount(0);
-    await expect(page.locator('p-select#visFnRegion')).toHaveCount(0);
+    await expect(page.locator('ui-select#visFnRegion')).toHaveCount(0);
     await page.locator('ui-checkbox#visFnDropdownDriver').click();
     await expect(page.getByText('Visible dropdown when driver is checked', { exact: true })).toBeVisible();
-    await expect(page.locator('p-select#visFnRegion')).toBeVisible();
+    await expect(page.locator('ui-select#visFnRegion')).toBeVisible();
   });
 
   test('addDataDependency — some runs when driver matches value', async ({ page }) => {
@@ -162,7 +162,7 @@ test.describe('SmzFormInputBuilder', () => {
 
   test('validators — range on number', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-validator-range');
-    const field = page.locator('p-inputmask#rangeField input');
+    const field = page.locator('ui-input-mask#rangeField input');
     await field.click();
     await field.fill('3');
     await field.blur();
@@ -198,7 +198,7 @@ test.describe('SmzFormInputBuilder', () => {
 
   test('validators — required clears calendar showButtonBar', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-validator-required-calendar');
-    await expect(page.locator('p-datepicker#reqCal .p-datepicker-buttonbar')).toHaveCount(0);
+    await expect(page.locator('ui-date-picker#reqCal .smz-datepicker-buttonbar')).toHaveCount(0);
   });
 
   test('placeAt — moves control before referenced property', async ({ page }) => {

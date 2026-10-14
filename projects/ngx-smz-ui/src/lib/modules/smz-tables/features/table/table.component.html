@@ -77,29 +77,14 @@
                     <button smzButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.columnVisibility.showDropdownSelector) {
-                    <p-multiSelect
-                      #columnMultiselect
-                      [attr.data-testid]="buildTableTestId('column-visibility')"
-                      class="ml-2 col-12 md:col-2"
-                      styleClass="w-full"
-                      appendTo="body"
-                      [options]="context.hideableColumns"
-                      [(ngModel)]="selectedColumns"
-                      [placeholder]="context.state.locale.columnVisibility.placeholder"
-                      [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel"
-                      optionLabel="name"
-                      dataKey="field"
-                      optionLabel="header"
-                      [filter]="true"
-                      (onPanelHide)="updateColumnsVisibility(true)"
-                      [smzTooltip]="context.state.locale.columnVisibility.pTooltip">
-                    </p-multiSelect>
+                    <ui-multi-select #columnMultiselect [attr.data-testid]="buildTableTestId('column-visibility')" class="ml-2 col-12 md:col-2" styleClass="w-full" appendTo="body" [options]="context.hideableColumns" [(ngModel)]="selectedColumns" [placeholder]="context.state.locale.columnVisibility.placeholder" [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel" optionLabel="name" dataKey="field" optionLabel="header" [filter]="true" (panelHide)="updateColumnsVisibility(true)" [smzTooltip]="context.state.locale.columnVisibility.pTooltip">
+                    </ui-multi-select>
                   }
                   @if (context.state.caption.globalFilter.isVisible) {
-                    <p-iconfield class="col-12" [ngClass]="{ 'md:col-2': !context.state.caption.globalFilter.expanded }">
-                      <p-inputicon styleClass="pi pi-search" />
+                    <ui-icon-field class="col-12" [ngClass]="{ 'md:col-2': !context.state.caption.globalFilter.expanded }">
+                      <ui-input-icon styleClass="pi pi-search"></ui-input-icon>
                       <input #inputGlobal [(ngModel)]="globalSearchInput" smzInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" [attr.data-testid]="buildTableTestId('search')" />
-                    </p-iconfield>
+                    </ui-icon-field>
                   }
                 </div>
                 @if (toolbarTemplate != null) {
@@ -180,7 +165,7 @@
                                   </div>
                                 </ng-template>
                                 <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-select appendTo="body" [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" optionLabel="name" dataKey="id"></p-select>
+                                  <ui-select appendTo="body" [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id"></ui-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -194,7 +179,7 @@
                                   </div>
                                 </ng-template>
                                 <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-multiSelect [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" optionLabel="name" dataKey="id"></p-multiSelect>
+                                  <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -208,7 +193,7 @@
                                   </div>
                                 </ng-template>
                                 <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-multiSelect [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : true" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" optionLabel="name" dataKey="id" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></p-multiSelect>
+                                  <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : true" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -222,7 +207,7 @@
                                   </div>
                                 </ng-template>
                                 <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-multiSelect [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField : filterField : null : true : false : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></p-multiSelect>
+                                  <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField : filterField : null : true : false : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -324,20 +309,8 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-inputNumber
-                                      *ngVar="col.editable.data as numberData"
-                                      [formControl]="$any(control)"
-                                      [mode]="numberData.mode"
-                                      [minFractionDigits]="numberData.minFractionDigits"
-                                      [maxFractionDigits]="numberData.maxFractionDigits"
-                                      [currency]="numberData.currency"
-                                      [useGrouping]="numberData.useGrouping"
-                                      [allowEmpty]="numberData.allowEmpty"
-                                      [showClear]="numberData.showClear"
-                                      [showButtons]="numberData.showButtons"
-                                      [prefix]="numberData.prefix"
-                                      [suffix]="numberData.suffix">
-                                    </p-inputNumber>
+                                    <ui-input-number *ngVar="col.editable.data as numberData" [formControl]="$any(control)" [mode]="numberData.mode" [minFractionDigits]="numberData.minFractionDigits" [maxFractionDigits]="numberData.maxFractionDigits" [currency]="numberData.currency" [useGrouping]="numberData.useGrouping" [allowEmpty]="numberData.allowEmpty" [showClear]="numberData.showClear" [showButtons]="numberData.showButtons" [prefix]="numberData.prefix" [suffix]="numberData.suffix">
+                                    </ui-input-number>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -370,7 +343,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-select appendTo="body" [formControl]="$any(control)" styleClass="w-full" [options]="col.editable.data | editableSource" optionLabel="name" dataKey="id" [placeholder]="$any(col.editable.data).placeholder" [showClear]="!col.editable.validatorsPreset?.isRequired" [filter]="true"></p-select>
+                                    <ui-select appendTo="body" [formControl]="$any(control)" styleClass="w-full" [options]="col.editable.data | editableSource" optionLabel="name" dataKey="id" [placeholder]="$any(col.editable.data).placeholder" [showClear]="!col.editable.validatorsPreset?.isRequired" [filter]="true"></ui-select>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -381,7 +354,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-datepicker [formControl]="$any(control)" appendTo="body" styleClass="w-full" [ngClass]="{ 'pl-5': !control.valid }"></p-datepicker>
+                                    <ui-date-picker [formControl]="$any(control)" appendTo="body" styleClass="w-full" [ngClass]="{ 'pl-5': !control.valid }"></ui-date-picker>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }

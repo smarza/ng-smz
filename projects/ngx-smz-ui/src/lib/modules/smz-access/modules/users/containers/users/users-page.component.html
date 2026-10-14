@@ -11,13 +11,8 @@
       }
 
       @if (uiConfig.rbkUtils.authorization.users.removalBehavior === 'deactivation') {
-        <p-selectButton
-          appendTo="body"
-          [options]="viewOptions"
-          [(ngModel)]="selectedView"
-          (onChange)="handleViewOptionChange($event.value)"
-          optionLabel="label" optionValue="value">
-        </p-selectButton>
+        <ui-select-button appendTo="body" [options]="viewOptions" [(ngModel)]="selectedView" (changed)="handleViewOptionChange($event.value)" optionLabel="label" optionValue="value">
+        </ui-select-button>
       }
 
     </ng-template>

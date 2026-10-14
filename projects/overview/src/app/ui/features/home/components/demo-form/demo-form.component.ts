@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { DemoTreeNode } from '../../../../../models/demo';
 import { FormGroupComponent, SmzForm, SmzDialogsService, SmzDialogBuilder, SmzFormsResponse, SmzUiBlockService, PrettyJsonPipe } from '@ngx-smz/core';
-import { FileUploadEvent, FileUploadHandlerEvent } from 'primeng/fileupload';
 
 @Component({
   standalone: false,
@@ -121,7 +120,7 @@ export class DemoFormComponent implements OnInit, OnChanges {
     this.cdf.markForCheck();
   }
 
-  public onUpload(event: FileUploadHandlerEvent): void {
+  public onUpload(event: { files: File[] }): void {
     console.log('onUpload', event);
   }
 }

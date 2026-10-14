@@ -14,8 +14,8 @@ import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzListControl } from '../../models/control-types';
 import { SimpleEntity } from '../../../../../lib/common/models/simple-named-entity';
 import { MustBeUnique } from '../../../../common/utils/custom-validations';
-import { ListboxClickEvent } from 'primeng/listbox';
 import { generateGUID } from '../../../../common/utils/guid-generator';
+import { SmzListboxClickEvent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-list',
@@ -33,7 +33,7 @@ export class InputListComponent {
   constructor(private cdf: ChangeDetectorRef, private store: Store, private actions$: Actions, public fb: UntypedFormBuilder) {
   }
 
-  public onClick(event: ListboxClickEvent): void {
+  public onClick(event: SmzListboxClickEvent): void {
     this.isInlineEditingEnabled = false;
     this.editForm = null;
 

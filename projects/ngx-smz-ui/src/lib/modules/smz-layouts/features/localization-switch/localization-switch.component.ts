@@ -9,12 +9,12 @@ import { showSwitchLocalizationDialog } from './show-localization-switch-dialog'
 import { SmzUiLocale } from '../../../../state/database/ui-localization/ui-localization.state';
 import { UiLocalizationDbSelectors } from '../../../../state/database/ui-localization/ui-localization.selectors';
 import { UiLocalizationDbActions } from '../../../../state/database/ui-localization/ui-localization.actions';
-import { SelectModule } from 'primeng/select';
+import { SmzSelectComponent } from '@ngx-smz/ui-kit';
 
 
 @Component({
   selector: 'smz-localization-switch',
-  imports: [CommonModule, SelectModule, FormsModule, SharedModule, SmzResponsiveComponent],
+  imports: [CommonModule, SmzSelectComponent, FormsModule, SharedModule, SmzResponsiveComponent],
   host: { class: 'h-full relative' },
   styles: [
     '.smz-localization-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
@@ -27,7 +27,7 @@ import { SelectModule } from 'primeng/select';
       <!-- LANDSCAPE -->
       <ng-template pTemplate="landscape">
         <div  class="h-full grid grid-nogutter items-center justify-center">
-          <p-select appendTo="body" [options]="locales$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (onChange)="onSelectorChange($event.value)">
+          <ui-select appendTo="body" [options]="locales$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (changed)="onSelectorChange($event.value)">
             <ng-template pTemplate="selectedItem">
               @if (selected) {
                 <div class="flex align-items-center gap-2">
@@ -42,7 +42,7 @@ import { SelectModule } from 'primeng/select';
                 <div>{{ locale.name }}</div>
               </div>
             </ng-template>
-          </p-select>
+          </ui-select>
         </div>
       </ng-template>
       <!-- PORTRAIT -->

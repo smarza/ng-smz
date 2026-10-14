@@ -21,7 +21,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
       [class]="current() ? 'bg-ui-primary' : 'bg-ui-line-strong'"
       [attr.aria-checked]="!!current()"
-      [disabled]="disabled()"
+      [disabled]="isDisabled()"
       (click)="toggle()"
       (blur)="touch()"
     >

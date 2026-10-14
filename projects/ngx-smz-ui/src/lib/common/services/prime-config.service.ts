@@ -4,6 +4,7 @@ import { SimpleNamedEntity } from '../models/simple-named-entity';
 import { GlobalInjector } from './global-injector';
 import moment from 'moment';
 import { PrimeNG } from 'primeng/config';
+import { SmzLocaleService } from '@ngx-smz/ui-kit';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,7 @@ import { PrimeNG } from 'primeng/config';
 export class PrimeConfigService {
 
   private readonly primeConfig = inject(PrimeNG);
+  private readonly smzLocale = inject(SmzLocaleService);
 
   constructor(private filterUtils: FilterService) { }
   public init(): void {
@@ -138,6 +140,7 @@ export class PrimeConfigService {
 
   private setTranslation(): void {
     this.primeConfig.setTranslation(GlobalInjector.config.locale.translation);
+    this.smzLocale.setTranslation(GlobalInjector.config.locale.translation);
   }
 
 }

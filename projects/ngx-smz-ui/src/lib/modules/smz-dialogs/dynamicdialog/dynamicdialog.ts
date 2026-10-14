@@ -12,9 +12,7 @@ import { DialogOverlayPanel } from './dialog-overlay-panel';
 import { SafeContentPipeModule } from '../../../common/pipes/safe-html.pipe';
 import { SmzDialogTopbarButton } from '../models/smz-dialogs';
 import { buildSmzDialogTestId, buildSmzDialogTopbarButtonTestId } from '../models/smz-dialog-test-ids';
-// TEMP(primeng-exit): compartilha a pilha de z-index com os overlays do PrimeNG ate as Fases 4-5 trocarem select/datepicker.
-import { ZIndexUtils } from 'primeng/utils';
-import { SmzAutoFocusDirective, SmzDomHandler, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzAutoFocusDirective, SmzDomHandler, SmzTooltipDirective, SmzZIndex } from '@ngx-smz/ui-kit';
 
 /** Z-index base dos dialogs modais (mesmo valor padrao do PrimeNG). */
 const MODAL_Z_INDEX = 1100;
@@ -232,7 +230,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     if (this.config.autoZIndex === false || !this.container) {
       return;
     }
-    ZIndexUtils.set('modal', this.container, (this.config.baseZIndex ?? 0) + MODAL_Z_INDEX);
+    SmzZIndex.set('modal', this.container, (this.config.baseZIndex ?? 0) + MODAL_Z_INDEX);
     this.wrapper.style.zIndex = String(parseInt(this.container.style.zIndex, 10) - 1);
   }
 
@@ -269,7 +267,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     this.unbindGlobalListeners();
 
     if (this.container && this.config.autoZIndex !== false) {
-      ZIndexUtils.clear(this.container);
+      SmzZIndex.clear(this.container);
     }
 
     if (this.config.modal !== false) {
@@ -432,7 +430,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
     const teardown = this.renderer.listen(documentTarget, 'keydown', (event: KeyboardEvent) => {
       if (event.which === 27 && this.container) {
-        if (parseInt(this.container.style.zIndex, 10) === ZIndexUtils.getCurrent()) {
+        if (parseInt(this.container.style.zIndex, 10) === SmzZIndex.getCurrent()) {
           this.hide();
         }
       }

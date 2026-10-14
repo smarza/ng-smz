@@ -6,12 +6,12 @@
       @if (uiConfig.rbkUtils.notifications.showRefreshButton) {
         <button smzButton smzRipple type="button" icon="fa-solid fa-rotate" smzTooltip="Atualizar" class="mr-3" (click)="refresh()" [rounded]="true" variant="text" styleClass="p-button-plain"></button>
       }
-      <p-selectButton appendTo="body" [options]="folders" [(ngModel)]="currentFolder" optionLabel="icon" (onChange)="currentFolder.rebuild()">
+      <ui-select-button appendTo="body" [options]="folders" [(ngModel)]="currentFolder" optionLabel="icon" (changed)="currentFolder.rebuild()">
         <ng-template #item let-item>
           <i [ngClass]="item.icon" [smzTooltip]="item.tooltip"></i>
           <span class="ml-1 text-sm">({{ item.count$ | async }})</span>
         </ng-template>
-      </p-selectButton>
+      </ui-select-button>
     </ng-template>
 
     <!-- CONTEÚDOS COM OVERRIDE -->

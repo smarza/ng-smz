@@ -26,11 +26,20 @@ Todo o plano é executado no branch `feat/primeng-exit`, criado a partir da `mai
 - **Fase 2 (detalhe):** No kit: `smzButton` (agora componente com `label`, `icon`, `iconPosition`, `rounded`, `loading`), `smzTooltip`, `smzRipple`, `smzInputText`, `smzTextarea`, `smz-checkbox` (booleano e grupo), `smz-radio-button`, `smz-toggle-switch`, `smz-badge`, `smz-tag`, `smz-divider`, `smz-skeleton`, `smz-progress-bar`, `smz-message`, `smz-icon`. Demonstrados em `/ui-kit` no `demos`.
 - **Falta na Fase 2:** trocar os usos na core, no layout e nos apps (`pButton` 47 arquivos, `pTooltip` 27, `pInputText` 20, `pRipple` 15, ...) e decidir a fonte de ícones (hoje `smz-icon` e `icon=""` aceitam qualquer classe, como `pi pi-*`; a core já traz o Font Awesome Free).
 - **Fase 3: concluída** (overlays). No kit: `SmzDialogService`/`SmzDialogRef`/`SmzDialogConfig` e `ui-dialog` (CDK Overlay), `ui-drawer`, `ui-popover`, `ui-menu` (popup, inline e `showAt`), `ui-toast` com `SmzMessageService`, `ui-toolbar`, `ui-block-ui`, `smzAutoFocus` e as utilidades `SmzDomHandler`, `SmzObjectUtils`, `SmzZIndex`, `smzUniqueId`. Os forks de menu e toast saíram da core; o dialog fork (`dynamicdialog`) agora usa só utilidades do kit. As páginas de exemplo do layout (`pages/`, código não exportado nem usado, da época do Sakai) foram removidas.
-- Próximo: Fase 4 (formulários ricos).
+- **Fase 4: concluída** (formulários ricos). No kit: `ui-select`, `ui-multi-select`, `ui-select-button`, `ui-listbox`, `ui-input-number`, `ui-date-picker`, `ui-auto-complete`, `ui-input-mask`, `ui-password`, `ui-color-picker`, `ui-icon-field`/`ui-input-icon`/`ui-input-group`/`ui-input-group-addon`, mais `SmzLocaleService` (textos e calendário localizados, alimentado pela `PrimeConfigService` a partir de `locale.translation`) e `SmzAnchoredPanel` (base dos painéis suspensos). Todos os controles de formulário herdam de `SmzValueAccessor`, que fornece `disabled` e o estado combinado de desabilitado.
+- Próximo: Fase 5 (dados: `smz-ui-table`, `p-table` forkado, tree, tree-select, tabs, accordion, timeline, paginator, dataview, picklist, scroller, panel, rating, togglebutton, `pTemplate`/`SharedModule`).
+
+### Notas da Fase 4
+
+- **Eventos renomeados** (o lint proíbe o prefixo `on` em outputs): `(onChange)` vira `(changed)`, `(onClick)` do listbox vira `(clicked)`, `(onSelect)` do datepicker vira `(selected)` e do autocomplete `(selectedItem)`, `(onInput)` do input number e da máscara vira `(inputed)`, `(onBlur)` vira `(blurred)`, `(onPanelHide)` do multiselect vira `(panelHide)`.
+- **Máscara:** `?` marca o trecho opcional (como no PrimeNG); `slotChar`, `characterPattern`, `unmask` e `autoClear` funcionam como antes.
+- **Datepicker:** formato de texto no estilo jQuery UI (`dd/mm/yy`); nomes de mês e dia vêm do `SmzLocaleService`. Ainda sem navegação por teclado dentro da grade de dias, `disabledDates` e `view`/`yearNavigator`.
+- **Color picker:** modelo é o hexadecimal **sem** `#`, como no PrimeNG.
+- **Form group:** a validade do formulário é atualizada com debounce (`behaviors.debounceTime`, 400 ms). Clicar em Confirmar antes disso é ignorado; isso já era assim, e o Prime só escondia pela lentidão da animação do select.
+- **Fora desta fase:** `p-treeselect` (depende de `ui-tree`, Fase 5) e `p-fileupload` (só havia um uso comentado).
 
 ### Notas da Fase 3
 
-- **Temporário (`TEMP(primeng-exit)`):** o `dynamicdialog` ainda usa o `ZIndexUtils` do PrimeNG para compartilhar a pilha de z-index com o `p-select` e o `p-datepicker` (senão o painel do select abre atrás do dialog). Sai na Fase 4.
 - **Breaking na API pública da core:** deixaram de existir `Toast`, `ToastItem`, `ToastModule` e `SmzToastModule` (o tipo `Message` continua, como alias de `SmzToastMessage`) e o componente `smz-menu-items`. Apps usam `<smz-ui-toast>` ou `<ui-toast>`, e `SmzMessageService` no lugar de `MessageService`.
 - **Pendente de fases seguintes:** `p-contextMenu` (acoplado ao `p-tree`, Fase 5) e o `pTemplate`/`PrimeTemplate` das próprias components (acoplado aos componentes Prime que ainda existem).
 - O `ui-dialog`, `ui-drawer` e `ui-popover` repassam o `data-testid` do hospedeiro para o painel.

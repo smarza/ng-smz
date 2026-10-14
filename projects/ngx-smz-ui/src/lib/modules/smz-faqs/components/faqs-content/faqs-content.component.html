@@ -3,10 +3,10 @@
   <div class="col-12">
     <h3>{{ manager.config.placeholders.searchTitle }}</h3>
 
-    <p-inputgroup>
-      <p-inputgroup-addon>
+    <ui-input-group>
+      <ui-input-group-addon>
         <i class="fa-solid fa-magnifying-glass"></i>
-      </p-inputgroup-addon>
+      </ui-input-group-addon>
 
       <input
         type="text"
@@ -16,7 +16,7 @@
       />
 
       <button smzButton type="button" icon="fa-solid fa-xmark" [disabled]="keywords === ''" (click)="keywords = ''" styleClass="p-button-warn"></button>
-    </p-inputgroup>
+    </ui-input-group>
   </div>
 
   <div class="col-12">

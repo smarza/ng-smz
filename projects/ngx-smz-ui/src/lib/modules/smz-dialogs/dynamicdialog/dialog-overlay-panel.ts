@@ -1,9 +1,7 @@
 /* eslint-disable max-len -- long clipPath template strings */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call -- DOM APIs */
 import { SmzDialogOverlayPanel } from '../models/smz-dialogs';
-// TEMP(primeng-exit): compartilha a pilha de z-index com os overlays do PrimeNG ate as Fases 4-5 trocarem select/datepicker.
-import { ZIndexUtils } from 'primeng/utils';
-import { SmzDomHandler } from '@ngx-smz/ui-kit';
+import { SmzDomHandler, SmzZIndex } from '@ngx-smz/ui-kit';
 
 export class DialogOverlayPanel {
   private target: HTMLElement;
@@ -76,9 +74,9 @@ export class DialogOverlayPanel {
 
   private handleOverlayDepth(): void {
 
-    ZIndexUtils.set('overlay', this.container, this.config.baseZIndex);
+    SmzZIndex.set('overlay', this.container, this.config.baseZIndex);
 
-    const clipZIndex = ZIndexUtils.get(this.container);
+    const clipZIndex = SmzZIndex.get(this.container);
 
     this.highlight.style.zIndex = `${clipZIndex - 4}`;
     this.blend.style.zIndex = `${clipZIndex - 3}`;

@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { SmzFormBaseLinkedControl } from '../models/control-types';
 import { BehaviorSubject } from 'rxjs';
-import { SelectChangeEvent } from 'primeng/select';
+import { SmzSelectChangeEvent } from '@ngx-smz/ui-kit';
 
 @Injectable({
   providedIn: 'root'
@@ -45,7 +45,7 @@ export class SmzFormsDropdownService {
     }
   }
 
-  public setValue(input: SmzFormBaseLinkedControl, formId: string, onChangeDropdownEvent: SelectChangeEvent): void {
+  public setValue(input: SmzFormBaseLinkedControl, formId: string, onChangeDropdownEvent: SmzSelectChangeEvent): void {
 
     const dependsOn = formId + input.propertyName;
     const data = this.dependsOn[dependsOn];

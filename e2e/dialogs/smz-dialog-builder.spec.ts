@@ -65,6 +65,8 @@ test.describe('SmzDialogBuilder', () => {
     await expect(page.getByRole('listbox')).toHaveCount(0);
     await expect(dialog.locator('#country')).toContainText('Brazil');
 
+    // A validade do form e atualizada com debounce (behaviors.debounceTime, padrao 400ms): confirmar antes disso e ignorado.
+    await page.waitForTimeout(600);
     await page.getByTestId(getDialogTestId(root, 'confirm')).click();
     await expect(page.getByTestId(getDialogTestId(root))).toHaveCount(0);
   });

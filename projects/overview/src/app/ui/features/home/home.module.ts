@@ -29,7 +29,6 @@ import { ComplexityFrontCardComponent } from '../../components/complexity/comple
 import { ComplexityBackCardComponent } from '../../components/complexity/complexity-back-card.component';
 import { ResultsTableModule } from '../../components/results-table/results-table.module';
 import { DemoMultiTablesComponent } from './components/demo-multi-tables/demo-multi-tables.component';
-import { FileUploadModule } from 'primeng/fileupload';
 import { DemoDynamicComponent } from './components/demo-dynamic/demo-dynamic.component';
 import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
@@ -103,7 +102,6 @@ const routes: Routes = [
     NgxSmzUiGuidesModule,
     ResultsTableModule,
     NgxSmzMultiTablesModule,
-    FileUploadModule,
     StandaloneInjectComponentDirective
   ],
   providers: [],

@@ -13,9 +13,7 @@ import { DesktopTableComponent } from './containers/desktop/desktop-table.compon
 import { SmzEasyTableComponent } from './containers/easy-table/smz-easy-table.component';
 import { MobileTableComponent } from './containers/mobile/mobile-table.component';
 import { SmzTableContentPipe } from './pipes/table-content.pipe';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { SmzButtonComponent, SmzInputTextDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
@@ -25,8 +23,8 @@ import { SmzButtonComponent, SmzInputTextDirective } from '@ngx-smz/ui-kit';
     SafeContentPipeModule,
     SmzInputTextDirective,
     FormsModule,
-    IconFieldModule,
-    InputIconModule
+    SmzIconFieldComponent,
+    SmzInputIconComponent
   ],
   exports: [
     SmzEasyTableComponent

@@ -7,7 +7,7 @@
       <div class="grid flex-col items-start justify-start p-2 grid-nogutter">
         <h5>Menu</h5>
         <div class="grid grid-nogutter gap-2">
-          <p-selectButton appendTo="body" [options]="menuTypes" [(ngModel)]="menuType" (onChange)="onMenuTypeChange()" optionLabel="label" optionValue="value"></p-selectButton>
+          <ui-select-button appendTo="body" [options]="menuTypes" [(ngModel)]="menuType" (changed)="onMenuTypeChange()" optionLabel="label" optionValue="value"></ui-select-button>
           <div class="col-5 mt-2 mr-2">
             <label for="sidebar-width">Sidebar Width</label>
             <input id="sidebar-width" type="text" smzInputText [(ngModel)]="layout.sidebarWidth" appInputChangeDetection (valueChanged)="setSidebarWidth($event)"/>

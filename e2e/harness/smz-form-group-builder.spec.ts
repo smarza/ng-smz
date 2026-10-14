@@ -145,8 +145,8 @@ test.describe('SmzFormGroupBuilder', () => {
 
   test('addPasswordConfirmation — mismatch then match', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-group-builder-password-confirmation');
-    const main = page.locator('p-password#pMain input');
-    const confirm = page.locator('p-password#pMain_confirmation input');
+    const main = page.locator('ui-password#pMain input');
+    const confirm = page.locator('ui-password#pMain_confirmation input');
     await main.fill('secret-1');
     await confirm.fill('mismatch-2');
     await confirm.blur();

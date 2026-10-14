@@ -51,7 +51,7 @@ async function setRowsPerPage(section: Locator, rows: number): Promise<void> {
 async function hideColumn(section: Locator, columnLabel: string): Promise<void> {
   const page = section.page();
   const multiselect = section.getByTestId(getTableTestId(useCaseId, 'column-visibility'));
-  const panel = page.locator('.p-multiselect-overlay');
+  const panel = page.locator('.cdk-overlay-container [role="listbox"]');
 
   await multiselect.click();
   await panel.waitFor({ state: 'visible' });

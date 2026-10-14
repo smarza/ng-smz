@@ -9,10 +9,8 @@
 import { NgModule, Input, OnDestroy, ChangeDetectorRef, Component, ChangeDetectionStrategy, ViewChild, ElementRef, ViewEncapsulation, Optional, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SmzSmartTagConfig, SmzSmartTagData, SmzSmartTagModule, SmzSmartTagOptions } from '../../directives/smart-tag.directive';
-import { SelectModule } from 'primeng/select';
 import { UntypedFormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
-import { Listbox, ListboxModule } from 'primeng/listbox';
-import { SmzButtonComponent, SmzPopoverComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzListboxComponent, SmzPopoverComponent, SmzSelectComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-tag-area',
@@ -20,7 +18,7 @@ import { SmzButtonComponent, SmzPopoverComponent, SmzTextareaDirective } from '@
 <textarea #inputArea id="inputArea" smzTextarea smzSmartTag [(ngModel)]="ngModel" [formControl]="control" [options]="config?.options" [rows]="rows" (tagTyped)="onTag($event)" class="col-12"></textarea>
 <ui-popover #overlay appendTo="body" [style]="{width: '450px'}" (hidden)="onHideOverlay()" styleClass="tag-overlay">
   @if (currentTag) {
-    <p-listbox #listbox (onClick)="hide($event)" (keyup.enter)="hide($event)" styleClass="tag-dropdown" [options]="currentTag.data" [(ngModel)]="currentTagSelection" optionLabel="key"></p-listbox>
+    <ui-listbox #listbox (clicked)="hide($event)" (keyup.enter)="hide($event)" styleClass="tag-dropdown" [options]="currentTag.data" [(ngModel)]="currentTagSelection" optionLabel="key"></ui-listbox>
   }
 </ui-popover>
 `,
@@ -35,7 +33,7 @@ import { SmzButtonComponent, SmzPopoverComponent, SmzTextareaDirective } from '@
 export class SmzInputTagArea implements AfterViewInit, OnDestroy {
     @ViewChild(SmzPopoverComponent) public overlay: SmzPopoverComponent;
     @ViewChild('inputArea') public inputElement: ElementRef;
-    @ViewChild('listbox') public listboxElement: Listbox;
+    @ViewChild('listbox') public listboxElement: SmzListboxComponent;
     @Input() public config: SmzSmartTagConfig;
     @Input() public rows = 5;
     @Input() public control: UntypedFormControl;
@@ -252,9 +250,9 @@ export class SmzInputTagArea implements AfterViewInit, OnDestroy {
     ReactiveFormsModule,
     SmzTextareaDirective,
     SmzSmartTagModule,
-    SelectModule,
+    SmzSelectComponent,
     SmzButtonComponent,
-    ListboxModule,
+    SmzListboxComponent,
     SmzPopoverComponent
   ],
   exports: [SmzInputTagArea],

@@ -96,10 +96,10 @@
                   }
                 </div>
                 @if (state.filter.show) {
-                  <p-iconfield class="col-12" [ngClass]="state.filter.styleClass">
-                    <p-inputicon styleClass="pi pi-search" />
+                  <ui-icon-field class="col-12" [ngClass]="state.filter.styleClass">
+                    <ui-input-icon styleClass="pi pi-search"></ui-input-icon>
                     <input #inputGlobal smzInputText type="text" (input)="dt._filter(inputGlobal.value)" [placeholder]="state.filter.textPlaceholder" />
-                  </p-iconfield>
+                  </ui-icon-field>
                 }
               </div>
               @if (toolbarTemplate != null) {

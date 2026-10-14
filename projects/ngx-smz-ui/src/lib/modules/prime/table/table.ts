@@ -31,18 +31,14 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMatchMode, FilterMetadata, FilterOperator, FilterService, OverlayService, PrimeTemplate, SelectItem, SharedModule, SortMeta, TableState, TranslationKeys } from 'primeng/api';
-import { DatePickerModule } from 'primeng/datepicker';
-import { SelectModule } from 'primeng/select';
-import { InputNumberModule } from 'primeng/inputnumber';
 import { PaginatorModule } from 'primeng/paginator';
 import { Scroller, ScrollerModule } from 'primeng/scroller';
 import { ScrollerOptions } from 'primeng/api';
-import { SelectButtonModule } from 'primeng/selectbutton';
 import { Subject, Subscription } from 'rxjs';
 import { isArray } from '../../../common/utils/utils';
 import { SmzTableContextColumn } from '../../smz-tables/models/table-column';
 import { PrimeNG } from 'primeng/config';
-import { SmzBlockableUi, SmzButtonComponent, SmzCheckboxComponent, SmzConnectedOverlayScrollHandler, SmzDomHandler, SmzInputTextDirective, SmzObjectUtils, SmzZIndex, smzUniqueId } from '@ngx-smz/ui-kit';
+import { SmzBlockableUi, SmzButtonComponent, SmzCheckboxComponent, SmzConnectedOverlayScrollHandler, SmzDatePickerComponent, SmzDomHandler, SmzInputNumberComponent, SmzInputTextDirective, SmzObjectUtils, SmzSelectButtonComponent, SmzSelectComponent, SmzZIndex, smzUniqueId } from '@ngx-smz/ui-kit';
 
 @Injectable()
 export class TableService {
@@ -4447,19 +4443,14 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
               } @else {
                 @if (isShowOperator) {
                   <div class="p-column-filter-operator">
-                    <p-select [options]="operatorOptions" [ngModel]="operator" (ngModelChange)="onOperatorChange($event)" styleClass="p-column-filter-operator-dropdown"></p-select>
+                    <ui-select [options]="operatorOptions" [ngModel]="operator" (ngModelChange)="onOperatorChange($event)" styleClass="p-column-filter-operator-dropdown"></ui-select>
                   </div>
                 }
                 <div class="p-column-filter-constraints">
                   @for (fieldConstraint of fieldConstraints; track fieldConstraint; let i = $index) {
                     <div class="p-column-filter-constraint">
                       @if (showMatchModes && matchModes) {
-                        <p-select
-                          [options]="matchModes"
-                          [ngModel]="fieldConstraint.matchMode"
-                          (ngModelChange)="onMenuMatchModeChange($event, fieldConstraint)"
-                          styleClass="p-column-filter-matchmode-dropdown"
-                        ></p-select>
+                        <ui-select [options]="matchModes" [ngModel]="fieldConstraint.matchMode" (ngModelChange)="onMenuMatchModeChange($event, fieldConstraint)" styleClass="p-column-filter-matchmode-dropdown"></ui-select>
                       }
                       <p-columnFilterFormElement
                         [type]="type"
@@ -5033,29 +5024,13 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
               <input type="text" smzInputText [value]="filterConstraint?.value" (input)="onModelChange($any($event.target).value)" (keydown.enter)="onTextInputEnterKeyDown($any($event))" [attr.placeholder]="placeholder" />
             }
             @case ('numeric') {
-              <p-inputNumber
-                [ngModel]="filterConstraint?.value"
-                (ngModelChange)="onModelChange($event)"
-                (onKeyDown)="onNumericInputKeyDown($event)"
-                [showButtons]="showButtons"
-                [minFractionDigits]="minFractionDigits"
-                [maxFractionDigits]="maxFractionDigits"
-                [prefix]="prefix"
-                [suffix]="suffix"
-                [placeholder]="placeholder"
-                [mode]="currency ? 'currency' : 'decimal'"
-                [locale]="locale"
-                [localeMatcher]="localeMatcher"
-                [currency]="currency"
-                [currencyDisplay]="currencyDisplay"
-                [useGrouping]="useGrouping"
-              ></p-inputNumber>
+              <ui-input-number [ngModel]="filterConstraint?.value" (ngModelChange)="onModelChange($event)" (keyDown)="onNumericInputKeyDown($event)" [showButtons]="showButtons" [minFractionDigits]="minFractionDigits" [maxFractionDigits]="maxFractionDigits" [prefix]="prefix" [suffix]="suffix" [placeholder]="placeholder" [mode]="currency ? 'currency' : 'decimal'" [locale]="locale" [localeMatcher]="localeMatcher" [currency]="currency" [currencyDisplay]="currencyDisplay" [useGrouping]="useGrouping"></ui-input-number>
             }
             @case ('boolean') {
               <ui-checkbox [ngModel]="filterConstraint?.value" [binary]="false" (ngModelChange)="onModelChange($event)"></ui-checkbox>
             }
             @case ('date') {
-              <p-datePicker [placeholder]="placeholder" [ngModel]="filterConstraint?.value" (ngModelChange)="onModelChange($event)" [showTime]="showTime"></p-datePicker>
+              <ui-date-picker [placeholder]="placeholder" [ngModel]="filterConstraint?.value" (ngModelChange)="onModelChange($event)" [showTime]="showTime"></ui-date-picker>
             }
           }
         }
@@ -5142,13 +5117,13 @@ export class ColumnFilterFormElement implements OnInit {
     CommonModule,
     PaginatorModule,
     SmzInputTextDirective,
-    SelectModule,
+    SmzSelectComponent,
     SmzCheckboxComponent,
     FormsModule,
     SmzButtonComponent,
-    SelectButtonModule,
-    DatePickerModule,
-    InputNumberModule,
+    SmzSelectButtonComponent,
+    SmzDatePickerComponent,
+    SmzInputNumberComponent,
     ScrollerModule
   ],
   exports: [

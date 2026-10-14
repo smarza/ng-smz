@@ -1,0 +1,112 @@
+/* eslint-disable @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/no-unsafe-return, max-len */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument */
+import { NgClass } from '@angular/common';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, output } from '@angular/core';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { optionDisabled, optionLabel, optionValue, sameValue, SmzOptionConfig } from '../core/option-utils';
+import { SmzValueAccessor } from '../core/value-accessor';
+
+export interface SmzSelectButtonChangeEvent {
+  originalEvent?: Event;
+  value: any;
+}
+
+/**
+ * Grupo de botoes de selecao unica ou multipla. Substitui o `p-selectbutton` do PrimeNG.
+ *
+ * <ui-select-button [options]="tipos" optionLabel="label" optionValue="value" [(ngModel)]="tipo" />
+ */
+@Component({
+  selector: 'ui-select-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgClass],
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzSelectButtonComponent), multi: true }],
+  host: { class: 'inline-flex' },
+  template: `
+    <div role="group" class="inline-flex overflow-hidden rounded-control border border-ui-line-strong" [ngClass]="styleClass()">
+      @for (option of options(); track $index) {
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap border-l border-ui-line-strong px-control-x font-ui text-ui-md transition-colors duration-ui first:border-l-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+          [class]="buttonClasses(option)"
+          [attr.aria-pressed]="isSelected(option)"
+          [disabled]="isDisabled() || isOptionDisabled(option)"
+          (click)="toggle(option, $event)"
+          (blur)="touch()"
+        >
+          @if (iconOf(option); as icon) {
+            <i [class]="icon" aria-hidden="true"></i>
+          }
+          {{ labelOf(option) }}
+        </button>
+      }
+    </div>
+  `,
+})
+export class SmzSelectButtonComponent extends SmzValueAccessor<any> {
+  public readonly options = input<readonly any[] | null | undefined>([]);
+  public readonly optionLabel = input<string | null | undefined>(null);
+  public readonly optionValue = input<string | null | undefined>(null);
+  public readonly optionDisabled = input<string | null | undefined>(null);
+  public readonly dataKey = input<string | null | undefined>(null);
+  public readonly multiple = input(false, { transform: booleanAttribute });
+  public readonly allowEmpty = input(true, { transform: booleanAttribute });
+  public readonly size = input<'small' | 'large' | null | undefined>(null);
+  public readonly styleClass = input<string | null | undefined>('');
+  /** Aceito por compatibilidade com o `p-selectbutton`; sem efeito. */
+  public readonly appendTo = input<unknown>(undefined);
+
+  public readonly changed = output<SmzSelectButtonChangeEvent>();
+
+  protected readonly config = computed<SmzOptionConfig>(() => ({
+    optionLabel: this.optionLabel(),
+    optionValue: this.optionValue(),
+    optionDisabled: this.optionDisabled(),
+    dataKey: this.dataKey(),
+  }));
+
+  protected labelOf(option: any): string {
+    return optionLabel(option, this.config());
+  }
+
+  protected iconOf(option: any): string | null {
+    return option && typeof option === 'object' && typeof option.icon === 'string' ? option.icon : null;
+  }
+
+  protected isOptionDisabled(option: any): boolean {
+    return optionDisabled(option, this.config());
+  }
+
+  protected isSelected(option: any): boolean {
+    const value = optionValue(option, this.config());
+    const current = this.current();
+    return this.multiple()
+      ? Array.isArray(current) && current.some((selected) => sameValue(value, selected, this.dataKey()))
+      : sameValue(value, current, this.dataKey());
+  }
+
+  protected buttonClasses(option: any): string {
+    const size = this.size() === 'small' ? 'h-control-sm text-ui-sm' : this.size() === 'large' ? 'h-control-lg text-ui-lg' : 'h-control';
+    const tone = this.isSelected(option) ? 'bg-ui-primary text-ui-on-primary' : 'bg-ui-surface-1 text-ui-fg hover:bg-ui-surface-3';
+    return `${size} ${tone}`;
+  }
+
+  protected toggle(option: any, event: Event): void {
+    const value = optionValue(option, this.config());
+    const selected = this.isSelected(option);
+
+    if (this.multiple()) {
+      const current = Array.isArray(this.current()) ? (this.current() as any[]) : [];
+      const nextList = selected ? current.filter((entry) => !sameValue(value, entry, this.dataKey())) : [...current, value];
+      if (nextList.length === 0 && !this.allowEmpty()) return;
+      this.commit(nextList);
+      this.changed.emit({ originalEvent: event, value: nextList });
+      return;
+    }
+
+    if (selected && !this.allowEmpty()) return;
+    const next = selected ? null : value;
+    this.commit(next);
+    this.changed.emit({ originalEvent: event, value: next });
+  }
+}

@@ -16,14 +16,14 @@ import { SmzValueAccessor } from '../core/value-accessor';
   template: `
     <label
       class="inline-flex items-center gap-2 font-ui text-ui-md text-ui-fg"
-      [class]="disabled() ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'"
+      [class]="isDisabled() ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'"
     >
       <input
         type="checkbox"
         class="peer sr-only"
         [name]="name()"
         [checked]="checked()"
-        [disabled]="disabled()"
+        [disabled]="isDisabled()"
         (change)="toggle()"
         (blur)="touch()"
       />

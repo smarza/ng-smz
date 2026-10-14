@@ -1,47 +1,34 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment -- EventEmitter from template */
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 
-import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { FormsModule } from '@angular/forms';
 import { BehaviorSubject, debounceTime } from 'rxjs';
 import { Store } from '@ngxs/store';
 import { isNullOrEmptyString } from '../../../../common/utils/utils';
 import { SmzSmartAutocompleteTagOption } from '../../directives/smart-autocomplete-tag.directive';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SmzButtonComponent } from '@ngx-smz/ui-kit';
+import { SmzAutoCompleteCompleteEvent, SmzAutoCompleteComponent, SmzButtonComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-autocomplete-selector',
   imports: [
     SmzButtonComponent,
-    AutoCompleteModule,
+    SmzAutoCompleteComponent,
+    SmzTemplateDirective,
     FormsModule
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="col-12 px-0 grid grid-nogutter items-center justify-start gap-2">
-      <p-autoComplete
-        class="col"
-        styleClass="w-full"
+      <ui-auto-complete class="col" styleClass="w-full" [(ngModel)]="option.selected" [suggestions]="suggestions" [dropdown]="true" [emptyMessage]="option.emptyMessage" (completeMethod)="search($event)" (cleared)="onClear()" (blurred)="handleSelection()" (selectedItem)="onSelect()" (keydown)="handleKeyDown($event)">
 
-        [(ngModel)]="option.selected"
-        [suggestions]="suggestions"
-        [dropdown]="true"
-        [emptyMessage]="option.emptyMessage"
-
-        (completeMethod)="search($event)"
-        (onClear)="onClear()"
-        (onBlur)="handleSelection()"
-        (onSelect)="onSelect()"
-        (keydown)="handleKeyDown($event)">
-
-        <ng-template pTemplate="header">
+        <ng-template smzTemplate="header">
           @if (option.dataSourceDisplayName != null) {
             <div class="text-blue-500 font-bold text-lg mx-5 mt-4 mb-0">{{ option.dataSourceDisplayName }}</div>
           }
         </ng-template>
 
-      </p-autoComplete>
+      </ui-auto-complete>
     </div>
     `
 })
@@ -101,7 +88,7 @@ export class SmzAutocompleteSelectorComponent implements OnInit, AfterViewInit {
       });
   }
 
-  public search(event: AutoCompleteCompleteEvent): void {
+  public search(event: SmzAutoCompleteCompleteEvent): void {
     if (event.query.length >= this.option.searchTriggerLength) {
       this.dispatchGate.next(event.query);
     }

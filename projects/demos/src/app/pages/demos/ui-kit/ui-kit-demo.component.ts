@@ -7,8 +7,20 @@ import {
   SmzButtonSeverity,
   SmzButtonSize,
   SmzButtonVariant,
+  SmzAutoCompleteComponent,
   SmzCheckboxComponent,
+  SmzColorPickerComponent,
+  SmzDatePickerComponent,
   SmzDialogComponent,
+  SmzIconFieldComponent,
+  SmzInputIconComponent,
+  SmzInputMaskComponent,
+  SmzInputNumberComponent,
+  SmzListboxComponent,
+  SmzMultiSelectComponent,
+  SmzPasswordComponent,
+  SmzSelectButtonComponent,
+  SmzSelectComponent,
   SmzDrawerComponent,
   SmzMenuItem,
   SmzMenuListComponent,
@@ -38,8 +50,20 @@ import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo
     ReactiveFormsModule,
     SmzBadgeComponent,
     SmzButtonComponent,
+    SmzAutoCompleteComponent,
     SmzCheckboxComponent,
+    SmzColorPickerComponent,
+    SmzDatePickerComponent,
     SmzDialogComponent,
+    SmzIconFieldComponent,
+    SmzInputIconComponent,
+    SmzInputMaskComponent,
+    SmzInputNumberComponent,
+    SmzListboxComponent,
+    SmzMultiSelectComponent,
+    SmzPasswordComponent,
+    SmzSelectButtonComponent,
+    SmzSelectComponent,
     SmzDividerComponent,
     SmzDrawerComponent,
     SmzMenuListComponent,
@@ -94,7 +118,27 @@ export class UiKitDemoComponent {
     channels: [['email']],
     plan: ['pro'],
     notifications: [true],
+    country: [null as { id: string; name: string } | null],
+    tags: [[] as Array<{ id: number; name: string }>],
+    mode: ['a'],
+    price: [1234.5],
+    when: [null as Date | null],
+    phone: [null as string | null],
+    secret: [''],
+    color: ['2563eb'],
+    search: [''],
+    fruit: [null as string | null],
   });
+
+  public readonly countries = [{ id: 'BR', name: 'Brazil' }, { id: 'PT', name: 'Portugal' }, { id: 'US', name: 'United States' }, { id: 'AR', name: 'Argentina' }];
+  public readonly tagOptions = [{ id: 1, name: 'Alpha' }, { id: 2, name: 'Beta' }, { id: 3, name: 'Gamma' }, { id: 4, name: 'Delta' }, { id: 5, name: 'Epsilon' }];
+  public readonly modes = [{ label: 'Dia', value: 'a' }, { label: 'Semana', value: 'b' }, { label: 'Mes', value: 'c' }];
+  public readonly allFruits = ['Apple', 'Apricot', 'Banana', 'Blueberry', 'Cherry', 'Grape'];
+  public fruits: string[] = [];
+
+  public searchFruits(query: string): void {
+    this.fruits = this.allFruits.filter((fruit) => fruit.toLowerCase().includes(query.toLowerCase()));
+  }
 
   public readonly snippet = '<button smzButton label="Excluir" icon="pi pi-trash" severity="danger" variant="outlined"></button>';
 

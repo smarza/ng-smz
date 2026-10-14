@@ -3,7 +3,6 @@ import { NgModule } from '@angular/core';
 import { NgxSmzServerImageModule } from '../../common/directives/server-image/server-image.directive';
 import { DataViewModule } from 'primeng/dataview';
 import { SmzCardsComponent } from './features/smz-cards/smz-cards.component';
-import { MultiSelectModule } from 'primeng/multiselect';
 import { SmzGridItemComponent } from './components/grid-item/grid-item.component';
 import { SmzListItemComponent } from './components/list-item/list-item.component';
 import { SmzCardsContentPipe } from './pipes/card-content.pipe';
@@ -26,10 +25,7 @@ import { SmzFlipCardTypeComponent } from './components/types/flip-card/flip-card
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
 import { SmzCardsResetContextPipe } from './pipes/reset-context.pipe';
 import { NgVarModule } from '../../common/directives/ng-var/ng-var.module';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { SelectModule } from 'primeng/select';
-import { SmzButtonComponent, SmzInputTextDirective, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzSelectComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 @NgModule({
   imports: [
     CommonModule,
@@ -37,9 +33,9 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzTooltipDirective } from '
     DataViewModule,
     SmzButtonComponent,
     SmzInputTextDirective,
-    SelectModule,
+    SmzSelectComponent,
     FormsModule,
-    MultiSelectModule,
+    SmzMultiSelectComponent,
     NgxSmzServerImageModule,
     NgxSmzMenuModule,
     SmzTooltipDirective,
@@ -47,8 +43,8 @@ import { SmzButtonComponent, SmzInputTextDirective, SmzTooltipDirective } from '
     NgxSmzDataPipesModule,
     ClickStopPropagationModule,
     NgVarModule,
-    IconFieldModule,
-    InputIconModule
+    SmzIconFieldComponent,
+    SmzInputIconComponent
   ],
   exports: [SmzCardsComponent, SmzGridItemComponent, SharedModule],
   declarations: [
