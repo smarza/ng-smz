@@ -1,39 +1,127 @@
 <h1 class="demos-page-title">UI Kit (novo)</h1>
 
 <p class="demos-page-lead">
-  Prova de conceito do <code>&#64;ngx-smz/ui-kit</code>: componentes sem PrimeNG, estilizados apenas com Tailwind
-  e tokens de tema (<code>--smz-*</code>).
+  Componentes do <code>&#64;ngx-smz/ui-kit</code> sem PrimeNG, estilizados apenas com Tailwind e tokens de tema
+  (<code>--smz-*</code>).
 </p>
 
-<section class="demos-demo-section">
-  <h2 id="button">Button</h2>
+<div class="mb-4">
+  <button smzButton severity="secondary" variant="outlined" size="sm" (click)="toggleDarkMode()">
+    {{ darkMode() ? 'Tema claro' : 'Tema escuro' }}
+  </button>
+</div>
 
-  <div class="mb-4">
-    <button smzButton severity="secondary" variant="outlined" size="sm" (click)="toggleDarkMode()">
-      {{ darkMode() ? 'Tema claro' : 'Tema escuro' }}
-    </button>
-  </div>
-
-  <div class="rounded-card border border-ui-line bg-ui-surface-1 p-4 shadow-card">
+<div class="flex flex-col gap-8 rounded-card border border-ui-line bg-ui-surface-1 p-4 font-ui text-ui-fg shadow-card">
+  <section>
+    <h2 id="button" class="mb-3 text-ui-lg">Button</h2>
     @for (variant of variants; track variant) {
-      <p class="mb-2 mt-4 font-ui text-ui-sm text-ui-fg-muted first:mt-0">{{ variant }}</p>
+      <p class="mb-2 mt-4 text-ui-sm text-ui-fg-muted first:mt-0">{{ variant }}</p>
       <div class="flex flex-wrap items-center gap-3">
         @for (severity of severities; track severity) {
-          <button smzButton [severity]="severity" [variant]="variant">{{ severity }}</button>
+          <button smzButton [severity]="severity" [variant]="variant" [label]="severity"></button>
         }
-        <button smzButton [variant]="variant" disabled>disabled</button>
+        <button smzButton [variant]="variant" label="disabled" disabled></button>
       </div>
     }
-
-    <p class="mb-2 mt-4 font-ui text-ui-sm text-ui-fg-muted">sizes</p>
+    <p class="mb-2 mt-4 text-ui-sm text-ui-fg-muted">tamanhos, ícone, rounded e loading</p>
     <div class="flex flex-wrap items-center gap-3">
       @for (size of sizes; track size) {
-        <button smzButton [size]="size">{{ size }}</button>
+        <button smzButton [size]="size" [label]="size"></button>
       }
+      <button smzButton label="Salvar" icon="pi pi-check"></button>
+      <button smzButton label="Próximo" icon="pi pi-arrow-right" iconPosition="right" variant="outlined"></button>
+      <button smzButton icon="pi pi-trash" severity="danger" [rounded]="true" aria-label="Excluir"></button>
+      <button smzButton label="Enviar" [loading]="loading()" (click)="simulateLoading()"></button>
     </div>
-  </div>
+  </section>
 
-  <h3>Código</h3>
+  <section>
+    <h2 id="tooltip-ripple" class="mb-3 text-ui-lg">Tooltip e ripple</h2>
+    <div class="flex flex-wrap items-center gap-3">
+      <button smzButton smzRipple label="Em cima" smzTooltip="Tooltip no topo" tooltipPosition="top"></button>
+      <button smzButton smzRipple label="Embaixo" severity="secondary" smzTooltip="Tooltip embaixo" tooltipPosition="bottom"></button>
+      <button smzButton smzRipple label="Esquerda" variant="outlined" smzTooltip="Tooltip à esquerda" tooltipPosition="left"></button>
+      <button smzButton smzRipple label="Direita" variant="outlined" smzTooltip="Tooltip à direita" tooltipPosition="right"></button>
+    </div>
+  </section>
 
-  <app-demo-code-block [code]="snippet" />
-</section>
+  <section [formGroup]="form">
+    <h2 id="forms" class="mb-3 text-ui-lg">Campos de formulário</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">
+        Nome
+        <input smzInputText formControlName="name" placeholder="Seu nome" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">
+        Campo inválido
+        <input smzInputText [invalid]="true" value="valor inválido" />
+      </label>
+      <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted md:col-span-2">
+        Observações
+        <textarea smzTextarea formControlName="notes" rows="3" placeholder="Escreva algo"></textarea>
+      </label>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-6">
+      <smz-checkbox formControlName="active" label="Ativo" />
+      <smz-checkbox formControlName="terms" label="Aceito os termos" />
+      <smz-toggle-switch formControlName="notifications" />
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-6">
+      <smz-checkbox formControlName="channels" value="email" label="E-mail" />
+      <smz-checkbox formControlName="channels" value="sms" label="SMS" />
+      <smz-checkbox formControlName="channels" value="push" label="Push" />
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-6">
+      <smz-radio-button formControlName="plan" name="plan" value="free" label="Free" />
+      <smz-radio-button formControlName="plan" name="plan" value="pro" label="Pro" />
+      <smz-radio-button formControlName="plan" name="plan" value="team" label="Team" />
+    </div>
+
+    <pre class="mt-4 overflow-auto rounded-control bg-ui-surface-3 p-3 text-ui-xs">{{ form.value | json }}</pre>
+  </section>
+
+  <section>
+    <h2 id="status" class="mb-3 text-ui-lg">Badge, tag, message e divider</h2>
+    <div class="flex flex-wrap items-center gap-3">
+      @for (tone of tones; track tone) {
+        <smz-badge [value]="3" [severity]="tone" />
+        <smz-tag [value]="tone" [severity]="tone" />
+      }
+      <smz-tag value="com ícone" icon="pi pi-check" [rounded]="true" />
+    </div>
+
+    <smz-divider />
+
+    <div class="flex flex-col gap-2">
+      <smz-message severity="info" text="Informação para o usuário." icon="pi pi-info-circle" />
+      <smz-message severity="success" text="Operação concluída." icon="pi pi-check-circle" />
+      <smz-message severity="warn" text="Atenção a este ponto." icon="pi pi-exclamation-triangle" />
+      <smz-message severity="error" text="Algo deu errado. Tente novamente." icon="pi pi-times-circle" />
+    </div>
+  </section>
+
+  <section>
+    <h2 id="progress" class="mb-3 text-ui-lg">Progress bar, skeleton e ícone</h2>
+    <smz-progress-bar [value]="progress()" />
+    <div class="mt-3 flex items-center gap-3">
+      <button smzButton size="sm" label="Avançar" (click)="advance()"></button>
+      <span class="text-ui-sm text-ui-fg-muted">indeterminado:</span>
+      <smz-progress-bar class="w-48" mode="indeterminate" />
+    </div>
+    <div class="mt-4 flex items-center gap-3">
+      <smz-skeleton shape="circle" width="2.5rem" height="2.5rem" />
+      <div class="flex flex-1 flex-col gap-2">
+        <smz-skeleton width="60%" />
+        <smz-skeleton width="90%" />
+      </div>
+      <smz-icon name="pi pi-user" class="text-ui-lg" />
+    </div>
+  </section>
+</div>
+
+<h3>Código</h3>
+
+<app-demo-code-block [code]="snippet" />

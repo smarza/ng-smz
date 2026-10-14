@@ -1,0 +1,56 @@
+import { Directive, computed, input } from '@angular/core';
+import { smzVariants } from '../core/variants';
+
+export type SmzInputSize = 'sm' | 'md' | 'lg';
+
+const base =
+  'w-full border bg-ui-surface-1 font-ui text-ui-fg placeholder:text-ui-fg-subtle transition-colors duration-ui ' +
+  'focus:outline-none focus:ring-2 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50';
+
+const invalidVariant = { true: 'border-ui-danger', false: 'border-ui-line-strong' };
+
+const inputClasses = smzVariants({
+  base: `${base} rounded-control`,
+  variants: {
+    size: {
+      sm: 'h-control-sm px-control-x-sm text-ui-sm',
+      md: 'h-control px-control-x text-ui-md',
+      lg: 'h-control-lg px-control-x-lg text-ui-lg',
+    },
+    invalid: invalidVariant,
+  },
+  defaults: { size: 'md', invalid: 'false' },
+});
+
+const textareaClasses = smzVariants({
+  base: `${base} min-h-control rounded-control px-control-x py-2 text-ui-md`,
+  variants: { invalid: invalidVariant },
+  defaults: { invalid: 'false' },
+});
+
+/** Campo de texto. Substitui o `pInputText` do PrimeNG. */
+@Directive({
+  selector: 'input[smzInputText]',
+  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null' },
+})
+export class SmzInputTextDirective {
+  public readonly size = input<SmzInputSize>('md');
+  public readonly invalid = input(false);
+
+  protected readonly classes = computed(() =>
+    inputClasses({ size: this.size(), invalid: String(this.invalid()) as 'true' | 'false' }),
+  );
+}
+
+/** Area de texto. Substitui o `pTextarea` / `pInputTextarea` do PrimeNG. */
+@Directive({
+  selector: 'textarea[smzTextarea]',
+  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null' },
+})
+export class SmzTextareaDirective {
+  public readonly invalid = input(false);
+
+  protected readonly classes = computed(() =>
+    textareaClasses({ invalid: String(this.invalid()) as 'true' | 'false' }),
+  );
+}

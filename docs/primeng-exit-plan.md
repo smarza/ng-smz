@@ -22,7 +22,15 @@ Todo o plano é executado no branch `feat/primeng-exit`, criado a partir da `mai
 
 - **Fase 0: concluída.** `primeng 21.1.3`, `@primeuix/themes 2.0.3`, `primeicons 7.0.0`, `primeflex 4.0.0` e `tailwindcss-primeui 0.6.1` fixados sem `^` (`package.json`, `package-lock.json`, `pnpm-lock.yaml`).
 - **Fase 1: concluída.** Projeto `projects/ngx-smz-ui-kit` (`@ngx-smz/ui-kit`) com preset Tailwind, tema padrão (claro e escuro), `smzVariants`, `SmzTemplateDirective`, tipos próprios (`SmzMenuItem`, `SmzTreeNode`, `SmzFilterMetadata`/`SmzFilterMatchMode`) e `smzButton`. Página de prova de conceito em `demos` (`/ui-kit`). Catraca contra novos imports do Prime: `npm run check:primeng` (baseline em `scripts/primeng-baseline.json`).
-- Próximo: Fase 2 (componentes simples).
+- **Fase 2: componentes criados, uso na core ainda não migrado.** No kit: `smzButton` (agora componente com `label`, `icon`, `iconPosition`, `rounded`, `loading`), `smzTooltip`, `smzRipple`, `smzInputText`, `smzTextarea`, `smz-checkbox` (booleano e grupo), `smz-radio-button`, `smz-toggle-switch`, `smz-badge`, `smz-tag`, `smz-divider`, `smz-skeleton`, `smz-progress-bar`, `smz-message`, `smz-icon`. Demonstrados em `/ui-kit` no `demos`.
+- **Falta na Fase 2:** trocar os usos na core, no layout e nos apps (`pButton` 47 arquivos, `pTooltip` 27, `pInputText` 20, `pRipple` 15, ...) e decidir a fonte de ícones (hoje `smz-icon` e `icon=""` aceitam qualquer classe, como `pi pi-*`; a core já traz o Font Awesome Free).
+- Próximo: migrar os usos da Fase 2 e depois a Fase 3 (overlays).
+
+### Notas da Fase 2
+
+- O tooltip usa o CDK Overlay: o app precisa incluir `@angular/cdk/overlay-prebuilt.css` nos estilos (no `demos`, em `styles.scss`).
+- Controles de formulário usam `SmzValueAccessor` (base de `ControlValueAccessor`) e funcionam com `formControlName`, `formControl` e `ngModel`.
+- Ainda sem equivalente: conteúdo central no `divider`, `badge` como diretiva (`pBadge`) e variações `raised` do botão.
 
 ### Aprendizados da Fase 1
 
