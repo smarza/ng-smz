@@ -19,7 +19,7 @@ import { RouterLink } from '@angular/router';
 import { filter, merge } from 'rxjs';
 import { SmzZIndex } from '../core/zindex';
 import { SmzTooltipDirective } from '../tooltip/tooltip.directive';
-import { SmzMenuItem } from '../types/menu-item';
+import { SmzUiMenuItem } from '../types/menu-item';
 
 type MenuAnchor = Element | { x: number; y: number; width: number; height: number };
 
@@ -139,7 +139,7 @@ const POSITIONS = [
   `,
 })
 export class SmzMenuListComponent implements OnDestroy {
-  public readonly model = input<SmzMenuItem[] | null | undefined>([]);
+  public readonly model = input<SmzUiMenuItem[] | null | undefined>([]);
   public readonly popup = input(false, { transform: booleanAttribute });
   public readonly style = input<Record<string, string | number | null> | null | undefined>(null);
   public readonly styleClass = input<string | null | undefined>('');
@@ -192,7 +192,7 @@ export class SmzMenuListComponent implements OnDestroy {
     this.overlayRef = undefined;
   }
 
-  protected activate(item: SmzMenuItem, event: Event): void {
+  protected activate(item: SmzUiMenuItem, event: Event): void {
     if (item.disabled) {
       event.preventDefault();
       return;

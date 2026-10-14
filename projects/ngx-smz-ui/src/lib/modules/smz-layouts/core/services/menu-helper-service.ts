@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable, WritableSignal } from '@angular/core';
 import { Actions, ofActionSuccessful, Store } from '@ngxs/store';
-import { MenuItem } from 'primeng/api';
 import { AuthenticationActions } from '../../../../state/global/authentication/authentication.actions';
 import { MenuCreation } from '../models/menu-creation';
 import { SmzNotification } from '../models/notifications';
@@ -10,11 +9,12 @@ import { sortMenuItemsByLabel } from '../functions/sort-menu-build';
 import { cloneDeep } from 'lodash-es';
 import { SmzMenuItem } from '../../../smz-menu/models/smz-menu-item';
 import { sortArrayOfObjects } from '../../../../common/utils/utils';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Injectable({ providedIn: 'root' })
 export class MenuHelperService {
-  public menu: MenuItem[];
-  public profile: MenuItem[];
+  public menu: SmzUiMenuItem[];
+  public profile: SmzUiMenuItem[];
   public notifications: SmzNotification[];
   private menuCreationCallback: () => MenuCreation[];
   private profileCreationCallback: () => MenuCreation[];
@@ -22,7 +22,7 @@ export class MenuHelperService {
   private profileCreationData: MenuCreation[];
   private accessMenuBehavior: 'hide' | 'disable' = 'hide';
   private accessProfileBehavior: 'hide' | 'disable' = 'hide';
-  private readonly sidebarNavigationTargets: WritableSignal<MenuItem[]>[] = [];
+  private readonly sidebarNavigationTargets: WritableSignal<SmzUiMenuItem[]>[] = [];
 
   constructor(private actions$: Actions, private store: Store) {
     this.actions$.pipe(ofActionSuccessful(AuthenticationActions.RemoteLoginSuccess)).subscribe(() => {
@@ -88,7 +88,7 @@ export class MenuHelperService {
     this.notifications = [];
   }
 
-  public bindNavigationMenuToSidebar(sidebar: WritableSignal<MenuItem[]>): void {
+  public bindNavigationMenuToSidebar(sidebar: WritableSignal<SmzUiMenuItem[]>): void {
     const without = this.sidebarNavigationTargets.filter((s) => s !== sidebar);
 
     this.sidebarNavigationTargets.length = 0;
@@ -104,7 +104,7 @@ export class MenuHelperService {
     }
   }
 
-  private stripAuthorizationNavigationMenuFromMenuItems(sidebarItems: MenuItem[]): MenuItem[] {
+  private stripAuthorizationNavigationMenuFromMenuItems(sidebarItems: SmzUiMenuItem[]): SmzUiMenuItem[] {
     const items = cloneDeep(sidebarItems ?? []);
 
     if (GlobalInjector?.config?.rbkUtils?.authorization?.navigationMenu == null) {
@@ -132,7 +132,7 @@ export class MenuHelperService {
     return items.filter((x) => x.label !== navigationMenu.label);
   }
 
-  private mergeNavigationMenuIntoMenuItems(sidebarItems: MenuItem[]): MenuItem[] {
+  private mergeNavigationMenuIntoMenuItems(sidebarItems: SmzUiMenuItem[]): SmzUiMenuItem[] {
     const items = cloneDeep(sidebarItems ?? []);
 
     if (GlobalInjector?.config?.rbkUtils?.authorization?.navigationMenu == null) {
@@ -148,7 +148,7 @@ export class MenuHelperService {
         withSameLabel.items = [];
       }
 
-      const mergedFromNavigation: MenuItem[] = [];
+      const mergedFromNavigation: SmzUiMenuItem[] = [];
 
       for (const creation of navigationChildCreations) {
         const subItem = this.addMenuItemRecursive(creation, this.accessMenuBehavior);

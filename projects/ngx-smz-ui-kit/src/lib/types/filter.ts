@@ -34,7 +34,8 @@ export type SmzFilterOperatorValue = (typeof SmzFilterOperator)[keyof typeof Smz
 
 /** Substitui o `FilterMetadata` do PrimeNG. */
 export interface SmzFilterMetadata {
-  value?: unknown;
-  matchMode?: SmzFilterMatchModeValue;
-  operator?: SmzFilterOperatorValue;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- valor livre do filtro
+  value?: any;
+  matchMode?: SmzFilterMatchModeValue | string;
+  operator?: SmzFilterOperatorValue | string;
 }

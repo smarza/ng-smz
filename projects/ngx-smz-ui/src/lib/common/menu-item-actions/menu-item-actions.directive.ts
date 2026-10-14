@@ -3,9 +3,9 @@
 import { Directive, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { Navigate } from '@ngxs/router-plugin';
 import { Store } from '@ngxs/store';
-import { MenuItem } from 'primeng/api';
 import { ActionLink } from '../../modules/smz-layouts/core/models/action-link';
 import { LayoutUiActions } from '../../state/ui/layout/layout.actions';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Directive({
   selector: '[menuItemAction]',
@@ -13,7 +13,7 @@ import { LayoutUiActions } from '../../state/ui/layout/layout.actions';
 })
 export class MenuItemActionsDirective {
   @Input() public item: ActionLink;
-  @Input() public parent: MenuItem;
+  @Input() public parent: SmzUiMenuItem;
   @Input() public breadcrumbs = false;
   @Output() public collapse: EventEmitter<void> = new EventEmitter<void>();
 

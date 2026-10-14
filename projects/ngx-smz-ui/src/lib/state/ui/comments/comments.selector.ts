@@ -2,8 +2,8 @@ import { createSelector } from '@ngxs/store';
 import { cloneDeep } from 'lodash-es';
 import { CommentsUiState, CommentsUiStateModel } from './comments.state';
 import { DbData } from '../../../modules/smz-faqs/models/faqs';
-import { TreeNode } from 'primeng/api';
 import { SmzCommentsDetails } from '../../../modules/smz-comments/models/comments-details';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 function toComparableCommentDate(details: SmzCommentsDetails | null | undefined): number {
   if (details == null) {
@@ -20,8 +20,8 @@ function toComparableCommentDate(details: SmzCommentsDetails | null | undefined)
 }
 
 function sortCommentsByDateDescending(
-  items: TreeNode<SmzCommentsDetails>[],
-): TreeNode<SmzCommentsDetails>[] {
+  items: SmzUiTreeNode<SmzCommentsDetails>[],
+): SmzUiTreeNode<SmzCommentsDetails>[] {
   return [...items].sort((firstNode, secondNode) => {
     const firstDate = toComparableCommentDate(firstNode.data);
     const secondDate = toComparableCommentDate(secondNode.data);
@@ -31,11 +31,11 @@ function sortCommentsByDateDescending(
 }
 
 export class CommentsUiSelector {
-  public static comments(id: string): (state: CommentsUiStateModel) => DbData<TreeNode<SmzCommentsDetails>[]> {
-    return createSelector([CommentsUiState], (state: CommentsUiStateModel): DbData<TreeNode<SmzCommentsDetails>[]> => {
+  public static comments(id: string): (state: CommentsUiStateModel) => DbData<SmzUiTreeNode<SmzCommentsDetails>[]> {
+    return createSelector([CommentsUiState], (state: CommentsUiStateModel): DbData<SmzUiTreeNode<SmzCommentsDetails>[]> => {
       const raw = state.comments[id];
       // eslint-disable-next-line @typescript-eslint/no-unsafe-call -- cloneDeep from lodash-es
-      const data = raw != null ? (cloneDeep(raw) as DbData<TreeNode<SmzCommentsDetails>[]>) : null;
+      const data = raw != null ? (cloneDeep(raw) as DbData<SmzUiTreeNode<SmzCommentsDetails>[]>) : null;
 
       if (data != null) {
         return { ...data, items: sortCommentsByDateDescending(data.items) };
@@ -44,6 +44,6 @@ export class CommentsUiSelector {
         items: [],
         lastUpdated: new Date()
       };
-    }) as (state: CommentsUiStateModel) => DbData<TreeNode<SmzCommentsDetails>[]>;
+    }) as (state: CommentsUiStateModel) => DbData<SmzUiTreeNode<SmzCommentsDetails>[]>;
   }
 }

@@ -1,22 +1,20 @@
 import { Component, inject, Signal, WritableSignal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { StyleClassModule } from 'primeng/styleclass';
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '../service/layout.service';
 import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
 import { ComponentInjectorDirective } from '../../shared/component-injector/directives/component-injector.directive';
 import { InjectableComponent } from '../../shared/component-injector/interfaces/injectable';
 import { PrimeNG } from 'primeng/config';
-import { MenuItem } from 'primeng/api';
 import { NavigationService } from '../service/navigation.service';
 import { PageTitleService } from '../service/page-title.service';
-import { SmzButtonComponent, SmzMenuListComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTooltipDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterModule, CommonModule, StyleClassModule, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent],
+  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent],
   template: `
   @if (data(); as topbar) {
     <div class="layout-topbar">
@@ -54,7 +52,7 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzTooltipDirective } from '@
         }
       </div>
       <div class="layout-topbar-right-actions">
-        <button class="layout-topbar-menu-button layout-topbar-action" pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
+        <button class="layout-topbar-menu-button layout-topbar-action" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
           <i class="pi pi-ellipsis-v"></i>
         </button>
         <div class="layout-topbar-menu hidden lg:block">
@@ -80,7 +78,7 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzTooltipDirective } from '@
         }
         @if (topbar.showConfigurator) {
           <div class="relative">
-            <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações" pStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
+            <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
               <i class="pi pi-palette"></i>
             </button>
             <app-configurator></app-configurator>
@@ -141,7 +139,7 @@ export interface Topbar
     placeholder?: string;
     label?: string;
     tooltip?: string;
-    menuItems?: MenuItem[];
+    menuItems?: SmzUiMenuItem[];
   }[]
   menuItems?: {
     icon?: string;

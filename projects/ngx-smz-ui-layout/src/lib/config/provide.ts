@@ -1,9 +1,9 @@
 import { EnvironmentProviders, inject, InjectionToken, makeEnvironmentProviders, provideAppInitializer, WritableSignal } from '@angular/core';
-import { MenuItem } from 'primeng/api';
 import { SmzUILayout, SmzUILayoutConfigType } from './config';
 import type { Footer } from '../layout/component/app.footer';
 import type { Topbar } from '../layout/component/app.topbar';
 import { LayoutConfig, LayoutState } from '../layout/service/layout.service';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export const SMZ_UI_LAYOUT_CONFIG = new InjectionToken<SmzUILayoutConfigType>('SMZ_UI_LAYOUT_CONFIG');
 
@@ -60,7 +60,7 @@ export class SmzUILayoutProvisionBuilder {
 
   private menuAuthorizationFactory?: () => (claims: string[]) => boolean;
 
-  private sidebarSignal?: WritableSignal<MenuItem[]>;
+  private sidebarSignal?: WritableSignal<SmzUiMenuItem[]>;
 
   private footerSignal?: WritableSignal<Footer>;
 
@@ -105,7 +105,7 @@ export class SmzUILayoutProvisionBuilder {
     return this;
   }
 
-  public withSidebar(sidebar: WritableSignal<MenuItem[]>): this {
+  public withSidebar(sidebar: WritableSignal<SmzUiMenuItem[]>): this {
     this.assertNotUsingFeaturesFactory('withSidebar');
     this.sidebarSignal = sidebar;
 

@@ -1,12 +1,12 @@
 import { Injectable, computed, signal, WritableSignal } from '@angular/core';
-import { MenuItem } from 'primeng/api';
 import { Footer } from '../layout/component/app.footer';
 import { Topbar } from '../layout/component/app.topbar';
 import { LayoutConfig, LayoutState } from '../layout/service/layout.service';
 import { cloneMenuItemsWithClaimVisibility } from './sidebar-claims-visibility';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export interface SmzUILayoutConfigType {
-  sidebar: WritableSignal<MenuItem[]>;
+  sidebar: WritableSignal<SmzUiMenuItem[]>;
   footer: WritableSignal<Footer>;
   topbar: WritableSignal<Topbar>;
   layout: WritableSignal<LayoutConfig>;
@@ -20,7 +20,7 @@ export class SmzUILayout {
   /**
    * Writable menu graph from the host (`SMZ_UI_LAYOUT_CONFIG.sidebar`). Mutations here trigger {@link sidebar}.
    */
-  public sidebarWritable: WritableSignal<MenuItem[]> = signal<MenuItem[]>([]);
+  public sidebarWritable: WritableSignal<SmzUiMenuItem[]> = signal<SmzUiMenuItem[]>([]);
 
   /**
    * Menu prepared for shells such as Hephaestus: entries denied by {@link SmzUILayoutConfigType.hasClaim}

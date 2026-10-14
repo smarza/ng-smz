@@ -7,16 +7,16 @@ import { Observable, of, throwError } from 'rxjs';
 import { DemoDataService } from './demo-data.service';
 import { catchError, tap } from 'rxjs/operators';
 import { removeElementFromArray, ToastActions } from '@ngx-smz/core';
-import { TreeNode } from 'primeng/api';
 import { Navigate } from '@ngxs/router-plugin';
 import { HOME_PATH } from '../../../routes';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export const DemoFeatureName = 'DemoFeature';
 
 export interface DemoFeatureStateModel {
   lastUpdated: Date | null;
   items: DemoItem[];
-  tree: TreeNode[];
+  tree: SmzUiTreeNode[];
   currentRouteKey: string;
   searchResults: string[];
 }
@@ -61,7 +61,7 @@ export class DemoFeatureState {
   }
 
   @Action(DemoFeatureActions.LoadTree)
-  public onLoadTree$(ctx: StateContext<DemoFeatureStateModel>): Observable<TreeNode[]> {
+  public onLoadTree$(ctx: StateContext<DemoFeatureStateModel>): Observable<SmzUiTreeNode[]> {
     return this.apiService.getTree().pipe(
       tap(results => {
         ctx.patchState({

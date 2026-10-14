@@ -2,8 +2,8 @@
 import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, ElementRef, inject, Input, OnInit, QueryList, Renderer2, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { isEmpty } from 'lodash-es';
 import { PrimeTemplate } from 'primeng/api';
-import { DataView } from 'primeng/dataview';
 import { SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
+import { SmzDataViewComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-cards',
@@ -17,7 +17,7 @@ import { SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
 export class SmzCardsComponent implements OnInit, AfterContentInit, AfterViewInit {
   private readonly renderer = inject(Renderer2);
   private readonly cdr = inject(ChangeDetectorRef);
-  @ViewChild(DataView) public dataView: DataView;
+  @ViewChild(SmzDataViewComponent) public dataView: SmzDataViewComponent;
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
   @Input() public state: SmzCardsState<any>;
   public headerTemplate: TemplateRef<any>;

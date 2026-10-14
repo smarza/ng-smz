@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, Input, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-hephaestus-menu-expandable-item',
@@ -33,7 +33,7 @@ import { MenuItem } from 'primeng/api';
 })
 
 export class HephaestusMenuExpandableItemComponent implements OnInit {
-  @Input() public item: MenuItem;
+  @Input() public item: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }
@@ -61,8 +61,8 @@ export class HephaestusMenuExpandableItemComponent implements OnInit {
 })
 
 export class HephaestusMenuItemComponent implements OnInit {
-  @Input() public item: MenuItem;
-  @Input() public parent: MenuItem;
+  @Input() public item: SmzUiMenuItem;
+  @Input() public parent: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }
@@ -92,7 +92,7 @@ export class HephaestusMenuItemComponent implements OnInit {
 })
 
 export class HephaestusMenuNodeComponent implements OnInit {
-  @Input() public item: MenuItem;
+  @Input() public item: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }
@@ -129,8 +129,8 @@ export class HephaestusMenuNodeComponent implements OnInit {
 })
 
 export class HephaestusMenuSlimNodeComponent implements OnInit {
-  @Input() public item: MenuItem;
-  @Input() public parent: MenuItem;
+  @Input() public item: SmzUiMenuItem;
+  @Input() public parent: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }

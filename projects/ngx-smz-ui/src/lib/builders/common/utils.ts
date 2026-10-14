@@ -5,13 +5,12 @@ import mapValues from 'lodash-es/mapValues';
 const cloneDeepTyped = cloneDeep as <T>(value: T) => T;
 const groupByTyped = groupBy as <T>(collection: T[], iteratee: (item: T) => string) => Record<string, T[]>;
 const mapValuesTyped = mapValues as <T, U>(object: Record<string, T>, callback: (value: T) => U) => Record<string, U>;
-import { TreeNode } from 'primeng/api';
 import { SimpleEntity, SimpleNamedEntity, SimpleParentEntity } from '../../common/models/simple-named-entity';
 import { SmzTreeNode } from '../../modules/smz-trees/models/tree-node';
 import { SmzTreeGroupData, SmzTreeGroupNodeConfig, SmzTreeNestedData, SmzTreeOverridesConfig } from '../../modules/smz-trees/models/tree-state';
 import { FormGroupConfig } from '../smz-dialogs/dialog-input-conversion';
 import { cloneAndRemoveProperties, toSimpleNamedEntity } from '../../common/utils/utils';
-import { SmzObjectUtils } from '@ngx-smz/ui-kit';
+import { SmzObjectUtils, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 /*
     Checks if a string is null, undefined or empty
@@ -116,7 +115,7 @@ export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTree
         throw new Error('createTreeFromNestedData(): You cannot provide an children null.');
       }
 
-      const children: TreeNode<SimpleNamedEntity>[] = [];
+      const children: SmzUiTreeNode<SimpleNamedEntity>[] = [];
 
       nodeConfig.children.forEach(child => {
 
@@ -132,7 +131,7 @@ export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTree
             data: childData as SimpleNamedEntity,
             type: child.group.type,
             children: createTreeNodes((SmzObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child),
-          } as TreeNode<SimpleNamedEntity>);
+          } as SmzUiTreeNode<SimpleNamedEntity>);
         }
         else {
           children.push(...createTreeNodes((SmzObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child));
@@ -163,7 +162,7 @@ export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTree
 
 }
 
-function transformNodeOverride(config: SmzTreeOverridesConfig, item: unknown): Partial<TreeNode<unknown>> {
+function transformNodeOverride(config: SmzTreeOverridesConfig, item: unknown): Partial<SmzUiTreeNode<unknown>> {
 
   return {
     selectable: config.conditionalSelection(item),
@@ -212,7 +211,7 @@ export function groupSimpleParentEntity<TInput extends { parentId: TResponse, da
   return result;
 }
 
-export function arrayToTreeNodeWithRoot(items: unknown[], endNode: SmzTreeGroupNodeConfig, rootName: string, overrides: Partial<TreeNode<unknown>> = {}): SmzTreeNode<unknown>[] {
+export function arrayToTreeNodeWithRoot(items: unknown[], endNode: SmzTreeGroupNodeConfig, rootName: string, overrides: Partial<SmzUiTreeNode<unknown>> = {}): SmzTreeNode<unknown>[] {
 
   const rootNode: { type: string; label: string; key: string; data: null; children: SmzTreeNode<unknown>[] } = {
     ...overrides,

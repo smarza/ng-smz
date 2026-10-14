@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, local-rules/no-unknown-member-access */
 import { Component, Input, ChangeDetectionStrategy, ChangeDetectorRef, ViewEncapsulation } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { TreeNode } from 'primeng/api';
 import { CommentsUiActions } from '../../../../state/ui/comments/comments.actions';
 import { SmzPresets } from '../../../smz-dialogs/models/smz-presets';
 import { SmzDialogsService } from '../../../smz-dialogs/services/smz-dialogs.service';
 import { CommentsDialogs } from './../../functions/comments.dialogs';
 import { CreateComment } from './../../models/create-comment';
 import { resolveCommentDate, SmzCommentsDetails } from './../../models/comments-details';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-comments',
@@ -52,7 +52,7 @@ import { resolveCommentDate, SmzCommentsDetails } from './../../models/comments-
 
 export class SmzCommentsComponent {
   @Input() public state: SmzCommentsState;
-  @Input() public data: TreeNode<SmzCommentsDetails>[] = [];
+  @Input() public data: SmzUiTreeNode<SmzCommentsDetails>[] = [];
   // public users: string[] = ['john.doe', 'jane.doe', 'jim.beam'];
 
   public readonly resolveCommentDate = resolveCommentDate;
@@ -61,7 +61,7 @@ export class SmzCommentsComponent {
 
   }
 
-  public showCreateDialog(parent: TreeNode<SmzCommentsDetails>): void {
+  public showCreateDialog(parent: SmzUiTreeNode<SmzCommentsDetails>): void {
     this.dialogs.open({
       presetId: SmzPresets.SimpleCrud,
       title: 'Novo Comentário',

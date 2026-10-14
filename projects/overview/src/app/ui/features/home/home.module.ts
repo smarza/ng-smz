@@ -6,7 +6,6 @@ import { CommonModule } from '@angular/common';
 import { RbkAuthGuard, NgxSmzUiGuidesModule } from '@ngx-smz/core';
 import { CodeBlockModule } from '../../components/code-block/code-block.module';
 import { DemoTitlePipeModule } from '../../pipes/demo-title.pipe';
-import { TabsModule  } from 'primeng/tabs';
 import { DemoFormComponent } from './components/demo-form/demo-form.component';
 import { DemoTableComponent } from './components/demo-table/demo-table.component';
 import { DemoIconsComponent } from './components/demo-icons/demo-icons.component';
@@ -30,7 +29,7 @@ import { ComplexityBackCardComponent } from '../../components/complexity/complex
 import { ResultsTableModule } from '../../components/results-table/results-table.module';
 import { DemoMultiTablesComponent } from './components/demo-multi-tables/demo-multi-tables.component';
 import { DemoDynamicComponent } from './components/demo-dynamic/demo-dynamic.component';
-import { SmzButtonComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzTabComponent, SmzTabListComponent, SmzTabPanelComponent, SmzTabPanelsComponent, SmzTabsComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 const data: any = {
   layout: {
@@ -84,7 +83,7 @@ const routes: Routes = [
     NgxSmzDocumentsModule,
     CodeBlockModule,
     DemoTitlePipeModule,
-    TabsModule,
+    SmzTabsComponent, SmzTabListComponent, SmzTabComponent, SmzTabPanelsComponent, SmzTabPanelComponent,
     SmzChartModule,
     NgCloneModule,
     NgVarModule,

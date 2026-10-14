@@ -4,8 +4,8 @@ import { Observable } from 'rxjs/internal/Observable';
 import { BaseApiService } from '@ngx-smz/core';
 import { environment } from '../../../environments/environment';
 import { DemoCreationData, DemoItem, DemoUpdateData } from '../../models/demo';
-import { TreeNode } from 'primeng/api';
 import { map } from 'rxjs';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Injectable({ providedIn: 'root' })
 export class DemoDataService extends BaseApiService {
@@ -35,8 +35,8 @@ export class DemoDataService extends BaseApiService {
     return this.http.delete<void>(`${this.endpoint}/${id}`, this.generateDefaultHeaders({ errorHandlingType: 'toast' }));
   }
 
-  public getTree(): Observable<TreeNode[]> {
-    return this.http.get<{data: TreeNode[]}>('assets/files_temp.json').pipe(map(x => x.data));
+  public getTree(): Observable<SmzUiTreeNode[]> {
+    return this.http.get<{data: SmzUiTreeNode[]}>('assets/files_temp.json').pipe(map(x => x.data));
   }
 
 }

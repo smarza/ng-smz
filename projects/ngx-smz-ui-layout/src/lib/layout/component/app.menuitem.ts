@@ -4,9 +4,8 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
-import { MenuItem } from 'primeng/api';
 import { LayoutService } from '../service/layout.service';
-import { SmzRippleDirective } from '@ngx-smz/ui-kit';
+import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
     // eslint-disable-next-line @angular-eslint/component-selector
@@ -83,7 +82,7 @@ import { SmzRippleDirective } from '@ngx-smz/ui-kit';
     // providers: [LayoutService]
 })
 export class AppMenuitem {
-    @Input() item!: MenuItem;
+    @Input() item!: SmzUiMenuItem;
 
     @Input() index!: number;
 

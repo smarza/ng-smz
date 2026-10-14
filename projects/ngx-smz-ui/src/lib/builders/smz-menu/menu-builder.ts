@@ -1,6 +1,6 @@
-import { MenuItem } from 'primeng/api';
 import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export class SmzMenuBuilder extends SmzBuilderUtilities<SmzMenuBuilder> {
   protected override that = this;
@@ -72,7 +72,7 @@ export class SmzMenuItemBuilder {
     return this;
   }
 
-  public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuItemBuilder {
+  public addTransformRule<T>(callback: (item: T) => Partial<SmzUiMenuItem>): SmzMenuItemBuilder {
     this.itemRef.transforms.push(callback);
     return this;
   }

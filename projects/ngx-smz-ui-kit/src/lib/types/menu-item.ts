@@ -1,23 +1,30 @@
-export interface SmzMenuItemCommandEvent {
+export interface SmzUiMenuItemCommandEvent {
   originalEvent?: Event;
-  item?: SmzMenuItem;
+  item?: SmzUiMenuItem;
   index?: number;
 }
 
 /** Item de menu do ui-kit. Substitui o `MenuItem` do PrimeNG na API publica. */
-export interface SmzMenuItem {
+export interface SmzUiMenuItem {
   id?: string;
   label?: string;
   icon?: string;
-  command?: (event: SmzMenuItemCommandEvent) => void;
+  command?: (event: SmzUiMenuItemCommandEvent) => void;
   url?: string;
   target?: string;
-  routerLink?: string | unknown[];
-  queryParams?: Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- aceita string ou array de comandos
+  routerLink?: any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- parametros de rota livres
+  queryParams?: any;
   fragment?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- opcoes do RouterLinkActive
+  routerLinkActiveOptions?: any;
+  queryParamsHandling?: 'merge' | 'preserve' | '';
+  preserveFragment?: boolean;
+  relativeTo?: unknown;
   replaceUrl?: boolean;
   skipLocationChange?: boolean;
-  items?: SmzMenuItem[];
+  items?: SmzUiMenuItem[];
   separator?: boolean;
   disabled?: boolean;
   visible?: boolean;
@@ -36,4 +43,6 @@ export interface SmzMenuItem {
   state?: Record<string, unknown>;
   /** Dados livres do consumidor. */
   data?: unknown;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- campos livres (ex.: `class`)
+  [extra: string]: any;
 }

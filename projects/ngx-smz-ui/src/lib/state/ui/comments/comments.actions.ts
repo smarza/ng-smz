@@ -1,6 +1,6 @@
-import { TreeNode } from 'primeng/api';
 import { SmzCommentsDetails } from '../../../modules/smz-comments/models/comments-details';
 import { CreateComment } from '../../../modules/smz-comments/models/create-comment';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 
 export namespace CommentsUiActions
@@ -12,7 +12,7 @@ export namespace CommentsUiActions
 
     export class LoadAllSuccess {
       public static readonly type = '[Comments API] Load All Success';
-      constructor(public orderId: string, public items: TreeNode<SmzCommentsDetails>[]) {}
+      constructor(public orderId: string, public items: SmzUiTreeNode<SmzCommentsDetails>[]) {}
     }
 
     export class Create {
@@ -22,6 +22,6 @@ export namespace CommentsUiActions
 
     export class CreateSuccess {
       public static readonly type = '[Comments API] Create Success';
-      constructor(public orderId: string, public items: TreeNode<SmzCommentsDetails>[]) {}
+      constructor(public orderId: string, public items: SmzUiTreeNode<SmzCommentsDetails>[]) {}
     }
 }

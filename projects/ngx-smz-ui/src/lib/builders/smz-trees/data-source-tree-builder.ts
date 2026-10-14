@@ -1,9 +1,9 @@
-import { TreeNode } from 'primeng/api';
 import { SmzTreeGroup, SmzTreeSourceTransform } from '../../modules/smz-trees/models/tree-state';
 import { arrayToTreeNode, arrayToTreeNodeWithRoot, groupTreeNode } from '../common/utils';
 import { SmzNestedDataSourceTreeBuilder } from './nested-data-source-tree-builder';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzPropertyBasedDataSourceTreeBuilder } from './property-based-data-source-tree-builder';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export class SmzDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzDataSourceTreeBuilder<TBuilder>> {
   protected override that = this;
@@ -13,15 +13,15 @@ export class SmzDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzD
   }
 
   public grouping(data: SmzTreeGroup): SmzDataSourceTreeBuilder<TBuilder> {
-    this.contentRef.dataTransform = (items: unknown[]): TreeNode[] => {
+    this.contentRef.dataTransform = (items: unknown[]): SmzUiTreeNode[] => {
       const root = groupTreeNode(items, data.endNode, data.group);
       return root;
     };
     return this.that;
   }
 
-  public flat(keyPropertyValue: string, labelProperty: string, overrides: Partial<TreeNode<unknown>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
-    this.contentRef.dataTransform = (items: unknown[]): TreeNode[] => {
+  public flat(keyPropertyValue: string, labelProperty: string, overrides: Partial<SmzUiTreeNode<unknown>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
+    this.contentRef.dataTransform = (items: unknown[]): SmzUiTreeNode[] => {
       const root = arrayToTreeNode(items, {
         keyPropertyValue,
         labelProperty,
@@ -33,8 +33,8 @@ export class SmzDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzD
     return this;
   }
 
-  public flatWithRoot(rootName: string, keyPropertyValue: string, labelProperty: string, rootOverrides: Partial<TreeNode<unknown>> = {}, itemOverrides: Partial<TreeNode<unknown>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
-    this.contentRef.dataTransform = (items: unknown[]): TreeNode[] => {
+  public flatWithRoot(rootName: string, keyPropertyValue: string, labelProperty: string, rootOverrides: Partial<SmzUiTreeNode<unknown>> = {}, itemOverrides: Partial<SmzUiTreeNode<unknown>> = {}): SmzDataSourceTreeBuilder<TBuilder> {
+    this.contentRef.dataTransform = (items: unknown[]): SmzUiTreeNode[] => {
       const root = arrayToTreeNodeWithRoot(items, {
         keyPropertyValue,
         labelProperty,

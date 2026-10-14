@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
-import { MenuItem, PrimeTemplate, TreeDragDropService, TreeNode } from 'primeng/api';
+import { PrimeTemplate, TreeDragDropService } from 'primeng/api';
 import { SmzTreeDragEvent, SmzTreeDragResult } from '../../models/drag-and-drop';
 import { SmzTreeMenuItem } from '../../models/tree-menu-item';
 import { SmzTreeNode } from '../../models/tree-node';
@@ -10,7 +10,7 @@ import { TreeHelperService } from '../../services/tree-helper.service';
 import { SmzNodeHelper, resolveTreeNodeSelection } from '../../models/node-helper';
 import { Tree, TreeNodeCollapseEvent, TreeNodeDropEvent, TreeNodeExpandEvent, TreeNodeSelectEvent, TreeNodeUnSelectEvent } from 'primeng/tree';
 import { SmzTreeDynamicMenuBuilder } from '../../../../builders/smz-trees/tree-builder';
-import { SmzMenuListComponent } from '@ngx-smz/ui-kit';
+import { SmzMenuListComponent, SmzUiMenuItem, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-tree',
@@ -30,7 +30,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   @Input() public styleClass = '';
   @Input() public inlineStyle: { [klass: string]: any } = {};
   @Input() public appendTo = 'body';
-  public primeSelection: TreeNode<any> | TreeNode<any>[] | any[] | any = [];
+  public primeSelection: SmzUiTreeNode<any> | SmzUiTreeNode<any>[] | any[] | any = [];
   @Input() public selection: string[] = [];
   @Input() public selectionKey = 'key';
 
@@ -77,7 +77,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
   public contentTemplates: { type: string, template: TemplateRef<any> }[] = [];
   public selectedItems: SmzTreeNode<unknown>[];
   public documentClickListener = null;
-  public menuItems: MenuItem[] = null;
+  public menuItems: SmzUiMenuItem[] = null;
 
   // -- Drag and drop variables
 
@@ -301,7 +301,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     this.selectionChange.emit(event.node);
   }
 
-  public onRowMenuOpen(node: TreeNode, menuComponent: SmzMenuListComponent, event: any): void {
+  public onRowMenuOpen(node: SmzUiTreeNode, menuComponent: SmzMenuListComponent, event: any): void {
     if (this.state.menu.isVisible) {
       this.menuItems = this.convertMenu(this.state.menu.getDynamicItems(new SmzTreeDynamicMenuBuilder(), node), node);
       menuComponent.toggle(event);
@@ -310,13 +310,13 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     this.selectionChange.emit(node);
   }
 
-  private convertMenu(items: SmzTreeMenuItem[], context: SmzTreeNode<unknown>): MenuItem[] {
+  private convertMenu(items: SmzTreeMenuItem[], context: SmzTreeNode<unknown>): SmzUiMenuItem[] {
     if (items == null) return null;
 
-    const results: MenuItem[] = [];
+    const results: SmzUiMenuItem[] = [];
 
     items.forEach(item => {
-      const newItem: MenuItem = {
+      const newItem: SmzUiMenuItem = {
         label: item.label,
         title: item.tooltip,
         icon: item.icon,
@@ -606,7 +606,7 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     // }
 
     // // Verifica se o úsuário está movendo ou reordenando um nó e pega o novo pai de acordo com a ação
-    // const newParent: TreeNode = event.index != null
+    // const newParent: SmzUiTreeNode = event.index != null
     //   // Se estiver movendo, o novo pai deve ser o nó aonde ele jogou ou o avó desse nó caso ele seja virtual
     //   ? event.dropNode.data.isVirtual ? event.dropNode.parent : event.dropNode
     //   // Se estiver reordenando, o novo pai deve ser o pai do nó aonde ele jogou ou o avó desse nó caso ele seja virtual
@@ -621,11 +621,11 @@ export class SmzTreeComponent implements OnInit, AfterContentInit, OnChanges {
     // }
 
     // // Se o pai do nó a ser movimentado for um nó virtual pega o avó ou pai se não
-    // const dragParent: TreeNode = event.dragNode.parent.data.isVirtual ? event.dragNode.parent.parent : event.dragNode.parent;
+    // const dragParent: SmzUiTreeNode = event.dragNode.parent.data.isVirtual ? event.dragNode.parent.parent : event.dragNode.parent;
 
     // // Se o pai do nó que recebeu for um nó virtual pega o avó ou só o pai se não
     // // Se ele não tiver pai, a variável recebe nulo
-    // const dropParent: TreeNode = event.dropNode.parent != null
+    // const dropParent: SmzUiTreeNode = event.dropNode.parent != null
     //   ? event.dropNode.parent.data.isVirtual ? event.dropNode.parent.parent : event.dropNode.parent
     //   : null;
 

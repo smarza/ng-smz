@@ -30,7 +30,7 @@ import {
   ViewEncapsulation
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FilterMatchMode, FilterMetadata, FilterOperator, FilterService, OverlayService, PrimeTemplate, SelectItem, SharedModule, SortMeta, TableState, TranslationKeys } from 'primeng/api';
+import { FilterService, OverlayService, PrimeTemplate, SharedModule, TableState, TranslationKeys } from 'primeng/api';
 import { PaginatorModule } from 'primeng/paginator';
 import { Scroller, ScrollerModule } from 'primeng/scroller';
 import { ScrollerOptions } from 'primeng/api';
@@ -38,11 +38,11 @@ import { Subject, Subscription } from 'rxjs';
 import { isArray } from '../../../common/utils/utils';
 import { SmzTableContextColumn } from '../../smz-tables/models/table-column';
 import { PrimeNG } from 'primeng/config';
-import { SmzBlockableUi, SmzButtonComponent, SmzCheckboxComponent, SmzConnectedOverlayScrollHandler, SmzDatePickerComponent, SmzDomHandler, SmzInputNumberComponent, SmzInputTextDirective, SmzObjectUtils, SmzSelectButtonComponent, SmzSelectComponent, SmzZIndex, smzUniqueId } from '@ngx-smz/ui-kit';
+import { SmzBlockableUi, SmzButtonComponent, SmzCheckboxComponent, SmzConnectedOverlayScrollHandler, SmzDatePickerComponent, SmzDomHandler, SmzFilterMatchMode, SmzFilterMetadata, SmzFilterOperator, SmzInputNumberComponent, SmzInputTextDirective, SmzObjectUtils, SmzSelectButtonComponent, SmzSelectComponent, SmzSelectItem, SmzSortMeta, SmzZIndex, smzUniqueId } from '@ngx-smz/ui-kit';
 
 @Injectable()
 export class TableService {
-  private sortSource = new Subject<SortMeta | SortMeta[]>();
+  private sortSource = new Subject<SmzSortMeta | SmzSortMeta[]>();
   private selectionSource = new Subject();
   private contextMenuSource = new Subject<any>();
   private valueSource = new Subject<any>();
@@ -58,7 +58,7 @@ export class TableService {
   columnsSource$ = this.columnsSource.asObservable();
   resetSource$ = this.resetSource.asObservable();
 
-  onSort(sortMeta: SortMeta | SortMeta[]) {
+  onSort(sortMeta: SmzSortMeta | SmzSortMeta[]) {
     this.sortSource.next(sortMeta);
   }
 
@@ -331,7 +331,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
 
     @Input() exportFilename = 'download';
 
-    @Input() filters: { [s: string]: FilterMetadata | FilterMetadata[] | undefined } = {};
+    @Input() filters: { [s: string]: SmzFilterMetadata | SmzFilterMetadata[] | undefined } = {};
 
     @Input() globalFilterFields: string[];
 
@@ -573,7 +573,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
 
     documentEditListener: any;
 
-    _multiSortMeta: SortMeta[];
+    _multiSortMeta: SmzSortMeta[];
 
     _sortField: string;
 
@@ -899,11 +899,11 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
       this._sortOrder = val;
     }
 
-    @Input() get multiSortMeta(): SortMeta[] {
+    @Input() get multiSortMeta(): SmzSortMeta[] {
       return this._multiSortMeta;
     }
 
-    set multiSortMeta(val: SortMeta[]) {
+    set multiSortMeta(val: SmzSortMeta[]) {
       this._multiSortMeta = val;
     }
 
@@ -1090,7 +1090,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
           }
         }
 
-        const sortMeta: SortMeta = {
+        const sortMeta: SmzSortMeta = {
           field: field,
           order: order
         };
@@ -1638,7 +1638,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
                   for (const meta of filterMeta) {
                     localMatch = this.executeLocalFilter(filterField, this.value[i], meta);
 
-                    if ((meta.operator === FilterOperator.OR && localMatch) || (meta.operator === FilterOperator.AND && !localMatch)) {
+                    if ((meta.operator === SmzFilterOperator.OR && localMatch) || (meta.operator === SmzFilterOperator.AND && !localMatch)) {
                       break;
                     }
                   }
@@ -1676,7 +1676,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
                   continue;
                 }
 
-                const filterGlobal = <FilterMetadata>this.filters['global'];
+                const filterGlobal = <SmzFilterMetadata>this.filters['global'];
                 const matchMode = filterGlobal.matchMode;
                 const value = this.value[i];
 
@@ -1755,9 +1755,9 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
       }
     }
 
-    executeLocalFilter(field: string, rowData: any, filterMeta: FilterMetadata): boolean {
+    executeLocalFilter(field: string, rowData: any, filterMeta: SmzFilterMetadata): boolean {
       const filterValue = filterMeta.value;
-      const filterMatchMode = filterMeta.matchMode || FilterMatchMode.STARTS_WITH;
+      const filterMatchMode = filterMeta.matchMode || SmzFilterMatchMode.STARTS_WITH;
       const dataFieldValue = SmzObjectUtils.resolveFieldData(rowData, field);
       const filterConstraint = this.filterService.filters[filterMatchMode];
 
@@ -1789,7 +1789,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
         sortField: this.sortField,
         sortOrder: this.sortOrder,
         filters: this.filters,
-        globalFilter: this.filters && this.filters['global'] ? (<FilterMetadata>this.filters['global']).value : null,
+        globalFilter: this.filters && this.filters['global'] ? (<SmzFilterMetadata>this.filters['global']).value : null,
         multiSortMeta: this.multiSortMeta,
         forceUpdate: () => this.cd.detectChanges()
       };
@@ -1802,7 +1802,7 @@ export class Table implements OnInit, AfterViewInit, AfterContentInit, SmzBlocka
       this.tableService.onSort(null);
 
       if (this.filters['global']) {
-        (<FilterMetadata>this.filters['global']).value = null;
+        (<SmzFilterMetadata>this.filters['global']).value = null;
       }
 
       this.filteredValue = null;
@@ -4514,7 +4514,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     @Input() matchMode: string;
 
-    @Input() operator: string = FilterOperator.AND;
+    @Input() operator: string = SmzFilterOperator.AND;
 
     @Input() showOperator = true;
 
@@ -4530,7 +4530,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     @Input() placeholder: string;
 
-    @Input() matchModeOptions: SelectItem[];
+    @Input() matchModeOptions: SmzSelectItem[];
 
     @Input() maxConstraints = 2;
 
@@ -4582,7 +4582,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     documentResizeListener: any;
 
-    matchModes: SelectItem[];
+    matchModes: SmzSelectItem[];
 
     translationSubscription: Subscription;
 
@@ -4618,8 +4618,8 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     generateOperatorOptions() {
       this.operatorOptions = [
-        { label: this.config.getTranslation(TranslationKeys.MATCH_ALL), value: FilterOperator.AND },
-        { label: this.config.getTranslation(TranslationKeys.MATCH_ANY), value: FilterOperator.OR }
+        { label: this.config.getTranslation(TranslationKeys.MATCH_ALL), value: SmzFilterOperator.AND },
+        { label: this.config.getTranslation(TranslationKeys.MATCH_ANY), value: SmzFilterOperator.OR }
       ];
     }
 
@@ -4650,7 +4650,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
       this.dt.filters[this.field] = this.display == 'row' ? { value: null, matchMode: defaultMatchMode } : [{ value: null, matchMode: defaultMatchMode, operator: this.operator }];
     }
 
-    onMenuMatchModeChange(value: any, filterMeta: FilterMetadata) {
+    onMenuMatchModeChange(value: any, filterMeta: SmzFilterMetadata) {
       filterMeta.matchMode = value;
 
       if (!this.showApplyButton) {
@@ -4659,7 +4659,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
     }
 
     onRowMatchModeChange(matchMode: string) {
-      (<FilterMetadata>this.dt.filters[this.field]).matchMode = matchMode;
+      (<SmzFilterMetadata>this.dt.filters[this.field]).matchMode = matchMode;
       this.dt._filter();
       this.hide();
     }
@@ -4698,20 +4698,20 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
     }
 
     isRowMatchModeSelected(matchMode: string) {
-      return (<FilterMetadata>this.dt.filters[this.field]).matchMode === matchMode;
+      return (<SmzFilterMetadata>this.dt.filters[this.field]).matchMode === matchMode;
     }
 
     addConstraint() {
-      (<FilterMetadata[]>this.dt.filters[this.field]).push({ value: null, matchMode: this.getDefaultMatchMode(), operator: this.getDefaultOperator() });
+      (<SmzFilterMetadata[]>this.dt.filters[this.field]).push({ value: null, matchMode: this.getDefaultMatchMode(), operator: this.getDefaultOperator() });
     }
 
-    removeConstraint(filterMeta: FilterMetadata) {
-      this.dt.filters[this.field] = (<FilterMetadata[]>this.dt.filters[this.field]).filter((meta) => meta !== filterMeta);
+    removeConstraint(filterMeta: SmzFilterMetadata) {
+      this.dt.filters[this.field] = (<SmzFilterMetadata[]>this.dt.filters[this.field]).filter((meta) => meta !== filterMeta);
       this.dt._filter();
     }
 
     onOperatorChange(value) {
-      (<FilterMetadata[]>this.dt.filters[this.field]).forEach((filterMeta) => {
+      (<SmzFilterMetadata[]>this.dt.filters[this.field]).forEach((filterMeta) => {
         filterMeta.operator = value;
         this.operator = value;
       });
@@ -4814,23 +4814,23 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
         return this.matchMode;
       }
       else {
-        if (this.type === 'text') return FilterMatchMode.STARTS_WITH;
-        else if (this.type === 'numeric') return FilterMatchMode.EQUALS;
-        else if (this.type === 'date') return FilterMatchMode.DATE_IS;
-        else return FilterMatchMode.CONTAINS;
+        if (this.type === 'text') return SmzFilterMatchMode.STARTS_WITH;
+        else if (this.type === 'numeric') return SmzFilterMatchMode.EQUALS;
+        else if (this.type === 'date') return SmzFilterMatchMode.DATE_IS;
+        else return SmzFilterMatchMode.CONTAINS;
       }
     }
 
     getDefaultOperator(): string {
-      return this.dt.filters ? (<FilterMetadata[]>this.dt.filters[this.field])[0].operator : this.operator;
+      return this.dt.filters ? (<SmzFilterMetadata[]>this.dt.filters[this.field])[0].operator : this.operator;
     }
 
     hasRowFilter() {
-      return this.dt.filters[this.field] && !this.dt.isFilterBlank((<FilterMetadata>this.dt.filters[this.field]).value);
+      return this.dt.filters[this.field] && !this.dt.isFilterBlank((<SmzFilterMetadata>this.dt.filters[this.field]).value);
     }
 
-    get fieldConstraints(): FilterMetadata[] {
-      return this.dt.filters ? <FilterMetadata[]>this.dt.filters[this.field] : null;
+    get fieldConstraints(): SmzFilterMetadata[] {
+      return this.dt.filters ? <SmzFilterMetadata[]>this.dt.filters[this.field] : null;
     }
 
     get showRemoveIcon(): boolean {
@@ -4872,7 +4872,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
     hasFilter(): boolean {
       const fieldFilter = this.dt.filters[this.field];
       if (fieldFilter) {
-        if (Array.isArray(fieldFilter)) return !this.dt.isFilterBlank((<FilterMetadata[]>fieldFilter)[0].value);
+        if (Array.isArray(fieldFilter)) return !this.dt.isFilterBlank((<SmzFilterMetadata[]>fieldFilter)[0].value);
         else return !this.dt.isFilterBlank(fieldFilter.value);
       }
 
@@ -5046,7 +5046,7 @@ export class ColumnFilterFormElement implements OnInit {
 
     @Input() type: string;
 
-    @Input() filterConstraint: FilterMetadata;
+    @Input() filterConstraint: SmzFilterMetadata;
 
     @Input() filterTemplate: TemplateRef<any>;
 

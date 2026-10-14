@@ -2,8 +2,9 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, HostBinding, inject, Input, OnInit, QueryList } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationSelectors } from '../../../../../../state/global/authentication/authentication.selectors';
-import { MenuItem, PrimeTemplate } from 'primeng/api';
+import { PrimeTemplate } from 'primeng/api';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-new-athena-profile-menu]',
@@ -39,9 +40,9 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
 })
 export class NewAthenaProfileMenuComponent implements OnInit, AfterViewInit {
   @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
-  @Input() public profile: MenuItem[] = [];
+  @Input() public profile: SmzUiMenuItem[] = [];
   public userData$ = inject(Store).select(AuthenticationSelectors.userdata);
-  public items: MenuItem[] = [];
+  public items: SmzUiMenuItem[] = [];
   public isExpanded = false;
   private isLoaded = false;
   public uiConfig = GlobalInjector.config;

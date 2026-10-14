@@ -1,6 +1,6 @@
-import { TreeNode } from 'primeng/api';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
-export interface SmzTreeNode<TNodeData = unknown> extends TreeNode {
+export interface SmzTreeNode<TNodeData = unknown> extends SmzUiTreeNode {
   isNew?: boolean;
   data?: TNodeData;
   children?: SmzTreeNode<TNodeData>[];

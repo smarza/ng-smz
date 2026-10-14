@@ -1,11 +1,11 @@
 import { Selector } from "@ngxs/store";
 import { DemoItem, Plant } from "../../models/demo";
 import { DemoFeatureState, DemoFeatureStateModel } from "./demo.state";
-import { TreeNode } from 'primeng/api';
 import { FontAwesomeMigrations } from "../../demos/data/icons/fontawesome-migration";
 import { SpecialIcons } from "../../demos/data/icons/especial-icons";
 import { cloneDeep, uniqBy } from "lodash-es";
 import { ParentEntity, SimpleNamedEntity } from '@ngx-smz/core';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export class DemoFeatureSelectors {
 
@@ -75,7 +75,7 @@ export class DemoFeatureSelectors {
 
 
   @Selector([DemoFeatureState])
-  public static tree(state: DemoFeatureStateModel): TreeNode[] {
+  public static tree(state: DemoFeatureStateModel): SmzUiTreeNode[] {
     return state.tree;
   }
 
@@ -199,7 +199,7 @@ export class DemoFeatureSelectors {
 
     const models = cloneDeep(portalModelsTree);
 
-    const modelsTreeOptions: ParentEntity<string, Partial<TreeNode>>[] = plants.map(x => ({
+    const modelsTreeOptions: ParentEntity<string, Partial<SmzUiTreeNode>>[] = plants.map(x => ({
       parentId: x.id,
       data: [
         ...models.filter(c => c.key === x.id).flatMap(plant => plant.children)]

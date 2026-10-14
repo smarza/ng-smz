@@ -1,7 +1,7 @@
 import { signal, WritableSignal } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
-export const INITIAL_SIDEBAR: MenuItem[] = [
+export const INITIAL_SIDEBAR: SmzUiMenuItem[] = [
 ];
 
-export const appSidebar: WritableSignal<MenuItem[]> = signal<MenuItem[]>(INITIAL_SIDEBAR);
+export const appSidebar: WritableSignal<SmzUiMenuItem[]> = signal<SmzUiMenuItem[]>(INITIAL_SIDEBAR);

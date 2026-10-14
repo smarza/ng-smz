@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Pipe, PipeTransform } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { MenuItem } from 'primeng/api';
 import { SmzMenuItem } from '../models/smz-menu-item';
 import { AuthenticationSelectors } from '../../../state/global/authentication/authentication.selectors';
 import { GlobalInjector } from '../../../common/services/global-injector';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Pipe({
   name: 'smzMenu',
@@ -13,15 +13,15 @@ import { GlobalInjector } from '../../../common/services/global-injector';
 
 export class SmzMenuPipe implements PipeTransform {
   constructor(private store: Store) {}
-  transform(menu: SmzMenuItem[], data: any): MenuItem[] {
+  transform(menu: SmzMenuItem[], data: any): SmzUiMenuItem[] {
     if (menu == null || menu.length === 0) return null;
 
-    const result: MenuItem[] = [];
+    const result: SmzUiMenuItem[] = [];
     this.loop(result, menu, data);
     return result;
   }
 
-  private loop(result: MenuItem[], items: SmzMenuItem[], data: any): void {
+  private loop(result: SmzUiMenuItem[], items: SmzMenuItem[], data: any): void {
 
     items.forEach((item) => {
       const itemResult = this.applyMenuState(item, data);
@@ -40,7 +40,7 @@ export class SmzMenuPipe implements PipeTransform {
     });
   }
 
-  private applyMenuState(item: SmzMenuItem, data: any): MenuItem {
+  private applyMenuState(item: SmzMenuItem, data: any): SmzUiMenuItem {
 
     let items;
 

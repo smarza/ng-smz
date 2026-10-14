@@ -21,7 +21,6 @@ import { SmzContentErrorsPipe } from './pipes/content-errors.pipe';
 import { SmzTableValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
 import { ValidationMessagesPipe } from './components/validation-messages/validation-messages.pipe';
 import { NgxSmzMenuModule } from '../smz-menu/smz-menu.module';
-import { ToggleButtonModule } from 'primeng/togglebutton';
 import { SmzSincronizeTablePipe } from './pipes/sincronize-table.pipe';
 import { SmzTableContentComponent } from './components/table-content/table-content.component';
 import { NgVarModule } from '../../common/directives/ng-var/ng-var.module';
@@ -73,7 +72,6 @@ import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzI
     SmzToggleSwitchComponent,
     SmzInputNumberComponent,
     NgxSmzMenuModule,
-    ToggleButtonModule,
     NgVarModule,
     RbkAccessControlModule,
     SmzIconFieldComponent,

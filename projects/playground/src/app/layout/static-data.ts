@@ -1,6 +1,6 @@
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
-export const INITIAL_SIDEBAR: MenuItem[] = [
+export const INITIAL_SIDEBAR: SmzUiMenuItem[] = [
     {
         label: 'Home',
         items: [
@@ -85,7 +85,7 @@ export const INITIAL_SIDEBAR: MenuItem[] = [
 ]
 
 
-export const INITIAL_SIDEBAR_2: MenuItem[] = [
+export const INITIAL_SIDEBAR_2: SmzUiMenuItem[] = [
     {
         label: 'Home',
         items: [{ label: 'Dashboard', icon: 'pi pi-fw pi-home', routerLink: ['/'] }]

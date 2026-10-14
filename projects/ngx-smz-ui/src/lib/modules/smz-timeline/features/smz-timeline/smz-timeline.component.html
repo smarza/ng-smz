@@ -18,18 +18,18 @@
       </div>
     }
     @if (items?.length > 0) {
-      <p-timeline [value]="items" [align]="state.view.align" [styleClass]="state.view.styleClass.timeline">
-        <ng-template pTemplate="marker" let-event>
+      <ui-timeline [value]="items" [align]="state.view.align" [styleClass]="state.view.styleClass.timeline">
+        <ng-template smzTemplate="marker" let-event>
           <span [ngClass]="state.marker.styleClass">
             <i [ngClass]="state.marker.icon"></i>
           </span>
         </ng-template>
-        <ng-template pTemplate="content" let-event>
+        <ng-template smzTemplate="content" let-event>
           @if (state.template != null) {
             <smz-grid-item [isDebug]="state.isDebug" [template]="state.template" [data]="event" [menu]="state.menu" [buttons]="state.buttons" [ngClass]="state.view.styleClass.event"></smz-grid-item>
           }
         </ng-template>
-      </p-timeline>
+      </ui-timeline>
     } @else {
       <div>{{ state.locale.emptyMessage }}</div>
     }

@@ -10,14 +10,13 @@
 /* eslint-disable no-prototype-builtins -- hasOwnProperty check in merge */
 /* eslint-disable @typescript-eslint/typedef -- legacy utils params */
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types -- legacy utils */
-import { TreeNode } from 'primeng/api';
 import { SimpleNamedEntity } from '../models/simple-named-entity';
 import { b64toBlob, handleBase64 } from './base64-helper';
 import { GlobalInjector } from '../services/global-injector';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { SmzEnvironment } from '../../config';
-import { SmzObjectUtils } from '@ngx-smz/ui-kit';
+import { SmzObjectUtils, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export function getFirst<T>(array: T[]): T | null {
   return array == null || array.length === 0 ? null : array[0];
@@ -581,10 +580,10 @@ export const base64ToFile = async (
   return new File([buf], filename, { type: mimeType });
 };
 
-export function getTreeNodeFromKey(elements: TreeNode[] | null, key: string): TreeNode | null {
+export function getTreeNodeFromKey(elements: SmzUiTreeNode[] | null, key: string): SmzUiTreeNode | null {
   if (elements != null) {
     let i: number;
-    let result: TreeNode | null = null;
+    let result: SmzUiTreeNode | null = null;
 
     for (i = 0; result === null && i < elements.length; i++) {
       result = searchTreeNode(elements[i], key);
@@ -598,13 +597,13 @@ export function getTreeNodeFromKey(elements: TreeNode[] | null, key: string): Tr
   return null;
 }
 
-function searchTreeNode(element: TreeNode, key: string): TreeNode | null {
+function searchTreeNode(element: SmzUiTreeNode, key: string): SmzUiTreeNode | null {
   if (element.key === key) {
     return element;
   }
   else if (element.children != null) {
     let i: number;
-    let result: TreeNode | null = null;
+    let result: SmzUiTreeNode | null = null;
 
     for (i = 0; result === null && i < element.children.length; i++) {
       result = searchTreeNode(element.children[i], key);

@@ -1,10 +1,10 @@
-import { TreeNode } from 'primeng/api';
 import { SmzTreeMenuItem } from '../../modules/smz-trees/models/tree-menu-item';
 import { SmzTreeState } from '../../modules/smz-trees/models/tree-state';
 import { SmzTreeToolbarButton } from '../../modules/smz-trees/models/tree-toolbar-button';
 import { SmzDataSourceTreeBuilder } from './data-source-tree-builder';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzTreeNode } from '../../modules/smz-trees/models/tree-node';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export class SmzTreeBuilder {
   public treeState: SmzTreeState = {
@@ -268,7 +268,7 @@ export class SmzTreeToolbarButtonBuilder {
 
   }
 
-  public setCallback(callback: (event: MouseEvent, items: TreeNode[], nodes: TreeNode[]) => void): SmzTreeToolbarButtonBuilder {
+  public setCallback(callback: (event: MouseEvent, items: SmzUiTreeNode[], nodes: SmzUiTreeNode[]) => void): SmzTreeToolbarButtonBuilder {
     this.buttonRef.callback = callback;
     return this;
   }

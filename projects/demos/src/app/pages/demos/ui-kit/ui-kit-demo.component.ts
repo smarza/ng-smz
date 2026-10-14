@@ -22,7 +22,7 @@ import {
   SmzSelectButtonComponent,
   SmzSelectComponent,
   SmzDrawerComponent,
-  SmzMenuItem,
+  SmzUiMenuItem,
   SmzMenuListComponent,
   SmzMessageService,
   SmzPopoverComponent,
@@ -96,7 +96,7 @@ export class UiKitDemoComponent {
 
   public readonly dialogVisible = signal(false);
   public readonly drawerVisible = signal(false);
-  public readonly menuItems: SmzMenuItem[] = [
+  public readonly menuItems: SmzUiMenuItem[] = [
     { label: 'Arquivo', items: [
       { label: 'Novo', icon: 'pi pi-plus', command: () => this.toast('success', 'Novo item') },
       { label: 'Abrir', icon: 'pi pi-folder-open', command: () => this.toast('info', 'Abrir') },

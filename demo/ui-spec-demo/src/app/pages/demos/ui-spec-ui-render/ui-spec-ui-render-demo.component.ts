@@ -6,17 +6,17 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { SmzBeforeCatalogActionEvent, SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
 import type { UiRenderHostOutcome } from '@ngx-smz/ui-spec-host';
 import { UiDeclarativeRendererComponent } from '@ngx-smz/ui-spec-host';
-import { TabsModule } from 'primeng/tabs';
 import { catchError, finalize, of } from 'rxjs';
 
 import { DeclarativeActionHandlersService } from '../../../declarative-actions/declarative-action-handlers.service';
 import { buildLoginReferenceSpecificationThroughDocumentBuilder } from './build-login-reference-specification';
 import { UI_SPEC_DEMO_API_BASE_URL } from './ui-spec-demo-api.config';
+import { SmzTabComponent, SmzTabListComponent, SmzTabPanelComponent, SmzTabPanelsComponent, SmzTabsComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-ui-spec-ui-render-demo',
   standalone: true,
-  imports: [NgTemplateOutlet, UiDeclarativeRendererComponent, TabsModule, DemoCodeBlockComponent],
+  imports: [NgTemplateOutlet, UiDeclarativeRendererComponent, SmzTabsComponent, SmzTabListComponent, SmzTabComponent, SmzTabPanelsComponent, SmzTabPanelComponent, DemoCodeBlockComponent],
   templateUrl: './ui-spec-ui-render-demo.component.html',
   styleUrl: './ui-spec-ui-render-demo.component.scss',
 })

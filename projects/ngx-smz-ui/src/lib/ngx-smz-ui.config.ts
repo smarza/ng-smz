@@ -1,8 +1,8 @@
-import { Translation } from 'primeng/api';
 import { NgxRbkUtilsConfig } from './modules/rbk-utils/ngx-rbk-utils.config';
 import { SmzDialogsConfig } from './modules/smz-dialogs/smz-dialogs.config';
 import { SmzLayoutsConfig } from './modules/smz-layouts/core/globals/smz-layouts.config';
 import { SmzTablesConfig } from './modules/smz-tables/models/table-configs';
+import { SmzTranslation } from '@ngx-smz/ui-kit';
 
 export const SmzUiEnvironment = {
   production: false,
@@ -28,5 +28,5 @@ export interface SmzLocaleConfig {
             displayName: string;
         }
     }
-    translation: Translation;
+    translation: SmzTranslation;
 }

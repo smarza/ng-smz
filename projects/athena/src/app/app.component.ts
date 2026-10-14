@@ -1,13 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule } from '@ngx-smz/core';
-import { FilterMatchMode } from 'primeng/api';
 import { PrimeNG } from 'primeng/config';
 import { MenuCreation, MenuHelperService, ThemeManagerService } from '@ngx-smz/core';
 import { RouterOutlet } from '@angular/router';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
 import { SmzUILayout } from '@ngx-smz/layout';
-import { SmzToastContainerComponent } from '@ngx-smz/ui-kit';
+import { SmzFilterMatchMode, SmzToastContainerComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
@@ -47,26 +46,26 @@ export class AppComponent {
 
     this.primeNg.filterMatchModeOptions = {
       text: [
-        FilterMatchMode.STARTS_WITH,
-        FilterMatchMode.CONTAINS,
-        FilterMatchMode.NOT_CONTAINS,
-        FilterMatchMode.ENDS_WITH,
-        FilterMatchMode.EQUALS,
-        FilterMatchMode.NOT_EQUALS
+        SmzFilterMatchMode.STARTS_WITH,
+        SmzFilterMatchMode.CONTAINS,
+        SmzFilterMatchMode.NOT_CONTAINS,
+        SmzFilterMatchMode.ENDS_WITH,
+        SmzFilterMatchMode.EQUALS,
+        SmzFilterMatchMode.NOT_EQUALS
       ],
       numeric: [
-        FilterMatchMode.EQUALS,
-        FilterMatchMode.NOT_EQUALS,
-        FilterMatchMode.LESS_THAN,
-        FilterMatchMode.LESS_THAN_OR_EQUAL_TO,
-        FilterMatchMode.GREATER_THAN,
-        FilterMatchMode.GREATER_THAN_OR_EQUAL_TO
+        SmzFilterMatchMode.EQUALS,
+        SmzFilterMatchMode.NOT_EQUALS,
+        SmzFilterMatchMode.LESS_THAN,
+        SmzFilterMatchMode.LESS_THAN_OR_EQUAL_TO,
+        SmzFilterMatchMode.GREATER_THAN,
+        SmzFilterMatchMode.GREATER_THAN_OR_EQUAL_TO
       ],
       date: [
-        FilterMatchMode.DATE_IS,
-        FilterMatchMode.DATE_IS_NOT,
-        FilterMatchMode.DATE_BEFORE,
-        FilterMatchMode.DATE_AFTER
+        SmzFilterMatchMode.DATE_IS,
+        SmzFilterMatchMode.DATE_IS_NOT,
+        SmzFilterMatchMode.DATE_BEFORE,
+        SmzFilterMatchMode.DATE_AFTER
       ]
     };
   }

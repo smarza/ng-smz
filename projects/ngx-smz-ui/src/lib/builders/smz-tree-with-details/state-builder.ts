@@ -1,7 +1,7 @@
 import { SmzTreeWithDetailsState } from '../../modules/smz-tree-with-details/models/tree-with-details-state';
 import { SmzTreeState } from '../../modules/smz-trees/models/tree-state';
-import { TreeNode } from 'primeng/api';
 import { Observable } from 'rxjs';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export class SmzTreeWithDetailsBuilder {
   public treeWithDetailsState: SmzTreeWithDetailsState = {
@@ -56,7 +56,7 @@ export class SmzTreeWithDetailsBuilder {
     return this;
   }
 
-  public setSelectedNode(node: TreeNode): SmzTreeWithDetailsBuilder {
+  public setSelectedNode(node: SmzUiTreeNode): SmzTreeWithDetailsBuilder {
     this.treeWithDetailsState.context.selectedNode = node;
     return this;
   }

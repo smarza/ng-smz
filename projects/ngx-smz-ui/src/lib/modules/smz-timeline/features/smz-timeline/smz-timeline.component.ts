@@ -4,12 +4,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PrimeTemplate } from 'primeng/api';
 import { SharedModule } from 'primeng/api';
-import { TimelineModule } from 'primeng/timeline';
 import { SmzCardsSource } from '../../../smz-cards/models/smz-cards-state';
 import { SmzTimelineState } from '../../models/smz-timeline-state';
 import { SafeContentPipeModule } from '../../../../common/pipes/safe-html.pipe';
 import { NgxSmzCardsModule } from '../../../smz-cards/smz-cards.module';
-import { SmzSelectComponent } from '@ngx-smz/ui-kit';
+import { SmzSelectComponent, SmzUiTimelineComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-timeline',
@@ -19,7 +18,7 @@ import { SmzSelectComponent } from '@ngx-smz/ui-kit';
     FormsModule,
     SharedModule,
     SmzSelectComponent,
-    TimelineModule,
+    SmzUiTimelineComponent,
     SafeContentPipeModule,
     NgxSmzCardsModule,
   ],

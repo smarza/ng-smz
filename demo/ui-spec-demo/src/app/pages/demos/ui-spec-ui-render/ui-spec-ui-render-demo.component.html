@@ -9,22 +9,17 @@
   </header>
 
   <div class="ui-spec-ui-render-demo__playground">
-    <p-tabs
-      [(value)]="activeTab"
-      class="ui-spec-ui-render-demo__tabs"
-      data-testid="ui-spec-ui-render-tabs"
-      [lazy]="true"
-    >
-      <p-tablist>
-        <p-tab value="json">Static JSON (assets)</p-tab>
+    <ui-tabs [(value)]="activeTab" class="ui-spec-ui-render-demo__tabs" data-testid="ui-spec-ui-render-tabs" [lazy]="true">
+      <ui-tab-list>
+        <ui-tab value="json">Static JSON (assets)</ui-tab>
 
-        <p-tab value="builder">Fluent builder</p-tab>
+        <ui-tab value="builder">Fluent builder</ui-tab>
 
-        <p-tab value="api">From API</p-tab>
-      </p-tablist>
+        <ui-tab value="api">From API</ui-tab>
+      </ui-tab-list>
 
-      <p-tabpanels>
-        <p-tabpanel value="json">
+      <ui-tab-panels>
+        <ui-tab-panel value="json">
           <div class="ui-spec-ui-render-demo__split" data-testid="ui-spec-ui-render-split-json">
             <div class="ui-spec-ui-render-demo__preview-pane" data-testid="ui-spec-ui-render-preview-json">
               <h2 class="ui-spec-ui-render-demo__column-title">Preview</h2>
@@ -54,9 +49,9 @@
 
             <ng-container *ngTemplateOutlet="actionLogBlock" />
           </div>
-        </p-tabpanel>
+        </ui-tab-panel>
 
-        <p-tabpanel value="builder">
+        <ui-tab-panel value="builder">
           <div class="ui-spec-ui-render-demo__split" data-testid="ui-spec-ui-render-split-builder">
             <div class="ui-spec-ui-render-demo__preview-pane" data-testid="ui-spec-ui-render-preview-builder">
               <h2 class="ui-spec-ui-render-demo__column-title">Preview</h2>
@@ -84,9 +79,9 @@
 
             <ng-container *ngTemplateOutlet="actionLogBlock" />
           </div>
-        </p-tabpanel>
+        </ui-tab-panel>
 
-        <p-tabpanel value="api">
+        <ui-tab-panel value="api">
           <div class="ui-spec-ui-render-demo__split" data-testid="ui-spec-ui-render-split-api">
             <div class="ui-spec-ui-render-demo__preview-pane" data-testid="ui-spec-ui-render-preview-api">
               <h2 class="ui-spec-ui-render-demo__column-title">Preview</h2>
@@ -152,9 +147,9 @@
 
             <ng-container *ngTemplateOutlet="actionLogBlock" />
           </div>
-        </p-tabpanel>
-      </p-tabpanels>
-    </p-tabs>
+        </ui-tab-panel>
+      </ui-tab-panels>
+    </ui-tabs>
   </div>
 
   <ng-template #actionLogBlock>

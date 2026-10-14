@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, Component, HostBinding, inject, Input, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { MenuItem } from 'primeng/api';
 import { AuthenticationSelectors } from '../../../../../../state/global/authentication/authentication.selectors';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-hephaestus-profile-menu]',
@@ -36,7 +36,7 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
   standalone: false
 })
 export class HephaestusProfileMenuComponent implements OnInit {
-  @Input() public items: MenuItem[] = [];
+  @Input() public items: SmzUiMenuItem[] = [];
   public userData$ = inject(Store).select(AuthenticationSelectors.userdata);
   public isExpanded = false;
   public uiConfig = GlobalInjector.config;

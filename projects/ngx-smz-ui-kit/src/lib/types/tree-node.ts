@@ -1,12 +1,15 @@
 /** No de arvore do ui-kit. Substitui o `TreeNode` do PrimeNG na API publica. */
-export interface SmzTreeNode<T = unknown> {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- dados livres do consumidor
+export interface SmzUiTreeNode<T = any> {
   key?: string;
   label?: string;
   data?: T;
   icon?: string;
+  expandedIcon?: string;
+  collapsedIcon?: string;
   type?: string;
-  children?: SmzTreeNode<T>[];
-  parent?: SmzTreeNode<T>;
+  children?: SmzUiTreeNode<T>[];
+  parent?: SmzUiTreeNode<T>;
   expanded?: boolean;
   leaf?: boolean;
   selectable?: boolean;
@@ -14,4 +17,9 @@ export interface SmzTreeNode<T = unknown> {
   droppable?: boolean;
   partialSelected?: boolean;
   styleClass?: string;
+  checked?: boolean;
+  loading?: boolean;
+  /** Campos extras usados pelo consumidor (ex.: `tooltip`). */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- campos livres
+  [extra: string]: any;
 }

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Pipe, PipeTransform } from '@angular/core';
-import { TreeNode } from 'primeng/api';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Pipe({
   standalone: false,
@@ -8,7 +8,7 @@ import { TreeNode } from 'primeng/api';
 })
 
 export class DemoTitlePipe implements PipeTransform {
-  transform(node: TreeNode): string {
+  transform(node: SmzUiTreeNode): string {
 
     const response: string[] = [];
 
@@ -18,7 +18,7 @@ export class DemoTitlePipe implements PipeTransform {
     return response.reduceRight((a, c) => `${a} > ${c}`);
   }
 
-  private getParentLabelRecursivally(node: TreeNode, response: string[]): void
+  private getParentLabelRecursivally(node: SmzUiTreeNode, response: string[]): void
   {
     if (node.parent != null) {
       response.push(node.parent.label);

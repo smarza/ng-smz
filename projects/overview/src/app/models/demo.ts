@@ -1,7 +1,7 @@
 import { SimpleNamedEntity } from '@ngx-smz/core';
-import { TreeNode } from 'primeng/api';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
-export interface DemoTreeNode extends TreeNode {
+export interface DemoTreeNode extends SmzUiTreeNode {
   notes?: string;
   data?: any;
   children?: DemoTreeNode[];

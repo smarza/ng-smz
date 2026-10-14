@@ -1,7 +1,7 @@
 @if (state != null) {
   <ng-container *ngVar="state.items$ | async as items">
     <ng-container *ngVar="items | resetContext : state.template._context">
-      <p-dataView #dataView [styleClass]="state.view.dataViewStyleClass" [gridStyleClass]="state.view.gridStyleClass" [value]="items ?? []" [paginator]="state.view.paginator" [rows]="state.view.rowsPerPage" [filterBy]="state.view.filterBy" [layout]="state.view.layout">
+      <ui-data-view #dataView [styleClass]="state.view.dataViewStyleClass" [gridStyleClass]="state.view.gridStyleClass" [value]="items ?? []" [paginator]="state.view.paginator" [rows]="state.view.rowsPerPage" [filterBy]="state.view.filterBy" [layout]="state.view.layout">
         @if (state.view.showHeader) {
           <ng-template #header>
             <div class="grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2">
@@ -55,7 +55,7 @@
             <ng-template [smzInjectDataPathComponent]="state.view.emptyMessageComponent" [data]="items" [state]="state"></ng-template>
           }
         </ng-template>
-      </p-dataView>
+      </ui-data-view>
     </ng-container>
   </ng-container>
 }

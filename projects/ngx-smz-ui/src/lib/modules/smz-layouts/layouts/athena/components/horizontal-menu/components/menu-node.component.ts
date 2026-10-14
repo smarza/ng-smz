@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-athena-horizontal-menu-node]',
@@ -41,7 +41,7 @@ import { MenuItem } from 'primeng/api';
 })
 
 export class AthenaHorizontalMenuNodeComponent implements OnInit {
-  @Input() public item: MenuItem;
+  @Input() public item: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   @Output() public collapse: EventEmitter<void> = new EventEmitter<void>();
@@ -51,14 +51,14 @@ export class AthenaHorizontalMenuNodeComponent implements OnInit {
   ngOnInit() { }
 
 
-  public toogleOnly(item: MenuItem, menu: MenuItem[]): void {
+  public toogleOnly(item: SmzUiMenuItem, menu: SmzUiMenuItem[]): void {
     this.collapseAll(menu);
 
     item.expanded = !item.expanded;
     this.isAnyMenuExpanded = item.expanded;
   }
 
-  public collapseAll(menu: MenuItem[]): void {
+  public collapseAll(menu: SmzUiMenuItem[]): void {
     menu.forEach(x => {
       x.expanded = false;
       if (x.items != null && x.items.length > 0) {

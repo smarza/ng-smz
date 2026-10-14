@@ -23,15 +23,15 @@
   <!-- DETAILS -->
   <div class="h-full col-12 lg:col-9 p-2">
     <div #tabContainer class="h-full items-stretch flex-col grid justify-start grid-nogutter py-3 rounded shadow-md w-full overflow-y-auto">
-      <p-tabs [value]="selectedTabIndex">
+      <ui-tabs [value]="selectedTabIndex">
 
-        <p-tablist>
-          <p-tab [value]="0" [disabled]="selectedNode == null">Exemplo</p-tab>
-          <p-tab [value]="1">Código</p-tab>
-        </p-tablist>
+        <ui-tab-list>
+          <ui-tab [value]="0" [disabled]="selectedNode == null">Exemplo</ui-tab>
+          <ui-tab [value]="1">Código</ui-tab>
+        </ui-tab-list>
 
-        <p-tabpanels>
-          <p-tabpanel [value]="0">
+        <ui-tab-panels>
+          <ui-tab-panel [value]="0">
             @switch (selectedNode?.demoType) {
               @case ('form') {
                 <app-demo-form  [node]="selectedNode"></app-demo-form>
@@ -80,8 +80,8 @@
                 </div>
               }
             }
-          </p-tabpanel>
-          <p-tabpanel [value]="1">
+          </ui-tab-panel>
+          <ui-tab-panel [value]="1">
             <ng-template pTemplate="header"><div id="codeTab">Código</div></ng-template>
 
             <!-- CONTEÚDO -->
@@ -102,10 +102,10 @@
               </div>
             }
 
-          </p-tabpanel>
-        </p-tabpanels>
+          </ui-tab-panel>
+        </ui-tab-panels>
 
-      </p-tabs>
+      </ui-tabs>
     </div>
   </div>
 
