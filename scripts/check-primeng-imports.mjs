@@ -62,3 +62,33 @@ if (added.length > 0) {
 }
 
 console.log(`OK: ${offenders.length} arquivos no baseline, nenhum import novo de PrimeNG.`);
+
+// Classes de ripple do PrimeNG (`p-ripple` / `p-ink`): o CSS delas morreu com o Prime, entao um `<span class="p-ink">`
+// vira item solto no layout. Use a diretiva `smzRipple` do kit (ou nada).
+const rippleClass = /p-(?:ripple|ink)/;
+const rippleOffenders = [];
+for (const base of ['projects/ngx-smz-ui/src', 'projects/ngx-smz-ui-layout/src', 'projects/ngx-smz-ui-kit/src']) {
+  try {
+    for (const file of walkMarkup(join(root, base))) {
+      if (rippleClass.test(readFileSync(file, 'utf8'))) rippleOffenders.push(relative(root, file).split(sep).join('/'));
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+function* walkMarkup(dir) {
+  for (const name of readdirSync(dir)) {
+    if (ignoredDirs.has(name)) continue;
+    const full = join(dir, name);
+    const info = statSync(full);
+    if (info.isDirectory()) yield* walkMarkup(full);
+    else if (name.endsWith('.ts') || name.endsWith('.html')) yield full;
+  }
+}
+
+if (rippleOffenders.length > 0) {
+  console.error('Classes p-ripple/p-ink nao tem mais CSS (use smzRipple do kit):');
+  for (const file of rippleOffenders) console.error(`  - ${file}`);
+  process.exit(1);
+}

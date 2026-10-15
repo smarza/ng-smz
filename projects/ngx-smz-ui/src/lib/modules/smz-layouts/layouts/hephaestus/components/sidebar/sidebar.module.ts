@@ -7,7 +7,7 @@ import { HasChildPipe } from './pipes/has-child.pipe';
 import { MenuItemActionsModule } from '../../../../../../common/menu-item-actions/menu-item-actions.module';
 import { IsVisiblePipeModule } from '../../../../../../common/is-visible-pipe/is-visible.pipe';
 import { UrlCheckerPipeModule } from '../../../../../../common/url-checker/url-checker.pipe';
-import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
+import { SmzDrawerComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -19,6 +19,7 @@ import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
     HasChildPipe,
   ],
   imports: [
+    SmzRippleDirective,
     CommonModule,
     RouterModule,
     SmzDrawerComponent,

@@ -11,7 +11,6 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
           <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
-          <span class="p-ink"></span>
         </a>
 
         @for (subItem of item.items | isVisible; track subItem; let subItemIndex = $index) {
@@ -45,10 +44,9 @@ export class HephaestusMenuExpandableItemComponent implements OnInit {
   selector: 'smz-ui-hephaestus-menu-item',
   template: `
       <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : item.routerLink }">
-        <a class="p-ripple" [ngClass]="{ 'active-route': currentUrl | urlChecker : item.routerLink, 'opacity-50 hover:bg-inherit select-none focus:shadow-none cursor-default': item.disabled }" menuItemAction [item]="item" [parent]="parent" [breadcrumbs]="true" [tabindex]="index">
+        <a smzRipple [ngClass]="{ 'active-route': currentUrl | urlChecker : item.routerLink, 'opacity-50 hover:bg-inherit select-none focus:shadow-none cursor-default': item.disabled }" menuItemAction [item]="item" [parent]="parent" [breadcrumbs]="true" [tabindex]="index">
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
-          <span class="p-ink"></span>
         </a>
 
         @for (subItem of item.items | isVisible; track subItem) {
@@ -107,7 +105,7 @@ export class HephaestusMenuNodeComponent implements OnInit {
       @switch (subItem | hasChild) {
         @case (false) {
           <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : subItem.routerLink }">
-            <a class="p-ripple" [tabindex]="subItemIndex" menuItemAction [item]="subItem" [parent]="parent" [breadcrumbs]="true">
+            <a smzRipple [tabindex]="subItemIndex" menuItemAction [item]="subItem" [parent]="parent" [breadcrumbs]="true">
               @if (subItem.icon != null) {
                 <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
               }
@@ -115,7 +113,6 @@ export class HephaestusMenuNodeComponent implements OnInit {
                 <i class="layout-menuitem-icon fa-solid fa-fw"></i>
               }
               <span class="layout-menuitem-text">{{ subItem.label }}</span>
-              <span class="p-ink"></span>
             </a>
           </li>
         }

@@ -7,7 +7,7 @@ import { MenuItemActionsModule } from '../../../../../../common/menu-item-action
 import { AthenaHorizontalMenuNodeComponent } from './components/menu-node.component';
 import { IsVisiblePipeModule } from '../../../../../../common/is-visible-pipe/is-visible.pipe';
 import { UrlCheckerPipeModule } from '../../../../../../common/url-checker/url-checker.pipe';
-import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
+import { SmzDrawerComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [
@@ -16,6 +16,7 @@ import { SmzDrawerComponent } from '@ngx-smz/ui-kit';
     HasChildPipe
   ],
   imports: [
+    SmzRippleDirective,
     CommonModule,
     RouterModule,
     SmzDrawerComponent,

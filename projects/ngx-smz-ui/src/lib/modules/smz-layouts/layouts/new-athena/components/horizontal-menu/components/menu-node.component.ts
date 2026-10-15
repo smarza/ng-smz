@@ -9,24 +9,22 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
         @switch (subItem | hasChild) {
           @case (false) {
             <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : subItem.routerLink }">
-              <a class="p-ripple" menuItemAction [item]="subItem" [parent]="item" [breadcrumbs]="true" [tabindex]="subItemIndex" (collapse)="collapse.emit()">
+              <a smzRipple menuItemAction [item]="subItem" [parent]="item" [breadcrumbs]="true" [tabindex]="subItemIndex" (collapse)="collapse.emit()">
                 @if (subItem.icon) {
                   <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
                 }
                 <span>{{ subItem.label }}</span>
-                <span class="p-ink"></span>
               </a>
             </li>
           }
           @case (true) {
             <li [ngClass]="{ 'active-menuitem' : subItem.expanded }">
-              <a class="p-ripple" [tabindex]="subItemIndex" (click)="toogleOnly(subItem, subItem.items)">
+              <a smzRipple [tabindex]="subItemIndex" (click)="toogleOnly(subItem, subItem.items)">
                 @if (subItem.icon) {
                   <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
                 }
                 <span>{{ subItem.label }}</span>
                 <i class="fa-solid fa-fw fa-angle-down layout-menuitem-toggler"></i>
-                <span class="p-ink"></span>
               </a>
               @if (subItem.expanded) {
                 <ul smz-ui-new-athena-horizontal-menu-node [item]="subItem" [currentUrl]="currentUrl" (collapse)="collapse.emit()"
