@@ -1,0 +1,404 @@
+/* eslint-disable max-len -- classes Tailwind nos templates */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument, @typescript-eslint/explicit-module-boundary-types */
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  booleanAttribute,
+  computed,
+  contentChildren,
+  inject,
+  input,
+  model,
+  output,
+  signal,
+} from '@angular/core';
+import { SmzObjectUtils } from '../core/object-utils';
+import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directive';
+import { SmzPaginatorComponent } from '../paginator/paginator.component';
+import { SmzUiTreeNode } from '../types/tree-node';
+
+/** Linha achatada exposta aos templates (`let-rowNode`). */
+export interface SmzTreeTableRowNode<T = any> {
+  node: SmzUiTreeNode<T>;
+  parent: SmzUiTreeNode<T> | null;
+  level: number;
+}
+
+export interface SmzTreeTableNodeEvent {
+  node: SmzUiTreeNode;
+  originalEvent?: Event;
+}
+
+export type SmzTreeTableSelectionMode = 'single' | 'multiple' | 'checkbox';
+
+const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
+
+/**
+ * Tabela em arvore. Substitui o `p-treeTable` do PrimeNG.
+ * Os templates `header`, `body`, `caption`, `footer`, `emptymessage` e `summary` usam `smzTemplate`;
+ * o `body` recebe `let-rowNode let-rowData="rowData" let-columns="columns"`.
+ *
+ * <ui-tree-table [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="sel">
+ *   <ng-template smzTemplate="header" let-columns><tr><th *ngFor="let c of columns">{{ c.header }}</th></tr></ng-template>
+ *   <ng-template smzTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
+ *     <tr [smzTtRow]="rowNode"><td><ui-tree-table-toggler [rowNode]="rowNode" />{{ rowData.name }}</td></tr>
+ *   </ng-template>
+ * </ui-tree-table>
+ */
+@Component({
+  selector: 'ui-tree-table',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgTemplateOutlet, SmzPaginatorComponent],
+  host: { class: 'block overflow-hidden rounded-control border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg' },
+  template: `
+    @if (captionTemplate(); as tpl) {
+      <div class="border-b border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
+    }
+    <div class="relative overflow-auto" [style.max-height]="scrollable() ? scrollHeight() : null">
+      <table class="w-full border-separate border-spacing-0 text-left [&_td]:border-b [&_td]:border-ui-line [&_td]:px-4 [&_td]:py-3 [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-ui-line [&_th]:bg-ui-surface-1 [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold" [class]="tableStyleClass() ?? ''">
+        <thead>
+          @if (headerTemplate(); as tpl) {
+            <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" />
+          }
+        </thead>
+        <tbody>
+          @for (row of pageRows(); track row.node.key ?? row.node) {
+            <ng-container [ngTemplateOutlet]="bodyTemplate() ?? null" [ngTemplateOutletContext]="{ $implicit: row, rowNode: row, node: row.node, rowData: row.node.data, columns: columns() }" />
+          } @empty {
+            @if (!loading()) {
+              <tr>
+                <td [attr.colspan]="columns().length || 1" class="px-4 py-6 text-center text-ui-fg-muted">
+                  @if (emptyTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" /> } @else { {{ emptyMessage() }} }
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+        @if (footerTemplate(); as tpl) {
+          <tfoot><ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" /></tfoot>
+        }
+      </table>
+      @if (loading()) {
+        <div class="absolute inset-0 flex items-center justify-center bg-ui-surface-1/60 text-ui-primary" role="status">
+          <svg viewBox="0 0 50 50" class="h-8 w-8 animate-spin" fill="none" aria-hidden="true"><circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 150" /></svg>
+        </div>
+      }
+    </div>
+    @if (paginator()) {
+      <ui-paginator class="border-t border-ui-line" [first]="first()" [rows]="rows()" [totalRecords]="rootCount()" [rowsPerPageOptions]="rowsPerPageOptions()" (firstChange)="first.set($event)" (rowsChange)="rows.set($event)" (pageChanged)="page.emit($event)" />
+    }
+    @if (summaryTemplate(); as tpl) {
+      <div class="border-t border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
+    }
+  `,
+})
+export class SmzTreeTableComponent {
+  public readonly value = input<SmzUiTreeNode[] | null | undefined>([]);
+  public readonly columns = input<any[]>([]);
+  public readonly selectionMode = input<SmzTreeTableSelectionMode | string | null | undefined>(null);
+  public readonly selection = model<any>(null);
+  public readonly propagateSelectionUp = input(true, { transform: booleanAttribute });
+  public readonly propagateSelectionDown = input(true, { transform: booleanAttribute });
+  public readonly loading = input(false, { transform: booleanAttribute });
+  public readonly scrollable = input(false, { transform: booleanAttribute });
+  public readonly scrollHeight = input<string | null | undefined>(null);
+  public readonly emptyMessage = input<string | null | undefined>('');
+  public readonly tableStyleClass = input<string | null | undefined>('');
+  public readonly paginator = input(false, { transform: booleanAttribute });
+  public readonly rows = model(10);
+  public readonly first = model(0);
+  public readonly rowsPerPageOptions = input<number[] | null | undefined>(null);
+  public readonly sortField = model<string | null>(null);
+  public readonly sortOrder = model<1 | -1>(1);
+
+  public readonly nodeSelect = output<SmzTreeTableNodeEvent>();
+  public readonly nodeUnselect = output<SmzTreeTableNodeEvent>();
+  public readonly nodeExpand = output<SmzTreeTableNodeEvent>();
+  public readonly nodeCollapse = output<SmzTreeTableNodeEvent>();
+  public readonly sorted = output<{ field: string; order: 1 | -1 }>();
+  public readonly page = output<unknown>();
+
+  private readonly templates = contentChildren(SmzTemplateDirective);
+  protected readonly headerTemplate = computed(() => smzFindTemplate(this.templates(), 'header'));
+  protected readonly bodyTemplate = computed(() => smzFindTemplate(this.templates(), 'body'));
+  protected readonly captionTemplate = computed(() => smzFindTemplate(this.templates(), 'caption'));
+  protected readonly footerTemplate = computed(() => smzFindTemplate(this.templates(), 'footer'));
+  protected readonly emptyTemplate = computed(() => smzFindTemplate(this.templates(), 'emptymessage'));
+  protected readonly summaryTemplate = computed(() => smzFindTemplate(this.templates(), 'summary'));
+
+  /** Os nos sao mutaveis (`expanded`, `partialSelected`); este contador forca o recalculo das linhas. */
+  private readonly version = signal(0);
+
+  protected readonly rootCount = computed(() => (this.value() ?? []).length);
+
+  protected readonly flatRows = computed<SmzTreeTableRowNode[]>(() => {
+    this.version();
+    const field = this.sortField();
+    const order = this.sortOrder();
+    const out: SmzTreeTableRowNode[] = [];
+    const sort = (nodes: SmzUiTreeNode[]): SmzUiTreeNode[] =>
+      field ? [...nodes].sort((a, b) => order * compareValues(SmzObjectUtils.resolveFieldData(a.data, field), SmzObjectUtils.resolveFieldData(b.data, field))) : nodes;
+    const walk = (nodes: SmzUiTreeNode[], parent: SmzUiTreeNode | null, level: number): void => {
+      for (const node of sort(nodes)) {
+        out.push({ node, parent, level });
+        if (node.expanded && node.children?.length) walk(node.children, node, level + 1);
+      }
+    };
+    walk(this.value() ?? [], null, 0);
+    return out;
+  });
+
+  /** Linhas visiveis; com paginador, a pagina atual e calculada sobre os nos raiz. */
+  protected readonly pageRows = computed<SmzTreeTableRowNode[]>(() => {
+    const all = this.flatRows();
+    if (!this.paginator()) return all;
+    const roots = all.filter((row) => row.level === 0);
+    const pageRoots = new Set(roots.slice(this.first(), this.first() + this.rows()).map((row) => row.node));
+    let include = false;
+    return all.filter((row) => {
+      if (row.level === 0) include = pageRoots.has(row.node);
+      return include;
+    });
+  });
+
+  public refresh(): void {
+    this.version.update((v) => v + 1);
+  }
+
+  public toggleNode(rowNode: SmzTreeTableRowNode, event?: Event): void {
+    const node = rowNode.node;
+    node.expanded = !node.expanded;
+    (node.expanded ? this.nodeExpand : this.nodeCollapse).emit({ node, originalEvent: event });
+    this.refresh();
+  }
+
+  public sortBy(field: string): void {
+    const order: 1 | -1 = this.sortField() === field && this.sortOrder() === 1 ? -1 : 1;
+    this.sortField.set(field);
+    this.sortOrder.set(order);
+    this.sorted.emit({ field, order });
+  }
+
+  public isSelected(node: SmzUiTreeNode): boolean {
+    const selection = this.selection();
+    return Array.isArray(selection) ? selection.includes(node) : selection === node;
+  }
+
+  public selectionState(node: SmzUiTreeNode): 'checked' | 'partial' | 'unchecked' {
+    if (this.isSelected(node)) return 'checked';
+    return node.partialSelected ? 'partial' : 'unchecked';
+  }
+
+  public onRowClick(rowNode: SmzTreeTableRowNode, event: Event): void {
+    const mode = this.selectionMode();
+    const node = rowNode.node;
+    if (!mode || node.selectable === false) return;
+    if (mode === 'checkbox') return; // selecao so pelo checkbox
+    const selected = this.isSelected(node);
+    if (mode === 'single') {
+      this.selection.set(selected ? null : node);
+    }
+    else {
+      const current = Array.isArray(this.selection()) ? (this.selection() as SmzUiTreeNode[]) : [];
+      this.selection.set(selected ? current.filter((entry) => entry !== node) : [...current, node]);
+    }
+    (selected ? this.nodeUnselect : this.nodeSelect).emit({ node, originalEvent: event });
+  }
+
+  public toggleCheckbox(rowNode: SmzTreeTableRowNode, event?: Event): void {
+    const node = rowNode.node;
+    const selected = this.isSelected(node);
+    const set = new Set<SmzUiTreeNode>(Array.isArray(this.selection()) ? (this.selection() as SmzUiTreeNode[]) : []);
+
+    const apply = (target: SmzUiTreeNode, value: boolean): void => {
+      if (value) set.add(target);
+      else set.delete(target);
+      target.partialSelected = false;
+      if (this.propagateSelectionDown()) target.children?.forEach((child) => apply(child, value));
+    };
+    apply(node, !selected);
+
+    if (this.propagateSelectionUp()) {
+      for (let parent = rowNode.parent; parent; parent = this.findParent(parent)) {
+        const children = parent.children ?? [];
+        const all = children.every((child) => set.has(child));
+        const some = children.some((child) => set.has(child) || child.partialSelected);
+        if (all) set.add(parent);
+        else set.delete(parent);
+        parent.partialSelected = !all && some;
+      }
+    }
+
+    this.selection.set([...set]);
+    (selected ? this.nodeUnselect : this.nodeSelect).emit({ node, originalEvent: event });
+    this.refresh();
+  }
+
+  /** Marca/desmarca todos os nos (checkbox do cabecalho). */
+  public toggleAll(checked: boolean): void {
+    const set = new Set<SmzUiTreeNode>();
+    const walk = (nodes: SmzUiTreeNode[]): void => {
+      for (const node of nodes) {
+        node.partialSelected = false;
+        if (checked && node.selectable !== false) set.add(node);
+        walk(node.children ?? []);
+      }
+    };
+    walk(this.value() ?? []);
+    this.selection.set([...set]);
+    this.refresh();
+  }
+
+  public allSelected(): boolean {
+    const total = this.countNodes(this.value() ?? []);
+    const selection = this.selection();
+    return total > 0 && Array.isArray(selection) && selection.length >= total;
+  }
+
+  private countNodes(nodes: SmzUiTreeNode[]): number {
+    return nodes.reduce((sum, node) => sum + 1 + this.countNodes(node.children ?? []), 0);
+  }
+
+  private findParent(node: SmzUiTreeNode): SmzUiTreeNode | null {
+    const search = (nodes: SmzUiTreeNode[], parent: SmzUiTreeNode | null): SmzUiTreeNode | null | undefined => {
+      for (const candidate of nodes) {
+        if (candidate === node) return parent;
+        const found = search(candidate.children ?? [], candidate);
+        if (found !== undefined) return found;
+      }
+      return undefined;
+    };
+    return search(this.value() ?? [], null) ?? null;
+  }
+}
+
+function compareValues(a: any, b: any): number {
+  if (a == null && b == null) return 0;
+  if (a == null) return -1;
+  if (b == null) return 1;
+  if (typeof a === 'string' && typeof b === 'string') return a.localeCompare(b);
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/** Linha do corpo: `<tr [smzTtRow]="rowNode">`. Cuida de estilo, aria e selecao por clique. */
+@Directive({
+  selector: 'tr[smzTtRow]',
+  host: {
+    '[class]': 'classes()',
+    '[attr.aria-level]': 'rowNode().level + 1',
+    '[attr.aria-expanded]': 'rowNode().node.children?.length ? !!rowNode().node.expanded : null',
+    '[attr.aria-selected]': 'table.selectionMode() ? table.isSelected(rowNode().node) : null',
+    '(click)': 'table.onRowClick(rowNode(), $event)',
+  },
+})
+export class SmzTreeTableRowDirective {
+  protected readonly table = inject(SmzTreeTableComponent);
+  public readonly rowNode = input.required<SmzTreeTableRowNode>({ alias: 'smzTtRow' });
+
+  protected readonly classes = computed(() => {
+    const mode = this.table.selectionMode();
+    const selected = this.table.isSelected(this.rowNode().node);
+    const interactive = mode && mode !== 'checkbox' ? 'cursor-pointer hover:bg-ui-surface-3' : 'hover:bg-ui-surface-3';
+    return `${ROW_BASE} ${interactive} ${selected && mode !== 'checkbox' ? 'bg-ui-primary/10' : ''}`;
+  });
+}
+
+/** Seta de expandir/recolher com recuo por nivel: `<ui-tree-table-toggler [rowNode]="rowNode" />`. */
+@Component({
+  selector: 'ui-tree-table-toggler',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'inline-flex items-center align-middle', '[style.padding-left.rem]': 'rowNode().level * 1.5' },
+  template: `
+    <button type="button" class="inline-flex h-6 w-6 items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class.invisible]="!hasChildren()" [attr.aria-label]="rowNode().node.expanded ? 'Recolher' : 'Expandir'" (click)="$event.stopPropagation(); table.toggleNode(rowNode(), $event)">
+      <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-ui" [class.rotate-90]="rowNode().node.expanded" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  `,
+})
+export class SmzTreeTableTogglerComponent {
+  protected readonly table = inject(SmzTreeTableComponent);
+  public readonly rowNode = input.required<SmzTreeTableRowNode>();
+  protected hasChildren(): boolean {
+    const node = this.rowNode().node;
+    return !node.leaf && (node.children?.length ?? 0) > 0;
+  }
+}
+
+/** Checkbox de selecao da linha (modo `checkbox`): `<ui-tree-table-checkbox [value]="rowNode" />`. */
+@Component({
+  selector: 'ui-tree-table-checkbox',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'inline-flex align-middle' },
+  template: `
+    <button type="button" role="checkbox" [attr.aria-checked]="state() === 'partial' ? 'mixed' : state() === 'checked'" class="inline-flex h-5 w-5 items-center justify-center rounded border transition-colors duration-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class]="state() === 'unchecked' ? 'border-ui-line-strong bg-ui-surface-1' : 'border-ui-primary bg-ui-primary text-ui-on-primary'" (click)="$event.stopPropagation(); table.toggleCheckbox(value(), $event)">
+      @if (state() === 'checked') { <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> }
+      @else if (state() === 'partial') { <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg> }
+    </button>
+  `,
+})
+export class SmzTreeTableCheckboxComponent {
+  protected readonly table = inject(SmzTreeTableComponent);
+  public readonly value = input.required<SmzTreeTableRowNode>();
+  protected state(): 'checked' | 'partial' | 'unchecked' {
+    return this.table.selectionState(this.value().node);
+  }
+}
+
+/** Checkbox do cabecalho: seleciona/limpa todos os nos. */
+@Component({
+  selector: 'ui-tree-table-header-checkbox',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'inline-flex align-middle' },
+  template: `
+    <button type="button" role="checkbox" [attr.aria-checked]="table.allSelected()" class="inline-flex h-5 w-5 items-center justify-center rounded border transition-colors duration-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class]="table.allSelected() ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong bg-ui-surface-1'" (click)="table.toggleAll(!table.allSelected())">
+      @if (table.allSelected()) { <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> }
+    </button>
+  `,
+})
+export class SmzTreeTableHeaderCheckboxComponent {
+  protected readonly table = inject(SmzTreeTableComponent);
+}
+
+/** Cabecalho ordenavel: `<th [smzTtSortableColumn]="'nome'">Nome <ui-tree-table-sort-icon field="nome" /></th>`. */
+@Directive({
+  selector: 'th[smzTtSortableColumn]',
+  host: { class: 'cursor-pointer select-none', '(click)': 'table.sortBy(field())', '[attr.aria-sort]': 'ariaSort()' },
+})
+export class SmzTreeTableSortableColumnDirective {
+  protected readonly table = inject(SmzTreeTableComponent);
+  public readonly field = input.required<string>({ alias: 'smzTtSortableColumn' });
+  protected ariaSort(): string {
+    return this.table.sortField() === this.field() ? (this.table.sortOrder() === 1 ? 'ascending' : 'descending') : 'none';
+  }
+}
+
+@Component({
+  selector: 'ui-tree-table-sort-icon',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'ml-1 inline-flex align-middle text-ui-fg-muted' },
+  template: `
+    <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true">
+      <path d="M5 6l3-3 3 3" [attr.stroke]="dir() === 1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5 10l3 3 3-3" [attr.stroke]="dir() === -1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  `,
+})
+export class SmzTreeTableSortIconComponent {
+  protected readonly table = inject(SmzTreeTableComponent);
+  public readonly field = input.required<string>();
+  protected dir(): 0 | 1 | -1 {
+    return this.table.sortField() === this.field() ? this.table.sortOrder() : 0;
+  }
+}
+
+export const SMZ_TREE_TABLE = [
+  SmzTreeTableComponent,
+  SmzTreeTableRowDirective,
+  SmzTreeTableTogglerComponent,
+  SmzTreeTableCheckboxComponent,
+  SmzTreeTableHeaderCheckboxComponent,
+  SmzTreeTableSortableColumnDirective,
+  SmzTreeTableSortIconComponent,
+  SmzTemplateDirective,
+] as const;

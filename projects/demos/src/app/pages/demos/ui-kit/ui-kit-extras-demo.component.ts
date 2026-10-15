@@ -1,0 +1,148 @@
+import { NgFor } from '@angular/common';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {
+  SMZ_TREE_TABLE,
+  SmzButtonComponent,
+  SmzCardComponent,
+  SmzConfirmationService,
+  SmzFileUploadComponent,
+  SmzFloatLabelComponent,
+  SmzInputTextDirective,
+  SmzPanelComponent,
+  SmzProgressSpinnerComponent,
+  SmzSelectComponent,
+  SmzSplitterComponent,
+  SmzSplitterPanelComponent,
+  SmzUiTreeNode,
+} from '@ngx-smz/ui-kit';
+
+@Component({
+  selector: 'app-ui-kit-extras-demo',
+  standalone: true,
+  imports: [
+    NgFor,
+    FormsModule,
+    SmzButtonComponent,
+    SmzCardComponent,
+    SmzFileUploadComponent,
+    SmzFloatLabelComponent,
+    SmzInputTextDirective,
+    SmzPanelComponent,
+    SmzProgressSpinnerComponent,
+    SmzSelectComponent,
+    SmzSplitterComponent,
+    SmzSplitterPanelComponent,
+    ...SMZ_TREE_TABLE,
+  ],
+  template: `
+    <h1 class="demos-page-title">UI Kit — componentes extras</h1>
+    <p class="demos-page-lead">Card, panel, float-label, splitter, spinner, tree-table, confirmação e upload.</p>
+
+    <section id="card" class="mb-8">
+      <h2>Card</h2>
+      <ui-card header="Título do card" subheader="Subtítulo" class="max-w-md">
+        Conteúdo do card com texto de exemplo.
+        <ng-template smzTemplate="footer"><button smzButton label="Ação" size="sm"></button></ng-template>
+      </ui-card>
+    </section>
+
+    <section id="panel" class="mb-8">
+      <h2>Panel</h2>
+      <ui-panel header="Filtros (recolhível)" [toggleable]="true" class="max-w-xl">Conteúdo do painel.</ui-panel>
+    </section>
+
+    <section id="float-label" class="mb-8">
+      <h2>Float label</h2>
+      <div class="flex flex-wrap gap-8 pt-6">
+        <ui-float-label variant="over"><input smzInputText id="fl-over" class="w-56" [(ngModel)]="name" /><label for="fl-over">over</label></ui-float-label>
+        <ui-float-label variant="in"><input smzInputText id="fl-in" class="w-56" [(ngModel)]="name" /><label for="fl-in">in</label></ui-float-label>
+        <ui-float-label variant="on"><input smzInputText id="fl-on" class="w-56" [(ngModel)]="name" /><label for="fl-on">on</label></ui-float-label>
+        <ui-float-label variant="on"><ui-select [options]="cities" optionLabel="name" optionValue="id" [(ngModel)]="city" class="w-56" /><label>Cidade</label></ui-float-label>
+      </div>
+    </section>
+
+    <section id="splitter" class="mb-8">
+      <h2>Splitter</h2>
+      <div class="h-48">
+        <ui-splitter [panelSizes]="[30, 70]" [minSizes]="[10, 20]">
+          <ui-splitter-panel><div class="p-3">Painel A</div></ui-splitter-panel>
+          <ui-splitter-panel><div class="p-3">Painel B (arraste a divisória)</div></ui-splitter-panel>
+        </ui-splitter>
+      </div>
+    </section>
+
+    <section id="spinner" class="mb-8">
+      <h2>Progress spinner</h2>
+      <ui-progress-spinner class="h-12 w-12" />
+    </section>
+
+    <section id="tree-table" class="mb-8">
+      <h2>Tree table</h2>
+      <ui-tree-table [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="selection">
+        <ng-template smzTemplate="header" let-columns>
+          <tr>
+            <th class="w-10"><ui-tree-table-header-checkbox /></th>
+            <th [smzTtSortableColumn]="'name'">Nome <ui-tree-table-sort-icon field="name" /></th>
+            <th>Tamanho</th>
+            <th>Tipo</th>
+          </tr>
+        </ng-template>
+        <ng-template smzTemplate="body" let-rowNode let-rowData="rowData">
+          <tr [smzTtRow]="rowNode">
+            <td><ui-tree-table-checkbox [value]="rowNode" /></td>
+            <td><ui-tree-table-toggler [rowNode]="rowNode" />{{ rowData.name }}</td>
+            <td>{{ rowData.size }}</td>
+            <td>{{ rowData.type }}</td>
+          </tr>
+        </ng-template>
+      </ui-tree-table>
+      <p class="mt-2 text-sm">Selecionados: {{ selection?.length ?? 0 }}</p>
+    </section>
+
+    <section id="confirm" class="mb-8">
+      <h2>Confirmação</h2>
+      <button smzButton severity="danger" label="Excluir…" (click)="confirm()"></button>
+      <span class="ml-3">{{ confirmResult() }}</span>
+    </section>
+
+    <section id="file-upload" class="mb-8">
+      <h2>File upload</h2>
+      <ui-file-upload class="max-w-md" accept="image/*,.pdf" [multiple]="true" [maxFileSize]="2000000" />
+    </section>
+  `,
+})
+export class UiKitExtrasDemoComponent {
+  private readonly confirmation = inject(SmzConfirmationService);
+
+  protected name = '';
+  protected city: string | null = null;
+  protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
+  protected readonly confirmResult = signal('');
+
+  protected readonly cols = [{ field: 'name' }, { field: 'size' }, { field: 'type' }];
+  protected selection: SmzUiTreeNode[] = [];
+  protected readonly nodes: SmzUiTreeNode[] = [
+    {
+      key: '0', expanded: true, data: { name: 'Documentos', size: '75kb', type: 'Pasta' },
+      children: [
+        { key: '0-0', data: { name: 'Trabalho', size: '55kb', type: 'Pasta' }, children: [{ key: '0-0-0', data: { name: 'Expenses.doc', size: '30kb', type: 'Documento' } }, { key: '0-0-1', data: { name: 'Resume.doc', size: '25kb', type: 'Documento' } }] },
+        { key: '0-1', data: { name: 'Home', size: '20kb', type: 'Pasta' }, children: [{ key: '0-1-0', data: { name: 'Invoices.txt', size: '20kb', type: 'Texto' } }] },
+      ],
+    },
+    { key: '1', data: { name: 'Imagens', size: '150kb', type: 'Pasta' }, children: [{ key: '1-0', data: { name: 'foto.png', size: '150kb', type: 'Imagem' } }] },
+  ];
+
+  protected confirm(): void {
+    this.confirmation.confirm({
+      header: 'Confirmação',
+      message: 'Deseja realmente excluir o registro?',
+      icon: 'fa-solid fa-triangle-exclamation',
+      acceptLabel: 'Excluir',
+      rejectLabel: 'Cancelar',
+      acceptSeverity: 'danger',
+      accept: () => this.confirmResult.set('Aceito'),
+      reject: () => this.confirmResult.set('Rejeitado'),
+    });
+  }
+}

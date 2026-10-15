@@ -54,6 +54,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       // { path: 'toast', label: 'Toast' },
       { path: 'tree', label: 'Tree' },
       { path: 'ui-kit', label: 'UI Kit (novo)' },
+      { path: 'ui-kit-extras', label: 'UI Kit (extras)' },
       // { path: 'tree-with-details', label: 'Tree With Details' },
       // { path: 'ui-block', label: 'UI Block' },
       // { path: 'ui-guides', label: 'UI Guides' },

@@ -66,6 +66,11 @@ export const routes: Routes = [
           import('./pages/demos/ui-kit/ui-kit-demo.component').then((m) => m.UiKitDemoComponent),
       },
       {
+        path: 'ui-kit-extras',
+        loadComponent: () =>
+          import('./pages/demos/ui-kit/ui-kit-extras-demo.component').then((m) => m.UiKitExtrasDemoComponent),
+      },
+      {
         path: 'gauge',
         loadComponent: () =>
           import('./pages/demos/gauge/gauge-demo.component').then((m) => m.GaugeDemoComponent),

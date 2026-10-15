@@ -17,6 +17,7 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 [Unreleased]
 
 ### Alterado
+- **`21.9.0-next.4`**: `@ngx-smz/ui-kit` ganha `ui-card`, `ui-panel`, `ui-float-label`, `ui-splitter`, `ui-progress-spinner`, `ui-tree-table`, `ui-file-upload` e `SmzConfirmationService`; a core exporta o `TableModule` (fork do `p-table`, seletores `p-*`). Mapeamento completo Prime → kit em `docs/mapeamento-prime-para-kit.md`.
 - **Ícones**: `primeicons` removido; todos os ícones (`pi pi-*`) migrados para Font Awesome Free (`fa-solid fa-*`). Apps que passam ícones `pi pi-*` aos builders devem migrar para `fa-*` e carregar `@fortawesome/fontawesome-free` (`resources/assets/scss/fontawesome-free.scss`).
 - **PrimeNG removido** do workspace: `primeng`, `@primeuix/themes`, `primeflex` e `tailwindcss-primeui` deixam de ser dependências (a lib de componentes é `@ngx-smz/ui-kit`). O tema passa a ser o CSS de variáveis do kit (`themes/default.css`, `.app-dark`/`.dark`) + preset Tailwind; `SmzThemeService` altera tokens em runtime. Apps: remover `providePrimeNG` e o plugin `tailwindcss-primeui`. Removidos os temas estáticos do Prime e o SCSS legado.
 

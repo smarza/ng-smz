@@ -66,3 +66,11 @@ export * from './lib/tree/tree.component';
 export * from './lib/tree-select/tree-select.component';
 
 export * from './lib/theme/theme.service';
+export * from './lib/card/card.component';
+export * from './lib/panel/panel.component';
+export * from './lib/progress-spinner/progress-spinner.component';
+export * from './lib/float-label/float-label.component';
+export * from './lib/splitter/splitter.component';
+export * from './lib/tree-table/tree-table.component';
+export * from './lib/confirm/confirmation.service';
+export * from './lib/file-upload/file-upload.component';
