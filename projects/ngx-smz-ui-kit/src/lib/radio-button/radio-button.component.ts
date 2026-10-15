@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input, output } from '@angular/core';
-import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, DestroyRef, Injector, afterNextRender, computed, forwardRef, inject, input, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { SmzValueAccessor } from '../core/value-accessor';
 
 /**
@@ -43,10 +44,26 @@ import { SmzValueAccessor } from '../core/value-accessor';
   `,
 })
 export class SmzRadioButtonComponent extends SmzValueAccessor<unknown> {
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
+
   public readonly value = input<unknown>(undefined);
   public readonly name = input<string>('');
   public readonly label = input<string | null | undefined>('');
   public readonly clicked = output<{ value: unknown }>();
+
+  /**
+   * Os radios do grupo compartilham o mesmo controle, mas `commit` so atualiza o radio clicado.
+   * Acompanhar o valor do controle mantem os demais radios sincronizados (desmarcam visualmente).
+   */
+  constructor() {
+    super();
+    // O controle so e associado a diretiva depois dos hooks do componente; por isso apos a primeira renderizacao.
+    afterNextRender(() => {
+      const control = this.injector.get(NgControl, null, { self: true, optional: true })?.control;
+      control?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value: unknown) => this.current.set(value));
+    });
+  }
 
   protected readonly checked = computed(() => this.current() === this.value());
 
