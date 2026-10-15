@@ -6,13 +6,9 @@ Objetivo: validar o fim do PrimeNG em outros projetos **sem tocar no `latest`**.
 
 Pré-release SemVer + dist-tag `next`. Ranges como `^21.8.0` e o `latest` **não** enxergam pré-releases.
 
-| Pacote | Versão de teste |
-|--------|-----------------|
-| `@ngx-smz/ui-kit` | `0.1.0-next.1` |
-| `@ngx-smz/core` | `21.9.0-next.1` |
-| `@ngx-smz/layout` | `21.3.0-next.1` |
+As três libs (`@ngx-smz/ui-kit`, `@ngx-smz/core`, `@ngx-smz/layout`) usam **a mesma versão** e acompanham a major do Angular: **21.9.0-next.1** (linha Angular 21). Ao subir para Angular 22, a major das três sobe junto.
 
-Para uma nova rodada, incremente `next.N` no `package.json` de cada lib (npm não aceita republicar a mesma versão).
+Para uma nova rodada, incremente `next.N` nas três libs (npm não aceita republicar a mesma versão).
 
 ## Opção A — tarball local (sem registry, zero risco)
 
@@ -22,7 +18,7 @@ node scripts/publish-smz-ui.mjs --package core --pack
 node scripts/publish-smz-ui.mjs --package layout --pack
 ```
 
-Gera `dist/packs/*.tgz`. No projeto consumidor: `npm i C:/Git/Pessoal/ng-smz/dist/packs/ngx-smz-ui-kit-0.1.0-next.1.tgz` (e os outros dois).
+Gera `dist/packs/*.tgz`. No projeto consumidor: `npm i C:/Git/Pessoal/ng-smz/dist/packs/ngx-smz-ui-kit-21.9.0-next.1.tgz` (e os outros dois).
 
 ## Opção B — npm com dist-tag `next`
 
@@ -50,4 +46,4 @@ npm i @ngx-smz/ui-kit@next @ngx-smz/core@next @ngx-smz/layout@next
 
 ## Promover para estável
 
-Depois de validar: trocar a versão para estável (`0.1.0`, `21.9.0`, `21.3.0`), `npm run publish:<pkg>` sem `--tag` (vira `latest`).
+Depois de validar: trocar a versão para estável (`21.9.0` nas três), `npm run publish:<pkg>` sem `--tag` (vira `latest`).
