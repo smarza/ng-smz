@@ -6,6 +6,7 @@ import {
   SmzButtonComponent,
   SmzCardComponent,
   SmzConfirmationService,
+  SmzDatePickerComponent,
   SmzDialogComponent,
   SmzFileUploadComponent,
   SmzFloatLabelComponent,
@@ -26,6 +27,7 @@ import {
     FormsModule,
     SmzButtonComponent,
     SmzCardComponent,
+    SmzDatePickerComponent,
     SmzDialogComponent,
     SmzFileUploadComponent,
     SmzFloatLabelComponent,
@@ -111,6 +113,15 @@ import {
       </ui-dialog>
     </section>
 
+    <section id="date-picker" class="mb-8">
+      <h2>Date picker com valor ISO/string/timestamp</h2>
+      <div class="flex flex-wrap gap-4">
+        <ui-date-picker data-testid="dp-iso" [ngModel]="'1990-05-17T00:00:00'" />
+        <ui-date-picker data-testid="dp-timestamp" [ngModel]="timestamp" />
+        <ui-date-picker data-testid="dp-invalid" [ngModel]="'nao-e-data'" />
+      </div>
+    </section>
+
     <section id="confirm" class="mb-8">
       <h2>Confirmação</h2>
       <button smzButton severity="danger" label="Excluir…" (click)="confirm()"></button>
@@ -131,6 +142,7 @@ export class UiKitExtrasDemoComponent {
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
   protected readonly dialogVisible = signal(false);
+  protected readonly timestamp = new Date(2001, 8, 9).getTime();
 
   protected readonly cols = [{ field: 'name' }, { field: 'size' }, { field: 'type' }];
   protected selection: SmzUiTreeNode[] = [];

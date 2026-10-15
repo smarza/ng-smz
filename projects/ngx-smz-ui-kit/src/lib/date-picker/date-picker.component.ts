@@ -260,10 +260,15 @@ export class SmzDatePickerComponent extends SmzValueAccessor<SmzDatePickerValue>
   private readonly panel = viewChild.required<TemplateRef<unknown>>('panel');
   private readonly anchored = new SmzAnchoredPanel(this.overlay, this.viewContainer);
 
-  public override writeValue(value: SmzDatePickerValue): void {
-    super.writeValue(value);
+  /**
+   * Aceita `Date`, string (ISO ou parseavel) e numero (timestamp), como o `p-datepicker`.
+   * Valores invalidos viram `null` em vez de lancar. O modelo do formulario so muda quando o usuario escolhe uma data.
+   */
+  public override writeValue(value: SmzDatePickerValue | string | number): void {
+    const coerced = coerceDateValue(value);
+    super.writeValue(coerced);
     this.typed.set(null);
-    this.syncViewTo(value);
+    this.syncViewTo(coerced);
   }
 
   public ngOnDestroy(): void {
@@ -541,4 +546,22 @@ export class SmzDatePickerComponent extends SmzValueAccessor<SmzDatePickerValue>
       this.typed.set(null);
     }
   }
+}
+
+function toDate(value: unknown): Date | null {
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+  if (typeof value === 'string' || typeof value === 'number') {
+    if (value === '') return null;
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+  return null;
+}
+
+function coerceDateValue(value: unknown): SmzDatePickerValue {
+  if (Array.isArray(value)) {
+    const dates = value.map(toDate).filter((date): date is Date => date !== null);
+    return dates.length > 0 ? dates : null;
+  }
+  return toDate(value);
 }

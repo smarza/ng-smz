@@ -84,3 +84,18 @@ Metodologia: app original (`staging`, PrimeNG) em `:4020` × app migrado em `:40
 Acrescente aqui (data, tela, o que esperava, o que aconteceu, componente/versão):
 
 - **next.5** — resumo do que a lib passou a oferecer: `ui-dialog` (`draggable`, `resizable`, `maximizable`, `[(maximized)]`, `maximize()`, `position`); `ui-tree-table` (`filterGlobal`, `filter`, `filteredNodes`, `globalFilterFields`, `filterMode`, `clear()`, `rowHover`, `showCurrentPageReport`); `SmzConfirmation.acceptSeverity` com `success`/`warning`; `smzTextarea [autoResize]`; `ui-input-mask [type]`; `ui-checkbox [inputId]`; `ui-color-picker (changed)`; `ui-accordion (opened)/(closed)`; `ui-file-upload.files` público; `SmzUiMenuItem.data: any`; `SortEvent` exportado pelo core; `ui-select-button` lê `label`/`value` por padrão; paginador sem links com 0 registros; hooks `.p-card-*`/`.p-panel-*`; rodapé de dialog sem borda. Não tratados: itens 2 e 15 (validar no app), 16 (sem ação), V-1/V-2/V-10/V-12/V-13/V-15 (tema/escala, ajuste no `theme.css` do app) e V-3/V-4/V-5/V-9/V-11 (visual da tabela/botão: contornados no app).
+
+
+## 7. Validação da `21.9.0-next.5` no Comercial (para a `next.6`)
+
+**Confirmado corrigido na next.5** (e já desfeito no app o contorno correspondente): P0-1 (menu de linha passa o dado: "Abrir Detalhes" abre `/customers/<id>` e a página carrega), `ui-dialog` (`draggable`/`resizable`/`maximizable`/`position`/`maximize()`), `ui-tree-table` (`filteredNodes`, `showCurrentPageReport`, `rowHover`), `acceptSeverity: 'success'`, `autoResize`, `ui-input-mask[type]`, `ui-checkbox[inputId]`. Build de dev e produção e lint passam.
+
+**Novos achados:**
+
+| # | Severidade | Componente | Problema | Reprodução |
+|---|---|---|---|---|
+| N5-1 | **P1 (regressão)** | `ui-date-picker` | Valor recebido como **string/ISO** (ou número) não é exibido e lança `TypeError: reference.getFullYear is not a function`. O `p-datepicker` aceitava e mostrava `06/12/1978`. Campo "Nascimento" fica vazio. | Comercial → Funcionários → abrir um funcionário (e Arquitetos → detalhes). Sugestão: coagir em `writeValue` (`typeof v === 'string' \|\| typeof v === 'number' ? new Date(v) : v`, ignorando inválidos). |
+| N5-2 | P2 | `ui-input` (`smzInputText`) | Padding horizontal 1rem (`px-control-x`) vs 0.625rem do Aura; texto dos campos ~5px mais à direita | qualquer formulário (contornado em CSS) |
+| N5-3 | P3 | `smzButton` outlined/sm | Botões "RESTRINGIR/ATUALIZAR" ~10px mais largos que no Aura (padding 1rem) | Detalhe do cliente |
+| N5-4 | P3 | `ui-select` | Chevron e texto com padding maior que o Aura | formulários de detalhe |
+| N5-5 | P3 | layout | Itens do menu superior ~6px mais largos; chevron de submenu não alinhado à direita | menu Sistema → Corporativos |

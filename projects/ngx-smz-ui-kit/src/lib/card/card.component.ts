@@ -13,7 +13,7 @@ import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directiv
   selector: 'ui-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
-  host: { class: 'p-card flex flex-col overflow-hidden rounded-card border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg shadow-card' },
+  host: { class: 'p-card flex flex-col overflow-hidden rounded-card bg-ui-surface-1 font-ui text-ui-md text-ui-fg shadow-card' },
   template: `
     @if (headerTemplate(); as tpl) {
       <div class="p-card-header"><ng-container [ngTemplateOutlet]="tpl" /></div>

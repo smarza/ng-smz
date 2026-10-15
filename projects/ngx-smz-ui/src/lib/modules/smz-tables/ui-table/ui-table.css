@@ -423,3 +423,73 @@
 .p-datatable .p-radiobutton-box.p-highlight .p-radiobutton-icon {
     opacity: 1;
 }
+
+/* Coluna ordenada em destaque. */
+.p-datatable-thead > tr > th.p-highlight {
+    background: rgb(var(--smz-color-primary) / 0.1);
+    color: rgb(var(--smz-color-primary));
+}
+
+/* Zebra mais suave que a cor do fundo da pagina. */
+.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: rgb(var(--smz-color-surface-3) / 0.5);
+}
+
+.p-datatable-sm .p-datatable-thead > tr > th,
+.p-datatable-sm .p-datatable-tbody > tr > td,
+.p-datatable-sm .p-datatable-tfoot > tr > td {
+    padding: 0.5rem;
+}
+
+/* Botoes de filtro de coluna: redondos, discretos. */
+.p-column-filter-menu-button,
+.p-column-filter-clear-button {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    color: rgb(var(--smz-color-fg-muted));
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background-color var(--smz-duration);
+}
+
+.p-column-filter-menu-button:hover,
+.p-column-filter-clear-button:hover {
+    background: rgb(var(--smz-color-surface-3));
+    color: rgb(var(--smz-color-fg));
+}
+
+/* Painel do filtro de coluna. */
+.p-column-filter-overlay {
+    min-width: 14rem;
+    padding: 0.5rem;
+    background: rgb(var(--smz-color-surface-2));
+    color: rgb(var(--smz-color-fg));
+    border: 1px solid rgb(var(--smz-color-line));
+    border-radius: var(--smz-radius-overlay);
+    box-shadow: var(--smz-shadow-overlay);
+    font-family: var(--smz-font-sans);
+    font-size: var(--smz-text-md);
+}
+
+.p-column-filter-overlay .p-column-filter-row-items,
+.p-column-filter-overlay .p-column-filter-constraint {
+    padding: 0.25rem 0;
+}
+
+.p-column-filter-overlay .p-column-filter-row-item {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--smz-radius-control);
+    cursor: pointer;
+}
+
+.p-column-filter-overlay .p-column-filter-row-item:hover,
+.p-column-filter-overlay .p-column-filter-row-item.p-highlight {
+    background: rgb(var(--smz-color-surface-3));
+}
+
+.p-column-filter-overlay .p-column-filter-buttonbar {
+    padding: 0.5rem 0 0;
+    border-top: 1px solid rgb(var(--smz-color-line));
+}
