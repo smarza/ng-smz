@@ -323,8 +323,9 @@ function buildMultiSelectionTable(): SmzTableState {
     .setPaginationDefaultRows(10)
     .useStrippedStyle()
     .allowDefaultMultiSelection()
-    .setMultiSelectionCallback(() => {
-      /* demo: selection */
+    .setMultiSelectionCallback((selection) => {
+      // O consumidor recebe os itens selecionados (aqui expostos no body para o e2e).
+      document.body.dataset['lastSelection'] = (selection as SampleProduct[]).map((item) => item.id).join(',');
     })
     .columns()
       .text('name', 'Product', '16em')

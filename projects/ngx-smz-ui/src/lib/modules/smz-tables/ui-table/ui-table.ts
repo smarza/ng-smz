@@ -4431,7 +4431,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
               <ng-container *ngTemplateOutlet="headerTemplate; context: { $implicit: field }"></ng-container>
               @if (display === 'row') {
                 <ul class="p-column-filter-row-items">
-                  @for (matchMode of matchModes; track matchMode; let i = $index) {
+                  @for (matchMode of matchModes; track matchMode.value; let i = $index) {
                     <li
                       class="p-column-filter-row-item"
                       (click)="onRowMatchModeChange(matchMode.value)"
@@ -4453,7 +4453,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
                   </div>
                 }
                 <div class="p-column-filter-constraints">
-                  @for (fieldConstraint of fieldConstraints; track fieldConstraint; let i = $index) {
+                  @for (fieldConstraint of fieldConstraints; track $index; let i = $index) {
                     <div class="p-column-filter-constraint">
                       @if (showMatchModes && matchModes) {
                         <ui-select [options]="matchModes" [ngModel]="fieldConstraint.matchMode" (ngModelChange)="onMenuMatchModeChange($event, fieldConstraint)" styleClass="p-column-filter-matchmode-dropdown"></ui-select>
@@ -5048,7 +5048,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
   },
   standalone: false
 })
-export class ColumnFilterFormElement implements OnInit {
+export class ColumnFilterFormElement implements OnInit, OnDestroy {
     @Input() field: string;
 
     @Input() type: string;
@@ -5098,17 +5098,58 @@ export class ColumnFilterFormElement implements OnInit {
       };
     }
 
+    private pendingFilter: ReturnType<typeof setTimeout> | null = null;
+
+    /**
+     * Sem botao "Aplicar" (padrao dos filtros do smz), qualquer mudanca de valor filtra a tabela:
+     * texto e numero com debounce, data e booleano na hora. Com o botao, so booleano/vazio filtram (comportamento do PrimeNG).
+     */
     onModelChange(value: any) {
       this.filterConstraint.value = value;
 
       if (this.type === 'boolean' || value === '') {
+        this.cancelPendingFilter();
         this.dt._filter();
+      }
+      else if (!this.colFilter.showApplyButton) {
+        this.cancelPendingFilter();
+        if (this.type === 'date') {
+          this.dt._filter();
+        }
+        else {
+          this.pendingFilter = setTimeout(() => {
+            this.pendingFilter = null;
+            this.dt._filter();
+            (this.dt as any).cd?.markForCheck();
+          }, 300);
+        }
       }
     }
 
     onTextInputEnterKeyDown(event: KeyboardEvent) {
+      this.cancelPendingFilter();
       this.dt._filter();
       event.preventDefault();
+    }
+
+    private cancelPendingFilter() {
+      if (this.pendingFilter !== null) {
+        clearTimeout(this.pendingFilter);
+        this.pendingFilter = null;
+      }
+    }
+
+    /** Fechar o painel antes do debounce terminar nao pode perder o filtro digitado: aplica o que estava pendente. */
+    ngOnDestroy() {
+      if (this.pendingFilter !== null) {
+        this.cancelPendingFilter();
+        // Estamos no meio de uma deteccao de mudancas (o painel acabou de fechar): filtra depois dela e agenda uma nova.
+        const table = this.dt;
+        queueMicrotask(() => {
+          table._filter();
+          table.cd.markForCheck();
+        });
+      }
     }
 
     onNumericInputKeyDown(event: KeyboardEvent) {

@@ -15,6 +15,7 @@ import { ColumnFilter, isInsideCdkOverlay } from '../ui-table/ui-table';
       [showAddButton]="showAddButton"
       [showMatchModes]="showMatchModes"
       [showOperator]="showOperator"
+      [showApplyButton]="showApplyButton"
       [type]="type">
       <!-- TODO: [showTime]="showTime" -->
 
@@ -45,6 +46,8 @@ export class SmzColumnFilterComponent implements AfterContentInit, OnDestroy {
   @Input() public showAddButton = true;
   @Input() public showMatchModes = true;
   @Input() public showOperator = true;
+  /** Padrao `false`: todos os filtros de coluna do smz aplicam na hora (sem botao "Aplicar"), de forma consistente. */
+  @Input() public showApplyButton = false;
   @Input() public type = 'text';
   @Input() public showTime = false;
   public documentClickListener: any;
