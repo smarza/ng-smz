@@ -6,7 +6,7 @@ export type SmzInputSize = 'sm' | 'md' | 'lg';
 
 const base =
   'w-full border bg-ui-surface-1 font-ui text-ui-fg placeholder:text-ui-fg-subtle transition-colors duration-ui ' +
-  'focus:outline-none focus:ring-2 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger';
+  'focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger';
 
 const invalidVariant = { true: 'border-ui-danger', false: 'border-ui-line-strong' };
 
@@ -14,9 +14,9 @@ const inputClasses = smzVariants({
   base: `${base} rounded-control`,
   variants: {
     size: {
-      sm: 'h-control-sm px-control-x-sm text-ui-sm',
-      md: 'h-control px-control-x text-ui-md',
-      lg: 'h-control-lg px-control-x-lg text-ui-lg',
+      sm: 'h-control-sm px-input-x-sm text-ui-sm',
+      md: 'h-control px-input-x text-ui-md',
+      lg: 'h-control-lg px-input-x-lg text-ui-lg',
     },
     invalid: invalidVariant,
   },
@@ -24,7 +24,7 @@ const inputClasses = smzVariants({
 });
 
 const textareaClasses = smzVariants({
-  base: `${base} min-h-control rounded-control px-control-x py-2 text-ui-md`,
+  base: `${base} min-h-control rounded-control px-input-x py-2 text-ui-md`,
   variants: { invalid: invalidVariant },
   defaults: { invalid: 'false' },
 });

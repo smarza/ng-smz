@@ -49,7 +49,7 @@ export interface SmzMultiSelectChangeEvent {
       type="button"
       role="combobox"
       aria-haspopup="listbox"
-      class="flex h-control w-full cursor-pointer items-center gap-2 rounded-control border border-ui-line-strong bg-ui-surface-1 px-control-x text-left font-ui text-ui-md text-ui-fg transition-colors duration-ui focus:outline-none focus:ring-2 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+      class="flex h-control w-full cursor-pointer items-center gap-2 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x text-left font-ui text-ui-md text-ui-fg transition-colors duration-ui focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
       [ngClass]="styleClass()"
       [id]="inputId() || null"
       [attr.aria-expanded]="open()"
@@ -225,7 +225,8 @@ export class SmzMultiSelectComponent extends SmzValueAccessor<any[]> implements 
 
   protected optionRowClass(option: any, index: number): string {
     if (optionDisabled(option, this.config())) return 'opacity-50 cursor-not-allowed';
-    return this.activeIndex() === index ? 'bg-ui-surface-3' : '';
+    if (this.activeIndex() === index) return 'bg-ui-surface-3';
+    return this.selectedValues().length > 0 && this.isSelected(option) ? 'bg-ui-primary/10' : '';
   }
 
   protected toggle(): void {

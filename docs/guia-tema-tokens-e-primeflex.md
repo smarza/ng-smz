@@ -17,7 +17,7 @@ Os tokens do kit usam `rem` e assumem raiz 16px e `line-height` 1.5. Um app com 
 }
 ```
 
-`--smz-control-px` (padding horizontal de inputs e botões) e `--smz-control-h*` (altura) controlam o "tamanho" de todos os campos de uma vez.
+`--smz-control-px` (padding horizontal de botões) e `--smz-input-px` (campos de formulário; padrão = `--smz-control-px`, ajuste só ele para aproximar do Aura, ex.: `0.625rem`) e `--smz-control-h*` (altura) controlam o "tamanho" de todos os campos de uma vez.
 
 ## 2. Cores semânticas (`success`, `warning`, `danger`)
 

@@ -52,6 +52,9 @@
   --smz-control-px-sm: 0.75rem;
   --smz-control-px: 1rem;
   --smz-control-px-lg: 1.5rem;
+  /* Padding horizontal de campos de formulario (padrao: o mesmo dos controles); ajuste so os campos com este token. */
+  --smz-input-px-sm: var(--smz-control-px-sm);
+  --smz-input-px: var(--smz-control-px);
 
   --smz-radius-control: 0.5rem;
   --smz-radius-card: 0.75rem;

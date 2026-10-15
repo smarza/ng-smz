@@ -64,6 +64,8 @@ module.exports = {
         'control-x-sm': 'var(--smz-control-px-sm)',
         'control-x': 'var(--smz-control-px)',
         'control-x-lg': 'var(--smz-control-px-lg)',
+        'input-x-sm': 'var(--smz-input-px-sm)',
+        'input-x': 'var(--smz-input-px)',
       },
       borderRadius: {
         control: 'var(--smz-radius-control)',

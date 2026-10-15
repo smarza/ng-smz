@@ -35,7 +35,7 @@ export class SmzInputGroupComponent {
 @Component({
   selector: 'ui-input-group-addon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'inline-flex items-center rounded-control border border-ui-line-strong bg-ui-surface-3 px-control-x-sm font-ui text-ui-md text-ui-fg-muted' },
+  host: { class: 'inline-flex items-center rounded-control border border-ui-line-strong bg-ui-surface-3 px-input-x-sm font-ui text-ui-md text-ui-fg-muted' },
   template: '<ng-content />',
 })
 export class SmzInputGroupAddonComponent {
