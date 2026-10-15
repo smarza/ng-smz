@@ -42,7 +42,8 @@ export interface SmzUiMenuItem {
   labelStyleClass?: string;
   state?: Record<string, unknown>;
   /** Dados livres do consumidor. */
-  data?: unknown;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- dados livres do consumidor
+  data?: any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- campos livres (ex.: `class`)
   [extra: string]: any;
 }

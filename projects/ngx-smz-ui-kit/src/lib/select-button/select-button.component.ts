@@ -58,9 +58,11 @@ export class SmzSelectButtonComponent extends SmzValueAccessor<any> {
 
   public readonly changed = output<SmzSelectButtonChangeEvent>();
 
+  /** Sem `optionLabel`/`optionValue`, opcoes-objeto com `label`/`value` sao lidas automaticamente (como no PrimeNG). */
+  private readonly sample = computed<any>(() => (this.options() ?? [])[0]);
   protected readonly config = computed<SmzOptionConfig>(() => ({
-    optionLabel: this.optionLabel(),
-    optionValue: this.optionValue(),
+    optionLabel: this.optionLabel() ?? (typeof this.sample() === 'object' && this.sample() !== null && 'label' in this.sample() ? 'label' : null),
+    optionValue: this.optionValue() ?? (typeof this.sample() === 'object' && this.sample() !== null && 'value' in this.sample() ? 'value' : null),
     optionDisabled: this.optionDisabled(),
     dataKey: this.dataKey(),
   }));

@@ -6,6 +6,7 @@ import {
   SmzButtonComponent,
   SmzCardComponent,
   SmzConfirmationService,
+  SmzDialogComponent,
   SmzFileUploadComponent,
   SmzFloatLabelComponent,
   SmzInputTextDirective,
@@ -25,6 +26,7 @@ import {
     FormsModule,
     SmzButtonComponent,
     SmzCardComponent,
+    SmzDialogComponent,
     SmzFileUploadComponent,
     SmzFloatLabelComponent,
     SmzInputTextDirective,
@@ -79,7 +81,8 @@ import {
 
     <section id="tree-table" class="mb-8">
       <h2>Tree table</h2>
-      <ui-tree-table [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="selection">
+      <input smzInputText class="mb-2 w-64" placeholder="Filtro global" data-testid="tt-filter" (input)="tt.filterGlobal($any($event.target).value)" />
+      <ui-tree-table #tt [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="selection" [globalFilterFields]="['name', 'type']">
         <ng-template smzTemplate="header" let-columns>
           <tr>
             <th class="w-10"><ui-tree-table-header-checkbox /></th>
@@ -98,6 +101,14 @@ import {
         </ng-template>
       </ui-tree-table>
       <p class="mt-2 text-sm">Selecionados: {{ selection?.length ?? 0 }}</p>
+    </section>
+
+    <section id="dialog" class="mb-8">
+      <h2>Dialog (arrastar, redimensionar, maximizar, posição)</h2>
+      <button smzButton label="Abrir dialog" (click)="dialogVisible.set(true)"></button>
+      <ui-dialog header="Dialog avançado" [(visible)]="dialogVisible" [draggable]="true" [resizable]="true" [maximizable]="true" position="right" [style]="{ width: '24rem' }">
+        Arraste pelo cabeçalho, redimensione pelo canto e maximize pelo botão.
+      </ui-dialog>
     </section>
 
     <section id="confirm" class="mb-8">
@@ -119,6 +130,7 @@ export class UiKitExtrasDemoComponent {
   protected city: string | null = null;
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
+  protected readonly dialogVisible = signal(false);
 
   protected readonly cols = [{ field: 'name' }, { field: 'size' }, { field: 'type' }];
   protected selection: SmzUiTreeNode[] = [];

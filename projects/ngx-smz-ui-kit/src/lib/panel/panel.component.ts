@@ -12,10 +12,10 @@ import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directiv
   selector: 'ui-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
-  host: { class: 'block overflow-hidden rounded-card border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg' },
+  host: { class: 'p-panel block overflow-hidden rounded-card border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg' },
   template: `
     @if (hasHeader()) {
-      <div class="flex items-center justify-between gap-2 border-b border-ui-line bg-ui-surface-1 px-4 py-3">
+      <div class="p-panel-header flex items-center justify-between gap-2 border-b border-ui-line bg-ui-surface-1 px-4 py-3">
         <div class="min-w-0 flex-1 font-semibold">
           @if (headerTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" /> } @else { {{ header() }} }
         </div>
@@ -30,9 +30,9 @@ import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directiv
       </div>
     }
     @if (!collapsed()) {
-      <div class="p-4"><ng-content /></div>
+      <div class="p-panel-content p-4"><ng-content /></div>
       @if (footerTemplate(); as tpl) {
-        <div class="border-t border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
+        <div class="p-panel-footer border-t border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
       }
     }
   `,

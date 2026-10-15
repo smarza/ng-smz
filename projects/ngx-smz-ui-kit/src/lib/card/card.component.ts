@@ -13,25 +13,25 @@ import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directiv
   selector: 'ui-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
-  host: { class: 'flex flex-col overflow-hidden rounded-card border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg shadow-card' },
+  host: { class: 'p-card flex flex-col overflow-hidden rounded-card border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg shadow-card' },
   template: `
     @if (headerTemplate(); as tpl) {
-      <div><ng-container [ngTemplateOutlet]="tpl" /></div>
+      <div class="p-card-header"><ng-container [ngTemplateOutlet]="tpl" /></div>
     }
-    <div class="flex flex-1 flex-col gap-2 p-5">
+    <div class="p-card-body flex flex-1 flex-col gap-2 p-5">
       @if (titleTemplate() || header()) {
-        <div class="text-ui-xl font-semibold">
+        <div class="p-card-title text-ui-xl font-semibold">
           @if (titleTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" /> } @else { {{ header() }} }
         </div>
       }
       @if (subtitleTemplate() || subheader()) {
-        <div class="text-ui-fg-muted">
+        <div class="p-card-subtitle text-ui-fg-muted">
           @if (subtitleTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" /> } @else { {{ subheader() }} }
         </div>
       }
-      <div class="flex-1"><ng-content /></div>
+      <div class="p-card-content flex-1"><ng-content /></div>
       @if (footerTemplate(); as tpl) {
-        <div><ng-container [ngTemplateOutlet]="tpl" /></div>
+        <div class="p-card-footer"><ng-container [ngTemplateOutlet]="tpl" /></div>
       }
     </div>
   `,

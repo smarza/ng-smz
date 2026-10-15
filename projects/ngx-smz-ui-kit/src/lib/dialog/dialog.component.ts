@@ -1,5 +1,5 @@
 /* eslint-disable max-len -- classes Tailwind nos templates */
-import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { GlobalPositionStrategy, Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { NgStyle, NgTemplateOutlet } from '@angular/common';
 import {
@@ -15,6 +15,7 @@ import {
   effect,
   inject,
   input,
+  signal,
   model,
   output,
   viewChild,
@@ -22,6 +23,9 @@ import {
 import { filter } from 'rxjs';
 import { smzFindTemplate, SmzTemplateDirective } from '../core/template.directive';
 import { SmzZIndex } from '../core/zindex';
+
+/** Posicoes aceitas por `ui-dialog`. */
+export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright';
 
 /**
  * Dialog declarativo. Substitui o `p-dialog` do PrimeNG.
@@ -41,18 +45,27 @@ import { SmzZIndex } from '../core/zindex';
         role="dialog"
         aria-modal="true"
         [attr.aria-label]="header() || null"
-        class="pointer-events-auto flex max-h-[90vh] max-w-[95vw] flex-col rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
-        [class]="styleClass() ?? ''"
-        [ngStyle]="style()"
+        class="pointer-events-auto flex flex-col border border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
+        [class]="(maximized() ? 'h-screen w-screen max-h-none max-w-none rounded-none ' : 'max-h-[90vh] max-w-[95vw] rounded-overlay ') + (resizable() && !maximized() ? 'resize overflow-auto ' : '') + (styleClass() ?? '')"
+        [ngStyle]="maximized() ? null : style()"
+        [style.transform]="maximized() || (dx() === 0 && dy() === 0) ? null : 'translate(' + dx() + 'px, ' + dy() + 'px)'"
       >
         @if (headerTemplate(); as headerTpl) {
-          <div class="border-b border-ui-line px-4 py-3">
+          <div class="border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
             <ng-container [ngTemplateOutlet]="headerTpl" />
           </div>
         }
         @else if (header() || closable()) {
-          <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3">
+          <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
             <span class="text-ui-lg font-medium">{{ header() }}</span>
+            <div class="flex items-center gap-1">
+            @if (maximizable()) {
+              <button type="button" class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [attr.aria-label]="maximized() ? 'Restaurar' : 'Maximizar'" (click)="maximize()">
+                <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true">
+                  @if (maximized()) { <path d="M5 3h8v8M3 5h8v8H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /> } @else { <rect x="3" y="3" width="10" height="10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /> }
+                </svg>
+              </button>
+            }
             @if (closable()) {
               <button
                 type="button"
@@ -65,6 +78,7 @@ import { SmzZIndex } from '../core/zindex';
                 </svg>
               </button>
             }
+            </div>
           </div>
         }
         <div class="min-h-0 flex-1 overflow-auto p-4"><ng-content /></div>
@@ -87,6 +101,15 @@ export class SmzDialogComponent implements OnDestroy {
   public readonly style = input<Record<string, string | number | null> | null | undefined>(null);
   public readonly styleClass = input<string | null | undefined>('');
   public readonly baseZIndex = input(0);
+  /** Permite arrastar pelo cabecalho. */
+  public readonly draggable = input(false, { transform: booleanAttribute });
+  /** Mostra a alca nativa de redimensionar no canto inferior direito. */
+  public readonly resizable = input(false, { transform: booleanAttribute });
+  /** Mostra o botao de maximizar no cabecalho padrao (com `smzTemplate="header"` use `maximize()`). */
+  public readonly maximizable = input(false, { transform: booleanAttribute });
+  public readonly maximized = model(false);
+  /** Posicao na tela (como o `position` do `p-dialog`). */
+  public readonly position = input<SmzDialogPosition>('center');
 
   public readonly shown = output<void>();
   public readonly hidden = output<void>();
@@ -101,11 +124,55 @@ export class SmzDialogComponent implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private overlayRef?: OverlayRef;
 
+  protected readonly dx = signal(0);
+  protected readonly dy = signal(0);
+
   constructor() {
     effect(() => {
       if (this.visible()) this.open();
       else this.dispose();
     });
+    effect(() => {
+      const position = this.position();
+      this.overlayRef?.updatePositionStrategy(this.strategyFor(position));
+    });
+  }
+
+  /** Alterna entre maximizado e normal. */
+  public maximize(): void {
+    this.maximized.update((value) => !value);
+    this.dx.set(0);
+    this.dy.set(0);
+  }
+
+  protected startDrag(event: PointerEvent): void {
+    if (!this.draggable() || this.maximized() || (event.target as HTMLElement).closest('button')) return;
+    event.preventDefault();
+    const startX = event.clientX - this.dx();
+    const startY = event.clientY - this.dy();
+    const move = (e: PointerEvent): void => {
+      this.dx.set(e.clientX - startX);
+      this.dy.set(e.clientY - startY);
+    };
+    const up = (): void => {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+    };
+    document.addEventListener('pointermove', move);
+    document.addEventListener('pointerup', up);
+  }
+
+  private strategyFor(position: SmzDialogPosition): GlobalPositionStrategy {
+    const strategy = this.overlay.position().global();
+    const horizontal = position.includes('left') ? 'left' : position.includes('right') ? 'right' : 'center';
+    const vertical = position.startsWith('top') ? 'top' : position.startsWith('bottom') ? 'bottom' : position === 'left' || position === 'right' || position === 'center' ? 'center' : 'center';
+    if (horizontal === 'left') strategy.left('0');
+    else if (horizontal === 'right') strategy.right('0');
+    else strategy.centerHorizontally();
+    if (vertical === 'top') strategy.top('0');
+    else if (vertical === 'bottom') strategy.bottom('0');
+    else strategy.centerVertically();
+    return strategy;
   }
 
   public close(): void {
@@ -122,7 +189,7 @@ export class SmzDialogComponent implements OnDestroy {
     const modal = this.modal();
     this.overlayRef = this.overlay.create({
       hasBackdrop: modal,
-      positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
+      positionStrategy: this.strategyFor(this.position()),
       scrollStrategy: this.overlay.scrollStrategies.block(),
     });
 

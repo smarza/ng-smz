@@ -233,7 +233,8 @@
 }
 
 .p-dialog-footer .p-toolbar,
-.p-dialog-footer [class*='toolbar'] {
+.p-dialog-footer [class*='toolbar'],
+.p-dialog-footer ui-toolbar {
   border: 0 !important;
   background: transparent !important;
   padding: 0 !important;

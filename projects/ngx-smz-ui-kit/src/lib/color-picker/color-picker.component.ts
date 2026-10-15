@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, forwardRef, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, forwardRef, input, output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { SmzValueAccessor } from '../core/value-accessor';
 
@@ -29,6 +29,8 @@ export class SmzColorPickerComponent extends SmzValueAccessor<string> {
   public readonly inputId = input<string | null | undefined>('');
   /** Aceito por compatibilidade com o `p-colorpicker`; sem efeito. */
   public readonly appendTo = input<unknown>(undefined);
+  /** Emitido quando o usuario escolhe uma cor (equivale ao `onChange` do `p-colorpicker`). */
+  public readonly changed = output<{ originalEvent: Event; value: string }>();
 
   protected readonly hex = computed(() => {
     const raw = (this.current() ?? '').replace('#', '');
@@ -36,6 +38,8 @@ export class SmzColorPickerComponent extends SmzValueAccessor<string> {
   });
 
   protected onInput(event: Event): void {
-    this.commit((event.target as HTMLInputElement).value.replace('#', ''));
+    const value = (event.target as HTMLInputElement).value.replace('#', '');
+    this.commit(value);
+    this.changed.emit({ originalEvent: event, value });
   }
 }

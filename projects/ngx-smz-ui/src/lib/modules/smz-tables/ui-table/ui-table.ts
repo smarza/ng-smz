@@ -51,6 +51,15 @@ export interface TableState {
   selectionKeys?: any;
 }
 
+/** Evento de `(sortFunction)` com `customSort` (mesmo formato do `SortEvent` do PrimeNG). */
+export interface SortEvent {
+  data?: any[];
+  mode?: string;
+  field?: string;
+  order?: number;
+  multiSortMeta?: { field: string; order: number }[];
+}
+
 /** Notificacao de cliques em overlays (para que paineis de filtro nao fechem ao interagir com outros overlays). */
 @Injectable({ providedIn: 'root' })
 export class TableOverlayService {
@@ -431,7 +440,7 @@ export class Table<RowData = any> implements OnInit, AfterViewInit, AfterContent
 
     @Output() onHeaderCheckboxToggle: EventEmitter<any> = new EventEmitter();
 
-    @Output() sortFunction: EventEmitter<any> = new EventEmitter();
+    @Output() sortFunction: EventEmitter<SortEvent> = new EventEmitter<SortEvent>();
 
     @Output() firstChange: EventEmitter<number> = new EventEmitter();
 

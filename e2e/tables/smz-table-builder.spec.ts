@@ -61,6 +61,10 @@ test.describe('SmzTableBuilder', () => {
 
     await page.getByTestId(getTableRowMenuTestId(root, sampleRowId)).click();
     await expect(page.getByRole('menuitem', { name: 'View Details' })).toBeVisible();
+
+    // O callback do item recebe o dado da linha (e nao o evento do menu).
+    await page.getByRole('menuitem', { name: 'View Details' }).click();
+    await expect(page.locator('body')).toHaveAttribute('data-last-menu-action', 'view:Notebook Pro');
   });
 
   test('row-click-callback uses the row test id', async ({ page }) => {

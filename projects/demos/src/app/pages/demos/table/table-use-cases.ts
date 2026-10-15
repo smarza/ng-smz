@@ -201,7 +201,7 @@ function buildMenuActionsTable(): SmzTableState {
     .useStrippedStyle()
     .menu()
       .item('View Details')
-        .setCallback(() => { /* demo: view */ })
+        .setCallback((row: SampleProduct) => { document.body.dataset['lastMenuAction'] = `view:${row.name}`; })
         .setIcon('fa-solid fa-eye')
         .menu
 

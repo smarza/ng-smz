@@ -15,8 +15,8 @@ export interface SmzConfirmation {
   /** Esconde o botao de aceitar/rejeitar. */
   acceptVisible?: boolean;
   rejectVisible?: boolean;
-  /** `danger` pinta o botao de aceitar como destrutivo. */
-  acceptSeverity?: 'primary' | 'danger';
+  /** Severidade do botao de aceitar (ex.: `danger` destrutivo, `success` aprovar). */
+  acceptSeverity?: 'primary' | 'secondary' | 'danger' | 'success' | 'warning';
   accept?: () => void;
   reject?: () => void;
   width?: string;

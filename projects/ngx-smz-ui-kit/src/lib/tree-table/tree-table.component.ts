@@ -14,6 +14,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { SmzFilterService } from '../core/filter.service';
 import { SmzObjectUtils } from '../core/object-utils';
 import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directive';
 import { SmzPaginatorComponent } from '../paginator/paginator.component';
@@ -87,7 +88,7 @@ const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
       }
     </div>
     @if (paginator()) {
-      <ui-paginator class="border-t border-ui-line" [first]="first()" [rows]="rows()" [totalRecords]="rootCount()" [rowsPerPageOptions]="rowsPerPageOptions()" (firstChange)="first.set($event)" (rowsChange)="rows.set($event)" (pageChanged)="page.emit($event)" />
+      <ui-paginator class="border-t border-ui-line" [first]="first()" [rows]="rows()" [totalRecords]="rootCount()" [rowsPerPageOptions]="rowsPerPageOptions()" [showCurrentPageReport]="showCurrentPageReport()" [currentPageReportTemplate]="currentPageReportTemplate()" (firstChange)="first.set($event)" (rowsChange)="rows.set($event)" (pageChanged)="page.emit($event)" />
     }
     @if (summaryTemplate(); as tpl) {
       <div class="border-t border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
@@ -112,6 +113,14 @@ export class SmzTreeTableComponent {
   public readonly rowsPerPageOptions = input<number[] | null | undefined>(null);
   public readonly sortField = model<string | null>(null);
   public readonly sortOrder = model<1 | -1>(1);
+  /** Destaca a linha sob o cursor (padrao: ligado). */
+  public readonly rowHover = input(true, { transform: booleanAttribute });
+  public readonly showCurrentPageReport = input(false, { transform: booleanAttribute });
+  public readonly currentPageReportTemplate = input<string>('Mostrando {first} a {last} de {totalRecords}');
+  /** Campos (de `node.data`) consultados pelo filtro global. */
+  public readonly globalFilterFields = input<string[] | null | undefined>(null);
+  /** `lenient`: um no que casa mantem toda a sua subarvore; `strict`: so os nos que casam (e seus ancestrais). */
+  public readonly filterMode = input<'lenient' | 'strict'>('lenient');
 
   public readonly nodeSelect = output<SmzTreeTableNodeEvent>();
   public readonly nodeUnselect = output<SmzTreeTableNodeEvent>();
@@ -130,20 +139,69 @@ export class SmzTreeTableComponent {
 
   /** Os nos sao mutaveis (`expanded`, `partialSelected`); este contador forca o recalculo das linhas. */
   private readonly version = signal(0);
+  private readonly filterService = inject(SmzFilterService);
+  private readonly globalFilter = signal<{ value: string; matchMode: string } | null>(null);
+  private readonly columnFilters = signal<Record<string, { value: any; matchMode: string }>>({});
 
-  protected readonly rootCount = computed(() => (this.value() ?? []).length);
+  /** Nos raiz que passam nos filtros (global e por coluna), ou `null` quando nao ha filtro ativo. */
+  public get filteredNodes(): SmzUiTreeNode[] | null {
+    return this.visibility()?.roots ?? null;
+  }
+
+  /** Visibilidade calculada dos filtros: quais nos aparecem e quais ancestrais expandir. */
+  private readonly visibility = computed<{ roots: SmzUiTreeNode[]; visible: Set<SmzUiTreeNode>; expand: Set<SmzUiTreeNode> } | null>(() => {
+    this.version();
+    const global = this.globalFilter();
+    const columns = this.columnFilters();
+    const active = Object.entries(columns).filter(([, filter]) => filter.value !== null && filter.value !== undefined && filter.value !== '');
+    if (!global?.value && active.length === 0) return null;
+
+    const matches = (node: SmzUiTreeNode): boolean => {
+      for (const [field, filter] of active) {
+        const test = this.filterService.filters[filter.matchMode] ?? this.filterService.filters['contains'];
+        if (!test(SmzObjectUtils.resolveFieldData(node.data, field), filter.value)) return false;
+      }
+      if (global?.value) {
+        const test = this.filterService.filters[global.matchMode] ?? this.filterService.filters['contains'];
+        const fields = this.globalFilterFields() ?? Object.keys(node.data ?? {});
+        if (!fields.some((field) => test(SmzObjectUtils.resolveFieldData(node.data, field), global.value))) return false;
+      }
+      return true;
+    };
+
+    const visible = new Set<SmzUiTreeNode>();
+    const expand = new Set<SmzUiTreeNode>();
+    const lenient = this.filterMode() === 'lenient';
+    const mark = (node: SmzUiTreeNode, forced: boolean): boolean => {
+      const self = matches(node);
+      let anyChild = false;
+      for (const child of node.children ?? []) {
+        if (mark(child, forced || (lenient && self))) anyChild = true;
+      }
+      const show = self || anyChild || forced;
+      if (show) visible.add(node);
+      if (anyChild && !self) expand.add(node);
+      return self || anyChild;
+    };
+    const roots = (this.value() ?? []).filter((node) => mark(node, false));
+    return { roots, visible, expand };
+  });
+
+  protected readonly rootCount = computed(() => this.visibility()?.roots.length ?? (this.value() ?? []).length);
 
   protected readonly flatRows = computed<SmzTreeTableRowNode[]>(() => {
     this.version();
     const field = this.sortField();
     const order = this.sortOrder();
+    const filter = this.visibility();
     const out: SmzTreeTableRowNode[] = [];
     const sort = (nodes: SmzUiTreeNode[]): SmzUiTreeNode[] =>
       field ? [...nodes].sort((a, b) => order * compareValues(SmzObjectUtils.resolveFieldData(a.data, field), SmzObjectUtils.resolveFieldData(b.data, field))) : nodes;
     const walk = (nodes: SmzUiTreeNode[], parent: SmzUiTreeNode | null, level: number): void => {
       for (const node of sort(nodes)) {
+        if (filter && !filter.visible.has(node)) continue;
         out.push({ node, parent, level });
-        if (node.expanded && node.children?.length) walk(node.children, node, level + 1);
+        if ((node.expanded || filter?.expand.has(node)) && node.children?.length) walk(node.children, node, level + 1);
       }
     };
     walk(this.value() ?? [], null, 0);
@@ -162,6 +220,27 @@ export class SmzTreeTableComponent {
       return include;
     });
   });
+
+  /** Filtro global (equivale a `filterGlobal` do `p-treeTable`). */
+  public filterGlobal(value: string | null, matchMode: string = 'contains'): void {
+    this.globalFilter.set(value ? { value, matchMode } : null);
+    this.first.set(0);
+  }
+
+  /** Filtro de uma coluna (campo de `node.data`). Valor vazio remove o filtro. */
+  public filter(value: any, field: string, matchMode: string = 'contains'): void {
+    this.columnFilters.update((current) => ({ ...current, [field]: { value, matchMode } }));
+    this.first.set(0);
+  }
+
+  /** Limpa filtros, ordenacao e volta para a primeira pagina (equivale a `clear()` do `p-treeTable`). */
+  public clear(): void {
+    this.globalFilter.set(null);
+    this.columnFilters.set({});
+    this.sortField.set(null);
+    this.sortOrder.set(1);
+    this.first.set(0);
+  }
 
   public refresh(): void {
     this.version.update((v) => v + 1);
@@ -300,7 +379,8 @@ export class SmzTreeTableRowDirective {
   protected readonly classes = computed(() => {
     const mode = this.table.selectionMode();
     const selected = this.table.isSelected(this.rowNode().node);
-    const interactive = mode && mode !== 'checkbox' ? 'cursor-pointer hover:bg-ui-surface-3' : 'hover:bg-ui-surface-3';
+    const hover = this.table.rowHover() ? 'hover:bg-ui-surface-3' : '';
+    const interactive = mode && mode !== 'checkbox' ? `cursor-pointer ${hover}` : hover;
     return `${ROW_BASE} ${interactive} ${selected && mode !== 'checkbox' ? 'bg-ui-primary/10' : ''}`;
   });
 }

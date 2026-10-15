@@ -21,6 +21,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
       <input
         type="checkbox"
         class="peer sr-only"
+        [attr.id]="inputId() || null"
         [name]="name()"
         [checked]="checked()"
         [disabled]="isDisabled()"
@@ -46,6 +47,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
 })
 export class SmzCheckboxComponent extends SmzValueAccessor<unknown> {
   public readonly label = input<string | null | undefined>('');
+  public readonly inputId = input<string | null | undefined>('');
   /** Valor deste item quando o modelo e um array (modo grupo). */
   public readonly value = input<unknown>(undefined);
   /** Forca o modo booleano mesmo com `value` informado. Mantido por compatibilidade com o Prime. */

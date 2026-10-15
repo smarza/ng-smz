@@ -1,5 +1,5 @@
 /* eslint-disable max-len -- classes Tailwind nos templates */
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, inject, input, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, computed, inject, input, model, output } from '@angular/core';
 
 export type SmzAccordionValue = string | number;
 
@@ -19,6 +19,12 @@ export type SmzAccordionValue = string | number;
 export class SmzAccordionComponent {
   public readonly value = model<SmzAccordionValue | SmzAccordionValue[] | null>(null);
   public readonly multiple = input(false, { transform: booleanAttribute });
+  /** Um painel foi aberto (equivale ao `onOpen` do `p-accordion`). */
+  public readonly opened = output<{ value: SmzAccordionValue }>();
+  /** Um painel foi fechado (equivale ao `onClose`). */
+  public readonly closed = output<{ value: SmzAccordionValue }>();
+  /** Aceito por compatibilidade com o `p-accordion`; sem efeito. */
+  public readonly transitionOptions = input<string | null | undefined>(null);
 
   public isOpen(value: SmzAccordionValue): boolean {
     const current = this.value();
@@ -27,6 +33,7 @@ export class SmzAccordionComponent {
 
   public toggle(value: SmzAccordionValue): void {
     const open = this.isOpen(value);
+    (open ? this.closed : this.opened).emit({ value });
     if (this.multiple()) {
       const current = Array.isArray(this.value()) ? (this.value() as SmzAccordionValue[]) : this.value() === null ? [] : [this.value() as SmzAccordionValue];
       this.value.set(open ? current.filter((entry) => entry !== value) : [...current, value]);

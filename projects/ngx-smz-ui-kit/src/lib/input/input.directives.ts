@@ -1,4 +1,4 @@
-import { Directive, booleanAttribute, computed, input } from '@angular/core';
+import { Directive, ElementRef, afterEveryRender, booleanAttribute, computed, inject, input } from '@angular/core';
 import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
 
@@ -51,10 +51,26 @@ export class SmzInputTextDirective {
 /** Area de texto. Substitui o `pTextarea` / `pInputTextarea` do PrimeNG. */
 @Directive({
   selector: 'textarea[smzTextarea]',
-  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null' },
+  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null', '(input)': 'resize()' },
 })
 export class SmzTextareaDirective {
   public readonly invalid = input(false, { transform: booleanAttribute });
+  /** Cresce com o conteudo (equivale ao `autoResize` do `pTextarea`). */
+  public readonly autoResize = input(false, { transform: booleanAttribute });
+
+  private readonly el = inject<ElementRef<HTMLTextAreaElement>>(ElementRef);
+
+  constructor() {
+    afterEveryRender(() => this.resize());
+  }
+
+  protected resize(): void {
+    if (!this.autoResize()) return;
+    const textarea = this.el.nativeElement;
+    textarea.style.overflow = 'hidden';
+    textarea.style.height = 'auto';
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }
 
   private readonly staticClass = smzStaticHostClass();
 

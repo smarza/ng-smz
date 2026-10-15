@@ -62,7 +62,7 @@ export class SmzFileUploadComponent {
   public readonly removed = output<{ file: File }>();
   public readonly rejected = output<SmzFileErrorEvent>();
 
-  protected readonly files = signal<File[]>([]);
+  public readonly files = signal<File[]>([]);
   protected readonly dragging = signal(false);
   private readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('picker');
 
