@@ -1,7 +1,9 @@
 {
   "name": "@ngx-smz/layout",
-  "version": "21.2.0",
+  "version": "21.3.0-next.1",
   "peerDependencies": {
+    "@ngx-smz/ui-kit": ">=0.1.0-0",
+    "@ngx-smz/core": ">=21.9.0-0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

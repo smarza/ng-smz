@@ -37,6 +37,7 @@
     "build-prod-smz-ui-layout": "ng build ngx-smz-ui-layout --configuration=production",
     "build-prod-smz-ui-kit": "ng build ngx-smz-ui-kit --configuration=production",
     "publish:smz-ui": "node scripts/publish-smz-ui.mjs --package core",
+    "publish:kit": "node scripts/publish-smz-ui.mjs --package kit",
     "publish:core": "node scripts/publish-smz-ui.mjs --package core",
     "publish:layout": "node scripts/publish-smz-ui.mjs --package layout",
     "windows:delete-node-modules": "npx rimraf ./**/node_modules",
