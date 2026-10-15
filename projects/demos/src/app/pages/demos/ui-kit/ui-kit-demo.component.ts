@@ -106,7 +106,6 @@ export class UiKitDemoComponent {
     { label: 'Desabilitado', disabled: true },
   ];
 
-  public readonly darkMode = signal(false);
   public readonly loading = signal(false);
   public readonly progress = signal(40);
 
@@ -142,16 +141,6 @@ export class UiKitDemoComponent {
 
   public readonly snippet = '<button smzButton label="Excluir" icon="fa-solid fa-trash" severity="danger" variant="outlined"></button>';
 
-  public toggleDarkMode(): void {
-    const next = !this.darkMode();
-    this.darkMode.set(next);
-    if (next) {
-      document.documentElement.setAttribute('data-smz-mode', 'dark');
-    }
-    else {
-      document.documentElement.removeAttribute('data-smz-mode');
-    }
-  }
 
   public toast(severity: string, summary: string): void {
     this.messages.add({ severity, summary, detail: 'Mensagem de exemplo do ui-toast.' });
