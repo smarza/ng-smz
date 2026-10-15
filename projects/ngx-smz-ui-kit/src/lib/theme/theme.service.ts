@@ -8,7 +8,7 @@ const hexToChannels = (hex: string): string => {
   const value = hex.replace('#', '');
   const full = value.length === 3 ? value.split('').map((c) => c + c).join('') : value;
   const n = parseInt(full, 16);
-  return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+  return `${Math.floor(n / 65536) % 256} ${Math.floor(n / 256) % 256} ${n % 256}`;
 };
 
 /**
@@ -27,7 +27,7 @@ export class SmzThemeService {
   }
 
   /** Define a cor primaria a partir de uma paleta; escolhe os tons por modo claro/escuro. */
-  public setPrimaryPalette(palette: SmzPalette, dark = this.isDark()): void {
+  public setPrimaryPalette(palette: SmzPalette, dark: boolean = this.isDark()): void {
     const pick = (light: keyof SmzPalette, night: keyof SmzPalette): string => (dark ? palette[night] : palette[light]) ?? palette[500] ?? '#2563eb';
     this.setColors({
       primary: pick(500, 400),
