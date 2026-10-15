@@ -16,12 +16,13 @@ This creates directory links from `.cursor/skills/<skill-name>/` to the matching
 
 ### Project overview
 
-Angular 21 component library monorepo (`ngx-smz-ui`) containing two publishable libraries (`@ngx-smz/core`, `@ngx-smz/layout`) and three demo/showcase apps (`playground`, `overview`, `demos`). Built on PrimeNG, NGXS, and Tailwind CSS.
+Angular 21 component library monorepo (`ngx-smz-ui`) containing three publishable libraries (`@ngx-smz/ui-kit`, `@ngx-smz/core`, `@ngx-smz/layout`) and three demo/showcase apps (`playground`, `overview`, `demos`). Built on Angular CDK, NGXS, and Tailwind CSS. PrimeNG was removed (see `docs/primeng-exit-plan.md`); only `primeicons` remains as an icon font.
 
 ### Development workflow
 
-Both libraries **must be built** before any demo app can be served, because apps import from `@ngx-smz/core` and `@ngx-smz/layout` via TypeScript path aliases pointing to `dist/`.
+The libraries **must be built** before any demo app can be served, because apps import from `@ngx-smz/core` and `@ngx-smz/layout` via TypeScript path aliases pointing to `dist/`.
 
+0. Build `@ngx-smz/ui-kit`: `npx ng build ngx-smz-ui-kit --configuration development`
 1. Build `@ngx-smz/core`: `npx ng build ngx-smz-ui --configuration development`
 2. Build `@ngx-smz/layout`: `npx ng build ngx-smz-ui-layout --configuration development`
 3. Serve an app (e.g. demos): `npm run start:demos`

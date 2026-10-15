@@ -1,22 +1,10 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { $t, updatePreset, updateSurfacePalette } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
-import Lara from '@primeuix/themes/lara';
-import Nora from '@primeuix/themes/nora';
-import { PrimeNG } from 'primeng/config';
+import { SmzSelectButtonComponent, SmzThemeService } from '@ngx-smz/ui-kit';
 import { LayoutService } from '../service/layout.service';
-import { SmzSelectButtonComponent } from '@ngx-smz/ui-kit';
-
-const presets = {
-    Aura,
-    Lara,
-    Nora
-} as const;
-
-declare type KeyOfType<T> = keyof T extends infer U ? U : never;
+import { PRIMARY_PALETTES } from './primary-palettes';
 
 declare type SurfacesType = {
     name?: string;
@@ -76,10 +64,6 @@ declare type SurfacesType = {
               }
             </div>
           </div>
-          <div class="flex flex-col gap-2">
-            <span class="text-sm text-muted-color font-semibold">Presets</span>
-            <ui-select-button [options]="presets" [ngModel]="selectedPreset()" (ngModelChange)="onPresetChange($event)" [allowEmpty]="false" size="small"></ui-select-button>
-          </div>
           @if (showMenuModeButton()) {
             <div class="flex flex-col gap-2">
               <span class="text-sm text-muted-color font-semibold">Menu Mode</span>
@@ -92,18 +76,12 @@ declare type SurfacesType = {
         class: 'hidden absolute top-[3.25rem] right-0 w-72 p-4 bg-surface-0 dark:bg-surface-900 border border-surface rounded-border origin-top shadow-[0px_3px_5px_rgba(0,0,0,0.02),0px_0px_2px_rgba(0,0,0,0.05),0px_1px_4px_rgba(0,0,0,0.08)]'
     }
 })
-export class AppConfigurator implements OnInit {
+export class AppConfigurator {
     router = inject(Router);
-
-    config: PrimeNG = inject(PrimeNG);
 
     layoutService: LayoutService = inject(LayoutService);
 
-    platformId = inject(PLATFORM_ID);
-
-    primeNG = inject(PrimeNG);
-
-    presets = Object.keys(presets);
+    private theme = inject(SmzThemeService);
 
     showMenuModeButton = signal(!this.router.url.includes('auth'));
 
@@ -112,11 +90,14 @@ export class AppConfigurator implements OnInit {
         { label: 'Overlay', value: 'overlay' }
     ];
 
-    ngOnInit() {
-      // console.log(this.primeNG.theme());
-      //   if (isPlatformBrowser(this.platformId)) {
-      //       this.onPresetChange(this.layoutService.layoutConfig().preset);
-      //   }
+    constructor() {
+        // Reaplica cor primaria e superficie quando o modo claro/escuro muda (as sobrescritas inline vencem o CSS do tema).
+        effect(() => {
+            this.layoutService.layoutConfig().darkTheme;
+            this.layoutService.layoutConfig().primary;
+            this.layoutService.layoutConfig().surface;
+            queueMicrotask(() => this.applyCurrent());
+        });
     }
 
     surfaces: SurfacesType[] = [
@@ -264,153 +245,13 @@ export class AppConfigurator implements OnInit {
 
     selectedSurfaceColor = computed(() => this.layoutService.layoutConfig().surface);
 
-    selectedPreset = computed(() => this.layoutService.layoutConfig().preset);
-
     menuMode = computed(() => this.layoutService.layoutConfig().menuMode);
 
     primaryColors = computed<SurfacesType[]>(() => {
-
-      const presetPalette = presets[this.layoutService.layoutConfig().preset as KeyOfType<typeof presets>].primitive;
-      const colors = ['emerald', 'green', 'lime', 'orange', 'amber', 'yellow', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose'];
       const palettes: SurfacesType[] = [{ name: 'noir', palette: {} }];
-      colors.forEach((color) => {
-          palettes.push({
-              name: color,
-              palette: presetPalette?.[color as KeyOfType<typeof presetPalette>] as SurfacesType['palette']
-          });
-      });
-
+      Object.entries(PRIMARY_PALETTES).forEach(([name, palette]) => palettes.push({ name, palette }));
       return palettes;
     });
-
-    getPresetExt() {
-        const color: SurfacesType = this.primaryColors().find((c) => c.name === this.selectedPrimaryColor()) || {};
-        const preset = this.layoutService.layoutConfig().preset;
-
-        if (color.name === 'noir') {
-            return {
-                semantic: {
-                    primary: {
-                        50: '{surface.50}',
-                        100: '{surface.100}',
-                        200: '{surface.200}',
-                        300: '{surface.300}',
-                        400: '{surface.400}',
-                        500: '{surface.500}',
-                        600: '{surface.600}',
-                        700: '{surface.700}',
-                        800: '{surface.800}',
-                        900: '{surface.900}',
-                        950: '{surface.950}'
-                    },
-                    colorScheme: {
-                        light: {
-                            primary: {
-                                color: '{primary.950}',
-                                contrastColor: '#ffffff',
-                                hoverColor: '{primary.800}',
-                                activeColor: '{primary.700}'
-                            },
-                            highlight: {
-                                background: '{primary.950}',
-                                focusBackground: '{primary.700}',
-                                color: '#ffffff',
-                                focusColor: '#ffffff'
-                            }
-                        },
-                        dark: {
-                            primary: {
-                                color: '{primary.50}',
-                                contrastColor: '{primary.950}',
-                                hoverColor: '{primary.200}',
-                                activeColor: '{primary.300}'
-                            },
-                            highlight: {
-                                background: '{primary.50}',
-                                focusBackground: '{primary.300}',
-                                color: '{primary.950}',
-                                focusColor: '{primary.950}'
-                            }
-                        }
-                    }
-                }
-            };
-        } else {
-            if (preset === 'Nora') {
-                return {
-                    semantic: {
-                        primary: color.palette,
-                        colorScheme: {
-                            light: {
-                                primary: {
-                                    color: '{primary.600}',
-                                    contrastColor: '#ffffff',
-                                    hoverColor: '{primary.700}',
-                                    activeColor: '{primary.800}'
-                                },
-                                highlight: {
-                                    background: '{primary.600}',
-                                    focusBackground: '{primary.700}',
-                                    color: '#ffffff',
-                                    focusColor: '#ffffff'
-                                }
-                            },
-                            dark: {
-                                primary: {
-                                    color: '{primary.500}',
-                                    contrastColor: '{surface.900}',
-                                    hoverColor: '{primary.400}',
-                                    activeColor: '{primary.300}'
-                                },
-                                highlight: {
-                                    background: '{primary.500}',
-                                    focusBackground: '{primary.400}',
-                                    color: '{surface.900}',
-                                    focusColor: '{surface.900}'
-                                }
-                            }
-                        }
-                    }
-                };
-            } else {
-                return {
-                    semantic: {
-                        primary: color.palette,
-                        colorScheme: {
-                            light: {
-                                primary: {
-                                    color: '{primary.500}',
-                                    contrastColor: '#ffffff',
-                                    hoverColor: '{primary.600}',
-                                    activeColor: '{primary.700}'
-                                },
-                                highlight: {
-                                    background: '{primary.50}',
-                                    focusBackground: '{primary.100}',
-                                    color: '{primary.700}',
-                                    focusColor: '{primary.800}'
-                                }
-                            },
-                            dark: {
-                                primary: {
-                                    color: '{primary.400}',
-                                    contrastColor: '{surface.900}',
-                                    hoverColor: '{primary.300}',
-                                    activeColor: '{primary.200}'
-                                },
-                                highlight: {
-                                    background: 'color-mix(in srgb, {primary.400}, transparent 84%)',
-                                    focusBackground: 'color-mix(in srgb, {primary.400}, transparent 76%)',
-                                    color: 'rgba(255,255,255,.87)',
-                                    focusColor: 'rgba(255,255,255,.87)'
-                                }
-                            }
-                        }
-                    }
-                };
-            }
-        }
-    }
 
     updateColors(event: any, type: string, color: any) {
         if (type === 'primary') {
@@ -418,27 +259,31 @@ export class AppConfigurator implements OnInit {
         } else if (type === 'surface') {
             this.layoutService.layoutConfig.update((state) => ({ ...state, surface: color.name }));
         }
-        this.applyTheme(type, color);
-
         event.stopPropagation();
-    }
-
-    applyTheme(type: string, color: any) {
-        if (type === 'primary') {
-            updatePreset(this.getPresetExt());
-        } else if (type === 'surface') {
-            updateSurfacePalette(color.palette);
-        }
-    }
-
-    onPresetChange(event: any) {
-        this.layoutService.layoutConfig.update((state) => ({ ...state, preset: event }));
-        const preset = presets[event as KeyOfType<typeof presets>];
-        const surfacePalette = this.surfaces.find((s) => s.name === this.selectedSurfaceColor())?.palette;
-        $t().preset(preset).preset(this.getPresetExt()).surfacePalette(surfacePalette).use({ useDefaultOptions: true });
     }
 
     onMenuModeChange(event: string) {
         this.layoutService.layoutConfig.update((prev) => ({ ...prev, menuMode: event }));
+    }
+
+    private applyCurrent(): void {
+        const config = this.layoutService.layoutConfig();
+        const dark = !!config.darkTheme;
+        this.theme.reset();
+
+        const primary = this.primaryColors().find((c) => c.name === config.primary);
+        if (primary?.name === 'noir') {
+            this.theme.setPrimaryPalette(dark ? { 500: '#f8fafc', 400: '#f8fafc', 300: '#e2e8f0', 200: '#cbd5e1', 600: '#1e293b', 700: '#334155' } : { 500: '#0f172a', 600: '#1e293b', 700: '#334155' }, dark);
+        } else if (primary?.palette && Object.keys(primary.palette).length) {
+            this.theme.setPrimaryPalette(primary.palette as Record<number, string>, dark);
+        }
+
+        const surface = this.surfaces.find((s) => s.name === config.surface)?.palette;
+        if (surface) {
+            const p = surface as Record<number, string>;
+            this.theme.setColors(dark
+                ? { 'surface-0': p[950]!, 'surface-1': p[900]!, 'surface-2': p[800]!, 'surface-3': p[700]!, fg: p[50]!, 'fg-muted': p[300]!, 'fg-subtle': p[400]!, line: p[700]!, 'line-strong': p[600]! }
+                : { 'surface-0': p[50]!, 'surface-1': p[0]!, 'surface-2': p[0]!, 'surface-3': p[100]!, fg: p[900]!, 'fg-muted': p[600]!, 'fg-subtle': p[400]!, line: p[200]!, 'line-strong': p[300]! });
+        }
     }
 }

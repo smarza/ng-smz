@@ -14,15 +14,31 @@ const colorNames = [
 const colors = Object.fromEntries(colorNames.map((name) => [`ui-${name}`, channel(name)]));
 
 /**
+ * Vocabulario herdado do `tailwindcss-primeui` (bg-primary, text-color, text-muted-color, bg-surface-100, border-surface,
+ * rounded-border), mantido para os apps e layouts existentes. Mapeia para os mesmos tokens do tema; a escala `surface-N` e fixa.
+ */
+const surfaceScale = {
+  0: '#ffffff', 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8',
+  500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617',
+};
+const legacyColors = {
+  primary: { DEFAULT: channel('primary'), contrast: channel('on-primary'), hover: channel('primary-hover'), active: channel('primary-active') },
+  surface: { DEFAULT: channel('line'), ...surfaceScale },
+  color: channel('fg'),
+  'muted-color': channel('fg-muted'),
+  'surface-border': channel('line'),
+};
+
+/**
  * Preset do @ngx-smz/ui-kit. Mapeia os tokens do tema (variaveis CSS --smz-*)
  * para utilitarios semanticos do Tailwind (bg-ui-primary, rounded-control, h-control...).
  * Cores levam o prefixo `ui-` (bg-ui-primary, text-ui-fg) para nao colidir com plugins ou temas do app
- * (ex.: tailwindcss-primeui define `primary`). Os valores vivem no arquivo de tema (themes/*.css), nunca aqui.
+ * Os valores vivem no arquivo de tema (themes/*.css), nunca aqui.
  */
 module.exports = {
   theme: {
     extend: {
-      colors,
+      colors: { ...colors, ...legacyColors },
       fontFamily: {
         ui: 'var(--smz-font-sans)',
         'ui-mono': 'var(--smz-font-mono)',
@@ -53,6 +69,7 @@ module.exports = {
         control: 'var(--smz-radius-control)',
         card: 'var(--smz-radius-card)',
         overlay: 'var(--smz-radius-overlay)',
+        border: 'var(--smz-radius-control)',
       },
       boxShadow: {
         card: 'var(--smz-shadow-card)',

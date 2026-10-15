@@ -17,8 +17,6 @@ import { appLayoutState } from './layout/app.state';
 import { appLayout } from './layout/app.layout';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { withFetch } from '@angular/common/http';
-import { providePrimeNG } from 'primeng/config';
-import { AthenaPreset } from './layout/app.theme';
 import { provideSmzCoreLogging } from '@ngx-smz/core';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
@@ -40,7 +38,6 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
     provideHttpClient(withFetch(), withInterceptors([athenaDevApiMockInterceptor])),
-    providePrimeNG({ theme: { preset: AthenaPreset, options: { darkModeSelector: '.app-dark' } } }),
     importProvidersFrom(
       [
         // Não alterar a ordem desse grupo

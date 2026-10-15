@@ -240,3 +240,186 @@
     top: 0;
     left: 0;
 }
+
+/*
+ * Aparencia da tabela. Antes vinha do tema Aura do PrimeNG; agora usa apenas os tokens do kit (--smz-*),
+ * entao qualquer tema do kit (ou sobrescrita de variaveis) restila a tabela.
+ */
+.p-datatable {
+    color: rgb(var(--smz-color-fg));
+    font-family: var(--smz-font-sans);
+    font-size: var(--smz-text-md);
+}
+
+.p-datatable-table {
+    border-collapse: separate;
+    background: rgb(var(--smz-color-surface-1));
+}
+
+.p-datatable-thead > tr > th,
+.p-datatable-tfoot > tr > td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    background: rgb(var(--smz-color-surface-1));
+    color: rgb(var(--smz-color-fg));
+    border-bottom: 1px solid rgb(var(--smz-color-line));
+}
+
+.p-datatable-tfoot > tr > td {
+    border-top: 1px solid rgb(var(--smz-color-line));
+    border-bottom: 0;
+}
+
+.p-datatable-tbody > tr {
+    background: rgb(var(--smz-color-surface-1));
+    color: rgb(var(--smz-color-fg));
+    transition: background-color var(--smz-duration);
+}
+
+.p-datatable-tbody > tr > td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgb(var(--smz-color-line));
+}
+
+.p-datatable-hoverable-rows .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
+    background: rgb(var(--smz-color-surface-3));
+}
+
+.p-datatable-tbody > tr.p-datatable-row-selected,
+.p-datatable-tbody > tr.p-highlight {
+    background: rgb(var(--smz-color-primary) / 0.12);
+    color: rgb(var(--smz-color-fg));
+}
+
+.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: rgb(var(--smz-color-surface-0));
+}
+
+.p-datatable-gridlines .p-datatable-thead > tr > th,
+.p-datatable-gridlines .p-datatable-tbody > tr > td,
+.p-datatable-gridlines .p-datatable-tfoot > tr > td {
+    border: 1px solid rgb(var(--smz-color-line));
+    border-width: 0 0 1px 1px;
+}
+
+.p-datatable-gridlines .p-datatable-thead > tr > th:last-child,
+.p-datatable-gridlines .p-datatable-tbody > tr > td:last-child,
+.p-datatable-gridlines .p-datatable-tfoot > tr > td:last-child {
+    border-right-width: 1px;
+}
+
+.p-datatable-sm .p-datatable-thead > tr > th,
+.p-datatable-sm .p-datatable-tbody > tr > td,
+.p-datatable-sm .p-datatable-tfoot > tr > td {
+    padding: 0.375rem 0.75rem;
+}
+
+.p-datatable-lg .p-datatable-thead > tr > th,
+.p-datatable-lg .p-datatable-tbody > tr > td,
+.p-datatable-lg .p-datatable-tfoot > tr > td {
+    padding: 1.1rem 1.25rem;
+}
+
+.p-datatable-header,
+.p-datatable-footer {
+    padding: 0.75rem 1rem;
+    background: rgb(var(--smz-color-surface-1));
+    color: rgb(var(--smz-color-fg));
+    border-bottom: 1px solid rgb(var(--smz-color-line));
+}
+
+.p-datatable-footer {
+    border-top: 1px solid rgb(var(--smz-color-line));
+    border-bottom: 0;
+}
+
+.p-datatable .p-sortable-column:hover {
+    background: rgb(var(--smz-color-surface-3));
+}
+
+.p-datatable .p-sortable-column:focus-visible {
+    outline: 2px solid rgb(var(--smz-color-focus));
+    outline-offset: -2px;
+}
+
+.p-datatable .p-datatable-loading-overlay {
+    background: rgb(var(--smz-color-surface-1) / 0.6);
+    color: rgb(var(--smz-color-primary));
+}
+
+/* Checkbox e radio de selecao de linha (marcacao propria da tabela). */
+.p-datatable .p-hidden-accessible {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.p-datatable .p-checkbox,
+.p-datatable .p-radiobutton {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+}
+
+.p-datatable .p-checkbox-box,
+.p-datatable .p-radiobutton-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid rgb(var(--smz-color-line-strong));
+    background: rgb(var(--smz-color-surface-1));
+    color: rgb(var(--smz-color-on-primary));
+    transition: background-color var(--smz-duration), border-color var(--smz-duration), box-shadow var(--smz-duration);
+}
+
+.p-datatable .p-checkbox-box {
+    border-radius: 0.3rem;
+}
+
+.p-datatable .p-radiobutton-box {
+    border-radius: 9999px;
+}
+
+.p-datatable .p-checkbox-box.p-highlight,
+.p-datatable .p-radiobutton-box.p-highlight {
+    background: rgb(var(--smz-color-primary));
+    border-color: rgb(var(--smz-color-primary));
+}
+
+.p-datatable .p-checkbox-box.p-focus,
+.p-datatable .p-radiobutton-box.p-focus {
+    box-shadow: 0 0 0 2px rgb(var(--smz-color-focus) / 0.45);
+}
+
+.p-datatable .p-checkbox-box.p-disabled,
+.p-datatable .p-radiobutton-box.p-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.p-datatable .p-checkbox-icon {
+    font-size: 0.7rem;
+    line-height: 1;
+}
+
+.p-datatable .p-radiobutton-icon {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: rgb(var(--smz-color-on-primary));
+    opacity: 0;
+}
+
+.p-datatable .p-radiobutton-box.p-highlight .p-radiobutton-icon {
+    opacity: 1;
+}

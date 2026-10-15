@@ -11,8 +11,6 @@ import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { environment } from '../environments/environment';
 import { smzAthenaConfig } from '../globals/smz-layouts.config';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
 import 'moment/locale/pt-br';
 
 registerLocaleData(ptBr);
@@ -27,18 +25,6 @@ export const appConfig: ApplicationConfig = {
       authenticationApi: environment.authenticationApi,
       baseHref: environment.baseHref,
       production: environment.production
-    }),
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-        options: {
-          darkModeSelector: '.dark',
-          cssLayer: {
-            name: 'primeng',
-            order: 'tailwind, primeng',
-          },
-        },
-      },
     }),
     importProvidersFrom(
       [

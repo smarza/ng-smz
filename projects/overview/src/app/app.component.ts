@@ -4,10 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { MenuHelperService, ThemeManagerService, BoilerplateService, CLAIMS_PAGE_ROUTE, ROLES_PAGE_ROUTE, NewAthenaLayoutModule, RbkAccessControlModule, USERS_PAGE_ROUTE } from '@ngx-smz/core';
 import { ProteusModule } from './ui/proteus/proteus.module';
-import { updatePreset, usePreset } from '@primeuix/themes';
-import Aura from '@primeuix/themes/aura';
-import Nora from '@primeuix/themes/nora';
-import { SmzButtonComponent } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzThemeService } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
@@ -27,8 +24,6 @@ import { SmzButtonComponent } from '@ngx-smz/ui-kit';
       <div class="col">mega</div>
       <div>search</div>
       <div>uns</div>
-      <button smzButton type="button" label="Nora Theme" (click)="changeThemeToNora()"></button>
-      <button smzButton type="button" label="Aura Theme" (click)="changeThemeToAura()"></button>
       <button smzButton type="button" label="Change Primary Color" (click)="changePrimaryColor()"></button>
     </div>
   </ng-template>
@@ -36,7 +31,7 @@ import { SmzButtonComponent } from '@ngx-smz/ui-kit';
   `,
 })
 export class AppComponent {
-  constructor(private store: Store, private boilerplateService: BoilerplateService, public menuService: MenuHelperService, private themeManager: ThemeManagerService) {
+  constructor(private store: Store, private boilerplateService: BoilerplateService, public menuService: MenuHelperService, private themeManager: ThemeManagerService, private theme: SmzThemeService) {
 
     this.boilerplateService.init(() => {
       this.themeManager.createCss('assets/priority-styles.css');
@@ -50,34 +45,7 @@ export class AppComponent {
     });
   }
 
-  changeThemeToNora() {
-    console.log('changeThemeToNora');
-    usePreset(Nora);
-  }
-
-  changeThemeToAura() {
-    console.log('changeThemeToAura');
-    usePreset(Aura);
-  }
-
   changePrimaryColor() {
-    updatePreset({
-        semantic: {
-            primary: {
-                50: '{indigo.50}',
-                100: '{indigo.100}',
-                200: '{indigo.200}',
-                300: '{indigo.300}',
-                400: '{indigo.400}',
-                500: '{indigo.500}',
-                600: '{indigo.600}',
-                700: '{indigo.700}',
-                800: '{indigo.800}',
-                900: '{indigo.900}',
-                950: '{indigo.950}'
-            }
-        }
-    })
-}
-
+    this.theme.setPrimaryPalette({ 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' });
+  }
 }

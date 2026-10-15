@@ -63,7 +63,9 @@
   --smz-duration: 150ms;
 }
 
-:root[data-smz-mode='dark'] {
+:root[data-smz-mode='dark'],
+:root.app-dark,
+:root.dark {
   --smz-color-primary: 96 165 250;
   --smz-color-primary-hover: 147 197 253;
   --smz-color-primary-active: 191 219 254;

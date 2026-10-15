@@ -4,8 +4,6 @@ import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { NgxsModule } from '@ngxs/store';
 import { NgxSmzFaqsModule, NgxSmzUiModule, buildState, provideSmzCoreLogging } from '@ngx-smz/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
 
 import { routes } from './app.routes';
@@ -31,12 +29,6 @@ export const appConfig: ApplicationConfig = {
     ),
     provideRouter(routes),
     provideAnimationsAsync(),
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-        options: { darkModeSelector: '.app-dark' }
-      },
-    }),
     provideSmzCoreLogging(() => [{ logging: appLoggingCore }]),
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
     importProvidersFrom(

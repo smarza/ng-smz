@@ -6,7 +6,6 @@ import { LayoutService } from '../service/layout.service';
 import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
 import { ComponentInjectorDirective } from '../../shared/component-injector/directives/component-injector.directive';
 import { InjectableComponent } from '../../shared/component-injector/interfaces/injectable';
-import { PrimeNG } from 'primeng/config';
 import { NavigationService } from '../service/navigation.service';
 import { PageTitleService } from '../service/page-title.service';
 import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTooltipDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
@@ -104,7 +103,6 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
 })
 export class AppTopbar
 {
-  primeNG = inject(PrimeNG);
   public data: Signal<Topbar> = inject(SMZ_UI_LAYOUT_CONFIG).topbar;
   public layoutService: LayoutService = inject(LayoutService);
   public navigationService: NavigationService = inject(NavigationService);

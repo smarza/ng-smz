@@ -19,8 +19,6 @@ import { appLayoutState } from './layout/app.state';
 import { appLayout } from './layout/app.layout';
 import { provideHttpClient } from '@angular/common/http';
 import { withFetch } from '@angular/common/http';
-import { providePrimeNG } from 'primeng/config';
-import { HephaestusPreset } from './layout/app.theme';
 import { provideSmzCoreLogging } from '@ngx-smz/core';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
@@ -41,7 +39,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: HephaestusPreset, options: { darkModeSelector: '.app-dark' } } }),
     importProvidersFrom(
       [
         // Não alterar a ordem desse grupo

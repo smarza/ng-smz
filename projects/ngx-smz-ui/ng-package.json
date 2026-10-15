@@ -19,8 +19,6 @@
     "./resources/assets/images/tables/*.*",
     "./resources/assets/images/dock/*.*",
     "./resources/assets/locales/*.*",
-    "./resources/assets/themes/**/*.*",
-    "./resources/assets/scss/legacy/**/*.*",
     "./resources/assets/help/**/*.*",
     "./tailwind.preset.js"
   ],

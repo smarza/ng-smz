@@ -2,11 +2,9 @@ import { signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NgxsModule } from '@ngxs/store';
-import Aura from '@primeuix/themes/aura';
 import type { LoggingConfig } from '@ngx-smz/core';
 import { NgxSmzUiModule, provideSmzCoreLogging, SmzControlType, SmzLoader, SmzUiBuilder } from '@ngx-smz/core';
 import type { SmzRendererActionEvent } from '@ngx-smz/ui-spec-render';
-import { providePrimeNG } from 'primeng/config';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { UiDeclarativeRendererComponent } from './ui-declarative-renderer.component';
@@ -159,12 +157,6 @@ describe('UiDeclarativeRendererComponent runtime specification replacement (US3)
       imports: [NgxsModule.forRoot([]), NgxSmzUiModule.forRoot(builder), UiDeclarativeRendererComponent],
       providers: [
         provideRouter([]),
-        providePrimeNG({
-          theme: {
-            preset: Aura,
-            options: { darkModeSelector: '.app-dark' },
-          },
-        }),
         provideSmzCoreLogging(() => [
           {
             logging: signal<LoggingConfig>({

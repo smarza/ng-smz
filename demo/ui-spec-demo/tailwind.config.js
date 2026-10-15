@@ -1,5 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-import PrimeUI from 'tailwindcss-primeui';
 
 export default {
   presets: [
@@ -12,7 +11,7 @@ export default {
     'projects/ngx-smz-ui-spec-render/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui-spec-host/src/**/*.{html,ts,tsx,js,jsx,mjs}',
   ],
-  plugins: [PrimeUI],
+  plugins: [],
   theme: {
     screens: {
       sm: '576px',

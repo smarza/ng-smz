@@ -1,12 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule } from '@ngx-smz/core';
-import { PrimeNG } from 'primeng/config';
 import { MenuCreation, MenuHelperService, ThemeManagerService } from '@ngx-smz/core';
 import { RouterOutlet } from '@angular/router';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
 import { SmzUILayout } from '@ngx-smz/layout';
-import { SmzFilterMatchMode, SmzToastContainerComponent } from '@ngx-smz/ui-kit';
+import { SmzFilterMatchMode, SmzLocaleService, SmzToastContainerComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
@@ -27,7 +26,7 @@ export class AppComponent {
   protected readonly menuService = inject(MenuHelperService);
   protected readonly smzUILayout = inject(SmzUILayout);
   private readonly themeManager = inject(ThemeManagerService);
-  private readonly primeNg = inject(PrimeNG);
+  private readonly locale = inject(SmzLocaleService);
   private readonly boilerplateService = inject(BoilerplateService);
 
   constructor() {
@@ -44,7 +43,7 @@ export class AppComponent {
       this.menuService.rebuild();
     });
 
-    this.primeNg.filterMatchModeOptions = {
+    this.locale.filterMatchModeOptions = {
       text: [
         SmzFilterMatchMode.STARTS_WITH,
         SmzFilterMatchMode.CONTAINS,

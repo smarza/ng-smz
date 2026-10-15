@@ -1,0 +1,30 @@
+/* Tema do app Athena: cor principal vinho sobre superficies cinza-azuladas. Sobrescreve apenas os tokens do kit. */
+:root {
+  --smz-color-primary: 151 12 16;
+  --smz-color-primary-hover: 134 11 15;
+  --smz-color-primary-active: 111 9 12;
+  --smz-color-focus: 151 12 16;
+
+  --smz-color-surface-0: 241 242 247;
+  --smz-color-surface-3: 226 228 236;
+  --smz-color-fg: 42 43 48;
+  --smz-color-fg-muted: 86 88 97;
+  --smz-color-fg-subtle: 135 139 151;
+  --smz-color-line: 226 228 236;
+  --smz-color-line-strong: 207 210 220;
+}
+
+:root.app-dark {
+  --smz-color-primary: 229 111 116;
+  --smz-color-primary-hover: 242 168 171;
+  --smz-color-primary-active: 249 207 209;
+  --smz-color-on-primary: 42 3 4;
+  --smz-color-focus: 229 111 116;
+  --smz-color-surface-0: 2 6 23;
+  --smz-color-surface-3: 51 65 85;
+  --smz-color-fg: 241 245 249;
+  --smz-color-fg-muted: 203 213 225;
+  --smz-color-fg-subtle: 148 163 184;
+  --smz-color-line: 51 65 85;
+  --smz-color-line-strong: 71 85 105;
+}

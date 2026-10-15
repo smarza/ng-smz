@@ -362,14 +362,14 @@
 .file_upload__drag-container {
   border-radius: 5px;
   width: 100%;
-  background: var(--p-inputtext-background);
-  border: 1px solid var(--p-inputtext-border-color);
+  background: rgb(var(--smz-color-surface-1));
+  border: 1px solid rgb(var(--smz-color-line-strong));
 }
 
 .file_upload-container {
   border-radius: 5px;
-  background: var(--p-inputtext-background);
-  border: 1px solid var(--p-inputtext-border-color);
+  background: rgb(var(--smz-color-surface-1));
+  border: 1px solid rgb(var(--smz-color-line-strong));
   width: 100%;
   padding: 10px;
 }

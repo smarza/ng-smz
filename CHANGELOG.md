@@ -16,6 +16,9 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### Alterado
+- **PrimeNG removido** do workspace: `primeng`, `@primeuix/themes`, `primeflex` e `tailwindcss-primeui` deixam de ser dependências (a lib de componentes é `@ngx-smz/ui-kit`). O tema passa a ser o CSS de variáveis do kit (`themes/default.css`, `.app-dark`/`.dark`) + preset Tailwind; `SmzThemeService` altera tokens em runtime. Apps: remover `providePrimeNG` e o plugin `tailwindcss-primeui`. Removidos os temas estáticos do Prime e o SCSS legado.
+
 ### Adicionado
 - **`@ngx-smz/ui-spec-render`**: tipos e evento de pré-execução de ações de catálogo (**`SmzBeforeCatalogActionEvent`**, **`SmzBeforeCatalogActionMetadata`**) em **`json-render-events.types.ts`**, reexportados em **`public-api.ts`**, para observabilidade e **`cancelDefault()`** síncrono antes do handler por defeito.
 - **`@ngx-smz/ui-spec-host`**: saída **`beforeCatalogAction`** em **`UiDeclarativeRendererComponent`**, fluxo de cancelamento pré-execução (**FR-003**), delegação de ações por defeito para registo em **`declarative-default-actions/`**, falha estruturada quando falta handler (**FR-006**), e paridade **Link**/**Button** para **`navigate`** (**A-002**). Reexporta tipos de pré-execução e **`DeclarativeCatalogActionHandlerContext`** (e relacionados) em **`public-api.ts`**.
