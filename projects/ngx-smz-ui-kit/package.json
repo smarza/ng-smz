@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/ui-kit",
-  "version": "21.9.0-next.1",
+  "version": "21.9.0-next.2",
   "peerDependencies": {
     "@angular/cdk": ">=21.0.0 <22.0.0",
     "@angular/common": ">=21.0.0 <22.0.0",
@@ -16,5 +16,15 @@
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
+  },
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    "./tailwind.preset": "./tailwind.preset.js",
+    "./tailwind.preset.js": "./tailwind.preset.js",
+    "./tailwind.content": "./tailwind.content.js",
+    "./tailwind.content.js": "./tailwind.content.js",
+    "./themes/*": "./themes/*"
   }
 }
