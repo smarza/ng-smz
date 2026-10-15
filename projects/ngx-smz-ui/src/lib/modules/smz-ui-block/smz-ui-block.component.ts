@@ -13,7 +13,7 @@ export interface SmzUiBlockConfig {
   template: `
   @for (block of service.blocks; track block) {
     <ui-block-ui [target]="block.component" [blocked]="block.blocked">
-      <i class="pi pi-lock" style="font-size: 2rem"></i>
+      <i class="fa-solid fa-lock" style="font-size: 2rem"></i>
     </ui-block-ui>
   }
   `,

@@ -92,9 +92,6 @@ importers:
       ngx-pipes:
         specifier: ^3.2.2
         version: 3.2.2(@angular/core@21.2.5(@angular/compiler@21.2.5)(rxjs@7.8.2)(zone.js@0.15.1))
-      primeicons:
-        specifier: 7.0.0
-        version: 7.0.0
       prismjs:
         specifier: ^1.30.0
         version: 1.30.0
@@ -3865,8 +3862,6 @@ packages:
     engines: {node: '>= 0.8.0'}
 
 
-  primeicons@7.0.0:
-    resolution: {integrity: sha512-jK3Et9UzwzTsd6tzl2RmwrVY/b8raJ3QZLzoDACj+oTJ0oX7L9Hy+XnVwgo4QVKlKpnP/Ur13SXV/pVh4LzaDw==}
 
 
   prismjs@1.30.0:
@@ -8608,7 +8603,6 @@ snapshots:
   prelude-ls@1.2.1: {}
 
 
-  primeicons@7.0.0: {}
 
 
   prismjs@1.30.0: {}

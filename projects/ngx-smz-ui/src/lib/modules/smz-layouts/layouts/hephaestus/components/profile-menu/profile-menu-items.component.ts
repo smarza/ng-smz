@@ -11,7 +11,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
       <li>
         <a menuItemAction [item]="item" [parent]="null" [breadcrumbs]="false" [tabindex]="index">
           @if (item.icon != null) {
-            <i class="pi" [ngClass]="item.icon"></i>
+            <i class="fa-solid" [ngClass]="item.icon"></i>
           }
           <span>{{ item.label }}</span>
         </a>

@@ -25,7 +25,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
                   <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
                 }
                 <span>{{ subItem.label }}</span>
-                <i class="pi pi-fw pi-angle-down layout-menuitem-toggler"></i>
+                <i class="fa-solid fa-fw fa-angle-down layout-menuitem-toggler"></i>
                 <span class="p-ink"></span>
               </a>
               @if (subItem.expanded) {

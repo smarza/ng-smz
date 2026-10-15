@@ -11,7 +11,7 @@ import { SmzNotification } from '../../../../core/models/notifications';
       <li role="menuitem">
         <a menuItemAction [item]="item" [parent]="null" [breadcrumbs]="false" [tabindex]="index">
           @if (item.icon != null) {
-            <i class="pi" [ngClass]="item.icon"></i>
+            <i class="fa-solid" [ngClass]="item.icon"></i>
           }
           <div class="notification-item">
             <div class="notification-summary">{{ item.summary }}</div>

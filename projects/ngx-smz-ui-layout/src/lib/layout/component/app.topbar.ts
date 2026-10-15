@@ -20,7 +20,7 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
       <div class="layout-topbar-logo-container">
         @if (topbar.showMenuToggle) {
           <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
-            <i class="pi pi-bars"></i>
+            <i class="fa-solid fa-bars"></i>
           </button>
         }
         <a class="layout-topbar-logo" routerLink="/">
@@ -41,7 +41,7 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
         }
         @if (topbar.showBackButton && navigationService.canGoBackSignal()) {
           <button class="layout-menu-button layout-topbar-action" (click)="navigationService.goBack()">
-            <i class="pi pi-arrow-left"></i>
+            <i class="fa-solid fa-arrow-left"></i>
           </button>
         }
         @if (pageTitleService.hasTitle()) {
@@ -52,7 +52,7 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
       </div>
       <div class="layout-topbar-right-actions">
         <button class="layout-topbar-menu-button layout-topbar-action" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
-          <i class="pi pi-ellipsis-v"></i>
+          <i class="fa-solid fa-ellipsis-vertical"></i>
         </button>
         <div class="layout-topbar-menu hidden lg:block">
           <div class="layout-topbar-menu-content">
@@ -72,13 +72,13 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
       <div class="layout-config-menu">
         @if (topbar.showDarkModeToggle) {
           <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()" smzTooltip="Dark/Light">
-            <i [ngClass]="{ 'pi ': true, 'pi-moon': layoutService.isDarkTheme(), 'pi-sun': !layoutService.isDarkTheme() }"></i>
+            <i [ngClass]="{ 'fa-solid': true, 'fa-moon': layoutService.isDarkTheme(), 'fa-sun': !layoutService.isDarkTheme() }"></i>
           </button>
         }
         @if (topbar.showConfigurator) {
           <div class="relative">
             <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
-              <i class="pi pi-palette"></i>
+              <i class="fa-solid fa-palette"></i>
             </button>
             <app-configurator></app-configurator>
           </div>

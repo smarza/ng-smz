@@ -84,7 +84,6 @@
     "moment": "^2.30.1",
     "ngx-highlightjs": "^14.0.0",
     "ngx-pipes": "^3.2.2",
-    "primeicons": "7.0.0",
     "prismjs": "^1.30.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

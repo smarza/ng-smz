@@ -8,9 +8,9 @@ import { SmzButtonComponent, SmzStyleClassDirective } from '@ngx-smz/ui-kit';
     imports: [SmzButtonComponent, SmzStyleClassDirective, AppConfigurator],
     template: `
         <div class="fixed flex gap-4 top-8 right-8">
-            <button smzButton type="button" (click)="toggleDarkMode()" [rounded]="true" [icon]="isDarkTheme() ? 'pi pi-moon' : 'pi pi-sun'" severity="secondary"></button>
+            <button smzButton type="button" (click)="toggleDarkMode()" [rounded]="true" [icon]="isDarkTheme() ? 'fa-solid fa-moon' : 'fa-solid fa-sun'" severity="secondary"></button>
             <div class="relative">
-                <button smzButton icon="pi pi-palette" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true" type="button" rounded></button>
+                <button smzButton icon="fa-solid fa-palette" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true" type="button" rounded></button>
                 <app-configurator />
             </div>
         </div>

@@ -642,7 +642,7 @@ The following example shows the input of the function the what the output would 
 * Install and setup all dependencies needed by the library
     * [primeng](https://www.npmjs.com/package/primeng)
     * [primeflex](https://github.com/primefaces/primeflex#readme)
-    * [primeicons](https://github.com/primefaces/primeicons#readme)
+    * [Font Awesome Free](https://fontawesome.com/) (ícones)
     * [ngx-smz-dialogs](https://www.npmjs.com/package/ngx-smz-dialogs)
     * [ngx-rbk-utils](https://www.npmjs.com/package/ngx-rbk-utils)
     * [@ngxs/store](https://www.npmjs.com/package/@ngxs/store)

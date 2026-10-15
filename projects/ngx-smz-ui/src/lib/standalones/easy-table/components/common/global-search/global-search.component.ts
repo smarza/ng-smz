@@ -9,10 +9,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   selector: 'et-global-search',
   template: `
   <ui-icon-field class="p-input-icon-left w-full p-input-icon-right">
-    <ui-input-icon styleClass="pi pi-search"></ui-input-icon>
+    <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
     <input class="w-full" type="text" smzInputText [placeholder]="state.locale.globalSearch.placeholder" [(ngModel)]="value" (ngModelChange)="onSearchChange($event)"/>
     @if (value != null && value !== '') {
-      <i class="pi pi-times cursor-pointer" (click)="clear()"></i>
+      <i class="fa-solid fa-xmark cursor-pointer" (click)="clear()"></i>
     }
     @if (value == null || value === '') {
       <i class=""></i>

@@ -572,7 +572,7 @@ export const TablesDemo: { [key: string]: { items$: Observable<any[]>, code: () 
       .allowDefaultMultiSelection()
       .setMultiSelectionCallback((selection: any[]) => {console.log('setMultiSelectionCallback', selection) })
       .menu()
-        .item('Editar', 'pi pi-fw pi-pencil')
+        .item('Editar', 'fa-solid fa-fw fa-pencil')
           .setCallback((item: any): void => console.log(item))
           .menu
         .table

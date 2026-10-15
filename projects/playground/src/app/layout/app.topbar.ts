@@ -21,7 +21,7 @@ export const appTopbar: WritableSignal<Topbar> = signal<Topbar>({
     //   }
     // },
     {
-        icon: 'pi pi-calendar',
+        icon: 'fa-solid fa-calendar',
         label: 'Calendar',
         routerLink: '/calendar',
         callback: () => {
@@ -29,14 +29,14 @@ export const appTopbar: WritableSignal<Topbar> = signal<Topbar>({
         }
     },
     {
-        icon: 'pi pi-user',
+        icon: 'fa-solid fa-user',
         label: 'Profile',
         callback: () => {
             console.log('Profile');
         }
     },
     {
-        icon: 'pi pi-inbox',
+        icon: 'fa-solid fa-inbox',
         label: 'Messages',
         callback: () => {
             console.log('Messages');

@@ -49,7 +49,7 @@ export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBu
         isVisible: false,
         items: [],
         styles: {
-          icon: 'pi pi-bars',
+          icon: 'fa-solid fa-bars',
           styleClass: '',
           buttonClass: ''
         },

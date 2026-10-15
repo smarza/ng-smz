@@ -115,7 +115,7 @@ const buttonClasses = smzVariants({
 /**
  * Botao do ui-kit. Substitui o `pButton` / `p-button` do PrimeNG.
  *
- * <button smzButton label="Excluir" icon="pi pi-trash" severity="danger" variant="outlined"></button>
+ * <button smzButton label="Excluir" icon="fa-solid fa-trash" severity="danger" variant="outlined"></button>
  *
  * `styleClass` aceita o vocabulario antigo (`p-button-outlined p-button-sm`) alem de classes livres.
  */

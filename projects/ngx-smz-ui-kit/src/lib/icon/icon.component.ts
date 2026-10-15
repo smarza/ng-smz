@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * Icone baseado em classes de fonte de icones (ex.: "pi pi-check", "fa-solid fa-check").
+ * Icone baseado em classes de fonte de icones (ex.: "fa-solid fa-check", "fa-solid fa-check").
  * A origem dos glifos e do app; o componente so padroniza a marcacao.
  */
 @Component({

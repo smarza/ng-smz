@@ -90,7 +90,7 @@ body {
   color: var(--text-color);
 }
 
-i:not([class~="pi"]) {
+i:not([class*="fa-"]) {
   background-color: var(--surface-b);
 }
 

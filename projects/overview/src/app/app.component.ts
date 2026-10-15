@@ -37,7 +37,7 @@ export class AppComponent {
       this.themeManager.createCss('assets/priority-styles.css');
 
       this.menuService.setProfile([
-        { label: 'Logout', icon: 'pi pi-power-off', routerLink: ['/login'] },
+        { label: 'Logout', icon: 'fa-solid fa-power-off', routerLink: ['/login'] },
         { label: 'Permissões de Acesso', icon: 'fa-solid fa-circle', routerLink: CLAIMS_PAGE_ROUTE },
         { label: 'Regras de Acesso', icon: 'fa-solid fa-circle', routerLink: ROLES_PAGE_ROUTE },
         { label: 'Usuários', icon: 'fa-solid fa-users', routerLink: USERS_PAGE_ROUTE },

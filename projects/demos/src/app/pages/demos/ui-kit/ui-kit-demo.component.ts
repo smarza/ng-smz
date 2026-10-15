@@ -98,11 +98,11 @@ export class UiKitDemoComponent {
   public readonly drawerVisible = signal(false);
   public readonly menuItems: SmzUiMenuItem[] = [
     { label: 'Arquivo', items: [
-      { label: 'Novo', icon: 'pi pi-plus', command: () => this.toast('success', 'Novo item') },
-      { label: 'Abrir', icon: 'pi pi-folder-open', command: () => this.toast('info', 'Abrir') },
+      { label: 'Novo', icon: 'fa-solid fa-plus', command: () => this.toast('success', 'Novo item') },
+      { label: 'Abrir', icon: 'fa-solid fa-folder-open', command: () => this.toast('info', 'Abrir') },
     ] },
     { separator: true },
-    { label: 'Excluir', icon: 'pi pi-trash', command: () => this.toast('error', 'Excluir') },
+    { label: 'Excluir', icon: 'fa-solid fa-trash', command: () => this.toast('error', 'Excluir') },
     { label: 'Desabilitado', disabled: true },
   ];
 
@@ -140,7 +140,7 @@ export class UiKitDemoComponent {
     this.fruits = this.allFruits.filter((fruit) => fruit.toLowerCase().includes(query.toLowerCase()));
   }
 
-  public readonly snippet = '<button smzButton label="Excluir" icon="pi pi-trash" severity="danger" variant="outlined"></button>';
+  public readonly snippet = '<button smzButton label="Excluir" icon="fa-solid fa-trash" severity="danger" variant="outlined"></button>';
 
   public toggleDarkMode(): void {
     const next = !this.darkMode();

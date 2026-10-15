@@ -589,7 +589,7 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
         maxFileSize: null,
         thumbnailSize: '90px',
         allowZoom: true,
-        dragIconClass: 'pi pi-upload text-primary-color',
+        dragIconClass: 'fa-solid fa-upload text-primary-color',
         showFileSize: true,
         shortenLength: 10,
         shortenSeparator: '...',

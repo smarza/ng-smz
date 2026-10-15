@@ -1,6 +1,6 @@
 @if (assistance(); as assistance) {
   @if (assistance.isEnabled) {
-    <a id="layout-config-button" class="layout-config-button" [ngClass]="assistance.buttonPosition" style="cursor: pointer;" (click)="showAssistance()"><i class="pi pi-cog"></i></a>
+    <a id="layout-config-button" class="layout-config-button" [ngClass]="assistance.buttonPosition" style="cursor: pointer;" (click)="showAssistance()"><i class="fa-solid fa-gear"></i></a>
     <ui-drawer [(visible)]="isVisible" [position]="assistance.sidebarData.position" styleClass="assistence_sidebar" (hidden)="onHide()" (shown)="onShow()">
       <div class="grid flex-col items-start justify-start p-2 grid-nogutter">
         <h5>Menu</h5>

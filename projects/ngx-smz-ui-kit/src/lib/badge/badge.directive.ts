@@ -4,7 +4,7 @@ import { SMZ_SOLID_TONE, SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } 
 /**
  * Badge sobreposto a um elemento (canto superior direito). Substitui o `pBadge` do PrimeNG.
  *
- * <i class="pi pi-bell" smzBadge [value]="count"></i>
+ * <i class="fa-solid fa-bell" smzBadge [value]="count"></i>
  */
 @Directive({
   selector: '[smzBadge]',

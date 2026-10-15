@@ -15,7 +15,7 @@
                   <ng-container *ngTemplateOutlet="headerTemplate; context: { $implicit: state }"></ng-container>
                 }
                 <ui-icon-field class="p-input-icon-left  mb-2 md:mb-0">
-                  <ui-input-icon styleClass="pi pi-search"></ui-input-icon>
+                  <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
                   <input type="search" smzInputText [placeholder]="state.locale.globalSearch.placeholder" (input)="dataView.filter($any($event.target).value)">
                 </ui-icon-field>
                 @if (state.sources.length > 0) {

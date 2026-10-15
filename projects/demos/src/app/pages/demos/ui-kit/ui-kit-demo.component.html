@@ -28,9 +28,9 @@
       @for (size of sizes; track size) {
         <button smzButton [size]="size" [label]="size"></button>
       }
-      <button smzButton label="Salvar" icon="pi pi-check"></button>
-      <button smzButton label="Próximo" icon="pi pi-arrow-right" iconPosition="right" variant="outlined"></button>
-      <button smzButton icon="pi pi-trash" severity="danger" [rounded]="true" aria-label="Excluir"></button>
+      <button smzButton label="Salvar" icon="fa-solid fa-check"></button>
+      <button smzButton label="Próximo" icon="fa-solid fa-arrow-right" iconPosition="right" variant="outlined"></button>
+      <button smzButton icon="fa-solid fa-trash" severity="danger" [rounded]="true" aria-label="Excluir"></button>
       <button smzButton label="Enviar" [loading]="loading()" (click)="simulateLoading()"></button>
     </div>
   </section>
@@ -114,7 +114,7 @@
         <ui-color-picker formControlName="color" />
       </label>
       <label class="flex flex-col gap-1 text-ui-sm text-ui-fg-muted">Icon field
-        <ui-icon-field><ui-input-icon styleClass="pi pi-search" /><input smzInputText formControlName="search" placeholder="Buscar" /></ui-icon-field>
+        <ui-icon-field><ui-input-icon styleClass="fa-solid fa-magnifying-glass" /><input smzInputText formControlName="search" placeholder="Buscar" /></ui-icon-field>
       </label>
     </div>
     <pre class="mt-4 overflow-auto rounded-control bg-ui-surface-3 p-3 text-ui-xs">{{ form.value | json }}</pre>
@@ -127,16 +127,16 @@
         <ui-badge [value]="3" [severity]="tone" />
         <ui-tag [value]="tone" [severity]="tone" />
       }
-      <ui-tag value="com ícone" icon="pi pi-check" [rounded]="true" />
+      <ui-tag value="com ícone" icon="fa-solid fa-check" [rounded]="true" />
     </div>
 
     <ui-divider />
 
     <div class="flex flex-col gap-2">
-      <ui-message severity="info" text="Informação para o usuário." icon="pi pi-info-circle" />
-      <ui-message severity="success" text="Operação concluída." icon="pi pi-check-circle" />
-      <ui-message severity="warn" text="Atenção a este ponto." icon="pi pi-exclamation-triangle" />
-      <ui-message severity="error" text="Algo deu errado. Tente novamente." icon="pi pi-times-circle" />
+      <ui-message severity="info" text="Informação para o usuário." icon="fa-solid fa-circle-info" />
+      <ui-message severity="success" text="Operação concluída." icon="fa-solid fa-circle-check" />
+      <ui-message severity="warn" text="Atenção a este ponto." icon="fa-solid fa-triangle-exclamation" />
+      <ui-message severity="error" text="Algo deu errado. Tente novamente." icon="fa-solid fa-circle-xmark" />
     </div>
   </section>
 
@@ -178,7 +178,7 @@
         <ui-skeleton width="60%" />
         <ui-skeleton width="90%" />
       </div>
-      <ui-icon name="pi pi-user" class="text-ui-lg" />
+      <ui-icon name="fa-solid fa-user" class="text-ui-lg" />
     </div>
   </section>
 </div>

@@ -8,10 +8,10 @@
           <div class="grid grid-nogutter items-center justify-start gap-2">
             <div class="claim-access-type-indicator">
               @if (item.access.id === 0) {
-                <strong class="block-text"><i class="pi pi-lock" [title]="item.access.name"></i></strong>
+                <strong class="block-text"><i class="fa-solid fa-lock" [title]="item.access.name"></i></strong>
               }
               @if (item.access.id === 1) {
-                <strong class="allow-text"><i class="pi pi-lock-open" [title]="item.access.name"></i></strong>
+                <strong class="allow-text"><i class="fa-solid fa-lock-open" [title]="item.access.name"></i></strong>
               }
             </div>
             <div>{{ item.claim.name }}</div>

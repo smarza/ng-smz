@@ -22,10 +22,10 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
         @if (!uiConfig.layouts.useAvatar || (uiConfig.layouts.useAvatar && !userdata[uiConfig.layouts.avatarProperty])) {
           <i class="fa-solid fa-circle-user profile-image profile-icon-menu"></i>
         }
-        <i class="profile-submenu-icon pi pi-angle-down"></i>
+        <i class="profile-submenu-icon fa-solid fa-angle-down"></i>
       } @else {
         <i class="fa-solid fa-circle-user profile-image profile-icon-menu"></i>
-        <i class="profile-submenu-icon pi pi-angle-down"></i>
+        <i class="profile-submenu-icon fa-solid fa-angle-down"></i>
       }
 
     </a>

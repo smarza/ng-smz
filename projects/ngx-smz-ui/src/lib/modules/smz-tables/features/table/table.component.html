@@ -74,7 +74,7 @@
                     <button smzButton [attr.data-testid]="buildTableTestId('row-expansion')" [label]="context.state.rowExpansion.label" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.clearFilters.isButtonVisible) {
-                    <button smzButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" icon="fa-solid fa-filter-circle-xmark" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.columnVisibility.showDropdownSelector) {
                     <ui-multi-select #columnMultiselect [attr.data-testid]="buildTableTestId('column-visibility')" class="ml-2 col-12 md:col-2" styleClass="w-full" appendTo="body" [options]="context.hideableColumns" [(ngModel)]="selectedColumns" [placeholder]="context.state.locale.columnVisibility.placeholder" [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel" optionLabel="name" dataKey="field" optionLabel="header" [filter]="true" (panelHide)="updateColumnsVisibility(true)" [smzTooltip]="context.state.locale.columnVisibility.pTooltip">
@@ -82,7 +82,7 @@
                   }
                   @if (context.state.caption.globalFilter.isVisible) {
                     <ui-icon-field class="col-12" [ngClass]="{ 'md:col-2': !context.state.caption.globalFilter.expanded }">
-                      <ui-input-icon styleClass="pi pi-search"></ui-input-icon>
+                      <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
                       <input #inputGlobal [(ngModel)]="globalSearchInput" smzInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" [attr.data-testid]="buildTableTestId('search')" />
                     </ui-icon-field>
                   }
@@ -386,10 +386,10 @@
                         <!-- SEM EDITAR -->
                         @if (!editing) {
                           @if (context.state.editable.update.isButtonVisible) {
-                            <button smzButton type="button" icon="pi pi-pencil" (click)="editableService.onRowEditInit(item)" class="mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.update.isButtonDisabled || (!context.state.editable.update.condition(item))" pInitEditableRow [rounded]="true" variant="text"></button>
+                            <button smzButton type="button" icon="fa-solid fa-pencil" (click)="editableService.onRowEditInit(item)" class="mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.update.isButtonDisabled || (!context.state.editable.update.condition(item))" pInitEditableRow [rounded]="true" variant="text"></button>
                           }
                           @if (context.state.editable.remove.isButtonVisible) {
-                            <button smzButton type="button" icon="pi pi-trash" (click)="editableService.onRowRemove($event, table, item)" class="mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.remove.isButtonDisabled || (!context.state.editable.remove.condition(item))" [rounded]="true" variant="text" severity="secondary"></button>
+                            <button smzButton type="button" icon="fa-solid fa-trash" (click)="editableService.onRowRemove($event, table, item)" class="mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.remove.isButtonDisabled || (!context.state.editable.remove.condition(item))" [rounded]="true" variant="text" severity="secondary"></button>
                           }
                         }
                         <!-- EDITANDO -->
@@ -405,13 +405,13 @@
                               @if (!editableContext.hasErrors) {
                                 <!-- CRIANDO -->
                                 @if (item._context?.isCreating) {
-                                  <button smzButton type="button" icon="pi pi-check" (click)="editableService.onRowCreateSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="mr-2" [rounded]="true" variant="text" severity="success"></button>
-                                  <button smzButton type="button" icon="pi pi-times" (click)="editableService.onRowCreateCancel($event, table, item)" [rounded]="true" variant="text" severity="danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-check" (click)="editableService.onRowCreateSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="mr-2" [rounded]="true" variant="text" severity="success"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowCreateCancel($event, table, item)" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                                 <!-- ATUALIZANDO -->
                                 @if (item._context?.isUpdating) {
-                                  <button smzButton type="button" icon="pi pi-check" (click)="editableService.onRowEditSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="mr-2" [rounded]="true" variant="text" severity="success"></button>
-                                  <button smzButton type="button" icon="pi pi-times" (click)="editableService.onRowEditCancel($event, table, item)" [rounded]="true" variant="text" severity="danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-check" (click)="editableService.onRowEditSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="mr-2" [rounded]="true" variant="text" severity="success"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowEditCancel($event, table, item)" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                               }
                               <!-- COM ERRORS -->
@@ -422,11 +422,11 @@
                                 <button smzButton type="button" icon="fas fa-exclamation-triangle" [disabled]="false" class="mr-2" (click)="errorsOverlay.toggle($event)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 <!-- CRIANDO -->
                                 @if (item._context?.isCreating) {
-                                  <button smzButton type="button" icon="pi pi-times" (click)="editableService.onRowCreateCancel($event, table, item)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowCreateCancel($event, table, item)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                                 <!-- ATUALIZANDO -->
                                 @if (item._context?.isUpdating) {
-                                  <button smzButton type="button" icon="pi pi-times" (click)="editableService.onRowEditCancel($event, table, item)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowEditCancel($event, table, item)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                               }
                             }
@@ -458,7 +458,7 @@
                 <td [attr.colspan]="columns.length + ((context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) ? 1 : 0) + (context.state.caption.rowSelection.isEnabled ? 1 : 0) + (context.state.rowExpansion.isEnabled ? 1 : 0)" [ngStyle]="{ 'text-align': 'center' }">
                   <div [innerHtml]="context.state.emptyFeedback.message"></div>
                   @if (context.state.caption.clearFilters.isButtonVisible && hasFilters()) {
-                    <button smzButton [label]="context.state.locale.clearFilters.label" class="mt-3" icon="pi pi-filter-slash" (click)="clear(table, context)" variant="outlined"></button>
+                    <button smzButton [label]="context.state.locale.clearFilters.label" class="mt-3" icon="fa-solid fa-filter-circle-xmark" (click)="clear(table, context)" variant="outlined"></button>
                   }
                 </td>
               </tr>

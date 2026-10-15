@@ -19,7 +19,7 @@ export class SmzMenuComponent {
   @Input() public data: any;
   @Input() public buttonClass = '';
   @Input() public styleClass = '';
-  @Input() public icon = 'pi pi-bars';
+  @Input() public icon = 'fa-solid fa-bars';
   @Input() public behavior: 'overlay' | 'inline' = 'overlay';
   @Input() public testId: string | null = null;
   public menuItems: any[] = [];

@@ -21,7 +21,7 @@ import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>
               @if (item.items) {
-                <i class="pi pi-fw pi-angle-down layout-submenu-toggler"></i>
+                <i class="fa-solid fa-fw fa-angle-down layout-submenu-toggler"></i>
               }
             </a>
           }
@@ -46,7 +46,7 @@ import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>
               @if (item.items) {
-                <i class="pi pi-fw pi-angle-down layout-submenu-toggler"></i>
+                <i class="fa-solid fa-fw fa-angle-down layout-submenu-toggler"></i>
               }
             </a>
           }

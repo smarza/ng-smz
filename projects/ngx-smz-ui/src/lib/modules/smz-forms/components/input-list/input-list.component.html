@@ -14,16 +14,16 @@
     <ng-template smzTemplate="header">
       <div class="smz__list-header">
         @if (input.showAddButton && !input.allowBatchCreation) {
-          <button smzButton type="button" icon="pi pi-plus" clickStopPropagation class="p-nocustom" (click)="onAdd()" [disabled]="input.limitCount != null && input.listBoxOptions?.length >= input.limitCount" smzTooltip="Adicionar novo item" [rounded]="true" variant="text"></button>
+          <button smzButton type="button" icon="fa-solid fa-plus" clickStopPropagation class="p-nocustom" (click)="onAdd()" [disabled]="input.limitCount != null && input.listBoxOptions?.length >= input.limitCount" smzTooltip="Adicionar novo item" [rounded]="true" variant="text"></button>
         }
         @if (input.showAddButton && input.allowBatchCreation) {
-          <button smzButton type="button" icon="pi pi-plus" clickStopPropagation class="p-nocustom" (click)="onAddInBatch()" smzTooltip="Adicionar novos itens" [rounded]="true" variant="text"></button>
+          <button smzButton type="button" icon="fa-solid fa-plus" clickStopPropagation class="p-nocustom" (click)="onAddInBatch()" smzTooltip="Adicionar novos itens" [rounded]="true" variant="text"></button>
         }
         @if (input.showSortButton) {
-          <button smzButton type="button" icon="pi pi-sort-alpha-down" clickStopPropagation class="p-nocustom" (click)="onSort()" smzTooltip="Reordenar" [rounded]="true" variant="text"></button>
+          <button smzButton type="button" icon="fa-solid fa-arrow-down-a-z" clickStopPropagation class="p-nocustom" (click)="onSort()" smzTooltip="Reordenar" [rounded]="true" variant="text"></button>
         }
         @if (input.showClearButton) {
-          <button smzButton type="button" icon="pi pi-trash" clickStopPropagation class="p-nocustom" (click)="onClear()" smzTooltip="Limpar a lista" [rounded]="true" variant="text"></button>
+          <button smzButton type="button" icon="fa-solid fa-trash" clickStopPropagation class="p-nocustom" (click)="onClear()" smzTooltip="Limpar a lista" [rounded]="true" variant="text"></button>
         }
       </div>
     </ng-template>
@@ -52,8 +52,8 @@
                   }
                 }
               </form>
-              <button smzButton type="button" icon="pi pi-check" clickStopPropagation [disabled]="!editForm.valid" class="p-nocustom inline_action_button" (click)="onConfirmInlineEditing(item)" [rounded]="true" severity="success" variant="text"></button>
-              <button smzButton type="button" icon="pi pi-times" clickStopPropagation class="p-nocustom inline_action_button" (click)="cancelEdit()" [rounded]="true" severity="danger" variant="text"></button>
+              <button smzButton type="button" icon="fa-solid fa-check" clickStopPropagation [disabled]="!editForm.valid" class="p-nocustom inline_action_button" (click)="onConfirmInlineEditing(item)" [rounded]="true" severity="success" variant="text"></button>
+              <button smzButton type="button" icon="fa-solid fa-xmark" clickStopPropagation class="p-nocustom inline_action_button" (click)="cancelEdit()" [rounded]="true" severity="danger" variant="text"></button>
             </div>
           }
         }
@@ -61,16 +61,16 @@
         @if (current === item && !isInlineEditingEnabled) {
           <div class="smz__list_item-actions" clickStopPropagation>
             @if (input.showEditButton) {
-              <button clickStopPropagation smzButton type="button" icon="pi pi-pencil" class="p-nocustom" (click)="onEdit(item)" [rounded]="true" variant="text"></button>
+              <button clickStopPropagation smzButton type="button" icon="fa-solid fa-pencil" class="p-nocustom" (click)="onEdit(item)" [rounded]="true" variant="text"></button>
             }
             @if (input.showRemoveButton) {
-              <button clickStopPropagation smzButton type="button" icon="pi pi-trash" class="p-nocustom" (click)="input.askBeforeRemoveItem ? askBeforeRemove(item) : remove(item)" [rounded]="true" variant="text"></button>
+              <button clickStopPropagation smzButton type="button" icon="fa-solid fa-trash" class="p-nocustom" (click)="input.askBeforeRemoveItem ? askBeforeRemove(item) : remove(item)" [rounded]="true" variant="text"></button>
             }
             @if (input.showMoveButton) {
-              <button clickStopPropagation smzButton type="button" icon="pi pi-arrow-up" class="p-nocustom" (click)="moveUp(item)" [rounded]="true" variant="text"></button>
+              <button clickStopPropagation smzButton type="button" icon="fa-solid fa-arrow-up" class="p-nocustom" (click)="moveUp(item)" [rounded]="true" variant="text"></button>
             }
             @if (input.showMoveButton) {
-              <button clickStopPropagation smzButton type="button" icon="pi pi-arrow-down" class="p-nocustom" (click)="moveDown(item)" [rounded]="true" variant="text"></button>
+              <button clickStopPropagation smzButton type="button" icon="fa-solid fa-arrow-down" class="p-nocustom" (click)="moveDown(item)" [rounded]="true" variant="text"></button>
             }
           </div>
         }

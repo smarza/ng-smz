@@ -10,7 +10,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
         <a [tabindex]="index" (click)="item.expanded = !item.expanded;">
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
-          <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
+          <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
           <span class="p-ink"></span>
         </a>
 
@@ -112,7 +112,7 @@ export class HephaestusMenuNodeComponent implements OnInit {
                 <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
               }
               @if (subItem.icon == null) {
-                <i class="layout-menuitem-icon pi pi-fw"></i>
+                <i class="layout-menuitem-icon fa-solid fa-fw"></i>
               }
               <span class="layout-menuitem-text">{{ subItem.label }}</span>
               <span class="p-ink"></span>

@@ -58,7 +58,7 @@ const hideAnimation = animation([
             }
             @if (config.minimizable !== false) {
               <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('minimize')" (click)="minimize()" (keydown.enter)="minimize()">
-                <span class="p-dialog-header-close-icon pi pi-minus"></span>
+                <span class="p-dialog-header-close-icon fa-solid fa-minus"></span>
               </button>
             }
             @if (config.maximizable !== false && !maximized) {
@@ -73,7 +73,7 @@ const hideAnimation = animation([
             }
             @if (config.closable !== false) {
               <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('close')" (click)="hide()" (keydown.enter)="hide()">
-                <span class="p-dialog-header-close-icon pi pi-times"></span>
+                <span class="p-dialog-header-close-icon fa-solid fa-xmark"></span>
               </button>
             }
           </div>
@@ -144,8 +144,8 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
   public transformOptions = 'scale(0.7)';
   @HostBinding('attr.id') public domId = 'smz-dialog';
-  public minimizeIcon = 'pi pi-window-minimize';
-  public maximizeIcon = 'pi pi-window-maximize';
+  public minimizeIcon = 'fa-solid fa-window-minimize';
+  public maximizeIcon = 'fa-solid fa-window-maximize';
   @Output() public onMaximize: EventEmitter<unknown> = new EventEmitter();
   public maximized: boolean;
 

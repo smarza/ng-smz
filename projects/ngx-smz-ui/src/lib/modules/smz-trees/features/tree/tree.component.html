@@ -73,7 +73,7 @@
                 </div>
                 @if (state.filter.show) {
                   <ui-icon-field class="col-12" [ngClass]="state.filter.styleClass">
-                    <ui-input-icon styleClass="pi pi-search"></ui-input-icon>
+                    <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
                     <input #inputGlobal smzInputText type="text" (input)="dt._filter(inputGlobal.value)" [placeholder]="state.filter.textPlaceholder" />
                   </ui-icon-field>
                 }

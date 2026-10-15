@@ -26,10 +26,10 @@ export class SmzSubmitComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public useBlockUi = true;
   @Input() public resetLabel: string;
   @Input() public resetStyleClass = 'p-button-rounded p-button-danger p-button-text';
-  @Input() public resetIcon = 'pi pi-times';
+  @Input() public resetIcon = 'fa-solid fa-xmark';
   @Input() public saveLabel: string;
   @Input() public saveStyleClass = 'p-button-rounded p-button-text';
-  @Input() public saveIcon = 'pi pi-check';
+  @Input() public saveIcon = 'fa-solid fa-check';
   @Output() public save: EventEmitter<any> = new EventEmitter<any>();
   public response: SmzFormsResponse<any>;
   public hook: Subscription;

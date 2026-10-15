@@ -18,7 +18,7 @@ function resolveElement(target: SmzBlockTarget): HTMLElement | null {
  * Bloqueia a interacao com um elemento exibindo uma mascara por cima dele. Substitui o `p-blockUI` do PrimeNG.
  * Sem `target`, bloqueia o proprio pai do componente.
  *
- * <ui-block-ui [target]="elemento" [blocked]="carregando"><i class="pi pi-lock"></i></ui-block-ui>
+ * <ui-block-ui [target]="elemento" [blocked]="carregando"><i class="fa-solid fa-lock"></i></ui-block-ui>
  */
 @Component({
   selector: 'ui-block-ui',

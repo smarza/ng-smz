@@ -121,7 +121,7 @@ export class TableService {
           >
           @if (loading && showLoader) {
             <div class="p-datatable-loading-overlay p-component-overlay">
-              <i [class]="'p-datatable-loading-icon pi-spin ' + loadingIcon"></i>
+              <i [class]="'p-datatable-loading-icon fa-spin ' + loadingIcon"></i>
             </div>
           }
           @if (captionTemplate) {
@@ -220,10 +220,10 @@ export class TableService {
             <div #resizeHelper class="p-column-resizer-helper" style="display:none"></div>
           }
           @if (reorderableColumns) {
-            <span #reorderIndicatorUp class="pi pi-arrow-down p-datatable-reorder-indicator-up" style="display: none;"></span>
+            <span #reorderIndicatorUp class="fa-solid fa-arrow-down p-datatable-reorder-indicator-up" style="display: none;"></span>
           }
           @if (reorderableColumns) {
-            <span #reorderIndicatorDown class="pi pi-arrow-up p-datatable-reorder-indicator-down" style="display: none;"></span>
+            <span #reorderIndicatorDown class="fa-solid fa-arrow-up p-datatable-reorder-indicator-down" style="display: none;"></span>
           }
         </div>
         `,
@@ -365,7 +365,7 @@ export class Table<RowData = any> implements OnInit, AfterViewInit, AfterContent
 
     @Input() loading: boolean;
 
-    @Input() loadingIcon = 'pi pi-spinner';
+    @Input() loadingIcon = 'fa-solid fa-spinner';
 
     @Input() showLoader = true;
 
@@ -2946,7 +2946,7 @@ export class SortableColumn implements OnInit, OnDestroy {
     }
 
     isFilterElement(element: HTMLElement) {
-      return SmzDomHandler.hasClass(element, 'pi-filter-icon') || SmzDomHandler.hasClass(element, 'p-column-filter-menu-button');
+      return SmzDomHandler.hasClass(element, 'p-filter-icon') || SmzDomHandler.hasClass(element, 'p-column-filter-menu-button');
     }
 
     ngOnDestroy() {
@@ -2959,7 +2959,7 @@ export class SortableColumn implements OnInit, OnDestroy {
 @Component({
   selector: 'p-sortIcon',
   template: `
-        <i class="p-sortable-column-icon pi pi-fw" [ngClass]="{ 'pi-sort-amount-up-alt': sortOrder === 1, 'pi-sort-amount-down': sortOrder === -1, 'pi-sort-alt': sortOrder === 0 }"></i>
+        <i class="p-sortable-column-icon fa-solid fa-fw" [ngClass]="{ 'fa-arrow-up-short-wide': sortOrder === 1, 'fa-arrow-down-wide-short': sortOrder === -1, 'fa-sort': sortOrder === 0 }"></i>
         @if (isMultiSorted()) {
           <span class="p-sortable-column-badge">{{ getBadgeValue() }}</span>
         }
@@ -4050,7 +4050,7 @@ export class TableRadioButton implements OnInit, OnDestroy {
                 <input type="checkbox" [attr.id]="inputId" [attr.name]="name" [checked]="checked" (focus)="onFocus()" (blur)="onBlur()" [disabled]="disabled" [attr.required]="required" [attr.aria-label]="ariaLabel" />
             </div>
             <div #box [ngClass]="{ 'p-checkbox-box p-component': true, 'p-highlight': checked, 'p-focus': focused, 'p-disabled': disabled }" role="checkbox" [attr.aria-checked]="checked">
-                <span class="p-checkbox-icon" [ngClass]="{ 'pi pi-check': checked }"></span>
+                <span class="p-checkbox-icon" [ngClass]="{ 'fa-solid fa-check': checked }"></span>
             </div>
         </div>
     `,
@@ -4129,7 +4129,7 @@ export class TableCheckbox implements OnInit, OnDestroy {
                 <input #cb type="checkbox" [attr.id]="inputId" [attr.name]="name" [checked]="checked" (focus)="onFocus()" (blur)="onBlur()" [disabled]="isDisabled()" [attr.aria-label]="ariaLabel" />
             </div>
             <div #box [ngClass]="{ 'p-checkbox-box': true, 'p-highlight': checked, 'p-focus': focused, 'p-disabled': isDisabled() }" role="checkbox" [attr.aria-checked]="checked">
-                <span class="p-checkbox-icon" [ngClass]="{ 'pi pi-check': checked }"></span>
+                <span class="p-checkbox-icon" [ngClass]="{ 'fa-solid fa-check': checked }"></span>
             </div>
         </div>
     `,
@@ -4392,12 +4392,12 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
               (click)="toggleMenu()"
               (keydown)="onToggleButtonKeyDown($event)"
               >
-              <span class="pi pi-filter-icon pi-filter"></span>
+              <span class="fa-solid fa-filter p-filter-icon"></span>
             </button>
           }
           @if (showClearButton && display === 'row') {
             <button #icon [ngClass]="{ 'p-hidden-space': !hasRowFilter() }" type="button" class="p-column-filter-clear-button p-link" (click)="clearFilter()">
-              <span class="pi pi-filter-slash"></span>
+              <span class="fa-solid fa-filter-circle-xmark"></span>
             </button>
           }
           @if (showMenu && overlayVisible) {
@@ -4458,7 +4458,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
                       ></p-columnFilterFormElement>
                       <div>
                         @if (showRemoveIcon) {
-                          <button type="button" smzButton icon="pi pi-trash" class="p-column-filter-remove-button" (click)="removeConstraint(fieldConstraint)" smzRipple [label]="removeRuleButtonLabel" variant="text" severity="danger" size="sm"></button>
+                          <button type="button" smzButton icon="fa-solid fa-trash" class="p-column-filter-remove-button" (click)="removeConstraint(fieldConstraint)" smzRipple [label]="removeRuleButtonLabel" variant="text" severity="danger" size="sm"></button>
                         }
                       </div>
                     </div>
@@ -4466,7 +4466,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
                 </div>
                 @if (isShowAddConstraint) {
                   <div class="p-column-filter-add-rule">
-                    <button type="button" smzButton [label]="addRuleButtonLabel" icon="pi pi-plus" class="p-column-filter-add-button" (click)="addConstraint()" smzRipple variant="text" size="sm"></button>
+                    <button type="button" smzButton [label]="addRuleButtonLabel" icon="fa-solid fa-plus" class="p-column-filter-add-button" (click)="addConstraint()" smzRipple variant="text" size="sm"></button>
                   </div>
                 }
                 <div class="p-column-filter-buttonbar">

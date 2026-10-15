@@ -168,7 +168,7 @@ export class SmzUiTreeComponent {
   public readonly propagateSelectionUp = input(true, { transform: booleanAttribute });
   public readonly propagateSelectionDown = input(true, { transform: booleanAttribute });
   public readonly loading = input(false, { transform: booleanAttribute });
-  public readonly loadingIcon = input<string>('pi pi-spinner');
+  public readonly loadingIcon = input<string>('fa-solid fa-spinner');
   public readonly filter = input(false, { transform: booleanAttribute });
   public readonly filterMode = input<'lenient' | 'strict' | string>('lenient');
   public readonly filterPlaceholder = input<string | null | undefined>('');
