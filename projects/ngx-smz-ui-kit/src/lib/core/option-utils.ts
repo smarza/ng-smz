@@ -11,13 +11,25 @@ export interface SmzOptionConfig {
   dataKey?: string | null;
 }
 
+/**
+ * Texto da opcao. Sem `optionLabel`, opcoes-objeto com `label` usam esse campo (como o `p-select` do PrimeNG);
+ * primitivos sao usados como estao.
+ */
 export function optionLabel(option: any, config: SmzOptionConfig): string {
-  const value = config.optionLabel ? SmzObjectUtils.resolveFieldData(option, config.optionLabel) : option;
+  let value = option;
+  if (config.optionLabel) value = SmzObjectUtils.resolveFieldData(option, config.optionLabel);
+  else if (option !== null && typeof option === 'object' && option.label !== undefined) value = option.label;
   return value === null || value === undefined ? '' : String(value);
 }
 
+/**
+ * Valor da opcao. Sem `optionValue` (e sem `optionLabel`), opcoes-objeto com `value` usam esse campo
+ * (como o `p-select` do PrimeNG); caso contrario o proprio objeto e o valor.
+ */
 export function optionValue(option: any, config: SmzOptionConfig): any {
-  return config.optionValue ? SmzObjectUtils.resolveFieldData(option, config.optionValue) : option;
+  if (config.optionValue) return SmzObjectUtils.resolveFieldData(option, config.optionValue);
+  if (!config.optionLabel && option !== null && typeof option === 'object' && option.value !== undefined) return option.value;
+  return option;
 }
 
 export function optionDisabled(option: any, config: SmzOptionConfig): boolean {

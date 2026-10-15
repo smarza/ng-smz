@@ -38,6 +38,56 @@ const SAMPLE_PRODUCTS: SampleProduct[] = [
   { id: 'external-hdd-2tb', name: 'External HDD 2TB', category: 'Storage', price: 389.90, stock: 18, rating: 4.4, date: new Date(2024, 11, 22), active: true },
 ];
 
+interface Named {
+  id: string;
+  name: string;
+}
+
+interface SampleEmployee {
+  id: string;
+  name: string;
+  department: Named;
+  team: Named;
+  roles: Named[];
+}
+
+const DEPARTMENTS: Named[] = [{ id: 'd-eng', name: 'Engineering' }, { id: 'd-ops', name: 'Operations' }, { id: 'd-fin', name: 'Finance' }];
+const TEAMS: Named[] = [{ id: 't-a', name: 'Alpha' }, { id: 't-b', name: 'Beta' }];
+const ROLES: Named[] = [{ id: 'r-admin', name: 'Admin' }, { id: 'r-dev', name: 'Developer' }, { id: 'r-audit', name: 'Auditor' }];
+
+const SAMPLE_EMPLOYEES: SampleEmployee[] = [
+  { id: 'ana', name: 'Ana', department: DEPARTMENTS[0], team: TEAMS[0], roles: [ROLES[0], ROLES[1]] },
+  { id: 'bruno', name: 'Bruno', department: DEPARTMENTS[0], team: TEAMS[1], roles: [ROLES[1]] },
+  { id: 'carla', name: 'Carla', department: DEPARTMENTS[1], team: TEAMS[0], roles: [ROLES[2]] },
+  { id: 'diego', name: 'Diego', department: DEPARTMENTS[2], team: TEAMS[1], roles: [ROLES[0], ROLES[2]] },
+  { id: 'elisa', name: 'Elisa', department: DEPARTMENTS[1], team: TEAMS[1], roles: [ROLES[1], ROLES[2]] },
+];
+
+function buildObjectFiltersTable(): SmzTableState {
+  return new SmzTableBuilder<SampleEmployee>()
+    .withTableTestId('object-filters')
+    .setTitle('Object filters (dropdown, multiselect, array)')
+    .enableClearFilters()
+    .columns()
+      .text('name', 'Employee', '10em')
+        .columns
+
+      .dataTransform('department', 'Department', (department: Named) => department.name)
+        .setFilter(SmzFilterType.DROPDOWN)
+        .columns
+
+      .dataTransform('team', 'Team', (team: Named) => team.name)
+        .setFilter(SmzFilterType.MULTI_SELECT)
+        .columns
+
+      .dataTransform('roles', 'Roles', (roles: Named[]) => roles.map((role) => role.name).join(', '))
+        .setFilter(SmzFilterType.MULTI_SELECT_ARRAY)
+        .columns
+
+      .table
+    .build();
+}
+
 function buildBasicTable(): SmzTableState {
   return new SmzTableBuilder<SampleProduct>()
     .withTableTestId('basic')
@@ -116,6 +166,7 @@ function buildColumnsWithFilterTable(): SmzTableState {
         .columns
 
       .currency('price', 'Price', '10em')
+        .overrideFilter('price', SmzFilterType.CURRENCY)
         .columns
 
       .text('stock', 'Stock', '6em')
@@ -123,6 +174,10 @@ function buildColumnsWithFilterTable(): SmzTableState {
         .columns
 
       .date('date', 'Date', '10em')
+        .columns
+
+      .text('active', 'Active', '6em')
+        .setFilter(SmzFilterType.BOOLEAN)
         .columns
 
       .table
@@ -838,6 +893,15 @@ export const TABLE_USE_CASES: TableUseCase[] = [
     getConfig: buildColumnsWithFilterTable,
     getData: () => SAMPLE_PRODUCTS,
     snippet: SNIPPET_COLUMNS_WITH_FILTER,
+  },
+  {
+    id: 'object-filters',
+    title: 'Object filters',
+    getConfig: buildObjectFiltersTable,
+    getData: () => SAMPLE_EMPLOYEES,
+    snippet: `.dataTransform('department', 'Department', (d: Named) => d.name).setFilter(SmzFilterType.DROPDOWN)
+.dataTransform('team', 'Team', (t: Named) => t.name).setFilter(SmzFilterType.MULTI_SELECT)
+.dataTransform('roles', 'Roles', (r: Named[]) => r.map((x) => x.name).join(', ')).setFilter(SmzFilterType.MULTI_SELECT_ARRAY)`,
   },
   {
     id: 'data-transform',

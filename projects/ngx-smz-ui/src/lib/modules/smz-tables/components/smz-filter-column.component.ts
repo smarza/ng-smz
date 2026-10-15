@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectorRef, Component, ContentChildren, ElementRef, Input, QueryList, Renderer2, TemplateRef, ViewChild, OnDestroy } from '@angular/core';
 import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
-import { ColumnFilter } from '../ui-table/ui-table';
+import { ColumnFilter, isInsideCdkOverlay } from '../ui-table/ui-table';
 
 @Component({
   selector: 'smz-column-filter',
@@ -95,7 +95,7 @@ export class SmzColumnFilterComponent implements AfterContentInit, OnDestroy {
   }
 
   public isOutsideClicked(event): boolean {
-    return !(this.columnFilter.overlay.isSameNode(event.target) || this.columnFilter.overlay.contains(event.target));
+    return !(isInsideCdkOverlay(event) || this.columnFilter.overlay.isSameNode(event.target) || this.columnFilter.overlay.contains(event.target));
   }
 
   public hide(): void {

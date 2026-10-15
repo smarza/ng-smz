@@ -60,6 +60,16 @@ export interface SortEvent {
   multiSortMeta?: { field: string; order: number }[];
 }
 
+/**
+ * Clique dentro de um painel do CDK Overlay (listas de `ui-select`, `ui-multi-select`, `ui-date-picker`...).
+ * Esses paineis ficam fora do DOM do filtro, mas fazem parte dele: clicar neles nao deve fechar o painel do filtro.
+ * Usa `composedPath` porque a opcao clicada pode ja ter sido removida do DOM quando o listener roda.
+ */
+export function isInsideCdkOverlay(event: Event): boolean {
+  const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+  return path.some((node) => node instanceof Element && node.classList.contains('cdk-overlay-container'));
+}
+
 /** Notificacao de cliques em overlays (para que paineis de filtro nao fechem ao interagir com outros overlays). */
 @Injectable({ providedIn: 'root' })
 export class TableOverlayService {
@@ -4877,6 +4887,7 @@ export class ColumnFilter implements AfterContentInit, OnInit, OnDestroy {
 
     isOutsideClicked(event): boolean {
       return !(
+        isInsideCdkOverlay(event) ||
         this.overlay.isSameNode(event.target) ||
             this.overlay.contains(event.target) ||
             this.icon.nativeElement.isSameNode(event.target) ||
