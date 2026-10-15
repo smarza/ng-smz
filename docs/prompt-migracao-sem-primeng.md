@@ -6,7 +6,7 @@
 
 ## Contexto
 
-Este projeto usa as libs `@ngx-smz/core` e `@ngx-smz/layout` (e hoje depende de PrimeNG por causa delas). A lib SMZ foi migrada para **não depender mais de PrimeNG**: os componentes foram reescritos numa nova lib, `@ngx-smz/ui-kit` (Angular CDK + Tailwind, sem componentes de terceiros). Já foram publicadas versões de teste, todas **`21.9.0-next.2`**, na dist-tag **`next`** (o `latest` continua sendo a versão antiga com PrimeNG):
+Este projeto usa as libs `@ngx-smz/core` e `@ngx-smz/layout` (e hoje depende de PrimeNG por causa delas). A lib SMZ foi migrada para **não depender mais de PrimeNG**: os componentes foram reescritos numa nova lib, `@ngx-smz/ui-kit` (Angular CDK + Tailwind, sem componentes de terceiros). Já foram publicadas versões de teste, todas **`21.9.0-next.3`**, na dist-tag **`next`** (o `latest` continua sendo a versão antiga com PrimeNG):
 
 - `@ngx-smz/ui-kit@next` (novo)
 - `@ngx-smz/core@next`
@@ -64,4 +64,4 @@ Trocar todo `pi pi-xxx` por Font Awesome (`fa-solid fa-xxx`; `fa-regular`/`fa-br
 
 ## Como reportar
 - Liste: o que foi alterado, o que precisou de decisão minha, e **qualquer comportamento/visual que regrediu** ou componente sem equivalente — com arquivo, o que esperava e o que aconteceu. Esses relatos voltam para a lib (repositório `ng-smz`), então seja específico (versão, componente, passos para reproduzir, screenshot se visual).
-- Se encontrar bug na lib, **não** contorne silenciosamente: relate. Correções entram numa nova versão `21.9.0-next.2` (basta reinstalar com `@next`).
+- Se encontrar bug na lib, **não** contorne silenciosamente: relate. Correções entram numa nova versão `21.9.0-next.3` (basta reinstalar com `@next`).

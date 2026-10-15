@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/layout",
-  "version": "21.9.0-next.2",
+  "version": "21.9.0-next.3",
   "peerDependencies": {
     "@ngx-smz/ui-kit": ">=21.9.0-0",
     "@ngx-smz/core": ">=21.9.0-0"
