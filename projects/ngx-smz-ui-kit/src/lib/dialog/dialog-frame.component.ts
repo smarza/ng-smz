@@ -12,6 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { SmzDialogConfig, SmzDialogRef } from './dialog-ref';
+import { smzSplitDialogSize } from './dialog-size';
 
 /** Componente que sera criado dentro do dialog. */
 export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_CONTENT');
@@ -21,7 +22,8 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
   selector: 'ui-dialog-frame',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgStyle],
-  host: { class: 'pointer-events-auto block' },
+  // O painel do CDK e `display:flex`: o host e item flex e so ocupa o painel dimensionado se tiver largura/altura 100%.
+  host: { class: 'pointer-events-auto block', '[class.w-full]': '!!size.pane.width', '[class.h-full]': '!!size.pane.height' },
   template: `
     <div
       role="dialog"
@@ -29,9 +31,9 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
       [attr.aria-label]="config.header || null"
       class="flex max-h-[90vh] max-w-[95vw] flex-col rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
       [class]="config.styleClass ?? ''"
-      [style.width]="config.width ?? null"
-      [style.height]="config.height ?? null"
-      [ngStyle]="config.style"
+      [style.width]="size.pane.width ? '100%' : null"
+      [style.height]="size.pane.height ? '100%' : null"
+      [ngStyle]="size.rest"
     >
       @if (config.showHeader !== false) {
         <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3">
@@ -59,6 +61,8 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
 export class SmzDialogFrameComponent {
   protected readonly config = inject(SmzDialogConfig);
   protected readonly ref = inject(SmzDialogRef);
+  /** Tamanho vai para o painel do overlay (ver `smzSplitDialogSize`); o frame ocupa 100% dele. */
+  protected readonly size = smzSplitDialogSize(this.config.style, { width: this.config.width, height: this.config.height });
 
   private readonly injector = inject(Injector);
   private readonly contentType = inject(SMZ_DIALOG_CONTENT);

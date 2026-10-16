@@ -169,6 +169,17 @@ import {
       </div>
     </section>
 
+    <section id="dialog-percent" class="mb-8">
+      <h2>Dialog com largura em %</h2>
+      <div class="flex gap-2">
+        @for (pct of ['40%', '60%', '80%']; track pct) {
+          <button smzButton [label]="pct" [attr.data-testid]="'dlg-pct-' + pct.replace('%', '')" (click)="openPct(pct)"></button>
+        }
+        <button smzButton label="Serviço 50%" data-testid="dlg-service-50" (click)="confirmWide()"></button>
+      </div>
+      <ui-dialog data-testid="dlg-pct" header="Largura em %" [(visible)]="pctVisible" [style]="{ width: pctWidth() }" [maximizable]="true">Conteúdo.</ui-dialog>
+    </section>
+
     <section id="confirm" class="mb-8">
       <h2>Confirmação</h2>
       <button smzButton severity="danger" label="Excluir…" (click)="confirm()"></button>
@@ -189,6 +200,15 @@ export class UiKitExtrasDemoComponent {
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
   protected readonly dialogVisible = signal(false);
+  protected readonly pctVisible = signal(false);
+  protected readonly pctWidth = signal('40%');
+  protected openPct(width: string): void {
+    this.pctWidth.set(width);
+    this.pctVisible.set(true);
+  }
+  protected confirmWide(): void {
+    this.confirmation.confirm({ message: 'Dialog de serviço com largura em %.', width: '50%' });
+  }
   protected readonly toggleLog = signal('');
   protected readonly extraClicks = signal(0);
   protected readonly addresses = [

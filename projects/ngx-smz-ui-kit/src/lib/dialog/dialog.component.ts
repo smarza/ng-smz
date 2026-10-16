@@ -23,6 +23,7 @@ import {
 import { filter } from 'rxjs';
 import { smzFindTemplate, SmzTemplateDirective } from '../core/template.directive';
 import { SmzZIndex } from '../core/zindex';
+import { smzSplitDialogSize } from './dialog-size';
 
 /** Posicoes aceitas por `ui-dialog`. */
 export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright';
@@ -47,7 +48,9 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
         [attr.aria-label]="header() || null"
         class="pointer-events-auto flex flex-col border border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
         [class]="(maximized() ? 'h-screen w-screen max-h-none max-w-none rounded-none ' : 'max-h-[90vh] max-w-[95vw] rounded-overlay ') + (resizable() && !maximized() ? 'resize overflow-auto ' : '') + (styleClass() ?? '')"
-        [ngStyle]="maximized() ? null : style()"
+        [ngStyle]="maximized() ? null : sizing().rest"
+        [style.width]="!maximized() && sizing().pane.width ? '100%' : null"
+        [style.height]="!maximized() && sizing().pane.height ? '100%' : null"
         [style.transform]="maximized() || (dx() === 0 && dy() === 0) ? null : 'translate(' + dx() + 'px, ' + dy() + 'px)'"
       >
         @if (headerTemplate(); as headerTpl) {
@@ -124,6 +127,9 @@ export class SmzDialogComponent implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private overlayRef?: OverlayRef;
 
+  /** `width`/`height`/`min-*`/`max-*` de `style` vao para o painel do overlay (relativos a viewport); o frame ocupa 100% dele. */
+  protected readonly sizing = computed(() => smzSplitDialogSize(this.style()));
+
   protected readonly dx = signal(0);
   protected readonly dy = signal(0);
 
@@ -131,6 +137,11 @@ export class SmzDialogComponent implements OnDestroy {
     effect(() => {
       if (this.visible()) this.open();
       else this.dispose();
+    });
+    effect(() => {
+      const maximized = this.maximized();
+      const pane = this.sizing().pane;
+      this.overlayRef?.updateSize(maximized ? { width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh', minWidth: '0', minHeight: '0' } : { ...pane, maxWidth: pane.maxWidth ?? '95vw' });
     });
     effect(() => {
       const position = this.position();
@@ -191,6 +202,7 @@ export class SmzDialogComponent implements OnDestroy {
       hasBackdrop: modal,
       positionStrategy: this.strategyFor(this.position()),
       scrollStrategy: this.overlay.scrollStrategies.block(),
+      ...(this.maximized() ? { width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh' } : { ...this.sizing().pane, maxWidth: this.sizing().pane.maxWidth ?? '95vw' }),
     });
 
     SmzZIndex.set('modal', this.overlayRef.hostElement, 1100 + this.baseZIndex());

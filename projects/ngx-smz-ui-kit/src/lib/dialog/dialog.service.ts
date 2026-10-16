@@ -5,6 +5,7 @@ import { filter } from 'rxjs';
 import { SmzZIndex } from '../core/zindex';
 import { SMZ_DIALOG_CONTENT, SmzDialogFrameComponent } from './dialog-frame.component';
 import { SmzDialogConfig, SmzDialogRef } from './dialog-ref';
+import { smzSplitDialogSize } from './dialog-size';
 
 /**
  * Abre um componente dentro de um dialog modal (CDK Overlay). Substitui o `DialogService` do PrimeNG.
@@ -23,10 +24,15 @@ export class SmzDialogService {
     const ref = new SmzDialogRef<TResult>();
     const modal = resolved.modal !== false;
 
+    // Porcentagens (ex.: `width: '60%'`) sao relativas a viewport quando aplicadas ao painel do overlay.
+    const pane = smzSplitDialogSize(resolved.style, { width: resolved.width, height: resolved.height }).pane;
+
     const overlayRef = this.overlay.create({
       hasBackdrop: modal,
       positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically(),
       scrollStrategy: this.overlay.scrollStrategies.block(),
+      ...pane,
+      maxWidth: pane.maxWidth ?? '95vw',
     });
 
     if (resolved.baseZIndex != null) {
