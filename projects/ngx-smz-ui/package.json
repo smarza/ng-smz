@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/core",
-  "version": "21.9.0-next.20",
+  "version": "21.9.0-next.21",
   "peerDependencies": {
     "@ngx-smz/ui-kit": ">=21.9.0-0",
     "@angular/cdk": ">=21.0.0 <22.0.0",
