@@ -154,6 +154,10 @@ import {
           <ui-input-mask data-testid="mask-cnpj" mask="99.999.999/9999-99" [unmask]="true" [(ngModel)]="cnpj" />
           <span data-testid="mask-cnpj-model">{{ cnpj }}</span>
         </label>
+        <label class="flex flex-col gap-1 text-sm">Valor numérico no modelo
+          <ui-input-mask data-testid="mask-number" mask="9?9999999999" slotChar="" [autoClear]="false" characterPattern="([0-9])" [ngModel]="numericValue" />
+          <ui-input-mask data-testid="mask-zero" mask="9?9999999999" slotChar="" [autoClear]="false" characterPattern="([0-9])" [ngModel]="0" />
+        </label>
         <label class="flex flex-col gap-1 text-sm">Com máscara no modelo
           <ui-input-mask data-testid="mask-keep" mask="999.999.999-99" [(ngModel)]="kept" />
           <span data-testid="mask-keep-model">{{ kept }}</span>
@@ -267,6 +271,7 @@ export class UiKitExtrasDemoComponent {
   protected address: unknown = null;
   protected address2: unknown = null;
   protected addressList: unknown[] = [];
+  protected numericValue: number | null = 10;
   protected cpf: string | null = null;
   protected cnpj: string | null = null;
   protected kept: string | null = null;

@@ -67,4 +67,15 @@ test.describe('ui-input-mask (mascara fixa)', () => {
     await page.keyboard.press('Delete');
     await expect(field(page, 'mask-cpf')).toHaveValue('298.224.725-__');
   });
+
+  test('valor numerico no modelo (number, nao string) e exibido no campo', async ({ page }) => {
+    await expect(field(page, 'mask-number')).toHaveValue('10');
+    await expect(field(page, 'mask-zero')).toHaveValue('0');
+
+    // Editar continua funcionando a partir do valor exibido.
+    await field(page, 'mask-number').click();
+    await page.keyboard.press('End');
+    await page.keyboard.type('5');
+    await expect(field(page, 'mask-number')).toHaveValue('105');
+  });
 });

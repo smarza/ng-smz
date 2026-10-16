@@ -26,6 +26,7 @@ test.describe('SmzDialogsService sobre ui-drawer modal', () => {
     await page.getByTestId('drawer-open-form').click();
     const confirm = page.getByTestId('over-drawer-form-confirm');
     await expect(confirm).toBeVisible();
+    await settle(page);
     expect(await isTopmostAtCenter(page, confirm)).toBe(true);
     await confirm.click({ trial: true }); // actionability: falha se algo interceptar
   });
@@ -34,8 +35,8 @@ test.describe('SmzDialogsService sobre ui-drawer modal', () => {
     await page.getByTestId('drawer-open-message').click();
     const dialog = page.getByTestId('over-drawer-message');
     await expect(dialog).toBeVisible();
-    expect(await isTopmostAtCenter(page, dialog)).toBe(true);
     await settle(page);
+    expect(await isTopmostAtCenter(page, dialog)).toBe(true);
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('over-drawer-message')).toHaveCount(0);
     await expect(page.getByTestId('drawer-open-form')).toBeVisible(); // drawer segue aberto
@@ -43,6 +44,7 @@ test.describe('SmzDialogsService sobre ui-drawer modal', () => {
     await page.getByTestId('drawer-open-component').click();
     const ok = page.getByTestId('over-drawer-component-custom-ok');
     await expect(ok).toBeVisible();
+    await settle(page); // medir so depois da animacao de entrada (o centro do botao se move durante ela)
     expect(await isTopmostAtCenter(page, ok)).toBe(true);
     await ok.click();
     await expect(page.getByTestId('over-drawer-component')).toHaveCount(0);

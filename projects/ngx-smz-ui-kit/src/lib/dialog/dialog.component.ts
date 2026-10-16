@@ -141,7 +141,13 @@ export class SmzDialogComponent implements OnDestroy {
     effect(() => {
       const maximized = this.maximized();
       const pane = this.sizing().pane;
-      this.overlayRef?.updateSize(maximized ? { width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh', minWidth: '0', minHeight: '0' } : { ...pane, maxWidth: pane.maxWidth ?? '95vw' });
+      // `updateSize` do CDK so MESCLA as chaves recebidas: ao restaurar, height/max-height/min-* do maximizado
+      // (100vh, 0) sobrevivem se nao forem repostos explicitamente (vazio = remove o estilo inline).
+      this.overlayRef?.updateSize(maximized
+        ? { width: '100vw', height: '100vh', maxWidth: '100vw', maxHeight: '100vh', minWidth: '0', minHeight: '0' }
+        : { width: pane.width ?? '', height: pane.height ?? '', minWidth: pane.minWidth ?? '', minHeight: pane.minHeight ?? '', maxWidth: pane.maxWidth ?? '95vw', maxHeight: pane.maxHeight ?? '' });
+      // A estrategia global alinha por tamanho (flush a 100vh/100vw); reaplica para voltar ao alinhamento do `position`.
+      this.overlayRef?.updatePosition();
     });
     effect(() => {
       const position = this.position();

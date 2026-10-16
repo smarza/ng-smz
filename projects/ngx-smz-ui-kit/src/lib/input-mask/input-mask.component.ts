@@ -119,9 +119,13 @@ export class SmzInputMaskComponent extends SmzValueAccessor<string> {
     return text;
   });
 
-  public override writeValue(value: string | null): void {
-    super.writeValue(value);
-    this.entered.set(this.fitToSlots(value ?? ''));
+  /**
+   * Aceita `number` alem de `string` (ex.: `FormControl` com `5`): o valor e convertido para texto antes de distribuir
+   * nos slots, senao `text.length` e `undefined` e o campo abre vazio.
+   */
+  public override writeValue(value: string | number | null): void {
+    super.writeValue(value === null || value === undefined ? null : String(value));
+    this.entered.set(this.fitToSlots(value === null || value === undefined ? '' : String(value)));
   }
 
   protected onFocus(): void {
