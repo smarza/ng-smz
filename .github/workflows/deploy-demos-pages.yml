@@ -54,6 +54,7 @@ jobs:
       # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
       - name: Build workspace libraries for demos path mappings
         run: |
+          pnpm exec ng build ngx-smz-ui-kit --configuration development
           pnpm exec ng build ngx-smz-ui --configuration development
           pnpm exec ng build ngx-smz-ui-layout --configuration development
           pnpm exec ng build ngx-smz-ui-spec --configuration development
