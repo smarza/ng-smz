@@ -322,6 +322,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
   public maximize(): void {
     this.maximized = !this.maximized;
+    this.syncSizeAroundMaximize();
 
     if (!this.config.modal) {
       if (this.maximized) {
@@ -333,6 +334,35 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     }
 
     this.onMaximize.emit({ maximized: this.maximized });
+  }
+
+  /**
+   * O dialog tem tamanho automatico (segue o conteudo). Conteudo que fixa tamanho em px enquanto o dialog esta
+   * maximizado (tabelas, graficos, componentes que medem o contentor) o deixaria maior ao restaurar. Guarda o
+   * tamanho de antes de maximizar e, ao restaurar, o usa como teto (max-width/max-height): o dialog volta ao
+   * tamanho original e ainda pode encolher se o conteudo encolher. Tamanhos definidos pelo consumidor (`width`,
+   * `height`, `style`) sao respeitados e nao sao tocados.
+   */
+  private syncSizeAroundMaximize(): void {
+    const container = this.container;
+    if (!container) return;
+
+    container.style.removeProperty('max-width');
+    container.style.removeProperty('max-height');
+
+    if (this.maximized) {
+      this.preMaximizeContainerWidth = container.offsetWidth;
+      this.preMaximizeContainerHeight = container.offsetHeight;
+      return;
+    }
+
+    const style = (this.config.style ?? {}) as Record<string, unknown>;
+    if (this.preMaximizeContainerWidth > 0 && !this.config.width && style['width'] == null && style['maxWidth'] == null) {
+      container.style.maxWidth = `${this.preMaximizeContainerWidth}px`;
+    }
+    if (this.preMaximizeContainerHeight > 0 && !this.config.height && style['height'] == null && style['maxHeight'] == null) {
+      container.style.maxHeight = `${this.preMaximizeContainerHeight}px`;
+    }
   }
 
   public enableModality(): void {

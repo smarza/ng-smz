@@ -1,9 +1,21 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import {
   getDialogCustomButtonTestId,
   getDialogTestId,
   openDialogUseCase,
 } from '../helpers/demos-dialog-navigation';
+
+/** Caixa do elemento depois que animacoes/transicoes terminam (duas leituras seguidas iguais). */
+async function stableBox(locator: Locator): Promise<{ x: number; y: number; width: number; height: number }> {
+  let previous = await locator.boundingBox();
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    await locator.page().waitForTimeout(100);
+    const current = await locator.boundingBox();
+    if (previous && current && ['x', 'y', 'width', 'height'].every((key) => Math.abs(current[key as 'x'] - previous![key as 'x']) < 0.5)) return current;
+    previous = current;
+  }
+  throw new Error('dialog box did not stabilize');
+}
 
 test.describe('SmzDialogBuilder', () => {
   test('header-title exposes root, title, close, confirm and cancel test ids', async ({ page }) => {
@@ -84,6 +96,37 @@ test.describe('SmzDialogBuilder', () => {
 
     await expect(page.getByTestId(getDialogTestId(root, 'maximize'))).toBeVisible();
   });
+
+  for (const root of ['header-maximize', 'maximize-table']) {
+  test(`${root} restore returns to the original size and position`, async ({ page }) => {
+
+    await openDialogUseCase(page, root);
+
+    const dialog = page.getByTestId(getDialogTestId(root));
+    const before = await stableBox(dialog);
+
+    await page.getByTestId(getDialogTestId(root, 'maximize')).click();
+    await expect(page.getByTestId(getDialogTestId(root, 'restore'))).toBeVisible();
+    const maximized = await stableBox(dialog);
+    expect(maximized.width).toBeGreaterThan(before.width);
+
+    // Conteudo que mede o dialog maximizado e fixa tamanho em px (tabelas, graficos...) nao pode inflar o dialog restaurado.
+    await dialog.locator('.p-dialog-content').evaluate((content) => {
+      const filler = document.createElement('div');
+      filler.style.cssText = 'width: 1150px; height: 900px; flex: none;';
+      content.appendChild(filler);
+    });
+
+    await page.getByTestId(getDialogTestId(root, 'restore')).click();
+    await expect(page.getByTestId(getDialogTestId(root, 'maximize'))).toBeVisible();
+
+    const after = await stableBox(dialog);
+    expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(after.height - before.height)).toBeLessThanOrEqual(1);
+  });
+  }
 
   test('close-dialog custom button test id closes the dialog', async ({ page }) => {
     const root = 'close-dialog';
