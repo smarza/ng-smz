@@ -18,6 +18,7 @@ import {
   SmzSelectComponent,
   SmzSplitterComponent,
   SmzSplitterPanelComponent,
+  SmzUiTimelineComponent,
   SmzUiTreeNode,
 } from '@ngx-smz/ui-kit';
 
@@ -41,6 +42,7 @@ import {
     SmzSelectComponent,
     SmzSplitterComponent,
     SmzSplitterPanelComponent,
+    SmzUiTimelineComponent,
     ...SMZ_TREE_TABLE,
   ],
   template: `
@@ -169,6 +171,14 @@ import {
       </div>
     </section>
 
+    <section id="timeline-horizontal" class="mb-8">
+      <h2>Timeline horizontal alternate</h2>
+      <ui-timeline data-testid="timeline-h" [value]="statuses" layout="horizontal" align="alternate">
+        <ng-template smzTemplate="marker"><span class="tl-marker block h-4 w-4 rounded-full border-2 border-ui-primary bg-ui-surface-1"></span></ng-template>
+        <ng-template smzTemplate="content" let-status><span class="tl-content text-sm">{{ status }}</span></ng-template>
+      </ui-timeline>
+    </section>
+
     <section id="dialog-percent" class="mb-8">
       <h2>Dialog com largura em %</h2>
       <div class="flex gap-2">
@@ -200,6 +210,7 @@ export class UiKitExtrasDemoComponent {
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
   protected readonly dialogVisible = signal(false);
+  protected readonly statuses = ['Aguardando Confirmação de Valores', 'Em Conferência de Valores', 'Em Revisão', 'Aguardando Conferência de Fatura', 'Em Conferência de Fatura', 'Finalizada'];
   protected readonly pctVisible = signal(false);
   protected readonly pctWidth = signal('40%');
   protected openPct(width: string): void {
