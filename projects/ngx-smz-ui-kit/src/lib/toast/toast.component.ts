@@ -1,5 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, input, viewChild } from '@angular/core';
 import { SMZ_SOFT_TONE, SmzSeverity } from '../core/severity';
 import { SmzMessageService, SmzToastMessage } from './message.service';
 
@@ -36,6 +36,8 @@ const DEFAULT_LIFE = 3000;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgStyle],
   template: `
+    <!-- Camada na top layer (Popover API): overlays do CDK (drawer/dialog) ficam la e z-index nao os supera. -->
+    <div #layer popover="manual" class="pointer-events-none fixed inset-0 m-0 h-full w-full overflow-visible border-0 bg-transparent p-0">
     <div
       class="pointer-events-none fixed z-[2000] flex w-80 max-w-[95vw] flex-col gap-2"
       [class]="positionClasses()"
@@ -78,6 +80,7 @@ const DEFAULT_LIFE = 3000;
         </div>
       }
     </div>
+    </div>
   `,
 })
 export class SmzToastContainerComponent {
@@ -96,9 +99,24 @@ export class SmzToastContainerComponent {
     return this.service.messages().filter((message) => (key ? message.key === key : !message.key));
   });
 
+  private readonly layer = viewChild<ElementRef<HTMLElement & { showPopover?: () => void; hidePopover?: () => void }>>('layer');
+
   constructor() {
     effect(() => {
       for (const message of this.visibleMessages()) this.schedule(message);
+    });
+    // Abre a camada quando ha mensagens (reabrindo a cada mudanca para ficar acima de overlays abertos depois) e fecha quando nao ha.
+    effect(() => {
+      const count = this.visibleMessages().length;
+      const element = this.layer()?.nativeElement;
+      if (!element || typeof element.showPopover !== 'function') return;
+      try {
+        if (element.matches(':popover-open')) element.hidePopover?.();
+        if (count > 0) element.showPopover();
+      }
+      catch {
+        /* sem suporte: segue com z-index */
+      }
     });
 
     inject(DestroyRef).onDestroy(() => this.timers.forEach((timer) => clearTimeout(timer.handle)));

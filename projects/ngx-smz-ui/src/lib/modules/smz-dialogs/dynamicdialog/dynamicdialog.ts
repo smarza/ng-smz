@@ -240,6 +240,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       this.container = event.element as HTMLDivElement;
       this.wrapper = this.container.parentElement as HTMLElement;
       this.moveOnTop();
+      this.promoteToTopLayer();
       this.bindGlobalListeners();
 
       if (this.config.modal !== false) {
@@ -253,6 +254,26 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
         SmzDomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
       }
       break;
+    }
+  }
+
+  /**
+   * Overlays do CDK (ui-drawer, ui-dialog, menus...) vivem na top layer do navegador (Popover API), onde `z-index` nao
+   * adianta: um dialog fora dela fica SEMPRE atras do backdrop deles. Promove a mascara do dialog a `popover="manual"`:
+   * a top layer empilha pela ordem de abertura, entao um dialog aberto depois aparece acima do que ja estava aberto.
+   * Sem suporte a Popover API, segue so com z-index.
+   */
+  private promoteToTopLayer(): void {
+    const mask = this.maskViewChild?.nativeElement as (HTMLElement & { showPopover?: () => void; hidePopover?: () => void }) | undefined;
+    if (!mask || typeof mask.showPopover !== 'function') {
+      return;
+    }
+    try {
+      mask.setAttribute('popover', 'manual');
+      mask.showPopover();
+    }
+    catch {
+      mask.removeAttribute('popover');
     }
   }
 
@@ -425,17 +446,24 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
   }
 
   public bindDocumentEscapeListener(): void {
-    const maskEl = this.maskViewChild?.nativeElement as HTMLElement & { ownerDocument?: Document } | undefined;
-    const documentTarget: Document = maskEl?.ownerDocument ?? window.document;
-
-    const teardown = this.renderer.listen(documentTarget, 'keydown', (event: KeyboardEvent) => {
-      if (event.which === 27 && this.container) {
-        if (parseInt(this.container.style.zIndex, 10) === SmzZIndex.getCurrent()) {
-          this.hide();
-        }
+    // Captura na `window` (antes do listener no `body` do CDK): o ESC do dialog do topo fecha so ele e nao chega a um
+    // overlay do CDK aberto por baixo (ex.: ui-drawer), que fecharia junto.
+    const listener = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape' || !this.container) {
+        return;
       }
-    }) as (() => void) | undefined;
-    this.documentEscapeListener = teardown ?? null;
+      if (parseInt(this.container.style.zIndex, 10) !== SmzZIndex.getCurrent()) {
+        return;
+      }
+      event.stopPropagation();
+      const data = this.dialogConfig.data as { context?: { isLoading?: boolean } };
+      const dialogContext = data.context ?? (data as unknown as { _context?: { isLoading?: boolean } })['_context'];
+      if (!dialogContext?.isLoading) {
+        this.zone.run(() => this.hide());
+      }
+    };
+    window.addEventListener('keydown', listener, true);
+    this.documentEscapeListener = (): void => window.removeEventListener('keydown', listener, true);
   }
 
   public unbindDocumentEscapeListener(): void {

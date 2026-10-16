@@ -1,6 +1,8 @@
 import { NgFor } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { SmzDialogBuilder, SmzDialogsService } from '@ngx-smz/core';
+import { DelayedValidComponent } from '../dialog/delayed-valid.component';
 import {
   SMZ_TREE_TABLE,
   SmzButtonComponent,
@@ -8,6 +10,7 @@ import {
   SmzConfirmationService,
   SmzDatePickerComponent,
   SmzDialogComponent,
+  SmzDrawerComponent,
   SmzFileUploadComponent,
   SmzFloatLabelComponent,
   SmzInputMaskComponent,
@@ -32,6 +35,7 @@ import {
     SmzCardComponent,
     SmzDatePickerComponent,
     SmzDialogComponent,
+    SmzDrawerComponent,
     SmzFileUploadComponent,
     SmzFloatLabelComponent,
     SmzInputMaskComponent,
@@ -179,6 +183,22 @@ import {
       </ui-timeline>
     </section>
 
+    <section id="drawer-dialogs" class="mb-8">
+      <h2>Dialog do core sobre ui-drawer</h2>
+      <button smzButton label="Abrir drawer modal" data-testid="drawer-modal-open" (click)="drawerModal.set(true)"></button>
+      <button smzButton label="Abrir drawer não modal" data-testid="drawer-free-open" class="ml-2" (click)="drawerFree.set(true)"></button>
+      <ui-drawer data-testid="drawer-modal" header="Drawer" position="left" [modal]="true" [(visible)]="drawerModal">
+        <div class="flex flex-col gap-2">
+          <button smzButton label="Dialog form" data-testid="drawer-open-form" (click)="openOverDrawer('form')"></button>
+          <button smzButton label="Dialog mensagem" data-testid="drawer-open-message" (click)="openOverDrawer('message')"></button>
+          <button smzButton label="Dialog componente" data-testid="drawer-open-component" (click)="openOverDrawer('component')"></button>
+        </div>
+      </ui-drawer>
+      <ui-drawer data-testid="drawer-free" header="Drawer livre" position="right" [modal]="false" [(visible)]="drawerFree">
+        <button smzButton label="Dialog mensagem" data-testid="drawer-free-open-message" (click)="openOverDrawer('message')"></button>
+      </ui-drawer>
+    </section>
+
     <section id="dialog-percent" class="mb-8">
       <h2>Dialog com largura em %</h2>
       <div class="flex gap-2">
@@ -204,6 +224,24 @@ import {
 })
 export class UiKitExtrasDemoComponent {
   private readonly confirmation = inject(SmzConfirmationService);
+  private readonly dialogs = inject(SmzDialogsService);
+
+  protected readonly drawerModal = signal(false);
+  protected readonly drawerFree = signal(false);
+
+  protected openOverDrawer(kind: 'form' | 'message' | 'component'): void {
+    const builder = new SmzDialogBuilder<void>().withDialogTestId(`over-drawer-${kind}`).setTitle(`Dialog ${kind} sobre o drawer`).closeOnEscape();
+    if (kind === 'form') {
+      builder.form().group().text('a', 'A').group.form.dialog.buttons().confirm().buttons.dialog;
+    }
+    else if (kind === 'message') {
+      builder.message(['Mensagem sobre o drawer']);
+    }
+    else {
+      builder.component(DelayedValidComponent).dialog.buttons().custom('OK').withTestId('ok').closeDialog().buttons.dialog;
+    }
+    this.dialogs.open(builder.build());
+  }
 
   protected name = '';
   protected city: string | null = null;
