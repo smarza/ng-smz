@@ -38,7 +38,7 @@ const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
 
 /**
  * Tabela em arvore. Substitui o `p-treeTable` do PrimeNG.
- * Os templates `header`, `body`, `caption`, `footer`, `emptymessage` e `summary` usam `smzTemplate`;
+ * Os templates `colgroup`, `header`, `body`, `caption`, `footer`, `emptymessage` e `summary` usam `smzTemplate`;
  * o `body` recebe `let-rowNode let-rowData="rowData" let-columns="columns"`.
  *
  * <ui-tree-table [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="sel">
@@ -58,7 +58,10 @@ const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
       <div class="border-b border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
     }
     <div class="relative overflow-auto" [style.max-height]="scrollable() ? scrollHeight() : null">
-      <table class="w-full border-separate border-spacing-0 text-left [&_td]:border-b [&_td]:border-ui-line [&_td]:px-4 [&_td]:py-3 [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-ui-line [&_th]:bg-ui-surface-1 [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold" [class]="tableStyleClass() ?? ''">
+      <table class="w-full border-separate border-spacing-0 text-left [&_td]:border-b [&_td]:border-ui-line [&_td]:px-4 [&_td]:py-3 [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-ui-line [&_th]:bg-ui-surface-1 [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold" [class]="(colgroupTemplate() ? 'table-fixed ' : '') + (tableStyleClass() ?? '')">
+        @if (colgroupTemplate(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" />
+        }
         <thead>
           @if (headerTemplate(); as tpl) {
             <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" />
@@ -131,6 +134,8 @@ export class SmzTreeTableComponent {
 
   private readonly templates = contentChildren(SmzTemplateDirective);
   protected readonly headerTemplate = computed(() => smzFindTemplate(this.templates(), 'header'));
+  /** `<colgroup>` com as larguras das colunas (como no `p-treeTable`); quando existe, a tabela usa `table-layout: fixed`. */
+  protected readonly colgroupTemplate = computed(() => smzFindTemplate(this.templates(), 'colgroup'));
   protected readonly bodyTemplate = computed(() => smzFindTemplate(this.templates(), 'body'));
   protected readonly captionTemplate = computed(() => smzFindTemplate(this.templates(), 'caption'));
   protected readonly footerTemplate = computed(() => smzFindTemplate(this.templates(), 'footer'));

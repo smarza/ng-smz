@@ -17,6 +17,7 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 [Unreleased]
 
 ### Alterado
+- **`21.9.0-next.11`**: `ui-panel` ganha `toggler="icon"|"header"` (cabeçalho inteiro alterna, com teclado/aria-expanded; controles do template `icons` não alternam); `ui-tree-table` aceita `smzTemplate="colgroup"` (larguras por coluna; `table-layout: fixed` quando existe).
 - **`21.9.0-next.10`**: `ui-select` aceita `smzTemplate="item"` e `smzTemplate="selectedItem"`; `ui-multi-select` aceita `item` e `selectedItems` (paridade com `pTemplate` do `p-select`/`p-multiselect`). Sem template, mantém o `optionLabel`.
 - **`21.9.0-next.9`**: `ui-input-mask` com máscara de tamanho fixo (ex.: CPF `999.999.999-99`, CNPJ) aceitava só o primeiro dígito: o `maxlength` do `<input>` era igual ao tamanho do texto exibido (`5__.___.___-__`), então o navegador bloqueava qualquer inserção. Removido o `maxlength` (o excedente já era descartado por `fitToSlots`); e2e de digitação sequencial, colar, letras, backspace/delete no meio e `unmask`.
 - **`21.9.0-next.8`**: menus horizontais/sidebar dos layouts Athena, New-Athena e Hephaestus do core não emitem mais `<span class="p-ink">` nem `class="p-ripple"` (o CSS vinha do PrimeNG; sem ele o `p-ink` virava item solto do `<a>` flex e jogava o chevron do submenu para o meio e alargava os itens). Passam a usar `smzRipple` do kit. A catraca `check:primeng` agora falha se `p-ripple`/`p-ink` voltarem.

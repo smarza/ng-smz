@@ -60,6 +60,16 @@ import {
       <ui-panel header="Filtros (recolhível)" [toggleable]="true" class="max-w-xl">Conteúdo do painel.</ui-panel>
     </section>
 
+    <section id="panel-header" class="mb-8">
+      <h2>Panel com toggler no cabeçalho</h2>
+      <ui-panel data-testid="panel-header" header="Pedidos concluídos" [toggleable]="true" [collapsed]="true" toggler="header" class="max-w-xl" (beforeToggle)="toggleLog.set(toggleLog() + 'b')" (afterToggle)="toggleLog.set(toggleLog() + 'a')">
+        <ng-template smzTemplate="icons"><button type="button" data-testid="panel-extra" class="rounded border px-2 text-sm" (click)="extraClicks.set(extraClicks() + 1)">extra</button></ng-template>
+        Conteúdo do painel.
+      </ui-panel>
+      <p class="text-sm" data-testid="panel-log">{{ toggleLog() }}|{{ extraClicks() }}</p>
+      <ui-panel data-testid="panel-icon" header="Só pelo ícone" [toggleable]="true" [collapsed]="true" class="mt-3 max-w-xl">Conteúdo do painel (ícone).</ui-panel>
+    </section>
+
     <section id="float-label" class="mb-8">
       <h2>Float label</h2>
       <div class="flex flex-wrap gap-8 pt-6">
@@ -89,6 +99,7 @@ import {
       <h2>Tree table</h2>
       <input smzInputText class="mb-2 w-64" placeholder="Filtro global" data-testid="tt-filter" (input)="tt.filterGlobal($any($event.target).value)" />
       <ui-tree-table #tt [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="selection" [globalFilterFields]="['name', 'type']">
+        <ng-template smzTemplate="colgroup"><colgroup><col style="width: 3rem" /><col style="width: 20rem" /><col style="width: 8rem" /><col /></colgroup></ng-template>
         <ng-template smzTemplate="header" let-columns>
           <tr>
             <th class="w-10"><ui-tree-table-header-checkbox /></th>
@@ -178,6 +189,8 @@ export class UiKitExtrasDemoComponent {
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
   protected readonly dialogVisible = signal(false);
+  protected readonly toggleLog = signal('');
+  protected readonly extraClicks = signal(0);
   protected readonly addresses = [
     { street: 'Rua Moura Brasil', complement: 'ap 401', district: 'Laranjeiras', city: 'Rio de Janeiro' },
     { street: 'Av. Paulista', complement: 'cj 12', district: 'Bela Vista', city: 'São Paulo' },
