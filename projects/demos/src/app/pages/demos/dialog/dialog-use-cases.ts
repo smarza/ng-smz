@@ -77,6 +77,35 @@ function openHeaderWithMaximize(service: SmzDialogsService): void {
   );
 }
 
+function openMaximizeWithTable(service: SmzDialogsService): void {
+  const items = Array.from({ length: 14 }, (_, index) => ({
+    id: String(index + 1),
+    name: `Produto ${index + 1}`,
+    category: `Categoria ${(index % 4) + 1}`,
+    supplier: `Fornecedor ${(index % 5) + 1} com nome longo`,
+    price: `R$ ${(index + 1) * 12},90`,
+    stock: `${(index + 3) * 7}`,
+  }));
+  service.open(
+    new SmzDialogBuilder<void>()
+      .withDialogTestId('maximize-table')
+      .setTitle('Maximize com tabela')
+      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_LARGE', 'col-8')
+      .allowMaximize()
+      .table(of(items), new SmzTableBuilder<(typeof items)[number]>()
+        .columns()
+          .text('name', 'Nome').disableFilter().columns
+          .text('category', 'Categoria').disableFilter().columns
+          .text('supplier', 'Fornecedor').disableFilter().columns
+          .text('price', 'Preço').disableFilter().columns
+          .text('stock', 'Estoque').disableFilter().columns
+          .table
+        .build())
+      .build()
+  );
+}
+
 function openHeaderWithMinimize(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
@@ -765,6 +794,7 @@ export const DIALOG_USE_CASE_SECTIONS: DialogUseCaseSection[] = [
       { id: 'header-title', title: 'With title', description: 'Dialog com título padrão.', open: openHeaderWithTitle, snippet: SNIPPET_HEADER_TITLE },
       { id: 'header-hidden', title: 'Hidden header', description: 'Header oculto, apenas botões.', open: openHeaderHidden, snippet: SNIPPET_HEADER_HIDDEN },
       { id: 'header-maximize', title: 'Maximize', description: 'Botão de maximizar no header.', open: openHeaderWithMaximize, snippet: SNIPPET_HEADER_MAXIMIZE },
+      { id: 'maximize-table', title: 'Maximize com tabela', description: 'Maximizar e restaurar um dialog com conteúdo largo volta ao tamanho original.', open: openMaximizeWithTable, snippet: SNIPPET_HEADER_MAXIMIZE },
       { id: 'header-minimize', title: 'Minimize', description: 'Botão de minimizar no header.', open: openHeaderWithMinimize, snippet: SNIPPET_HEADER_MINIMIZE },
     ],
   },
