@@ -13,6 +13,10 @@
         "../../dist/ngx-smz-ui",
         "../../projects/ngx-smz-ui/src/public-api.ts"
       ],
+      "@ngx-smz/ui-kit": [
+        "../../dist/ngx-smz-ui-kit",
+        "../../projects/ngx-smz-ui-kit/src/public-api.ts"
+      ],
       "@ngx-smz/layout": [
         "../../dist/ngx-smz-ui-layout",
         "../../projects/ngx-smz-ui-layout/src/public-api.ts"
