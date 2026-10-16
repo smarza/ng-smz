@@ -16,18 +16,29 @@ function tokensOf(value: string | null | undefined): string[] {
   return (value ?? '').split(/\s+/).filter(Boolean);
 }
 
-function hasPrefix(tokens: string[], prefixes: string[]): boolean {
-  return tokens.some((token) => prefixes.some((prefix) => token.startsWith(prefix)));
+/**
+ * Utilitario de padding de verdade (`p-4`, `px-[3px]`, `pl-px`, `px-input-x`), e nao uma classe qualquer que
+ * so comeca com "p-" (`p-col-12`, `p-column-filter`, ...), que nao pode remover o padding base do componente.
+ */
+const PADDING_UTILITY = /^p([xytblrse]?)-(?:\d|\[|px$|auto$|input-|control-)/;
+
+function isPadding(token: string, sides: string[]): boolean {
+  const match = PADDING_UTILITY.exec(token);
+  return match !== null && sides.includes(`p${match[1]}`);
+}
+
+function hasPadding(tokens: string[], sides: string[]): boolean {
+  return tokens.some((token) => isPadding(token, sides));
 }
 
 /** Resolve o padding de um eixo (x ou y) quando o consumidor sobrescreve so um lado. */
 function resolveAxis(token: string, axis: 'x' | 'y', extra: string[]): string | null | undefined {
-  const all = hasPrefix(extra, ['p-']);
-  const both = hasPrefix(extra, [`p${axis}-`]);
-  const sides = axis === 'x' ? ['pl-', 'ps-'] : ['pt-'];
-  const otherSides = axis === 'x' ? ['pr-', 'pe-'] : ['pb-'];
-  const first = hasPrefix(extra, sides);
-  const second = hasPrefix(extra, otherSides);
+  const all = hasPadding(extra, ['p']);
+  const both = hasPadding(extra, [`p${axis}`]);
+  const sides = axis === 'x' ? ['pl', 'ps'] : ['pt'];
+  const otherSides = axis === 'x' ? ['pr', 'pe'] : ['pb'];
+  const first = hasPadding(extra, sides);
+  const second = hasPadding(extra, otherSides);
   const value = token.slice(3);
 
   if (all || both || (first && second)) return null;
