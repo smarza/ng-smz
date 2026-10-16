@@ -48,6 +48,8 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   @Output() public selectionChange: EventEmitter<any> = new EventEmitter<any>();
+  /** Validade da tabela (selecao obrigatoria). O `state` pode ser substituido por uma copia internamente, entao a validade tambem sai por aqui. */
+  @Output() public validChange: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Output() public filterChange: EventEmitter<any> = new EventEmitter<any>();
   @Output() public columnVisibilityChange: EventEmitter<string[]> = new EventEmitter<string[]>();
   @Output() public create: EventEmitter<any> = new EventEmitter<any>();
@@ -783,6 +785,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
 
     if (this.state.caption.rowSelection.validationMode === 'required') {
       this.state.isValid = event.length > 0;
+      this.validChange.emit(this.state.isValid);
     }
   }
 

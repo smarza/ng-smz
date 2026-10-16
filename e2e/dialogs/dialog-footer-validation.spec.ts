@@ -19,3 +19,26 @@ test.describe('SmzDialogBuilder dependsOnValidation com componente assincrono', 
     await expect(page.getByTestId(getDialogTestId(root))).toHaveCount(0);
   });
 });
+
+test.describe('SmzDialogBuilder tabela com selecao obrigatoria', () => {
+  test('confirm so executa o callback depois de marcar uma linha', async ({ page }) => {
+    const root = 'table-selection-required';
+    await openDialogUseCase(page, root);
+
+    const confirm = page.getByTestId(getDialogTestId(root, 'confirm'));
+    await expect(confirm).toBeVisible();
+
+    // Sem selecao: o clique nao confirma (e o callback nao roda).
+    await confirm.click();
+    await expect(page.locator('body')).not.toHaveAttribute('data-dlg-confirmed', 'yes');
+    await expect(page.getByTestId(getDialogTestId(root))).toBeVisible();
+
+    // Marca uma linha: o consumidor recebe a selecao e o confirm passa a funcionar.
+    await page.getByTestId(getDialogTestId(root)).locator('p-tableCheckbox .p-checkbox-box').first().click();
+    await expect(page.locator('body')).toHaveAttribute('data-dlg-selection', '1');
+
+    await confirm.click();
+    await expect(page.locator('body')).toHaveAttribute('data-dlg-confirmed', 'yes');
+    await expect(page.getByTestId(getDialogTestId(root))).toHaveCount(0);
+  });
+});

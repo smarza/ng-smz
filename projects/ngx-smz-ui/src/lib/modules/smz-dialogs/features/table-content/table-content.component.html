@@ -5,4 +5,4 @@
     }
   </div>
 }
-<smz-ui-table #smzdt [items]="items$ | async" [state]="state"></smz-ui-table>
+<smz-ui-table #smzdt [items]="items$ | async" [state]="state" (validChange)="tableValid = $event"></smz-ui-table>

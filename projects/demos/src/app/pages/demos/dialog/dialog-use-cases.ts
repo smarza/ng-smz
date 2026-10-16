@@ -1,4 +1,5 @@
-import { SmzDialogBuilder, SmzDialogsService } from '@ngx-smz/core';
+import { SmzDialogBuilder, SmzDialogsService, SmzTableBuilder } from '@ngx-smz/core';
+import { of } from 'rxjs';
 import { DelayedValidComponent } from './delayed-valid.component';
 
 export interface DialogUseCase {
@@ -280,6 +281,35 @@ function openCloseDialogButton(service: SmzDialogsService): void {
         .custom('CLOSE')
           .withTestId('close')
           .closeDialog()
+          .buttons
+        .dialog
+      .build()
+  );
+}
+
+function openTableSelectionRequired(service: SmzDialogsService): void {
+  const items = [{ id: '1', name: 'Alpha' }, { id: '2', name: 'Beta' }];
+  service.open(
+    new SmzDialogBuilder<void>()
+      .withDialogTestId('table-selection-required')
+      .setTitle('Selecione ao menos um item')
+      .table(of(items), new SmzTableBuilder<{ id: string; name: string }>()
+        .withTableTestId('dlg-table')
+        .allowDefaultMultiSelection()
+        .setSelectionAsRequired()
+        .setMultiSelectionCallback((selection) => {
+          document.body.dataset['dlgSelection'] = (selection as { id: string }[]).map((item) => item.id).join(',');
+        })
+        .columns()
+          .text('name', 'Nome', '16em')
+            .disableFilter()
+            .columns
+          .table
+        .build())
+      .buttons()
+        .confirm('VERIFICAR')
+          .dependsOnValidation()
+          .callback(() => { document.body.dataset['dlgConfirmed'] = 'yes'; })
           .buttons
         .dialog
       .build()
@@ -759,6 +789,7 @@ export const DIALOG_USE_CASE_SECTIONS: DialogUseCaseSection[] = [
       { id: 'styled-buttons', title: 'Styled buttons', description: 'Botões com classes PrimeNG.', open: openStyledButtons, snippet: SNIPPET_STYLED_BUTTONS },
       { id: 'topbar-buttons', title: 'Topbar buttons', description: 'Botões no header do dialog.', open: openTopbarButtons, snippet: SNIPPET_TOPBAR_BUTTONS },
       { id: 'close-dialog', title: 'Close dialog button', description: 'Botão custom que fecha o dialog.', open: openCloseDialogButton, snippet: SNIPPET_CLOSE_DIALOG },
+      { id: 'table-selection-required', title: 'Tabela com seleção obrigatória', description: 'Confirm depende de selecionar ao menos uma linha.', open: openTableSelectionRequired, snippet: SNIPPET_DEPENDS_VALIDATION },
       { id: 'depends-validation-delayed', title: 'Depends on validation (assíncrono)', description: 'Componente injetado que vira válido depois de 1,5 s.', open: openDependsOnValidationDelayed, snippet: SNIPPET_DEPENDS_VALIDATION },
       { id: 'depends-validation', title: 'Depends on validation', description: 'Botão habilitado só quando form válido.', open: openDependsOnValidation, snippet: SNIPPET_DEPENDS_VALIDATION },
     ],
