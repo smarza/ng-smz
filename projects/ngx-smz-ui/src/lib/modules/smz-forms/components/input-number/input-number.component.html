@@ -10,11 +10,11 @@
 
 <div class="input_inner__wrapper">
   @if (!input.useFraction) {
-    <ui-input-mask class="smz__input_value flex-1" slotChar="" [autoClear]="false" mask="9?9999999999999999999999999999999" characterPattern="([0-9])" [id]="input.propertyName" [smzAutoFocus]="input.autoFocus" [formControl]="control" (blurred)="onInputMaskBlur()" (inputed)="onInputMaskInput()">
+    <ui-input-mask class="smz__input_value flex-1" slotChar="" [autoClear]="false" mask="9?9999999999999999999999999999999" characterPattern="([0-9])" [inputId]="input.propertyName" [name]="input.propertyName" [smzAutoFocus]="input.autoFocus" [formControl]="control" (blurred)="onInputMaskBlur()" (inputed)="onInputMaskInput()">
     </ui-input-mask>
   }
   @if (input.useFraction) {
-    <ui-input-number class="smz__input_value flex-1" [formControl]="control" [locale]="input.locale" [minFractionDigits]="input.minFractionDigits" [maxFractionDigits]="input.maxFractionDigits" [useGrouping]="input.useGrouping" [id]="input.propertyName" [smzAutoFocus]="input.autoFocus" (inputed)="onInput($event)">
+    <ui-input-number class="smz__input_value flex-1" [formControl]="control" [locale]="input.locale" [minFractionDigits]="input.minFractionDigits" [maxFractionDigits]="input.maxFractionDigits" [useGrouping]="input.useGrouping" [inputId]="input.propertyName" [name]="input.propertyName" [smzAutoFocus]="input.autoFocus" (inputed)="onInput($event)">
     </ui-input-number>
   }
   <smz-validation-messages [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>

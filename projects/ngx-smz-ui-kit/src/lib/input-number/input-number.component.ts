@@ -43,6 +43,7 @@ export interface SmzInputNumberInputEvent {
         class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
         [class.pr-14]="showButtons()"
         [attr.id]="inputId() || null"
+        [attr.name]="name() || null"
         [attr.placeholder]="placeholder() || null"
         [attr.aria-valuemin]="min()"
         [attr.aria-valuemax]="max()"
@@ -103,6 +104,7 @@ export class SmzInputNumberComponent extends SmzValueAccessor<number> {
   public readonly placeholder = input<string | null | undefined>('');
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly inputId = input<string | null | undefined>('');
+  public readonly name = input<string | null | undefined>('');
 
   public readonly inputed = output<SmzInputNumberInputEvent>();
   public readonly keyDown = output<KeyboardEvent>();

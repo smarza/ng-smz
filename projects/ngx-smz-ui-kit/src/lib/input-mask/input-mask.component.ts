@@ -46,6 +46,7 @@ interface ParsedMask {
       [attr.type]="type()"
       class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger"
       [attr.id]="inputId() || null"
+      [attr.name]="name() || null"
       [attr.placeholder]="placeholder() || null"
       [disabled]="isDisabled()"
       [readOnly]="readonly()"
@@ -66,6 +67,7 @@ export class SmzInputMaskComponent extends SmzValueAccessor<string> {
   public readonly placeholder = input<string | null | undefined>('');
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly inputId = input<string | null | undefined>('');
+  public readonly name = input<string | null | undefined>('');
   /** Tipo do `<input>` nativo (`text`, `tel`, `password`...). */
   public readonly type = input<string>('text');
 
