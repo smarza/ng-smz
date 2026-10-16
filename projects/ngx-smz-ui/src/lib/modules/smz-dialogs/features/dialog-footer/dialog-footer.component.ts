@@ -1,7 +1,7 @@
 /* eslint-disable no-console -- debug logging controlled by GlobalInjector.config.debugMode */
 /* eslint-disable no-underscore-dangle -- _context is part of dialog data API */
 /* eslint-disable @angular-eslint/directive-selector -- confirmOnEnter is custom directive name */
-import { ChangeDetectorRef, Component, DestroyRef, Directive, ElementRef, HostListener, inject, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, Directive, ElementRef, HostListener, inject, Input, NgZone, OnInit, ViewEncapsulation } from '@angular/core';
 import { SmzDynamicDialogConfig, SmzDialogCustomButton } from '../../models/smz-dialogs';
 import { buildSmzDialogCustomButtonTestId, buildSmzDialogTestId } from '../../models/smz-dialog-test-ids';
 import { DynamicDialogRef } from '../../dynamicdialog/dynamicdialog-ref';
@@ -46,7 +46,38 @@ export class DialogFooterComponent implements OnInit {
         private actions$: Actions,
         private store: Store) { }
 
+  private readonly ngZone = inject(NgZone);
+
   public ngOnInit(): void {
+    this.watchValidity();
+  }
+
+  /**
+   * `isValid` dos componentes injetados e um campo comum (nao signal): sem zone.js (zoneless) mudar `instance.isValid`
+   * nao agenda deteccao de mudancas, e o `[disabled]` dos botoes `dependsOnValidation` ficava defasado ate a proxima
+   * interacao. Enquanto houver botao que depende de validacao, a validade e amostrada e o footer e marcado quando muda.
+   */
+  private watchValidity(): void {
+    const context = this.dialogConfig.data?._context;
+    const dependsOnValidation = (context?.customButtons ?? []).some((button: SmzDialogCustomButton<unknown>) => button.dependsOnValidation)
+      || context?.builtInButtons?.confirmDependsOnValidation
+      || context?.builtInButtons?.okDependsOnValidation
+      || context?.builtInButtons?.saveDependsOnValidation;
+    if (!dependsOnValidation) {
+      return;
+    }
+
+    let last = this.isValid();
+    this.ngZone.runOutsideAngular(() => {
+      const handle = setInterval(() => {
+        const current = this.isValid();
+        if (current !== last) {
+          last = current;
+          this.ngZone.run(() => this.cdf.markForCheck());
+        }
+      }, 150);
+      this.destroyRef.onDestroy(() => clearInterval(handle));
+    });
   }
 
   public buildDialogTestId(suffix: string): string | null {

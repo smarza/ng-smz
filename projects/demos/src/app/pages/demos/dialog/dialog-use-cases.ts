@@ -1,4 +1,5 @@
 import { SmzDialogBuilder, SmzDialogsService } from '@ngx-smz/core';
+import { DelayedValidComponent } from './delayed-valid.component';
 
 export interface DialogUseCase {
   id: string;
@@ -278,6 +279,23 @@ function openCloseDialogButton(service: SmzDialogsService): void {
       .buttons()
         .custom('CLOSE')
           .withTestId('close')
+          .closeDialog()
+          .buttons
+        .dialog
+      .build()
+  );
+}
+
+function openDependsOnValidationDelayed(service: SmzDialogsService): void {
+  service.open(
+    new SmzDialogBuilder<void>()
+      .withDialogTestId('depends-validation-delayed')
+      .setTitle('Depends On Validation (componente valida depois)')
+      .component(DelayedValidComponent).dialog
+      .buttons()
+        .custom('CRIAR')
+          .withTestId('create')
+          .dependsOnValidation()
           .closeDialog()
           .buttons
         .dialog
@@ -741,6 +759,7 @@ export const DIALOG_USE_CASE_SECTIONS: DialogUseCaseSection[] = [
       { id: 'styled-buttons', title: 'Styled buttons', description: 'Botões com classes PrimeNG.', open: openStyledButtons, snippet: SNIPPET_STYLED_BUTTONS },
       { id: 'topbar-buttons', title: 'Topbar buttons', description: 'Botões no header do dialog.', open: openTopbarButtons, snippet: SNIPPET_TOPBAR_BUTTONS },
       { id: 'close-dialog', title: 'Close dialog button', description: 'Botão custom que fecha o dialog.', open: openCloseDialogButton, snippet: SNIPPET_CLOSE_DIALOG },
+      { id: 'depends-validation-delayed', title: 'Depends on validation (assíncrono)', description: 'Componente injetado que vira válido depois de 1,5 s.', open: openDependsOnValidationDelayed, snippet: SNIPPET_DEPENDS_VALIDATION },
       { id: 'depends-validation', title: 'Depends on validation', description: 'Botão habilitado só quando form válido.', open: openDependsOnValidation, snippet: SNIPPET_DEPENDS_VALIDATION },
     ],
   },

@@ -32,7 +32,7 @@
         @for (customButton of context.customButtons; track customButton) {
           <!-- DependsOnValidation -->
           @if (customButton.visible == null || customButton.visible) {
-            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
+            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
             </button>
           }
         }
