@@ -162,7 +162,7 @@ test.describe('SmzFormInputBuilder', () => {
 
   test('validators — range on number', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-validator-range');
-    const field = page.locator('ui-input-mask#rangeField input');
+    const field = page.locator('ui-input-mask input#rangeField');
     await field.click();
     await field.fill('3');
     await field.blur();
@@ -198,7 +198,7 @@ test.describe('SmzFormInputBuilder', () => {
 
   test('validators — required clears calendar showButtonBar', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-input-builder-validator-required-calendar');
-    await expect(page.locator('ui-date-picker#reqCal .smz-datepicker-buttonbar')).toHaveCount(0);
+    await expect(page.locator('ui-date-picker:has(input#reqCal) .smz-datepicker-buttonbar')).toHaveCount(0);
   });
 
   test('placeAt — moves control before referenced property', async ({ page }) => {
