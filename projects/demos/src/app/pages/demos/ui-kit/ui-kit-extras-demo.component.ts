@@ -11,6 +11,7 @@ import {
   SmzFileUploadComponent,
   SmzFloatLabelComponent,
   SmzInputMaskComponent,
+  SmzMultiSelectComponent,
   SmzInputTextDirective,
   SmzPanelComponent,
   SmzProgressSpinnerComponent,
@@ -33,6 +34,7 @@ import {
     SmzFileUploadComponent,
     SmzFloatLabelComponent,
     SmzInputMaskComponent,
+    SmzMultiSelectComponent,
     SmzInputTextDirective,
     SmzPanelComponent,
     SmzProgressSpinnerComponent,
@@ -142,6 +144,20 @@ import {
       </div>
     </section>
 
+    <section id="select-templates" class="mb-8">
+      <h2>Select com templates (item / selectedItem / selectedItems)</h2>
+      <div class="flex flex-wrap gap-6">
+        <ui-select data-testid="sel-address" class="w-96" [options]="addresses" optionLabel="street" [(ngModel)]="address">
+          <ng-template smzTemplate="selectedItem" let-item><span data-testid="sel-address-selected">{{ item.street }}, {{ item.complement }}, <b>{{ item.district }}</b> - {{ item.city }}</span></ng-template>
+          <ng-template smzTemplate="item" let-item><span class="sel-address-item">{{ item.street }} <small>({{ item.city }})</small></span></ng-template>
+        </ui-select>
+        <ui-select data-testid="sel-plain" class="w-96" [options]="addresses" optionLabel="street" [(ngModel)]="address2" />
+        <ui-multi-select data-testid="msel-address" class="w-96" [options]="addresses" optionLabel="street" dataKey="street" [(ngModel)]="addressList">
+          <ng-template smzTemplate="selectedItems" let-values><span data-testid="msel-address-selected">{{ values.length }} endereço(s): {{ values[0].district }}</span></ng-template>
+        </ui-multi-select>
+      </div>
+    </section>
+
     <section id="confirm" class="mb-8">
       <h2>Confirmação</h2>
       <button smzButton severity="danger" label="Excluir…" (click)="confirm()"></button>
@@ -162,6 +178,13 @@ export class UiKitExtrasDemoComponent {
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
   protected readonly dialogVisible = signal(false);
+  protected readonly addresses = [
+    { street: 'Rua Moura Brasil', complement: 'ap 401', district: 'Laranjeiras', city: 'Rio de Janeiro' },
+    { street: 'Av. Paulista', complement: 'cj 12', district: 'Bela Vista', city: 'São Paulo' },
+  ];
+  protected address: unknown = null;
+  protected address2: unknown = null;
+  protected addressList: unknown[] = [];
   protected cpf: string | null = null;
   protected cnpj: string | null = null;
   protected kept: string | null = null;

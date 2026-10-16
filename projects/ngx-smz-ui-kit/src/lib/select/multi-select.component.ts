@@ -2,7 +2,7 @@
 /* eslint-disable max-len -- classes Tailwind nos templates */
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument */
 import { Overlay } from '@angular/cdk/overlay';
-import { NgClass, NgStyle } from '@angular/common';
+import { NgClass, NgStyle, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +12,7 @@ import {
   ViewContainerRef,
   booleanAttribute,
   computed,
+  contentChildren,
   forwardRef,
   inject,
   input,
@@ -24,6 +25,7 @@ import { SmzAnchoredPanel } from '../core/anchored-panel';
 import { smzUniqueId } from '../core/object-utils';
 import { filterOptions, optionDisabled, optionLabel, optionValue, sameValue, SmzFilterMode, SmzOptionConfig } from '../core/option-utils';
 import { SmzValueAccessor } from '../core/value-accessor';
+import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directive';
 import { SmzInputTextDirective } from '../input/input.directives';
 
 export interface SmzMultiSelectChangeEvent {
@@ -40,7 +42,7 @@ export interface SmzMultiSelectChangeEvent {
 @Component({
   selector: 'ui-multi-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, NgStyle, SmzInputTextDirective],
+  imports: [NgClass, NgStyle, NgTemplateOutlet, SmzInputTextDirective],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzMultiSelectComponent), multi: true }],
   host: { class: 'block min-w-0' },
   template: `
@@ -59,7 +61,13 @@ export interface SmzMultiSelectChangeEvent {
       (keydown)="onKeydown($event)"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-fg-subtle]="selectedOptions().length === 0">{{ displayLabel() }}</span>
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-fg-subtle]="selectedOptions().length === 0">
+        @if (selectedOptions().length > 0 && selectedItemsTemplate(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: selectedValues(), options: selectedOptions() }" />
+        } @else {
+          {{ displayLabel() }}
+        }
+      </span>
       @if (showClear() && selectedOptions().length > 0 && !isDisabled()) {
         <span
           role="button"
@@ -129,7 +137,13 @@ export interface SmzMultiSelectChangeEvent {
                   <path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
-              <span class="min-w-0 flex-1 truncate">{{ labelOf(option) }}</span>
+              <span class="min-w-0 flex-1 truncate">
+                @if (itemTemplate(); as tpl) {
+                  <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: option, index: index }" />
+                } @else {
+                  {{ labelOf(option) }}
+                }
+              </span>
             </li>
           }
           @empty {
@@ -185,6 +199,11 @@ export class SmzMultiSelectComponent extends SmzValueAccessor<any[]> implements 
   protected readonly visibleOptions = computed(() =>
     filterOptions(this.options() ?? [], this.filterText(), { ...this.config(), filterBy: this.filterBy(), mode: this.filterMatchMode() }),
   );
+
+  /** Templates opcionais: `item` (linha da lista) e `selectedItems` (valor exibido no campo; `$implicit` = valores selecionados), como no `p-multiselect`. */
+  private readonly templates = contentChildren(SmzTemplateDirective);
+  protected readonly itemTemplate = computed(() => smzFindTemplate(this.templates(), 'item'));
+  protected readonly selectedItemsTemplate = computed(() => smzFindTemplate(this.templates(), 'selectedItems'));
 
   protected readonly selectedValues = computed<any[]>(() => (Array.isArray(this.current()) ? (this.current() as any[]) : []));
   protected readonly selectedOptions = computed(() =>
