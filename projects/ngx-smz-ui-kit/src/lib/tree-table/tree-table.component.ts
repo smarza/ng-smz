@@ -448,24 +448,31 @@ export class SmzTreeTableHeaderCheckboxComponent {
 /** Cabecalho ordenavel: `<th [smzTtSortableColumn]="'nome'">Nome <ui-tree-table-sort-icon field="nome" /></th>`. */
 @Directive({
   selector: 'th[smzTtSortableColumn]',
-  host: { class: 'cursor-pointer select-none', '(click)': 'table.sortBy(field())', '[attr.aria-sort]': 'ariaSort()' },
+  host: {
+    '[class]': 'classes()',
+    '[class.p-highlight]': 'sorted()',
+    '(click)': 'table.sortBy(field())',
+    '[attr.aria-sort]': 'ariaSort()',
+  },
 })
 export class SmzTreeTableSortableColumnDirective {
   protected readonly table = inject(SmzTreeTableComponent);
   public readonly field = input.required<string>({ alias: 'smzTtSortableColumn' });
-  protected ariaSort(): string {
-    return this.table.sortField() === this.field() ? (this.table.sortOrder() === 1 ? 'ascending' : 'descending') : 'none';
-  }
+
+  /** Coluna ordenada agora (inclui o `sortField`/`sortOrder` iniciais da tabela, sem precisar de clique). */
+  protected readonly sorted = computed(() => this.table.sortField() === this.field());
+  protected readonly classes = computed(() => 'cursor-pointer select-none ' + (this.sorted() ? 'bg-ui-primary/10 text-ui-primary' : ''));
+  protected readonly ariaSort = computed(() => (this.sorted() ? (this.table.sortOrder() === 1 ? 'ascending' : 'descending') : 'none'));
 }
 
 @Component({
   selector: 'ui-tree-table-sort-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'ml-1 inline-flex align-middle text-ui-fg-muted' },
+  host: { class: 'ml-1 inline-flex align-middle text-ui-fg-muted', '[attr.data-sort-dir]': 'dir()' },
   template: `
     <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true">
-      <path d="M5 6l3-3 3 3" [attr.stroke]="dir() === 1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M5 10l3 3 3-3" [attr.stroke]="dir() === -1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5 6l3-3 3 3" [attr.stroke]="dir() === 1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" [attr.stroke-width]="dir() === 1 ? 2.25 : 1.5" [attr.opacity]="dir() === -1 ? 0.3 : 1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5 10l3 3 3-3" [attr.stroke]="dir() === -1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" [attr.stroke-width]="dir() === -1 ? 2.25 : 1.5" [attr.opacity]="dir() === 1 ? 0.3 : 1" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   `,
 })

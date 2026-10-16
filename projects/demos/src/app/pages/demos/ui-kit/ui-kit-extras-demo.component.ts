@@ -100,7 +100,7 @@ import {
     <section id="tree-table" class="mb-8">
       <h2>Tree table</h2>
       <input smzInputText class="mb-2 w-64" placeholder="Filtro global" data-testid="tt-filter" (input)="tt.filterGlobal($any($event.target).value)" />
-      <ui-tree-table #tt [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="selection" [globalFilterFields]="['name', 'type']">
+      <ui-tree-table #tt [value]="nodes" [columns]="cols" selectionMode="checkbox" [(selection)]="selection" [globalFilterFields]="['name', 'type']" sortField="name" [sortOrder]="-1">
         <ng-template smzTemplate="colgroup"><colgroup><col style="width: 3rem" /><col style="width: 20rem" /><col style="width: 8rem" /><col /></colgroup></ng-template>
         <ng-template smzTemplate="header" let-columns>
           <tr>

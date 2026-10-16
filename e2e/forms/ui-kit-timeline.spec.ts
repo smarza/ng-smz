@@ -26,3 +26,26 @@ test('ui-timeline horizontal alternate: marcadores na mesma linha e conteudo alt
   const gaps = await timeline.locator('.tl-item').evaluateAll((nodes) => nodes.slice(1).map((node, index) => Math.round(node.getBoundingClientRect().left - nodes[index].getBoundingClientRect().right)));
   gaps.forEach((gap) => expect(Math.abs(gap)).toBeLessThanOrEqual(1));
 });
+
+test('ui-tree-table: sortField/sortOrder iniciais refletem no cabecalho e no icone sem clique', async ({ page }) => {
+  await page.goto('/ui-kit-extras');
+  const table = page.locator('#tree-table ui-tree-table');
+  const nameHeader = table.locator('th', { hasText: 'Nome' });
+
+  await expect(nameHeader).toHaveAttribute('aria-sort', 'descending');
+  await expect(nameHeader).toHaveClass(/p-highlight/);
+  await expect(nameHeader).toHaveClass(/text-ui-primary/);
+  await expect(nameHeader.locator('ui-tree-table-sort-icon')).toHaveAttribute('data-sort-dir', '-1');
+
+  // Colunas sem ordenacao ficam neutras.
+  await expect(table.locator('th', { hasText: 'Tamanho' })).not.toHaveClass(/p-highlight/);
+
+  // Primeira linha da raiz reflete a ordem inicial (descendente por nome): "Imagens" antes de "Documentos".
+  const firstRoot = await table.locator('tbody tr').first().locator('td').nth(1).innerText();
+  expect(firstRoot).toContain('Imagens');
+
+  // Clicar alterna para ascendente e atualiza o estado.
+  await nameHeader.click();
+  await expect(nameHeader).toHaveAttribute('aria-sort', 'ascending');
+  await expect(nameHeader.locator('ui-tree-table-sort-icon')).toHaveAttribute('data-sort-dir', '1');
+});
