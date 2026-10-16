@@ -10,6 +10,7 @@ import {
   SmzDialogComponent,
   SmzFileUploadComponent,
   SmzFloatLabelComponent,
+  SmzInputMaskComponent,
   SmzInputTextDirective,
   SmzPanelComponent,
   SmzProgressSpinnerComponent,
@@ -31,6 +32,7 @@ import {
     SmzDialogComponent,
     SmzFileUploadComponent,
     SmzFloatLabelComponent,
+    SmzInputMaskComponent,
     SmzInputTextDirective,
     SmzPanelComponent,
     SmzProgressSpinnerComponent,
@@ -122,6 +124,24 @@ import {
       </div>
     </section>
 
+    <section id="input-mask" class="mb-8">
+      <h2>Input mask (máscara fixa + unmask)</h2>
+      <div class="flex flex-wrap gap-6">
+        <label class="flex flex-col gap-1 text-sm">CPF
+          <ui-input-mask data-testid="mask-cpf" mask="999.999.999-99" [unmask]="true" [(ngModel)]="cpf" />
+          <span data-testid="mask-cpf-model">{{ cpf }}</span>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">CNPJ
+          <ui-input-mask data-testid="mask-cnpj" mask="99.999.999/9999-99" [unmask]="true" [(ngModel)]="cnpj" />
+          <span data-testid="mask-cnpj-model">{{ cnpj }}</span>
+        </label>
+        <label class="flex flex-col gap-1 text-sm">Com máscara no modelo
+          <ui-input-mask data-testid="mask-keep" mask="999.999.999-99" [(ngModel)]="kept" />
+          <span data-testid="mask-keep-model">{{ kept }}</span>
+        </label>
+      </div>
+    </section>
+
     <section id="confirm" class="mb-8">
       <h2>Confirmação</h2>
       <button smzButton severity="danger" label="Excluir…" (click)="confirm()"></button>
@@ -142,6 +162,9 @@ export class UiKitExtrasDemoComponent {
   protected readonly cities = [{ id: 'sp', name: 'São Paulo' }, { id: 'rj', name: 'Rio de Janeiro' }];
   protected readonly confirmResult = signal('');
   protected readonly dialogVisible = signal(false);
+  protected cpf: string | null = null;
+  protected cnpj: string | null = null;
+  protected kept: string | null = null;
   protected readonly timestamp = new Date(2001, 8, 9).getTime();
 
   protected readonly cols = [{ field: 'name' }, { field: 'size' }, { field: 'type' }];

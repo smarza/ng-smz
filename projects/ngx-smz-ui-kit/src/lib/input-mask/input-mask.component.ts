@@ -47,7 +47,6 @@ interface ParsedMask {
       class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger"
       [attr.id]="inputId() || null"
       [attr.placeholder]="placeholder() || null"
-      [attr.maxlength]="parsed().literals.length"
       [disabled]="isDisabled()"
       [readOnly]="readonly()"
       [value]="display()"
@@ -120,7 +119,7 @@ export class SmzInputMaskComponent extends SmzValueAccessor<string> {
 
   public override writeValue(value: string | null): void {
     super.writeValue(value);
-    this.entered.set(this.unmask() ? this.fitToSlots(value ?? '') : this.fitToSlots(value ?? ''));
+    this.entered.set(this.fitToSlots(value ?? ''));
   }
 
   protected onFocus(): void {
@@ -166,6 +165,10 @@ export class SmzInputMaskComponent extends SmzValueAccessor<string> {
     }
   }
 
+  /**
+   * Sem `maxlength` no `<input>`: numa mascara fixa o texto exibido ja tem o tamanho maximo (ex.: "5__.___.___-__"),
+   * e o navegador bloquearia a insercao de qualquer caractere novo. `fitToSlots` descarta o que nao cabe.
+   */
   protected onInput(event: Event): void {
     const element = event.target as HTMLInputElement;
     const entered = this.fitToSlots(element.value);
