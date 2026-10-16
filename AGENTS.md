@@ -52,3 +52,7 @@ No `.spec.ts` test files exist in the codebase. Karma/Jasmine infrastructure is 
 - The `@ngx-smz/core` library build must complete **before** starting `@ngx-smz/layout` build (layout depends on core).
 - Library builds output to `dist/ngx-smz-ui` and `dist/ngx-smz-ui-layout` respectively.
 - Node.js v22 and npm 10.x are required (matches `package.json` Angular 21 dependencies).
+
+## Cross-session
+
+Esta sessao e o provider de @ngx-smz/*. Ao receber `[session-bridge:request]`, siga a skill `session-bridge` (papel: provider) e responda a quem enviou.
