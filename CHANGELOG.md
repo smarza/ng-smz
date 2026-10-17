@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### BREAKING (21.10.0-next.5) — CSS do grid legado removido (ng-smz#30)
+
+`@ngx-smz/core` deixa de publicar `resources/assets/scss/prime-grid/_grid.scss` (clone do primeflex: `.grid`, `.grid-nogutter`, `.col`, `.col-N`, `sm:/md:/lg:/xl:col-N`, `.col-offset-N`, `.col-fixed`) e as classes `flex-gap-1/2/4` de `dialogs/responsive.scss`. Consequências no consumidor: (1) templates que ainda usem essas classes perdem o layout — migre com `scripts/migrate-grid.mjs` (tabela em `docs/migracao-grid-legado.md`); (2) `grid`/`grid-cols-*` do Tailwind passam a funcionar sem `!important` (antes eram neutralizados por `.grid { display:flex !important }`); (3) `npm run check:legacy-grid` (copie `scripts/check-legacy-grid.mjs`) falha em qualquer classe legada e na presença do CSS. Lint da lib com baseline **zero**.
+
 ### BREAKING (21.10.0-next.1) — API de layout: `row` vira número de colunas (ng-smz#28)
 
 `SmzResponsive.row` passa a ser `SmzColumns` (1 a 12); `'col-N'` é erro de compilação. `setLayout(bp, 'col-N')`/`useLayout(campo, bp, 'col-N')` recebem o número. `horizontalAlignment`/`verticalAlignment` removidos (nunca geraram classes válidas). Formulário, grupo e conteúdo do dialog renderizam em `grid grid-cols-12 gap-4` com `col-span-N`; a largura do dialog usa `w-N/12`. O preset do ui-kit traz a `safelist` dessas classes. Geometria idêntica ao legado (baselines de ng-smz#27 inalterados). Migração: regex `row:\s*'col-(\d+)'` → `row: $1` e `(setLayout|useLayout)\(([^()]*?)'col-(\d+)'\)` → `$1($2$3)`; remover as linhas de alinhamento das configs. Guia completo em `docs/migracao-grid-legado.md`.

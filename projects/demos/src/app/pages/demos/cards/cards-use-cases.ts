@@ -104,7 +104,7 @@ function buildImageWithDetails(): SmzCardsState<CardItem> {
       .setPadding('p-2')
       .cards
     .list()
-      .setLayout('col-12')
+      .setLayout('w-full flex-none')
       .setPadding('px-0 pt-4')
       .cards
     .buttons()
@@ -150,7 +150,7 @@ function buildInfoA(): SmzCardsState<CardItem> {
       .setPadding('p-2')
       .cards
     .list()
-      .setLayout('col-12')
+      .setLayout('w-full flex-none')
       .setPadding('px-0 pt-4')
       .cards
     .buttons()
