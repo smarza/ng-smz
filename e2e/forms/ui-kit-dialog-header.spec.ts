@@ -56,3 +56,24 @@ test('headerFull substitui a barra inteira (sem titulo/controles padrao)', async
   await expect(d.getByRole('button', { name: 'Maximizar' })).toHaveCount(0);
   await expect(d.getByRole('button', { name: 'Fechar' })).toHaveCount(0);
 });
+
+test.describe('barra do ui-dialog em viewport estreito (375px)', () => {
+  // Regressao da 21.10.0-next.9: o titulo com shrink-0 empurrava maximizar/fechar para fora do dialog estreito.
+  for (const [open, name] of [['dlg-hdr-open', 'com template de header'], ['dlg-pct-40', 'largura 40% sem template']] as const) {
+    test(`controles ficam dentro do dialog (${name})`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 800 });
+      await page.goto('/ui-kit-extras');
+      await page.getByTestId(open).click();
+      const d = page.locator('.cdk-overlay-container [role="dialog"]');
+      await expect(d).toBeVisible();
+      const box = (await d.boundingBox())!;
+      for (const label of ['Maximizar', 'Fechar']) {
+        const b = d.getByRole('button', { name: label });
+        if (await b.count() === 0) continue;
+        const r = (await b.boundingBox())!;
+        expect(r.x + r.width, `${label} dentro do dialog`).toBeLessThanOrEqual(box.x + box.width + 0.5);
+        expect(r.x, `${label} dentro do dialog`).toBeGreaterThanOrEqual(box.x - 0.5);
+      }
+    });
+  }
+});
