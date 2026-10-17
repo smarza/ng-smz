@@ -38,7 +38,7 @@ function* walk(dir) {
   for (const name of readdirSync(dir)) {
     if (ignoredDirs.has(name)) continue;
     const full = join(dir, name);
-    if (statSync(full).isDirectory()) yield* walk(full);
+    if (statSync(full).isDirectory()) { if (name === 'assets') continue; yield* walk(full); } // assets estaticos (mocks HTML) nao sao templates Angular
     else if ((name.endsWith('.ts') && !name.endsWith('.d.ts') && !name.endsWith('.spec.ts')) || name.endsWith('.html')) yield full;
   }
 }
