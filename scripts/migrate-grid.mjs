@@ -22,7 +22,8 @@
  * Uma unica edicao por elemento, por offset no texto original (nada e reserializado). Templates inline em TS
  * (`template: \`...\``) sao tratados como HTML; strings TS com lista de classes sao traduzidas token a token.
  *
- * Uso: node scripts/migrate-grid.mjs <pasta|arquivo>... [--write] [--report out.json]
+ * Uso: node scripts/migrate-grid.mjs <pasta|arquivo>... [--write] [--report out.json] [--exclude <trecho-do-caminho>]...
+ *      Arquivos com o comentario `grid-migration: skip` nunca sao alterados.
  */
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -31,7 +32,11 @@ const args = process.argv.slice(2);
 const write = args.includes('--write');
 const reportIndex = args.indexOf('--report');
 const reportPath = reportIndex >= 0 ? args[reportIndex + 1] : null;
-const targets = args.filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--report');
+/** `--exclude <trecho>` (repetivel): arquivos cujo caminho contenha o texto nao sao tocados. */
+const excludes = args.flatMap((arg, index) => (arg === '--exclude' && args[index + 1] ? [args[index + 1].split('\').join('/')] : []));
+const targets = args.filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--report' && args[index - 1] !== '--exclude');
+/** Um arquivo com este comentario em qualquer lugar nunca e alterado (ex.: modelos com ids 'col-N' persistidos). */
+const SKIP_MARKER = 'grid-migration: skip';
 if (targets.length === 0) {
   console.error('Uso: node scripts/migrate-grid.mjs <pasta|arquivo>... [--write] [--report out.json]');
   process.exit(2);
@@ -294,10 +299,13 @@ function migrateHtml(html, fileLabel, report) {
   }
   // 1b) elemento com `| setTemplateClasses` cujo pai nao e conteiner legado nem grid-cols-12: nao da para corrigir sem ver o layout
   for (const el of elements) {
-    if (!el.usesTemplatePipe || !el.parent || containers.has(el.parent)) continue;
-    const parentTokens = el.parent.classAttr ? tokensOf(el.parent.classAttr.value) : [];
+    if (!el.usesTemplatePipe) continue;
+    let parent = el.parent; // ng-template/ng-container nao geram caixa: o pai real e o primeiro acima deles
+    while (parent && /^(ng-template|ng-container)$/.test(parent.tag)) parent = parent.parent;
+    if (!parent || containers.has(parent)) continue;
+    const parentTokens = parent.classAttr ? tokensOf(parent.classAttr.value) : [];
     if (parentTokens.some((t) => RX.tailwindGrid.test(t))) continue;
-    report.manual.push({ file: fileLabel, line: lineOf(el), classes: el.parent.classAttr?.value ?? `<${el.parent.tag}>`, reason: 'pai de elemento com setTemplateClasses precisa ser `grid grid-cols-12` (+ gap-4 se havia gutter)' });
+    report.manual.push({ file: fileLabel, line: lineOf(el), classes: parent.classAttr?.value ?? `<${parent.tag}>`, reason: 'pai de elemento com setTemplateClasses precisa ser `grid grid-cols-12` (+ gap-4 se havia gutter)' });
   }
   // 2) o proprio conteiner (sobre o resultado de ser filho, se for o caso) e orfaos
   for (const el of elements) {
@@ -340,6 +348,7 @@ function migrateTs(src, fileLabel, report) {
     if (!/^[\w:\-\/\[\]. ]+$/.test(value) || /^(?:sm:|md:|lg:|xl:)?grid$/.test(value.trim())) return all;
     if (/^col-\d{1,2}$/.test(value.trim())) return all; // 'col-6' sozinho e ambiguo (setWidth de documentos, protocolo ui-spec): nao e classe
     const before = whole.slice(Math.max(0, offset - 60), offset);
+    if (/(id|value|key|code)\s*:\s*$/.test(before)) return all; // dado/identificador persistido (ex.: opcoes de layout), nao classe
     if (/\|\s*$|export type|\brole\s*=|aria-/.test(before)) return all; // uniao de tipos (ex.: documents 'col-6'), nao e classe
     const translated = translateClassString(value);
     if (translated == null) return all;
@@ -351,7 +360,9 @@ function migrateTs(src, fileLabel, report) {
 
 function migrateFile(file, root, report) {
   const label = relative(root, file).split(sep).join('/');
+  if (excludes.some((text) => label.includes(text))) return;
   const src = readFileSync(file, 'utf8');
+  if (src.includes(SKIP_MARKER)) { report.skipped.push(label); return; }
   const out = file.endsWith('.html') ? migrateHtml(src, label, report) : migrateTs(src, label, report);
   if (out !== src) {
     report.files.push(label);
@@ -371,10 +382,11 @@ function* walk(path) {
 }
 
 const root = process.cwd();
-const report = { files: [], converted: [], review: [], manual: [], orphans: [], strings: [] };
+const report = { files: [], converted: [], review: [], manual: [], orphans: [], strings: [], skipped: [] };
 for (const target of targets) for (const file of walk(join(root, target))) migrateFile(file, root, report);
 
 const byMode = report.converted.reduce((acc, c) => ({ ...acc, [`${c.mode}/${c.gutter}`]: (acc[`${c.mode}/${c.gutter}`] ?? 0) + 1 }), {});
+if (report.skipped.length) console.log(`Ignorados por '${SKIP_MARKER}': ${report.skipped.join(', ')}`);
 console.log(`${write ? 'Escritos' : 'Dry-run:'} ${report.files.length} arquivo(s); conteineres: ${report.converted.length} ${JSON.stringify(byMode)}; orfaos: ${report.orphans.length}; strings TS: ${report.strings.length}; revisar: ${report.review.length}; manuais: ${report.manual.length}`);
 for (const m of report.manual) console.log(`  manual: ${m.file}:${m.line} [${m.classes}] ${m.reason}`);
 if (reportPath) { writeFileSync(reportPath, JSON.stringify(report, null, 1) + '\n'); console.log(`Relatorio: ${reportPath}`); }
