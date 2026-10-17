@@ -1,0 +1,66 @@
+{
+ "viewport": 576,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
+   "cls": "col grid grid-nogutter w-full items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "[data-testid=\"message\"]",
+   "cls": "col-12 lg:col-6 xl:col-6",
+   "fx": 0,
+   "fw": 1,
+   "py": 326.2,
+   "h": 247.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message-content\"] > smz-dialog-content-manager > div > div > div",
+   "cls": "grid grid-nogutter items-start justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 89.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message-content\"] > smz-dialog-content-manager > div > div > div > div",
+   "cls": "col col-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 89.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message-footer\"] > smz-dialog-footer > ui-toolbar > div",
+   "cls": "grid grid-nogutter items-center justify-end gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message-content\"]",
+   "cls": "",
+   "fx": 0.0017,
+   "fw": 0.9965,
+   "py": 54,
+   "h": 131.6,
+   "pl": 21,
+   "pr": 21
+  }
+ ]
+}
