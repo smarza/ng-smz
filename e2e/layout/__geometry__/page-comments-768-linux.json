@@ -3,254 +3,44 @@
  "platform": "linux",
  "entries": [
   {
-   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
-   "cls": "col grid grid-nogutter w-full items-center justify-start",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 41.6,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(1) > div > smz-comments-section > section",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 296.4,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(1) > div > smz-comments-section > section > div:nth-of-type(1)",
-   "cls": "grid justify-between items-center",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 198.4,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(1) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(1)",
-   "cls": "col-6",
-   "fx": 0,
-   "fw": 0.5,
-   "py": 0,
-   "h": 198.4,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(1) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(2)",
-   "cls": "grid col-6 justify-end",
-   "fx": 0.5388,
-   "fw": 0.5,
-   "py": 47.2,
-   "h": 96,
-   "pl": 8,
-   "pr": 8
-  },
-  {
    "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(1) > div > smz-comments-section > section > div:nth-of-type(2)",
-   "cls": "grid",
-   "fx": 0,
-   "fw": 1,
-   "py": 190.4,
-   "h": 98,
+   "cls": "grid grid-cols-12 gap-4",
+   "fx": 0.0388,
+   "fw": 0.9223,
+   "py": 198.4,
+   "h": 90,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(1) > div > smz-comments-section > section > div:nth-of-type(2) > div",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 98,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(2) > div > smz-comments-section > section",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 296.4,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(2) > div > smz-comments-section > section > div:nth-of-type(1)",
-   "cls": "grid justify-between items-center",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 230.4,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(2) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(1)",
-   "cls": "col-6",
-   "fx": 0,
-   "fw": 0.5,
-   "py": 0,
-   "h": 230.4,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(2) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(2)",
-   "cls": "grid col-6 justify-end",
-   "fx": 0.5388,
-   "fw": 0.5,
-   "py": 63.2,
-   "h": 96,
-   "pl": 8,
-   "pr": 8
   },
   {
    "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(2) > div > smz-comments-section > section > div:nth-of-type(2)",
-   "cls": "grid",
-   "fx": 0,
-   "fw": 1,
-   "py": 222.4,
-   "h": 66,
+   "cls": "grid grid-cols-12 gap-4",
+   "fx": 0.0388,
+   "fw": 0.9223,
+   "py": 230.4,
+   "h": 58,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(2) > div > smz-comments-section > section > div:nth-of-type(2) > div",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 66,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(3) > div > smz-comments-section > section",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 296.4,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(3) > div > smz-comments-section > section > div:nth-of-type(1)",
-   "cls": "grid justify-between items-center",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 230.4,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(3) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(1)",
-   "cls": "col-6",
-   "fx": 0,
-   "fw": 0.5,
-   "py": 0,
-   "h": 230.4,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(3) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(2)",
-   "cls": "grid col-6 justify-end",
-   "fx": 0.5388,
-   "fw": 0.5,
-   "py": 63.2,
-   "h": 96,
-   "pl": 8,
-   "pr": 8
   },
   {
    "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(3) > div > smz-comments-section > section > div:nth-of-type(2)",
-   "cls": "grid",
-   "fx": 0,
-   "fw": 1,
-   "py": 222.4,
-   "h": 66,
+   "cls": "grid grid-cols-12 gap-4",
+   "fx": 0.0388,
+   "fw": 0.9223,
+   "py": 230.4,
+   "h": 58,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(3) > div > smz-comments-section > section > div:nth-of-type(2) > div",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 66,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(4) > div > smz-comments-section > section",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 169.6,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(4) > div > smz-comments-section > section > div:nth-of-type(1)",
-   "cls": "grid justify-between items-center",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 112,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(4) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(1)",
-   "cls": "col-6",
-   "fx": 0,
-   "fw": 0.5,
-   "py": 0,
-   "h": 112,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(4) > div > smz-comments-section > section > div:nth-of-type(1) > div:nth-of-type(2)",
-   "cls": "grid col-6 justify-end",
-   "fx": 0.5388,
-   "fw": 0.5,
-   "py": 24,
-   "h": 56,
-   "pl": 8,
-   "pr": 8
   },
   {
    "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(4) > div > smz-comments-section > section > div:nth-of-type(2)",
-   "cls": "grid",
-   "fx": 0,
-   "fw": 1,
-   "py": 104,
-   "h": 57.6,
+   "cls": "grid grid-cols-12 gap-4",
+   "fx": 0.0388,
+   "fw": 0.9223,
+   "py": 112,
+   "h": 49.6,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "app-root > app-demos-layout > div > div > main > app-comments-demo > section:nth-of-type(4) > div > smz-comments-section > section > div:nth-of-type(2) > div",
-   "cls": "col-12",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 8,
-   "pr": 8
   }
  ]
 }
