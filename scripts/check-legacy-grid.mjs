@@ -56,7 +56,7 @@ function stripComments(text) {
 
 function scan(file) {
   const raw = readFileSync(file, 'utf8');
-  const text = file.endsWith('.ts') ? stripComments(raw) : raw;
+  const text = file.endsWith('.ts') ? stripComments(raw) : raw.replace(/<!--[\s\S]*?-->/g, ''); // HTML comentado nao renderiza
   const hits = new Map(); // token -> count
   const add = (tokens) => tokens.forEach((token) => hits.set(token, (hits.get(token) ?? 0) + 1));
 

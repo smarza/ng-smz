@@ -23,6 +23,8 @@
  * (`template: \`...\``) sao tratados como HTML; strings TS com lista de classes sao traduzidas token a token.
  *
  * Uso: node scripts/migrate-grid.mjs <pasta|arquivo>... [--write] [--report out.json] [--exclude <trecho-do-caminho>]...
+ *      [--mark <classe>] (token em todo conteiner convertido, para portar CSS do app keyed em `.grid`)
+ *      [--own-padding a,b] (filhos cujo CSS do app define padding proprio: gutter vira so `-mt-2 -mx-2`)
  *      Arquivos com o comentario `grid-migration: skip` nunca sao alterados.
  */
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
@@ -34,7 +36,14 @@ const reportIndex = args.indexOf('--report');
 const reportPath = reportIndex >= 0 ? args[reportIndex + 1] : null;
 /** `--exclude <trecho>` (repetivel): arquivos cujo caminho contenha o texto nao sao tocados. */
 const excludes = args.flatMap((arg, index) => (arg === '--exclude' && args[index + 1] ? [args[index + 1].split(String.fromCharCode(92)).join('/')] : []));
-const targets = args.filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--report' && args[index - 1] !== '--exclude');
+/** `--mark <classe>`: token acrescentado a todo conteiner convertido (ex.: `app-row`, para portar CSS do app keyed em `.grid`). */
+const markIndex = args.indexOf('--mark');
+const markToken = markIndex >= 0 ? args[markIndex + 1] : null;
+/** `--own-padding a,b`: classes de filhos cujo CSS do app define padding proprio (anulava o do `.col`); o gutter legado vira so `-mt-2 -mx-2`. */
+const ownPaddingIndex = args.indexOf('--own-padding');
+const ownPadding = new Set(ownPaddingIndex >= 0 ? args[ownPaddingIndex + 1].split(',').map((t) => t.trim()).filter(Boolean) : []);
+const valueFlags = new Set(['--report', '--exclude', '--mark', '--own-padding']);
+const targets = args.filter((arg, index) => !arg.startsWith('--') && !valueFlags.has(args[index - 1]));
 /** Um arquivo com este comentario em qualquer lugar nunca e alterado (ex.: modelos com ids 'col-N' persistidos). */
 const SKIP_MARKER = 'grid-migration: skip';
 if (targets.length === 0) {
@@ -158,7 +167,7 @@ function gutterOf(tokens) {
   return { kind: 'legacy', units: 4 };
 }
 
-function containerTokens(tokens, mode, gutter) {
+function containerTokens(tokens, mode, gutter, ownPaddingChildren = false) {
   const out = [];
   let gap = null;
   for (const t of tokens) {
@@ -170,7 +179,7 @@ function containerTokens(tokens, mode, gutter) {
   }
   const explicitMargin = out.some((t) => /^-?m[xytblr]?-/.test(t));
   const explicitPadding = out.some((t) => /^p[yb]?-/.test(t));
-  const total = (gap ?? 0) + (gutter.kind === 'legacy' && mode === 'grid' ? gutter.units : 0);
+  const total = (gap ?? 0) + (gutter.kind === 'legacy' && mode === 'grid' && !ownPaddingChildren ? gutter.units : 0);
   if (total > 0) out.push(`gap-${total}`);
   if (gutter.kind === 'flexgap') {
     // o `margin: -N !important` do flex-gap vencia qualquer m-* do Tailwind: substitui
@@ -178,15 +187,18 @@ function containerTokens(tokens, mode, gutter) {
     out.length = 0; out.push(...kept, `-m-${gutter.units / 2}`);
   } else if (gutter.kind === 'legacy') {
     // `.grid` legado: margem -0,5rem (nao-important) so em cima/esquerda/direita; um m-* explicito do Tailwind vencia
-    if (mode === 'grid') { if (!explicitPadding) out.push('pb-2'); }
+    if (ownPaddingChildren) { if (!explicitMargin) out.push('-mt-2', '-mx-2'); } // filhos com padding proprio: nao havia gutter de 1rem, so a margem negativa
+    else if (mode === 'grid') { if (!explicitPadding) out.push('pb-2'); }
     else if (!explicitMargin) out.push('-mt-2', '-mx-2');
   }
+  if (markToken && !out.includes(markToken)) out.push(markToken);
   return out;
 }
 
 function childTokens(tokens, mode, gutter) {
   const out = [];
   let column = false;
+  const hasOwnPadding = tokens.some((t) => ownPadding.has(t));
   for (const t of tokens) {
     const cn = RX.colN.exec(t);
     if (cn) { out.push(colsClass(cn[1], cn[2], mode)); if (mode === 'flex') out.push('flex-none'); column = true; continue; }
@@ -197,7 +209,7 @@ function childTokens(tokens, mode, gutter) {
     if (RX.prime.test(t)) continue;
     out.push(t);
   }
-  if (gutter.kind === 'legacy' && mode === 'flex' && column && !out.some((t) => /^p[xy]?-\d/.test(t))) out.push('p-2');
+  if (gutter.kind === 'legacy' && mode === 'flex' && column && !hasOwnPadding && !out.some((t) => /^p[xy]?-\d/.test(t))) out.push('p-2');
   if (gutter.kind === 'flexgap' && !out.some((t) => /^p[xy]?-\d/.test(t))) out.push(`p-${gutter.units / 2}`); // `flex-gap-N > *` dava padding N a TODOS os filhos
   if (mode === 'grid' && !out.includes('min-w-0')) out.push('min-w-0');
   return dedupe(out);
@@ -289,6 +301,8 @@ function migrateHtml(html, fileLabel, report) {
     containers.add(el);
     el.mode = mode;
     el.gutter = gutter;
+    const columnKids = el.children.filter((k) => k.classAttr && (isSpanChild(tokensOf(k.classAttr.value)) || isFillChild(tokensOf(k.classAttr.value))));
+    el.ownPaddingChildren = ownPadding.size > 0 && columnKids.length > 0 && columnKids.every((k) => tokensOf(k.classAttr.value).some((t) => ownPadding.has(t)));
     for (const kid of el.children) {
       if (/^(ng-container|ng-template|ng-content)$/.test(kid.tag)) continue;
       if (!kid.classAttr) {
@@ -314,7 +328,7 @@ function migrateHtml(html, fileLabel, report) {
   for (const el of elements) {
     if (!el.classAttr) continue;
     let base = planned.get(el) ?? tokensOf(el.classAttr.value);
-    if (containers.has(el)) base = containerTokens(base, el.mode, el.gutter);
+    if (containers.has(el)) base = containerTokens(base, el.mode, el.gutter, el.ownPaddingChildren);
     const atRoot = !el.boxParent; // raiz do template: o pai esta noutro componente (quase sempre um `grid-nogutter`, sem padding)
     const orphan = orphanTokens(base, el.inputLike); // sobras legadas (ex.: o proprio conteiner com `col-12`)
     if (orphan && atRoot && orphan.some((t) => /^(w-|flex-1$|basis-0$|flex-none$)/.test(t))) {
