@@ -39,7 +39,7 @@ export class InputListBatchCrudComponent implements OnInit {
       propertyName: 'names', name: 'Nomes', type: SmzControlType.TEXT_AREA, hideName: true,
       validatorsPreset: { isRequired: true },
       advancedSettings: { validators: [unique(this.config.data.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse nome.' }] },
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       defaultValue: defaultValue,
     };
 
@@ -50,7 +50,7 @@ export class InputListBatchCrudComponent implements OnInit {
         {
           name: '', showName: false,
           children: [input],
-          template: { large: { row: 'col-12' } }
+          template: { large: { row: 12 } }
         }
       ],
     };

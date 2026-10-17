@@ -32,7 +32,7 @@ export class InputListInlineCrudComponent implements OnInit {
       propertyName: 'name', name: 'nome', type: SmzControlType.TEXT, hideName: true,
       validatorsPreset: { isRequired: true },
       advancedSettings: { validators: [MustBeUnique(this.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] },
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       defaultValue: this.defaultValue as string | undefined,
     };
 
@@ -52,7 +52,7 @@ export class InputListInlineCrudComponent implements OnInit {
         {
           name: '', showName: false,
           children: [input ?? textInput],
-          template: { large: { row: 'col-12' } }
+          template: { large: { row: 12 } }
         }
       ],
     };

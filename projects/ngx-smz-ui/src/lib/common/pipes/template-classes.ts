@@ -1,38 +1,40 @@
-import { SmzBreakpoints, SmzResponsive, SmzTemplate } from '../models/templates';
+import { SmzBreakpoints, SmzColumns, SmzTemplate } from '../models/templates';
 
-/** Classes de layout de um template responsivo. Funcao pura (sem Angular) para ser testavel em vitest. */
-export function SetTemplateClasses(template: SmzTemplate, properties: string[]): string {
-  let response = '';
+/** Como traduzir `row: N`: `span` numa grade de 12 colunas (`col-span-N`) ou `width` em fracao do pai (`w-N/12`). */
+export type SmzTemplateClassVariant = 'span' | 'width';
 
-  if (template == null) {
-    return response;
+const ORDER: Array<keyof SmzTemplate> = ['extraSmall', 'small', 'medium', 'large', 'extraLarge'];
+
+/**
+ * Classes de layout de um template responsivo. Funcao pura (sem Angular) para ser testavel em vitest.
+ *
+ * - `span`  (padrao): filhos de `grid grid-cols-12` -> `col-span-N`, `sm:col-span-N`, ...
+ * - `width`: elementos fora de uma grade (o proprio dialog, filho flex da mascara) -> `w-N/12` (`w-full` para 12).
+ *
+ * As classes sao montadas em runtime, por isso o preset do ui-kit as publica em `safelist`.
+ */
+export function SetTemplateClasses(template: SmzTemplate | null | undefined, properties: string[] = ['row'], variant: SmzTemplateClassVariant = 'span'): string {
+  if (template == null || !properties.includes('row')) {
+    return '';
   }
 
-  const tagKeys = Object.keys(template) as (keyof SmzTemplate)[];
-
-  for (const tag of tagKeys) {
-    const tagConfig = template[tag] as SmzResponsive | undefined;
-    if (tagConfig == null) {
+  const classes: string[] = [];
+  for (const breakpoint of ORDER) {
+    const columns = template[breakpoint]?.row;
+    if (columns == null) {
       continue;
     }
-
-    const tagsMap = SmzBreakpoints.Tags as Record<string, string>;
-    const prefix = `${tagsMap[tag]}col-`;
-
-    for (const property of properties) {
-      const propValue = (tagConfig as Record<string, string>)[property];
-      if (propValue != null) {
-        const replacePositions = SmzBreakpoints.ReplacePositions as Record<string, number>;
-        const position = replacePositions[property];
-        const value = String(propValue);
-        const columns = value.slice(position, value.length);
-        const responsivePrimeTag = SmzBreakpoints.ResponsivePrimeTag as Record<string, { emptyTag: string; withTag: string }>;
-        const primeTag = responsivePrimeTag[property];
-        const responsiveTag = prefix.length === 0 ? primeTag.emptyTag : primeTag.withTag;
-        response += ` ${responsiveTag}${prefix}${columns}`;
-      }
-    }
+    const prefix = SmzBreakpoints.Tags[breakpoint];
+    classes.push(`${prefix}${columnsClass(columns, variant)}`);
   }
 
-  return response;
+  return classes.join(' ');
+}
+
+function columnsClass(columns: SmzColumns, variant: SmzTemplateClassVariant): string {
+  const value = Math.min(12, Math.max(1, Math.round(Number(columns)))) as SmzColumns;
+  if (variant === 'width') {
+    return value === 12 ? 'w-full' : `w-${value}/12`;
+  }
+  return `col-span-${value}`;
 }

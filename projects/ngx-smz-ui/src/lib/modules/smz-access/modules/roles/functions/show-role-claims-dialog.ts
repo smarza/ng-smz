@@ -19,9 +19,9 @@ export function showRoleClaimsDialog(role: RolesDetails): void {
 
   dialogs.open(new SmzDialogBuilder<CreateRole>()
     .setTitle('Permissões')
-    .setLayout('LARGE', 'col-4')
-    .setLayout('MEDIUM', 'col-6')
-    .setLayout('SMALL', 'col-12')
+    .setLayout('LARGE', 4)
+    .setLayout('MEDIUM', 6)
+    .setLayout('SMALL', 12)
     .confirmOnEnter()
     .closeOnEscape()
     .message(html)

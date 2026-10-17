@@ -1,32 +1,7 @@
-import { SmzTemplate } from '../../common/models/templates';
+import { SmzTemplate, SmzColumns } from '../../common/models/templates';
 import { InputConversionOptions } from '../smz-dialogs/dialog-input-conversion';
 
-export function getSmzTemplate(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-  colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12'): SmzTemplate {
-  let template: SmzTemplate;
-  const rowCol = colType === null || colType === undefined ? 'col-auto' : colType;
-  switch (breakpoint) {
-  case 'EXTRA_SMALL':
-    template = { extraSmall: { row: rowCol } };
-    break;
-  case 'SMALL':
-    template = { small: { row: rowCol } };
-    break;
-  case 'MEDIUM':
-    template = { medium: { row: rowCol } };
-    break;
-  case 'LARGE':
-    template = { large: { row: rowCol } };
-    break;
-  case 'EXTRA_LARGE':
-    template = { extraLarge: { row: rowCol } };
-    break;
-  default:
-    break;
-  }
-
-  return template;
-}
+export { getSmzTemplate } from '../smz-forms/form-group-builder';
 
 export class SmzBaseUiDefinitionBuilder {
   protected updateEntity: Record<string, unknown>;
@@ -77,7 +52,7 @@ export class SmzBaseUiDefinitionBuilder {
   }
 
   public useLayout(field: string, template: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' | null = null): SmzBaseUiDefinitionBuilder {
+    columns?: SmzColumns | null = null): SmzBaseUiDefinitionBuilder {
     this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({propertyName: field, template: getSmzTemplate(template, colType)});
     return this;
   }

@@ -1,5 +1,5 @@
 import { FormBuilder, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
-import { SmzFormBuilder } from '@ngx-smz/core';
+import { SmzFormBuilder, SmzColumns } from '@ngx-smz/core';
 import type { SmzForm } from '@ngx-smz/core';
 import { of } from 'rxjs';
 
@@ -108,6 +108,12 @@ const FORM_GROUP_LAYOUT_COLS = [
 
 type FormGroupLayoutBreakpoint = (typeof FORM_GROUP_LAYOUT_BREAKPOINTS)[number];
 type FormGroupLayoutCol = (typeof FORM_GROUP_LAYOUT_COLS)[number];
+
+/** O protocolo JSON continua a aceitar `col-N`; o builder (21.10) recebe o numero de colunas. */
+function formGroupLayoutColumns(col: FormGroupLayoutCol): SmzColumns {
+  return Number(col.slice('col-'.length)) as SmzColumns;
+}
+
 
 function isFormGroupLayoutBreakpoint(value: string): value is FormGroupLayoutBreakpoint {
   return (FORM_GROUP_LAYOUT_BREAKPOINTS as readonly string[]).includes(value);
@@ -896,10 +902,10 @@ export function buildSmzFormFromFormSubtree(formNode: JsonRenderTreeNode): SmzFo
     typeof layoutCol === 'string' &&
     isFormGroupLayoutCol(layoutCol)
   ) {
-    groupBuilder = groupBuilder.setLayout(layoutBp, layoutCol);
+    groupBuilder = groupBuilder.setLayout(layoutBp, formGroupLayoutColumns(layoutCol));
   }
   else {
-    groupBuilder = groupBuilder.setLayout('EXTRA_SMALL', 'col-12');
+    groupBuilder = groupBuilder.setLayout('EXTRA_SMALL', 12);
   }
 
   const groupStyleClass = getStringProp(formProps, 'groupStyleClass');

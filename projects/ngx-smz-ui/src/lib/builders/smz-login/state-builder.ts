@@ -28,7 +28,7 @@ export class SmzLoginBuilder<TResponse, TPayload> {
             {
               propertyName: 'username', type: SmzControlType.TEXT, name: 'Usuário',
               validatorsPreset: { isRequired: true },
-              template: { extraSmall: { row: 'col-12' } }
+              template: { extraSmall: { row: 12 } }
             },
             {
               propertyName: 'password', type: SmzControlType.PASSWORD, name: 'Senha',
@@ -41,10 +41,10 @@ export class SmzLoginBuilder<TResponse, TPayload> {
               mediumRegex: '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})',
               strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).',
               validatorsPreset: { isRequired: true },
-              template: { extraSmall: { row: 'col-12' } }
+              template: { extraSmall: { row: 12 } }
             }
           ],
-          template: { extraSmall: { row: 'col-12' } }
+          template: { extraSmall: { row: 12 } }
         }
       ],
     },

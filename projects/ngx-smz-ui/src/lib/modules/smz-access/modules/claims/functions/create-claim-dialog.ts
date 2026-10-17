@@ -13,9 +13,9 @@ export function CreateClaimDialog(): SmzDialog<CreateClaim> {
 
   return new SmzDialogBuilder<CreateClaim>()
     .setTitle('Criar Permissão de Acesso')
-    .setLayout('LARGE', 'col-4')
-    .setLayout('MEDIUM', 'col-6')
-    .setLayout('SMALL', 'col-12')
+    .setLayout('LARGE', 4)
+    .setLayout('MEDIUM', 6)
+    .setLayout('SMALL', 12)
     .confirmOnEnter()
     .closeOnEscape()
     .form()

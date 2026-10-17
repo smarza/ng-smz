@@ -25,11 +25,11 @@ export function showUserUpdateDialog(user: UserDetails): void {
       // ca válido
       dialogs.open(new SmzDialogBuilder()
         .setTitle('Atualizar Informações do Usuário')
-        .setLayout('SMALL', 'col-12')
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('MEDIUM', 'col-6')
-        .setLayout('LARGE', 'col-6')
-        .setLayout('EXTRA_LARGE', 'col-4')
+        .setLayout('SMALL', 12)
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('MEDIUM', 6)
+        .setLayout('LARGE', 6)
+        .setLayout('EXTRA_LARGE', 4)
 
         // Mensagem de informação
         .message([

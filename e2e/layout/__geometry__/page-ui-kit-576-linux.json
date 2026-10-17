@@ -15,20 +15,20 @@
   {
    "path": "app-root > app-demos-layout > div > div > main > app-ui-kit-demo > div > section:nth-of-type(3) > div:nth-of-type(1)",
    "cls": "grid gap-4 md:grid-cols-2",
-   "fx": -0.0173,
-   "fw": 1.0346,
-   "py": 48,
-   "h": 184,
+   "fx": 0,
+   "fw": 1,
+   "py": 56,
+   "h": 263.5,
    "pl": 0,
    "pr": 0
   },
   {
    "path": "app-root > app-demos-layout > div > div > main > app-ui-kit-demo > div > section:nth-of-type(4) > div",
    "cls": "grid gap-4 md:grid-cols-2",
-   "fx": -0.0173,
-   "fw": 1.0346,
-   "py": 48,
-   "h": 574.5,
+   "fx": 0,
+   "fw": 1,
+   "py": 56,
+   "h": 813,
    "pl": 0,
    "pr": 0
   }

@@ -25,11 +25,11 @@ export const smzDialogsConfig: SmzDialogsConfig = {
             okDependsOnValidation: false,
         },
         featureTemplate: {
-            extraSmall: { row: 'col-12' }
+            extraSmall: { row: 12 }
         },
         dialogTemplate: {
-            extraSmall: { row: 'col-12' },
-            extraLarge: { row: 'col-6' },
+            extraSmall: { row: 12 },
+            extraLarge: { row: 6 },
         }
     },
     forms: {
@@ -66,14 +66,12 @@ export const smzDialogsConfig: SmzDialogsConfig = {
             }
         },
         formTemplates: {
-            extraSmall: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
-            small: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
         },
         groupTemplates: {
-            extraSmall: { row: 'col-12' },
+            extraSmall: { row: 12 },
         },
         inputTemplates: {
-            extraSmall: { row: 'col-12', },
+            extraSmall: { row: 12, },
         },
         globalStyleScale: 1
     },

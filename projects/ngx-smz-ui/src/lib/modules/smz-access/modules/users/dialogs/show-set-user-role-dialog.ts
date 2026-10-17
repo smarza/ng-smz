@@ -17,9 +17,9 @@ export function buildShowSetUserRoleDialog(user: UserDetails, success?: () => vo
 
   dialogs.open(new SmzDialogBuilder<ReplaceUserRoles>()
     .setTitle('Edição de Perfil')
-    .setLayout('EXTRA_LARGE', 'col-4')
-    .setLayout('MEDIUM', 'col-6')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_LARGE', 4)
+    .setLayout('MEDIUM', 6)
+    .setLayout('EXTRA_SMALL', 12)
     .postProcessResponse(data => ({ ...data, roleIds: [data['roleId']] }))
     .form()
       .group()
@@ -31,7 +31,7 @@ export function buildShowSetUserRoleDialog(user: UserDetails, success?: () => vo
           .disable()
           .group
         .dropdown('role', 'Perfil', roles, getFirst(user.roles)?.id)
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_SMALL', 12)
           .validators().required().input
           .group
         .form

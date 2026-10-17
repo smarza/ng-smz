@@ -17,9 +17,9 @@ export function showUpdateUserClaimsDialog(user: UserDetails): void {
 
   dialogs.open(new SmzDialogBuilder<void>()
     .setTitle('Edição de Permissões de Acesso')
-    .setLayout('EXTRA_LARGE', 'col-8')
-    .setLayout('MEDIUM', 'col-10')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_LARGE', 8)
+    .setLayout('MEDIUM', 10)
+    .setLayout('EXTRA_SMALL', 12)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- builder accepts ComponentDataBase | Record; component class is Type
     .component(UserClaimsComponent as any)
       .addInput('username', user.username)

@@ -143,7 +143,7 @@ function buildVisibilityCondition(): FormConfig {
     check3: boolean;
   }>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .multiselect('multiselect1', 'Multiselect', [
         { id: '1', name: 'Option 1' },
@@ -190,17 +190,17 @@ function buildAllInputs(): FormConfig {
     .withNestedResponseKeySeparator('_')
     .disableFlattenResponse()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('info_input1', 'I\'m required', 'sample')
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .validators()
           .required()
           .input
         .group
 
       .checkbox('info_input3', 'I\'m required')
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .useLabel('Label Text')
         .validators()
           .required()
@@ -212,14 +212,14 @@ function buildAllInputs(): FormConfig {
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
       ])
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .validators()
           .required()
           .input
         .group
 
       .calendar('info_input2', 'Date', new Date())
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .validators()
           .required()
           .input
@@ -294,7 +294,7 @@ function buildAllInputs(): FormConfig {
 function buildCheckbox(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .checkbox('input1', 'I\'m not required')
         .group
@@ -312,7 +312,7 @@ function buildCheckbox(): FormConfig {
 function buildCheckboxGroup(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .checkboxGroup('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
@@ -331,7 +331,7 @@ function buildCheckboxGroup(): FormConfig {
 function buildMultiselect(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .multiselect('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
@@ -350,7 +350,7 @@ function buildMultiselect(): FormConfig {
 function buildText(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('input1', 'I\'m not required')
         .group
@@ -368,7 +368,7 @@ function buildText(): FormConfig {
 function buildLabelHelpWithHelpOnly(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('fieldWithHelp', 'With help (defaults)')
         .withHelp('Default question icon and blue hint class; position top.')
@@ -382,7 +382,7 @@ function buildLabelHelpWithHelpOnly(): FormConfig {
 function buildLabelHelpCustomTooltipOnly(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('fieldCustomTooltip', 'Custom tooltip')
         .withCustomTooltip('Full control over icon CSS classes.')
@@ -398,7 +398,7 @@ function buildLabelHelpCustomTooltipOnly(): FormConfig {
 function buildLabelHelpPopoverOnly(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('fieldPopover', 'With popover')
         .withPopover('Popover accepts <strong>HTML</strong> content.')
@@ -414,7 +414,7 @@ function buildLabelHelpPopoverOnly(): FormConfig {
 function buildLabelHelpConditionalOnly(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('fieldConditionalTooltip', 'Conditional tooltip (type "show" to reveal)')
         .withConditionalTooltip(
@@ -445,7 +445,7 @@ function bumpHarnessCustomBehavior(): void {
 function buildSmzFormBuilderGroup(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group('Harness group heading')
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('inGroup', 'Inside grouped layout', '')
     .group
     .form
@@ -472,7 +472,7 @@ function buildSmzFormBuilderDuplicateConfig(): SmzForm<unknown> {
 function buildSmzFormBuilderApplyValues(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('preseed', 'Preseed', '')
     .group
     .form
@@ -483,7 +483,7 @@ function buildSmzFormBuilderApplyValues(): FormConfig {
 function buildSmzFormBuilderApplyData(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('plainTitle', 'Plain', '')
     .group
       .dropdown('owner', 'Owner', [
@@ -499,7 +499,7 @@ function buildSmzFormBuilderApplyData(): FormConfig {
 function buildSmzFormBuilderFlatResponse(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('flatA', 'A', 'one')
     .group
       .text('flatB', 'B', 'two')
@@ -513,7 +513,7 @@ function buildSmzFormBuilderNestedResponse(): FormConfig {
     .withNestedResponseKeySeparator('_')
     .disableFlattenResponse()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('parent_leaf', 'Nested key field', 'leaf-value')
     .group
     .form
@@ -524,7 +524,7 @@ function buildSmzFormBuilderDebug(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .debugMode()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('debugField', 'Debug field', '')
     .group
     .form
@@ -538,7 +538,7 @@ function buildSmzFormBuilderRunCustomOnLoad(): FormConfig {
       bumpHarnessCustomBehavior();
     })
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('customLoadField', 'Custom load', '')
     .group
     .form
@@ -549,7 +549,7 @@ function buildSmzFormBuilderEmitAllOutputs(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .emitAllOutputsOnLoad()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('snapshotField', 'Snapshot', 'initial')
     .group
     .form
@@ -565,7 +565,7 @@ function buildSmzFormBuilderCustomBehavior(): FormConfig {
       bumpHarnessCustomBehavior();
     })
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('customBehaviorField', 'Custom behavior field', '')
     .group
     .form
@@ -578,7 +578,7 @@ function buildSmzFormBuilderDebounce(): FormConfig {
     .emitChangesOnAllChanges()
     .setDebounceTime(750)
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('debouncedField', 'Debounced field', '')
     .group
     .form
@@ -589,7 +589,7 @@ function buildSmzFormBuilderCustomValidator(): FormConfig {
   return new SmzFormBuilder<{ title?: string }>()
     .runCustomFunctionsOnLoad()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('title', 'Title gate', '')
     .group
     .form
@@ -601,7 +601,7 @@ function buildSmzFormBuilderMultipleErrors(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .showMultipleErrorsMessages()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('multiInvalid', 'Multi validation field', '')
         .validators()
           .length(5, 20)
@@ -616,7 +616,7 @@ function buildSmzFormBuilderBlurEmit(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .emitChangesOnFocusExit()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('blurField', 'Blur field', '')
     .group
     .form
@@ -628,7 +628,7 @@ function buildSmzFormBuilderChangeEmit(): FormConfig {
     .emitChangesOnAllChanges()
     .setDebounceTime(200)
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('liveField', 'Live field', '')
     .group
     .form
@@ -641,7 +641,7 @@ function buildSmzFormBuilderAvoidEmitLoad(): FormConfig {
     .emitChangesOnAllChanges()
     .setDebounceTime(120)
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('slowField', 'Slow field', '')
     .group
     .form
@@ -652,7 +652,7 @@ function buildSmzFormBuilderSubmitEnter(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .enableSubmitOnEnter()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('enterField', 'Press enter here', 'ready')
     .group
     .form

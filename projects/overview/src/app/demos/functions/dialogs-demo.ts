@@ -16,8 +16,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Header With Title Demo`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .allowMinimize('TITLE DEMO')
       .build()
     );
@@ -28,8 +28,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
       new SmzDialogBuilder<any>()
         .debugMode()
         .setTitle(`Header With Title Demo`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .postProcessResponse((data: any, config: SmzDialog<any>): any => {
           const fileInput = getFormInputFromDialog<SmzFileControl>('file', config);
           const base64 = fileInput.base64;
@@ -67,8 +67,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
   [DemoKeys.DIALOGS_HEADER_HIDDEN]: () => {
     service.open(
       new SmzDialogBuilder<void>()
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .hideHeader()
         .buttons()
           .ok()
@@ -82,8 +82,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .allowMaximize()
       .build()
     );
@@ -93,8 +93,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Minimize Demo`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .allowMinimize('DEMO A')
       .build()
     );
@@ -104,8 +104,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .closeOnEscape()
       .build()
     );
@@ -115,8 +115,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .confirmOnEnter()
         .buttons()
           .confirm()
@@ -130,8 +130,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .dismissableMask()
       .build()
     );
@@ -141,11 +141,11 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
       .setTitle('Base z-index sample')
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .setLayout('SMALL', 'col-12')
-      .setLayout('MEDIUM', 'col-6')
-      .setLayout('LARGE', 'col-6')
-      .setLayout('EXTRA_LARGE', 'col-6')
+      .setLayout('EXTRA_SMALL', 12)
+      .setLayout('SMALL', 12)
+      .setLayout('MEDIUM', 6)
+      .setLayout('LARGE', 6)
+      .setLayout('EXTRA_LARGE', 6)
       // .baseZIndex(500)
       .closeOnEscape()
       .dismissableMask()
@@ -168,8 +168,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .openMaximized()
       .build()
     );
@@ -179,8 +179,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .openMaximized()
         .hideRestoreButton()
       .build()
@@ -191,8 +191,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .hideFooter()
       .build()
     );
@@ -202,8 +202,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .buttons()
           .cancel()
             .callback(() => { console.log('cancel'); })
@@ -223,8 +223,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .buttons()
           .cancel()
             .buttons
@@ -239,8 +239,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Some Title Here`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .buttons()
           .cancel('NO')
             .callback(() => { console.log('NO'); })
@@ -347,7 +347,7 @@ export const DialogsDemo: { [key: string]: () => void } = {
         .setTitle(`Some Title Here`)
         .form()
         .group()
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_SMALL', 12)
           .checkbox('input', 'Is Valid ?', false)
             .validators().required().input
           .group
@@ -369,7 +369,7 @@ export const DialogsDemo: { [key: string]: () => void } = {
         .setTitle(`Some Title Here`)
         .form()
         .group()
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_SMALL', 12)
           .radioGroup('choice', 'Testing...', [{ id: 0, name: 'Failure'}, { id: 1, name: 'Success'}])
           .validators().required().input
           .group
@@ -392,9 +392,9 @@ export const DialogsDemo: { [key: string]: () => void } = {
       new SmzDialogBuilder<void>()
         // .debugMode()
         .setTitle(`Create form from ui definition`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('LARGE', 'col-4')
-        .setLayout('EXTRA_LARGE', 'col-3')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('LARGE', 4)
+        .setLayout('EXTRA_LARGE', 3)
         .fromUiDefinition('attachment')
         .dialog
         .buttons()
@@ -410,9 +410,9 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Update form from ui definition`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('LARGE', 'col-4')
-        .setLayout('EXTRA_LARGE', 'col-3')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('LARGE', 4)
+        .setLayout('EXTRA_LARGE', 3)
         .fromUiDefinition('attachment')
           .forEntity({
             name: 'Name',
@@ -441,8 +441,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
         .if(false)
           .setTitle(`Title inside second if`)
           .endIf
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
       .build()
     );
   },
@@ -451,8 +451,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Form`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .form()
         .showMultipleErrorsMessages()
         .group('Chave correta: access')
@@ -489,8 +489,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
               { id: "3", name: "teste 3" },
               { id: "4", name: "teste 4" }
             ])
-              .setLayout('EXTRA_SMALL', 'col-12')
-              .setLayout('EXTRA_LARGE', 'col-12')
+              .setLayout('EXTRA_SMALL', 12)
+              .setLayout('EXTRA_LARGE', 12)
               .validators().required().input
               .group
           .form
@@ -530,8 +530,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Form`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .form()
           .showMultipleErrorsMessages()
           .group('Grupo de Controle', 'control')
@@ -572,8 +572,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Form`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .disableAutoFocus()
         .form()
           .group()
@@ -597,8 +597,8 @@ export const DialogsDemo: { [key: string]: () => void } = {
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Form`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .table(store.select(DemoFeatureSelectors.all), new SmzTableBuilder()
           .setTitle('Selecione pelo menos um para validar o form')
           .setEmptyFeedbackMessage('Nenhum histórico encontrado')
@@ -657,8 +657,8 @@ const language = 'typescript';
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Dialog with Markdown`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .markdown(markdown)
       .build()
     );
@@ -667,8 +667,8 @@ const language = 'typescript';
   [DemoKeys.DIALOGS_HELP_CUSTOM_BUTTON]: () => {
     service.open(
       new SmzDialogBuilder<void>()
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .buttons()
           .help()
             .addSourceFromCustomData('<html><body><b>Teste</b></body></html>')
@@ -681,8 +681,8 @@ const language = 'typescript';
   [DemoKeys.DIALOGS_HELP_ASSETS_BUTTON]: () => {
     service.open(
       new SmzDialogBuilder<void>()
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-8')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 8)
         .buttons()
           .help()
             .addSourceFromAssets('help/role-claims/index.html')
@@ -699,9 +699,9 @@ const language = 'typescript';
     service.open(
       new SmzDialogBuilder<void>()
         .setTitle(`Dialog with Custom Form Validation`)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('LARGE', 'col-4')
-        .setLayout('EXTRA_LARGE', 'col-3')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('LARGE', 4)
+        .setLayout('EXTRA_LARGE', 3)
         .messageFromSubject(validationMessage)
         .form()
           .setCustomValidator(runFormBoundingBoxValidator(validationMessage))
@@ -709,49 +709,49 @@ const language = 'typescript';
           .group('X')
             .number('boundingBoxMinX', 'Min')
               .setFraction(1,12)
-              .setLayout('LARGE', 'col-6')
-              .setLayout('MEDIUM', 'col-6')
-              .setLayout('SMALL', 'col-12')
-              .setLayout('EXTRA_SMALL', 'col-12')
+              .setLayout('LARGE', 6)
+              .setLayout('MEDIUM', 6)
+              .setLayout('SMALL', 12)
+              .setLayout('EXTRA_SMALL', 12)
               .group
             .number('boundingBoxMaxX', 'Max')
               .setFraction(1,12)
-              .setLayout('LARGE', 'col-6')
-              .setLayout('MEDIUM', 'col-6')
-              .setLayout('SMALL', 'col-12')
-              .setLayout('EXTRA_SMALL', 'col-12')
+              .setLayout('LARGE', 6)
+              .setLayout('MEDIUM', 6)
+              .setLayout('SMALL', 12)
+              .setLayout('EXTRA_SMALL', 12)
               .group
             .form
           .group('Y')
             .number('boundingBoxMinY', 'Min')
               .setFraction(1,12)
-              .setLayout('LARGE', 'col-6')
-              .setLayout('MEDIUM', 'col-6')
-              .setLayout('SMALL', 'col-12')
-              .setLayout('EXTRA_SMALL', 'col-12')
+              .setLayout('LARGE', 6)
+              .setLayout('MEDIUM', 6)
+              .setLayout('SMALL', 12)
+              .setLayout('EXTRA_SMALL', 12)
               .group
             .number('boundingBoxMaxY', 'Max')
               .setFraction(1,12)
-              .setLayout('LARGE', 'col-6')
-              .setLayout('MEDIUM', 'col-6')
-              .setLayout('SMALL', 'col-12')
-              .setLayout('EXTRA_SMALL', 'col-12')
+              .setLayout('LARGE', 6)
+              .setLayout('MEDIUM', 6)
+              .setLayout('SMALL', 12)
+              .setLayout('EXTRA_SMALL', 12)
               .group
             .form
           .group('Z')
             .number('boundingBoxMinZ', 'Min')
               .setFraction(1,12)
-              .setLayout('LARGE', 'col-6')
-              .setLayout('MEDIUM', 'col-6')
-              .setLayout('SMALL', 'col-12')
-              .setLayout('EXTRA_SMALL', 'col-12')
+              .setLayout('LARGE', 6)
+              .setLayout('MEDIUM', 6)
+              .setLayout('SMALL', 12)
+              .setLayout('EXTRA_SMALL', 12)
               .group
             .number('boundingBoxMaxZ', 'Max')
               .setFraction(1,12)
-              .setLayout('LARGE', 'col-6')
-              .setLayout('MEDIUM', 'col-6')
-              .setLayout('SMALL', 'col-12')
-              .setLayout('EXTRA_SMALL', 'col-12')
+              .setLayout('LARGE', 6)
+              .setLayout('MEDIUM', 6)
+              .setLayout('SMALL', 12)
+              .setLayout('EXTRA_SMALL', 12)
               .group
             .form
           .dialog

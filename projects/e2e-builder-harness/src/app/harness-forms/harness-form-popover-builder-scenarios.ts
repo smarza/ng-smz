@@ -35,7 +35,7 @@ export function getHarnessFormPopoverBuilderConfig(caseId: string): SmzForm<unkn
 function buildDefaultFromWithPopover(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('popDefault', 'Popover default field', '')
         .withPopover('<strong>Harness</strong> popover HTML.')
           .input
@@ -47,7 +47,7 @@ function buildDefaultFromWithPopover(): FormConfig {
 function buildWithButtonIcon(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('popIcon', 'Popover custom icon field', '')
         .withPopover('Icon probe body.')
           .withButtonIcon('fa-solid fa-star harness-probe-popover-icon-star')
@@ -60,7 +60,7 @@ function buildWithButtonIcon(): FormConfig {
 function buildWithButtonStyleClass(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('popStyle', 'Popover custom style field', '')
         .withPopover('Style probe body.')
           .withButtonStyleClass('p-button-secondary harness-probe-popover-builder-btn')
@@ -73,7 +73,7 @@ function buildWithButtonStyleClass(): FormConfig {
 function buildInputGetterChain(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('popChainA', 'Popover chain A', '')
         .withPopover('A')
           .input

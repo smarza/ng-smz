@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { SmzBreakpoints, SmzTemplate } from '../models/templates';
+import { SmzBreakpoints, SmzColumns, SmzTemplate } from '../models/templates';
 import { SetTemplateClasses } from './template-classes';
 
 /**
- * Contrato de classes geradas pelo template responsivo (ng-smz#27).
- * Cobre todos os breakpoints x 1..12 colunas, alinhamentos e combinacoes, para a mudanca de API de ng-smz#28
- * (row: 'col-N' -> row: N) ser verificada de forma exaustiva.
+ * Contrato de classes geradas pelo template responsivo (ng-smz#27/#28).
+ * `row: N` (1 a 12) vira `col-span-N` (grade de 12) ou `w-N/12` (largura do dialog), com prefixo por breakpoint.
  */
 
 type Breakpoint = keyof SmzTemplate;
@@ -16,47 +15,50 @@ const BREAKPOINTS: Array<{ key: Breakpoint; prefix: string }> = [
   { key: 'large', prefix: 'lg:' },
   { key: 'extraLarge', prefix: 'xl:' },
 ];
-const COLUMNS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+const COLUMNS: SmzColumns[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 const tokens = (value: string): string[] => value.split(/\s+/).filter(Boolean);
 
 describe('SetTemplateClasses', () => {
-  it('devolve vazio sem template', () => {
-    expect(SetTemplateClasses(null as unknown as SmzTemplate, ['row'])).toBe('');
+  it('devolve vazio sem template ou sem a propriedade row', () => {
+    expect(SetTemplateClasses(null, ['row'])).toBe('');
+    expect(SetTemplateClasses(undefined, ['row'])).toBe('');
     expect(tokens(SetTemplateClasses({}, ['row']))).toEqual([]);
+    expect(tokens(SetTemplateClasses({ extraSmall: { row: 6 } }, ['outra']))).toEqual([]);
   });
 
-  it('ignora breakpoints sem configuracao e propriedades ausentes', () => {
+  it('ignora breakpoints sem configuracao', () => {
     expect(tokens(SetTemplateClasses({ extraSmall: undefined, large: {} }, ['row']))).toEqual([]);
-    expect(tokens(SetTemplateClasses({ extraSmall: { row: 'col-6' } }, ['verticalAlignment']))).toEqual([]);
   });
 
   describe.each(BREAKPOINTS)('breakpoint $key', ({ key, prefix }) => {
-    it.each(COLUMNS)('row de %i colunas', (columns) => {
-      const template: SmzTemplate = { [key]: { row: `col-${columns}` } } as SmzTemplate;
-      expect(tokens(SetTemplateClasses(template, ['row']))).toEqual([`${prefix}col-${columns}`]);
+    it.each(COLUMNS)('row %i -> col-span', (columns) => {
+      const template: SmzTemplate = { [key]: { row: columns } };
+      expect(tokens(SetTemplateClasses(template, ['row']))).toEqual([`${prefix}col-span-${columns}`]);
     });
 
-    it('alinhamentos: hoje geram classes inertes (bug historico, ver ng-smz#28)', () => {
-      // `ReplacePositions` corta a string inteira ('justify-between'.slice(16) === ''), entao sai `justify-col-`/`items-col-`,
-      // que nao existem no Tailwind. Ou seja, horizontalAlignment/verticalAlignment nunca tiveram efeito visual.
-      const template: SmzTemplate = { [key]: { verticalAlignment: 'items-center', horizontalAlignment: 'justify-between' } } as SmzTemplate;
-      expect(tokens(SetTemplateClasses(template, ['horizontalAlignment', 'verticalAlignment']))).toEqual([
-        `justify-${prefix}col-`,
-        `items-${prefix}col-`,
-      ]);
+    it.each(COLUMNS)('row %i -> largura (dialog)', (columns) => {
+      const template: SmzTemplate = { [key]: { row: columns } };
+      const expected = columns === 12 ? `${prefix}w-full` : `${prefix}w-${columns}/12`;
+      expect(tokens(SetTemplateClasses(template, ['row'], 'width'))).toEqual([expected]);
     });
   });
 
-  it('combina varios breakpoints na ordem do objeto', () => {
-    const template: SmzTemplate = { extraSmall: { row: 'col-12' }, large: { row: 'col-6' }, extraLarge: { row: 'col-4' } };
-    expect(tokens(SetTemplateClasses(template, ['row']))).toEqual(['col-12', 'lg:col-6', 'xl:col-4']);
+  it('combina varios breakpoints sempre na ordem mobile-first, independente da ordem do objeto', () => {
+    const template: SmzTemplate = { extraLarge: { row: 4 }, extraSmall: { row: 12 }, large: { row: 6 } };
+    expect(tokens(SetTemplateClasses(template, ['row']))).toEqual(['col-span-12', 'lg:col-span-6', 'xl:col-span-4']);
+    expect(tokens(SetTemplateClasses(template, ['row'], 'width'))).toEqual(['w-full', 'lg:w-6/12', 'xl:w-4/12']);
   });
 
-  it('so emite as propriedades pedidas', () => {
-    const template: SmzTemplate = { extraSmall: { row: 'col-6', verticalAlignment: 'items-end', horizontalAlignment: 'justify-end' } };
-    expect(tokens(SetTemplateClasses(template, ['row']))).toEqual(['col-6']);
-    expect(tokens(SetTemplateClasses(template, ['verticalAlignment']))).toEqual(['items-col-']);
+  it('limita valores fora de 1..12 vindos de JSON/configs antigas', () => {
+    expect(SetTemplateClasses({ extraSmall: { row: 0 as SmzColumns } }, ['row'])).toBe('col-span-1');
+    expect(SetTemplateClasses({ extraSmall: { row: 15 as SmzColumns } }, ['row'])).toBe('col-span-12');
+  });
+
+  it('rejeita a API antiga (string) em compilacao', () => {
+    // @ts-expect-error row deixou de aceitar 'col-N' em 21.10 (ng-smz#28)
+    const legacy: SmzTemplate = { extraSmall: { row: 'col-6' } };
+    expect(legacy).toBeDefined();
   });
 
   it('mantem as tags de breakpoint alinhadas com o Tailwind (sm/md/lg/xl)', () => {

@@ -79,9 +79,9 @@ function probeForm(): SmzFormBuilder<unknown> {
 function buildInputSetLayout(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('layoutInput', 'Input layout probe', '')
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
     .group
     .form
     .build();
@@ -90,7 +90,7 @@ function buildInputSetLayout(): FormConfig {
 function buildInputCustomizeStyles(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('styledInput', 'Styled input', '')
         .customizeStyles('harness-probe-input-style-class')
     .group
@@ -101,7 +101,7 @@ function buildInputCustomizeStyles(): FormConfig {
 function buildInputHide(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('hiddenInput', 'Hidden input label', 'x')
         .hide()
       .group
@@ -114,7 +114,7 @@ function buildInputHide(): FormConfig {
 function buildInputHideLabel(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('hideLabelField', 'Probe hide label text', '')
         .hideLabel()
     .group
@@ -125,7 +125,7 @@ function buildInputHideLabel(): FormConfig {
 function buildInputDisable(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('disabledField', 'Disabled field', 'cannot type')
         .disable()
     .group
@@ -136,7 +136,7 @@ function buildInputDisable(): FormConfig {
 function buildExcludeFromResponse(): FormConfig {
   return probeForm()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('includedField', 'Included in response', 'keep-me')
       .group
       .text('excludedField', 'Excluded from response', 'secret')
@@ -149,7 +149,7 @@ function buildExcludeFromResponse(): FormConfig {
 function buildOverrideResponseFormat(): FormConfig {
   return probeForm()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .dropdown(
         'formatIdOnly',
         'Id only dropdown',
@@ -168,7 +168,7 @@ function buildOverrideResponseFormat(): FormConfig {
 function buildVisibilityCondition(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .checkbox('visCondToggle', 'Show conditional field', false)
       .group
       .text('visCondText', 'Appears when toggle is on', '')
@@ -181,7 +181,7 @@ function buildVisibilityCondition(): FormConfig {
 function buildVisibilityFunction(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .checkbox('visFnDriver', 'Drive visibility', false)
       .group
       .text('visFnText', 'Visible when driver is checked', '')
@@ -201,7 +201,7 @@ function buildVisibilityFunctionDropdown(): FormConfig {
     visFnRegionId: string;
   }>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .checkbox('visFnDropdownDriver', 'Show region dropdown', false)
       .group
       .dropdown('visFnRegion', 'Visible dropdown when driver is checked', [
@@ -217,7 +217,7 @@ function buildVisibilityFunctionDropdown(): FormConfig {
 function buildDataDependencySome(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .checkbox('depDriverSomeCb', 'Driver some (checkbox)', false)
       .group
       .text('depTargetSome', 'Target some', 'ready')
@@ -232,7 +232,7 @@ function buildDataDependencySome(): FormConfig {
 function buildDataDependencyNone(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .checkbox('depDriverNoneCb', 'Driver none (checkbox)', false)
       .group
       .text('depTargetNone', 'Target none', 'ready')
@@ -247,7 +247,7 @@ function buildDataDependencyNone(): FormConfig {
 function buildValidatorLength(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('lenField', 'Length 3–5', '')
         .validators()
           .length(3, 5)
@@ -260,7 +260,7 @@ function buildValidatorLength(): FormConfig {
 function buildValidatorRange(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .number('rangeField', 'Number range 5–10', 7)
         .validators()
           .range(5, 10)
@@ -273,7 +273,7 @@ function buildValidatorRange(): FormConfig {
 function buildValidatorCustom(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('customField', 'Needs a digit', '')
         .validators()
           .custom(Validators.pattern(/\d/), 'digit', 'Include at least one digit.')
@@ -286,7 +286,7 @@ function buildValidatorCustom(): FormConfig {
 function buildValidatorEmail(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('emailField', 'Email', '')
         .validators()
           .email()
@@ -299,7 +299,7 @@ function buildValidatorEmail(): FormConfig {
 function buildValidatorRequiredCalendar(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .calendar('reqCal', 'Required calendar')
         .validators()
           .required()
@@ -312,7 +312,7 @@ function buildValidatorRequiredCalendar(): FormConfig {
 function buildPlaceAt(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('paA', 'First', 'a')
       .group
       .text('paB', 'Second', 'b')
@@ -327,7 +327,7 @@ function buildPlaceAt(): FormConfig {
 function buildGroupGetterChain(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('cgFirst', 'Chain first', 'a')
         .validators()
           .required()

@@ -1,3 +1,9 @@
+/**
+ * Numero de colunas (1 a 12) que um campo, grupo, feature ou dialog ocupa num breakpoint.
+ * Independente de framework de CSS: a lib traduz para `col-span-N` (grade de 12) ou `w-N/12` (largura do dialog).
+ */
+export type SmzColumns = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
 export interface SmzTemplate
 {
     extraSmall?: SmzResponsive;
@@ -5,15 +11,12 @@ export interface SmzTemplate
     medium?: SmzResponsive;
     large?: SmzResponsive;
     extraLarge?: SmzResponsive;
-
 }
 
 export interface SmzResponsive
 {
-    row?: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' | 'col' | 'col-auto';
-    verticalAlignment?: 'items-start' | 'items-center' | 'items-end';
-    horizontalAlignment?: 'justify-start' | 'justify-center' | 'justify-end' | 'justify-around' | 'justify-between';
-
+    /** Colunas ocupadas neste breakpoint (1 a 12). Breaking em 21.10: antes era a string `'col-N'`. */
+    row?: SmzColumns;
 }
 
 export namespace SmzBreakpoints
@@ -27,6 +30,7 @@ export namespace SmzBreakpoints
       EXTRA_LARGE: 'extraLarge',
     };
 
+    /** Prefixos de variante do Tailwind; os limites (576/768/992/1200px) sao os `screens` do preset. */
     export const Tags =
     {
       [Breakpoint.EXTRA_SMALL]: '',
@@ -34,49 +38,5 @@ export namespace SmzBreakpoints
       [Breakpoint.MEDIUM]: 'md:',
       [Breakpoint.LARGE]: 'lg:',
       [Breakpoint.EXTRA_LARGE]: 'xl:',
-    };
-
-    export const ReplacePositions =
-    {
-      row: 4,
-      verticalAlignment: 12,
-      horizontalAlignment: 16,
-    };
-
-    export const ResponsiveGeneralTag =
-    {
-      row: {
-        ['col-1']: '1',
-        ['col-2']: '2',
-        ['col-3']: '3',
-        ['col-4']: '4',
-        ['col-5']: '5',
-        ['col-6']: '6',
-        ['col-7']: '7',
-        ['col-8']: '8',
-        ['col-9']: '9',
-        ['col-10']: '10',
-        ['col-11']: '11',
-        ['col-12']: '12',
-      },
-      verticalAlignment: {
-        ['items-start']: 'start',
-        ['items-center']: 'center',
-        ['items-end']: 'end',
-      },
-      horizontalAlignment: {
-        ['justify-start']: 'start',
-        ['justify-center']: 'center',
-        ['justify-end']: 'end',
-        ['justify-around']: 'around',
-        ['justify-between']: 'between',
-      }
-    };
-
-    export const ResponsivePrimeTag =
-    {
-      row: { withTag: '', emptyTag: 'col-' },
-      verticalAlignment:  { withTag: 'items-', emptyTag: 'items-' },
-      horizontalAlignment: { withTag: 'justify-', emptyTag: 'justify-' }
     };
 }

@@ -13,28 +13,8 @@
    "pr": 8
   },
   {
-   "path": "[data-testid=\"message\"]",
-   "cls": "col-12 lg:col-6 xl:col-6",
-   "fx": 0,
-   "fw": 1,
-   "py": 326.2,
-   "h": 247.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
    "path": "[data-testid=\"message-content\"] > smz-dialog-content-manager > div > div > div",
-   "cls": "grid grid-nogutter items-start justify-start",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 89.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"message-content\"] > smz-dialog-content-manager > div > div > div > div",
-   "cls": "col col-12",
+   "cls": "grid grid-cols-12 items-start",
    "fx": 0,
    "fw": 1,
    "py": 0,
@@ -49,6 +29,16 @@
    "fw": 1,
    "py": 0,
    "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message\"]",
+   "cls": "w-full lg:w-6/12 xl:w-6/12",
+   "fx": 0,
+   "fw": 1,
+   "py": 326.2,
+   "h": 247.6,
    "pl": 0,
    "pr": 0
   },

@@ -72,7 +72,7 @@ export class SsoLoginPageComponent {
           .enableSubmitOnEnter()
           .disableFlattenResponse()
           .group()
-            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_SMALL', 12)
             .dropdown(nameof<SsoSessionLoginData>('tenant'), config.locale.authorization.tenant.displayName, tenants, defaultTenant)
               .validators().required().input
               .group
@@ -105,7 +105,7 @@ export class SsoLoginPageComponent {
           .enableSubmitOnEnter()
           .disableFlattenResponse()
           .group()
-            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_SMALL', 12)
             .dropdown(nameof<UsernameLoginData>('tenant'), config.locale.authorization.tenant.displayName, tenants, defaultTenant)
               .validators().required().input
               .group

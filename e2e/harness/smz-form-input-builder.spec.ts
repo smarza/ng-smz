@@ -58,7 +58,7 @@ test.describe('SmzFormInputBuilder', () => {
       let current: HTMLElement | null = element as HTMLElement;
 
       for (let depth = 0; depth < 16 && current !== null; depth++) {
-        if (/\bcol-4\b/u.test(current.className ?? '')) {
+        if (/\bcol-span-4\b/u.test(current.className ?? '')) {
           return true;
         }
 

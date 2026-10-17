@@ -514,11 +514,11 @@ const defaultDialogsModuleConfig: SmzDialogsConfig = {
       saveDependsOnValidation: true
     },
     featureTemplate: {
-      extraSmall: { row: 'col-12' }
+      extraSmall: { row: 12 }
     },
     dialogTemplate: {
-      extraSmall: { row: 'col-12' },
-      large: { row: 'col-6' },
+      extraSmall: { row: 12 },
+      large: { row: 6 },
     }
   },
   forms: defaultFormsModuleConfig,
