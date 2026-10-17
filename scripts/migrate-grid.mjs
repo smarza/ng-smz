@@ -33,7 +33,7 @@ const write = args.includes('--write');
 const reportIndex = args.indexOf('--report');
 const reportPath = reportIndex >= 0 ? args[reportIndex + 1] : null;
 /** `--exclude <trecho>` (repetivel): arquivos cujo caminho contenha o texto nao sao tocados. */
-const excludes = args.flatMap((arg, index) => (arg === '--exclude' && args[index + 1] ? [args[index + 1].split('\').join('/')] : []));
+const excludes = args.flatMap((arg, index) => (arg === '--exclude' && args[index + 1] ? [args[index + 1].split(String.fromCharCode(92)).join('/')] : []));
 const targets = args.filter((arg, index) => !arg.startsWith('--') && args[index - 1] !== '--report' && args[index - 1] !== '--exclude');
 /** Um arquivo com este comentario em qualquer lugar nunca e alterado (ex.: modelos com ids 'col-N' persistidos). */
 const SKIP_MARKER = 'grid-migration: skip';
