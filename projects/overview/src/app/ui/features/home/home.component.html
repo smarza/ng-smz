@@ -3,10 +3,10 @@
 
 <!-- <button type="button" smzButton label="buildDialog" (click)="buildDialog()"></button> -->
 
-<div class="grid grid-nogutter items-start justify-start h-full">
+<div class="grid grid-cols-12 items-start justify-start h-full">
 
   <!-- TREE -->
-  <div class="h-full col-12 lg:col-3 p-2">
+  <div class="h-full col-span-12 lg:col-span-3 p-2 min-w-0">
 
     <div class="h-full w-full rounded shadow-md p-3">
       <div smzUiBlock #treeContainer id="treeContainer" [component]="treeContainer" class="h-full">
@@ -21,8 +21,8 @@
   </div>
 
   <!-- DETAILS -->
-  <div class="h-full col-12 lg:col-9 p-2">
-    <div #tabContainer class="h-full items-stretch flex-col grid justify-start grid-nogutter py-3 rounded shadow-md w-full overflow-y-auto">
+  <div class="h-full col-span-12 lg:col-span-9 p-2 min-w-0">
+    <div #tabContainer class="h-full items-stretch flex-col flex flex-wrap justify-start py-3 rounded shadow-md w-full overflow-y-auto">
       <ui-tabs [value]="selectedTabIndex">
 
         <ui-tab-list>
@@ -87,7 +87,7 @@
             <!-- CONTEÚDO -->
             @if (selectedNode != null) {
               <!-- HEADER -->
-              <div class="grid grid-nogutter items-center justify-between py-2">
+              <div class="flex flex-wrap items-center justify-between py-2">
                 <h3 class="m-0">{{ selectedNode | demoTitle }}</h3>
               </div>
               <!-- CONTEÚDO -->
@@ -96,7 +96,7 @@
                 <demo-code-block [code]="$any(selectedNode.data?.code ?? selectedNode.data)"></demo-code-block>
               </div>
             } @else {
-              <div class="grid grid-nogutter items-center justify-center p-4 flex-col flex-grow mt-10">
+              <div class="flex flex-wrap items-center justify-center p-4 flex-col flex-grow mt-10">
                 <i class="fas fa-info-circle text-5xl text-yellow-500 mb-4"></i>
                 <div class="text-lg">Escolha um demo.</div>
               </div>

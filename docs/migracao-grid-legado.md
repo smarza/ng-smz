@@ -32,7 +32,7 @@ Fases (cada uma publicada como `21.10.0-next.N` na tag `next`):
 
 Os breakpoints continuam 576/768/992/1200 px. O gutter de 1rem do legado (padding 0,5rem + margem −0,5rem) vira `gap-4`, com a **mesma largura de conteúdo** para qualquer N (`N/12·W + N/12·1rem − 1rem` nos dois modelos). Como as classes são montadas em runtime, o preset do `@ngx-smz/ui-kit` traz a `safelist` necessária; o app só precisa continuar usando `presets: [require('@ngx-smz/ui-kit/tailwind.preset.js')]`.
 
-- **Base abaixo do primeiro breakpoint (21.10.0-next.3):** um template sem `extraSmall` (ex.: só `large: { row: 4 }`) recebe `col-span-12`: o campo ocupa a linha inteira até `lg`. No legado o `col` do wrapper dividia a linha com os vizinhos (em 375px davam campos de ~90px). É uma mudança de UX intencional; quem quiser dois por linha em telas médias declara `medium: { row: 6 }`.
+- **Base abaixo do primeiro breakpoint (21.10.0-next.3):** um template sem `extraSmall` (ex.: só `large: { row: 4 }`) recebe `col-span-12`: o campo ocupa a linha inteira até `lg`. No legado o `col` do wrapper dividia a linha com os vizinhos (em 375px davam campos de ~90px). É uma mudança de UX intencional, **aprovada pelo Comercial em 17/10/2026** ("campos abaixo de 992 px como linha inteira"); quem quiser dois por linha em telas médias declara `medium: { row: 6 }`.
 - **Layouts persistidos (JSON/API) com `'col-N'`:** continuam funcionando — a lib normaliza em runtime (`'col-N'`, `'N'`, `'col'`/`'col-auto'` → 12); valores inválidos são ignorados com `console.warn` em dev. O tipo público segue sendo o número.
 
 ### Passo a passo no consumidor
@@ -63,6 +63,17 @@ Nesta fase **não** mexa em templates HTML (`grid`, `col-*`): isso é a fase C e
 | `p-grid`, `p-col-*`, `p-fluid`, `ui-fluid` | remover |
 
 Casos para revisão manual (o `check:legacy-grid --report` lista os "dinâmicos"): classes montadas em `[ngClass]`/strings TS; mistura de `col-N` com `col` solto no mesmo contêiner; colunas com fundo/borda/sombra (o padding legado ficava *dentro* da caixa e o `gap` fica *fora*); blocos que já usam `grid grid-cols-*` do Tailwind (hoje neutralizados pelo `.grid { display:flex !important }` e que passam a funcionar na fase D).
+
+### Como o codemod decide (fase C) e os detalhes que garantem diff zero
+
+`node scripts/migrate-grid.mjs <pasta> [--write] [--report out.json]` (copie o script para o consumidor).
+
+- **Grid só quando é seguro**: todos os filhos com caixa são `col-N` **e** o contêiner não tem `justify-center/end/between/around` (em CSS Grid o `justify-*` não centra colunas que não somam 12). Caso contrário, flex: `col` → `flex-1` (sem `min-w-0`: o legado não encolhia abaixo do conteúdo), `col-fixed` → `flex-none`, `col-N` → `w-N/12 flex-none`.
+- **Gutter do `grid` puro**: o legado dava padding 0,5rem às colunas e margem −0,5rem ao contêiner **só em cima/esquerda/direita**. Grid: `gap-4 pb-2`; flex: `-mt-2 -mx-2` + `p-2` nas colunas. Um `m-*`/`p-*` explícito do Tailwind já vencia o legado e é respeitado.
+- **`flex-gap-N`**: padding N em **todos** os filhos + margem −N nos 4 lados → `-m-N` no contêiner e `p-N` em cada filho (um `gap` daria altura diferente em linhas únicas). Filhos sem atributo `class` vão para o relatório **manual** (acrescente `class="p-N"`).
+- **Órfãos** (`col`/`col-N` fora de contêiner legado): `flex-1 basis-0 p-2` / `w-N/12 flex-none p-2`; em `input`/`textarea`/`select`/`smzInputText` só `py-2` (o padding horizontal vem da diretiva). `flex-none` não é adicionado se já existe `flex-1`/`grow` (o Tailwind, `important` nos presets, já vencia o `flex: 0 0 auto` legado).
+- **Strings TS e `[ngClass]`**: traduzidas token a token como flex/nogutter; uniões de tipo (`'col-6' | ...`) e `role="grid"` são ignoradas.
+- O relatório lista `review` (classes dinâmicas no contêiner/filhos: conferir) e `manual` (o que o script não faz). Valide **sempre** com a suíte de geometria/visual antes de regravar baselines.
 
 ## 3. Fase D: lint e CSS
 

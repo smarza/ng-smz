@@ -1,6 +1,6 @@
-<div class="grid col-12 grid-nogutter input_inner__wrapper flex-gap-1 ">
+<div class="flex flex-wrap w-full flex-none input_inner__wrapper -m-1">
   <smz-label
-    class="smz__input_name"
+    class="smz__input_name p-1"
     [text]="input.name"
     [propertyName]="input.propertyName"
     [showLabel]="input.hideLabel != true"
@@ -8,12 +8,12 @@
     [help]="input.tooltip?.()"
     [popover]="input.popover?.()">
   </smz-label>
-  <div class="col-12 flex justify-start items-center gap-1 flex-gap-1">
+  <div class="w-full flex-none flex justify-start items-center p-1 gap-1 -m-1">
     @for (option of input.options; track option) {
-      <ui-checkbox class="smz__input_value" [name]="input.propertyName" [id]="input.propertyName" [value]="option.id" [formControl]="control">
+      <ui-checkbox class="smz__input_value p-1" [name]="input.propertyName" [id]="input.propertyName" [value]="option.id" [formControl]="control">
       </ui-checkbox>
-      <label [for]="input.propertyName" class="text-sm">{{option.name}}</label>
+      <label [for]="input.propertyName" class="text-sm p-1">{{option.name}}</label>
     }
   </div>
-  <smz-validation-messages [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>
+  <smz-validation-messages class="p-1" [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>
 </div>

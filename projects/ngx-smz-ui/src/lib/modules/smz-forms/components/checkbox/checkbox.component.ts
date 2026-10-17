@@ -8,7 +8,7 @@ import { SmzFormsVisibilityService } from '../../services/smz-forms-visibility.s
 @Component({
   selector: 'smz-checkbox',
   templateUrl: './checkbox.component.html',
-  host: { class: 'grid grid-nogutter' },
+  host: { class: 'flex flex-wrap' },
   standalone: false
 })
 export class CheckBoxComponent implements OnInit {

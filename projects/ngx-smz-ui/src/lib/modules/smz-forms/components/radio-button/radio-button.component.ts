@@ -9,7 +9,7 @@ import { SmzDialogsVisibilityService } from '../../../smz-dialogs/services/smz-d
 @Component({
   selector: 'smz-radio-button',
   templateUrl: './radio-button.component.html',
-  host: { class: 'grid grid-nogutter' },
+  host: { class: 'flex flex-wrap' },
   standalone: false
 })
 export class RadioButtonComponent implements OnInit {

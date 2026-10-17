@@ -1,8 +1,8 @@
 @if (state != null) {
-  <div class="grid grid-nogutter items-start justify-start h-full" [ngClass]="state?.styleClass?.content">
+  <div class="flex flex-wrap items-start justify-start h-full" [ngClass]="state?.styleClass?.content">
     <ng-container *ngClone="state.items$ | async as items">
       <!-- TREE -->
-      <div class="h-full col p-0">
+      <div class="h-full flex-1 basis-0 p-0">
         <div smzUiBlock #treeContainer [component]="treeContainer" class="h-full w-full rounded p-2 bg-surface-a text-text-color border border-solid border-surface-d">
           <div class="h-full">
             <ng-container *ngVar="items | treeItems : state as treeItems">
@@ -28,8 +28,8 @@
         </div>
       </div>
       <!-- DETAILS -->
-      <div class="h-full col-12" [ngClass]="state.layout.detailsStyleClass">
-        <div class="h-full items-stretch flex-col grid justify-start grid-nogutter rounded w-full overflow-y-auto bg-surface-a text-text-color border border-solid border-surface-d">
+      <div class="h-full w-full flex-none p-2" [ngClass]="state.layout.detailsStyleClass">
+        <div class="h-full items-stretch flex-col flex flex-wrap justify-start rounded w-full overflow-y-auto bg-surface-a text-text-color border border-solid border-surface-d">
           <!-- CONTEÚDO -->
           @if (state.context.selectedNode != null) {
             @if (detailsTemplate != null) {
@@ -40,7 +40,7 @@
               @if (emptySelectionTemplate != null) {
                 <ng-container *ngTemplateOutlet="emptySelectionTemplate; context: { $implicit: state.context.selectedNode, type: state.context.selectedNode?.type }"></ng-container>
               } @else {
-                <div class="grid grid-nogutter items-center justify-center p-4 flex-col flex-grow mt-10">
+                <div class="flex flex-wrap items-center justify-center p-4 flex-col flex-grow mt-10">
                   <i class="fas fa-info-circle text-5xl text-yellow-500 mb-4"></i>
                   <div class="text-lg">Nenhum item selecionado.</div>
                 </div>

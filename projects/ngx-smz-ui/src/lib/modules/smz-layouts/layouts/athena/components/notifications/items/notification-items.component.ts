@@ -10,7 +10,7 @@ import { SmzNotification } from '../../../../../core/models/notifications';
   template: `
     @for (item of items; track item; let index = $index) {
       <li role="menuitem">
-        <a menuItemAction class="grid grid-nogutter items-center justify-start" style="display: flex;" [item]="item" [parent]="null" [breadcrumbs]="false" [tabindex]="index">
+        <a menuItemAction class="flex flex-wrap items-center justify-start" style="display: flex;" [item]="item" [parent]="null" [breadcrumbs]="false" [tabindex]="index">
           @if (item.icon != null) {
             <i class="fa-solid mr-3" [ngClass]="item.icon"></i>
           }

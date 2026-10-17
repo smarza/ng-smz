@@ -5,7 +5,7 @@ import { SmzTableContextColumn } from '../../models/table-column';
 @Component({
   selector: 'smz-table-header-actions',
   templateUrl: 'table-header-actions.component.html',
-  host: { class: 'grid grid-nogutter items-center justify-start gap-2' },
+  host: { class: 'flex flex-wrap items-center justify-start gap-2' },
   standalone: false
 })
 

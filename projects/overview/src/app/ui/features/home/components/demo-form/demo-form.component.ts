@@ -7,7 +7,7 @@ import { FormGroupComponent, SmzForm, SmzDialogsService, SmzDialogBuilder, SmzFo
   selector: 'app-demo-form',
   template: `
   @if (formComponent) {
-    <div class="grid grid-nogutter items-center justify-start gap-2">
+    <div class="flex flex-wrap items-center justify-start gap-2">
       <button smzButton smzRipple type="button" label="Ver Resposta" (click)="log()"></button>
       @if (form != null) {
         <button smzButton smzRipple type="button" label="Anular Config" (click)="clear()" severity="danger"></button>
@@ -28,7 +28,7 @@ import { FormGroupComponent, SmzForm, SmzDialogsService, SmzDialogBuilder, SmzFo
         <i class="fa-solid fa-xmark text-red-500 text-2xl" smzTooltip="Com erros"></i>
       }
       <i class="fa-solid fa-cash-register text-gray-100 text-2xl" [ngClass]="{ 'text-blue-500': formComponent?.viewdata?.hasChangesFromInitialState }" [smzTooltip]="formComponent?.viewdata?.hasChangesFromInitialState ? 'Modificado' : 'Não modificado'"></i>
-      <div class="col"></div>
+      <div class="flex-1"></div>
       <smz-ui-form-submit [form]="formComponent" (save)="onSave($event)"></smz-ui-form-submit>
     </div>
   }

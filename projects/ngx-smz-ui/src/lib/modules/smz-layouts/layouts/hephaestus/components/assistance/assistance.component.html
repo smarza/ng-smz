@@ -2,15 +2,15 @@
   @if (assistance.isEnabled) {
     <a id="layout-config-button" class="layout-config-button" [ngClass]="assistance.buttonPosition" style="cursor: pointer;" (click)="showAssistance()"><i class="fa-solid fa-gear"></i></a>
     <ui-drawer [(visible)]="isVisible" [position]="assistance.sidebarData.position" styleClass="assistence_sidebar" (hidden)="onHide()" (shown)="onShow()">
-      <div class="grid flex-col items-start justify-start p-2 grid-nogutter">
+      <div class="flex flex-wrap flex-col items-start justify-start p-2">
         <h5>Menu</h5>
-        <div class="grid grid-nogutter">
+        <div class="flex flex-wrap">
           <ui-select-button appendTo="body" [options]="menuTypes" [(ngModel)]="menuType" (changed)="onMenuTypeChange()" optionLabel="label" optionValue="value"></ui-select-button>
-          <div class="col-5 mt-2 mr-2">
+          <div class="w-5/12 flex-none mt-2 mr-2">
             <label for="sidebar-width">Sidebar Width</label>
             <input id="sidebar-width" type="text" smzInputText [(ngModel)]="layout.sidebarWidth" appInputChangeDetection (valueChanged)="setSidebarWidth($event)"/>
           </div>
-          <div class="col mt-2">
+          <div class="flex-1 mt-2">
             <label for="sidebar-slim-width">Slim Width</label>
             <input id="sidebar-slim-width" type="text" smzInputText [(ngModel)]="layout.sidebarSlimWidth" appInputChangeDetection (valueChanged)="setSidebarSlimWidth($event)"/>
           </div>

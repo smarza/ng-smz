@@ -66,7 +66,7 @@ export class NotificationsListComponent {
       .columns()
         .custom('searchData', '')
           .forceGlobalFilter()
-          .addStyles('col')
+          .addStyles('flex-1')
           .disableFilter()
           .columns
       .table;

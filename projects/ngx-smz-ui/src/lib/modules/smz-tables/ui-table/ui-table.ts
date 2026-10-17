@@ -4381,7 +4381,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
         <div class="p-column-filter" [ngClass]="{ 'p-column-filter-row': display === 'row', 'p-column-filter-menu': display === 'menu' }">
           @if (display === 'row') {
             <p-columnFilterFormElement
-              class="p-fluid"
+              class=""
               [type]="type"
               [field]="field"
               [filterConstraint]="$any(dt.filters[field])"
@@ -4421,7 +4421,7 @@ export class ReorderableRow implements AfterViewInit, OnDestroy {
           }
           @if (showMenu && overlayVisible) {
             <div
-              [ngClass]="{ 'p-column-filter-overlay p-component p-fluid': true, 'p-column-filter-overlay-menu': display === 'menu' }"
+              [ngClass]="{ 'p-column-filter-overlay p-component': true, 'p-column-filter-overlay-menu': display === 'menu' }"
               (click)="onContentClick()"
               [@overlayAnimation]="'visible'"
               (@overlayAnimation.start)="onOverlayAnimationStart($event)"

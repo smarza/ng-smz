@@ -14,9 +14,9 @@ import { SmzDialogConfig } from '@ngx-smz/ui-kit';
   selector: 'smz-input-list-batch-crud',
   template: `
     @if (form != null) {
-      <div class="grid grid-nogutter items-start justify-start">
-        <smz-form-group class="col" #formComponent [config]="form" clickStopPropagation></smz-form-group>
-        <div class="w-full grid grid-nogutter items-start justify-end">
+      <div class="flex flex-wrap items-start justify-start">
+        <smz-form-group class="flex-1" #formComponent [config]="form" clickStopPropagation></smz-form-group>
+        <div class="w-full flex flex-wrap items-start justify-end">
           <button smzButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="fa-solid fa-check" label="Confirmar" styleClass="mr-2"></button>
         </div>
       </div>

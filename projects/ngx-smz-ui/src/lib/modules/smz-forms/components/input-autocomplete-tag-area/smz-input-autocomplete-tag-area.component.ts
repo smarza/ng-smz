@@ -15,7 +15,7 @@ import { SmzPopoverComponent } from '@ngx-smz/ui-kit';
       <label class="smz__input_name" [innerHTML]="input.name"></label>
     }
     <div class="input_inner__wrapper" [id]="input.propertyName">
-      <textarea #inputArea id="inputArea" smzTextarea smzSmartAutocompleteTag [formControl]="$any(control)" [options]="input.config.options" [rows]="input.textAreaRows" (tagTyped)="onTag($event)" class="col-12"></textarea>
+      <textarea #inputArea id="inputArea" smzTextarea smzSmartAutocompleteTag [formControl]="$any(control)" [options]="input.config.options" [rows]="input.textAreaRows" (tagTyped)="onTag($event)" class="w-full flex-none py-2"></textarea>
       <smz-validation-messages [input]="input" [control]="$any(control)" [behaviors]="behaviors"></smz-validation-messages>
     </div>
 

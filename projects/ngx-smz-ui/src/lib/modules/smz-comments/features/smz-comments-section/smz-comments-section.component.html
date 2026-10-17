@@ -1,37 +1,37 @@
 <!-- COMENTÁRIOS -->
 @if (state != null) {
   @if (comments$ | async; as comments) {
-    <section class="col-12" [ngClass]="{ 'lg:col-10 xl:col-6': !state.fullWidth }">
-      <div class="grid justify-between items-center">
-        <div class="col-6">
+    <section class="w-full flex-none p-2" [ngClass]="{ 'lg:w-10/12 flex-none xl:w-6/12': !state.fullWidth }">
+      <div class="flex flex-wrap justify-between items-center -mt-2 -mx-2">
+        <div class="w-6/12 flex-none p-2">
           <h2>{{ state.locale.title }}</h2>
           @if (comments != null) {
             <p>{{ state.locale.updateMessage }}: {{ comments.lastUpdated | simpleCalendar : 'fromNow'}}</p>
           }
         </div>
-        <div class="grid col-6 justify-end">
+        <div class="flex flex-wrap w-6/12 flex-none justify-end p-2 -mt-2 -mx-2">
           <button smzButton type="button" class="mr-2" [label]="state.locale.refreshButton" (click)="loadComments()" variant="outlined"></button>
           <button smzButton type="button" [label]="state.locale.createButton" (click)="showCreateDialog(null)" severity="success"></button>
         </div>
       </div>
-      <div class="grid">
-        <div class="col-12">
+      <div class="grid grid-cols-12 gap-4 pb-2">
+        <div class="col-span-12 min-w-0">
           <smz-comments [data]="comments.items" [state]="state"></smz-comments>
         </div>
       </div>
     </section>
   } @else {
-    <section class="col-12" [ngClass]="{ 'lg:col-10 xl:col-6': !state.fullWidth }">
-      <div class="grid justify-between items-center">
-        <div class="col-6">
+    <section class="w-full flex-none p-2" [ngClass]="{ 'lg:w-10/12 flex-none xl:w-6/12': !state.fullWidth }">
+      <div class="flex flex-wrap justify-between items-center -mt-2 -mx-2">
+        <div class="w-6/12 flex-none p-2">
           <h2>{{ state.locale.title }}</h2>
         </div>
-        <div class="grid col-6 justify-end">
+        <div class="flex flex-wrap w-6/12 flex-none justify-end p-2 -mt-2 -mx-2">
           <button smzButton type="button" label="CARREGAR COMENTÁRIOS" (click)="loadComments()" variant="outlined"></button>
         </div>
       </div>
-      <div class="grid">
-        <div class="col-12">
+      <div class="grid grid-cols-12 gap-4 pb-2">
+        <div class="col-span-12 min-w-0">
           <p>{{ state.locale.emptyMessage }}</p>
         </div>
       </div>

@@ -90,7 +90,7 @@ export class DemoFeatureSelectors {
         { id: "4", name: "teste 4" },
         { id: index.toString(), name: `index ${index}` },
       ],
-      html: `<div class="grid grid-nogutter items-center justify-start gap-2">
+      html: `<div class="flex flex-wrap items-center justify-start gap-2">
         <i class="fab fa-angellist text-2xl text-primary-color"></i>
         <div class="font-bold">${x.name}</div>
       </div>`,
@@ -120,11 +120,11 @@ export class DemoFeatureSelectors {
       isAutoTask: Math.floor(Math.random() * 1000) + 1 > 500,
       status: status[Math.floor(Math.random() * status.length) + 0],
       price: Math.floor(Math.random() * 1000) + 1,
-      html: `<div class="grid grid-nogutter items-center justify-start gap-2">
+      html: `<div class="flex flex-wrap items-center justify-start gap-2">
         <i class="fab fa-angellist text-2xl text-primary-color"></i>
         <a class="font-bold" href="https://www.google.com.br" target="_blank">${x.name}</a>
       </div>`,
-      htmls: `<div class="grid grid-nogutter items-center justify-start gap-2">
+      htmls: `<div class="flex flex-wrap items-center justify-start gap-2">
       <i class="fab fa-angellist text-2xl text-primary-color"></i>
       <a class="font-bold" href="https://www.google.com.br" target="_blank">1. Pesquisa ${x.name}</a>
       <i class="fab fa-angellist text-2xl text-primary-color"></i>

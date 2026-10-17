@@ -27,7 +27,7 @@ for (const viewport of GRID_VIEWPORTS) {
       }
     });
 
-    for (const route of ['table', 'ui-kit-extras', 'cards'] as const) {
+    for (const route of ['table', 'ui-kit-extras', 'cards', 'comments', 'tree', 'document'] as const) {
       test(`pagina /${route}`, async ({ page }) => {
         await page.goto(`/${route}`);
         await prepareDeterministicPage(page, viewport);

@@ -6,7 +6,7 @@ import { BehaviorSubject } from 'rxjs';
   selector: 'app-demo-injectable-4',
   template: `Component Works With Error Listener!!
   @if (onValidationError$ | async; as onValidationError) {
-    <div class="grid grid-nogutter items-center justify-end w-full">
+    <div class="flex flex-wrap items-center justify-end w-full">
       @if (onValidationError) {
         <span style="color: red"> onValidationError Triggered</span>
       }

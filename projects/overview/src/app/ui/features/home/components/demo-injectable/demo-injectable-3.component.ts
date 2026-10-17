@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   standalone: false,
   selector: 'app-demo-injectable-3',
   template: `
-  <div class="border-2 border-solid border-orange-700 bg-orange-300 grid grid-nogutter items-center justify-center text-lg font-bold h-full">app-demo-injectable-3<div>
+  <div class="border-2 border-solid border-orange-700 bg-orange-300 flex flex-wrap items-center justify-center text-lg font-bold h-full">app-demo-injectable-3<div>
   `,
   changeDetection: ChangeDetectionStrategy.Default,
 })

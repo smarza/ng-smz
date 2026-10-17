@@ -64,7 +64,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
             .template
           .cards
         .grid()
-          .setLayout('col-12 lg:col-6 xl:col-3')
+          .setLayout('w-full flex-none lg:w-6/12 xl:w-3/12')
           .setPadding('p-2')
           .cards
         .list()
@@ -141,7 +141,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
             .template
           .cards
         .grid()
-          .setLayout('col-12 lg:col-6 xl:col-4')
+          .setLayout('w-full flex-none lg:w-6/12 xl:w-4/12')
           .setPadding('p-2')
           .cards
         .list()
@@ -210,7 +210,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
             .template
           .cards
         .grid()
-          .setLayout('col-12 lg:col-6 xl:col-3')
+          .setLayout('w-full flex-none lg:w-6/12 xl:w-3/12')
           .setPadding('p-2')
           .cards
         .list()

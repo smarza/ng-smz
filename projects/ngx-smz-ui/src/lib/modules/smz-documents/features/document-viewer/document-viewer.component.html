@@ -1,6 +1,6 @@
-<div class="grid grid-nogutter items-center justify-start flex-col gap-2" [ngClass]="state.viewer.container.styleClass">
+<div class="flex flex-wrap items-center justify-start flex-col gap-2" [ngClass]="state.viewer.container.styleClass">
 
-  <div class="grid grid-nogutter items-start justify-start gap-2">
+  <div class="flex flex-wrap items-start justify-start gap-2">
 
     @if (state.viewer.zoom.isEnabled) {
       <button smzButton type="button" label="ZOOM -" (click)="documentService.lessZoom()" variant="outlined"></button>

@@ -173,7 +173,7 @@ export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBui
   public chart(chartData: SmzChart): SmzCellChartBuilder {
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
     this.rowData.cells.push(cell);
-    const item: SmzDocumentChart = { type: SmzDocumentFeatureDefinitions.CHART, content: { chartData }, flexWidth: 'col', height: undefined };
+    const item: SmzDocumentChart = { type: SmzDocumentFeatureDefinitions.CHART, content: { chartData }, flexWidth: 'flex-1', height: undefined };
     cell.data = item;
     return new SmzCellChartBuilder(this, cell, item, this.documentBuilderRef);
   }
@@ -182,7 +182,7 @@ export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBui
     const cell: SmzDocumentCell = { colspan: 1, rowspan: 1, height: '100%', width: 'auto', data: null };
     this.rowData.cells.push(cell);
     const injectable: SmzInjectableComponent = { component: component as unknown as Type<unknown>, inputs: [], outputs: [], styleClass: 'w-full h-full' };
-    const item: SmzDocumentComponent = { type: SmzDocumentFeatureDefinitions.COMPONENT, content: { component: injectable }, flexWidth: 'col' };
+    const item: SmzDocumentComponent = { type: SmzDocumentFeatureDefinitions.COMPONENT, content: { component: injectable }, flexWidth: 'flex-1' };
     cell.data = item;
     return new SmzCellComponentBuilder(this, cell, item, this.documentBuilderRef);
   }

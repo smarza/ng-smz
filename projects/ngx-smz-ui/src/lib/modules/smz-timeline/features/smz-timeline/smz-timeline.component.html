@@ -1,13 +1,13 @@
 @if (state != null) {
   @if (state.items$ | async; as items) {
     @if (state.title.isVisible || headerTemplate != null || state.sources.length > 0) {
-      <div class="grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2 mb-3">
-        <div class="grid grid-nogutter items-center justify-start gap-2">
+      <div class="flex flex-wrap lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between mb-3 gap-2">
+        <div class="flex flex-wrap items-center justify-start gap-2">
           @if (state.title.isVisible) {
             <div class="text-lg" [innerHtml]="state.title.getText() | safeHtml"></div>
           }
         </div>
-        <div class="grid grid-nogutter items-center justify-end gap-3">
+        <div class="flex flex-wrap items-center justify-end gap-3">
           @if (headerTemplate != null) {
             <ng-container *ngTemplateOutlet="headerTemplate; context: { $implicit: state }"></ng-container>
           }

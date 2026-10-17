@@ -10,7 +10,7 @@ import { ProteusSelectors } from '../state/proteus.selector';
   imports: [CommonModule, NgxSmzDataPipesModule, NgxSmzServerImageModule],
   template: `
   @if ((currentCAUser$ | async); as details) {
-    <div class="grid grid-nogutter items-center justify-start gap-4">
+    <div class="flex flex-wrap items-center justify-start gap-4">
       <img
         serverImage
         [path]="details.picture"
@@ -20,7 +20,7 @@ import { ProteusSelectors } from '../state/proteus.selector';
         [useServerPath]="false"
         class="h-28 w-28 object-cover rounded-lg"
         >
-        <div class="col grid grid-nogutter flex-col items-start justify-start gap-1">
+        <div class="flex-1 flex flex-wrap flex-col items-start justify-start gap-1">
           <div>Email: {{ details.email }}</div>
           <div>Setor: {{ details.sector }}</div>
           <div>Identificador: {{ details.identifier }}</div>

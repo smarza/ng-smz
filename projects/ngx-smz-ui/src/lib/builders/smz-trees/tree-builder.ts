@@ -62,7 +62,7 @@ export class SmzTreeBuilder {
       mode: 'lenient',
       show: false,
       textPlaceholder: 'Filtro...',
-      styleClass: 'lg:col-4 md:col-6'
+      styleClass: 'lg:w-4/12 flex-none md:w-6/12'
     },
     loading: {
       icon: 'fa-solid fa-circle-notch fa-spin',

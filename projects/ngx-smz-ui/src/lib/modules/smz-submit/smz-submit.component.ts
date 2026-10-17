@@ -12,7 +12,7 @@ import { SmzButtonComponent } from '@ngx-smz/ui-kit';
   selector: 'smz-ui-submit',
   template: `
   @if (state != null && response != null) {
-    <div class="grid grid-nogutter items-center justify-start gap-2">
+    <div class="flex flex-wrap items-center justify-start gap-2">
       <button smzButton smzRipple type="button" [icon]="saveIcon" [styleClass]="saveStyleClass" [disabled]="!response.isValid || !response.hasUnsavedChanges" (click)="submitSave()" [label]="saveLabel"></button>
       <button smzButton smzRipple type="button" [icon]="resetIcon" [styleClass]="resetStyleClass" [disabled]="!response.hasUnsavedChanges" (click)="cancel()" [label]="resetLabel"></button>
     </div>

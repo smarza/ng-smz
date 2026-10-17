@@ -52,9 +52,9 @@
             >
             @if (context.state.caption.isVisible) {
               <ng-template smzTemplate="caption">
-                <div class="grid grid-nogutter items-center gap-2" [attr.data-testid]="buildTableTestId('caption')" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
+                <div class="flex flex-wrap items-center gap-2" [attr.data-testid]="buildTableTestId('caption')" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
                   @if (context.state.caption.title != null) {
-                    <div class="col database-title" [attr.data-testid]="buildTableTestId('title')" [innerHTML]="context.state.caption.title"></div>
+                    <div class="flex-1 database-title" [attr.data-testid]="buildTableTestId('title')" [innerHTML]="context.state.caption.title"></div>
                   }
                   <ng-container *ngTemplateOutlet="captionTemplate; context: { $implicit: dt }"></ng-container>
                   <smz-table-caption-buttons [buttons]="context.state.caption.buttons" [tableTestId]="state.tableTestId"></smz-table-caption-buttons>
@@ -77,18 +77,18 @@
                     <button smzButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" icon="fa-solid fa-filter-circle-xmark" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.columnVisibility.showDropdownSelector) {
-                    <ui-multi-select #columnMultiselect [attr.data-testid]="buildTableTestId('column-visibility')" class="ml-2 col-12 md:col-2" styleClass="w-full" appendTo="body" [options]="context.hideableColumns" [(ngModel)]="selectedColumns" [placeholder]="context.state.locale.columnVisibility.placeholder" [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel" optionLabel="name" dataKey="field" optionLabel="header" [filter]="true" (panelHide)="updateColumnsVisibility(true)" [smzTooltip]="context.state.locale.columnVisibility.pTooltip">
+                    <ui-multi-select #columnMultiselect [attr.data-testid]="buildTableTestId('column-visibility')" class="ml-2 w-full flex-none md:w-2/12" styleClass="w-full" appendTo="body" [options]="context.hideableColumns" [(ngModel)]="selectedColumns" [placeholder]="context.state.locale.columnVisibility.placeholder" [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel" optionLabel="name" dataKey="field" optionLabel="header" [filter]="true" (panelHide)="updateColumnsVisibility(true)" [smzTooltip]="context.state.locale.columnVisibility.pTooltip">
                     </ui-multi-select>
                   }
                   @if (context.state.caption.globalFilter.isVisible) {
-                    <ui-icon-field class="col-12" [ngClass]="{ 'md:col-2': !context.state.caption.globalFilter.expanded }">
+                    <ui-icon-field class="w-full flex-none" [ngClass]="{ 'md:w-2/12 flex-none': !context.state.caption.globalFilter.expanded }">
                       <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
                       <input #inputGlobal [(ngModel)]="globalSearchInput" smzInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" [attr.data-testid]="buildTableTestId('search')" />
                     </ui-icon-field>
                   }
                 </div>
                 @if (toolbarTemplate != null) {
-                  <div class="grid grid-nogutter items-center mt-2" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
+                  <div class="flex flex-wrap items-center mt-2" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
                     <ng-container *ngTemplateOutlet="toolbarTemplate; context: { $implicit: dt }"></ng-container>
                   </div>
                 }
@@ -228,7 +228,7 @@
                 <tr>
                   <th [attr.colspan]="columns.length + ((context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) ? 1 : 0) + (context.state.caption.rowSelection.isEnabled ? 1 : 0) + (context.state.rowExpansion.isEnabled ? 1 : 0)"
                     [ngStyle]="context.state.actions.customActions.ngStyle" class="px-0">
-                    <div class="grid grid-nogutter items-center justify-start">
+                    <div class="flex flex-wrap items-center justify-start">
                       <p-tableHeaderCheckbox class="mr-4"></p-tableHeaderCheckbox>
                       @if (selectedItems?.length > 0) {
                         @for (batchItem of context.state.actions.batchActions.items; track batchItem.label) {
@@ -268,7 +268,7 @@
                   <td
                     clickStopPropagation
                     class="{{ state.actions.rowBehavior.cellStyleClass }}"
-                    [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'grid grid-nogutter justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
+                    [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'flex flex-wrap justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
                     [ngStyle]="context.state.rowExpansion.ngStyle"
                     >
                     <button smzButton type="button" class="smz-table-row-expansion-toggle" [icon]="item._isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'" (click)="item._isExpanded = !item._isExpanded; item._isNew = false" variant="text" [rounded]="true" size="sm"></button>
@@ -377,7 +377,7 @@
                 }
                 @if (context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) {
                   <td [ngStyle]="context.state.actions.customActions.ngStyle" class="px-0">
-                    <div class="grid grid-nogutter items-center justify-center">
+                    <div class="flex flex-wrap items-center justify-center">
                       @if (clonedData.showSkeleton) {
                         <div class="w-full">
                           <ui-skeleton width="100%" height="1rem"></ui-skeleton>
