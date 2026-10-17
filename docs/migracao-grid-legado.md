@@ -32,6 +32,9 @@ Fases (cada uma publicada como `21.10.0-next.N` na tag `next`):
 
 Os breakpoints continuam 576/768/992/1200 px. O gutter de 1rem do legado (padding 0,5rem + margem −0,5rem) vira `gap-4`, com a **mesma largura de conteúdo** para qualquer N (`N/12·W + N/12·1rem − 1rem` nos dois modelos). Como as classes são montadas em runtime, o preset do `@ngx-smz/ui-kit` traz a `safelist` necessária; o app só precisa continuar usando `presets: [require('@ngx-smz/ui-kit/tailwind.preset.js')]`.
 
+- **Base abaixo do primeiro breakpoint (21.10.0-next.3):** um template sem `extraSmall` (ex.: só `large: { row: 4 }`) recebe `col-span-12`: o campo ocupa a linha inteira até `lg`. No legado o `col` do wrapper dividia a linha com os vizinhos (em 375px davam campos de ~90px). É uma mudança de UX intencional; quem quiser dois por linha em telas médias declara `medium: { row: 6 }`.
+- **Layouts persistidos (JSON/API) com `'col-N'`:** continuam funcionando — a lib normaliza em runtime (`'col-N'`, `'N'`, `'col'`/`'col-auto'` → 12); valores inválidos são ignorados com `console.warn` em dev. O tipo público segue sendo o número.
+
 ### Passo a passo no consumidor
 
 1. `npm i @ngx-smz/ui-kit@next @ngx-smz/core@next @ngx-smz/layout@next` (≥ `21.10.0-next.1`).
