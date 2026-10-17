@@ -49,6 +49,15 @@ Nesta fase **não** mexa em templates HTML (`grid`, `col-*`): isso é a fase C e
 
 ## 2. Fase C: templates (tabela de conversão)
 
+**Antes de converter qualquer template, procure no CSS do app regras keyed nas classes legadas:**
+
+```bash
+grep -rnE "\.grid|\.grid-nogutter|\.col|\[class\*=col|\.col-[0-9]+|\.ui-fluid|\.p-col" src --include=*.scss --include=*.css
+```
+
+Cada uma delas (ex.: `.grid > div { margin-bottom: 1em }`) deixa de casar quando o template perde a classe `grid`, e o resultado é um deslocamento de conteúdo que o codemod **não pode** prever (caso real do Comercial: 14 px por seção). Porte a regra para uma classe semântica própria (`.app-row > div`) ou torne o espaçamento explícito no template (`mb-4`), e só então rode o codemod.
+
+
 | Legado | Tailwind |
 |---|---|
 | contêiner `grid` cujos filhos são só `col-N` | `grid grid-cols-12 gap-4` |
