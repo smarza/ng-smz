@@ -45,6 +45,7 @@
     "lint:smz-ui-layout": "npx eslint projects/ngx-smz-ui-layout/src/**/*.ts",
     "lint:smz-ui-kit": "npx eslint projects/ngx-smz-ui-kit/src/**/*.ts",
     "check:primeng": "node scripts/check-primeng-imports.mjs",
+    "check:legacy-grid": "node scripts/check-legacy-grid.mjs",
     "lint:demos": "npx eslint projects/demos/src/**/*.ts",
     "lint:ui-spec-demo": "npx eslint demo/ui-spec-demo/src/**/*.ts",
     "postinstall": "node scripts/install-playwright-browsers.mjs",

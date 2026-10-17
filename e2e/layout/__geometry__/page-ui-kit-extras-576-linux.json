@@ -1,0 +1,26 @@
+{
+ "viewport": 576,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
+   "cls": "col grid grid-nogutter w-full items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-ui-kit-extras-demo > section:nth-of-type(1) > ui-card",
+   "cls": "flex flex-col overflow-hidden shadow-card max-w-md",
+   "fx": 0,
+   "fw": 0.9032,
+   "py": 48,
+   "h": 165,
+   "pl": 0,
+   "pr": 0
+  }
+ ]
+}

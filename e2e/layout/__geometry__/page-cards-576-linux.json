@@ -1,0 +1,1066 @@
+{
+ "viewport": 576,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
+   "cls": "col grid grid-nogutter w-full items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div",
+   "cls": "grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 84,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.3302,
+   "fw": 0.3396,
+   "py": 0,
+   "h": 28,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-3",
+   "fx": 0.2702,
+   "fw": 0.4597,
+   "py": 36,
+   "h": 48,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter",
+   "fx": 0,
+   "fw": 1,
+   "py": 96,
+   "h": 2669.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1)",
+   "cls": "col-12 lg:col-6 xl:col-3 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 441.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-image-with-details-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 shadow-md",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 425.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-image-with-details-type > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "fx": 0,
+   "fw": 0.9559,
+   "py": 248,
+   "h": 177.6,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(3)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0262,
+   "fw": 0.9477,
+   "py": 69.6,
+   "h": 24,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(6)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0262,
+   "fw": 0.1239,
+   "py": 137.6,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-image-with-details-type > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": -0.0167,
+   "fw": 1,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2)",
+   "cls": "col-12 lg:col-6 xl:col-3 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 441.6,
+   "h": 461.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-image-with-details-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 shadow-md",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 445.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-image-with-details-type > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "fx": 0,
+   "fw": 1,
+   "py": 248,
+   "h": 197.6,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(3)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.025,
+   "fw": 0.95,
+   "py": 69.6,
+   "h": 24,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(6)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.025,
+   "fw": 0.1185,
+   "py": 157.6,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-image-with-details-type > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": -0.0167,
+   "fw": 1,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3)",
+   "cls": "col-12 lg:col-6 xl:col-3 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 903.2,
+   "h": 441.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-image-with-details-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 shadow-md",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 425.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-image-with-details-type > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "fx": 0,
+   "fw": 0.8292,
+   "py": 248,
+   "h": 177.6,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(3)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0301,
+   "fw": 0.9397,
+   "py": 69.6,
+   "h": 24,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(6)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0301,
+   "fw": 0.1429,
+   "py": 137.6,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-image-with-details-type > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": -0.0167,
+   "fw": 1,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4)",
+   "cls": "col-12 lg:col-6 xl:col-3 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 1344.8,
+   "h": 441.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-image-with-details-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 shadow-md",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 425.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-image-with-details-type > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "fx": 0,
+   "fw": 0.7941,
+   "py": 248,
+   "h": 177.6,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(3)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0315,
+   "fw": 0.937,
+   "py": 69.6,
+   "h": 24,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(6)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0315,
+   "fw": 0.1492,
+   "py": 137.6,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-image-with-details-type > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": -0.0167,
+   "fw": 1,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5)",
+   "cls": "col-12 lg:col-6 xl:col-3 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 1786.4,
+   "h": 441.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-image-with-details-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 shadow-md",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 425.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-image-with-details-type > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "fx": 0,
+   "fw": 0.8997,
+   "py": 248,
+   "h": 177.6,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(3)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0278,
+   "fw": 0.9444,
+   "py": 69.6,
+   "h": 24,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(6)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0278,
+   "fw": 0.1317,
+   "py": 137.6,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-image-with-details-type > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": -0.0167,
+   "fw": 1,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6)",
+   "cls": "col-12 lg:col-6 xl:col-3 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 2228,
+   "h": 441.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-image-with-details-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 shadow-md",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 425.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-image-with-details-type > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "fx": 0,
+   "fw": 0.9132,
+   "py": 248,
+   "h": 177.6,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(3)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0274,
+   "fw": 0.9452,
+   "py": 69.6,
+   "h": 24,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-image-with-details-type > div > div:nth-of-type(1) > div:nth-of-type(6)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0274,
+   "fw": 0.1297,
+   "py": 137.6,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(1) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-image-with-details-type > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": -0.0167,
+   "fw": 1,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div",
+   "cls": "grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 84,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.4475,
+   "fw": 0.1051,
+   "py": 0,
+   "h": 28,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-3",
+   "fx": 0.2702,
+   "fw": 0.4597,
+   "py": 36,
+   "h": 48,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter",
+   "fx": 0,
+   "fw": 1,
+   "py": 96,
+   "h": 1339.1,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1)",
+   "cls": "col-12 lg:col-6 xl:col-4 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 223.2,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0 p-3",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 207.2,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div > div:nth-of-type(4)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 85.6,
+   "h": 25.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div > div:nth-of-type(5)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-3",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 119.2,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div > div:nth-of-type(5) > div",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0,
+   "fw": 0.2406,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "fx": 0.2226,
+   "fw": 0.7774,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div > div:nth-of-type(7)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": 0,
+   "fw": 0.9833,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-info-a-type > div > div:nth-of-type(8)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0417,
+   "fw": 0.1185,
+   "py": 163.2,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2)",
+   "cls": "col-12 lg:col-6 xl:col-4 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 223.2,
+   "h": 223.2,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0 p-3",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 207.2,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div > div:nth-of-type(4)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 85.6,
+   "h": 25.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div > div:nth-of-type(5)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-3",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 119.2,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div > div:nth-of-type(5) > div",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0,
+   "fw": 0.2406,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "fx": 0.2226,
+   "fw": 0.7774,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div > div:nth-of-type(7)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": 0,
+   "fw": 0.9833,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-info-a-type > div > div:nth-of-type(8)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0417,
+   "fw": 0.1185,
+   "py": 163.2,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3)",
+   "cls": "col-12 lg:col-6 xl:col-4 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 446.4,
+   "h": 223.2,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0 p-3",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 207.2,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div > div:nth-of-type(4)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 85.6,
+   "h": 25.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div > div:nth-of-type(5)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-3",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 119.2,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div > div:nth-of-type(5) > div",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0,
+   "fw": 0.2406,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "fx": 0.2226,
+   "fw": 0.7774,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div > div:nth-of-type(7)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": 0,
+   "fw": 0.9833,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-info-a-type > div > div:nth-of-type(8)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0417,
+   "fw": 0.1185,
+   "py": 163.2,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4)",
+   "cls": "col-12 lg:col-6 xl:col-4 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 669.6,
+   "h": 223.2,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0 p-3",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 207.2,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div > div:nth-of-type(4)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 85.6,
+   "h": 25.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div > div:nth-of-type(5)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-3",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 119.2,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div > div:nth-of-type(5) > div",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0,
+   "fw": 0.2406,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "fx": 0.2226,
+   "fw": 0.7774,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div > div:nth-of-type(7)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": 0,
+   "fw": 0.9833,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-info-a-type > div > div:nth-of-type(8)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0417,
+   "fw": 0.1185,
+   "py": 163.2,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5)",
+   "cls": "col-12 lg:col-6 xl:col-4 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 892.8,
+   "h": 223.2,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0 p-3",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 207.2,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div > div:nth-of-type(4)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 85.6,
+   "h": 25.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div > div:nth-of-type(5)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-3",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 119.2,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div > div:nth-of-type(5) > div",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0,
+   "fw": 0.2406,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "fx": 0.2226,
+   "fw": 0.7774,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div > div:nth-of-type(7)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": 0,
+   "fw": 0.9833,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-info-a-type > div > div:nth-of-type(8)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0417,
+   "fw": 0.1185,
+   "py": 163.2,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6)",
+   "cls": "col-12 lg:col-6 xl:col-4 p-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 1115.9,
+   "h": 223.2,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0 p-3",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 207.2,
+   "pl": 12,
+   "pr": 12
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div > div:nth-of-type(4)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 85.6,
+   "h": 25.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div > div:nth-of-type(5)",
+   "cls": "col-12 grid grid-nogutter items-center justify-start gap-3",
+   "fx": 0.0417,
+   "fw": 0.9333,
+   "py": 119.2,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div > div:nth-of-type(5) > div",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0,
+   "fw": 0.2406,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "fx": 0.2226,
+   "fw": 0.7774,
+   "py": 0,
+   "h": 36,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div > div:nth-of-type(7)",
+   "cls": "grid grid-nogutter items-center justify-end gap-1 col-12 top-2",
+   "fx": 0,
+   "fw": 0.9833,
+   "py": 8,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(2) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-info-a-type > div > div:nth-of-type(8)",
+   "cls": "grid grid-nogutter items-center justify-start gap-1",
+   "fx": 0.0417,
+   "fw": 0.1185,
+   "py": 163.2,
+   "h": 32,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div",
+   "cls": "grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 84,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.3493,
+   "fw": 0.3013,
+   "py": 0,
+   "h": 28,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-3",
+   "fx": 0.2702,
+   "fw": 0.4597,
+   "py": 36,
+   "h": 48,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter",
+   "fx": 0,
+   "fw": 1,
+   "py": 96,
+   "h": 768,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(1) > smz-flip-card-type > div",
+   "cls": "w-full grid grid-nogutter items-center justify-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 240,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(2) > smz-flip-card-type > div",
+   "cls": "w-full grid grid-nogutter items-center justify-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 240,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(3) > smz-flip-card-type > div",
+   "cls": "w-full grid grid-nogutter items-center justify-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 240,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(4) > smz-flip-card-type > div",
+   "cls": "w-full grid grid-nogutter items-center justify-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 240,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(5) > smz-flip-card-type > div",
+   "cls": "w-full grid grid-nogutter items-center justify-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 240,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(3) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(2) > smz-grid-item:nth-of-type(6) > smz-flip-card-type > div",
+   "cls": "w-full grid grid-nogutter items-center justify-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 240,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(4) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div",
+   "cls": "grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 84,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(4) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter items-center justify-start gap-2",
+   "fx": 0.3562,
+   "fw": 0.2876,
+   "py": 0,
+   "h": 28,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-cards-demo > section:nth-of-type(4) > div > div > smz-ui-cards > ui-data-view > div > div:nth-of-type(1) > div > div:nth-of-type(2)",
+   "cls": "grid grid-nogutter items-center justify-end gap-3",
+   "fx": 0.2702,
+   "fw": 0.4597,
+   "py": 36,
+   "h": 48,
+   "pl": 0,
+   "pr": 0
+  }
+ ]
+}
