@@ -203,6 +203,21 @@ import {
       </ui-drawer>
     </section>
 
+    <section id="dialog-header" class="mb-8">
+      <h2>Dialog com template de header</h2>
+      <button smzButton label="Header + ações" data-testid="dlg-hdr-open" (click)="hdrVisible.set(true)"></button>
+      <button smzButton label="headerFull" class="ml-2" data-testid="dlg-hdr-full-open" (click)="hdrFullVisible.set(true)"></button>
+      <ui-dialog data-testid="dlg-hdr" header="Anexos" [(visible)]="hdrVisible" [modal]="false" [draggable]="true" [maximizable]="true" [closable]="true" [style]="{ width: '30rem' }">
+        <ng-template smzTemplate="header"><button type="button" data-testid="dlg-hdr-dock" class="rounded border px-2 text-sm" (click)="dockClicks.set(dockClicks() + 1)">dock</button></ng-template>
+        Conteúdo do dialog.
+      </ui-dialog>
+      <ui-dialog data-testid="dlg-hdr-full" [(visible)]="hdrFullVisible" [maximizable]="true" [closable]="true" [style]="{ width: '30rem' }">
+        <ng-template smzTemplate="headerFull"><span data-testid="dlg-hdr-full-content">Cabeçalho próprio</span></ng-template>
+        Conteúdo.
+      </ui-dialog>
+      <p class="text-sm" data-testid="dlg-hdr-dock-count">{{ dockClicks() }}</p>
+    </section>
+
     <section id="dialog-percent" class="mb-8">
       <h2>Dialog com largura em %</h2>
       <div class="flex gap-2">
@@ -254,6 +269,9 @@ export class UiKitExtrasDemoComponent {
   protected readonly dialogVisible = signal(false);
   protected readonly statuses = ['Aguardando Confirmação de Valores', 'Em Conferência de Valores', 'Em Revisão', 'Aguardando Conferência de Fatura', 'Em Conferência de Fatura', 'Finalizada'];
   protected readonly pctVisible = signal(false);
+  protected readonly hdrVisible = signal(false);
+  protected readonly hdrFullVisible = signal(false);
+  protected readonly dockClicks = signal(0);
   protected readonly pctWidth = signal('40%');
   protected openPct(width: string): void {
     this.pctWidth.set(width);

@@ -53,15 +53,23 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
         [style.height]="!maximized() && sizing().pane.height ? '100%' : null"
         [style.transform]="maximized() || (dx() === 0 && dy() === 0) ? null : 'translate(' + dx() + 'px, ' + dy() + 'px)'"
       >
-        @if (headerTemplate(); as headerTpl) {
+        @if (headerFullTemplate(); as fullTpl) {
           <div class="border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
-            <ng-container [ngTemplateOutlet]="headerTpl" />
+            <ng-container [ngTemplateOutlet]="fullTpl" />
           </div>
         }
-        @else if (header() || closable()) {
+        @else if (header() || headerTemplate() || closable() || maximizable()) {
           <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
-            <span class="text-ui-lg font-medium">{{ header() }}</span>
-            <div class="flex items-center gap-1">
+            @if (header()) {
+              <span class="shrink-0 text-ui-lg font-medium">{{ header() }}</span>
+            }
+            <!-- smzTemplate="header": acoes extras ao lado do titulo; maximizar/restaurar e fechar continuam na barra. -->
+            <div class="flex min-w-0 flex-1 items-center gap-2">
+              @if (headerTemplate(); as headerTpl) {
+                <ng-container [ngTemplateOutlet]="headerTpl" />
+              }
+            </div>
+            <div class="flex shrink-0 items-center gap-1">
             @if (maximizable()) {
               <button type="button" class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [attr.aria-label]="maximized() ? 'Restaurar' : 'Maximizar'" (click)="maximize()">
                 <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true">
@@ -119,7 +127,9 @@ export class SmzDialogComponent implements OnDestroy {
 
   private readonly panel = viewChild.required<TemplateRef<unknown>>('panel');
   private readonly templates = contentChildren(SmzTemplateDirective);
+  /** `header`: acoes extras na barra padrao (titulo, maximizar e fechar permanecem). `headerFull`: substitui a barra inteira. */
   protected readonly headerTemplate = computed(() => smzFindTemplate(this.templates(), 'header'));
+  protected readonly headerFullTemplate = computed(() => smzFindTemplate(this.templates(), 'headerFull'));
   protected readonly footerTemplate = computed(() => smzFindTemplate(this.templates(), 'footer'));
 
   private readonly overlay = inject(Overlay);
