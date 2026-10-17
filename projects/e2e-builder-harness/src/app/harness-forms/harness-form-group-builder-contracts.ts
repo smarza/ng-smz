@@ -167,29 +167,29 @@ export function runSmzFormGroupBuilderContracts(): HarnessFormGroupBuilderContra
   {
     const form = new SmzFormBuilder<unknown>()
       .group()
-      .setLayout('MEDIUM', 'col-6')
+      .setLayout('MEDIUM', 6)
     .form
     .build();
-    const template = form.groups[0].template as Record<string, { row?: string }> | null | undefined;
+    const template = form.groups[0].template as Record<string, { row?: number }> | null | undefined;
     const key = breakpointTemplateKey.MEDIUM;
     const row = template?.[key]?.row;
-    const pass = row === 'col-6';
+    const pass = row === 6;
     add('group-setLayout-merges-template-row', pass, pass ? 'ok' : `row was ${row}`);
   }
 
   {
-    const breakpoints: Array<['EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE', 'col-12']> = [
-      ['EXTRA_SMALL', 'col-12'],
-      ['SMALL', 'col-12'],
-      ['MEDIUM', 'col-12'],
-      ['LARGE', 'col-12'],
-      ['EXTRA_LARGE', 'col-12'],
+    const breakpoints: Array<['EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE', 12]> = [
+      ['EXTRA_SMALL', 12],
+      ['SMALL', 12],
+      ['MEDIUM', 12],
+      ['LARGE', 12],
+      ['EXTRA_LARGE', 12],
     ];
     let allPass = true;
     const details: string[] = [];
     for (const [bp, col] of breakpoints) {
       const built = new SmzFormBuilder<unknown>().group().setLayout(bp, col).form.build();
-      const t = built.groups[0].template as Record<string, { row?: string }> | null | undefined;
+      const t = built.groups[0].template as Record<string, { row?: number }> | null | undefined;
       const k = breakpointTemplateKey[bp];
       const r = t?.[k]?.row;
       if (r !== col) {

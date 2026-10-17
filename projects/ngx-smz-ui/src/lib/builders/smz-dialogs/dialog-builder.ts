@@ -1,3 +1,4 @@
+import { SmzColumns } from '../../common/models/templates';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ComponentData, ComponentDataBase } from '../../common/modules/inject-content/models/injectable.model';
 import { SmzFormBuilder } from '../smz-forms/form-builder';
@@ -86,9 +87,9 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
       ...this.defaultConfig?.dialogs?.builtInButtons
     },
     dialogTemplate:  {
-      extraSmall: { row: 'col-12' },
-      large: { row: 'col-8' },
-      extraLarge: { row: 'col-6' },
+      extraSmall: { row: 12 },
+      large: { row: 8 },
+      extraLarge: { row: 6 },
       ...this.defaultConfig?.dialogs?.dialogTemplate
     },
     presetId: null,
@@ -229,8 +230,8 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogBuilder<TResponse> {
-    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    columns: SmzColumns | null = null): SmzDialogBuilder<TResponse> {
+    const template = getSmzTemplate(breakpoint, columns) as Record<string, unknown>;
     this.dialogState.dialogTemplate = { ...this.dialogState.dialogTemplate, ...template };
     return this;
   }
@@ -409,8 +410,8 @@ export class SmzDialogComponentBuilder<TResponse> {
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogComponentBuilder<TResponse> {
-    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    columns: SmzColumns | null = null): SmzDialogComponentBuilder<TResponse> {
+    const template = getSmzTemplate(breakpoint, columns) as Record<string, unknown>;
     this.feature.template = { ...this.feature.template, ...template };
     return this;
   }
@@ -425,8 +426,8 @@ export class SmzDialogFormBuilder<TResponse> {
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogFormBuilder<TResponse> {
-    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    columns: SmzColumns | null = null): SmzDialogFormBuilder<TResponse> {
+    const template = getSmzTemplate(breakpoint, columns) as Record<string, unknown>;
     this.feature.template = { ...this.feature.template, ...template };
     return this;
   }
@@ -448,8 +449,8 @@ export class SmzDialogTableBuilder<TResponse> {
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): SmzDialogTableBuilder<TResponse> {
-    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    columns: SmzColumns | null = null): SmzDialogTableBuilder<TResponse> {
+    const template = getSmzTemplate(breakpoint, columns) as Record<string, unknown>;
     this.feature.template = { ...this.feature.template, ...template };
     return this;
   }

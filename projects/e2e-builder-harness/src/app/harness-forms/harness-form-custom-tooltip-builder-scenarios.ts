@@ -36,7 +36,7 @@ export function getHarnessFormCustomTooltipBuilderConfig(caseId: string): SmzFor
 function buildDefaultFromWithCustomTooltip(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('ctDefault', 'Custom tooltip default field', '')
         .withCustomTooltip('Harness custom tooltip body.')
           .input
@@ -48,7 +48,7 @@ function buildDefaultFromWithCustomTooltip(): FormConfig {
 function buildWithStyleClass(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('ctStyled', 'Custom tooltip styled field', '')
         .withCustomTooltip('Styled custom tooltip.')
           .withStyleClass('harness-probe-custom-tooltip-builder-style')
@@ -61,7 +61,7 @@ function buildWithStyleClass(): FormConfig {
 function buildAllPositions(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('ctPosTop', 'Custom tooltip position top', '')
         .withCustomTooltip('t')
           .withStyleClass('harness-ct-pos-top')
@@ -93,7 +93,7 @@ function buildAllPositions(): FormConfig {
 function buildInputGetterChain(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('ctChainA', 'Custom tooltip chain A', '')
         .withCustomTooltip('chain')
           .input

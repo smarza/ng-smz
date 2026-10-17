@@ -379,8 +379,8 @@ export class SmzDialogHelpButtonBuilder<TResponse> {
             .setTitle(this.helpTitle)
             .allowMaximize()
             .html([data])
-            .setLayout('EXTRA_SMALL', 'col-12')
-            .setLayout('EXTRA_LARGE', 'col-6')
+            .setLayout('EXTRA_SMALL', 12)
+            .setLayout('EXTRA_LARGE', 6)
             .hideFooter()
             .build());
         });
@@ -390,8 +390,8 @@ export class SmzDialogHelpButtonBuilder<TResponse> {
           .setTitle(this.helpTitle)
           .allowMaximize()
           .html([this.helpData])
-          .setLayout('EXTRA_SMALL', 'col-12')
-          .setLayout('EXTRA_LARGE', 'col-6')
+          .setLayout('EXTRA_SMALL', 12)
+          .setLayout('EXTRA_LARGE', 6)
           .hideFooter()
           .build());
       }

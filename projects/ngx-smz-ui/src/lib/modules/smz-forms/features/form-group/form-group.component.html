@@ -14,17 +14,17 @@
 <ng-template #groupTemplate>
 
   <div class="w-full px-0 mx-auto">
-    <div class="grid grid-nogutter flex-wrap items-start justify-start flex-gap-2" [ngClass]="config.template | setTemplateClasses : ['horizontalAlignment', 'verticalAlignment']">
+    <div class="grid grid-cols-12 gap-4 items-start">
       @for (group of config.groups; track group) {
         @if (!group.isHide) {
-          <div class="col" [ngClass]="group.template | setTemplateClasses : ['row']">
+          <div class="min-w-0" [ngClass]="group.template | setTemplateClasses : ['row']">
             @if (group.showName) {
               <div class="smz__group_name">{{ group.name }}</div>
             }
-            <div [ngClass]="group.styleClass ?? 'grid grid-nogutter flex-wrap items-start justify-start flex-gap-2'">
+            <div [ngClass]="group.styleClass ?? 'grid grid-cols-12 gap-4 items-start'">
               @for (input of group.children; track input) {
                 @if (input.isVisible) {
-                  <div class="input__control__wrapper col relative" [ngClass]="input.template | setTemplateClasses : ['row'] : [input.styleClass, group.inputStyleClass]">
+                  <div class="input__control__wrapper relative min-w-0" [ngClass]="input.template | setTemplateClasses : ['row'] : [input.styleClass, group.inputStyleClass]">
                     <ng-container *ngTemplateOutlet="inputTemplate; context: { $implicit: input }"></ng-container>
                   </div>
                 }

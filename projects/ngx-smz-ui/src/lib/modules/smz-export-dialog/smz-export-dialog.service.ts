@@ -22,9 +22,9 @@ export class SmzExportDialogService {
 
     this.dialogs.open(new SmzDialogBuilder()
       .setTitle(data.title)
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .setLayout('LARGE', 'col-10')
-      .setLayout('EXTRA_LARGE', 'col-10')
+      .setLayout('EXTRA_SMALL', 12)
+      .setLayout('LARGE', 10)
+      .setLayout('EXTRA_LARGE', 10)
       .closeOnEscape()
       .allowMaximize()
       .dismissableMask()

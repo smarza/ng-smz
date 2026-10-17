@@ -33,8 +33,8 @@ const testDialogsConfig = {
       okName: 'OK',
       okDependsOnValidation: false,
     },
-    featureTemplate: { extraSmall: { row: 'col-12' } },
-    dialogTemplate: { extraSmall: { row: 'col-12' }, extraLarge: { row: 'col-6' } },
+    featureTemplate: { extraSmall: { row: 12 } },
+    dialogTemplate: { extraSmall: { row: 12 }, extraLarge: { row: 6 } },
   },
   forms: {
     behaviors: {
@@ -62,8 +62,8 @@ const testDialogsConfig = {
       extraSmall: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
       small: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
     },
-    groupTemplates: { extraSmall: { row: 'col-12' } },
-    inputTemplates: { extraSmall: { row: 'col-12' } },
+    groupTemplates: { extraSmall: { row: 12 } },
+    inputTemplates: { extraSmall: { row: 12 } },
     globalStyleScale: 1,
   },
   charts: { emptyMessage: 'No data' },

@@ -35,7 +35,7 @@ export function getHarnessFormTooltipHelpBuilderConfig(caseId: string): SmzForm<
 function buildDefaultFromWithHelp(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('thDefault', 'Tooltip help default field', '')
         .withHelp('Harness default tooltip help message.')
           .input
@@ -47,7 +47,7 @@ function buildDefaultFromWithHelp(): FormConfig {
 function buildWithStyleClass(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('thStyled', 'Tooltip help styled field', '')
         .withHelp('Styled tooltip help.')
           .withStyleClass('harness-probe-tooltip-help-style')
@@ -60,7 +60,7 @@ function buildWithStyleClass(): FormConfig {
 function buildAllPositions(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('thPosTop', 'Tooltip position top', '')
         .withHelp('help-top')
           .withPosition('top')
@@ -88,7 +88,7 @@ function buildAllPositions(): FormConfig {
 function buildInputGetterChain(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('thChainA', 'After help chain A', '')
         .withHelp('Chain proves input getter returns text builder.')
           .input

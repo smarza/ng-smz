@@ -31,10 +31,10 @@ export namespace ShowCommentsDialogs
           // contentPadding: '2em'
         },
         dialogTemplate: {
-          extraLarge: { row: 'col-8' },
-          large: { row: 'col-10' },
-          medium: { row: 'col-10' },
-          small: { row: 'col-12' },
+          extraLarge: { row: 8 },
+          large: { row: 10 },
+          medium: { row: 10 },
+          small: { row: 12 },
         }
       };
     }

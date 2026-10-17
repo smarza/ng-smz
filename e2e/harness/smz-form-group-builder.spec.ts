@@ -94,7 +94,7 @@ test.describe('SmzFormGroupBuilder', () => {
     await expect(page.getByText('Layout probe', { exact: true })).toBeVisible();
     const groupCol = page.locator('.harness-form-section .col').first();
     const className = await groupCol.getAttribute('class');
-    expect(className ?? '').toMatch(/col-6/);
+    expect(className ?? '').toMatch(/col-span-6/);
   });
 
   test('customizeStyles — group styleClass on inner grid', async ({ page }) => {

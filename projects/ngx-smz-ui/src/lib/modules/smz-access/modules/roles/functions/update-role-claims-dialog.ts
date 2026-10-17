@@ -15,9 +15,9 @@ export function UpdateRoleClaimsDialog(role: RolesDetails): SmzDialog<UpdateRole
 
   return new SmzDialogBuilder<UpdateRoleClaims>()
     .setTitle('Editar permissões de acesso do perfil')
-    .setLayout('LARGE', 'col-4')
-    .setLayout('MEDIUM', 'col-6')
-    .setLayout('SMALL', 'col-12')
+    .setLayout('LARGE', 4)
+    .setLayout('MEDIUM', 6)
+    .setLayout('SMALL', 12)
     .confirmOnEnter()
     .closeOnEscape()
     .form()

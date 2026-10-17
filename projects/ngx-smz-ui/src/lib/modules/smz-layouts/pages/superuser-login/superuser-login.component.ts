@@ -59,7 +59,7 @@ export class SuperuserLoginComponent {
         .enableSubmitOnEnter()
         .disableFlattenResponse()
         .group()
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_SMALL', 12)
           .text(nameof<LoginData>('username'), 'Usuário Adminstrativo')
             .validators().required().input
             .group

@@ -28,7 +28,7 @@ export namespace CommentsForms
     const commentInput: SmzTextAreaControl = {
       propertyName: 'comment', name: 'Escreva seu comentário', type: SmzControlType.TEXT_AREA,
       defaultValue: label,
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       validatorsPreset: { isRequired: true, minLength: 2 },
       isDisabled: false, textAreaRows: 7,
       advancedSettings: {

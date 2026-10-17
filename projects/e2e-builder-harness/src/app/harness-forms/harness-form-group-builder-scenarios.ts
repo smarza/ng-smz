@@ -89,9 +89,9 @@ export function getHarnessFormGroupBuilderConfig(caseId: string): SmzForm<unknow
 function buildSetLayout(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-6')
-    .setLayout('LARGE', 'col-3')
-    .setLayout('MEDIUM', 'col-4')
+    .setLayout('EXTRA_SMALL', 6)
+    .setLayout('LARGE', 3)
+    .setLayout('MEDIUM', 4)
     .text('layoutProbe', 'Layout probe', '')
   .group
   .form
@@ -101,7 +101,7 @@ function buildSetLayout(): FormConfig {
 function buildCustomizeStyles(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .customizeStyles('harness-probe-group-style')
     .text('onlyText', 'Styled group', 'ok')
   .group
@@ -112,7 +112,7 @@ function buildCustomizeStyles(): FormConfig {
 function buildCustomizeInputStyles(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .customizeInputStyles('harness-probe-group-input-style')
     .text('a', 'A', '')
     .group
@@ -125,13 +125,13 @@ function buildCustomizeInputStyles(): FormConfig {
 function buildHide(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group('Hidden group')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .hide()
     .text('never', 'Should not show', 'x')
   .group
   .form
   .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .text('visibleSolo', 'Visible after hide group', 'y')
   .group
   .form
@@ -141,7 +141,7 @@ function buildHide(): FormConfig {
 function buildReorder(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group('Reorder group')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .text('fieldA', 'First', 'a')
     .group
     .text('fieldB', 'Second', 'b')
@@ -159,7 +159,7 @@ function buildCalendar(): FormConfig {
 
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .calendar('calField', 'Calendar field', t0)
     .group
     .calendar('calField', 'Calendar relabel', t1)
@@ -171,7 +171,7 @@ function buildCalendar(): FormConfig {
 function buildCheckbox(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .checkbox('ck', 'Check one', false)
     .group
     .checkbox('ck', 'Check updated', true)
@@ -183,7 +183,7 @@ function buildCheckbox(): FormConfig {
 function buildCheckboxGroup(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .checkboxGroup('cgb', 'Checkbox group', [
       { id: '1', name: 'Alpha' },
       { id: '2', name: 'Beta' },
@@ -196,7 +196,7 @@ function buildCheckboxGroup(): FormConfig {
 function buildDropdown(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .dropdown('dd', 'Dropdown', [
       { id: '1', name: 'One' },
       { id: '2', name: 'Two' },
@@ -214,7 +214,7 @@ function buildDropdown(): FormConfig {
 function buildLinkedDropdown(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .dropdown('regionId', 'Region', [
       { id: 'north', name: 'North' },
       { id: 'south', name: 'South' },
@@ -232,7 +232,7 @@ function buildLinkedDropdown(): FormConfig {
 function buildMultiselect(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .multiselect('ms', 'Multiselect', [
       { id: '1', name: 'A' },
       { id: '2', name: 'B' },
@@ -250,7 +250,7 @@ function buildMultiselect(): FormConfig {
 function buildLinkedMultiselect(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .dropdown('parentMs', 'Parent for linked MS', [
       { id: 'p1', name: 'P1' },
     ], 'p1')
@@ -266,7 +266,7 @@ function buildLinkedMultiselect(): FormConfig {
 function buildColorPicker(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .colorPicker('cp', 'Color', 'ff0000')
     .group
     .colorPicker('cp', 'Color v2', '00ff00')
@@ -278,7 +278,7 @@ function buildColorPicker(): FormConfig {
 function buildCurrency(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .currency('cur', 'Amount', '10,00')
     .group
     .currency('cur', 'Amount v2', '20,50')
@@ -290,7 +290,7 @@ function buildCurrency(): FormConfig {
 function buildNumber(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .number('num', 'Number', 1)
     .group
     .number('num', 'Number v2', 42)
@@ -307,7 +307,7 @@ function buildRadioGroup(): FormConfig {
 
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .radioGroup('rg', 'Radio group', opts, 'x')
     .group
     .radioGroup('rg', 'Radio group v2', opts, 'y')
@@ -319,7 +319,7 @@ function buildRadioGroup(): FormConfig {
 function buildSwitch(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .switch('sw', 'Switch field', false)
     .group
     .switch('sw', 'Switch v2', true)
@@ -331,7 +331,7 @@ function buildSwitch(): FormConfig {
 function buildTextArea(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .textArea('ta', 'Text area', 'first')
     .group
     .textArea('ta', 'Text area v2', 'second')
@@ -343,7 +343,7 @@ function buildTextArea(): FormConfig {
 function buildContentMask(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .contentMask('cm', 'Content mask', 'hello')
     .group
     .contentMask('cm', 'Content mask v2', 'world')
@@ -355,7 +355,7 @@ function buildContentMask(): FormConfig {
 function buildTagArea(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .tagArea('tags', 'Tag area', '')
   .group
   .form
@@ -365,7 +365,7 @@ function buildTagArea(): FormConfig {
 function buildAutocompleteTagArea(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .autocompleteTagArea('ata', 'Autocomplete tag area', '')
   .group
   .form
@@ -375,7 +375,7 @@ function buildAutocompleteTagArea(): FormConfig {
 function buildText(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .text('tx', 'Text', 'v1')
     .group
     .text('tx', 'Text v2', 'v2')
@@ -389,7 +389,7 @@ function buildTextRequired(): FormConfig {
     .emitChangesOnAllChanges()
     .setDebounceTime(200)
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .text('reqT', 'Required text', '')
       .validators()
         .required()
@@ -402,7 +402,7 @@ function buildTextRequired(): FormConfig {
 function buildTextButton(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .textButton('tbtn', 'Text button', 'init', () => of({ isValid: true, messages: [] }))
   .group
   .form
@@ -412,7 +412,7 @@ function buildTextButton(): FormConfig {
 function buildFile(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .file('f', 'File label A')
     .group
     .file('f', 'File label B')
@@ -424,7 +424,7 @@ function buildFile(): FormConfig {
 function buildList(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .list('li', 'List field', [])
   .group
   .form
@@ -434,7 +434,7 @@ function buildList(): FormConfig {
 function buildMask(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .mask('mk', 'Mask', '1')
     .mask('9')
     .group
@@ -448,7 +448,7 @@ function buildMask(): FormConfig {
 function buildPassword(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .password('pw', 'Password only', 'secret1')
     .group
     .password('pw', 'Password only v2', 'secret2')
@@ -462,7 +462,7 @@ function buildPasswordConfirmation(): FormConfig {
     .emitChangesOnAllChanges()
     .setDebounceTime(200)
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .password('pMain', 'Password')
     .group
     .addPasswordConfirmation('pMain', 'Confirm password')
@@ -474,7 +474,7 @@ function buildPasswordConfirmation(): FormConfig {
 function buildTree(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .tree<string>('tr', 'Tree field')
     .addTreeNode({ label: 'N1' })
     .group
@@ -487,12 +487,12 @@ function buildTree(): FormConfig {
 function buildFormGetterFlow(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group('First')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .text('getterFlow', 'Form getter', 'round-trip')
     .group
     .form
     .group('Second')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_SMALL', 12)
     .text('innerOnly', 'Inner', 'z')
   .group
   .form

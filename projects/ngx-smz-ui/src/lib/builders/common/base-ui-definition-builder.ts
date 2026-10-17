@@ -1,6 +1,6 @@
 import { getSmzTemplate } from '../smz-forms/form-group-builder';
 import { InputConversionOptions } from '../smz-dialogs/dialog-input-conversion';
-import { SmzTemplate } from '../../common/models/templates';
+import { SmzTemplate, SmzColumns } from '../../common/models/templates';
 import { SmzControlTypes } from '../../modules/smz-forms/models/control-types';
 
 export class SmzBaseUiDefinitionBuilder<T> {
@@ -70,9 +70,9 @@ export class SmzBaseUiDefinitionBuilder<T> {
   }
 
   public useLayout(field: string, breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12' = null): T {
+    columns: SmzColumns | null = null): T {
 
-    const template = getSmzTemplate(breakpoint, colType);
+    const template = getSmzTemplate(breakpoint, columns);
     this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({ propertyName: field, template: template as SmzTemplate });
 
     return this.that;

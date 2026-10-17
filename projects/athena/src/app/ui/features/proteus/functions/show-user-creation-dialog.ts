@@ -27,11 +27,11 @@ export function showUserCreationDialog(): void {
 
   dialogs.open(new SmzDialogBuilder<BaseCreateUser>()
   .setTitle('Criação de Usuário')
-  .setLayout('SMALL', 'col-12')
-  .setLayout('EXTRA_SMALL', 'col-12')
-  .setLayout('MEDIUM', 'col-6')
-  .setLayout('LARGE', 'col-6')
-  .setLayout('EXTRA_LARGE', 'col-4')
+  .setLayout('SMALL', 12)
+  .setLayout('EXTRA_SMALL', 12)
+  .setLayout('MEDIUM', 6)
+  .setLayout('LARGE', 6)
+  .setLayout('EXTRA_LARGE', 4)
   .form()
     .showMultipleErrorsMessages()
     .group('Entre com os dados')
@@ -52,16 +52,16 @@ export function showUserCreationDialog(): void {
 
         ))
         .useLabel('Buscar')
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 12)
         .validators()
           .length(ModelConstants.petrobrasKey.minLength, ModelConstants.petrobrasKey.maxLength)
           .required()
           .input
         .group
       .multiselect('role', 'Perfil', roles)
-        .setLayout('EXTRA_SMALL', 'col-12')
-        .setLayout('EXTRA_LARGE', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('EXTRA_LARGE', 12)
         .validators()
           .required()
           .input

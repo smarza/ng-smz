@@ -16,8 +16,8 @@ export class SmzHelpDialogService {
       .setTitle('Ajuda')
       .allowMaximize()
       .html([data])
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .setLayout('EXTRA_LARGE', 'col-6')
+      .setLayout('EXTRA_SMALL', 12)
+      .setLayout('EXTRA_LARGE', 6)
       .hideFooter()
       .build());
     });

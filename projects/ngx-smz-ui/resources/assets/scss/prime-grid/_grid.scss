@@ -1,4 +1,7 @@
-.grid {
+/* TRANSITORIO (ng-smz#26, fase B/C): o grid legado so se aplica a `.grid` SEM `grid-cols-*`, para o Grid do Tailwind
+   (`grid grid-cols-12 gap-4`) funcionar enquanto este arquivo ainda existe. `:where()` mantem a especificidade (0,1,0) para
+   `.grid-nogutter` continuar a vencer. Removido por inteiro na fase D. */
+.grid:where(:not([class*="grid-cols-"])) {
   display: flex !important;
   flex-wrap: wrap !important;
   margin-right: -0.5rem;

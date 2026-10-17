@@ -15,7 +15,7 @@ export const FormsDemo: { [key: string]: () => void } = {
 
     return new SmzFormBuilder<{ multiselect1Ids: string[], check1: boolean, check2: boolean, check3: boolean }>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
 
         // Multiselect
         .multiselect('multiselect1', 'Multiselect',
@@ -79,11 +79,11 @@ export const FormsDemo: { [key: string]: () => void } = {
     .withNestedResponseKeySeparator('_')
     .disableFlattenResponse()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .text('info_input1', 'I\'m required', 'sample').setLayout('EXTRA_SMALL', 'col-4').validators().required().input.group
-      .checkbox('info_input3', 'I\'m required').setLayout('EXTRA_SMALL', 'col-4').useLabel('Label Text').validators().required().input.group
-      .checkboxGroup('info_input4', 'I\'m required', [{ id: '1', name: 'Option 1'}, { id: '2', name: 'Option 2'}, { id: '3', name: 'Option 3'}]).setLayout('EXTRA_SMALL', 'col-4').validators().required().input.group
-      .calendar('info_input2', 'new Date()', new Date()).setLayout('EXTRA_SMALL', 'col-4').validators().required().input.group
+      .setLayout('EXTRA_SMALL', 12)
+      .text('info_input1', 'I\'m required', 'sample').setLayout('EXTRA_SMALL', 4).validators().required().input.group
+      .checkbox('info_input3', 'I\'m required').setLayout('EXTRA_SMALL', 4).useLabel('Label Text').validators().required().input.group
+      .checkboxGroup('info_input4', 'I\'m required', [{ id: '1', name: 'Option 1'}, { id: '2', name: 'Option 2'}, { id: '3', name: 'Option 3'}]).setLayout('EXTRA_SMALL', 4).validators().required().input.group
+      .calendar('info_input2', 'new Date()', new Date()).setLayout('EXTRA_SMALL', 4).validators().required().input.group
       .contentMask('info_input5', 'Conteúdo com variáveis',
 `Anestesia da região de punho direito com xilocaína 2%.
 Punção da artéria radial direita com agulha seguida da instalação de <variable id="755956dd-1696-4efb-448d-08d9b8dd31be">Introdutor</variable>.
@@ -116,7 +116,7 @@ Exame sem intercorrências.`).validators().required().input.group
 
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .text('input1', 'I\'m required', 'sample').disable().validators().required().input.group
         .calendar('input2', 'new Date()', new Date()).validators().required().input.group
         .checkbox('input3', 'I\'m not required').disable().validators().required().input.group
@@ -152,7 +152,7 @@ Exame sem intercorrências.`).disable().validators().required().input.group
   [DemoKeys.FORMS_INPUT_CALENDAR]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .calendar('input1', 'I\'m not required')
         .group
         .calendar('input2', 'new Date()', new Date())
@@ -171,7 +171,7 @@ Exame sem intercorrências.`).disable().validators().required().input.group
   [DemoKeys.FORMS_INPUT_CHECKBOX]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .checkbox('input1', 'I\'m not required')
           .group
         .checkbox('input2', 'I\'m required')
@@ -184,7 +184,7 @@ Exame sem intercorrências.`).disable().validators().required().input.group
   [DemoKeys.FORMS_INPUT_CHECKBOX_GROUP]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .checkboxGroup('input1', 'I\'m required', [{ id: '1', name: 'Option 1'}, { id: '2', name: 'Option 2'}, { id: '3', name: 'Option 3'}])
           .validators().required().input
         .group
@@ -196,7 +196,7 @@ Exame sem intercorrências.`).disable().validators().required().input.group
     return new SmzFormBuilder<any>()
       .emitChangesOnFocusExit()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .contentMask('input1', 'Conteúdo com variáveis',
 `Anestesia da região de punho direito com xilocaína 2%.
 Punção da artéria radial direita com agulha seguida da instalação de <variable id="755956dd-1696-4efb-448d-08d9b8dd31be">Introdutor</variable>.
@@ -214,7 +214,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_DROPDOWN]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('input1', 'I\'m required', [{ id: '1', name: 'Option 1'}, { id: '2', name: 'Option 2'}, { id: '3', name: 'Option 3'}])
           .addValueReaction<SimpleNamedEntity>('inputText', (option) => `Opção escolhida: ${option.name}`)
           // .addStatusReaction<SimpleNamedEntity>('inputText', (option) =>  option.id === '1' ? true : false)
@@ -232,7 +232,7 @@ Exame sem intercorrências.`)
     // .debugMode()
       .disableFlattenResponse()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('plant', 'Planta', [
             { id: 'A', name: 'Plant A'},
             { id: 'B', name: 'Plant B'}],
@@ -264,7 +264,7 @@ Exame sem intercorrências.`)
     return new SmzFormBuilder<any>()
       .debugMode()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .multiselect('PRESSURE_MONITOR', 'I\'m required', [{ id: '1', name: 'Option 1'}, { id: '2', name: 'Option 2'}, { id: '3', name: 'Option 3'}])
           .validators().required().input
           .group
@@ -275,7 +275,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_LINKED_MULTISELECT]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('input1', 'I\'m required', [{ id: 'A', name: 'Group A'}, { id: 'B', name: 'Group B'}], 'B')
           .validators().required().input
           .group
@@ -289,7 +289,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_COLOR_PICKER]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .colorPicker('input1', 'I\'m not required')
           .group
         .colorPicker('input2', 'I\'m required')
@@ -302,7 +302,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_CURRENCY]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .currency('input1', 'I\'m not required')
           .group
         .currency('input2', 'I\'m required')
@@ -316,7 +316,7 @@ Exame sem intercorrências.`)
     return new SmzFormBuilder<any>()
       .emitChangesOnFocusExit()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .number('input1', 'I\'m not required')
           .group
         .number('input2', 'I\'m required')
@@ -333,7 +333,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_RADIO_GROUP]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .radioGroup('radio', 'Radio', [{id: 'Nenhum', name: 'Nenhum'}, {id: 'Irregularidade', name: 'Irregularidade'}, {id: 'Tortuosidade', name: 'Tortuosidade'}], 'Irregularidade')
           .group
         .form
@@ -343,7 +343,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_SWITCH]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .switch('isContracted', 'IsContracted')
           .validators().required().input
           .group
@@ -361,7 +361,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TAG_AREA]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .tagArea('description', 'Descrição')
           .validators().required().input
           .setTagCharacters('<', '>')
@@ -374,7 +374,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_AUTOCOMPLETE_TAG_AREA]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .autocompleteTagArea('description', 'Descrição com Autocomplete 1', 'Valor inicial <TAG_EXEMPLO>')
           .validators().required().input
           .setTagCharacters('<', '>')
@@ -394,7 +394,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TEXT]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
           .text('input1', 'I\'m not required')
             .group
         .text('input2', 'I\'m required', 'sample')
@@ -480,7 +480,7 @@ Exame sem intercorrências.`)
     return new SmzFormBuilder<any>()
       // .debugMode()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .text('input1', 'I\'m not required', 'Texto')
           .group
         .file('first', 'Confirmação First')
@@ -500,7 +500,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_LIST_DIALOG_CRUD]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
           .useDialogEditMode()
           .buttons()
@@ -519,7 +519,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_LIST_INLINE_CRUD]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
           .buttons()
             .add()
@@ -537,7 +537,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_LIST_BATCH_CRUD]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
           .allowBatchCreation()
           .buttons().all().list
@@ -549,7 +549,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_LIST_NUMBER]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .list('input1', 'I\'m not required', [1, 2, 3])
           .useNumberInput()
           .buttons().all().list
@@ -561,7 +561,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_LIST_FRACTION_NUMBER]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .list('input1', 'I\'m not required', [1.1, 2, 3.1235])
           .useFractionNumberInput('Ponto', 3)
           .setLimitCount(4)
@@ -580,7 +580,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_PASSWORD]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .password('password', 'Password')
           .validators().required().input
         .group
@@ -591,7 +591,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_PASSWORD_WITH_CONFIRMATION]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .password('password', 'Password')
           .validators().required().input
         .group
@@ -697,7 +697,7 @@ Exame sem intercorrências.`)
     return new SmzFormBuilder<any>()
       .runCustomFunctionsOnLoad()
       .group('Main')
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('input1', 'I\'m required', [{ id: 'both', name: 'Show Both Groups'}, { id: '1', name: 'Only Group 1'}, { id: '2', name: 'Only Group 2'}], 'both')
           .addGroupReaction<SimpleNamedEntity>('group1', (option) =>  option.id === '1' || option.id === 'both' ? true : false)
           .addGroupReaction<SimpleNamedEntity>('group2', (option) =>  option.id === '2' || option.id === 'both' ? true : false)
@@ -707,14 +707,14 @@ Exame sem intercorrências.`)
         .form
       .group('Group 1', 'group1')
         .hide()
-        .setLayout('EXTRA_SMALL', 'col-6')
+        .setLayout('EXTRA_SMALL', 6)
         .dropdown('country1', 'Países', [ { id: '55e08b38-cec6-4063-acd0-25747f31dc59', name: 'Brazil'}])
           .validators().required().input
           .group
         .form
       .group('Group 2', 'group2')
         .hide()
-        .setLayout('EXTRA_SMALL', 'col-6')
+        .setLayout('EXTRA_SMALL', 6)
         .dropdown('country2', 'Países', [ { id: '55e08b38-cec6-4063-acd0-25747f31dc59', name: 'Brazil'}])
           .validators().required().input
           .group
@@ -725,7 +725,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TREE_SINGLE_SELECTION]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .tree('singleTree', 'I\'m required')
           .initializeDataTransformation()
             .nested('plant')
@@ -765,7 +765,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TREE_MULTIPLE_SELECTION]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .tree('multipleTree', 'I\'m required')
           .allowMultiple()
           .initializeDataTransformation()
@@ -806,7 +806,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TREE_CHECKBOX_SELECTION]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .tree('checkboxTree', 'I\'m required')
           .allowCheckbox()
           .initializeDataTransformation()
@@ -848,7 +848,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TREE_CHECKBOX_SELECTION_WITH_DEPENDENCY]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('input1', 'I\'m required', [{ id: 'f2b1ae4b-9d37-435e-b566-d15ba51a9c91', name: 'P-38'}, { id: '219746bc-803c-402f-a0d3-40b9a9bacbc', name: 'P-40'}], 'f2b1ae4b-9d37-435e-b566-d15ba51a9c91')
           .validators().required().input
           .group
@@ -960,7 +960,7 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TREE_SELECTION_UTILITIES]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('input1', 'I\'m required', store.selectSnapshot(DemoFeatureSelectors.plants))
           .validators().required().input
           .group
@@ -982,14 +982,14 @@ Exame sem intercorrências.`)
   [DemoKeys.FORMS_INPUT_TREE_PROPERTY_BASED]: () => {
     return new SmzFormBuilder<any>()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .dropdown('input1', 'I\'m required', store.selectSnapshot(DemoFeatureSelectors.plants))
-          .setLayout('EXTRA_SMALL', 'col-6')
+          .setLayout('EXTRA_SMALL', 6)
           .validators().required().input
           .group
         .tree('tree', 'I\'m related to the Dropdown value')
           .setTreeDependency('input1')
-          .setLayout('EXTRA_SMALL', 'col-6')
+          .setLayout('EXTRA_SMALL', 6)
           .showClear()
           .initializeDataTransformation()
             .propertyBased()
@@ -1019,7 +1019,7 @@ Exame sem intercorrências.`)
           .group
 
         .tree('tree2', 'I\'m not')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_SMALL', 12)
           .showClear()
           .initializeDataTransformation()
             .propertyBased()
@@ -1055,7 +1055,7 @@ Exame sem intercorrências.`)
     return new SmzFormBuilder<any>()
       // .debugMode()
       .group()
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .file('file', 'Confirmação')
           .maxDisplayName(40)
           .useBinaryFormat()
@@ -1073,49 +1073,49 @@ Exame sem intercorrências.`)
       .group('X')
         .number('boundingBoxMinX', 'Min')
           .setFraction(1,12)
-          .setLayout('LARGE', 'col-6')
-          .setLayout('MEDIUM', 'col-6')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('LARGE', 6)
+          .setLayout('MEDIUM', 6)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
         .number('boundingBoxMaxX', 'Max')
           .setFraction(1,12)
-          .setLayout('LARGE', 'col-6')
-          .setLayout('MEDIUM', 'col-6')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('LARGE', 6)
+          .setLayout('MEDIUM', 6)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
         .form
       .group('Y')
         .number('boundingBoxMinY', 'Min')
           .setFraction(1,12)
-          .setLayout('LARGE', 'col-6')
-          .setLayout('MEDIUM', 'col-6')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('LARGE', 6)
+          .setLayout('MEDIUM', 6)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
         .number('boundingBoxMaxY', 'Max')
           .setFraction(1,12)
-          .setLayout('LARGE', 'col-6')
-          .setLayout('MEDIUM', 'col-6')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('LARGE', 6)
+          .setLayout('MEDIUM', 6)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
         .form
       .group('Z')
         .number('boundingBoxMinZ', 'Min')
           .setFraction(1,12)
-          .setLayout('LARGE', 'col-6')
-          .setLayout('MEDIUM', 'col-6')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('LARGE', 6)
+          .setLayout('MEDIUM', 6)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
         .number('boundingBoxMaxZ', 'Max')
           .setFraction(1,12)
-          .setLayout('LARGE', 'col-6')
-          .setLayout('MEDIUM', 'col-6')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('LARGE', 6)
+          .setLayout('MEDIUM', 6)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
         .form
       .build();

@@ -1,3 +1,4 @@
+import { SmzColumns, SmzTemplate } from '../../common/models/templates';
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import {
   SmzCalendarControl, SmzCheckBoxControl, SmzCheckBoxGroupControl, SmzColorPickerControl,
@@ -43,8 +44,8 @@ export class SmzFormGroupBuilder<TResponse> extends SmzBuilderUtilities<SmzFormG
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType?: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12'): SmzFormGroupBuilder<TResponse> {
-    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    columns?: SmzColumns): SmzFormGroupBuilder<TResponse> {
+    const template = getSmzTemplate(breakpoint, columns) as Record<string, unknown>;
     this.group.template = { ...this.group.template, ...template };
     return this;
   }
@@ -821,8 +822,8 @@ export class SmzFormInputBuilder<TInput, TResponse> {
   }
 
   public setLayout(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    colType?: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12'): TInput {
-    const template = getSmzTemplate(breakpoint, colType) as Record<string, unknown>;
+    columns?: SmzColumns): TInput {
+    const template = getSmzTemplate(breakpoint, columns) as Record<string, unknown>;
     this.inputRef.template = { ...this.inputRef.template, ...template };
     return this.that;
   }
@@ -1612,7 +1613,7 @@ export class SmzFormListBuilder<TResponse> extends SmzFormInputBuilder<SmzFormLi
       propertyName: 'name', name: 'nome', type: SmzControlType.TEXT, hideName: true,
       validatorsPreset: { isRequired: true },
       advancedSettings: { validators: [MustBeUnique(this._listInput.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] },
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
     };
 
     this._listInput.crud.inputData = textInput;
@@ -1677,7 +1678,7 @@ export class SmzFormListBuilder<TResponse> extends SmzFormInputBuilder<SmzFormLi
 
     const numberInput: SmzNumberControl = {
       propertyName: 'name', name: label, type: SmzControlType.NUMBER,
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       locale: this._listInput.crud.inputLocale,
       useFraction: true,
       minFractionDigits: digits,
@@ -1696,7 +1697,7 @@ export class SmzFormListBuilder<TResponse> extends SmzFormInputBuilder<SmzFormLi
 
     const numberInput: SmzNumberControl = {
       propertyName: 'name', name: label, type: SmzControlType.NUMBER,
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       useFraction: false,
       autoFocus: true
     };
@@ -1931,24 +1932,23 @@ export class SmzFormInputValidatorBuilder<TInput, TResponse>
   }
 }
 
-export function getSmzTemplate(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-  colType: 'col-1' | 'col-2' | 'col-3' | 'col-4' | 'col-5' | 'col-6' | 'col-7' | 'col-8' | 'col-9' | 'col-10' | 'col-11' | 'col-12') {
-
+/** Template de um breakpoint. Sem numero de colunas assume 12 (largura toda), o que o legado `col-auto` fazia na pratica. */
+export function getSmzTemplate(breakpoint: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE', columns?: SmzColumns | null): SmzTemplate {
+  const row: SmzColumns = columns ?? 12;
   switch (breakpoint) {
   case 'EXTRA_SMALL':
-    return { extraSmall: { row: colType == null ? 'col-auto' : colType } };
+    return { extraSmall: { row } };
   case 'SMALL':
-    return { small: { row: colType == null ? 'col-auto' : colType } };
+    return { small: { row } };
   case 'MEDIUM':
-    return { medium: { row: colType == null ? 'col-auto' : colType } };
+    return { medium: { row } };
   case 'LARGE':
-    return { large: { row: colType == null ? 'col-auto' : colType } };
+    return { large: { row } };
   case 'EXTRA_LARGE':
-    return { extraLarge: { row: colType == null ? 'col-auto' : colType } };
+    return { extraLarge: { row } };
   default:
     return {};
   }
-
 }
 
 export class SmzFormTagAreaBuilder<TResponse> extends SmzFormInputBuilder<SmzFormTagAreaBuilder<TResponse>, TResponse> {

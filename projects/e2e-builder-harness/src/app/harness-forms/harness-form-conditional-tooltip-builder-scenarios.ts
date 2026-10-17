@@ -35,7 +35,7 @@ export function getHarnessFormConditionalTooltipBuilderConfig(caseId: string): S
 function buildDefault(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('condDef', 'Conditional tooltip default field', '')
         .withConditionalTooltip((formValues: { condDef?: string } | null | undefined) => {
           const value = formValues?.condDef;
@@ -55,7 +55,7 @@ function buildDefault(): FormConfig {
 function buildWithStyleClass(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('condStyled', 'Conditional styled field', '')
         .withConditionalTooltip((formValues: { condStyled?: string } | null | undefined) => {
           const value = formValues?.condStyled;
@@ -77,7 +77,7 @@ function buildWithStyleClass(): FormConfig {
 function buildAllPositions(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('cwpTop', 'CW position top', '')
         .withConditionalTooltip((v: { cwpTop?: string } | null | undefined) => (v?.cwpTop === 'go' ? 't' : null))
           .withStyleClass('harness-cwarn-pos-top')
@@ -109,7 +109,7 @@ function buildAllPositions(): FormConfig {
 function buildInputGetterChain(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
       .text('cwtA', 'Conditional chain A', '')
         .withConditionalTooltip(() => null)
           .input

@@ -36,6 +36,12 @@ const legacyColors = {
  * Os valores vivem no arquivo de tema (themes/*.css), nunca aqui.
  */
 module.exports = {
+  // Classes de layout que @ngx-smz/core monta em runtime (row: N dos templates de formulario/dialog): o scanner do
+  // Tailwind do app nao as ve nos templates, entao precisam estar na safelist.
+  safelist: [
+    { pattern: /^col-span-(1[0-2]|[1-9]|full)$/, variants: ['sm', 'md', 'lg', 'xl'] },
+    { pattern: /^w-((1[01]|[1-9])\/12|full)$/, variants: ['sm', 'md', 'lg', 'xl'] },
+  ],
   theme: {
     extend: {
       colors: { ...colors, ...legacyColors },

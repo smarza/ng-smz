@@ -77,7 +77,7 @@ export class LoginComponent {
           .enableSubmitOnEnter()
           .disableFlattenResponse()
           .group()
-            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_SMALL', 12)
             .if(authConfig.login.showTenantSelector)
               .dropdown('tenant', config.locale.authorization.tenant.displayName, tenants, defaultTenant)
                 .validators().required().input
