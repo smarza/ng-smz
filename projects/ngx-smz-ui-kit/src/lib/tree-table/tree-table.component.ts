@@ -116,6 +116,12 @@ export class SmzTreeTableComponent {
   public readonly rowsPerPageOptions = input<number[] | null | undefined>(null);
   public readonly sortField = model<string | null>(null);
   public readonly sortOrder = model<1 | -1>(1);
+  /**
+   * Clicar na linha de um no com filhos expande/recolhe (e emite `nodeExpand`/`nodeCollapse`). Cliques em controles
+   * interativos da linha (button, a, input, select, textarea, `[role=button]`, `[role=checkbox]`, `[data-no-row-toggle]`)
+   * nao alternam. Enter/Espaco na linha focada tambem alternam.
+   */
+  public readonly expandOnRowClick = input(false, { transform: booleanAttribute });
   /** Destaca a linha sob o cursor (padrao: ligado). */
   public readonly rowHover = input(true, { transform: booleanAttribute });
   public readonly showCurrentPageReport = input(false, { transform: booleanAttribute });
@@ -374,20 +380,44 @@ function compareValues(a: any, b: any): number {
     '[attr.aria-level]': 'rowNode().level + 1',
     '[attr.aria-expanded]': 'rowNode().node.children?.length ? !!rowNode().node.expanded : null',
     '[attr.aria-selected]': 'table.selectionMode() ? table.isSelected(rowNode().node) : null',
-    '(click)': 'table.onRowClick(rowNode(), $event)',
+    '[attr.tabindex]': 'togglesOnRow() ? 0 : null',
+    '(click)': 'onClick($event)',
+    '(keydown.enter)': 'onKey($event)',
+    '(keydown.space)': 'onKey($event)',
   },
 })
 export class SmzTreeTableRowDirective {
   protected readonly table = inject(SmzTreeTableComponent);
   public readonly rowNode = input.required<SmzTreeTableRowNode>({ alias: 'smzTtRow' });
 
+  /** A linha alterna o no (expandOnRowClick ligado e o no tem filhos). */
+  protected readonly togglesOnRow = computed(() => {
+    const node = this.rowNode().node;
+    return this.table.expandOnRowClick() && !node.leaf && (node.children?.length ?? 0) > 0;
+  });
+
   protected readonly classes = computed(() => {
     const mode = this.table.selectionMode();
     const selected = this.table.isSelected(this.rowNode().node);
     const hover = this.table.rowHover() ? 'hover:bg-ui-surface-3' : '';
-    const interactive = mode && mode !== 'checkbox' ? `cursor-pointer ${hover}` : hover;
+    const clickable = (mode && mode !== 'checkbox') || this.togglesOnRow();
+    const interactive = clickable ? `cursor-pointer ${hover}` : this.table.expandOnRowClick() ? '' : hover;
     return `${ROW_BASE} ${interactive} ${selected && mode !== 'checkbox' ? 'bg-ui-primary/10' : ''}`;
   });
+
+  protected onClick(event: Event): void {
+    this.table.onRowClick(this.rowNode(), event);
+    if (!this.togglesOnRow()) return;
+    const interactive = (event.target as HTMLElement).closest('button, a, input, select, textarea, label, [role="button"], [role="checkbox"], [role="menuitem"], [data-no-row-toggle]');
+    if (interactive) return;
+    this.table.toggleNode(this.rowNode(), event);
+  }
+
+  protected onKey(event: Event): void {
+    if (!this.togglesOnRow() || event.target !== event.currentTarget) return;
+    event.preventDefault();
+    this.table.toggleNode(this.rowNode(), event);
+  }
 }
 
 /** Seta de expandir/recolher com recuo por nivel: `<ui-tree-table-toggler [rowNode]="rowNode" />`. */
@@ -396,7 +426,7 @@ export class SmzTreeTableRowDirective {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex items-center align-middle', '[style.padding-left.rem]': 'rowNode().level * 1.5' },
   template: `
-    <button type="button" class="inline-flex h-6 w-6 items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class.invisible]="!hasChildren()" [attr.aria-label]="rowNode().node.expanded ? 'Recolher' : 'Expandir'" (click)="$event.stopPropagation(); table.toggleNode(rowNode(), $event)">
+    <button type="button" class="inline-flex shrink-0 items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class]="sizeClass()" [class.invisible]="!hasChildren()" [attr.aria-label]="rowNode().node.expanded ? 'Recolher' : 'Expandir'" (click)="$event.stopPropagation(); table.toggleNode(rowNode(), $event)">
       <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-ui" [class.rotate-90]="rowNode().node.expanded" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
   `,
@@ -404,6 +434,12 @@ export class SmzTreeTableRowDirective {
 export class SmzTreeTableTogglerComponent {
   protected readonly table = inject(SmzTreeTableComponent);
   public readonly rowNode = input.required<SmzTreeTableRowNode>();
+  /**
+   * Tamanho do alvo clicavel: `sm` 24px (denso), `md` 32px (padrao, minimo recomendado) e `lg` 40px. A margem negativa mantem
+   * o espaco ocupado na linha (24px): so a area de clique cresce, sem mudar a altura da linha nem o visual da seta.
+   */
+  public readonly size = input<'sm' | 'md' | 'lg'>('md');
+  protected readonly sizeClass = computed(() => ({ sm: 'h-6 w-6', md: 'h-8 w-8 -m-1', lg: 'h-10 w-10 -m-2' })[this.size()]);
   protected hasChildren(): boolean {
     const node = this.rowNode().node;
     return !node.leaf && (node.children?.length ?? 0) > 0;

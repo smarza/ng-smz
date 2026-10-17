@@ -229,6 +229,32 @@ import {
       <ui-dialog data-testid="dlg-pct" header="Largura em %" [(visible)]="pctVisible" [style]="{ width: pctWidth() }" [maximizable]="true">Conteúdo.</ui-dialog>
     </section>
 
+    <section id="tree-table-row-click" class="mb-8">
+      <h2>Tree table: expandir ao clicar na linha</h2>
+      <ui-tree-table data-testid="tt-row" [value]="rowNodes" [columns]="cols" selectionMode="checkbox" [(selection)]="rowSelection" [expandOnRowClick]="true" (nodeExpand)="ttLog.set(ttLog() + 'e')" (nodeCollapse)="ttLog.set(ttLog() + 'c')">
+        <ng-template smzTemplate="header"><tr><th class="w-10"></th><th>Nome</th><th>Ações</th></tr></ng-template>
+        <ng-template smzTemplate="body" let-rowNode let-rowData="rowData">
+          <tr [smzTtRow]="rowNode" [attr.data-testid]="'tt-row-' + rowNode.node.key">
+            <td><ui-tree-table-checkbox [value]="rowNode" /></td>
+            <td><ui-tree-table-toggler [rowNode]="rowNode" />{{ rowData.name }}</td>
+            <td>
+              <button type="button" class="rounded border px-2 text-sm" [attr.data-testid]="'tt-row-btn-' + rowNode.node.key" (click)="ttActions.set(ttActions() + 1)">ação</button>
+              <a href="#tt-row-click" class="ml-2 text-sm underline" [attr.data-testid]="'tt-row-link-' + rowNode.node.key" (click)="$event.preventDefault(); ttActions.set(ttActions() + 1)">link</a>
+            </td>
+          </tr>
+        </ng-template>
+      </ui-tree-table>
+      <p class="text-sm" data-testid="tt-row-log">{{ ttLog() }}|{{ ttActions() }}</p>
+      <div class="mt-3 flex items-center gap-4" data-testid="tt-sizes">
+        @for (size of ['sm', 'md', 'lg']; track size) {
+          <ui-tree-table [value]="rowNodes" [columns]="cols">
+            <ng-template smzTemplate="header"><tr><th>{{ size }}</th></tr></ng-template>
+            <ng-template smzTemplate="body" let-rowNode><tr [smzTtRow]="rowNode"><td><ui-tree-table-toggler [rowNode]="rowNode" [size]="$any(size)" /></td></tr></ng-template>
+          </ui-tree-table>
+        }
+      </div>
+    </section>
+
     <section id="confirm" class="mb-8">
       <h2>Confirmação</h2>
       <button smzButton severity="danger" label="Excluir…" (click)="confirm()"></button>
@@ -297,6 +323,13 @@ export class UiKitExtrasDemoComponent {
 
   protected readonly cols = [{ field: 'name' }, { field: 'size' }, { field: 'type' }];
   protected selection: SmzUiTreeNode[] = [];
+  protected rowSelection: SmzUiTreeNode[] = [];
+  protected readonly ttLog = signal('');
+  protected readonly ttActions = signal(0);
+  protected readonly rowNodes: SmzUiTreeNode[] = [
+    { key: 'p1', data: { name: 'Pasta 1' }, children: [{ key: 'f1', data: { name: 'Arquivo 1' } }, { key: 'f2', data: { name: 'Arquivo 2' } }] },
+    { key: 'leaf', data: { name: 'Sem filhos' } },
+  ];
   protected readonly nodes: SmzUiTreeNode[] = [
     {
       key: '0', expanded: true, data: { name: 'Documentos', size: '75kb', type: 'Pasta' },
