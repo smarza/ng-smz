@@ -9,7 +9,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
   selector: '[smz-ui-hephaestus-profile-menu]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="profile clickable flex flex-wrap items-center justify-end m-0 p-0 flex-nowrap gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
+    <a class="profile clickable flex flex-wrap items-center justify-end m-0 p-0 gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
       @if (userData$ | async; as userdata) {
         <span class="username">{{ uiConfig.layouts.profileMessage }}{{ userdata[uiConfig.layouts.usernameProperty] }}</span>
         @if (uiConfig.layouts.useAvatar && userdata[uiConfig.layouts.avatarProperty]) {
