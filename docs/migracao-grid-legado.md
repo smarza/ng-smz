@@ -96,5 +96,6 @@ A partir de `21.10.0-next.5` a `@ngx-smz/core` **não publica mais** `prime-grid
 1. Atualize para `>= 21.10.0-next.5` **só depois** de concluir a fase C no app (templates convertidos e baseline sem diff).
 2. `npm run check:legacy-grid` com `scripts/legacy-grid-baseline.json` = `[]` no CI (copie `scripts/check-legacy-grid.mjs`; detecção por token, ordem/vizinhança irrelevantes; strings semânticas como `setWidth('col-6')` de documentos são ignoradas).
 3. Confira no CSS de produção que não existe `.col-` nem `.grid{display:flex` (o script já verifica os SCSS da lib).
-4. Remova estilos do app que só existiam por causa do legado (`.grid > div`, `.ui-fluid`, `p-col-12` nos campos) e rode a suíte de baseline: o único diff esperado são blocos que já usavam `grid grid-cols-*` do Tailwind (antes neutralizados) — valide-os como mudança intencional.
-5. `grid`, `grid-cols-*`, `gap-*` do Tailwind passam a ser o jeito normal de fazer layout novo.
+4. **Não remova seletores do app só porque a classe legada saiu dos templates**: confira se algum componente da lib (ou o próprio `grid grid-cols-12` do Tailwind) ainda gera a mesma classe. No Comercial, remover `.grid > div { margin-bottom: 1em }` deslocou 4 px por linha de formulário porque `.grid` continua existindo via Tailwind dentro dos cartões; a regra foi mantida (`.grid > div, .app-row > div`).
+5. Remova estilos do app que só existiam por causa do legado (`.grid > div`, `.ui-fluid`, `p-col-12` nos campos) e rode a suíte de baseline: o único diff esperado são blocos que já usavam `grid grid-cols-*` do Tailwind (antes neutralizados) — valide-os como mudança intencional.
+6. `grid`, `grid-cols-*`, `gap-*` do Tailwind passam a ser o jeito normal de fazer layout novo.
