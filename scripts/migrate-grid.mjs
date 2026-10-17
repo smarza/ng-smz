@@ -107,7 +107,7 @@ function parseTemplate(html) {
     }
     const selfClosing = html[j - 1] === '/' || VOID.has(tag);
     const usesTemplatePipe = /setTemplateClasses/.test(html.slice(lt, j));
-    const el = { tag, start: lt, end: j + 1, classAttr, dynamicClass, inputLike, usesTemplatePipe, parent: stack[stack.length - 1] ?? null, children: [] };
+    const el = { tag, start: lt, end: j + 1, classAttr, dynamicClass, inputLike, usesTemplatePipe, tagText: html.slice(lt, j + 1), parent: stack[stack.length - 1] ?? null, children: [] };
     if (classAttr && /\{\{/.test(classAttr.value)) el.dynamicClass = true;
     if (el.parent) el.parent.children.push(el);
     elements.push(el);
@@ -304,7 +304,7 @@ function migrateHtml(html, fileLabel, report) {
     while (parent && /^(ng-template|ng-container)$/.test(parent.tag)) parent = parent.parent;
     if (!parent || containers.has(parent)) continue;
     const parentTokens = parent.classAttr ? tokensOf(parent.classAttr.value) : [];
-    if (parentTokens.some((t) => RX.tailwindGrid.test(t))) continue;
+    if (parentTokens.some((t) => RX.tailwindGrid.test(t)) || /grid-cols-/.test(parent.tagText)) continue; // ja e grid (estatico ou em [ngClass])
     report.manual.push({ file: fileLabel, line: lineOf(el), classes: parent.classAttr?.value ?? `<${parent.tag}>`, reason: 'pai de elemento com setTemplateClasses precisa ser `grid grid-cols-12` (+ gap-4 se havia gutter)' });
   }
   // 2) o proprio conteiner (sobre o resultado de ser filho, se for o caso) e orfaos
@@ -348,7 +348,10 @@ function migrateTs(src, fileLabel, report) {
     if (!/^[\w:\-\/\[\]. ]+$/.test(value) || /^(?:sm:|md:|lg:|xl:)?grid$/.test(value.trim())) return all;
     if (/^col-\d{1,2}$/.test(value.trim())) return all; // 'col-6' sozinho e ambiguo (setWidth de documentos, protocolo ui-spec): nao e classe
     const before = whole.slice(Math.max(0, offset - 60), offset);
-    if (/(id|value|key|code)\s*:\s*$/.test(before)) return all; // dado/identificador persistido (ex.: opcoes de layout), nao classe
+    const linePrefix = whole.slice(whole.lastIndexOf('\n', offset) + 1, offset);
+    if (/\/\/|^\s*\*|\/\*/.test(linePrefix)) return all; // dentro de comentario
+    if (/[!=]==?\s*$/.test(before)) return all; // comparacao (x === 'col'), nao classe
+    if (/\b(id|value|key|code)\s*:\s*$/.test(before)) return all; // dado/identificador persistido (ex.: opcoes de layout), nao classe
     if (/\|\s*$|export type|\brole\s*=|aria-/.test(before)) return all; // uniao de tipos (ex.: documents 'col-6'), nao e classe
     const translated = translateClassString(value);
     if (translated == null) return all;
