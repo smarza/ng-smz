@@ -109,7 +109,11 @@ function parseTemplate(html) {
     const usesTemplatePipe = /setTemplateClasses/.test(html.slice(lt, j));
     const el = { tag, start: lt, end: j + 1, classAttr, dynamicClass, inputLike, usesTemplatePipe, tagText: html.slice(lt, j + 1), parent: stack[stack.length - 1] ?? null, children: [] };
     if (classAttr && /\{\{/.test(classAttr.value)) el.dynamicClass = true;
-    if (el.parent) el.parent.children.push(el);
+    // ng-template/ng-container nao geram caixa: para o layout, os filhos deles pertencem ao primeiro ancestral com caixa
+    let boxParent = el.parent;
+    while (boxParent && /^(ng-template|ng-container)$/.test(boxParent.tag)) boxParent = boxParent.parent;
+    el.boxParent = boxParent;
+    if (boxParent && !/^(ng-template|ng-container)$/.test(tag)) boxParent.children.push(el);
     elements.push(el);
     if (!selfClosing) stack.push(el);
     i = j + 1;
@@ -200,7 +204,7 @@ function childTokens(tokens, mode, gutter) {
 }
 
 /** Orfao: `col`/`col-N` fora de conteiner legado (o legado dava padding 0,5rem e largura/flex). */
-function orphanTokens(tokens, inputLike) {
+function orphanTokens(tokens, inputLike, noPadding = false) {
   const out = [];
   let touched = false;
   let column = false; // so colunas orfas tinham padding 0,5rem no legado
@@ -219,7 +223,7 @@ function orphanTokens(tokens, inputLike) {
   if (!touched) return null;
   if (flexGapUnits > 0) out.push(`-m-${flexGapUnits / 2}`); // conteiner flex-gap-N sem `grid`: a margem; os filhos recebem p-N no passo 1
   const paddingZeroedByCss = tokens.includes('input_inner__wrapper'); // smz-general-styles: padding 0 nesses wrappers
-  if (column && !paddingZeroedByCss && !out.some((t) => /^p[xy]?-\d/.test(t))) out.push(inputLike ? 'py-2' : 'p-2');
+  if (column && !paddingZeroedByCss && !noPadding && !out.some((t) => /^p[xy]?-\d/.test(t))) out.push(inputLike ? 'py-2' : 'p-2');
   return dedupe(out);
 }
 
@@ -300,8 +304,7 @@ function migrateHtml(html, fileLabel, report) {
   // 1b) elemento com `| setTemplateClasses` cujo pai nao e conteiner legado nem grid-cols-12: nao da para corrigir sem ver o layout
   for (const el of elements) {
     if (!el.usesTemplatePipe) continue;
-    let parent = el.parent; // ng-template/ng-container nao geram caixa: o pai real e o primeiro acima deles
-    while (parent && /^(ng-template|ng-container)$/.test(parent.tag)) parent = parent.parent;
+    const parent = el.boxParent;
     if (!parent || containers.has(parent)) continue;
     const parentTokens = parent.classAttr ? tokensOf(parent.classAttr.value) : [];
     if (parentTokens.some((t) => RX.tailwindGrid.test(t)) || /grid-cols-/.test(parent.tagText)) continue; // ja e grid (estatico ou em [ngClass])
@@ -312,7 +315,11 @@ function migrateHtml(html, fileLabel, report) {
     if (!el.classAttr) continue;
     let base = planned.get(el) ?? tokensOf(el.classAttr.value);
     if (containers.has(el)) base = containerTokens(base, el.mode, el.gutter);
+    const atRoot = !el.boxParent; // raiz do template: o pai esta noutro componente (quase sempre um `grid-nogutter`, sem padding)
     const orphan = orphanTokens(base, el.inputLike); // sobras legadas (ex.: o proprio conteiner com `col-12`)
+    if (orphan && atRoot && orphan.some((t) => /^(w-|flex-1$|basis-0$|flex-none$)/.test(t))) {
+      report.review.push({ file: fileLabel, line: lineOf(el), classes: el.classAttr.value, reason: 'coluna na raiz do template: o padding (p-2) so vale se o pai, noutro componente, NAO for grid-nogutter; confira' });
+    }
     if (orphan) {
       if (!planned.has(el) && !containers.has(el)) report.orphans.push({ file: fileLabel, line: lineOf(el), from: el.classAttr.value, to: orphan.join(' ') });
       base = orphan;

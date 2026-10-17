@@ -13,7 +13,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
       <div id="smz-ui-topbar"></div>
 
-      <span class="flex-1 basis-0 extras-container justify-end mr-3 p-2">
+      <span class="flex-1 basis-0 extras-container justify-end mr-3">
         @if (headerExtrasTemplate != null) {
           <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
         }
