@@ -63,7 +63,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
         hasSubTotal: false,
         content: {
           type: type,
-          contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2',
+          contentStyleClass: 'flex flex-wrap items-center justify-start gap-2',
           styleClass: '',
           data: { matches: [] },
           ngStyle: {},
@@ -264,7 +264,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     }
 
     if (this.columnRef.actions.length > 0 && this.columnRef.actionsAlignment === 'begin') {
-      this.columnRef.content.styleClass += ' col grid grid-nogutter items-center justify-start';
+      this.columnRef.content.styleClass += ' flex-1 flex flex-wrap items-center justify-start';
     }
 
     return this.parentRef;

@@ -1,5 +1,5 @@
 @if (notifications$ | async; as notifications) {
-  <smz-responsive class="col grid grid-nogutter w-full items-center justify-start">
+  <smz-responsive class="flex-1 basis-0 flex flex-wrap w-full items-center justify-start p-2">
     <!-- LANDSCAPE -->
     <ng-template smzTemplate="landscape">
       <i class="fa-solid fa-bell badge-color regular-badge" smzBadge [value]="(newCount$ | async).toString()">

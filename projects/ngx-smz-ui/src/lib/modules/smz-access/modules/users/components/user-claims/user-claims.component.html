@@ -5,7 +5,7 @@
 
         <!-- TARGET -->
         @if (item.access != null) {
-          <div class="grid grid-nogutter items-center justify-start gap-2">
+          <div class="flex flex-wrap items-center justify-start gap-2">
             <div class="claim-access-type-indicator">
               @if (item.access.id === 0) {
                 <strong class="block-text"><i class="fa-solid fa-lock" [title]="item.access.name"></i></strong>

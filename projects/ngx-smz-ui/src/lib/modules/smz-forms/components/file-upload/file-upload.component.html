@@ -10,11 +10,11 @@
 
 <!-- ZONA DE DROPPING -->
 @if (input._file == null) {
-  <div SmzDragDrop (fileDropped)="input.isDisabled ? notAllowed() : onFilesDropped($event, true, true, this.cdf)" class="file_upload__drag-container grid grid-nogutter items-center justify-center mt-1  mb-1">
-    <div class="grid grid-nogutter flex-col items-center justify-center pt-3 pb-3">
+  <div SmzDragDrop (fileDropped)="input.isDisabled ? notAllowed() : onFilesDropped($event, true, true, this.cdf)" class="file_upload__drag-container flex flex-wrap items-center justify-center mt-1 mb-1">
+    <div class="flex flex-wrap flex-col items-center justify-center pt-3 pb-3">
       <!-- ICONE DE UPLOAD -->
       <i [ngClass]="input.dragIconClass" class="text-4xl mb-2"></i>
-      <span class="grid grid-nogutter gap-2">
+      <span class="flex flex-wrap gap-2">
         <!-- INPUT DE UPLOAD MANUAL -->
         <input type="file" [name]="uploadControl" class="upload_manual_control" [attr.disabled]="input.isDisabled" [accept]="input.fileAccept" [id]="uploadControl" (change)="onInputFiles($event)" />
         <!-- BOTÃO PARA SELECIONAR ARQUIVO -->
@@ -34,7 +34,7 @@
 
 <!-- CONTEÚDO COM ARQUIVO CARREGADO -->
 @if (input._file != null) {
-  <div class="grid grid-nogutter items-center justify-start flex-nowrap mt-1 mb-1 file_upload-container">
+  <div class="flex flex-wrap items-center justify-start flex-nowrap mt-1 mb-1 file_upload-container">
     <div class="upload_field" [style.height]="input.thumbnailSize" [style.width]="input.thumbnailSize">
       @switch (input._fileType) {
         <!-- IMAGENS -->
@@ -45,7 +45,7 @@
           }
           <!-- ZOOM PARA IMAGENS -->
           <div class="upload_field__actions">
-            <div class="grid grid-nogutter items-center justify-end mr-2 mt-2">
+            <div class="flex flex-wrap items-center justify-end mr-2 mt-2">
               @if (input.allowZoom) {
                 <i class="fa-solid fa-magnifying-glass-plus upload_field__actions_icon hvr hvr-grow text-white clickable" (click)="applyZoom()"></i>
               }
@@ -54,7 +54,7 @@
         }
         <!-- APLICAÇÕES -->
         @case ('application') {
-          <div class="upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3">
+          <div class="upload_field-generic h-full w-full flex flex-wrap items-center text-5xl justify-center mr-3">
             <!-- THUMBNAIL DE APLICAÇÕES -->
             @switch (input._fileExtension) {
               @case ('.pdf') {
@@ -98,7 +98,7 @@
           <!-- ZOOM PARA PDF -->
           @if (input._fileExtension === '.pdf') {
             <div class="upload_field__actions">
-              <div class="grid grid-nogutter items-center justify-end mr-2 mt-2">
+              <div class="flex flex-wrap items-center justify-end mr-2 mt-2">
                 @if (input.allowZoom) {
                   <i class="fa-solid fa-magnifying-glass-plus upload_field__actions_icon hvr hvr-grow text-white clickable" (click)="applyZoom()"></i>
                 }
@@ -109,28 +109,28 @@
         <!-- VÍDEOS -->
         @case ('video') {
           <!-- THUMBNAIL DE VÍDEOS -->
-          <div class="upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3">
+          <div class="upload_field-generic h-full w-full flex flex-wrap items-center text-5xl justify-center mr-3">
             <i class="fa-solid fa-file-video"></i>
           </div>
         }
         <!-- AUDIOS -->
         @case ('audio') {
           <!-- THUMBNAIL DE AUDIOS -->
-          <div class="upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3">
+          <div class="upload_field-generic h-full w-full flex flex-wrap items-center text-5xl justify-center mr-3">
             <i class="fa-solid fa-file-audio"></i>
           </div>
         }
         <!-- OUTROS -->
         @default {
           <!-- THUMBNAIL GENERICOS -->
-          <div class="upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3">
+          <div class="upload_field-generic h-full w-full flex flex-wrap items-center text-5xl justify-center mr-3">
             <i class="fa-solid fa-file"></i>
           </div>
         }
       }
     </div>
     <!-- NOME E TAMANHO DO ARQUIVO -->
-    <div class="grid grid-nogutter flex-col items-start justify-end ml-3">
+    <div class="flex flex-wrap flex-col items-start justify-end ml-3">
       <span>{{ input._file.name | fileNameShorten : input.shortenLength : input.shortenSeparator }} <i class="far fa-trash-alt hvr hvr-grow text-red-500 clickable ml-2 mb-1 cursor-pointer" (click)="clear(true)"></i></span>
       @if (input.showFileSize) {
         <span><small>{{ formatBytes(input._file.size) }}</small></span>

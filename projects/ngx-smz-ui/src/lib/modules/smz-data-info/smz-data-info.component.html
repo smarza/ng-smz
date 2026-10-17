@@ -1,5 +1,5 @@
-<div class="grid justify-center items-center p-4 m-0 h-full w-full text-center">
-  <div class="col-10 md:col-8 grid grid-nogutter flex-col items-center justify-center">
+<div class="flex flex-wrap justify-center items-center p-4 m-0 h-full w-full text-center">
+  <div class="w-10/12 flex-none md:w-8/12 flex flex-wrap flex-col items-center justify-center p-2">
 
     @if (image != null && image !== '') {
       <img [src]="image" class="img-fluid" width="60%" [ngStyle]="{ 'max-width': '250px' }" />
@@ -9,7 +9,7 @@
       <div class="mb-2" [innerHtml]="callbackInfo"></div>
     }
 
-    <div class="grid grid-nogutter items-center justify-center mt-2 gap-2">
+    <div class="flex flex-wrap items-center justify-center mt-2 gap-2">
       <ng-container *ngTemplateOutlet="actionsTemplate; context: { $implicit: { } }"></ng-container>
       @if (callbackLabel != null) {
         <button smzButton type="button" [label]="callbackLabel" (click)="clicked.emit($event)"></button>

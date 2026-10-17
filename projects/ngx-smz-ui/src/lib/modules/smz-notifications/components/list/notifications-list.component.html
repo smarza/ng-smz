@@ -19,12 +19,12 @@
 
       @switch (col.field) {
         @case ('searchData') {
-          <div class="grid grid-nogutter items-center justify-between" (mouseenter)="item._showActions = true" (mouseleave)="item._showActions = false">
-            <div class="col">
+          <div class="flex flex-wrap items-center justify-between" (mouseenter)="item._showActions = true" (mouseleave)="item._showActions = false">
+            <div class="flex-1">
               <smz-notification-item [item]="item" [showDate]="true"></smz-notification-item>
             </div>
             @if (item._showActions) {
-              <div class="grid grid-nogutter items-center justify-start gap-4 flex-col pl-4 animate__animated animate__fadeIn relative" clickStopPropagation>
+              <div class="flex flex-wrap items-center justify-start flex-col pl-4 animate__animated animate__fadeIn relative gap-4" clickStopPropagation>
                 @if (item.status !== status.ARCHIVED) {
                   <i #archiveButton smzTooltip="Arquivar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-box-archive p-button-rounded p-button-text p-button-plain relative text-gray-500" (click)="archive([item])"></i>
                 }

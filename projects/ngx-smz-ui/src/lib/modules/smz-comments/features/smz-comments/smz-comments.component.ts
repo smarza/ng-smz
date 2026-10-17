@@ -17,13 +17,13 @@ import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
     <ui-tree [value]="data">
       <ng-template let-node smzTemplate="default">
         <!-- CONTAINER -->
-        <div class="grid grid-nogutter items-start justify-start flex-nowrap gap-3 mb-3 py-1">
+        <div class="flex flex-wrap items-start justify-start flex-nowrap mb-3 py-1 gap-3">
           <!-- AVATAR -->
           <img class="w-20" [src]="node.data.avatar | safeUrl"/>
           <!-- CONTENT -->
-          <div class="col grid grid-nogutter flex-col items-start justify-start gap-2">
+          <div class="flex-1 flex flex-wrap flex-col items-start justify-start gap-2">
             <!-- NAME AND DATE -->
-            <div class="grid grid-nogutter items-center justify-start gap-2">
+            <div class="flex flex-wrap items-center justify-start gap-2">
               <!-- DISPLAY NAME -->
               <div class="font-bold leading-4">{{ node.data.displayName }}</div>
               <!-- DATE: lastUpdated → timestamp → date -->

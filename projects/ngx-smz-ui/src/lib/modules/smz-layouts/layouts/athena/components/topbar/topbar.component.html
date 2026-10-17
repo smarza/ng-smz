@@ -1,7 +1,7 @@
 @if (layout$ | async; as layout) {
   <div class="topbar clearfix">
-    <div class="w-full h-full grid grid-nogutter items-center justify-start flex-nowrap" smz-ui-athena-topbar-actions [headerExtrasTemplate]="headerExtrasTemplate" [profile]="profile" [notifications]="notifications">
-      <a class="topbar-logo col">
+    <div class="w-full h-full flex flex-wrap items-center justify-start flex-nowrap" smz-ui-athena-topbar-actions [headerExtrasTemplate]="headerExtrasTemplate" [profile]="profile" [notifications]="notifications">
+      <a class="topbar-logo flex-1">
         @if ((appLogo$ | async); as appLogo) {
           <img routerlink="/" [src]="appLogo.horizontal" [routerLink]="uiConfig.rbkUtils.authentication.authenticatedRoot" [ngClass]="{ 'logo': !layout.enlargeTopbarLogo, 'enlarged-logo': layout.enlargeTopbarLogo }"
             style="outline: none; cursor: pointer;" tabindex="0">

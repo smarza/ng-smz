@@ -29,7 +29,7 @@
     </ng-template>
 
     <ng-template let-item smzTemplate="item">
-      <div class="grid grid-nogutter items-center w-full justify-between">
+      <div class="flex flex-wrap items-center w-full justify-between">
         @if (!isInlineEditingEnabled || (isInlineEditingEnabled && current !== item)) {
           @if (input.crud?.inputType === 'float') {
             <div class="smz__list_item-title">{{ item.name | number : input.crud.digitsInfo : input.crud.labelLocale }}</div>
@@ -40,8 +40,8 @@
 
         @if (isInlineEditingEnabled && current === item) {
           @if (editForm != null) {
-            <div class="col grid grid-nogutter items-center justify-center flex-gap-2 py-3 px-0" clickStopPropagation>
-              <form #form [formGroup]="editForm" class="col relative">
+            <div class="flex-1 flex flex-wrap items-center justify-center py-3 px-0 -m-2" clickStopPropagation>
+              <form #form [formGroup]="editForm" class="flex-1 relative p-2">
                 <input type="text" clickStopPropagation smzInputText formControlName="value"/>
                 @if (editForm.get('value'); as valueInput) {
                   @if (valueInput.touched && valueInput.hasError('required')) {
@@ -52,8 +52,8 @@
                   }
                 }
               </form>
-              <button smzButton type="button" icon="fa-solid fa-check" clickStopPropagation [disabled]="!editForm.valid" class="p-nocustom inline_action_button" (click)="onConfirmInlineEditing(item)" [rounded]="true" severity="success" variant="text"></button>
-              <button smzButton type="button" icon="fa-solid fa-xmark" clickStopPropagation class="p-nocustom inline_action_button" (click)="cancelEdit()" [rounded]="true" severity="danger" variant="text"></button>
+              <button smzButton type="button" icon="fa-solid fa-check" clickStopPropagation [disabled]="!editForm.valid" class="p-nocustom inline_action_button p-2" (click)="onConfirmInlineEditing(item)" [rounded]="true" severity="success" variant="text"></button>
+              <button smzButton type="button" icon="fa-solid fa-xmark" clickStopPropagation class="p-nocustom inline_action_button p-2" (click)="cancelEdit()" [rounded]="true" severity="danger" variant="text"></button>
             </div>
           }
         }
@@ -80,13 +80,13 @@
 
     <ng-template smzTemplate="footer">
       @if (input.listBoxOptions.length === 0 && input.validatorsPreset?.isRequired) {
-        <span class="col-12 smz__footer-message">*Campo obrigatório</span>
+        <span class="w-full flex-none smz__footer-message p-2">*Campo obrigatório</span>
       }
       @if (input.limitCount != null && input.listBoxOptions?.length === input.limitCount) {
-        <span class="col-12 smz__footer-message text-blue-300">*Limite atingido.</span>
+        <span class="w-full flex-none smz__footer-message text-blue-300 p-2">*Limite atingido.</span>
       }
       @if (input.limitCount != null && input.listBoxOptions?.length > input.limitCount) {
-        <span class="col-12 smz__footer-message">*Limite ultrapassado</span>
+        <span class="w-full flex-none smz__footer-message p-2">*Limite ultrapassado</span>
       }
     </ng-template>
   </ui-listbox>

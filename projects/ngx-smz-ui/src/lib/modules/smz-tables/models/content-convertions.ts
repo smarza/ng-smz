@@ -39,7 +39,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: true,
     isGlobalFilterable: true,
     filterType: SmzFilterType.TEXT,
-    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
+    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'flex flex-wrap items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: SmzControlTypes) => (
       {
         property: input.propertyName,
@@ -56,7 +56,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: false,
     isGlobalFilterable: true,
     filterType: SmzFilterType.MULTI_SELECT,
-    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
+    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'flex flex-wrap items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: any) => (
       {
         property: input.propertyName,
@@ -73,7 +73,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: true,
     isGlobalFilterable: true,
     filterType: SmzFilterType.TEXT,
-    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
+    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'flex flex-wrap items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: SmzControlTypes) => (
       {
         property: input.propertyName,
@@ -90,7 +90,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: true,
     isGlobalFilterable: true,
     filterType: SmzFilterType.DATE,
-    content: () => ({ type: SmzContentType.CALENDAR, contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2', styleClass: '', data: { format: 'shortDate' }, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
+    content: () => ({ type: SmzContentType.CALENDAR, contentStyleClass: 'flex flex-wrap items-center justify-start gap-2', styleClass: '', data: { format: 'shortDate' }, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: SmzControlTypes) => (
       {
         property: input.propertyName,
@@ -107,7 +107,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: true,
     isGlobalFilterable: true,
     filterType: SmzFilterType.BOOLEAN,
-    content: () => ({ type: SmzContentType.ICON, contentStyleClass: 'grid grid-nogutter items-center justify-start', styleClass: '', data: {
+    content: () => ({ type: SmzContentType.ICON, contentStyleClass: 'flex flex-wrap items-center justify-start', styleClass: '', data: {
       matches: [
         { icon: 'fa-solid fa-toggle-on', class: 'text-green-500', value: true },
         { icon: 'fa-solid fa-toggle-off', class: 'text-gray-300', value: false }
@@ -129,7 +129,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: true,
     isGlobalFilterable: true,
     filterType: SmzFilterType.BOOLEAN,
-    content: () => ({ type: SmzContentType.ICON, contentStyleClass: 'grid grid-nogutter items-center justify-start', styleClass: '', data: {
+    content: () => ({ type: SmzContentType.ICON, contentStyleClass: 'flex flex-wrap items-center justify-start', styleClass: '', data: {
       matches: [
         { icon: 'fa-solid fa-toggle-on', class: 'text-green-500', value: true },
         { icon: 'fa-solid fa-toggle-off', class: 'text-gray-300', value: false }
@@ -151,7 +151,7 @@ export const ContentConvertions: ContentConvertionData[] = [
     isOrderable: true,
     isGlobalFilterable: true,
     filterType: SmzFilterType.NUMERIC,
-    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
+    content: () => ({ type: SmzContentType.TEXT, contentStyleClass: 'flex flex-wrap items-center justify-start gap-2', styleClass: '', data: null, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: SmzControlTypes) => (
       {
         property: input.propertyName,

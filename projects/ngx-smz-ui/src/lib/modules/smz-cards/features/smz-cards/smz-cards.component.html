@@ -4,13 +4,13 @@
       <ui-data-view #dataView [styleClass]="state.view.dataViewStyleClass" [gridStyleClass]="state.view.gridStyleClass" [value]="items ?? []" [paginator]="state.view.paginator" [rows]="state.view.rowsPerPage" [filterBy]="state.view.filterBy" [layout]="state.view.layout">
         @if (state.view.showHeader) {
           <ng-template #header>
-            <div class="grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2">
-              <div class="grid grid-nogutter items-center justify-start gap-2">
+            <div class="flex flex-wrap lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-start gap-2">
                 @if (state.title.isVisible) {
                   <div class="text-lg" [innerHtml]="state.title.getText() | safeHtml"></div>
                 }
               </div>
-              <div class="grid grid-nogutter items-center justify-end gap-3">
+              <div class="flex flex-wrap items-center justify-end gap-3">
                 @if (headerTemplate != null) {
                   <ng-container *ngTemplateOutlet="headerTemplate; context: { $implicit: state }"></ng-container>
                 }
@@ -29,7 +29,7 @@
         }
         <ng-template let-items #list>
           @if (state.template != null) {
-            <div class="grid grid-nogutter" [ngClass]="state.view.gridStyleClass">
+            <div class="flex flex-wrap" [ngClass]="state.view.gridStyleClass">
               @for (item of items; track item) {
                 <smz-list-item [isDebug]="state.isDebug" [template]="state.template" [data]="item" [menu]="state.menu" [buttons]="state.buttons" [ngClass]="state.list.styleClass.all"></smz-list-item>
               }
@@ -38,7 +38,7 @@
         </ng-template>
         <ng-template let-items #grid>
           @if (state.template != null) {
-            <div class="grid grid-nogutter" [ngClass]="state.view.gridStyleClass">
+            <div class="flex flex-wrap" [ngClass]="state.view.gridStyleClass">
               @for (item of items; track item) {
                 @if (state.template != null) {
                   <smz-grid-item [isDebug]="state.isDebug" [template]="state.template" [data]="item" [menu]="state.menu" [buttons]="state.buttons" [ngClass]="state.grid.styleClass.all"></smz-grid-item>

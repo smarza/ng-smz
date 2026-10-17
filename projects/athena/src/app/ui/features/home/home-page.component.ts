@@ -9,8 +9,8 @@ import { LayoutService } from '@ngx-smz/layout';
     RouterModule
   ],
   template: `
-  <div class="absolute inset-0 grid grid-nogutter justify-center">
-    <img class="col-8 md:col-6 lg:col-5 xl:col-4" [src]="layoutService.isDarkTheme() ? 'assets/layout/app/horizontal-dark.svg' : 'assets/layout/app/horizontal-light.svg'"/>
+  <div class="absolute inset-0 flex flex-wrap justify-center">
+    <img class="w-8/12 flex-none md:w-6/12 lg:w-5/12 xl:w-4/12" [src]="layoutService.isDarkTheme() ? 'assets/layout/app/horizontal-dark.svg' : 'assets/layout/app/horizontal-light.svg'"/>
   </div>
 `
 })

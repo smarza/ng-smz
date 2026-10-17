@@ -59,3 +59,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# cache do vitest (estava versionado por engano)
+projects/*/node_modules/.vite/

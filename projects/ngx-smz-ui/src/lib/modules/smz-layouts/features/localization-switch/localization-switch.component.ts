@@ -22,10 +22,10 @@ import { SmzSelectComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
   changeDetection: ChangeDetectionStrategy.Default,
   template: `
   @if (showLocalizationSwitch) {
-    <smz-responsive class="col grid grid-nogutter w-full items-center justify-start">
+    <smz-responsive class="flex-1 basis-0 flex flex-wrap w-full items-center justify-start p-2">
       <!-- LANDSCAPE -->
       <ng-template smzTemplate="landscape">
-        <div  class="h-full grid grid-nogutter items-center justify-center">
+        <div  class="h-full flex flex-wrap items-center justify-center">
           <ui-select appendTo="body" [options]="locales$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (changed)="onSelectorChange($event.value)">
             <ng-template smzTemplate="selectedItem">
               @if (selected) {

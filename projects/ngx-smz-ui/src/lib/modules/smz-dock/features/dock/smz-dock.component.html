@@ -4,7 +4,7 @@
       <div class="relative w-16 cursor-pointer transition-transform duration-ui hover:-translate-y-1" role="button" tabindex="0" (click)="execute(item)" (keydown.enter)="execute(item)">
         <img [src]="item.icon" width="100%" [alt]="item.label ?? ''">
         @if (item.label != null) {
-          <div class="absolute inset-0 grid grid-nogutter items-center justify-center flex-col">
+          <div class="absolute inset-0 flex flex-wrap items-center justify-center flex-col">
             <div class="text-center font-medium my-auto pt-2 select-none text-black text-xs">{{ item.label }}</div>
           </div>
         }

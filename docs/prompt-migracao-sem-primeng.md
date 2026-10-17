@@ -6,7 +6,7 @@
 
 ## Contexto
 
-Este projeto usa as libs `@ngx-smz/core` e `@ngx-smz/layout` (e hoje depende de PrimeNG por causa delas). A lib SMZ foi migrada para **não depender mais de PrimeNG**: os componentes foram reescritos numa nova lib, `@ngx-smz/ui-kit` (Angular CDK + Tailwind, sem componentes de terceiros). Já foram publicadas versões de teste, todas **`21.10.0-next.3`**, na dist-tag **`next`** (o `latest` continua sendo a versão antiga com PrimeNG):
+Este projeto usa as libs `@ngx-smz/core` e `@ngx-smz/layout` (e hoje depende de PrimeNG por causa delas). A lib SMZ foi migrada para **não depender mais de PrimeNG**: os componentes foram reescritos numa nova lib, `@ngx-smz/ui-kit` (Angular CDK + Tailwind, sem componentes de terceiros). Já foram publicadas versões de teste, todas **`21.10.0-next.4`**, na dist-tag **`next`** (o `latest` continua sendo a versão antiga com PrimeNG):
 
 - `@ngx-smz/ui-kit@next` (novo)
 - `@ngx-smz/core@next`
@@ -30,7 +30,7 @@ Crie uma pasta temporária **fora do código versionado** (ex.: `.migracao-visua
 
 ### 1. Dependências
 - Remover do `package.json` (e do lockfile): `primeng`, `@primeuix/themes`, `primeflex`, `tailwindcss-primeui`, `primeicons`.
-- Instalar (fixe a versão): `@ngx-smz/ui-kit@21.10.0-next.3 @ngx-smz/core@21.10.0-next.3 @ngx-smz/layout@21.10.0-next.3` e também `@angular/cdk` (mesma major do Angular) e `@fortawesome/fontawesome-free` (se ainda não existir).
+- Instalar (fixe a versão): `@ngx-smz/ui-kit@21.10.0-next.4 @ngx-smz/core@21.10.0-next.4 @ngx-smz/layout@21.10.0-next.4` e também `@angular/cdk` (mesma major do Angular) e `@fortawesome/fontawesome-free` (se ainda não existir).
 - Rodar `npm ls primeng @primeuix/themes` (ou equivalente) e garantir que nenhum pacote ainda puxa o PrimeNG.
 
 ### 2. Código TypeScript

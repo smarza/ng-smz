@@ -92,7 +92,7 @@ export class SmzCardsTextBuilder<TData, TBuilder, TViewData> extends SmzCardsBas
         }
         else {
           const iconHtml = `<i class="${icon.icon}"></i>`;
-          const begin = icon.appendText === null || icon.appendText === undefined ? '' : `<div class="grid grid-nogutter items-center justify-start gap-1 ${icon.styleClass}">`;
+          const begin = icon.appendText === null || icon.appendText === undefined ? '' : `<div class="flex flex-wrap items-center justify-start gap-1 ${icon.styleClass}">`;
           const end = icon.appendText === null || icon.appendText === undefined ? '' : `<div>${icon.appendText}</div></div>`;
           return `${begin}${iconHtml}${end}`;
         }

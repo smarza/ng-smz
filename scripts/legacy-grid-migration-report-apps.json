@@ -1,0 +1,284 @@
+{
+ "files": [
+  "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+  "projects/overview/src/app/app.component.ts",
+  "projects/overview/src/app/demos/functions/cards-demo.ts",
+  "projects/overview/src/app/state/demo/demo.selectors.ts",
+  "projects/overview/src/app/ui/components/cards/back-card.component.ts",
+  "projects/overview/src/app/ui/components/complexity/complexity-back-card.component.ts",
+  "projects/overview/src/app/ui/components/complexity/complexity-front-card.component.ts",
+  "projects/overview/src/app/ui/features/home/components/demo-form/demo-form.component.ts",
+  "projects/overview/src/app/ui/features/home/components/demo-injectable/demo-injectable-2.component.ts",
+  "projects/overview/src/app/ui/features/home/components/demo-injectable/demo-injectable-3.component.ts",
+  "projects/overview/src/app/ui/features/home/components/demo-injectable/demo-injectable-5.component.ts",
+  "projects/overview/src/app/ui/features/home/components/demo-table/demo-table.component.ts",
+  "projects/overview/src/app/ui/features/home/home.component.html",
+  "projects/overview/src/app/ui/features/home/login-sso/assets/ssomock.html",
+  "projects/overview/src/app/ui/proteus/components/proteus-login-metadata.component.ts",
+  "projects/athena/src/app/ui/features/home/home-page.component.ts",
+  "projects/athena/src/app/ui/features/login-sso/assets/ssomock.html",
+  "projects/athena/src/app/ui/features/proteus/components/proteus-login-metadata.component.ts",
+  "projects/hephaestus/src/app/ui/features/home/home-page.component.ts",
+  "projects/hephaestus/src/app/ui/features/login-sso/assets/ssomock.html",
+  "projects/hephaestus/src/app/ui/features/proteus/components/proteus-login-metadata.component.ts"
+ ],
+ "converted": [
+  {
+   "file": "projects/overview/src/app/app.component.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter items-center justify-start flex-nowrap gap-4"
+  },
+  {
+   "file": "projects/overview/src/app/ui/components/cards/back-card.component.ts",
+   "line": 13,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "absolute inset-0 p-5 grid grid-nogutter items-end justify-center"
+  },
+  {
+   "file": "projects/overview/src/app/ui/components/complexity/complexity-back-card.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "bg-green-500 h-full rounded-lg shadow-lg grid grid-nogutter flex-col items-center justify-center"
+  },
+  {
+   "file": "projects/overview/src/app/ui/components/complexity/complexity-back-card.component.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "absolute inset-0 p-5 grid grid-nogutter items-end justify-center"
+  },
+  {
+   "file": "projects/overview/src/app/ui/components/complexity/complexity-front-card.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "bg-gray-400 h-full rounded-lg shadow-lg grid grid-nogutter flex-col items-center justify-center"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/components/demo-form/demo-form.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/components/demo-injectable/demo-injectable-2.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "border-2 border-solid border-slate-700 bg-blue-300 grid grid-nogutter items-center justify-center text-lg font-bold h-full"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/components/demo-injectable/demo-injectable-3.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "border-2 border-solid border-orange-700 bg-orange-300 grid grid-nogutter items-center justify-center text-lg font-bold h-full"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/components/demo-injectable/demo-injectable-5.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end w-full"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/components/demo-table/demo-table.component.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter justify-start items-start"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/home.component.html",
+   "line": 6,
+   "mode": "grid",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start h-full"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/home.component.html",
+   "line": 25,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full items-stretch flex-col grid justify-start grid-nogutter py-3 rounded shadow-md w-full overflow-y-auto"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/home.component.html",
+   "line": 90,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-between py-2"
+  },
+  {
+   "file": "projects/overview/src/app/ui/features/home/home.component.html",
+   "line": 99,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-center p-4 flex-col flex-grow mt-10"
+  },
+  {
+   "file": "projects/overview/src/app/ui/proteus/components/proteus-login-metadata.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-4"
+  },
+  {
+   "file": "projects/overview/src/app/ui/proteus/components/proteus-login-metadata.component.ts",
+   "line": 13,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter flex-col items-start justify-start gap-1"
+  },
+  {
+   "file": "projects/athena/src/app/ui/features/home/home-page.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "absolute inset-0 grid grid-nogutter justify-center"
+  },
+  {
+   "file": "projects/athena/src/app/ui/features/proteus/components/proteus-login-metadata.component.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-4"
+  },
+  {
+   "file": "projects/athena/src/app/ui/features/proteus/components/proteus-login-metadata.component.ts",
+   "line": 14,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter flex-col items-start justify-start gap-1"
+  },
+  {
+   "file": "projects/hephaestus/src/app/ui/features/home/home-page.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "absolute inset-0 grid grid-nogutter justify-center"
+  },
+  {
+   "file": "projects/hephaestus/src/app/ui/features/proteus/components/proteus-login-metadata.component.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-4"
+  },
+  {
+   "file": "projects/hephaestus/src/app/ui/features/proteus/components/proteus-login-metadata.component.ts",
+   "line": 14,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter flex-col items-start justify-start gap-1"
+  }
+ ],
+ "review": [
+  {
+   "file": "projects/overview/src/app/ui/features/home/components/demo-form/demo-form.component.ts",
+   "line": 3,
+   "classes": "grid grid-nogutter items-center justify-start gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  }
+ ],
+ "manual": [],
+ "orphans": [
+  {
+   "file": "projects/overview/src/app/ui/features/home/login-sso/assets/ssomock.html",
+   "line": 57,
+   "from": "col d-flex justify-content-center",
+   "to": "flex-1 basis-0 d-flex justify-content-center p-2"
+  },
+  {
+   "file": "projects/athena/src/app/ui/features/login-sso/assets/ssomock.html",
+   "line": 57,
+   "from": "col d-flex justify-content-center",
+   "to": "flex-1 basis-0 d-flex justify-content-center p-2"
+  },
+  {
+   "file": "projects/hephaestus/src/app/ui/features/login-sso/assets/ssomock.html",
+   "line": 57,
+   "from": "col d-flex justify-content-center",
+   "to": "flex-1 basis-0 d-flex justify-content-center p-2"
+  }
+ ],
+ "strings": [
+  {
+   "file": "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+   "line": 103,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+   "line": 149,
+   "from": "col-12 lg:col-6 xl:col-4",
+   "to": "w-full flex-none lg:w-6/12 xl:w-4/12"
+  },
+  {
+   "file": "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+   "line": 209,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+   "line": 241,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+   "line": 266,
+   "from": "col-12 lg:col-6 xl:col-4",
+   "to": "w-full flex-none lg:w-6/12 xl:w-4/12"
+  },
+  {
+   "file": "projects/demos/src/app/pages/demos/cards/cards-use-cases.ts",
+   "line": 302,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/overview/src/app/demos/functions/cards-demo.ts",
+   "line": 67,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/overview/src/app/demos/functions/cards-demo.ts",
+   "line": 144,
+   "from": "col-12 lg:col-6 xl:col-4",
+   "to": "w-full flex-none lg:w-6/12 xl:w-4/12"
+  },
+  {
+   "file": "projects/overview/src/app/demos/functions/cards-demo.ts",
+   "line": 213,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/overview/src/app/state/demo/demo.selectors.ts",
+   "line": 93,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/overview/src/app/state/demo/demo.selectors.ts",
+   "line": 123,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/overview/src/app/state/demo/demo.selectors.ts",
+   "line": 127,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  }
+ ]
+}

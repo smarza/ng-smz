@@ -19,8 +19,8 @@ import { SmzAutoCompleteCompleteEvent, SmzAutoCompleteComponent, SmzButtonCompon
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="col-12 px-0 grid grid-nogutter items-center justify-start gap-2">
-      <ui-auto-complete class="col" styleClass="w-full" [(ngModel)]="option.selected" [suggestions]="suggestions" [dropdown]="true" [emptyMessage]="option.emptyMessage" (completeMethod)="search($event)" (cleared)="onClear()" (blurred)="handleSelection()" (selectedItem)="onSelect()" (keydown)="handleKeyDown($event)">
+    <div class="w-full flex-none px-0 flex flex-wrap items-center justify-start gap-2">
+      <ui-auto-complete class="flex-1" styleClass="w-full" [(ngModel)]="option.selected" [suggestions]="suggestions" [dropdown]="true" [emptyMessage]="option.emptyMessage" (completeMethod)="search($event)" (cleared)="onClear()" (blurred)="handleSelection()" (selectedItem)="onSelect()" (keydown)="handleKeyDown($event)">
 
         <ng-template smzTemplate="header">
           @if (option.dataSourceDisplayName != null) {

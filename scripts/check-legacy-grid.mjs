@@ -69,7 +69,7 @@ function scan(file) {
       // `role="grid"`, `layout === 'grid'`, `type: 'grid'`: a palavra sozinha so conta como classe quando o contexto fala em classe/layout
       const before = text.slice(Math.max(0, match.index - 40), match.index);
       if (/^(?:sm:|md:|lg:|xl:)?grid$/.test(value)) continue; // `grid` sozinho em TS e sempre ambiguo (role, layout, template); so conta em class="...".
-      if (/role\s*=|aria-|type\s*[:=]|mode\s*[:=]|===?\s*$/.test(before)) continue;
+      if (/role\s*=|aria-|type\s*[:=]|mode\s*[:=]|===?\s*$|\|\s*$|export type/.test(before)) continue; // uniao de tipos (documents 'col-6') nao e classe
       add(legacyTokensIn(value));
     }
   }

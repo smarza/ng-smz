@@ -1,6 +1,6 @@
 @if (dialogConfig.data._context; as context) {
   <ui-toolbar class="smz-dialog-footer">
-    <div class="grid grid-nogutter items-center justify-end gap-2">
+    <div class="flex flex-wrap items-center justify-end gap-2">
       @if (context.customButtonsOrder == null || context.customButtonsOrder === 'first') {
         @for (customButton of context.customButtons; track customButton) {
           @if (customButton.visible == null || customButton.visible) {

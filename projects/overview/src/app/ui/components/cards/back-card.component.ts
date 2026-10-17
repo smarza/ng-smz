@@ -26,7 +26,7 @@ import { SmzButtonComponent } from '@ngx-smz/ui-kit';
         class="w-full h-full rounded-lg"
         draggable="false"
       >
-    <div class="absolute inset-0 p-5 grid grid-nogutter items-end justify-center">
+    <div class="absolute inset-0 p-5 flex flex-wrap items-end justify-center">
       <button smzButton clickStopPropagation type="button" label="Help" [rounded]="true" styleClass="p-button-help"></button>
       <button smzButton clickStopPropagation type="button" label="Log State" (click)="log()" [rounded]="true" styleClass="p-button-help"></button>
     </div>

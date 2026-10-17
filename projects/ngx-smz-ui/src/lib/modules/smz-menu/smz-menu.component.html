@@ -5,7 +5,7 @@
     <button smzButton id="action-button" type="button" [attr.data-testid]="testId" [styleClass]="[buttonClass, styleClass]" [icon]="icon" (click)="toggle($event, actionMenu)"></button>
   }
   @case ('inline') {
-    <div class="grid grid-nogutter items-center justify-start">
+    <div class="flex flex-wrap items-center justify-start">
       @for (item of (items | smzFlattenMenu : data); track item) {
         @if (item.visible) {
           <button smzButton type="button" smzMenuItemAction [item]="item" [data]="data" [icon]="item.icon" [styleClass]="item.styleClass" [disabled]="item.disabled" [smzTooltip]="item.tooltip" [rounded]="true" variant="text"></button>

@@ -8,14 +8,14 @@ import { SmzButtonComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
   imports: [CommonModule, SmzButtonComponent, SmzRippleDirective, RouterModule, SmzButtonComponent],
   standalone: true,
   template: `
-  <div class="relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0">
+  <div class="relative m-0 flex flex-wrap h-screen w-screen items-center justify-center overflow-hidden p-0">
 
-    <div class="grid justify-center items-center col-12 lg:col-6 grid-nogutter h-full bg-surface-ground">
-      <div class="grid col-8 items-center">
-        <div class="col-12 p-0 text-[5em] font-bold leading-tight text-text-color">{{ config.error.title }}</div>
-        <div class="col-4 mb-[2em] w-[30%] rounded border-b-4 border-solid border-b-[#f44336] p-0"></div>
-        <div class="col-12 mb-[2em] max-w-prose p-0 text-[1.4em] font-medium leading-relaxed text-text-color">{{ config.error.message }}</div>
-        <div class="grid grid-nogutter items-center justify-start gap-2">
+    <div class="flex flex-wrap justify-center items-center w-full flex-none lg:w-6/12 h-full bg-surface-ground p-2">
+      <div class="flex flex-wrap w-8/12 flex-none items-center -mt-2 -mx-2">
+        <div class="w-full flex-none p-0 text-[5em] font-bold leading-tight text-text-color">{{ config.error.title }}</div>
+        <div class="w-4/12 flex-none mb-[2em] w-[30%] rounded border-b-4 border-solid border-b-[#f44336] p-0"></div>
+        <div class="w-full flex-none mb-[2em] max-w-prose p-0 text-[1.4em] font-medium leading-relaxed text-text-color">{{ config.error.message }}</div>
+        <div class="flex flex-wrap items-center justify-start gap-2">
           @for (button of config.error.buttons; track button) {
             <button smzButton [label]="button.label" [routerLink]="button.url" (click)="button.command()" class="mt-8" [severity]="button.severity"></button>
           }
@@ -23,7 +23,7 @@ import { SmzButtonComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
       </div>
     </div>
 
-    <div class="col-12 m-0 p-0 lg:col-6">
+    <div class="w-full flex-none m-0 p-0 lg:w-6/12">
       <img class="m-0 h-screen w-full object-cover p-0" [src]="config.error.backgroundPath" alt="" />
     </div>
   </div>

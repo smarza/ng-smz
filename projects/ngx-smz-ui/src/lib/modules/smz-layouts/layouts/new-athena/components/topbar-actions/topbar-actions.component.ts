@@ -13,12 +13,12 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
       <div id="smz-ui-topbar"></div>
 
-      <smz-responsive class="col grid grid-nogutter w-full items-center justify-start gap-5">
+      <smz-responsive class="flex-1 basis-0 flex flex-wrap w-full items-center justify-start gap-5 p-2">
 
         <!-- LANDSCAPE -->
         <ng-template smzTemplate="landscape">
 
-          <span class="col extras-container justify-end extras-container">
+          <span class="flex-1 basis-0 extras-container justify-end p-2">
             @if (headerExtrasTemplate != null) {
               <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
             }
@@ -50,7 +50,7 @@ import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
         <!-- PORTRAIT -->
         <ng-template smzTemplate="portrait">
 
-          <span class="col extras-container justify-end extras-container">
+          <span class="flex-1 basis-0 extras-container justify-end p-2">
             @if (headerExtrasTemplate != null) {
               <ng-container *ngTemplateOutlet="headerExtrasTemplate"></ng-container>
             }

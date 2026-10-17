@@ -2,17 +2,17 @@
   @if (controlMessages() | join : extraMessages; as messages) {
     @if (messages.length === 1) {
       @for (message of messages; track message) {
-        <span class="col-12 error-message">{{ message }}</span>
+        <span class="w-full flex-none error-message p-2">{{ message }}</span>
       }
     }
 
     @if (messages.length > 1) {
       @if (behaviors.showMultipleErrorMessages) {
-        <span class="col-12 error-message asterisk">{{ messages | describeArray }}</span>
+        <span class="w-full flex-none error-message asterisk p-2">{{ messages | describeArray }}</span>
       }
 
       @if (!behaviors.showMultipleErrorMessages) {
-        <span class="col-12 error-message asterisk" [smzTooltip]="messages | describeArray">{{ uiConfig.dialogs.forms.multipleErrorMessagesLabel }} *</span>
+        <span class="w-full flex-none error-message asterisk p-2" [smzTooltip]="messages | describeArray">{{ uiConfig.dialogs.forms.multipleErrorMessagesLabel }} *</span>
       }
     }
   }

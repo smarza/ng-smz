@@ -15,10 +15,10 @@ import { SmzButtonComponent } from '@ngx-smz/ui-kit';
   `
   ],
   template: `
-    <div class="bg-green-500 h-full rounded-lg shadow-lg grid grid-nogutter flex-col items-center justify-center">
+    <div class="bg-green-500 h-full rounded-lg shadow-lg flex flex-wrap flex-col items-center justify-center">
       <div class="text-4xl font-bold mx-auto">{{ data.name }}</div>
     </div>
-    <div class="absolute inset-0 p-5 grid grid-nogutter items-end justify-center">
+    <div class="absolute inset-0 p-5 flex flex-wrap items-end justify-center">
       <button smzButton clickStopPropagation type="button" label="Escolher" (click)="submit()" [rounded]="true" styleClass="p-button-help"></button>
     </div>
   `,

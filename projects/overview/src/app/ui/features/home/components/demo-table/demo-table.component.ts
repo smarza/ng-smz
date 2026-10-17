@@ -12,7 +12,7 @@ import { Observable } from 'rxjs';
   <button smzButton label="Extract Viewport" (click)="getViewport()" styleClass="p-button-ghost"></button>
   <smz-ui-table table [items]="items$ | async" [state]="state">
     <ng-template smzTemplate="rowContent" let-item>
-      <div class="grid grid-nogutter justify-start items-start">
+      <div class="flex flex-wrap justify-start items-start">
         <div [innerHTML]="item | prettyjson: [true, 3]"></div>
       </div>
     </ng-template>

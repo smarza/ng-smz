@@ -49,7 +49,7 @@ export class SmzCellComponentBuilder extends SmzDocumentBaseCellBuilder<SmzCellC
   }
 
   public override setWidth(width: SmzDocumentWidthTypes): SmzCellComponentBuilder {
-    const newStyle = width === 'auto' ? 'col' : `${width}`;
+    const newStyle = width === 'auto' ? 'flex-1' : `${width}`;
     this.cellData.flexWidth = newStyle;
     return this;
   }

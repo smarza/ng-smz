@@ -23,7 +23,7 @@ export class TableFormsService {
             .filter(c => c.editable.type !== SmzEditableType.NONE)
             .forEach(col => {
 
-              // console.log('col', col);
+              // console.log('flex-1', col);
 
               // VALOR
               const value = SmzObjectUtils.resolveFieldData(row, col.editable.property);

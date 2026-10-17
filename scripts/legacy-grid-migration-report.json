@@ -1,0 +1,1937 @@
+{
+ "files": [
+  "projects/ngx-smz-ui/src/lib/builders/smz-cards/state-builder.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/chart.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/component.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/fields-group.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-documents/document-content.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-tables/column-builder.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-tree-with-details/state-builder.ts",
+  "projects/ngx-smz-ui/src/lib/builders/smz-trees/tree-builder.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-access/modules/roles/features/roles-page/roles-page.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-access/modules/users/components/user-claims/user-claims.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-access/modules/users/containers/users/users-page.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-charts/features/chart/chart.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments/smz-comments.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-data-info/smz-data-info.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/dialog-footer/dialog-footer.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/guide-footer/guide-footer.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/table-content/table-content.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-dock/features/dock/smz-dock.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/field/field.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/fields-group/fields-group.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/image/image.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/injectable/injectable.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/sub-title/sub-title.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/table/table.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/title/title.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-documents/features/document-viewer/document-viewer.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-faqs/components/faqs-content/faqs-content.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox/checkbox.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox/checkbox.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox-group/checkbox-group.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox-group/checkbox-group.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/color-picker/color-picker.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/dropdown/dropdown.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-autocomplete-tag-area/smz-autocomplete-selector-component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-autocomplete-tag-area/smz-input-autocomplete-tag-area.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-currency/input-currency.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list-batch-crud.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list-dialog-crud.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-password/input-password.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-switch/input-switch.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-switch/input-switch.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-tag-area/smz-input-tag-area.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-text/input-text.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-text-area/input-text-area.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-text-button/input-text-button.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-tree/input-tree.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/linked-dropdown/linked-dropdown.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/linked-multi-select/linked-multi-select.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/multi-select/multi-select.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/radio-button/radio-button.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/radio-button/radio-button.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/validation-messages/validation-messages.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-forms/features/form-submit/form-submit.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-loader/components/cube/loader-cube.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-loader/components/square/loader-square.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/localization-switch/localization-switch.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/login/login.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/assistance/assistance.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/footer/footer.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/notifications/items/notification-items.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/profile-menu/profile-menu.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/topbar/topbar.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/topbar-actions/topbar-actions.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/assistance/assistance.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/footer/footer.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/profile-menu/profile-menu.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/assistance/assistance.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/footer/footer.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/notifications/items/notification-items.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/profile-menu/profile-menu.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar/topbar.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar-actions/topbar-actions.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-menu/smz-menu.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/list/notifications-list.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/list/notifications-list.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-notifications/features/notifications/notifications.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-submit/smz-submit.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-svg/smz-svg.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/components/table-caption-buttons/table-caption-buttons.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/components/table-content-actions/table-content-actions.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/components/table-header-actions/table-header-actions.component.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/pipes/table-context.pipe.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/services/table-forms.service.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tables/ui-table/ui-table.ts",
+  "projects/ngx-smz-ui/src/lib/modules/smz-timeline/features/smz-timeline/smz-timeline.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+  "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+  "projects/ngx-smz-ui/src/lib/standalones/easy-table/containers/easy-table/smz-easy-table.component.html",
+  "projects/ngx-smz-ui-layout/src/lib/errors/access.ts",
+  "projects/ngx-smz-ui-layout/src/lib/errors/error.ts",
+  "projects/ngx-smz-ui-layout/src/lib/errors/notfound.ts"
+ ],
+ "converted": [
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-access/modules/roles/features/roles-page/roles-page.component.html",
+   "line": 12,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start flex-col gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-access/modules/users/components/user-claims/user-claims.component.html",
+   "line": 8,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-access/modules/users/containers/users/users-page.component.html",
+   "line": 25,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center gap-3 justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full h-full grid grid-nogutter items-center justify-center relative select-none"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+   "line": 85,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col items-start justify-center gap-2 col"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+   "line": 89,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full grid grid-nogutter items-center justify-center gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+   "line": 106,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-1 col-12 absolute top-2 right-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full grid grid-nogutter flex-col items-start justify-start gap-2 relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 18,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col items-start justify-start gap-2 col"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 28,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 48,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 59,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-1 col-12 absolute top-2 right-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 66,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start gap-4 relative col"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 80,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full grid grid-nogutter flex-col items-start justify-start gap-2 relative col"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 90,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 110,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 121,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-1 col-12 absolute top-2 right-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full grid grid-nogutter flex-col items-start justify-start gap-0 relative rounded-lg p-3 border-0 border-l-8"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 15,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 23,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 26,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2 mr-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 28,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col items-start justify-start gap-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 39,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-1 col-12 absolute top-2 right-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 45,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 56,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full grid grid-nogutter flex-col items-start justify-start gap-0 relative rounded-lg p-3 border-0 border-l-8 col"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 67,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 75,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 78,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2 mr-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 80,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col items-start justify-start gap-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 91,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-1 col-12 absolute top-2 right-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 97,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 8,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 13,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 32,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 41,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-charts/features/chart/chart.component.html",
+   "line": 17,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col gap-3 items-center justify-center h-full"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments/smz-comments.component.ts",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start flex-nowrap gap-3 mb-3 py-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments/smz-comments.component.ts",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter flex-col items-start justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments/smz-comments.component.ts",
+   "line": 13,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid justify-between items-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 12,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid col-6 justify-end"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 17,
+   "mode": "grid",
+   "gutter": "legacy",
+   "from": "grid"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 25,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid justify-between items-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 29,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid col-6 justify-end"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 33,
+   "mode": "grid",
+   "gutter": "legacy",
+   "from": "grid"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-data-info/smz-data-info.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid justify-center items-center p-4 m-0 h-full w-full text-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-data-info/smz-data-info.component.html",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-10 md:col-8 grid grid-nogutter flex-col items-center justify-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-data-info/smz-data-info.component.html",
+   "line": 12,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-center mt-2 gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/dialog-footer/dialog-footer.component.html",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/guide-footer/guide-footer.component.html",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full grid grid-nogutter items-center justify-between gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/guide-footer/guide-footer.component.html",
+   "line": 9,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-center gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/table-content/table-content.component.html",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end w-full"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-dock/features/dock/smz-dock.component.html",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "absolute inset-0 grid grid-nogutter items-center justify-center flex-col"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/field/field.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-center flex-col h-full relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/fields-group/fields-group.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-stretch justify-start h-full w-full relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/image/image.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-center flex-col h-full relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/injectable/injectable.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-stretch justify-start h-full relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/sub-title/sub-title.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start h-full relative avoid-break"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/table/table.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-stretch justify-start h-full w-full relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/title/title.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-center h-full relative avoid-break"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/features/document-viewer/document-viewer.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start flex-col gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/features/document-viewer/document-viewer.component.html",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-faqs/components/faqs-content/faqs-content.component.html",
+   "line": 1,
+   "mode": "grid",
+   "gutter": "legacy",
+   "from": "grid"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox/checkbox.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "grid col-12 grid-nogutter input_inner__wrapper flex-gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox/checkbox.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "col-12 flex justify-start items-center gap-1 flex-gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox-group/checkbox-group.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "grid col-12 grid-nogutter input_inner__wrapper flex-gap-1 "
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox-group/checkbox-group.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "col-12 flex justify-start items-center gap-1 flex-gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/color-picker/color-picker.component.html",
+   "line": 10,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter items-center justify-start flex-nowrap mt-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/dropdown/dropdown.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 13,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "file_upload__drag-container grid grid-nogutter items-center justify-center mt-1  mb-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 14,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col items-center justify-center pt-3 pb-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 17,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 37,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start flex-nowrap mt-1 mb-1 file_upload-container"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 48,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end mr-2 mt-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 57,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 101,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end mr-2 mt-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 112,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 119,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 126,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "upload_field-generic h-full w-full grid grid-nogutter items-center text-5xl justify-center mr-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 133,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter flex-col items-start justify-end ml-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-autocomplete-tag-area/smz-autocomplete-selector-component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 px-0 grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list-batch-crud.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list-batch-crud.component.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full grid grid-nogutter items-start justify-end"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list-dialog-crud.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list-dialog-crud.component.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full grid grid-nogutter items-start justify-end"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list.component.html",
+   "line": 32,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center w-full justify-between"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list.component.html",
+   "line": 43,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "col grid grid-nogutter items-center justify-center flex-gap-2 py-3 px-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-password/input-password.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-switch/input-switch.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "input_inner__wrapper col-12 flex justify-start items-center gap-1 flex-gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-tree/input-tree.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/linked-dropdown/linked-dropdown.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/linked-multi-select/linked-multi-select.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/multi-select/multi-select.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "input_inner__wrapper grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/radio-button/radio-button.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "col-12 flex justify-start items-center gap-1 flex-gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/features/form-submit/form-submit.component.html",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 9,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 17,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 23,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 29,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 38,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 47,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-assistance/global-assistance.component.html",
+   "line": 56,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-loader/components/cube/loader-cube.component.html",
+   "line": 16,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "text-container grid flex-col items-start justify-middle"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/global-loader/components/square/loader-square.component.html",
+   "line": 19,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "text-container grid flex-col items-start justify-middle"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/localization-switch/localization-switch.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter w-full items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/localization-switch/localization-switch.component.ts",
+   "line": 6,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full grid grid-nogutter items-center justify-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/features/login/login.component.html",
+   "line": 11,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full grid grid-nogutter flex-col items-stretch justify-center gap-4 p-6"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/assistance/assistance.component.html",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid flex-col items-start justify-start p-2 grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/assistance/assistance.component.html",
+   "line": 9,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/notifications/items/notification-items.component.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/profile-menu/profile-menu.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/topbar/topbar.component.html",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full h-full grid grid-nogutter items-center justify-start flex-nowrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/assistance/assistance.component.html",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid flex-col items-start justify-start p-2 grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/assistance/assistance.component.html",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/profile-menu/profile-menu.component.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/assistance/assistance.component.html",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid flex-col items-start justify-start p-2 grid-nogutter"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/assistance/assistance.component.html",
+   "line": 9,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/notifications/items/notification-items.component.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/profile-menu/profile-menu.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar/topbar.component.html",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter w-full items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar/topbar.component.html",
+   "line": 6,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full h-full grid grid-nogutter items-center justify-start flex-nowrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar/topbar.component.html",
+   "line": 26,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "w-full h-full grid grid-nogutter items-center justify-start flex-nowrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar-actions/topbar-actions.component.ts",
+   "line": 6,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter w-full items-center justify-start gap-5"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-menu/smz-menu.component.html",
+   "line": 8,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 1,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "grid grid-nogutter flex-row flex-nowrap items-center justify-between relative flex-gap-1 py-2 pl-2 min-h-[90px]"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "flexgap",
+   "from": "grid grid-nogutter flex-col items-stretch justify-start relative flex-gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start mb-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/list/notifications-list.component.html",
+   "line": 22,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-between"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/list/notifications-list.component.html",
+   "line": 27,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-4 flex-col pl-4 animate__animated animate__fadeIn relative"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/features/notifications/notifications.component.html",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col grid grid-nogutter w-full items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-submit/smz-submit.component.ts",
+   "line": 3,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-svg/smz-svg.component.html",
+   "line": 6,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 55,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 91,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center mt-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 231,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 380,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-timeline/features/smz-timeline/smz-timeline.component.html",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2 mb-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-timeline/features/smz-timeline/smz-timeline.component.html",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-timeline/features/smz-timeline/smz-timeline.component.html",
+   "line": 10,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-end gap-3"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start justify-start h-full"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+   "line": 32,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "h-full items-stretch flex-col grid justify-start grid-nogutter rounded w-full overflow-y-auto bg-surface-a text-text-color border border-solid border-surface-d"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+   "line": 43,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-center p-4 flex-col flex-grow mt-10"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 22,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center w-full justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 26,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter justify-start items-center mb-2 gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 30,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter justify-start items-center gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 69,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 82,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center mt-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 92,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter justify-start items-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 99,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 112,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/standalones/easy-table/containers/easy-table/smz-easy-table.component.html",
+   "line": 2,
+   "mode": "grid",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-start flex-col justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/standalones/easy-table/containers/easy-table/smz-easy-table.component.html",
+   "line": 7,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-end"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/access.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/access.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid justify-center items-center col-12 lg:col-6 grid-nogutter h-full bg-surface-ground"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/access.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid col-8 items-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/access.ts",
+   "line": 9,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/error.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/error.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid justify-center items-center col-12 lg:col-6 grid-nogutter h-full bg-surface-ground"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/error.ts",
+   "line": 5,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "grid col-8 items-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/error.ts",
+   "line": 9,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid grid-nogutter items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/notfound.ts",
+   "line": 2,
+   "mode": "flex",
+   "gutter": "legacy",
+   "from": "relative m-0 grid h-screen w-screen items-center justify-center overflow-hidden p-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/notfound.ts",
+   "line": 4,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "grid justify-center items-center col-12 lg:col-6 grid-nogutter h-full bg-surface-ground"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/notfound.ts",
+   "line": 5,
+   "mode": "grid",
+   "gutter": "legacy",
+   "from": "grid col-8 items-center"
+  },
+  {
+   "file": "projects/ngx-smz-ui-layout/src/lib/errors/notfound.ts",
+   "line": 29,
+   "mode": "flex",
+   "gutter": "none",
+   "from": "col-12 grid grid-nogutter items-center justify-start gap-2"
+  }
+ ],
+ "review": [
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+   "line": 5,
+   "classes": "w-full h-full grid grid-nogutter items-center justify-center relative select-none",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html",
+   "line": 85,
+   "classes": "grid grid-nogutter flex-col items-start justify-center gap-2 col",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 4,
+   "classes": "h-full grid grid-nogutter flex-col items-start justify-start gap-2 relative",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 18,
+   "classes": "grid grid-nogutter flex-col items-start justify-start gap-2 col",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 28,
+   "classes": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 66,
+   "classes": "grid grid-nogutter items-start justify-start gap-4 relative col",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 80,
+   "classes": "h-full grid grid-nogutter flex-col items-start justify-start gap-2 relative col",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html",
+   "line": 90,
+   "classes": "col-12 grid grid-nogutter items-center justify-start gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 4,
+   "classes": "h-full grid grid-nogutter flex-col items-start justify-start gap-0 relative rounded-lg p-3 border-0 border-l-8",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 15,
+   "classes": "col-12 grid grid-nogutter items-center justify-start",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 23,
+   "classes": "col-12 grid grid-nogutter items-center justify-start",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 26,
+   "classes": "grid grid-nogutter items-center justify-start gap-2 mr-3",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 28,
+   "classes": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 56,
+   "classes": "h-full grid grid-nogutter flex-col items-start justify-start gap-0 relative rounded-lg p-3 border-0 border-l-8 col",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 67,
+   "classes": "col-12 grid grid-nogutter items-center justify-start",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 75,
+   "classes": "col-12 grid grid-nogutter items-center justify-start",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 78,
+   "classes": "grid grid-nogutter items-center justify-start gap-2 mr-3",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html",
+   "line": 80,
+   "classes": "grid grid-nogutter flex-col items-start justify-start gap-0",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 32,
+   "classes": "grid grid-nogutter",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-cards/features/smz-cards/smz-cards.component.html",
+   "line": 41,
+   "classes": "grid grid-nogutter",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-dialogs/features/guide-footer/guide-footer.component.html",
+   "line": 9,
+   "classes": "grid grid-nogutter items-center justify-center gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/field/field.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-start justify-center flex-col h-full relative",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/fields-group/fields-group.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-stretch justify-start h-full w-full relative",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/image/image.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-start justify-center flex-col h-full relative",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/injectable/injectable.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-stretch justify-start h-full relative",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/sub-title/sub-title.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-center justify-start h-full relative avoid-break",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/table/table.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-stretch justify-start h-full w-full relative",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/components/title/title.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-center justify-center h-full relative avoid-break",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-documents/features/document-viewer/document-viewer.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter items-center justify-start flex-col gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 14,
+   "classes": "grid grid-nogutter flex-col items-center justify-center pt-3 pb-3",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/file-upload/file-upload.component.html",
+   "line": 17,
+   "classes": "grid grid-nogutter gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/notifications/items/notification-items.component.ts",
+   "line": 4,
+   "classes": "grid grid-nogutter items-center justify-start",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/profile-menu/profile-menu.component.ts",
+   "line": 3,
+   "classes": "profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/profile-menu/profile-menu.component.ts",
+   "line": 2,
+   "classes": "profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/notifications/items/notification-items.component.ts",
+   "line": 4,
+   "classes": "grid grid-nogutter items-center justify-start",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/profile-menu/profile-menu.component.ts",
+   "line": 3,
+   "classes": "profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 1,
+   "classes": "grid grid-nogutter flex-row flex-nowrap items-center justify-between relative flex-gap-1 py-2 pl-2 min-h-[90px]",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 3,
+   "classes": "grid grid-nogutter flex-col items-stretch justify-start relative flex-gap-1",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 4,
+   "classes": "grid grid-nogutter items-center justify-start mb-1",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 55,
+   "classes": "grid grid-nogutter items-center gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 91,
+   "classes": "grid grid-nogutter items-center mt-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 380,
+   "classes": "grid grid-nogutter items-center justify-center",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+   "line": 2,
+   "classes": "grid grid-nogutter items-start justify-start h-full",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 26,
+   "classes": "grid grid-nogutter justify-start items-center mb-2 gap-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-trees/features/tree/tree.component.html",
+   "line": 82,
+   "classes": "grid grid-nogutter items-center mt-2",
+   "reason": "classes dinamicas ([ngClass]) no conteiner ou filhos: conferir"
+  }
+ ],
+ "manual": [
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox/checkbox.component.html",
+   "line": 16,
+   "classes": "<smz-validation-messages>",
+   "reason": "filho de flex-gap-N sem atributo class: precisa de p-N a mao"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox-group/checkbox-group.component.html",
+   "line": 18,
+   "classes": "<smz-validation-messages>",
+   "reason": "filho de flex-gap-N sem atributo class: precisa de p-N a mao"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-switch/input-switch.component.html",
+   "line": 14,
+   "classes": "<smz-validation-messages>",
+   "reason": "filho de flex-gap-N sem atributo class: precisa de p-N a mao"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/radio-button/radio-button.component.html",
+   "line": 15,
+   "classes": "<label>",
+   "reason": "filho de flex-gap-N sem atributo class: precisa de p-N a mao"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/item/notification-item.component.html",
+   "line": 14,
+   "classes": "<div>",
+   "reason": "filho de flex-gap-N sem atributo class: precisa de p-N a mao"
+  }
+ ],
+ "orphans": [
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 4,
+   "from": "col-12",
+   "to": "w-full flex-none p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 24,
+   "from": "col-12",
+   "to": "w-full flex-none p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-autocomplete-tag-area/smz-input-autocomplete-tag-area.component.ts",
+   "line": 6,
+   "from": "col-12",
+   "to": "w-full flex-none py-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-currency/input-currency.component.html",
+   "line": 13,
+   "from": "col-12 smz__input_value flex-1",
+   "to": "w-full smz__input_value flex-1 py-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list.component.html",
+   "line": 83,
+   "from": "col-12 smz__footer-message",
+   "to": "w-full flex-none smz__footer-message p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list.component.html",
+   "line": 86,
+   "from": "col-12 smz__footer-message text-blue-300",
+   "to": "w-full flex-none smz__footer-message text-blue-300 p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-list/input-list.component.html",
+   "line": 89,
+   "from": "col-12 smz__footer-message",
+   "to": "w-full flex-none smz__footer-message p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-tag-area/smz-input-tag-area.component.ts",
+   "line": 2,
+   "from": "col-12",
+   "to": "w-full flex-none py-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-text/input-text.component.html",
+   "line": 12,
+   "from": "col-12 smz__input_value flex-1",
+   "to": "w-full smz__input_value flex-1 py-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-text-area/input-text-area.component.html",
+   "line": 12,
+   "from": "col-12 smz__input_value flex-1",
+   "to": "w-full smz__input_value flex-1 py-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-text-button/input-text-button.component.html",
+   "line": 14,
+   "from": "col-12 smz__input_value flex-1",
+   "to": "w-full smz__input_value flex-1 py-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/radio-button/radio-button.component.html",
+   "line": 1,
+   "from": "flex flex-col col-12 input_inner__wrapper gap-1",
+   "to": "flex flex-col w-full flex-none input_inner__wrapper gap-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/validation-messages/validation-messages.component.html",
+   "line": 5,
+   "from": "col-12 error-message",
+   "to": "w-full flex-none error-message p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/validation-messages/validation-messages.component.html",
+   "line": 11,
+   "from": "col-12 error-message asterisk",
+   "to": "w-full flex-none error-message asterisk p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/validation-messages/validation-messages.component.html",
+   "line": 15,
+   "from": "col-12 error-message asterisk",
+   "to": "w-full flex-none error-message asterisk p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/footer/footer.component.html",
+   "line": 3,
+   "from": "footer-logo-container col",
+   "to": "footer-logo-container flex-1 basis-0 p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/footer/footer.component.html",
+   "line": 12,
+   "from": "copyright col ml-2 mr-2 hide-mobile",
+   "to": "copyright flex-1 basis-0 ml-2 mr-2 hide-mobile p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/athena/components/topbar-actions/topbar-actions.component.ts",
+   "line": 6,
+   "from": "col extras-container justify-end extras-container mr-3",
+   "to": "flex-1 basis-0 extras-container justify-end mr-3 p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/footer/footer.component.html",
+   "line": 3,
+   "from": "footer-logo-container col",
+   "to": "footer-logo-container flex-1 basis-0 p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/hephaestus/components/footer/footer.component.html",
+   "line": 12,
+   "from": "copyright col ml-2 mr-2 hide-mobile",
+   "to": "copyright flex-1 basis-0 ml-2 mr-2 hide-mobile p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/footer/footer.component.html",
+   "line": 3,
+   "from": "footer-logo-container col",
+   "to": "footer-logo-container flex-1 basis-0 p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/footer/footer.component.html",
+   "line": 12,
+   "from": "copyright col ml-2 mr-2 hide-mobile",
+   "to": "copyright flex-1 basis-0 ml-2 mr-2 hide-mobile p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar-actions/topbar-actions.component.ts",
+   "line": 11,
+   "from": "col extras-container justify-end extras-container",
+   "to": "flex-1 basis-0 extras-container justify-end p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/new-athena/components/topbar-actions/topbar-actions.component.ts",
+   "line": 43,
+   "from": "col extras-container justify-end extras-container",
+   "to": "flex-1 basis-0 extras-container justify-end p-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/ui-table/ui-table.ts",
+   "line": 4,
+   "from": "p-fluid",
+   "to": ""
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+   "line": 5,
+   "from": "h-full col p-0",
+   "to": "h-full flex-1 basis-0 p-0"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tree-with-details/features/tree-with-details/tree-with-details.component.html",
+   "line": 31,
+   "from": "h-full col-12",
+   "to": "h-full w-full flex-none p-2"
+  }
+ ],
+ "strings": [
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-cards/state-builder.ts",
+   "line": 33,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-cards/state-builder.ts",
+   "line": 42,
+   "from": "col-12 lg:col-6 xl:col-3",
+   "to": "w-full flex-none lg:w-6/12 xl:w-3/12"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/chart.ts",
+   "line": 42,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/component.ts",
+   "line": 52,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/fields-group.ts",
+   "line": 62,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-documents/content-cells/fields-group.ts",
+   "line": 69,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-documents/document-content.ts",
+   "line": 176,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-documents/document-content.ts",
+   "line": 185,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-tables/column-builder.ts",
+   "line": 66,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-tables/column-builder.ts",
+   "line": 267,
+   "from": " col grid grid-nogutter items-center justify-start",
+   "to": " flex-1 flex flex-wrap items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-tree-with-details/state-builder.ts",
+   "line": 26,
+   "from": "p-2 lg:col-6",
+   "to": "p-2 lg:w-6/12 flex-none"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/builders/smz-trees/tree-builder.ts",
+   "line": 65,
+   "from": "lg:col-4 md:col-6",
+   "to": "lg:w-4/12 flex-none md:w-6/12"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 4,
+   "from": "lg:col-10 xl:col-6",
+   "to": "lg:w-10/12 flex-none xl:w-6/12"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-comments/features/smz-comments-section/smz-comments-section.component.html",
+   "line": 24,
+   "from": "lg:col-10 xl:col-6",
+   "to": "lg:w-10/12 flex-none xl:w-6/12"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox/checkbox.component.ts",
+   "line": 11,
+   "from": "grid grid-nogutter",
+   "to": "flex flex-wrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/checkbox-group/checkbox-group.component.ts",
+   "line": 9,
+   "from": "grid grid-nogutter",
+   "to": "flex flex-wrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/input-switch/input-switch.component.ts",
+   "line": 9,
+   "from": "grid grid-nogutter",
+   "to": "flex flex-wrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-forms/components/radio-button/radio-button.component.ts",
+   "line": 12,
+   "from": "grid grid-nogutter",
+   "to": "flex flex-wrap"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-notifications/components/list/notifications-list.component.ts",
+   "line": 69,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/components/table-caption-buttons/table-caption-buttons.component.ts",
+   "line": 9,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/components/table-content-actions/table-content-actions.component.ts",
+   "line": 8,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/components/table-header-actions/table-header-actions.component.ts",
+   "line": 8,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 84,
+   "from": "md:col-2",
+   "to": "md:w-2/12 flex-none"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/features/table/table.component.html",
+   "line": 271,
+   "from": "grid grid-nogutter justify-start items-center gap-2",
+   "to": "flex flex-wrap justify-start items-center gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 42,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 59,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 76,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 93,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 110,
+   "from": "grid grid-nogutter items-center justify-start",
+   "to": "flex flex-wrap items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 132,
+   "from": "grid grid-nogutter items-center justify-start",
+   "to": "flex flex-wrap items-center justify-start"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/models/content-convertions.ts",
+   "line": 154,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/pipes/table-context.pipe.ts",
+   "line": 37,
+   "from": "grid grid-nogutter items-center justify-start gap-2",
+   "to": "flex flex-wrap items-center justify-start gap-2"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/services/table-forms.service.ts",
+   "line": 26,
+   "from": "col",
+   "to": "flex-1"
+  },
+  {
+   "file": "projects/ngx-smz-ui/src/lib/modules/smz-tables/ui-table/ui-table.ts",
+   "line": 45,
+   "from": "p-column-filter-overlay p-component p-fluid",
+   "to": "p-column-filter-overlay p-component"
+  }
+ ]
+}

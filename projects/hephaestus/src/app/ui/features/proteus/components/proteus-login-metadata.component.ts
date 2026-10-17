@@ -12,7 +12,7 @@ import { CADetails } from '../models/cadetails';
   template: `
   @if ((currentCAUser$ | async); as details) {
     <!-- <div [innerHTML]="details | prettyjson"></div> -->
-    <div class="grid grid-nogutter items-center justify-start gap-4">
+    <div class="flex flex-wrap items-center justify-start gap-4">
       <img
         serverImage
         [path]="details.picture"
@@ -22,7 +22,7 @@ import { CADetails } from '../models/cadetails';
         [useServerPath]="false"
         class="h-28 w-28 object-cover rounded-lg"
         >
-        <div class="col grid grid-nogutter flex-col items-start justify-start gap-1">
+        <div class="flex-1 flex flex-wrap flex-col items-start justify-start gap-1">
           <div>Nome: {{ details.name }}</div>
           <div>Email: {{ details.email }}</div>
           <div>Setor: {{ details.sector }}</div>
