@@ -68,7 +68,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
         .buttons()
@@ -145,7 +145,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
         .buttons()
@@ -214,7 +214,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
         .buttons()
@@ -277,7 +277,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
         .buttons()
@@ -345,7 +345,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
       .build()
@@ -382,7 +382,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
       .build()
@@ -447,7 +447,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
       .build()
@@ -476,7 +476,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
       .build()
@@ -505,7 +505,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
       .build()
@@ -536,7 +536,7 @@ export const CardsDemo: { [key: string]: { code: () => void } } = {
           .setPadding('p-2')
           .cards
         .list()
-          .setLayout('col-12')
+          .setLayout('w-full flex-none')
           .setPadding('px-0 pt-4')
           .cards
       .build()

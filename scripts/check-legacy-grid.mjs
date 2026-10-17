@@ -70,6 +70,8 @@ function scan(file) {
       const before = text.slice(Math.max(0, match.index - 40), match.index);
       if (/^(?:sm:|md:|lg:|xl:)?grid$/.test(value)) continue; // `grid` sozinho em TS e sempre ambiguo (role, layout, template); so conta em class="...".
       if (/role\s*=|aria-|type\s*[:=]|mode\s*[:=]|===?\s*$|\|\s*$|export type/.test(before)) continue; // uniao de tipos (documents 'col-6') nao e classe
+      // 'col-N' sozinho em setWidth(...) (largura de celula de documento) ou em listas do protocolo ui-spec e valor semantico, nao classe
+      if (/^(?:col|col-\d{1,2})$/.test(value.trim()) && !/class/i.test(before)) continue; // so conta como classe com contexto de class/styleClass (let-col="col", setWidth('col-6')...)
       add(legacyTokensIn(value));
     }
   }
@@ -113,6 +115,19 @@ if (process.argv.includes('--report')) {
   for (const [token, count] of [...byToken].sort((a, b) => b[1] - a[1])) console.log(`  ${token.padEnd(20)} ${count}`);
   if (process.argv.includes('--json')) writeFileSync(join(root, 'scripts', 'legacy-grid-report.json'), JSON.stringify(results, null, 1) + '\n');
   process.exit(0);
+}
+
+// Fase D (ng-smz#30): o CSS legado nao pode voltar.
+const cssProblems = [];
+if (existsSync(join(root, 'projects', 'ngx-smz-ui', 'resources', 'assets', 'scss', 'prime-grid'))) cssProblems.push('projects/ngx-smz-ui/resources/assets/scss/prime-grid existe (deve ser apagado)');
+for (const scss of ['projects/ngx-smz-ui/resources/assets/scss/styles.scss', 'projects/ngx-smz-ui/resources/assets/scss/dialogs/responsive.scss']) {
+  const text = existsSync(join(root, scss)) ? readFileSync(join(root, scss), 'utf8') : '';
+  if (/prime-grid|\.grid\s*\{|\.flex-gap-\d|\.col-\d/.test(text)) cssProblems.push(`${scss} ainda define/importa o grid legado`);
+}
+if (cssProblems.length > 0 && !process.argv.includes('--report')) {
+  console.error('CSS do grid legado detectado:');
+  for (const problem of cssProblems) console.error(`  - ${problem}`);
+  process.exit(1);
 }
 
 const current = offenders.map((entry) => entry.file);

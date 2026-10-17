@@ -75,8 +75,12 @@ Casos para revisão manual (o `check:legacy-grid --report` lista os "dinâmicos"
 - **Strings TS e `[ngClass]`**: traduzidas token a token como flex/nogutter; uniões de tipo (`'col-6' | ...`) e `role="grid"` são ignoradas.
 - O relatório lista `review` (classes dinâmicas no contêiner/filhos: conferir) e `manual` (o que o script não faz). Valide **sempre** com a suíte de geometria/visual antes de regravar baselines.
 
-## 3. Fase D: lint e CSS
+## 3. Fase D (21.10.0-next.5): CSS removido e lint obrigatório
 
-- `npm run check:legacy-grid` (copie `scripts/check-legacy-grid.mjs` da lib; detecção por token, ordem/vizinhança irrelevantes) com baseline zerado no CI.
-- Conferir no CSS de produção que não existe `.col-` nem `.grid{display:flex`.
-- Remover estilos do app que só existiam por causa do legado (`.grid > div`, `.ui-fluid`, `p-col-12` nos campos).
+A partir de `21.10.0-next.5` a `@ngx-smz/core` **não publica mais** `prime-grid/_grid.scss` nem `flex-gap-*`. Qualquer classe legada restante no app deixa de ter efeito.
+
+1. Atualize para `>= 21.10.0-next.5` **só depois** de concluir a fase C no app (templates convertidos e baseline sem diff).
+2. `npm run check:legacy-grid` com `scripts/legacy-grid-baseline.json` = `[]` no CI (copie `scripts/check-legacy-grid.mjs`; detecção por token, ordem/vizinhança irrelevantes; strings semânticas como `setWidth('col-6')` de documentos são ignoradas).
+3. Confira no CSS de produção que não existe `.col-` nem `.grid{display:flex` (o script já verifica os SCSS da lib).
+4. Remova estilos do app que só existiam por causa do legado (`.grid > div`, `.ui-fluid`, `p-col-12` nos campos) e rode a suíte de baseline: o único diff esperado são blocos que já usavam `grid grid-cols-*` do Tailwind (antes neutralizados) — valide-os como mudança intencional.
+5. `grid`, `grid-cols-*`, `gap-*` do Tailwind passam a ser o jeito normal de fazer layout novo.
