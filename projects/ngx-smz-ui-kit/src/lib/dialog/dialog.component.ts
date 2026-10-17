@@ -61,10 +61,11 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
         @else if (header() || headerTemplate() || closable() || maximizable()) {
           <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
             @if (header()) {
-              <span class="shrink-0 text-ui-lg font-medium">{{ header() }}</span>
+              <span class="min-w-0 text-ui-lg font-medium">{{ header() }}</span>
             }
-            <!-- smzTemplate="header": acoes extras ao lado do titulo; maximizar/restaurar e fechar continuam na barra. -->
-            <div class="flex min-w-0 flex-1 items-center gap-2">
+            <!-- smzTemplate="header": acoes extras ao lado do titulo; maximizar/restaurar e fechar continuam na barra.
+                 O titulo pode encolher/quebrar (min-w-0): com shrink-0 ele empurrava os botoes para fora do dialog em 375px (#53 follow-up). -->
+            <div class="flex min-w-0 flex-1 items-center gap-2" [class.hidden]="!headerTemplate()">
               @if (headerTemplate(); as headerTpl) {
                 <ng-container [ngTemplateOutlet]="headerTpl" />
               }
