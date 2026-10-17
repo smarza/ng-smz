@@ -17,7 +17,7 @@ import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
     <ui-tree [value]="data">
       <ng-template let-node smzTemplate="default">
         <!-- CONTAINER -->
-        <div class="flex flex-wrap items-start justify-start flex-nowrap mb-3 py-1 gap-3">
+        <div class="flex flex-wrap items-start justify-start mb-3 py-1 gap-3">
           <!-- AVATAR -->
           <img class="w-20" [src]="node.data.avatar | safeUrl"/>
           <!-- CONTENT -->

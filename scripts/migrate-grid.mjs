@@ -172,6 +172,8 @@ function containerTokens(tokens, mode, gutter, ownPaddingChildren = false) {
   let gap = null;
   for (const t of tokens) {
     if (RX.grid.test(t)) { out.push(mode === 'grid' ? 'grid grid-cols-12' : 'flex flex-wrap'); continue; }
+    // o `.grid` legado impunha `flex-wrap: wrap !important`: um flex-nowrap/flex-wrap(-reverse) escrito junto nunca teve efeito
+    if (/^(?:sm:|md:|lg:|xl:)?flex-(nowrap|wrap|wrap-reverse)$/.test(t)) continue;
     if (RX.nogutter.test(t) || RX.flexGap.test(t) || RX.prime.test(t)) continue;
     const g = RX.gap.exec(t);
     if (g) { gap = Number(g[1]); continue; }
@@ -298,6 +300,9 @@ function migrateHtml(html, fileLabel, report) {
     if (!mode) { report.manual.push({ file: fileLabel, line: lineOf(el), classes: el.classAttr.value, reason }); continue; }
     if (warn) report.review.push({ file: fileLabel, line: lineOf(el), classes: el.classAttr.value, reason });
     const gutter = gutterOf(tokens);
+    if (tokens.some((t) => /^(?:sm:|md:|lg:|xl:)?flex-(nowrap|wrap-reverse)$/.test(t))) {
+      report.review.push({ file: fileLabel, line: lineOf(el), classes: el.classAttr.value, reason: 'tinha flex-nowrap/flex-wrap-reverse anulado pelo `.grid` legado (wrap !important): removido para manter o comportamento; se nowrap era o desejado, reponha e meça' });
+    }
     containers.add(el);
     el.mode = mode;
     el.gutter = gutter;

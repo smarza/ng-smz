@@ -3,7 +3,7 @@
     <!-- LANDSCAPE -->
     <ng-template smzTemplate="landscape">
       <div class="topbar clearfix">
-        <div class="w-full h-full flex flex-wrap items-center justify-start flex-nowrap" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerLandscapeTemplate" [profile]="profile" [notifications]="notifications">
+        <div class="w-full h-full flex flex-wrap items-center justify-start" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerLandscapeTemplate" [profile]="profile" [notifications]="notifications">
           <a class="topbar-logo">
             @if ((appLogo$ | async); as appLogo) {
               <img routerlink="/" [src]="appLogo.horizontal" [routerLink]="uiConfig.rbkUtils.authentication.authenticatedRoot"
@@ -23,7 +23,7 @@
       <!-- PORTRAIT -->
       <ng-template smzTemplate="portrait">
         <div class="topbar clearfix">
-          <div class="w-full h-full flex flex-wrap items-center justify-start flex-nowrap" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerPortraitTemplate" [profile]="profile" [notifications]="notifications">
+          <div class="w-full h-full flex flex-wrap items-center justify-start" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerPortraitTemplate" [profile]="profile" [notifications]="notifications">
             <a class="topbar-logo max-w-[100px]">
               @if ((appLogo$ | async); as appLogo) {
                 <img routerlink="/" [src]="appLogo.horizontal" [routerLink]="uiConfig.rbkUtils.authentication.authenticatedRoot"

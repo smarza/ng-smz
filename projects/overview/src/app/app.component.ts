@@ -20,7 +20,7 @@ import { SmzButtonComponent, SmzThemeService } from '@ngx-smz/ui-kit';
 <smz-ui-new-athena-layout [profile]="menuService.profile">
   <router-outlet></router-outlet>
   <ng-template smzTemplate="headerExtras">
-    <div class="flex-1 basis-0 flex flex-wrap items-center justify-start flex-nowrap gap-4 p-2">
+    <div class="flex-1 basis-0 flex flex-wrap items-center justify-start gap-4 p-2">
       <div class="flex-1">mega</div>
       <div>search</div>
       <div>uns</div>
