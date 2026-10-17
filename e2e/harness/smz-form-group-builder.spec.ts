@@ -92,7 +92,7 @@ test.describe('SmzFormGroupBuilder', () => {
   test('setLayout — template classes on group column (col-6, col-4, col-3 at breakpoints)', async ({ page }) => {
     await navigateToHarnessFormCase(page, 'smz-form-group-builder-set-layout');
     await expect(page.getByText('Layout probe', { exact: true })).toBeVisible();
-    const groupCol = page.locator('.harness-form-section .col').first();
+    const groupCol = page.locator('.harness-form-section [class*="col-span-"]').first();
     const className = await groupCol.getAttribute('class');
     expect(className ?? '').toMatch(/col-span-6/);
   });
