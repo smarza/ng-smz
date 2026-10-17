@@ -5,12 +5,18 @@ name: E2E Demos (Playwright)
 
 on:
   workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: 'Regerar baselines de geometria e screenshots do grid (e2e/layout) nesta branch e commitar (Linux)'
+        type: boolean
+        default: false
   push:
     branches:
       - main
     paths:
       - 'projects/demos/**'
       - 'projects/e2e-builder-harness/**'
+      - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
       - 'projects/ngx-smz-ui-spec/**'
@@ -27,6 +33,7 @@ on:
     paths:
       - 'projects/demos/**'
       - 'projects/e2e-builder-harness/**'
+      - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
       - 'projects/ngx-smz-ui-spec/**'
@@ -39,6 +46,9 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/e2e-demos.yml'
+
+permissions:
+  contents: write
 
 jobs:
   e2e-demos:
@@ -76,8 +86,30 @@ jobs:
         # Local clones get Chromium from package.json postinstall; CI skips that hook (CI=true) so deploy jobs do not download browsers.
         run: pnpm exec playwright install chromium
 
+      - name: Legacy grid gate (ng-smz#26)
+        if: ${{ !inputs.update_baselines }}
+        run: pnpm run check:legacy-grid
+
       - name: Run E2E (CI)
+        if: ${{ !inputs.update_baselines }}
         run: pnpm run e2e:ci
+
+      # Baselines do grid (ng-smz#27) sao por plataforma: os de Linux so podem nascer aqui. Revisar o diff antes de aceitar.
+      - name: Update grid baselines (geometry + screenshots)
+        if: ${{ inputs.update_baselines }}
+        env:
+          GEOMETRY_UPDATE: '1'
+        run: CI=true pnpm exec playwright test e2e/layout --project=chromium-demos --update-snapshots
+
+      - name: Commit updated baselines
+        if: ${{ inputs.update_baselines }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/layout/__geometry__ e2e/layout/__screenshots__
+          git diff --cached --quiet && echo "baselines sem mudanca" && exit 0
+          git commit -m "test(e2e): update grid baselines (linux)"
+          git push
 
       - name: Upload Playwright report and test results on failure
         if: failure()

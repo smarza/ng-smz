@@ -211,3 +211,11 @@
   color: var(--demos-muted, #64748b);
   margin: 0;
 }
+
+/* Abaixo de md (768px) as barras laterais esmagavam o conteudo (main com 80px em 375px). Para os baselines do grid em
+   viewports estreitos (ng-smz#27) o conteudo ocupa a largura toda e a navegacao fica so pelo topo. */
+@media (max-width: 767.98px) {
+  .demos-sidebar {
+    display: none;
+  }
+}

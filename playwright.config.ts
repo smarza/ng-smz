@@ -9,6 +9,9 @@ export default defineConfig({
   retries: isContinuousIntegration ? 1 : 0,
   workers: isContinuousIntegration ? 1 : undefined,
   reporter: [['html', { open: 'never' }], ['list']],
+  // Baselines visuais do grid (e2e/layout): um arquivo por snapshot e plataforma, sem pasta por teste.
+  snapshotPathTemplate: '{testDir}/layout/__screenshots__/{arg}-{platform}{ext}',
+  expect: { toHaveScreenshot: { maxDiffPixels: 0 } },
   use: {
     trace: isContinuousIntegration ? 'retain-on-failure' : 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -21,7 +24,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4105',
       },
-      testMatch: /(forms|tables|dialogs|login-return)\/.*\.spec\.ts$/,
+      testMatch: /(forms|tables|dialogs|login-return|layout)\/.*\.spec\.ts$/,
     },
     {
       name: 'chromium-ui-spec-demo',
