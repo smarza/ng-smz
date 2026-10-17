@@ -101,7 +101,8 @@ function parseTemplate(html) {
       j += 1;
     }
     const selfClosing = html[j - 1] === '/' || VOID.has(tag);
-    const el = { tag, start: lt, end: j + 1, classAttr, dynamicClass, inputLike, parent: stack[stack.length - 1] ?? null, children: [] };
+    const usesTemplatePipe = /setTemplateClasses/.test(html.slice(lt, j));
+    const el = { tag, start: lt, end: j + 1, classAttr, dynamicClass, inputLike, usesTemplatePipe, parent: stack[stack.length - 1] ?? null, children: [] };
     if (classAttr && /\{\{/.test(classAttr.value)) el.dynamicClass = true;
     if (el.parent) el.parent.children.push(el);
     elements.push(el);
@@ -228,6 +229,11 @@ function decide(el) {
   const allSpans = boxed.length > 0 && boxed.every((k) => k.classAttr && isSpanChild(tokensOf(k.classAttr.value)) && !isFillChild(tokensOf(k.classAttr.value)));
   // justify-center/end/between no flex-wrap centra/distribui colunas que nao somam 12; em CSS Grid nao. Fica flex (exato).
   const justified = tokensOf(el.classAttr.value).some((t) => /^(?:sm:|md:|lg:|xl:)?justify-(center|end|between|around|evenly)$/.test(t));
+  // filho com `| setTemplateClasses` recebe `col-span-N` em runtime (21.10): o pai TEM de ser grid grid-cols-12
+  const templatePipe = boxed.some((k) => k.usesTemplatePipe);
+  if (templatePipe) {
+    return { mode: 'grid', reason: justified ? 'filho usa setTemplateClasses (exige grid-cols-12) mas o conteiner tem justify-*: conferir alinhamento' : 'filho usa setTemplateClasses: pai convertido para grid-cols-12', warn: true };
+  }
   const mode = allSpans && !justified && !el.children.some((k) => k.dynamicClass && !k.classAttr) ? 'grid' : 'flex';
   return { mode, reason: dynamic ? 'classes dinamicas ([ngClass]) no conteiner ou filhos: conferir' : '', warn: dynamic };
 }
@@ -285,6 +291,13 @@ function migrateHtml(html, fileLabel, report) {
       planned.set(kid, childTokens(kt, mode, gutter));
     }
     report.converted.push({ file: fileLabel, line: lineOf(el), mode, gutter: gutter.kind, from: el.classAttr.value });
+  }
+  // 1b) elemento com `| setTemplateClasses` cujo pai nao e conteiner legado nem grid-cols-12: nao da para corrigir sem ver o layout
+  for (const el of elements) {
+    if (!el.usesTemplatePipe || !el.parent || containers.has(el.parent)) continue;
+    const parentTokens = el.parent.classAttr ? tokensOf(el.parent.classAttr.value) : [];
+    if (parentTokens.some((t) => RX.tailwindGrid.test(t))) continue;
+    report.manual.push({ file: fileLabel, line: lineOf(el), classes: el.parent.classAttr?.value ?? `<${el.parent.tag}>`, reason: 'pai de elemento com setTemplateClasses precisa ser `grid grid-cols-12` (+ gap-4 se havia gutter)' });
   }
   // 2) o proprio conteiner (sobre o resultado de ser filho, se for o caso) e orfaos
   for (const el of elements) {
