@@ -892,5 +892,6 @@ See the `smz-ui-table` [documentation](tables.md).
 --
 # Novas funcionalidades do componente de árvore
 
+## Migração do grid legado (21.10)
 
-
+Consumidores que usam `grid`/`col-N`/`row: 'col-N'` devem seguir [docs/migracao-grid-legado.md](docs/migracao-grid-legado.md) (fases A–D, codemod e lint publicados no pacote `@ngx-smz/core`).
