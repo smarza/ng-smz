@@ -279,6 +279,54 @@ function openStyledButtons(service: SmzDialogsService): void {
   );
 }
 
+function clearFooterGap(): void {
+  document.documentElement.style.removeProperty('--smz-dialog-footer-gap');
+}
+
+function openIconButtons(service: SmzDialogsService): void {
+  clearFooterGap();
+  service.open(
+    new SmzDialogBuilder<void>()
+      .withDialogTestId('icon-buttons')
+      .setTitle('Icon Buttons')
+      .buttons()
+        .custom('EXPORT')
+          .setIcon('fa-solid fa-file-export')
+          .setClass('p-button-outlined')
+          .withTestId('export')
+          .buttons
+        .custom('DUPLICATE')
+          .setIcon('fa-solid fa-copy')
+          .withTestId('duplicate')
+          .buttons
+        .dialog
+      .build()
+  );
+}
+
+function openFooterGap(service: SmzDialogsService): void {
+  document.documentElement.style.setProperty('--smz-dialog-footer-gap', '1.5rem');
+  service.open(
+    new SmzDialogBuilder<void>()
+      .withDialogTestId('footer-gap')
+      .setTitle('Footer Gap')
+      .buttons()
+        .custom('EXPORT')
+          .setIcon('fa-solid fa-file-export')
+          .setClass('p-button-outlined')
+          .withTestId('export')
+          .buttons
+        .cancel('CANCELAR')
+          .callback(clearFooterGap)
+          .buttons
+        .confirm('CONFIRMAR')
+          .callback(clearFooterGap)
+          .buttons
+        .dialog
+      .build()
+  );
+}
+
 function openTopbarButtons(service: SmzDialogsService): void {
   service.open(
     new SmzDialogBuilder<void>()
@@ -642,6 +690,18 @@ new SmzDialogBuilder<void>()
     .dialog
   .build();`;
 
+const SNIPPET_ICON_BUTTONS = `// Custom footer buttons with icon; gap via CSS variable --smz-dialog-footer-gap (default 0.5rem).
+new SmzDialogBuilder<void>()
+  .withDialogTestId('icon-buttons')
+  .buttons()
+    .custom('EXPORT')
+      .setIcon('fa-solid fa-file-export')
+      .setClass('p-button-outlined')
+      .buttons
+    .dialog
+  .build();
+// :root { --smz-dialog-footer-gap: 1.5rem; }`;
+
 const SNIPPET_STYLED_BUTTONS = `// Multiple custom buttons with PrimeNG styling classes.
 new SmzDialogBuilder<void>()
   .withDialogTestId('styled-buttons')
@@ -816,6 +876,8 @@ export const DIALOG_USE_CASE_SECTIONS: DialogUseCaseSection[] = [
       { id: 'builtin-buttons', title: 'Built-in buttons', description: 'Cancel, OK e Confirm.', open: openBuiltInButtons, snippet: SNIPPET_BUILTIN_BUTTONS },
       { id: 'save-button', title: 'Save button', description: 'Cancel + Save.', open: openSaveButton, snippet: SNIPPET_SAVE_BUTTON },
       { id: 'renamed-buttons', title: 'Renamed buttons', description: 'Botões com label customizado.', open: openRenamedButtons, snippet: SNIPPET_RENAMED_BUTTONS },
+      { id: 'icon-buttons', title: 'Icon buttons', description: 'Botões custom com ícone (setIcon).', open: openIconButtons, snippet: SNIPPET_ICON_BUTTONS },
+      { id: 'footer-gap', title: 'Footer gap', description: 'Espaçamento do rodapé via --smz-dialog-footer-gap.', open: openFooterGap, snippet: SNIPPET_ICON_BUTTONS },
       { id: 'styled-buttons', title: 'Styled buttons', description: 'Botões com classes PrimeNG.', open: openStyledButtons, snippet: SNIPPET_STYLED_BUTTONS },
       { id: 'topbar-buttons', title: 'Topbar buttons', description: 'Botões no header do dialog.', open: openTopbarButtons, snippet: SNIPPET_TOPBAR_BUTTONS },
       { id: 'close-dialog', title: 'Close dialog button', description: 'Botão custom que fecha o dialog.', open: openCloseDialogButton, snippet: SNIPPET_CLOSE_DIALOG },

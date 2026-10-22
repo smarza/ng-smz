@@ -1,0 +1,4 @@
+/* Gap between footer buttons. Override with `--smz-dialog-footer-gap` (default 0.5rem, same as the former Tailwind `gap-2`). */
+.smz-dialog-footer-actions {
+  gap: var(--smz-dialog-footer-gap, 0.5rem);
+}

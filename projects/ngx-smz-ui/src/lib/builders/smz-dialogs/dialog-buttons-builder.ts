@@ -88,6 +88,11 @@ export class SmzDialogCustomButtonBuilder<TResponse> {
     return this;
   }
 
+  public setIcon(icon: string): SmzDialogCustomButtonBuilder<TResponse> {
+    this.button.icon = icon;
+    return this;
+  }
+
   public setTooltip(tooltip: string): SmzDialogCustomButtonBuilder<TResponse> {
     this.button.tooltip = tooltip;
     return this;

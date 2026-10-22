@@ -219,6 +219,8 @@ export interface SmzDialogCustomButton<T>
     visible?: boolean;
     disabled?: boolean;
     tooltip?: string;
+    /** Optional icon class (e.g. `fa-solid fa-plus`) rendered before the label. */
+    icon?: string;
     /**
      * Optional stable key for `data-testid` (`{dialogTestId}-custom-{testId}`).
      * When omitted, the button `name` is slugified.
