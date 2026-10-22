@@ -53,25 +53,30 @@ const DENSITIES: Record<Density, Record<string, string>> = {
       <div class="absolute right-0 top-10 z-50 w-72 rounded-overlay border border-ui-line bg-ui-surface-2 p-4 text-ui-fg shadow-overlay" data-testid="theme-panel">
         <p class="mb-2 text-ui-sm font-semibold text-ui-fg-muted">Cor primária</p>
         <div class="mb-4 flex flex-wrap gap-2">
-          <button type="button" class="h-6 w-6 rounded-full border border-ui-line-strong text-ui-xs" title="Padrão" [class.ring-2]="state().primary === 'default'" [class.ring-ui-focus]="state().primary === 'default'" (click)="setPrimary('default')">
+          <button type="button" class="h-6 w-6 rounded-full border border-ui-line-strong text-ui-xs"
+            title="Padrão" [class.ring-2]="state().primary === 'default'" [class.ring-ui-focus]="state().primary === 'default'" (click)="setPrimary('default')">
             <i class="fa-solid fa-rotate-left"></i>
           </button>
           @for (option of primaries; track option.name) {
-            <button type="button" class="h-6 w-6 rounded-full" [title]="option.name" [style.background-color]="option.palette[500]" [class.ring-2]="state().primary === option.name" [class.ring-offset-2]="state().primary === option.name" [class.ring-ui-focus]="state().primary === option.name" (click)="setPrimary(option.name)"></button>
+            <button type="button" class="h-6 w-6 rounded-full" [title]="option.name" [style.background-color]="option.palette[500]"
+              [class.ring-2]="state().primary === option.name" [class.ring-offset-2]="state().primary === option.name" [class.ring-ui-focus]="state().primary === option.name"
+              (click)="setPrimary(option.name)"></button>
           }
         </div>
 
         <p class="mb-2 text-ui-sm font-semibold text-ui-fg-muted">Raio dos cantos</p>
         <div class="mb-4 flex gap-1">
           @for (r of radii; track r) {
-            <button type="button" class="flex-1 rounded-control border px-2 py-1 text-ui-sm" [class]="state().radius === r ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong'" (click)="setRadius(r)">{{ r }}</button>
+            <button type="button" class="flex-1 rounded-control border px-2 py-1 text-ui-sm"
+              [class]="state().radius === r ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong'" (click)="setRadius(r)">{{ r }}</button>
           }
         </div>
 
         <p class="mb-2 text-ui-sm font-semibold text-ui-fg-muted">Densidade</p>
         <div class="mb-4 flex gap-1">
           @for (d of densities; track d) {
-            <button type="button" class="flex-1 rounded-control border px-2 py-1 text-ui-sm" [class]="state().density === d ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong'" (click)="setDensity(d)">{{ d }}</button>
+            <button type="button" class="flex-1 rounded-control border px-2 py-1 text-ui-sm"
+              [class]="state().density === d ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong'" (click)="setDensity(d)">{{ d }}</button>
           }
         </div>
 

@@ -68,7 +68,8 @@ import {
 
     <section id="panel-header" class="mb-8">
       <h2>Panel com toggler no cabeçalho</h2>
-      <ui-panel data-testid="panel-header" header="Pedidos concluídos" [toggleable]="true" [collapsed]="true" toggler="header" class="max-w-xl" (beforeToggle)="toggleLog.set(toggleLog() + 'b')" (afterToggle)="toggleLog.set(toggleLog() + 'a')">
+      <ui-panel data-testid="panel-header" header="Pedidos concluídos" [toggleable]="true" [collapsed]="true" toggler="header" class="max-w-xl"
+        (beforeToggle)="toggleLog.set(toggleLog() + 'b')" (afterToggle)="toggleLog.set(toggleLog() + 'a')">
         <ng-template smzTemplate="icons"><button type="button" data-testid="panel-extra" class="rounded border px-2 text-sm" (click)="extraClicks.set(extraClicks() + 1)">extra</button></ng-template>
         Conteúdo do painel.
       </ui-panel>
@@ -251,13 +252,13 @@ export class UiKitExtrasDemoComponent {
   protected openOverDrawer(kind: 'form' | 'message' | 'component'): void {
     const builder = new SmzDialogBuilder<void>().withDialogTestId(`over-drawer-${kind}`).setTitle(`Dialog ${kind} sobre o drawer`).closeOnEscape();
     if (kind === 'form') {
-      builder.form().group().text('a', 'A').group.form.dialog.buttons().confirm().buttons.dialog;
+      void builder.form().group().text('a', 'A').group.form.dialog.buttons().confirm().buttons.dialog;
     }
     else if (kind === 'message') {
       builder.message(['Mensagem sobre o drawer']);
     }
     else {
-      builder.component(DelayedValidComponent).dialog.buttons().custom('OK').withTestId('ok').closeDialog().buttons.dialog;
+      void builder.component(DelayedValidComponent).dialog.buttons().custom('OK').withTestId('ok').closeDialog().buttons.dialog;
     }
     this.dialogs.open(builder.build());
   }
@@ -301,7 +302,14 @@ export class UiKitExtrasDemoComponent {
     {
       key: '0', expanded: true, data: { name: 'Documentos', size: '75kb', type: 'Pasta' },
       children: [
-        { key: '0-0', data: { name: 'Trabalho', size: '55kb', type: 'Pasta' }, children: [{ key: '0-0-0', data: { name: 'Expenses.doc', size: '30kb', type: 'Documento' } }, { key: '0-0-1', data: { name: 'Resume.doc', size: '25kb', type: 'Documento' } }] },
+        {
+          key: '0-0',
+          data: { name: 'Trabalho', size: '55kb', type: 'Pasta' },
+          children: [
+            { key: '0-0-0', data: { name: 'Expenses.doc', size: '30kb', type: 'Documento' } },
+            { key: '0-0-1', data: { name: 'Resume.doc', size: '25kb', type: 'Documento' } }
+          ]
+        },
         { key: '0-1', data: { name: 'Home', size: '20kb', type: 'Pasta' }, children: [{ key: '0-1-0', data: { name: 'Invoices.txt', size: '20kb', type: 'Texto' } }] },
       ],
     },
