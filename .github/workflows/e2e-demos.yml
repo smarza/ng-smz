@@ -1,4 +1,4 @@
-# Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios per specs/223-playwright-demo-e2e).
+# Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios).
 # Green runs: HTML report is optional to retain; failed runs upload traces/screenshots under test-results/.
 
 name: E2E Demos (Playwright)
@@ -15,34 +15,24 @@ on:
       - main
     paths:
       - 'projects/demos/**'
-      - 'projects/e2e-builder-harness/**'
       - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-ui-spec/**'
-      - 'projects/ngx-smz-ui-spec-host/**'
-      - 'projects/ngx-smz-ui-spec-render/**'
       - 'e2e/**'
-      - 'demo/ui-spec-demo-api/**'
-      - 'demo/ui-spec-demo/**'
       - 'playwright.config.ts'
+      - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/e2e-demos.yml'
   pull_request:
     paths:
       - 'projects/demos/**'
-      - 'projects/e2e-builder-harness/**'
       - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-ui-spec/**'
-      - 'projects/ngx-smz-ui-spec-host/**'
-      - 'projects/ngx-smz-ui-spec-render/**'
       - 'e2e/**'
-      - 'demo/ui-spec-demo-api/**'
-      - 'demo/ui-spec-demo/**'
       - 'playwright.config.ts'
+      - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/e2e-demos.yml'
@@ -71,16 +61,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Demos resolve @ngx-smz/* via tsconfig paths. ngx-smz-ui-spec-render / ngx-smz-ui-spec-host lib builds prefer dist/* for sibling packages (see each project's tsconfig.lib.json); keep this order so dist exists before those targets.
-      # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
-      - name: Build workspace libraries for demos path mappings
-        run: |
-          pnpm exec ng build ngx-smz-ui-kit --configuration development
-          pnpm exec ng build ngx-smz-ui --configuration development
-          pnpm exec ng build ngx-smz-ui-layout --configuration development
-          pnpm exec ng build ngx-smz-ui-spec --configuration development
-          pnpm exec ng build ngx-smz-ui-spec-render --configuration development
-          pnpm exec ng build ngx-smz-ui-spec-host --configuration development
+      # Demos resolve @ngx-smz/* via tsconfig paths. Keep this order (kit -> core -> layout) so dist exists before dependent targets.
+      - name: Build workspace libraries
+        run: pnpm run build:libs
 
       - name: Install Playwright Chromium
         # Local clones get Chromium from package.json postinstall; CI skips that hook (CI=true) so deploy jobs do not download browsers.

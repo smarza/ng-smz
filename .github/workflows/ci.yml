@@ -1,0 +1,56 @@
+# Pull-request gate for the publishable libraries: build (kit -> core -> layout), lint, unit tests and the demos production build.
+# E2E for demos runs in e2e-demos.yml.
+
+name: CI (libs)
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+      - staging
+
+permissions:
+  contents: read
+
+jobs:
+  libs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Pnpm version: single source of truth is root package.json "packageManager". Do not set pnpm/action-setup "version" here (conflicts with packageManager).
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build libraries (production)
+        run: |
+          pnpm run build-prod-smz-ui-kit
+          pnpm run build-prod-smz-ui
+          pnpm run build-prod-smz-ui-layout
+
+      # Informational until the pre-existing ESLint baseline is zeroed (kit passes; core, layout, demos and e2e still carry old style errors).
+      - name: Lint
+        continue-on-error: true
+        run: pnpm run lint
+
+      - name: Unit tests (@ngx-smz/core)
+        run: pnpm run test:smz-ui
+
+      - name: PrimeNG import gate
+        run: pnpm run check:primeng
+
+      - name: Build demos (production)
+        run: pnpm run build:demos
