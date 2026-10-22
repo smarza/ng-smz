@@ -16,9 +16,16 @@
       @if (getConfigForUseCase(useCase); as config) {
         <div class="demos-demo-section__form">
           <smz-form-group
+            #formGroup
             [config]="config"
             (initialStateChanged)="onInitialStateChanged($any($event))"
-            (previousStateChanged)="onPreviousStateChanged($any($event))" />
+            (previousStateChanged)="onPreviousStateChanged($any($event))"
+            (statusChanges)="onStatusChanges(useCase.id, $any($event))" />
+          <p class="demos-form-status" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">
+            hasUnsavedChanges:
+            <strong [attr.data-testid]="'form-status-' + useCase.id">{{ hasUnsavedChangesByUseCaseId()[useCase.id] ?? 'n/a' }}</strong>
+            <button type="button" [attr.data-testid]="'form-undo-' + useCase.id" (click)="formGroup.undoChanges()">Undo</button>
+          </p>
         </div>
       }
     </div>

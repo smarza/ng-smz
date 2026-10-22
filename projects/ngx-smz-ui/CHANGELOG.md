@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.0-next.14] - 2026-10-22
+
+### Corrigido
+
+- **`smz-form-group` / `statusChanges`**: `getData()` passa a refletir `hasChangesFromInitialState` em `hasUnsavedChanges` (antes era sempre `false` nas respostas montadas fora de `updateHasChanges()`). O payload de `statusChanges` e o `smz-ui-form-submit` (Salvar/Desfazer) agora enxergam a alteração do formulário, e `undoChanges()` volta a `false`.
+
 [21.8.0] - 2026-10-11
 
 ### Alterado
