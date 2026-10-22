@@ -1,7 +1,9 @@
-import { SmzTemplate, SmzColumns } from '../../common/models/templates';
+import { SmzColumns } from '../../common/models/templates';
 import { InputConversionOptions } from '../smz-dialogs/dialog-input-conversion';
 
-export { getSmzTemplate } from '../smz-forms/form-group-builder';
+import { getSmzTemplate } from '../smz-forms/form-group-builder';
+
+export { getSmzTemplate };
 
 export class SmzBaseUiDefinitionBuilder {
   protected updateEntity: Record<string, unknown>;
@@ -52,8 +54,8 @@ export class SmzBaseUiDefinitionBuilder {
   }
 
   public useLayout(field: string, template: 'EXTRA_SMALL' | 'SMALL' | 'MEDIUM' | 'LARGE' | 'EXTRA_LARGE',
-    columns?: SmzColumns | null = null): SmzBaseUiDefinitionBuilder {
-    this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({propertyName: field, template: getSmzTemplate(template, colType)});
+    columns: SmzColumns | null = null): SmzBaseUiDefinitionBuilder {
+    this.uiDefinitionOptions.fieldsWithLayoutTemplates.push({propertyName: field, template: getSmzTemplate(template, columns)});
     return this;
   }
 
