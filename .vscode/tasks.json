@@ -4,62 +4,19 @@
   "tasks": [
     {
       "label": "Install dependencies",
-      "type": "npm",
-      "script": "install",
+      "type": "shell",
+      "command": "pnpm install",
       "group": "build"
     },
     {
       "label": "Run Lib Demo",
       "dependsOrder": "sequence",
       "dependsOn": [
+        "Build smz-ui-kit",
         "Build smz-ui",
         "Build smz-ui-layout",
         "Start: Demos"
       ]
-    },
-    {
-      "label": "Run Ui Spec Demo",
-      "dependsOrder": "sequence",
-      "dependsOn": [
-        "Build smz-ui",
-        "Build smz-ui-layout",
-        "Build ui-spec",
-        "Build ui-spec-render",
-        "Build ui-spec-host",
-        "Start: UI spec demo API",
-        "Start: UI spec demo"
-      ]
-    },
-    {
-      "label": "Start: UI spec demo API",
-      "type": "shell",
-      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/demo/ui-spec-demo-api/scripts/start-demo-api.ps1\"",
-      "isBackground": true,
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "statusbar": {
-          "hide": true
-        }
-      },
-      "problemMatcher": {
-        "owner": "dotnet",
-        "pattern": {
-          "regexp": "^([^\\s].*)$",
-          "file": 1,
-          "location": 1,
-          "message": 1
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": "^.*",
-          "endsPattern": ".*Now listening on: http://(localhost|127\\.0\\.0\\.1):5097.*"
-        }
-      },
-      "presentation": {
-        "group": "groupA",
-        "reveal": "always",
-        "panel": "new"
-      }
     },
     {
       "label": "Start: Demos",
@@ -79,104 +36,9 @@
       }
     },
     {
-      "label": "Start: UI spec demo",
+      "label": "Build smz-ui-kit",
       "type": "npm",
-      "script": "start:ui-spec-demo",
-      "group": "none",
-      "isBackground": true,
-      "options": {
-        "statusbar": {
-          "hide": true
-        }
-      },
-      "presentation": {
-        "group": "groupA",
-        "reveal": "always",
-        "panel": "new"
-      }
-    },
-    {
-      "label": "Build ui-spec-render",
-      "type": "npm",
-      "script": "build-watch:ui-spec-render",
-      "group": "build",
-      "isBackground": true,
-      "options": {
-        "statusbar": {
-          "hide": true
-        }
-      },
-      "problemMatcher": {
-        "owner": "typescript",
-        "source": "ts",
-        "pattern": {
-          "regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "Compiling\\.\\.\\.$"
-          },
-          "endsPattern": {
-            "regexp": "Compilation complete.*"
-          }
-        }
-      },
-      "presentation": {
-        "group": "groupA",
-        "reveal": "always",
-        "panel": "new"
-      }
-    },
-    {
-      "label": "Build ui-spec",
-      "type": "npm",
-      "script": "build-watch:ui-spec",
-      "group": "build",
-      "isBackground": true,
-      "options": {
-        "statusbar": {
-          "hide": true
-        }
-      },
-      "problemMatcher": {
-        "owner": "typescript",
-        "source": "ts",
-        "pattern": {
-          "regexp": "^\\s*(?:ERROR in )?([^\\s].*)[\\(:](\\d+)[,:](\\d+)(?:\\):\\s+|\\s+-\\s+)(error|warning|info)\\s+TS(\\d+)\\s*:\\s*(.*)$",
-          "file": 1,
-          "line": 2,
-          "column": 3,
-          "severity": 4,
-          "code": 5,
-          "message": 6
-        },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "Compiling\\.\\.\\.$"
-          },
-          "endsPattern": {
-            "regexp": "Compilation complete.*"
-          }
-        }
-      },
-      "presentation": {
-        "group": "groupA",
-        "reveal": "always",
-        "panel": "new"
-      }
-    },
-    {
-      "label": "Build ui-spec-host",
-      "type": "npm",
-      "script": "build-watch:ui-spec-host",
+      "script": "build-watch:smz-ui-kit",
       "group": "build",
       "isBackground": true,
       "options": {

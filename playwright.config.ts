@@ -26,41 +26,11 @@ export default defineConfig({
       },
       testMatch: /(forms|tables|dialogs|login-return|layout)\/.*\.spec\.ts$/,
     },
-    {
-      name: 'chromium-ui-spec-demo',
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: 'http://localhost:4106',
-      },
-      testMatch: /(ui-spec-ui-render|ui-spec-registry-|ui-spec-protocol-).*\.spec\.ts$/,
-    },
-    {
-      name: 'chromium-harness',
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: 'http://localhost:4107',
-      },
-      testMatch: /harness\/.*\.spec\.ts$/,
-    },
   ],
-  webServer: [
-    {
-      command: 'npm run start:demos',
-      url: 'http://localhost:4105',
-      reuseExistingServer: !isContinuousIntegration,
-      timeout: 120_000,
-    },
-    {
-      command: 'npm run start:ui-spec-demo',
-      url: 'http://localhost:4106',
-      reuseExistingServer: !isContinuousIntegration,
-      timeout: 120_000,
-    },
-    {
-      command: 'npm run start:e2e-builder-harness',
-      url: 'http://localhost:4107',
-      reuseExistingServer: !isContinuousIntegration,
-      timeout: 120_000,
-    },
-  ],
+  webServer: {
+    command: 'npm run start:demos',
+    url: 'http://localhost:4105',
+    reuseExistingServer: !isContinuousIntegration,
+    timeout: 120_000,
+  },
 });
