@@ -187,7 +187,16 @@ module.exports = {
                 "@typescript-eslint/no-unsafe-assignment": "off",
                 "@typescript-eslint/no-unsafe-member-access": "off",
                 "@typescript-eslint/no-unsafe-call": "off",
-                "@typescript-eslint/no-unsafe-return": "off"
+                "@typescript-eslint/no-unsafe-return": "off",
+                // Playwright specs: boundingBox()/textContent() return nullable values that the spec has just asserted on; `!` is the idiomatic form there.
+                "@typescript-eslint/no-non-null-assertion": "off"
+            }
+        },
+        {
+            // Layout shell components keep their PrimeNG template names (AppLayout, AppTopbar, ...); AppLayout and AppFloatingConfigurator are public API, so the suffix rule would force a breaking rename.
+            "files": ["projects/ngx-smz-ui-layout/src/lib/layout/component/*.ts"],
+            "rules": {
+                "@angular-eslint/component-class-suffix": "off"
             }
         },
         {
