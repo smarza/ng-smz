@@ -1,14 +1,15 @@
 // logging.service.ts
+/* eslint-disable no-console -- LoggingService is the console wrapper; forwarding to console is its purpose */
 import { Injectable, signal, computed, inject } from '@angular/core';
 import { SMZ_LAYOUT_LOGGING_CONFIG } from './config/provide';
 import { LoggingScope } from './logging-scope';
 import { LoggingConfig } from './logging-config';
 
 export interface ScopedLogger {
-  log(message?: any, ...optionalParams: any[]): void;
-  warn(message?: any, ...optionalParams: any[]): void;
-  error(message?: any, ...optionalParams: any[]): void;
-  debug(message?: any, ...optionalParams: any[]): void;
+  log(message?: unknown, ...optionalParams: unknown[]): void;
+  warn(message?: unknown, ...optionalParams: unknown[]): void;
+  error(message?: unknown, ...optionalParams: unknown[]): void;
+  debug(message?: unknown, ...optionalParams: unknown[]): void;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -49,29 +50,29 @@ export class LoggingService {
     // respeita scopes se fornecido
     const scopes = cfg.restrictedScopes;
     if (scopes && scopes.length > 0 && owner) {
-      if (!(scopes.includes('*' as any) || scopes.includes(owner))) {
+      if (!(scopes.includes('*') || scopes.includes(owner))) {
         return false;
       }
     }
     return true;
   }
 
-  public log(message?: any, ...optionalParams: any[]): void {
+  public log(message?: unknown, ...optionalParams: unknown[]): void {
     if (!this.shouldLog('info')) return;
     console.log(message, ...optionalParams);
   }
 
-  public warn(message?: any, ...optionalParams: any[]): void {
+  public warn(message?: unknown, ...optionalParams: unknown[]): void {
     if (!this.shouldLog('warn')) return;
     console.warn(message, ...optionalParams);
   }
 
-  public error(message?: any, ...optionalParams: any[]): void {
+  public error(message?: unknown, ...optionalParams: unknown[]): void {
     if (!this.shouldLog('error')) return;
     console.error(message, ...optionalParams);
   }
 
-  public debug(message?: any, ...optionalParams: any[]): void {
+  public debug(message?: unknown, ...optionalParams: unknown[]): void {
     if (!this.shouldLog('debug')) return;
     console.debug(message, ...optionalParams);
   }
@@ -83,19 +84,19 @@ export class LoggingService {
   public scoped(owner: LoggingScope | string): ScopedLogger {
     const prefix = `[${owner}]`;
     return {
-      log: (msg?: any, ...params: any[]) => {
+      log: (msg?: unknown, ...params: unknown[]): void => {
         if (!this.shouldLog('info', owner)) return;
         console.log(prefix, msg, ...params);
       },
-      warn: (msg?: any, ...params: any[]) => {
+      warn: (msg?: unknown, ...params: unknown[]): void => {
         if (!this.shouldLog('warn', owner)) return;
         console.warn(prefix, msg, ...params);
       },
-      error: (msg?: any, ...params: any[]) => {
+      error: (msg?: unknown, ...params: unknown[]): void => {
         if (!this.shouldLog('error', owner)) return;
         console.error(prefix, msg, ...params);
       },
-      debug: (msg?: any, ...params: any[]) => {
+      debug: (msg?: unknown, ...params: unknown[]): void => {
         if (!this.shouldLog('debug', owner)) return;
         console.debug(prefix, msg, ...params);
       }

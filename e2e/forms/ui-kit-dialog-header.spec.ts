@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
-const dialog = (page: Page) => page.locator('.cdk-overlay-container [role="dialog"]');
+const dialog = (page: Page): Locator => page.locator('.cdk-overlay-container [role="dialog"]');
 
 test.describe('ui-dialog: smzTemplate="header" acrescenta acoes', () => {
   test.beforeEach(async ({ page }) => {

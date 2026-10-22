@@ -210,6 +210,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mirrors SmzTableColumn.export.dataCallback; the cell value type is only known by the caller
   public setExportTransform(callback: (data: any, row: TData, index: number) => string): T {
 
     if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {

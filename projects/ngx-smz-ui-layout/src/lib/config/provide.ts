@@ -188,11 +188,11 @@ export class SmzUILayoutProvisionBuilder {
     }
 
     const feature: SmzUILayoutConfigType = {
-      sidebar: this.sidebarSignal!,
-      footer: this.footerSignal!,
-      topbar: this.topbarSignal!,
-      layout: this.layoutSignal!,
-      state: this.layoutStateSignal!
+      sidebar: this.sidebarSignal,
+      footer: this.footerSignal,
+      topbar: this.topbarSignal,
+      layout: this.layoutSignal,
+      state: this.layoutStateSignal
     };
 
     return createSmzUILayoutEnvironmentProviders([feature], this.menuAuthorizationFactory);
@@ -211,11 +211,6 @@ export function configureSmzUILayout(): SmzUILayoutProvisionBuilder {
  *
  * @param resolveHasClaim Optional factory run **during app initialization** (injection context).
  */
-export function provideSmzUILayout(initializers: () => SmzUILayoutConfigType[]): EnvironmentProviders;
-export function provideSmzUILayout(
-  initializers: () => SmzUILayoutConfigType[],
-  resolveHasClaim: () => (claims: string[]) => boolean
-): EnvironmentProviders;
 export function provideSmzUILayout(
   initializers: () => SmzUILayoutConfigType[],
   resolveHasClaim?: () => (claims: string[]) => boolean

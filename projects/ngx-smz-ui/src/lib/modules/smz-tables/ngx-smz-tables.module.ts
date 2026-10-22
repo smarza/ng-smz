@@ -26,7 +26,22 @@ import { SmzTableContentActionsComponent } from './components/table-content-acti
 import { SmzTableCaptionButtonsComponent } from './components/table-caption-buttons/table-caption-buttons.component';
 import { RbkAccessControlModule } from '../rbk-utils/auth/guards/access-control.module';
 import { SmzTableHeaderActionsComponent } from './components/table-header-actions/table-header-actions.component';
-import { SmzButtonComponent, SmzDatePickerComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzMultiSelectComponent, SmzPopoverComponent, SmzSelectComponent, SmzSkeletonComponent, SmzTemplateDirective, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
+import {
+  SmzButtonComponent,
+  SmzDatePickerComponent,
+  SmzIconFieldComponent,
+  SmzInputIconComponent,
+  SmzInputNumberComponent,
+  SmzInputTextDirective,
+  SmzMultiSelectComponent,
+  SmzPopoverComponent,
+  SmzSelectComponent,
+  SmzSkeletonComponent,
+  SmzTemplateDirective,
+  SmzTextareaDirective,
+  SmzToggleSwitchComponent,
+  SmzTooltipDirective,
+} from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [

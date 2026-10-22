@@ -4,10 +4,10 @@ import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
 import { LayoutService } from '../service/layout.service';
 
 @Component({
-    standalone: true,
-    selector: 'app-footer',
-    imports: [],
-    template: `
+  standalone: true,
+  selector: 'app-footer',
+  imports: [],
+  template: `
 @if (data(); as footer) {
   <div class="flex items-center justify-between px-0 py-4 gap-4 border-t border-surface-border">
     @if (footer.leftLogoPath?.light && !layoutService.isDarkTheme()) {
@@ -34,8 +34,8 @@ import { LayoutService } from '../service/layout.service';
 `
 })
 export class AppFooter {
-    public data: WritableSignal<Footer> = inject(SMZ_UI_LAYOUT_CONFIG).footer;
-    public layoutService: LayoutService = inject(LayoutService);
+  public data: WritableSignal<Footer> = inject(SMZ_UI_LAYOUT_CONFIG).footer;
+  public layoutService: LayoutService = inject(LayoutService);
 }
 
 export interface Footer {

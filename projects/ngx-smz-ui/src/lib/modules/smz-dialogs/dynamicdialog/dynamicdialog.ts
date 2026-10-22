@@ -1,6 +1,6 @@
 /* eslint-disable max-len -- template and config strings */
 /* eslint-disable @angular-eslint/no-output-on-prefix -- PrimeNG-style outputs */
-import { Component, NgModule, Type, ViewChild, OnDestroy, ComponentRef, AfterViewInit, ChangeDetectorRef, Renderer2, NgZone, ElementRef, ChangeDetectionStrategy, ViewRef, HostListener, HostBinding, OnInit, Output, EventEmitter, ViewEncapsulation, inject } from '@angular/core';
+import { Component, NgModule, Type, ViewChild, OnDestroy, ComponentRef, AfterViewInit, ChangeDetectorRef, Renderer2, NgZone, ElementRef, ChangeDetectionStrategy, ViewRef, HostListener, HostBinding, OnInit, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
 import { trigger, style, transition, animate, AnimationEvent, animation, useAnimation } from '@angular/animations';
 import { DynamicDialogContent, DynamicDialogFooter } from './dynamicdialogcontent';
 import { DynamicDialogConfig } from './dynamicdialog-config';
@@ -356,11 +356,11 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       return;
     }
 
-    const style = (this.config.style ?? {}) as Record<string, unknown>;
-    if (this.preMaximizeContainerWidth > 0 && !this.config.width && style['width'] == null && style['maxWidth'] == null) {
+    const configStyle = (this.config.style ?? {}) as Record<string, unknown>;
+    if (this.preMaximizeContainerWidth > 0 && !this.config.width && configStyle['width'] == null && configStyle['maxWidth'] == null) {
       container.style.maxWidth = `${this.preMaximizeContainerWidth}px`;
     }
-    if (this.preMaximizeContainerHeight > 0 && !this.config.height && style['height'] == null && style['maxHeight'] == null) {
+    if (this.preMaximizeContainerHeight > 0 && !this.config.height && configStyle['height'] == null && configStyle['maxHeight'] == null) {
       container.style.maxHeight = `${this.preMaximizeContainerHeight}px`;
     }
   }

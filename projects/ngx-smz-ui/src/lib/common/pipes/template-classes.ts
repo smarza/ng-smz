@@ -74,5 +74,6 @@ function warnOnce(message: string): void {
   const dev = typeof ngDevMode === 'undefined' || !!ngDevMode;
   if (!dev || warned.has(message)) return;
   warned.add(message);
+  // eslint-disable-next-line no-console -- dev-only diagnostic, guarded by ngDevMode above
   console.warn(message);
 }

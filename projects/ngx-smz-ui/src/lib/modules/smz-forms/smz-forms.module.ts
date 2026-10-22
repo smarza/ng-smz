@@ -57,7 +57,28 @@ import { SmzSmartTagModule } from './directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagModule } from './directives/smart-autocomplete-tag.directive';
 import { GetCurrentMultiselectOptionsPipe } from './components/linked-multi-select/get-current-multiselect-options.pipe';
 import { LabelComponent } from './components/label.component';
-import { SmzAutoFocusDirective, SmzButtonComponent, SmzCheckboxComponent, SmzColorPickerComponent, SmzDatePickerComponent, SmzDialogService, SmzInputMaskComponent, SmzInputNumberComponent, SmzInputTextDirective, SmzListboxComponent, SmzMessageComponent, SmzMultiSelectComponent, SmzPasswordComponent, SmzPopoverComponent, SmzRadioButtonComponent, SmzSelectComponent, SmzTextareaDirective, SmzToggleSwitchComponent, SmzTooltipDirective, SmzTreeSelectComponent } from '@ngx-smz/ui-kit';
+import {
+  SmzAutoFocusDirective,
+  SmzButtonComponent,
+  SmzCheckboxComponent,
+  SmzColorPickerComponent,
+  SmzDatePickerComponent,
+  SmzDialogService,
+  SmzInputMaskComponent,
+  SmzInputNumberComponent,
+  SmzInputTextDirective,
+  SmzListboxComponent,
+  SmzMessageComponent,
+  SmzMultiSelectComponent,
+  SmzPasswordComponent,
+  SmzPopoverComponent,
+  SmzRadioButtonComponent,
+  SmzSelectComponent,
+  SmzTextareaDirective,
+  SmzToggleSwitchComponent,
+  SmzTooltipDirective,
+  SmzTreeSelectComponent,
+} from '@ngx-smz/ui-kit';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
   behaviors: {

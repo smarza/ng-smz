@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input } from '@angular/core';
+import { Component, HostBinding, Input, OnInit, OnDestroy } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Subscription } from 'rxjs';
@@ -8,10 +8,10 @@ import { LayoutService } from '../service/layout.service';
 import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
-    // eslint-disable-next-line @angular-eslint/component-selector
-    selector: '[app-menuitem]',
-    imports: [CommonModule, RouterModule, SmzRippleDirective],
-    template: `
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: '[app-menuitem]',
+  imports: [CommonModule, RouterModule, SmzRippleDirective],
+  template: `
         <ng-container>
           @if (root && item.visible !== false) {
             <div class="layout-menuitem-root-text">{{ item.label }}</div>
@@ -62,121 +62,122 @@ import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
           }
         </ng-container>
         `,
-    animations: [
-        trigger('children', [
-            state(
-                'collapsed',
-                style({
-                    height: '0'
-                })
-            ),
-            state(
-                'expanded',
-                style({
-                    height: '*'
-                })
-            ),
-            transition('collapsed <=> expanded', animate('400ms cubic-bezier(0.86, 0, 0.07, 1)'))
-        ])
-    ],
-    // providers: [LayoutService]
+  animations: [
+    trigger('children', [
+      state(
+        'collapsed',
+        style({
+          height: '0'
+        })
+      ),
+      state(
+        'expanded',
+        style({
+          height: '*'
+        })
+      ),
+      transition('collapsed <=> expanded', animate('400ms cubic-bezier(0.86, 0, 0.07, 1)'))
+    ])
+  ],
+  // providers: [LayoutService]
 })
-export class AppMenuitem {
-    @Input() item!: SmzUiMenuItem;
+export class AppMenuitem implements OnInit, OnDestroy {
+  @Input() public item!: SmzUiMenuItem;
 
-    @Input() index!: number;
+  @Input() public index!: number;
 
-    @Input() @HostBinding('class.layout-root-menuitem') root!: boolean;
+  @Input() @HostBinding('class.layout-root-menuitem') public root!: boolean;
 
-    @Input() parentKey!: string;
+  @Input() public parentKey!: string;
 
-    active = false;
+  public active = false;
 
-    menuSourceSubscription: Subscription;
+  public menuSourceSubscription: Subscription;
 
-    menuResetSubscription: Subscription;
+  public menuResetSubscription: Subscription;
 
-    key: string = '';
+  public key = '';
 
-    constructor(
-        public router: Router,
-        private layoutService: LayoutService
-    ) {
-        this.menuSourceSubscription = this.layoutService.menuSource$.subscribe((value) => {
-            Promise.resolve(null).then(() => {
-                if (value.routeEvent) {
-                    this.active = value.key === this.key || value.key.startsWith(this.key + '-') ? true : false;
-                } else {
-                    if (value.key !== this.key && !value.key.startsWith(this.key + '-')) {
-                        this.active = false;
-                    }
-                }
-            });
-        });
-
-        this.menuResetSubscription = this.layoutService.resetSource$.subscribe(() => {
+  constructor(
+    public router: Router,
+    private layoutService: LayoutService
+  ) {
+    this.menuSourceSubscription = this.layoutService.menuSource$.subscribe((value) => {
+      Promise.resolve(null).then(() => {
+        if (value.routeEvent) {
+          this.active = value.key === this.key || value.key.startsWith(this.key + '-') ? true : false;
+        }
+        else {
+          if (value.key !== this.key && !value.key.startsWith(this.key + '-')) {
             this.active = false;
-        });
+          }
+        }
+      });
+    });
 
-        this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((params) => {
-            if (this.item.routerLink) {
-                this.updateActiveStateFromRoute();
-            }
-        });
+    this.menuResetSubscription = this.layoutService.resetSource$.subscribe(() => {
+      this.active = false;
+    });
+
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
+      if (this.item.routerLink) {
+        this.updateActiveStateFromRoute();
+      }
+    });
+  }
+
+  public ngOnInit(): void {
+    this.key = this.parentKey ? this.parentKey + '-' + this.index : String(this.index);
+
+    if (this.item.routerLink) {
+      this.updateActiveStateFromRoute();
+    }
+  }
+
+  public updateActiveStateFromRoute(): void {
+    const activeRoute = this.router.isActive((this.item.routerLink as string[])[0], { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' });
+
+    if (activeRoute) {
+      this.layoutService.onMenuStateChange({ key: this.key, routeEvent: true });
+    }
+  }
+
+  public itemClick(event: Event): void {
+    // avoid processing disabled items
+    if (this.item.disabled) {
+      event.preventDefault();
+      return;
     }
 
-    ngOnInit() {
-        this.key = this.parentKey ? this.parentKey + '-' + this.index : String(this.index);
-
-        if (this.item.routerLink) {
-            this.updateActiveStateFromRoute();
-        }
+    // execute command
+    if (this.item.command) {
+      this.item.command({ originalEvent: event, item: this.item });
     }
 
-    updateActiveStateFromRoute() {
-        let activeRoute = this.router.isActive(this.item.routerLink[0], { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' });
-
-        if (activeRoute) {
-            this.layoutService.onMenuStateChange({ key: this.key, routeEvent: true });
-        }
+    // toggle active state
+    if (this.item.items) {
+      this.active = !this.active;
     }
 
-    itemClick(event: Event) {
-        // avoid processing disabled items
-        if (this.item.disabled) {
-            event.preventDefault();
-            return;
-        }
+    this.layoutService.onMenuStateChange({ key: this.key });
+  }
 
-        // execute command
-        if (this.item.command) {
-            this.item.command({ originalEvent: event, item: this.item });
-        }
+  public get submenuAnimation(): string {
+    return this.root ? 'expanded' : this.active ? 'expanded' : 'collapsed';
+  }
 
-        // toggle active state
-        if (this.item.items) {
-            this.active = !this.active;
-        }
+  @HostBinding('class.active-menuitem')
+  public get activeClass(): boolean {
+    return this.active && !this.root;
+  }
 
-        this.layoutService.onMenuStateChange({ key: this.key });
+  public ngOnDestroy(): void {
+    if (this.menuSourceSubscription) {
+      this.menuSourceSubscription.unsubscribe();
     }
 
-    get submenuAnimation() {
-        return this.root ? 'expanded' : this.active ? 'expanded' : 'collapsed';
+    if (this.menuResetSubscription) {
+      this.menuResetSubscription.unsubscribe();
     }
-
-    @HostBinding('class.active-menuitem')
-    get activeClass() {
-        return this.active && !this.root;
-    }
-
-    ngOnDestroy() {
-        if (this.menuSourceSubscription) {
-            this.menuSourceSubscription.unsubscribe();
-        }
-
-        if (this.menuResetSubscription) {
-            this.menuResetSubscription.unsubscribe();
-        }
-    }
+  }
 }

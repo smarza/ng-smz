@@ -8,6 +8,7 @@ export class SmzFormConditionalTooltipBuilder<TInput, TResponse> {
   constructor(
     private readonly inputBuilder: TInput,
     private readonly inputRef: SmzFormsBaseControl,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- must match SmzFormsBaseControl.warningFunction; a stricter type would break existing callers
     private readonly resolveMessage: (formValues: any) => string | null
   ) {
     this.inputRef.warningFunction = this.resolveMessage;

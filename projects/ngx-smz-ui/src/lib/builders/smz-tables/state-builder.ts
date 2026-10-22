@@ -29,6 +29,7 @@ import { WritableSignal } from '@angular/core';
 //   MIN-WIDTH PODE SER PX
 //   MIN-WIDTH PODE SER AUTO
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- public default generic; `unknown` would break consumers that omit TData
 export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBuilder<TData>>{
   protected override that = this;
   public tableState: SmzTableState = {
