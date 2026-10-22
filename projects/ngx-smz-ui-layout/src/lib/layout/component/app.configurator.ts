@@ -6,7 +6,7 @@ import { SmzSelectButtonComponent, SmzThemeService } from '@ngx-smz/ui-kit';
 import { LayoutService } from '../service/layout.service';
 import { PRIMARY_PALETTES } from './primary-palettes';
 
-declare interface SurfacesType {
+interface SurfacesType {
     name?: string;
     palette?: {
         0?: string;
@@ -77,15 +77,15 @@ declare interface SurfacesType {
   }
 })
 export class AppConfigurator {
-  router = inject(Router);
+  public router = inject(Router);
 
-  layoutService: LayoutService = inject(LayoutService);
+  public layoutService: LayoutService = inject(LayoutService);
 
   private theme = inject(SmzThemeService);
 
-  showMenuModeButton = signal(!this.router.url.includes('auth'));
+  public showMenuModeButton = signal(!this.router.url.includes('auth'));
 
-  menuModeOptions = [
+  public menuModeOptions = [
     { label: 'Static', value: 'static' },
     { label: 'Overlay', value: 'overlay' }
   ];
@@ -93,14 +93,13 @@ export class AppConfigurator {
   constructor() {
     // Reaplica cor primaria e superficie quando o modo claro/escuro muda (as sobrescritas inline vencem o CSS do tema).
     effect(() => {
-      this.layoutService.layoutConfig().darkTheme;
-      this.layoutService.layoutConfig().primary;
-      this.layoutService.layoutConfig().surface;
+      // Reading the signal registers the dependency: any config change (dark theme, primary, surface) re-applies the colors.
+      this.layoutService.layoutConfig();
       queueMicrotask(() => this.applyCurrent());
     });
   }
 
-  surfaces: SurfacesType[] = [
+  public surfaces: SurfacesType[] = [
     {
       name: 'slate',
       palette: {
@@ -239,19 +238,19 @@ export class AppConfigurator {
     }
   ];
 
-  selectedPrimaryColor = computed(() => this.layoutService.layoutConfig().primary);
+  public selectedPrimaryColor = computed(() => this.layoutService.layoutConfig().primary);
 
-  selectedSurfaceColor = computed(() => this.layoutService.layoutConfig().surface);
+  public selectedSurfaceColor = computed(() => this.layoutService.layoutConfig().surface);
 
-  menuMode = computed(() => this.layoutService.layoutConfig().menuMode);
+  public menuMode = computed(() => this.layoutService.layoutConfig().menuMode);
 
-  primaryColors = computed<SurfacesType[]>(() => {
+  public primaryColors = computed<SurfacesType[]>(() => {
     const palettes: SurfacesType[] = [{ name: 'noir', palette: {} }];
     Object.entries(PRIMARY_PALETTES).forEach(([name, palette]) => palettes.push({ name, palette }));
     return palettes;
   });
 
-  updateColors(event: any, type: string, color: any) {
+  public updateColors(event: Event, type: string, color: SurfacesType): void {
     if (type === 'primary') {
       this.layoutService.layoutConfig.update((state) => ({ ...state, primary: color.name }));
     }
@@ -261,7 +260,7 @@ export class AppConfigurator {
     event.stopPropagation();
   }
 
-  onMenuModeChange(event: string) {
+  public onMenuModeChange(event: string): void {
     this.layoutService.layoutConfig.update((prev) => ({ ...prev, menuMode: event }));
   }
 
@@ -282,8 +281,8 @@ export class AppConfigurator {
     if (surface) {
       const p = surface as Record<number, string>;
       this.theme.setColors(dark
-        ? { 'surface-0': p[950]!, 'surface-1': p[900]!, 'surface-2': p[800]!, 'surface-3': p[700]!, fg: p[50]!, 'fg-muted': p[300]!, 'fg-subtle': p[400]!, line: p[700]!, 'line-strong': p[600]! }
-        : { 'surface-0': p[50]!, 'surface-1': p[0]!, 'surface-2': p[0]!, 'surface-3': p[100]!, fg: p[900]!, 'fg-muted': p[600]!, 'fg-subtle': p[400]!, line: p[200]!, 'line-strong': p[300]! });
+        ? { 'surface-0': p[950], 'surface-1': p[900], 'surface-2': p[800], 'surface-3': p[700], fg: p[50], 'fg-muted': p[300], 'fg-subtle': p[400], line: p[700], 'line-strong': p[600] }
+        : { 'surface-0': p[50], 'surface-1': p[0], 'surface-2': p[0], 'surface-3': p[100], fg: p[900], 'fg-muted': p[600], 'fg-subtle': p[400], line: p[200], 'line-strong': p[300] });
     }
   }
 }

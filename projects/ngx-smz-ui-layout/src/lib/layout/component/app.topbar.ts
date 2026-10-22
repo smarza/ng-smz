@@ -1,4 +1,4 @@
-import { Component, inject, Signal, WritableSignal } from '@angular/core';
+import { Component, inject, Signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AppConfigurator } from './app.configurator';
@@ -77,7 +77,8 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
         }
         @if (topbar.showConfigurator) {
           <div class="relative">
-            <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
+            <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações"
+              smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
               <i class="fa-solid fa-palette"></i>
             </button>
             <app-configurator></app-configurator>
@@ -107,11 +108,11 @@ export class AppTopbar {
   public navigationService: NavigationService = inject(NavigationService);
   public pageTitleService: PageTitleService = inject(PageTitleService);
 
-  toggleDarkMode() {
+  public toggleDarkMode(): void {
     this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
   }
 
-  public handleMissingImage(event: Event, placeholder: string) {
+  public handleMissingImage(event: Event, placeholder: string): void {
     (event.target as HTMLImageElement).src = placeholder;
   }
 }

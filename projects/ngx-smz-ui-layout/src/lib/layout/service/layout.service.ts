@@ -34,39 +34,39 @@ interface MenuChangeEvent
 export class LayoutService {
   private readonly config = inject(SMZ_UI_LAYOUT_CONFIG);
 
-  layoutConfig = this.config.layout;
+  public layoutConfig = this.config.layout;
 
-  layoutState = this.config.state;
+  public layoutState = this.config.state;
 
   private configUpdate = new Subject<LayoutConfig>();
 
-  private overlayOpen = new Subject<any>();
+  private overlayOpen = new Subject<null>();
 
   private menuSource = new Subject<MenuChangeEvent>();
 
   private resetSource = new Subject();
 
-  menuSource$ = this.menuSource.asObservable();
+  public menuSource$ = this.menuSource.asObservable();
 
-  resetSource$ = this.resetSource.asObservable();
+  public resetSource$ = this.resetSource.asObservable();
 
-  configUpdate$ = this.configUpdate.asObservable();
+  public configUpdate$ = this.configUpdate.asObservable();
 
-  overlayOpen$ = this.overlayOpen.asObservable();
+  public overlayOpen$ = this.overlayOpen.asObservable();
 
-  theme = computed(() => (this.layoutConfig()?.darkTheme ? 'light' : 'dark'));
+  public theme = computed(() => (this.layoutConfig()?.darkTheme ? 'light' : 'dark'));
 
-  isSidebarActive = computed(() => this.layoutState().overlayMenuActive || this.layoutState().staticMenuMobileActive);
+  public isSidebarActive = computed(() => this.layoutState().overlayMenuActive || this.layoutState().staticMenuMobileActive);
 
-  isDarkTheme = computed(() => this.layoutConfig().darkTheme);
+  public isDarkTheme = computed(() => this.layoutConfig().darkTheme);
 
-  getPrimary = computed(() => this.layoutConfig().primary);
+  public getPrimary = computed(() => this.layoutConfig().primary);
 
-  getSurface = computed(() => this.layoutConfig().surface);
+  public getSurface = computed(() => this.layoutConfig().surface);
 
-  isOverlay = computed(() => this.layoutConfig().menuMode === 'overlay');
+  public isOverlay = computed(() => this.layoutConfig().menuMode === 'overlay');
 
-  transitionComplete = signal<boolean>(false);
+  public transitionComplete = signal<boolean>(false);
 
   private initialized = false;
 
@@ -91,7 +91,7 @@ export class LayoutService {
   }
 
   private handleDarkModeTransition(config: LayoutConfig): void {
-    if ((document as any).startViewTransition) {
+    if (typeof document.startViewTransition === 'function') {
       this.startViewTransition(config);
     }
     else {
@@ -101,7 +101,7 @@ export class LayoutService {
   }
 
   private startViewTransition(config: LayoutConfig): void {
-    const transition = (document as any).startViewTransition(() => {
+    const transition = document.startViewTransition(() => {
       this.toggleDarkMode(config);
     });
 
@@ -112,9 +112,9 @@ export class LayoutService {
       .catch(() => { });
   }
 
-  toggleDarkMode(config?: LayoutConfig): void {
-    const _config = config || this.layoutConfig();
-    if (_config.darkTheme) {
+  public toggleDarkMode(config?: LayoutConfig): void {
+    const effectiveConfig = config || this.layoutConfig();
+    if (effectiveConfig.darkTheme) {
       document.documentElement.classList.add('app-dark');
     }
     else {
@@ -122,14 +122,14 @@ export class LayoutService {
     }
   }
 
-  private onTransitionEnd() {
+  private onTransitionEnd(): void {
     this.transitionComplete.set(true);
     setTimeout(() => {
       this.transitionComplete.set(false);
     });
   }
 
-  onMenuToggle() {
+  public onMenuToggle(): void {
     if (this.isOverlay()) {
       this.layoutState.update((prev) => ({ ...prev, overlayMenuActive: !this.layoutState().overlayMenuActive }));
 
@@ -150,23 +150,23 @@ export class LayoutService {
     }
   }
 
-  isDesktop() {
+  public isDesktop(): boolean {
     return window.innerWidth > 991;
   }
 
-  isMobile() {
+  public isMobile(): boolean {
     return !this.isDesktop();
   }
 
-  onConfigUpdate() {
+  public onConfigUpdate(): void {
     this.configUpdate.next(this.layoutConfig());
   }
 
-  onMenuStateChange(event: MenuChangeEvent) {
+  public onMenuStateChange(event: MenuChangeEvent): void {
     this.menuSource.next(event);
   }
 
-  reset() {
+  public reset(): void {
     this.resetSource.next(true);
   }
 }

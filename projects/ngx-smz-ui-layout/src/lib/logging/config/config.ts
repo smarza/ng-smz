@@ -6,14 +6,14 @@ export interface SmzLayoutLoggingConfigType {
 
 @Injectable({ providedIn: 'root' })
 export class SmzLayoutLogging {
-  logging = signal<LoggingConfig>({
+  public logging = signal<LoggingConfig>({
     enabled: false,
     production: false,
     level: 'debug',
     restrictedScopes: []
   });
 
-  setConfig(config: SmzLayoutLoggingConfigType): void {
+  public setConfig(config: SmzLayoutLoggingConfigType): void {
     const { logging } = config || {};
 
     if (logging) {
