@@ -1,57 +1,44 @@
 # AGENTS.md
 
-## Cursor Agent skills (`@ngx-smz/ui-spec`)
+## Project overview
 
-Canonical skill definitions live under **`projects/ngx-smz-ui-spec/docs/references/skills/*/SKILL.md`** (for example `spec-generation` and `builder-code`).
+Angular 21 workspace for three publishable libraries and the apps that exercise them:
 
-Cursor loads project skills only from **`.cursor/skills/`**. To point that folder at the canonical docs without duplicating files in Git, run once per clone (or after pulling skill changes):
+| Project | Package | Role |
+|---------|---------|------|
+| `projects/ngx-smz-ui-kit` | `@ngx-smz/ui-kit` | Headless-ish UI primitives (button, dialog, inputs, table pieces…) on Angular CDK + Tailwind |
+| `projects/ngx-smz-ui` | `@ngx-smz/core` | Builders (forms, dialogs, tables, menus…), NGXS state helpers, auth/route utilities |
+| `projects/ngx-smz-ui-layout` | `@ngx-smz/layout` | App shell (topbar, sidebar, footer, error pages) and layout config |
+| `projects/demos` | app | Component showcase that validates the three libs together; published to GitHub Pages; target of the e2e suite |
+| `projects/athena`, `projects/hephaestus` | apps | Theme/layout showcases |
+
+PrimeNG was removed; only `primeicons` remains as an icon font. `npm run check:primeng` fails on any PrimeNG import.
+
+## Development workflow
+
+Apps resolve `@ngx-smz/*` through TypeScript path aliases; library builds must exist in `dist/` before an app is served.
 
 ```bash
-npm run cursor:skills
+pnpm install
+pnpm run build:libs        # kit -> core -> layout, development configuration
+pnpm run start:demos       # http://localhost:4105
 ```
 
-This creates directory links from `.cursor/skills/<skill-name>/` to the matching folder under `projects/ngx-smz-ui-spec/docs/references/skills/`. The `.cursor/skills/` tree is gitignored because links are machine-local.
+Watch mode: `build-watch:smz-ui-kit`, `build-watch:smz-ui`, `build-watch:smz-ui-layout` in separate terminals (or the "Run Lib Demo" task in `.vscode/tasks.json`).
 
-## Cursor Cloud specific instructions
+Order matters: `@ngx-smz/core` depends on the kit build, `@ngx-smz/layout` depends on both.
 
-### Project overview
+## Quality gates
 
-Angular 21 component library monorepo (`ngx-smz-ui`) containing three publishable libraries (`@ngx-smz/ui-kit`, `@ngx-smz/core`, `@ngx-smz/layout`) and three demo/showcase apps (`playground`, `overview`, `demos`). Built on Angular CDK, NGXS, and Tailwind CSS. PrimeNG was removed (see `docs/primeng-exit-plan.md`); only `primeicons` remains as an icon font.
+- `pnpm run lint` — ESLint 8 (`.eslintrc.js`) over the three libs, demos and e2e.
+- `pnpm run test:smz-ui` — vitest unit tests of `@ngx-smz/core` (`projects/ngx-smz-ui/src/lib/**/*.spec.ts`).
+- `pnpm run e2e` — Playwright against `demos` (see `e2e/README.md`).
+- `pnpm run check:primeng`, `pnpm run check:legacy-grid` — regression gates.
+- CI: `.github/workflows/ci.yml` (build + lint + unit tests), `e2e-demos.yml` (Playwright), `deploy-demos-pages.yml` (GitHub Pages).
 
-### Development workflow
+## Publishing
 
-The libraries **must be built** before any demo app can be served, because apps import from `@ngx-smz/core` and `@ngx-smz/layout` via TypeScript path aliases pointing to `dist/`.
-
-0. Build `@ngx-smz/ui-kit`: `npx ng build ngx-smz-ui-kit --configuration development`
-1. Build `@ngx-smz/core`: `npx ng build ngx-smz-ui --configuration development`
-2. Build `@ngx-smz/layout`: `npx ng build ngx-smz-ui-layout --configuration development`
-3. Serve an app (e.g. demos): `npm run start:demos`
-
-For watch mode during active development, use `npm run build-watch:smz-ui` and `npm run build-watch:smz-ui-layout` in separate terminals. See `package.json` scripts and `.vscode/tasks.json` for all available commands.
-
-### Which demo app to use
-
-- **`demos`** (port 4105): Self-contained component showcase. No external backend needed. Best for testing library changes.
-- **`playground`** (port 4201): Has missing files (`@environments/environment`, `login-sso` component) that are likely gitignored. May not build without those.
-- **`overview`** (port 4104): Requires an external .NET backend at `https://localhost:44380` which is not included in this repo.
-
-### Linting
-
-ESLint is configured via `.eslintrc.js` (v8 format). The config requires `eslint@8`, `@typescript-eslint/parser@7`, `@typescript-eslint/eslint-plugin@7`, `@angular-eslint/eslint-plugin`, and `eslint-plugin-import` as devDependencies. These are not tracked in the original `package.json` — they must be installed separately.
-
-Run: `npx eslint 'projects/ngx-smz-ui/src/**/*.ts'`
-
-Note: The existing codebase has many pre-existing lint errors (indentation, no-explicit-any, etc.) — these are not regressions.
-
-### Testing
-
-No `.spec.ts` test files exist in the codebase. Karma/Jasmine infrastructure is configured in `angular.json` but unused.
-
-### Key gotchas
-
-- The `@ngx-smz/core` library build must complete **before** starting `@ngx-smz/layout` build (layout depends on core).
-- Library builds output to `dist/ngx-smz-ui` and `dist/ngx-smz-ui-layout` respectively.
-- Node.js v22 and npm 10.x are required (matches `package.json` Angular 21 dependencies).
+See `docs/publishing-prerelease.md`. Scripts: `publish:kit`, `publish:core`, `publish:layout` (`scripts/publish-smz-ui.mjs`).
 
 ## Cross-session
 

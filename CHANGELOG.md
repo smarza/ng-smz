@@ -1,6 +1,6 @@
 # Changelog — workspace ng-smz
 
-Índice dos registos de alterações por pacote publicável e secção para o **resto do monorepo** (json-render / **ui-spec**, demos, tooling).
+Índice dos registos de alterações por pacote publicável e secção para o **resto do monorepo** (ui-kit, demos, tooling).
 
 O formato segue [Keep a Changelog](https://keepachangelog.com) e [Semantic Versioning](https://semver.org).
 
@@ -10,11 +10,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com) e [Semantic Versi
 |--------|----------|
 | **@ngx-smz/core** | [`projects/ngx-smz-ui/CHANGELOG.md`](projects/ngx-smz-ui/CHANGELOG.md) |
 | **@ngx-smz/layout** | [`projects/ngx-smz-ui-layout/CHANGELOG.md`](projects/ngx-smz-ui-layout/CHANGELOG.md) |
-| **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, demos, CI, scripts | Secção **[Unreleased]** abaixo (e futuras secções versionadas neste ficheiro, se aplicável) |
+| **@ngx-smz/ui-kit**, demos, CI, scripts | Secção **[Unreleased]** abaixo (e futuras secções versionadas neste ficheiro, se aplicável) |
 
 Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [`docs/CHANGELOG-legacy-unified.md`](docs/CHANGELOG-legacy-unified.md).
 
 [Unreleased]
+
+### Workspace — limpeza antes do release 21.10.0 (ng-smz#59)
+
+O repositório passa a conter só o que é usado: as libs `@ngx-smz/ui-kit`, `@ngx-smz/core` e `@ngx-smz/layout`, o app `demos` (showcase, GitHub Pages e alvo do e2e) e os apps de tema `athena` e `hephaestus`. Removidos: as libs `@ngx-smz/ui-spec`, `ui-spec-render` e `ui-spec-host` com o demo `demo/ui-spec-demo` e a API .NET `demo/ui-spec-demo-api`; os apps `playground`, `overview`, `pwa-demo` e `e2e-builder-harness`; os specs e2e do UI Spec e do harness (os cenários de forms/dialogs/tables/login-return/layout contra o `demos` ficam); `specs/`, `.specify/` e os comandos spec-kit do Cursor; prompts e instruções do Copilot do UI Spec; a saída do `nx graph` (`graph.html`, `static/`, `.nx/`); relatórios de lint versionados (~14 MB de `.txt`); `Dockerfile`, `ng-smz.sln`, `KNOWN_BUGS.md`, `QUICK_GUIDE.md`, `package-lock.json` (o gerenciador é pnpm) e scripts/relatórios obsoletos em `scripts/`. Karma/Jasmine saem das devDependencies (só os projetos removidos usavam `ng test`; o core usa vitest); `marked`, `prismjs`, `ngx-pipes` e `@angular/service-worker` saem das dependencies por não terem uso (`animate.css` e `hover.css` ficam: o `resources/assets/scss/styles.scss` do core os importa). `package.json` ganha `build:libs` (kit → core → layout) e `lint` (todos os lints). Novo workflow `ci.yml` (build de produção das libs, vitest, `check:primeng`, build do demos; lint informativo até o baseline de ESLint pré-existente ser zerado) em todo PR; os workflows de e2e e Pages deixam de buildar os pacotes removidos. README da raiz reescrito (o anterior documentava `ngx-rbk-utils`/PrimeNG 14); READMEs dos pacotes (publicados no npm) deixam de ser o boilerplate do Angular CLI. Sem mudança de código nas libs.
 
 ### BREAKING (21.10.0-next.5) — CSS do grid legado removido (ng-smz#30)
 
