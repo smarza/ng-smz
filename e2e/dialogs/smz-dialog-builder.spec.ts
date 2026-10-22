@@ -98,34 +98,34 @@ test.describe('SmzDialogBuilder', () => {
   });
 
   for (const root of ['header-maximize', 'maximize-table']) {
-  test(`${root} restore returns to the original size and position`, async ({ page }) => {
+    test(`${root} restore returns to the original size and position`, async ({ page }) => {
 
-    await openDialogUseCase(page, root);
+      await openDialogUseCase(page, root);
 
-    const dialog = page.getByTestId(getDialogTestId(root));
-    const before = await stableBox(dialog);
+      const dialog = page.getByTestId(getDialogTestId(root));
+      const before = await stableBox(dialog);
 
-    await page.getByTestId(getDialogTestId(root, 'maximize')).click();
-    await expect(page.getByTestId(getDialogTestId(root, 'restore'))).toBeVisible();
-    const maximized = await stableBox(dialog);
-    expect(maximized.width).toBeGreaterThan(before.width);
+      await page.getByTestId(getDialogTestId(root, 'maximize')).click();
+      await expect(page.getByTestId(getDialogTestId(root, 'restore'))).toBeVisible();
+      const maximized = await stableBox(dialog);
+      expect(maximized.width).toBeGreaterThan(before.width);
 
-    // Conteudo que mede o dialog maximizado e fixa tamanho em px (tabelas, graficos...) nao pode inflar o dialog restaurado.
-    await dialog.locator('.p-dialog-content').evaluate((content) => {
-      const filler = document.createElement('div');
-      filler.style.cssText = 'width: 1150px; height: 900px; flex: none;';
-      content.appendChild(filler);
+      // Conteudo que mede o dialog maximizado e fixa tamanho em px (tabelas, graficos...) nao pode inflar o dialog restaurado.
+      await dialog.locator('.p-dialog-content').evaluate((content) => {
+        const filler = document.createElement('div');
+        filler.style.cssText = 'width: 1150px; height: 900px; flex: none;';
+        content.appendChild(filler);
+      });
+
+      await page.getByTestId(getDialogTestId(root, 'restore')).click();
+      await expect(page.getByTestId(getDialogTestId(root, 'maximize'))).toBeVisible();
+
+      const after = await stableBox(dialog);
+      expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after.height - before.height)).toBeLessThanOrEqual(1);
     });
-
-    await page.getByTestId(getDialogTestId(root, 'restore')).click();
-    await expect(page.getByTestId(getDialogTestId(root, 'maximize'))).toBeVisible();
-
-    const after = await stableBox(dialog);
-    expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
-    expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(after.height - before.height)).toBeLessThanOrEqual(1);
-  });
   }
 
   test('close-dialog custom button test id closes the dialog', async ({ page }) => {

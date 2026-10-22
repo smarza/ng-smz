@@ -102,7 +102,8 @@ export class ThemeSwitcherComponent {
   private update(patch: Partial<ThemeState>): void {
     this.state.update((current) => ({ ...current, ...patch }));
     this.apply();
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state())); } catch { /* sem storage */ }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state())); }
+    catch { /* sem storage */ }
   }
 
   private apply(): void {
@@ -122,7 +123,8 @@ export class ThemeSwitcherComponent {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       return raw ? { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<ThemeState>) } : { ...DEFAULT_STATE };
-    } catch {
+    }
+    catch {
       return { ...DEFAULT_STATE };
     }
   }
