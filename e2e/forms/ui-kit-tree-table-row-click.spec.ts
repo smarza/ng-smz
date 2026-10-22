@@ -1,7 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
-const rows = (page: Page) => page.locator('[data-testid="tt-row"] tbody tr');
-const log = (page: Page) => page.getByTestId('tt-row-log');
+const rows = (page: Page): Locator => page.locator('[data-testid="tt-row"] tbody tr');
+const log = (page: Page): Locator => page.getByTestId('tt-row-log');
 
 test.describe('ui-tree-table: expandOnRowClick e area da seta', () => {
   test.beforeEach(async ({ page }) => {
