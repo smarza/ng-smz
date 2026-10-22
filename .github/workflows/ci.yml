@@ -41,9 +41,7 @@ jobs:
           pnpm run build-prod-smz-ui
           pnpm run build-prod-smz-ui-layout
 
-      # Informational until the pre-existing ESLint baseline is zeroed (kit passes; core, layout, demos and e2e still carry old style errors).
       - name: Lint
-        continue-on-error: true
         run: pnpm run lint
 
       - name: Unit tests (@ngx-smz/core)
