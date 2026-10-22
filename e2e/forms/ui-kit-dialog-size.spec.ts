@@ -34,7 +34,7 @@ test.describe('dialog: largura em % e relativa a viewport', () => {
     await page.getByTestId('dlg-pct-60').click();
     const dialog = page.locator('.cdk-overlay-container [role="dialog"]');
     await expect(dialog).toBeVisible();
-    const box = async () => {
+    const box = async (): Promise<{ x: number; y: number; width: number; height: number }> => {
       let previous = await dialog.boundingBox();
       for (let attempt = 0; attempt < 20; attempt += 1) {
         await page.waitForTimeout(100);
