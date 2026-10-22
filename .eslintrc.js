@@ -11,16 +11,10 @@ module.exports = {
         "project": [
             "./e2e/tsconfig.eslint.json",
             "./projects/demos/tsconfig.app.eslint.json",
-            "./demo/ui-spec-demo/tsconfig.app.eslint.json",
             "./projects/ngx-smz-ui/tsconfig.lib.json",
+            "./projects/ngx-smz-ui/tsconfig.spec.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
             "./projects/ngx-smz-ui-kit/tsconfig.lib.json",
-            "./projects/ngx-smz-ui-spec-render/tsconfig.eslint.json",
-            "./projects/ngx-smz-ui-spec/tsconfig.eslint.json",
-            "./projects/ngx-smz-ui-spec-host/tsconfig.eslint.json",
-            "./projects/overview/tsconfig.app.eslint.json",
-            "./projects/playground/tsconfig.app.eslint.json",
-            "./projects/pwa-demo/tsconfig.app.eslint.json",
             "./projects/athena/tsconfig.app.eslint.json",
             "./projects/hephaestus/tsconfig.app.eslint.json"
         ],

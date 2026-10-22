@@ -7,6 +7,9 @@ import {
 import { Observable, of } from 'rxjs';
 import { UntypedFormControl } from '@angular/forms';
 
+/** Data fixa para os defaults de calendario: os baselines visuais do e2e (e2e/layout) foram gerados em 17/10/2026 e `new Date()` mudava o screenshot a cada dia. */
+const DEMO_DEFAULT_DATE = new Date(2026, 9, 17);
+
 export interface FormUseCase {
   id: string;
   title: string;
@@ -99,7 +102,7 @@ function buildAllInputs(): FormConfig {
           .input
         .group
 
-      .calendar('info_input2', 'Date', new Date())
+      .calendar('info_input2', 'Date', DEMO_DEFAULT_DATE)
         .setLayout('EXTRA_SMALL', 4)
         .validators()
           .required()
@@ -180,7 +183,7 @@ function buildCalendar(): FormConfig {
       .calendar('input1', 'I\'m not required')
         .group
 
-      .calendar('input2', 'With default', new Date())
+      .calendar('input2', 'With default', DEMO_DEFAULT_DATE)
         .group
 
       .calendar('input3', 'I\'m required')
