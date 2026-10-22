@@ -6,6 +6,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### Alterado
+
+- **Tipagens (sem mudança de comportamento, ng-smz#61)**: `LoggingService`/`ScopedLogger` recebem `message?: unknown, ...optionalParams: unknown[]` em vez de `any`; `provideSmzUILayout` passa a ter uma única assinatura com `resolveHasClaim` opcional (mesmas chamadas); `LayoutService.overlayOpen$` é `Observable<null>`; `AppLayout.menuOutsideClickListener` é `(() => void) | null`. Membros sem modificador ganham `public`.
+
 [21.2.0] - 2026-09-09
 
 ### Adicionado
