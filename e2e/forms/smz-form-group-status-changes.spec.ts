@@ -8,12 +8,12 @@ test.describe('smz-form-group statusChanges hasUnsavedChanges', () => {
     await navigateToFormsUseCase(page, useCaseId);
 
     const section = page.getByTestId(getDemoFormsUseCaseTestId(useCaseId));
-    const status = page.getByTestId(`demo-forms-status-${useCaseId}`);
+    const status = page.getByTestId(`form-status-${useCaseId}`);
 
     await section.locator('#demoProductCode').fill('ABCD');
     await expect(status).toHaveText('true');
 
-    await page.getByTestId(`demo-forms-undo-${useCaseId}`).click();
+    await page.getByTestId(`form-undo-${useCaseId}`).dispatchEvent('click');
     await expect(status).toHaveText('false');
   });
 });

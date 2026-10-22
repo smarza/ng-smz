@@ -21,10 +21,10 @@
             (initialStateChanged)="onInitialStateChanged($any($event))"
             (previousStateChanged)="onPreviousStateChanged($any($event))"
             (statusChanges)="onStatusChanges(useCase.id, $any($event))" />
-          <p class="demos-form-status">
+          <p class="demos-form-status" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">
             hasUnsavedChanges:
-            <strong [attr.data-testid]="'demo-forms-status-' + useCase.id">{{ hasUnsavedChangesByUseCaseId()[useCase.id] ?? 'n/a' }}</strong>
-            <button type="button" [attr.data-testid]="'demo-forms-undo-' + useCase.id" (click)="formGroup.undoChanges()">Undo</button>
+            <strong [attr.data-testid]="'form-status-' + useCase.id">{{ hasUnsavedChangesByUseCaseId()[useCase.id] ?? 'n/a' }}</strong>
+            <button type="button" [attr.data-testid]="'form-undo-' + useCase.id" (click)="formGroup.undoChanges()">Undo</button>
           </p>
         </div>
       }
