@@ -101,15 +101,13 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
   </div>
   }`
 })
-export class AppTopbar
-{
+export class AppTopbar {
   public data: Signal<Topbar> = inject(SMZ_UI_LAYOUT_CONFIG).topbar;
   public layoutService: LayoutService = inject(LayoutService);
   public navigationService: NavigationService = inject(NavigationService);
   public pageTitleService: PageTitleService = inject(PageTitleService);
 
-  toggleDarkMode()
-  {
+  toggleDarkMode() {
     this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
   }
 

@@ -31,8 +31,7 @@ interface MenuChangeEvent
 @Injectable({
   providedIn: 'root'
 })
-export class LayoutService
-{
+export class LayoutService {
   private readonly config = inject(SMZ_UI_LAYOUT_CONFIG);
 
   layoutConfig = this.config.layout;
@@ -71,23 +70,18 @@ export class LayoutService
 
   private initialized = false;
 
-  constructor()
-  {
-    effect(() =>
-    {
+  constructor() {
+    effect(() => {
       const config = this.layoutConfig();
-      if (config)
-      {
+      if (config) {
         this.onConfigUpdate();
       }
     });
 
-    effect(() =>
-    {
+    effect(() => {
       const config = this.layoutConfig();
 
-      if (!this.initialized || !config)
-      {
+      if (!this.initialized || !config) {
         this.initialized = true;
         return;
       }
@@ -96,102 +90,83 @@ export class LayoutService
     });
   }
 
-  private handleDarkModeTransition(config: LayoutConfig): void
-  {
-    if ((document as any).startViewTransition)
-    {
+  private handleDarkModeTransition(config: LayoutConfig): void {
+    if ((document as any).startViewTransition) {
       this.startViewTransition(config);
-    } else
-    {
+    }
+    else {
       this.toggleDarkMode(config);
       this.onTransitionEnd();
     }
   }
 
-  private startViewTransition(config: LayoutConfig): void
-  {
-    const transition = (document as any).startViewTransition(() =>
-    {
+  private startViewTransition(config: LayoutConfig): void {
+    const transition = (document as any).startViewTransition(() => {
       this.toggleDarkMode(config);
     });
 
     transition.ready
-      .then(() =>
-      {
+      .then(() => {
         this.onTransitionEnd();
       })
       .catch(() => { });
   }
 
-  toggleDarkMode(config?: LayoutConfig): void
-  {
+  toggleDarkMode(config?: LayoutConfig): void {
     const _config = config || this.layoutConfig();
-    if (_config.darkTheme)
-    {
+    if (_config.darkTheme) {
       document.documentElement.classList.add('app-dark');
-    } else
-    {
+    }
+    else {
       document.documentElement.classList.remove('app-dark');
     }
   }
 
-  private onTransitionEnd()
-  {
+  private onTransitionEnd() {
     this.transitionComplete.set(true);
-    setTimeout(() =>
-    {
+    setTimeout(() => {
       this.transitionComplete.set(false);
     });
   }
 
-  onMenuToggle()
-  {
-    if (this.isOverlay())
-    {
+  onMenuToggle() {
+    if (this.isOverlay()) {
       this.layoutState.update((prev) => ({ ...prev, overlayMenuActive: !this.layoutState().overlayMenuActive }));
 
-      if (this.layoutState().overlayMenuActive)
-      {
+      if (this.layoutState().overlayMenuActive) {
         this.overlayOpen.next(null);
       }
     }
 
-    if (this.isDesktop())
-    {
+    if (this.isDesktop()) {
       this.layoutState.update((prev) => ({ ...prev, staticMenuDesktopInactive: !this.layoutState().staticMenuDesktopInactive }));
-    } else
-    {
+    }
+    else {
       this.layoutState.update((prev) => ({ ...prev, staticMenuMobileActive: !this.layoutState().staticMenuMobileActive }));
 
-      if (this.layoutState().staticMenuMobileActive)
-      {
+      if (this.layoutState().staticMenuMobileActive) {
         this.overlayOpen.next(null);
       }
     }
   }
 
-  isDesktop()
-  {
+  isDesktop() {
     return window.innerWidth > 991;
   }
 
-  isMobile()
-  {
+  isMobile() {
     return !this.isDesktop();
   }
 
-  onConfigUpdate()
-  {
+  onConfigUpdate() {
     this.configUpdate.next(this.layoutConfig());
   }
 
-  onMenuStateChange(event: MenuChangeEvent)
-  {
+  onMenuStateChange(event: MenuChangeEvent) {
     this.menuSource.next(event);
   }
 
-  reset()
-  {
+  reset() {
     this.resetSource.next(true);
   }
 }
