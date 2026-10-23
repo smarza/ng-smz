@@ -115,7 +115,8 @@ jobs:
               continue
             fi
 
-            args=(publish "${dir}" --tag "${DIST_TAG}" --access public --provenance)
+            # Provenance exige repositorio publico (E422 em repositorio privado); com OIDC o npm a ativaria sozinho, por isso o flag explicito.
+            args=(publish "${dir}" --tag "${DIST_TAG}" --access public --provenance=false)
             if [[ "${DRY_RUN}" == "true" ]]; then args+=(--dry-run); fi
             echo "Publicando ${name}@${version} com a tag ${DIST_TAG}..."
             npm "${args[@]}"
