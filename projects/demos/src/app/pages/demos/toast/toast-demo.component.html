@@ -1,0 +1,55 @@
+<h1 class="demos-page-title">Toast</h1>
+<p class="demos-page-lead">
+  <code>ui-toast</code> do ui-kit (mensagens do <code>SmzMessageService</code>) e a API do core (<code>ToastService</code> e <code>ToastActions</code>).
+  Alterne o tema claro/escuro no seletor do topo para conferir o contraste.
+</p>
+
+<ui-toast key="demo-pos" [position]="position()"></ui-toast>
+<ui-toast key="demo-style" position="top-center" [style]="styleDemo"></ui-toast>
+
+<section class="demos-demo-section">
+  <h2 id="tipos">Tipos (ui-toast)</h2>
+  <div class="demos-demo-section__example flex flex-wrap gap-2" data-testid="kit-types">
+    @for (severity of severities; track severity) {
+      <button smzButton [label]="severity" variant="outlined" [attr.data-testid]="'kit-' + severity" (click)="kit(severity)"></button>
+    }
+  </div>
+  <app-demo-code-block [code]="kitSnippet" />
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="opcoes">Opções</h2>
+  <div class="demos-demo-section__example flex flex-wrap gap-2" data-testid="kit-options">
+    <button smzButton label="Só summary" variant="outlined" data-testid="opt-summary" (click)="kit('info', { detail: undefined })"></button>
+    <button smzButton label="Só detail" variant="outlined" data-testid="opt-detail" (click)="kit('info', { summary: undefined })"></button>
+    <button smzButton label="Com ícone" variant="outlined" data-testid="opt-icon" (click)="kit('warn', { icon: 'fa-solid fa-triangle-exclamation' })"></button>
+    <button smzButton label="Não fechável" variant="outlined" data-testid="opt-not-closable" (click)="kit('success', { closable: false })"></button>
+    <button smzButton label="Life 8s" variant="outlined" data-testid="opt-life" (click)="kit('info', { life: 8000 })"></button>
+    <button smzButton label="Sticky" variant="outlined" data-testid="opt-sticky" (click)="kit('error', { sticky: true })"></button>
+    <button smzButton label="Texto longo (alerta)" variant="outlined" data-testid="opt-long" (click)="kit('warn', { summary: 'ALERTA', detail: 'Não é possível gerar relatório de comissões se algum pedido possui pagamentos sem informação do valor líquido. Pedidos com problema: PV-006767', sticky: true })"></button>
+    <button smzButton label="styleClass / style" variant="outlined" data-testid="opt-style" (click)="kit('success', { key: 'demo-style', styleClass: 'italic' })"></button>
+    <button smzButton label="Limpar todos" severity="secondary" data-testid="clear-all" (click)="clearAll()"></button>
+  </div>
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="posicoes">Posições</h2>
+  <div class="demos-demo-section__example flex flex-wrap gap-2" data-testid="kit-positions">
+    @for (position of positions; track position) {
+      <button smzButton [label]="position" variant="outlined" severity="secondary" [attr.data-testid]="'pos-' + position" (click)="atPosition(position)"></button>
+    }
+  </div>
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="core">API do core</h2>
+  <div class="demos-demo-section__example flex flex-wrap gap-2" data-testid="core-types">
+    <button smzButton label="ToastActions.Success" severity="success" variant="outlined" data-testid="core-success" (click)="core('success')"></button>
+    <button smzButton label="ToastActions.Info" variant="outlined" data-testid="core-info" (click)="core('info')"></button>
+    <button smzButton label="ToastActions.Warning" severity="warning" variant="outlined" data-testid="core-warning" (click)="core('warning')"></button>
+    <button smzButton label="ToastActions.Error" severity="danger" variant="outlined" data-testid="core-error" (click)="core('error')"></button>
+    <button smzButton label="ToastActions.Custom" severity="secondary" variant="outlined" data-testid="core-custom" (click)="coreCustom()"></button>
+    <button smzButton label="ToastService.add" severity="secondary" variant="outlined" data-testid="core-service" (click)="service()"></button>
+  </div>
+  <app-demo-code-block [code]="coreSnippet" />
+</section>

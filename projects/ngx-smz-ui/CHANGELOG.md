@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.0-next.16] - 2026-10-23
+
+### Corrigido
+
+- **Toasts (`ToastService`, `ToastActions.*`) / contraste**: o `ui-toast` do ui-kit passa a ter fundo opaco e texto em `ui-fg` (contraste ≥ 4.5:1 em todas as severidades, tema claro e escuro). O toast de alerta (warn) tinha texto laranja sobre fundo laranja translúcido (~1.9:1). Sem mudança de API; a causa estava na lib, não no CSS do consumidor (ng-smz#66).
+
 [21.10.0-next.15] - 2026-10-22
 
 ### Adicionado

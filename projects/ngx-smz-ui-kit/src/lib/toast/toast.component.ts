@@ -1,6 +1,6 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, input, viewChild } from '@angular/core';
-import { SMZ_SOFT_TONE, SmzSeverity } from '../core/severity';
+import { SmzSeverity } from '../core/severity';
 import { SmzMessageService, SmzToastMessage } from './message.service';
 
 export type SmzToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'center';
@@ -22,6 +22,19 @@ const SEVERITY_TONE: Record<string, SmzSeverity> = {
   error: 'danger',
   secondary: 'secondary',
   contrast: 'secondary',
+};
+
+/**
+ * Fundo opaco (surface-2) com tinta da severidade por cima (gradiente de uma cor so) e faixa lateral na cor da severidade.
+ * O texto e o icone usam `text-ui-fg` (contraste AA em qualquer tema); a severidade fica na tinta, na borda e na faixa.
+ * Strings literais para o Tailwind encontrar no scan.
+ */
+const TOAST_TONE: Record<SmzSeverity, string> = {
+  primary: 'border-ui-primary/50 border-l-ui-primary bg-[linear-gradient(rgb(var(--smz-color-primary)/0.12),rgb(var(--smz-color-primary)/0.12))]',
+  secondary: 'border-ui-line-strong border-l-ui-fg-muted bg-[linear-gradient(rgb(var(--smz-color-fg-muted)/0.1),rgb(var(--smz-color-fg-muted)/0.1))]',
+  success: 'border-ui-success/50 border-l-ui-success bg-[linear-gradient(rgb(var(--smz-color-success)/0.12),rgb(var(--smz-color-success)/0.12))]',
+  warning: 'border-ui-warning/60 border-l-ui-warning bg-[linear-gradient(rgb(var(--smz-color-warning)/0.14),rgb(var(--smz-color-warning)/0.14))]',
+  danger: 'border-ui-danger/50 border-l-ui-danger bg-[linear-gradient(rgb(var(--smz-color-danger)/0.12),rgb(var(--smz-color-danger)/0.12))]',
 };
 
 const DEFAULT_LIFE = 3000;
@@ -48,7 +61,7 @@ const DEFAULT_LIFE = 3000;
         <div
           role="alert"
           aria-live="assertive"
-          class="pointer-events-auto flex items-start gap-3 rounded-overlay border px-4 py-3 font-ui shadow-overlay"
+          class="pointer-events-auto flex items-start gap-3 rounded-overlay border border-l-4 bg-ui-surface-2 px-4 py-3 font-ui text-ui-fg shadow-overlay"
           [class]="toneClasses(message)"
           [ngClass]="message.styleClass"
           (mouseenter)="pause(message)"
@@ -68,7 +81,8 @@ const DEFAULT_LIFE = 3000;
           @if (message.closable !== false) {
             <button
               type="button"
-              class="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-ui hover:bg-ui-fg/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+              class="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui
+                hover:bg-ui-fg/10 hover:text-ui-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
               aria-label="Fechar"
               (click)="close(message)"
             >
@@ -124,7 +138,7 @@ export class SmzToastContainerComponent {
 
   protected toneClasses(message: SmzToastMessage): string {
     const tone = SEVERITY_TONE[message.severity ?? 'info'] ?? 'primary';
-    return `${SMZ_SOFT_TONE[tone]} bg-ui-surface-2`;
+    return TOAST_TONE[tone] ?? TOAST_TONE.primary;
   }
 
   protected close(message: SmzToastMessage): void {
