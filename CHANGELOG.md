@@ -20,6 +20,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 Os três pacotes sobem para `21.10.0-next.16`. **Causa raiz (lib, não CSS do consumidor):** `toneClasses()` concatenava `SMZ_SOFT_TONE` (texto na cor da severidade, fundo `/10`) com `bg-ui-surface-2`; as duas utilidades de `background-color` competiam pela ordem do CSS gerado e, quando a tinta vencia, o fundo ficava translúcido sobre a página. Texto na cor da severidade sobre a tinta dava contraste de 1.91:1 (warning, claro), 2.83:1 (success, claro), 3.96:1 (danger, claro e escuro) e 4.31:1 (primary, claro), todos abaixo de AA 4.5:1. **Correção (sem mudança de API):** fundo opaco `surface-2` com a tinta como `linear-gradient` por cima, texto/ícone/botão fechar em `ui-fg`/`ui-fg-muted` (≥ 13:1 nos dois temas) e a severidade na borda e numa faixa lateral de 4px. `SMZ_SOFT_TONE` (usado por `ui-message`) não foi alterado. Nova página `toast` no demos (todos os tipos/opções do `ui-toast`, 7 posições e a API do core) e e2e `e2e/toast/toast-demo.spec.ts` (visibilidade, `role="alert"`, fundo opaco e contraste AA em tema claro e escuro).
 
+### CI — e2e em 4 shards paralelos
+
+O `e2e-demos.yml` passa a rodar o Playwright em 4 shards (um runner por shard, 1 worker cada). A suíte serial levava ~18 min (244 testes, 1 worker); cada shard leva ~5 min. O job de regeneração de baselines (`update_baselines`) ficou separado e sem shards. Execuções antigas do mesmo PR passam a ser canceladas.
+
 ### 21.10.0-next.15 — ícone e gap no rodapé do dialog
 
 Os três pacotes sobem para `21.10.0-next.15`. `@ngx-smz/core`: `setIcon` nos botões custom do rodapé e `--smz-dialog-footer-gap` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `icon-buttons`/`footer-gap` e e2e `e2e/dialogs/dialog-footer-icon-gap.spec.ts`.
