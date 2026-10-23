@@ -30,7 +30,7 @@ O `e2e-demos.yml` passa a rodar o Playwright em 4 shards (um runner por shard, 1
 
 ### CI — publicação automática no npm
 
-Novo workflow `publish.yml`: push em `staging` publica `@ngx-smz/ui-kit|core|layout` com a tag `next` e push em `main` publica com `latest`, só para versões ainda não publicadas, via npm Trusted Publishing (OIDC, sem token) e com provenance. Os três `package.json` ganham o campo `repository` (exigido pela provenance). Guia em `docs/publishing-prerelease.md` (opção C).
+Novo workflow `publish.yml`: push em `staging` publica `@ngx-smz/ui-kit|core|layout` com a tag `next` e push em `main` publica com `latest`, só para versões ainda não publicadas, via npm Trusted Publishing (OIDC, sem token). Sem provenance: o npm só a aceita em repositórios públicos. Os três `package.json` ganham o campo `repository` (boa prática e requisito de provenance se o repositório virar público). Guia em `docs/publishing-prerelease.md` (opção C).
 
 ### 21.10.0-next.15 — ícone e gap no rodapé do dialog
 
