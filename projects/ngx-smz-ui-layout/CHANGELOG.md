@@ -6,6 +6,12 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+[21.2.1] - 2026-10-23
+
+### Alterado
+
+- Versão publicada junto com `@ngx-smz/core` `21.8.1`. Sem mudanças funcionais no layout.
+
 [21.2.0] - 2026-09-09
 
 ### Adicionado
