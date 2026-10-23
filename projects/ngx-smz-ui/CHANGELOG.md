@@ -6,6 +6,13 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.0-next.15] - 2026-10-22
+
+### Adicionado
+
+- **Dialog / botões custom do rodapé**: `SmzDialogCustomButton.icon` e `SmzDialogCustomButtonBuilder.setIcon('fa-solid fa-plus')` renderizam o ícone antes do rótulo.
+- **Dialog / espaçamento do rodapé**: o gap entre botões do rodapé agora é a variável CSS `--smz-dialog-footer-gap` (padrão `0.5rem`, igual ao `gap-2` anterior). Ex.: `:root { --smz-dialog-footer-gap: 1rem; }`.
+
 [21.10.0-next.14] - 2026-10-22
 
 ### Corrigido

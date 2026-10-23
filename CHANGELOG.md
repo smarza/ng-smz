@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.15 — ícone e gap no rodapé do dialog
+
+Os três pacotes sobem para `21.10.0-next.15`. `@ngx-smz/core`: `setIcon` nos botões custom do rodapé e `--smz-dialog-footer-gap` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `icon-buttons`/`footer-gap` e e2e `e2e/dialogs/dialog-footer-icon-gap.spec.ts`.
+
 ### 21.10.0-next.14 — fix `smz-form-group` `statusChanges.hasUnsavedChanges`
 
 Os três pacotes sobem para `21.10.0-next.14`. `@ngx-smz/core`: `statusChanges` e `getData()` passam a reportar `hasUnsavedChanges: true` quando o formulário foi alterado (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Novo spec vitest (`form-viewdata.spec.ts`), o demo `forms` mostra o último `hasUnsavedChanges` emitido com um botão Undo, e o e2e `e2e/forms/smz-form-group-status-changes.spec.ts` cobre editar → `true` e `undoChanges()` → `false`.

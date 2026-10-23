@@ -1,10 +1,10 @@
 @if (dialogConfig.data._context; as context) {
   <ui-toolbar class="smz-dialog-footer">
-    <div class="flex flex-wrap items-center justify-end gap-2">
+    <div class="flex flex-wrap items-center justify-end smz-dialog-footer-actions">
       @if (context.customButtonsOrder == null || context.customButtonsOrder === 'first') {
         @for (customButton of context.customButtons; track customButton) {
           @if (customButton.visible == null || customButton.visible) {
-            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
+            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [icon]="customButton.icon" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
             </button>
           }
         }
@@ -32,7 +32,7 @@
         @for (customButton of context.customButtons; track customButton) {
           <!-- DependsOnValidation -->
           @if (customButton.visible == null || customButton.visible) {
-            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
+            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [icon]="customButton.icon" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
             </button>
           }
         }
