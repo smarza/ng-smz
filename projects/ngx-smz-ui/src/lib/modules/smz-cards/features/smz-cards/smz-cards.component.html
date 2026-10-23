@@ -14,10 +14,12 @@
                 @if (headerTemplate != null) {
                   <ng-container *ngTemplateOutlet="headerTemplate; context: { $implicit: state }"></ng-container>
                 }
-                <ui-icon-field class="p-input-icon-left  mb-2 md:mb-0">
-                  <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
-                  <input type="search" smzInputText [placeholder]="state.locale.globalSearch.placeholder" (input)="dataView.filter($any($event.target).value)">
-                </ui-icon-field>
+                @if (state.view.showGlobalFilter) {
+                  <ui-icon-field class="p-input-icon-left  mb-2 md:mb-0">
+                    <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
+                    <input type="search" smzInputText [placeholder]="state.locale.globalSearch.placeholder" (input)="filterGlobally($any($event.target).value)">
+                  </ui-icon-field>
+                }
                 @if (state.sources.length > 0) {
                   <ui-select appendTo="body" [options]="state.sources" dataKey="key" [(ngModel)]="state.selectedSource" optionLabel="label" (changed)="updateMainSource($event)"></ui-select>
                 }
