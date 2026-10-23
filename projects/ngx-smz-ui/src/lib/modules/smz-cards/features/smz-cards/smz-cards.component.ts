@@ -3,7 +3,7 @@ import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetecto
 import { isEmpty } from 'lodash-es';
 import { PrimeTemplate } from 'primeng/api';
 import { DataView } from 'primeng/dataview';
-import { SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
+import { hasCardsGlobalFilterPaths, SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
 
 @Component({
   selector: 'smz-ui-cards',
@@ -77,5 +77,13 @@ export class SmzCardsComponent implements OnInit, AfterContentInit, AfterViewIni
   public updateMainSource(event: { value: SmzCardsSource<any> }): void {
     this.state.items$ = event.value.items$;
     this.cdr.markForCheck();
+  }
+
+  public filterGlobally(value: string): void {
+    if (!hasCardsGlobalFilterPaths(this.state?.view?.filterBy)) {
+      return;
+    }
+
+    this.dataView.filter(value);
   }
 }
