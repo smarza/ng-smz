@@ -163,6 +163,56 @@
    "pr": 0
   },
   {
+   "path": "[data-testid=\"footer-totals\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 527.1,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"footer-only\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 151.8,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-selectable\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 781.1,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"single-selection\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 449.3,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"selection-clear\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 25.6,
+   "h": 449.3,
+   "pl": 0,
+   "pr": 0
+  },
+  {
    "path": "[data-testid=\"basic\"] > p-table > div > ui-paginator > nav",
    "cls": "flex flex-wrap items-center justify-center gap-1",
    "fx": 0,
@@ -294,6 +344,46 @@
   },
   {
    "path": "[data-testid=\"row-expansion\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 108,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"footer-totals\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 108,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-selectable\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 108,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"single-selection\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 108,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"selection-clear\"] > p-table > div > ui-paginator > nav",
    "cls": "flex flex-wrap items-center justify-center gap-1",
    "fx": 0,
    "fw": 1,

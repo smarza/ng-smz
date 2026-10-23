@@ -278,6 +278,20 @@ export interface SmzTableState {
      */
     rowSelection: {
       /**
+       * 'multiple' (default): checkbox in each row. 'single': radio button in each row, only one item selected;
+       * the callback and the `selectionChange` output receive the item (or null) instead of an array.
+       */
+      mode?: 'multiple' | 'single';
+      /**
+       * Decides which rows can be selected. Rows for which it returns false have a disabled checkbox/radio
+       * and are ignored by the header 'select all' checkbox.
+       */
+      isRowSelectable?: (item: any) => boolean;
+      /**
+       * Internal: used by the table component to hand its selection controls to the builder handle
+       */
+      attach?: (controls: { clear: () => void; get: () => any } | null) => void;
+      /**
        * Controls the visibility of the button that alternates between
        * no selection and multi selection
        */
@@ -292,7 +306,7 @@ export interface SmzTableState {
        * This can be used, for instance, in the case you want to open a
        * side bar when the multi selection is activated
        */
-      callback?: (selection: any[]) => void;
+      callback?: (selection: any) => void;
       /**
        * Controls whether the multi selection is enabled or not
        * Use this when you want to control this through the code instead
@@ -316,6 +330,17 @@ export interface SmzTableState {
      * Controls de visibility of the header area
      */
     isVisible?: boolean;
+  };
+
+  /**
+   * Behavior of the footer (totals row). The row itself is configured per column (`SmzTableColumn.footer`)
+   */
+  footer?: {
+    /**
+     * When true only the header and the footer are rendered; the body rows are hidden (summary tables).
+     * The footer totals are still computed from the table items.
+     */
+    hideBody?: boolean;
   };
 
   columns: SmzTableColumn[];

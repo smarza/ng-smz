@@ -1,7 +1,7 @@
 import { SmzContentType, SmzCustomContent, SmzDataTransform, SmzExportableContentType, SmzIconContent } from '../../modules/smz-tables/models/content-types';
 import { SmzEditableType } from '../../modules/smz-tables/models/editable-types';
 import { SmzFilterType } from '../../modules/smz-tables/models/filter-types';
-import { SmzTableColumn } from '../../modules/smz-tables/models/table-column';
+import { SmzTableColumn, SmzTableFooterAggregate } from '../../modules/smz-tables/models/table-column';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzContentActionsBuilder } from './column-content-action-builder';
 import { SmzEditableCollectionBuilder } from './editable-builder';
@@ -161,12 +161,37 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
-  public useSubTotal(): T {
-    if (!this.tableRef.tableState.caption.exportToExcel.isButtonVisible) {
-      throw Error('You need to call \'enableExportToExcel\' before');
-    }
-
+  /**
+   * Shows a totals row in the table footer with the aggregate of this column (sum by default) over the
+   * filtered items, and marks the column to have a subtotal in the excel export.
+   * Totals cover all the items, not only the current page.
+   */
+  public useSubTotal(options: { aggregate?: SmzTableFooterAggregate; compute?: (items: TData[]) => number | string; format?: (value: number | string) => string; label?: string; styleClass?: string } = {}): T {
     this.columnRef.hasSubTotal = true;
+    this.columnRef.footer = {
+      ...this.columnRef.footer,
+      isEnabled: true,
+      aggregate: options.aggregate ?? 'sum',
+      compute: options.compute as ((items: unknown[]) => number | string) | undefined,
+      format: options.format,
+      label: options.label ?? this.columnRef.footer?.label,
+      styleClass: options.styleClass ?? this.columnRef.footer?.styleClass
+    };
+    return this.that;
+  }
+
+  /**
+   * Static text for the footer cell of this column (ie. 'Total'), without an aggregate.
+   * Combine with `useSubTotal()` on other columns.
+   */
+  public setFooterLabel(label: string, styleClass: string = ''): T {
+    this.columnRef.footer = {
+      aggregate: 'sum',
+      ...this.columnRef.footer,
+      isEnabled: this.columnRef.footer?.isEnabled ?? false,
+      label,
+      styleClass
+    };
     return this.that;
   }
 

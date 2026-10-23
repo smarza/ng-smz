@@ -190,6 +190,8 @@ Assuma `.withTableTestId('products')`, linha com `id: 'notebook-pro'`, coluna `n
 | `{id}-create` | `products-create` | Criar (modo editável) |
 | `{id}-row-selection` | `products-row-selection` | Toggle de seleção de linhas |
 | `{id}-row-expansion` | `products-row-expansion` | Toggle de expansão de linhas |
+| `{id}-footer` | `products-footer` | Linha `<tr>` do rodapé de totais (`useSubTotal` / `setFooterLabel`) |
+| `{id}-footer-{field}` | `products-footer-price` | Célula `<td>` do rodapé da coluna |
 | `{id}-clear-filters` | `products-clear-filters` | Limpar filtros |
 | `{id}-column-visibility` | `products-column-visibility` | Multiselect de colunas |
 | `{id}-search` | `products-search` | Input de pesquisa global |

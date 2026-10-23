@@ -12,6 +12,21 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 - **Toasts (`ToastService`, `ToastActions.*`) / contraste**: o `ui-toast` do ui-kit passa a ter fundo opaco e texto em `ui-fg` (contraste ≥ 4.5:1 em todas as severidades, tema claro e escuro). O toast de alerta (warn) tinha texto laranja sobre fundo laranja translúcido (~1.9:1). Sem mudança de API; a causa estava na lib, não no CSS do consumidor (ng-smz#66).
 
+[21.10.0-next.17] - 2026-10-23
+
+### Adicionado (smarza/ng-smz#65)
+
+- **Tabela / rodapé de totais**: `useSubTotal(options?)` no builder de coluna agora renderiza uma linha de rodapé na `smz-ui-table` com o agregado da coluna sobre os itens filtrados (todos, não só a página). `options`: `aggregate` (`'sum'` padrão, `'avg'`, `'count'`, `'min'`, `'max'`), `compute(items)`, `format(value)`, `label`, `styleClass`. Colunas de moeda formatam como `R$ 1.234,50`. `useSubTotal()` não exige mais `enableExportToExcel()` e continua marcando `hasSubTotal` para a exportação. Novo `setFooterLabel('Total')` na coluna (texto estático no rodapé). Funções puras exportadas: `computeFooterValue`, `formatFooterValue`, `hasFooter`.
+- **Tabela / só rodapé**: `SmzTableBuilder.footerOnly()` esconde as linhas do corpo e a paginação e mantém cabeçalho + rodapé (tabelas-resumo).
+- **Tabela / seleção por linha**: `setRowSelectable((item) => boolean)` desabilita o checkbox/radio das linhas (e o "selecionar todos" as ignora).
+- **Tabela / seleção única**: `allowSingleSelection(callback?)` usa radio por linha; o callback e o output `selectionChange` recebem o item (ou `null`).
+- **Tabela / limpar seleção**: `new SmzTableSelectionHandle()` + `builder.useSelectionHandle(handle)`; `handle.clear()` limpa a seleção (e dispara o callback), `handle.selection` lê a atual. O componente também expõe `clearSelection()`.
+- **Dialog / ordem dos botões custom**: `buttons().customButtonsOrder('first' | 'last')`, no lugar de atribuir `dialog.customButtonsOrder` depois do `build()`.
+
+### Fora de escopo
+
+- Paginação alternável em tempo de execução (item 4 do issue): não incluída; `usePagination()` continua sendo decidido no builder.
+
 [21.10.0-next.15] - 2026-10-22
 
 ### Adicionado

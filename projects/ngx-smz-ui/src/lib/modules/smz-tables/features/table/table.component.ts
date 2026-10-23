@@ -4,6 +4,7 @@ import { SmzContentType, SmzExportableContentType } from '../../models/content-t
 import { SmzFilterType } from '../../models/filter-types';
 import { SmzTableState, SmzTableContext, SmzTableViewportStateData } from '../../models/table-state';
 import { SmzTableColumn } from '../../models/table-column';
+import { hasFooter } from '../../models/table-footer';
 import { SmzEditableType } from '../../models/editable-types';
 import { TableEditableService } from '../../services/table-editable.service';
 import { TableFormsService } from '../../services/table-forms.service';
@@ -64,7 +65,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   public emptyActionsTemplate: TemplateRef<any>;
   public emptyStateTemplate: TemplateRef<any>;
   public rowContentTemplate: TemplateRef<any>;
-  public selectedItems: any[];
+  public selectedItems: any;
   public selectedColumns: SmzTableColumn[] = [];
   public showSkeleton = false;
   public documentClickListener = null;
@@ -425,8 +426,10 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
       if (newState != null) {
 
         if (!newState.caption?.rowSelection?.isButtonVisible) {
-          this.selectedItems = [];
+          this.selectedItems = newState.caption?.rowSelection?.mode === 'single' ? null : [];
         }
+
+        newState.caption?.rowSelection?.attach?.({ clear: () => this.clearSelection(), get: () => this.selectedItems });
 
         // Se estiver com a validação desligada, considerar tabela como válida
         this.state.isValid = newState.caption.rowSelection.validationMode === 'none';
@@ -774,7 +777,27 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     }
   }
 
-  public emitSelection(event: any[]): void {
+  /** Arrow function: ui-table calls it detached as `rowSelectable({ data, index })` */
+  public rowSelectable = (event: { data: any }): boolean => this.isRowSelectable(event.data);
+
+  public isRowSelectable(item: any): boolean {
+    const isSelectable = this.state?.caption?.rowSelection?.isRowSelectable;
+    return isSelectable == null ? true : isSelectable(item);
+  }
+
+  public hasFooter = hasFooter;
+
+  /**
+   * Clears the row selection (multiple or single mode) and notifies the selection callback and output.
+   * Also available through `SmzTableSelectionHandle.clear()`.
+   */
+  public clearSelection(): void {
+    this.selectedItems = this.state?.caption?.rowSelection?.mode === 'single' ? null : [];
+    this.emitSelection(this.selectedItems);
+    this.cdr.markForCheck();
+  }
+
+  public emitSelection(event: any): void {
     this.selectionChange.emit(event);
 
     if (this.state.caption.rowSelection.isEnabled) {
@@ -784,13 +807,14 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     }
 
     if (this.state.caption.rowSelection.validationMode === 'required') {
-      this.state.isValid = event.length > 0;
+      this.state.isValid = Array.isArray(event) ? event.length > 0 : event != null;
       this.validChange.emit(this.state.isValid);
     }
   }
 
   public onFilter(event: any): void {
     this.filterChange.emit(event);
+    this.cdr.markForCheck();
     this.viewportChange();
   }
 
@@ -842,6 +866,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   public ngOnDestroy(): void {
+    this.state?.caption?.rowSelection?.attach?.(null);
 
     if (this.state.viewport.state?.isEnabled) {
 

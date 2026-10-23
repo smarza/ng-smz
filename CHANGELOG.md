@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.17 — rodapé de totais, seleção por linha e ordem dos botões do dialog
+
+Os três pacotes sobem para `21.10.0-next.17`. `@ngx-smz/core`: rodapé de totais na `smz-ui-table`, seleção única/por linha/limpeza programática e `customButtonsOrder` no builder de botões do dialog (smarza/ng-smz#65; detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `footer-totals`, `footer-only`, `row-selectable`, `single-selection`, `selection-clear` (tabelas) e `custom-buttons-order` (dialogs); e2e `e2e/tables/table-footer.spec.ts`, `e2e/tables/table-selection.spec.ts` e `e2e/dialogs/dialog-custom-buttons-order.spec.ts`. Baselines visuais win32 de `/table` e das páginas de dialog regerados (novas entradas no índice lateral); os linux são regerados pelo workflow `e2e-demos` (`update_baselines`).
+
 ### 21.10.0-next.16 — contraste do `ui-toast` + demo de toasts (ng-smz#66)
 
 Os três pacotes sobem para `21.10.0-next.16`. **Causa raiz (lib, não CSS do consumidor):** `toneClasses()` concatenava `SMZ_SOFT_TONE` (texto na cor da severidade, fundo `/10`) com `bg-ui-surface-2`; as duas utilidades de `background-color` competiam pela ordem do CSS gerado e, quando a tinta vencia, o fundo ficava translúcido sobre a página. Texto na cor da severidade sobre a tinta dava contraste de 1.91:1 (warning, claro), 2.83:1 (success, claro), 3.96:1 (danger, claro e escuro) e 4.31:1 (primary, claro), todos abaixo de AA 4.5:1. **Correção (sem mudança de API):** fundo opaco `surface-2` com a tinta como `linear-gradient` por cima, texto/ícone/botão fechar em `ui-fg`/`ui-fg-muted` (≥ 13:1 nos dois temas) e a severidade na borda e numa faixa lateral de 4px. `SMZ_SOFT_TONE` (usado por `ui-message`) não foi alterado. Nova página `toast` no demos (todos os tipos/opções do `ui-toast`, 7 posições e a API do core) e e2e `e2e/toast/toast-demo.spec.ts` (visibilidade, `role="alert"`, fundo opaco e contraste AA em tema claro e escuro).

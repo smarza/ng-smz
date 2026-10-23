@@ -10,6 +10,8 @@ export * from './features/table/table.component';
 // MODELS
 export * from './models/table-column';
 export * from './models/table-state';
+export * from './models/table-footer';
+export * from './models/table-selection-handle';
 export * from './models/smz-table-test-ids';
 export * from './models/content-types';
 export * from './models/filter-types';
