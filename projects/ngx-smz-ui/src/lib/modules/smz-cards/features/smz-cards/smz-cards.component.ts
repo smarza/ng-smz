@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, ElementRef, inject, Input, OnInit, QueryList, Renderer2, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { isEmpty } from 'lodash-es';
-import { SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
 import { SmzDataViewComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
+import { hasCardsGlobalFilterPaths, SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
 
 @Component({
   selector: 'smz-ui-cards',
@@ -76,5 +76,13 @@ export class SmzCardsComponent implements OnInit, AfterContentInit, AfterViewIni
   public updateMainSource(event: { value: SmzCardsSource<any> }): void {
     this.state.items$ = event.value.items$;
     this.cdr.markForCheck();
+  }
+
+  public filterGlobally(value: string): void {
+    if (!hasCardsGlobalFilterPaths(this.state?.view?.filterBy)) {
+      return;
+    }
+
+    this.dataView.filter(value);
   }
 }

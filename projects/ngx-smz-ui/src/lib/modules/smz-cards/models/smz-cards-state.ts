@@ -34,6 +34,10 @@ export interface SmzCardsState<T> {
   }
 }
 
+export function hasCardsGlobalFilterPaths(filterBy: string | null | undefined): boolean {
+  return filterBy != null && filterBy.trim() !== '';
+}
+
 export interface SmzCardsSource<T> {
   isDefault: boolean;
   label: string;
