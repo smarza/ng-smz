@@ -1,5 +1,6 @@
 # Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios).
-# Green runs: HTML report is optional to retain; failed runs upload traces/screenshots under test-results/.
+# A suite roda em 4 shards paralelos (um runner por shard, 1 worker cada: mesma determinacao de antes,
+# so que o tempo de parede cai ~4x). Failed runs upload traces/screenshots under test-results/.
 
 name: E2E Demos (Playwright)
 
@@ -40,10 +41,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   e2e-demos:
+    if: ${{ !inputs.update_baselines }}
+    name: e2e-demos (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,22 +81,55 @@ jobs:
         run: pnpm exec playwright install chromium
 
       - name: Legacy grid gate (ng-smz#26)
-        if: ${{ !inputs.update_baselines }}
         run: pnpm run check:legacy-grid
 
-      - name: Run E2E (CI)
-        if: ${{ !inputs.update_baselines }}
-        run: pnpm run e2e:ci
+      - name: Run E2E (CI, shard ${{ matrix.shard }}/4)
+        run: pnpm exec cross-env CI=true playwright test --shard=${{ matrix.shard }}/4
 
-      # Baselines do grid (ng-smz#27) sao por plataforma: os de Linux so podem nascer aqui. Revisar o diff antes de aceitar.
+      - name: Upload Playwright report and test results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-failure-shard-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+
+  # Baselines do grid (ng-smz#27) sao por plataforma: os de Linux so podem nascer aqui. Revisar o diff antes de aceitar.
+  # Job separado e sem shards: gera tudo e faz um unico commit na branch.
+  update-baselines:
+    if: ${{ inputs.update_baselines }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace libraries
+        run: pnpm run build:libs
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium
+
       - name: Update grid baselines (geometry + screenshots)
-        if: ${{ inputs.update_baselines }}
         env:
           GEOMETRY_UPDATE: '1'
         run: CI=true pnpm exec playwright test e2e/layout --project=chromium-demos --update-snapshots
 
       - name: Commit updated baselines
-        if: ${{ inputs.update_baselines }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -93,13 +137,3 @@ jobs:
           git diff --cached --quiet && echo "baselines sem mudanca" && exit 0
           git commit -m "test(e2e): update grid baselines (linux)"
           git push
-
-      - name: Upload Playwright report and test results on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-e2e-failure
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: warn
