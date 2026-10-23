@@ -4,7 +4,7 @@ import { navigateToTableUseCase } from '../helpers/demos-table-navigation';
 const footerCell = (page: Page, root: string, field: string): Locator => page.getByTestId(`${root}-footer-${field}`);
 
 /** Normalizes NBSP so assertions do not depend on the ICU build. */
-const text = async (locator: Locator): Promise<string> => (await locator.innerText()).replace(/ /g, ' ').trim();
+const text = async (locator: Locator): Promise<string> => (await locator.innerText()).replace(new RegExp(String.fromCharCode(160), 'g'), ' ').trim();
 
 test.describe('Table footer totals', () => {
   test('renders the sum, the average and the label of the columns', async ({ page }) => {
