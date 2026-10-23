@@ -28,6 +28,10 @@ Os três pacotes sobem para `21.10.0-next.16`. **Causa raiz (lib, não CSS do co
 
 O `e2e-demos.yml` passa a rodar o Playwright em 4 shards (um runner por shard, 1 worker cada). A suíte serial levava ~18 min (244 testes, 1 worker); cada shard leva ~5 min. O job de regeneração de baselines (`update_baselines`) ficou separado e sem shards. Execuções antigas do mesmo PR passam a ser canceladas.
 
+### CI — publicação automática no npm
+
+Novo workflow `publish.yml`: push em `staging` publica `@ngx-smz/ui-kit|core|layout` com a tag `next` e push em `main` publica com `latest`, só para versões ainda não publicadas, via npm Trusted Publishing (OIDC, sem token) e com provenance. Os três `package.json` ganham o campo `repository` (exigido pela provenance). Guia em `docs/publishing-prerelease.md` (opção C).
+
 ### 21.10.0-next.15 — ícone e gap no rodapé do dialog
 
 Os três pacotes sobem para `21.10.0-next.15`. `@ngx-smz/core`: `setIcon` nos botões custom do rodapé e `--smz-dialog-footer-gap` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `icon-buttons`/`footer-gap` e e2e `e2e/dialogs/dialog-footer-icon-gap.spec.ts`.

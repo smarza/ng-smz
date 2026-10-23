@@ -1,0 +1,133 @@
+# Publica @ngx-smz/ui-kit, @ngx-smz/core e @ngx-smz/layout no npm.
+#
+#   push em `staging` -> dist-tag `next`   (versao pre-release, ex.: 21.10.0-next.16)
+#   push em `main`    -> dist-tag `latest` (versao estavel,     ex.: 21.10.0)
+#
+# So publica o que ainda nao existe no npm: um merge sem bump de versao nao publica nada.
+# Autenticacao: npm Trusted Publishing (OIDC), sem token. Cadastro unico por pacote em
+# https://www.npmjs.com/package/<pacote>/access -> Trusted Publisher -> GitHub Actions:
+#   Organization/user: smarza | Repository: ng-smz | Workflow filename: publish.yml
+# Detalhes: docs/publishing-prerelease.md
+
+name: Publish (npm)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Ensaiar: roda tudo e `npm publish --dry-run`, sem publicar'
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+      - staging
+    paths:
+      - 'projects/ngx-smz-ui-kit/**'
+      - 'projects/ngx-smz-ui/**'
+      - 'projects/ngx-smz-ui-layout/**'
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Pnpm version: single source of truth is root package.json "packageManager". Do not set pnpm/action-setup "version" here (conflicts with packageManager).
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publishing exige npm >= 11.5.1 (o Node 22 traz o npm 10).
+      - name: Upgrade npm
+        run: npm install -g npm@^11.5.1
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve dist-tag
+        id: tag
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) echo "value=latest" >> "$GITHUB_OUTPUT" ;;
+            staging) echo "value=next" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::Publicacao so e permitida a partir de main (latest) ou staging (next); branch atual: ${GITHUB_REF_NAME}"
+              exit 1
+              ;;
+          esac
+
+      # Mesmos gates do ci.yml: nada e publicado se a base estiver quebrada.
+      - name: Unit tests (@ngx-smz/core)
+        run: pnpm run test:smz-ui
+
+      - name: PrimeNG import gate
+        run: pnpm run check:primeng
+
+      - name: Build libraries (production)
+        run: |
+          pnpm run build-prod-smz-ui-kit
+          pnpm run build-prod-smz-ui
+          pnpm run build-prod-smz-ui-layout
+
+      # Ordem obrigatoria: kit -> core -> layout (core e layout tem o kit como peer).
+      - name: Publish packages
+        env:
+          DIST_TAG: ${{ steps.tag.outputs.value }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          published=()
+          for folder in ngx-smz-ui-kit ngx-smz-ui ngx-smz-ui-layout; do
+            dir="./dist/${folder}"
+            name=$(node -p "require('./${dir}/package.json').name")
+            version=$(node -p "require('./${dir}/package.json').version")
+
+            # Pre-release nunca vira `latest`; estavel nunca vai para `next`.
+            if [[ "${version}" == *-* && "${DIST_TAG}" == "latest" ]]; then
+              echo "::warning::${name}@${version} e pre-release e o branch publica em latest: ignorado. Suba a versao estavel antes de mergear em main."
+              continue
+            fi
+            if [[ "${version}" != *-* && "${DIST_TAG}" == "next" ]]; then
+              echo "::warning::${name}@${version} e estavel e o branch publica em next: ignorado. Estaveis saem pelo main."
+              continue
+            fi
+
+            if npm view "${name}@${version}" version >/dev/null 2>&1; then
+              echo "${name}@${version} ja existe no npm: nada a fazer."
+              continue
+            fi
+
+            args=(publish "${dir}" --tag "${DIST_TAG}" --access public --provenance)
+            if [[ "${DRY_RUN}" == "true" ]]; then args+=(--dry-run); fi
+            echo "Publicando ${name}@${version} com a tag ${DIST_TAG}..."
+            npm "${args[@]}"
+            published+=("${name}@${version}")
+          done
+
+          {
+            echo "### Publish (${DIST_TAG})"
+            if [[ ${#published[@]} -eq 0 ]]; then
+              echo "Nenhuma versao nova para publicar."
+            else
+              for item in "${published[@]}"; do echo "- ${item}"; done
+              if [[ "${DRY_RUN}" == "true" ]]; then echo "(dry-run: nada foi enviado ao npm)"; fi
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

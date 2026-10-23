@@ -36,6 +36,19 @@ O script **recusa** publicar uma versão pré-release sem `--tag`. Use `--dry-ru
 npm i @ngx-smz/ui-kit@next @ngx-smz/core@next @ngx-smz/layout@next
 ```
 
+## Opção C — pipeline do GitHub Actions (recomendada)
+
+O workflow [`publish.yml`](../.github/workflows/publish.yml) publica kit → core → layout sozinho:
+
+| Push em | dist-tag | Versão esperada |
+|---------|----------|-----------------|
+| `staging` | `next` | pré-release (`21.10.0-next.N`) |
+| `main` | `latest` | estável (`21.10.0`) |
+
+Regras: roda vitest, `check:primeng` e o build de produção antes; só publica versões que ainda não existem no npm (merge sem bump não publica nada); pré-release em `main` e estável em `staging` são ignoradas com aviso. Também roda manualmente em Actions → *Publish (npm)* → *Run workflow*, com a opção **dry_run** para ensaiar.
+
+Autenticação por **Trusted Publishing (OIDC)**, sem token. Cadastro único em cada pacote (`@ngx-smz/ui-kit`, `@ngx-smz/core`, `@ngx-smz/layout`): npmjs.com → pacote → *Settings* → *Trusted Publisher* → GitHub Actions, com usuário `smarza`, repositório `ng-smz` e workflow `publish.yml`. Para publicar uma nova versão basta subir o número nos três `package.json` e mergear.
+
 ## O que o projeto consumidor precisa mudar
 
 1. Remover `providePrimeNG`, `primeng`, `@primeuix/themes`, `primeflex`, `tailwindcss-primeui`, `primeicons`.
