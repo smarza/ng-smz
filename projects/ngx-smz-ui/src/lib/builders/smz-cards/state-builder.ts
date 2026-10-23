@@ -8,6 +8,7 @@ import { SmzCardsSourcesBuilder } from './source-builder';
 import { SmzAdvancedInjectable } from '../../modules/smz-cards/models/smz-cards-component';
 
 export class SmzCardsBuilder<TData> {
+  private isGlobalFilterHidden = false;
   public cardsState: SmzCardsState<TData> = {
     items$: null,
     sources: [],
@@ -207,6 +208,27 @@ export class SmzCardsBuilder<TData> {
     return this;
   }
 
+  public setGlobalFilterProperties(...properties: string[]): SmzCardsBuilder<TData> {
+    for (const property of properties) {
+      const path = property?.trim();
+      if (path == null || path === '') {
+        continue;
+      }
+
+      if (!this.cardsState.template.globalFilterProperties.includes(path)) {
+        this.cardsState.template.globalFilterProperties.push(path);
+      }
+    }
+
+    return this;
+  }
+
+  public hideGlobalFilter(): SmzCardsBuilder<TData> {
+    this.isGlobalFilterHidden = true;
+    this.cardsState.view.showGlobalFilter = false;
+    return this;
+  }
+
   public setEmptyMessage(message: string): SmzCardsBuilder<TData> {
     this.cardsState.locale.emptyMessage = message;
     this.cardsState.view.emptyMessageType = 'html';
@@ -253,11 +275,14 @@ export class SmzCardsBuilder<TData> {
       throw Error('[Smz Cards] You need to set a template.');
     }
 
-    this.cardsState.view.filterBy = this.cardsState.template.globalFilterProperties.join(',');
+    const uniqueProperties = this.cardsState.template.globalFilterProperties
+      .map(property => property?.trim())
+      .filter((property): property is string => property != null && property !== '')
+      .filter((property, index, all) => all.indexOf(property) === index);
 
-    if (this.cardsState.view.filterBy !== '') {
-      this.cardsState.view.showGlobalFilter = true;
-    }
+    this.cardsState.template.globalFilterProperties.splice(0, this.cardsState.template.globalFilterProperties.length, ...uniqueProperties);
+    this.cardsState.view.filterBy = uniqueProperties.join(',');
+    this.cardsState.view.showGlobalFilter = !this.isGlobalFilterHidden;
 
     if (this.cardsState.sources.length > 0) {
       const defaultSource = this.cardsState.sources.some(x => x.isDefault) ? this.cardsState.sources.find(x => x.isDefault) : this.cardsState.sources[0];

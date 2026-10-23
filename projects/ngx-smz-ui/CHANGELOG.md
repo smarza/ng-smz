@@ -6,6 +6,10 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### Adicionado
+
+- **`smz-ui-cards` / Pesquisa Global**: `setGlobalFilterProperties(...)` informa quais dados do item a busca considera, inclusive em flip card e card com conteúdo próprio. `hideGlobalFilter()` esconde só o campo. Sem caminhos configurados, digitar não filtra a lista. Textos marcados com `enableGlobalFilter()` continuam entrando na mesma busca.
+
 [21.8.0] - 2026-10-11
 
 ### Alterado
