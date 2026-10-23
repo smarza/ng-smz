@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { NgxSmzTablesModule, PrimeConfigService, SmzTableState } from '@ngx-smz/core';
-import { TABLE_USE_CASES, TableUseCase, tableRowClickDemoFeedback } from './table-use-cases';
+import { TABLE_USE_CASES, TableUseCase, tableRowClickDemoFeedback, tableSelectionClearHandle } from './table-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
 import { DemosTocService } from '../../../layout/demos-toc.service';
 
@@ -21,6 +21,7 @@ interface CachedTableUseCase {
 export class TableDemoComponent implements OnInit {
   public cachedUseCases: CachedTableUseCase[] = [];
   public readonly rowClickDemoFeedback = tableRowClickDemoFeedback;
+  public readonly selectionClearHandle = tableSelectionClearHandle;
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);

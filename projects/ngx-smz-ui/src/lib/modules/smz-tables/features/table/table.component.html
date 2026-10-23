@@ -20,6 +20,8 @@
             [stripedRows]="context.state.styles.striped"
             [value]="clonedData.items"
             [(selection)]="selectedItems"
+            [selectionMode]="context.state.caption.rowSelection.isEnabled && context.state.caption.rowSelection.mode === 'single' ? 'single' : null"
+            [rowSelectable]="rowSelectable"
             [tableStyleClass]="context.state.styles.tableStyleClass"
             [size]="context.state.styles.size === 'extra-small' ? 'small' : context.state.styles.size === 'small' ? 'small' : context.state.styles.size === 'large' ? 'large' : undefined"
             [class]="'p-datatable-smz-ui-table' + (context.state.styles.showGrid ? ' p-datatable-gridlines' : '') + (context.state.styles.size === 'extra-small' ? ' p-datatable-xs' : '') + (context.state.styles.size === 'small' ? ' p-datatable-sm' : '') + (context.state.styles.size === 'large' ? ' p-datatable-lg' : '')"
@@ -98,7 +100,7 @@
               <tr [ngClass]="{ 'invisible-header': !context.state.header.isVisible }">
                 @if (context.state.caption.rowSelection.isEnabled) {
                   <th [ngStyle]="context.state.caption.rowSelection.ngStyle">
-                    @if (!context.state.actions.batchActions.isVisible) {
+                    @if (!context.state.actions.batchActions.isVisible && context.state.caption.rowSelection.mode !== 'single') {
                       <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                     }
                   </th>
@@ -243,6 +245,7 @@
               }
             </ng-template>
             <ng-template smzTemplate="body" let-item let-editing="editing" let-rowIndex="rowIndex" let-columns="columns">
+              @if (!context.state.footer?.hideBody) {
               <tr #editableRowElement
                 [pEditableRow]="item"
                 tableItemAction
@@ -261,7 +264,11 @@
                     [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }"
                     [ngStyle]="context.state.caption.rowSelection.ngStyle"
                     >
-                    <p-tableCheckbox [value]="item"></p-tableCheckbox>
+                    @if (context.state.caption.rowSelection.mode === 'single') {
+                      <p-tableRadioButton [value]="item" [index]="rowIndex" [disabled]="!isRowSelectable(item)"></p-tableRadioButton>
+                    } @else {
+                      <p-tableCheckbox [value]="item" [index]="rowIndex" [disabled]="!isRowSelectable(item)"></p-tableCheckbox>
+                    }
                   </td>
                 }
                 @if (context.state.rowExpansion.isEnabled && !clonedData.showSkeleton) {
@@ -452,7 +459,9 @@
                   </td>
                 </tr>
               }
+              }
             </ng-template>
+            @if (!context.state.footer?.hideBody) {
             <ng-template smzTemplate="emptymessage" let-columns>
               <tr>
                 <td [attr.colspan]="columns.length + ((context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) ? 1 : 0) + (context.state.caption.rowSelection.isEnabled ? 1 : 0) + (context.state.rowExpansion.isEnabled ? 1 : 0)" [ngStyle]="{ 'text-align': 'center' }">
@@ -463,6 +472,27 @@
                 </td>
               </tr>
             </ng-template>
+            }
+            @if (hasFooter(context.visibleColumns)) {
+              <ng-template smzTemplate="footer" let-columns>
+                <tr [attr.data-testid]="buildTableTestId('footer')">
+                  @if (context.state.caption.rowSelection.isEnabled) {
+                    <td></td>
+                  }
+                  @if (context.state.rowExpansion.isEnabled) {
+                    <td></td>
+                  }
+                  @for (col of columns; track col.field) {
+                    <td [attr.data-testid]="buildTableTestId('footer-' + col.field)" [ngStyle]="col.content.ngStyle">
+                      <div class="font-bold" [ngClass]="col.footer?.styleClass">{{ col.footer?.isEnabled ? (col | tableFooter : (dt.filteredValue ?? clonedData.items)) : col.footer?.label }}</div>
+                    </td>
+                  }
+                  @if (context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) {
+                    <td></td>
+                  }
+                </tr>
+              </ng-template>
+            }
           </p-table>
         }
       </ng-container>

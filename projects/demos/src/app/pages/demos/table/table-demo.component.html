@@ -27,6 +27,17 @@
           </p>
         }
 
+        @if (cached.useCase.id === 'selection-clear') {
+          <button
+            type="button"
+            class="demos-table-clear-selection"
+            data-testid="demo-table-clear-selection"
+            (click)="selectionClearHandle.clear()"
+          >
+            Clear selection
+          </button>
+        }
+
         <smz-ui-table
           [state]="cached.state"
           [items]="cached.data"

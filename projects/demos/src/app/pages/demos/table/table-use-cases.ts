@@ -1,5 +1,5 @@
 import { signal } from '@angular/core';
-import { SmzFilterType, SmzTableBuilder, SmzTableState } from '@ngx-smz/core';
+import { SmzFilterType, SmzTableBuilder, SmzTableSelectionHandle, SmzTableState } from '@ngx-smz/core';
 
 export interface TableUseCase {
   id: string;
@@ -11,6 +11,9 @@ export interface TableUseCase {
 
 /** Last row clicked in the setRowClickCallback demo (null until the user clicks). */
 export const tableRowClickDemoFeedback = signal<string | null>(null);
+
+/** Handle bound to the 'selection-clear' demo: the page button calls `clear()` on it. */
+export const tableSelectionClearHandle = new SmzTableSelectionHandle<SampleProduct>();
 
 interface SampleProduct {
   id: string;
@@ -740,6 +743,165 @@ new SmzTableBuilder<SampleProduct>()
     .table
   .build();`;
 
+function buildFooterTotalsTable(): SmzTableState {
+  return new SmzTableBuilder<SampleProduct>()
+    .withTableTestId('footer-totals')
+    .setTitle('Footer totals')
+    .enableGlobalFilter()
+    .usePagination()
+    .setPaginationDefaultRows(5)
+    .columns()
+      .text('name', 'Product', '16em')
+        .setFooterLabel('Total')
+        .columns
+      .text('category', 'Category', '10em')
+        .columns
+      .currency('price', 'Price', '10em')
+        .useSubTotal()
+        .columns
+      .text('stock', 'Stock', '8em')
+        .useSubTotal({ aggregate: 'sum' })
+        .columns
+      .text('rating', 'Rating (avg)', '10em')
+        .useSubTotal({ aggregate: 'avg', format: (value) => Number(value).toFixed(1) })
+        .columns
+      .table
+    .build();
+}
+
+function buildFooterOnlyTable(): SmzTableState {
+  return new SmzTableBuilder<SampleProduct>()
+    .withTableTestId('footer-only')
+    .setTitle('Footer only (summary)')
+    .footerOnly()
+    .columns()
+      .text('name', 'Summary', '16em')
+        .setFooterLabel('Total of the order')
+        .columns
+      .currency('price', 'Price', '10em')
+        .useSubTotal()
+        .columns
+      .text('stock', 'Items', '8em')
+        .useSubTotal()
+        .columns
+      .table
+    .build();
+}
+
+function buildRowSelectableTable(): SmzTableState {
+  return new SmzTableBuilder<SampleProduct>()
+    .withTableTestId('row-selectable')
+    .setTitle('Row selectable (inactive products are disabled)')
+    .usePagination()
+    .setPaginationDefaultRows(12)
+    .allowDefaultMultiSelection()
+    .setRowSelectable((item) => item.active)
+    .setMultiSelectionCallback((selection) => {
+      document.body.dataset['lastRowSelectable'] = (selection as SampleProduct[]).map((item) => item.id).join(',');
+    })
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+      .text('active', 'Active', '8em')
+        .columns
+      .table
+    .build();
+}
+
+function buildSingleSelectionTable(): SmzTableState {
+  return new SmzTableBuilder<SampleProduct>()
+    .withTableTestId('single-selection')
+    .setTitle('Single selection (radio)')
+    .usePagination()
+    .setPaginationDefaultRows(5)
+    .allowSingleSelection((item) => {
+      document.body.dataset['lastSingleSelection'] = item?.id ?? '';
+    })
+    .setRowSelectable((item) => item.stock > 10)
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+      .text('stock', 'Stock', '8em')
+        .columns
+      .table
+    .build();
+}
+
+function buildSelectionClearTable(): SmzTableState {
+  return new SmzTableBuilder<SampleProduct>()
+    .withTableTestId('selection-clear')
+    .setTitle('Clear selection programmatically')
+    .usePagination()
+    .setPaginationDefaultRows(5)
+    .allowDefaultMultiSelection()
+    .useSelectionHandle(tableSelectionClearHandle)
+    .setMultiSelectionCallback((selection) => {
+      document.body.dataset['lastClearSelection'] = (selection as SampleProduct[]).map((item) => item.id).join(',');
+    })
+    .columns()
+      .text('name', 'Product', '16em')
+        .columns
+      .text('category', 'Category', '10em')
+        .columns
+      .table
+    .build();
+}
+
+const SNIPPET_FOOTER_TOTALS = `// Totals row in the footer (all filtered items, not only the current page).
+new SmzTableBuilder<SampleProduct>()
+  .withTableTestId('footer-totals')
+  .columns()
+    .text('name', 'Product', '16em').setFooterLabel('Total').columns
+    .currency('price', 'Price', '10em').useSubTotal().columns
+    .text('stock', 'Stock', '8em').useSubTotal({ aggregate: 'sum' }).columns
+    .text('rating', 'Rating (avg)', '10em')
+      .useSubTotal({ aggregate: 'avg', format: (v) => Number(v).toFixed(1) }).columns
+    .table
+  .build();`;
+
+const SNIPPET_FOOTER_ONLY = `// Summary table: header + footer only.
+new SmzTableBuilder<SampleProduct>()
+  .withTableTestId('footer-only')
+  .footerOnly()
+  .columns()
+    .text('name', 'Summary', '16em').setFooterLabel('Total of the order').columns
+    .currency('price', 'Price', '10em').useSubTotal().columns
+    .table
+  .build();`;
+
+const SNIPPET_ROW_SELECTABLE = `// Disable the checkbox of some rows.
+new SmzTableBuilder<SampleProduct>()
+  .allowDefaultMultiSelection()
+  .setRowSelectable((item) => item.active)
+  .setMultiSelectionCallback((selection) => { /* only selectable rows */ })
+  .columns()
+    .text('name', 'Product', '16em').columns
+    .table
+  .build();`;
+
+const SNIPPET_SINGLE_SELECTION = `// Radio selection, the callback receives the item (or null).
+new SmzTableBuilder<SampleProduct>()
+  .allowSingleSelection((item) => { /* item | null */ })
+  .setRowSelectable((item) => item.stock > 10)
+  .columns()
+    .text('name', 'Product', '16em').columns
+    .table
+  .build();`;
+
+const SNIPPET_SELECTION_CLEAR = `// Clear the selection from outside the table.
+const handle = new SmzTableSelectionHandle<SampleProduct>();
+
+new SmzTableBuilder<SampleProduct>()
+  .allowDefaultMultiSelection()
+  .useSelectionHandle(handle)
+  .columns()
+    .text('name', 'Product', '16em').columns
+    .table
+  .build();
+
+// later, ie. after a batch was processed
+handle.clear();`;
+
 const SNIPPET_GRID_STYLE = `// Grid lines, sorted by price descending, column visibility toggle.
 new SmzTableBuilder<SampleProduct>()
   .withTableTestId('grid-style')
@@ -987,5 +1149,40 @@ export const TABLE_USE_CASES: TableUseCase[] = [
     getConfig: buildRowExpansionTable,
     getData: () => SAMPLE_PRODUCTS,
     snippet: SNIPPET_ROW_EXPANSION,
+  },
+  {
+    id: 'footer-totals',
+    title: 'Footer totals',
+    getConfig: buildFooterTotalsTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_FOOTER_TOTALS,
+  },
+  {
+    id: 'footer-only',
+    title: 'Footer only',
+    getConfig: buildFooterOnlyTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_FOOTER_ONLY,
+  },
+  {
+    id: 'row-selectable',
+    title: 'Row selectable',
+    getConfig: buildRowSelectableTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_ROW_SELECTABLE,
+  },
+  {
+    id: 'single-selection',
+    title: 'Single selection',
+    getConfig: buildSingleSelectionTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_SINGLE_SELECTION,
+  },
+  {
+    id: 'selection-clear',
+    title: 'Clear selection',
+    getConfig: buildSelectionClearTable,
+    getData: () => SAMPLE_PRODUCTS,
+    snippet: SNIPPET_SELECTION_CLEAR,
   },
 ];

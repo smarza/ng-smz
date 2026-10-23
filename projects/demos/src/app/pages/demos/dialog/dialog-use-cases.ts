@@ -304,6 +304,23 @@ function openIconButtons(service: SmzDialogsService): void {
   );
 }
 
+function openCustomButtonsOrder(service: SmzDialogsService): void {
+  service.open(
+    new SmzDialogBuilder<void>()
+      .withDialogTestId('custom-buttons-order')
+      .setTitle('Custom buttons order')
+      .buttons()
+        .custom('RESTAURAR')
+          .withTestId('restore')
+          .buttons
+        .customButtonsOrder('first')
+        .cancel('CANCELAR').buttons
+        .confirm('CONFIRMAR').buttons
+        .dialog
+      .build()
+  );
+}
+
 function openFooterGap(service: SmzDialogsService): void {
   document.documentElement.style.setProperty('--smz-dialog-footer-gap', '1.5rem');
   service.open(
@@ -702,6 +719,17 @@ new SmzDialogBuilder<void>()
   .build();
 // :root { --smz-dialog-footer-gap: 1.5rem; }`;
 
+const SNIPPET_CUSTOM_BUTTONS_ORDER = `// Custom buttons before ('first') or after ('last') the built-in buttons.
+new SmzDialogBuilder<void>()
+  .withDialogTestId('custom-buttons-order')
+  .buttons()
+    .custom('RESTAURAR').withTestId('restore').buttons
+    .customButtonsOrder('first')
+    .cancel('CANCELAR').buttons
+    .confirm('CONFIRMAR').buttons
+    .dialog
+  .build();`;
+
 const SNIPPET_STYLED_BUTTONS = `// Multiple custom buttons with PrimeNG styling classes.
 new SmzDialogBuilder<void>()
   .withDialogTestId('styled-buttons')
@@ -878,6 +906,7 @@ export const DIALOG_USE_CASE_SECTIONS: DialogUseCaseSection[] = [
       { id: 'renamed-buttons', title: 'Renamed buttons', description: 'Botões com label customizado.', open: openRenamedButtons, snippet: SNIPPET_RENAMED_BUTTONS },
       { id: 'icon-buttons', title: 'Icon buttons', description: 'Botões custom com ícone (setIcon).', open: openIconButtons, snippet: SNIPPET_ICON_BUTTONS },
       { id: 'footer-gap', title: 'Footer gap', description: 'Espaçamento do rodapé via --smz-dialog-footer-gap.', open: openFooterGap, snippet: SNIPPET_ICON_BUTTONS },
+      { id: 'custom-buttons-order', title: 'Custom buttons order', description: 'Botões custom antes dos built-in (customButtonsOrder).', open: openCustomButtonsOrder, snippet: SNIPPET_CUSTOM_BUTTONS_ORDER },
       { id: 'styled-buttons', title: 'Styled buttons', description: 'Botões com classes PrimeNG.', open: openStyledButtons, snippet: SNIPPET_STYLED_BUTTONS },
       { id: 'topbar-buttons', title: 'Topbar buttons', description: 'Botões no header do dialog.', open: openTopbarButtons, snippet: SNIPPET_TOPBAR_BUTTONS },
       { id: 'close-dialog', title: 'Close dialog button', description: 'Botão custom que fecha o dialog.', open: openCloseDialogButton, snippet: SNIPPET_CLOSE_DIALOG },

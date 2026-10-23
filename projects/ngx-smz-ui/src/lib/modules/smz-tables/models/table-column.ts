@@ -4,6 +4,35 @@ import { SmzContentType, SmzContentTypes, SmzExportableContentSource, SmzExporta
 import { SmzEditableType, SmzEditableTypes } from './editable-types';
 import { SmzFilterType } from './filter-types';
 
+export type SmzTableFooterAggregate = 'sum' | 'avg' | 'count' | 'min' | 'max';
+
+export interface SmzTableColumnFooter {
+  /**
+   * When true, the footer cell shows the aggregate of the column over the (filtered) table items
+   */
+  isEnabled: boolean;
+  /**
+   * Aggregation applied to the numeric values of the column. Default: 'sum'
+   */
+  aggregate: SmzTableFooterAggregate;
+  /**
+   * Custom computation. Receives the (filtered) items and overrides `aggregate`
+   */
+  compute?: (items: any[]) => number | string;
+  /**
+   * Custom formatting of the computed value. Default: pt-BR number, with 'R$ ' prefix for currency columns
+   */
+  format?: (value: number | string) => string;
+  /**
+   * Static text rendered in the footer cell (ie. 'Total'). Used when no aggregate is enabled for the column
+   */
+  label?: string;
+  /**
+   * Style classes of the footer cell content
+   */
+  styleClass?: string;
+}
+
 export interface SmzTableColumn {
   /**
    * Full property name path, nested properties can be used, i.e. person.name
@@ -50,6 +79,11 @@ export interface SmzTableColumn {
    */
   isOrderable?: boolean;
   hasSubTotal: boolean;
+  /**
+   * Footer (totals row) cell of this column. The table renders the footer row when at least one visible column
+   * has `footer.isEnabled` or a `footer.label`. Enabled by `useSubTotal()` in the column builder.
+   */
+  footer?: SmzTableColumnFooter;
   export: {
     /**
      * Constrols the visibility of the column on exports

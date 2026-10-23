@@ -11,6 +11,7 @@ import { SmzFilterObjectPipe } from './pipes/filter-object.pipe';
 import { TableItemActionsModule } from '../../common/table-item-actions/table-item-actions.module';
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
 import { NgxSmzDataInfoModule } from '../smz-data-info/smz-data-info.module';
+import { SmzTableFooterPipe } from './pipes/table-footer.pipe';
 import { SmzCloneTableItemsPipe } from './pipes/clone-table-items.pipe';
 import { SmzColumnFilterComponent } from './components/smz-filter-column.component';
 import { SmzColumnFilter2Component } from './components/smz-filter-column-2.component';
@@ -51,6 +52,7 @@ import {
     SmzFilterObjectPipe,
     SmzContentIconMatchesPipe,
     SmzCloneTableItemsPipe,
+    SmzTableFooterPipe,
     SmzColumnFilterComponent,
     SmzColumnFilter2Component,
     SmzEditableSourcePipe,
