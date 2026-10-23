@@ -8,6 +8,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [21.10.0-next.16] - 2026-10-23
 
+### Corrigido
+
+- **Toasts (`ToastService`, `ToastActions.*`) / contraste**: o `ui-toast` do ui-kit passa a ter fundo opaco e texto em `ui-fg` (contraste ≥ 4.5:1 em todas as severidades, tema claro e escuro). O toast de alerta (warn) tinha texto laranja sobre fundo laranja translúcido (~1.9:1). Sem mudança de API; a causa estava na lib, não no CSS do consumidor (ng-smz#66).
+
+[21.10.0-next.17] - 2026-10-23
+
 ### Adicionado (smarza/ng-smz#65)
 
 - **Tabela / rodapé de totais**: `useSubTotal(options?)` no builder de coluna agora renderiza uma linha de rodapé na `smz-ui-table` com o agregado da coluna sobre os itens filtrados (todos, não só a página). `options`: `aggregate` (`'sum'` padrão, `'avg'`, `'count'`, `'min'`, `'max'`), `compute(items)`, `format(value)`, `label`, `styleClass`. Colunas de moeda formatam como `R$ 1.234,50`. `useSubTotal()` não exige mais `enableExportToExcel()` e continua marcando `hasSubTotal` para a exportação. Novo `setFooterLabel('Total')` na coluna (texto estático no rodapé). Funções puras exportadas: `computeFooterValue`, `formatFooterValue`, `hasFooter`.
