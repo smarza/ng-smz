@@ -211,7 +211,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   public updateGlobalFilter(value: string): void {
-    this.table.filterGlobal(value, 'contains');
+    this.table.filterGlobal(value, this.state.caption?.globalFilter?.matchMode === 'allWords' ? 'containsAllWords' : 'contains');
   }
 
   public updateColumnsVisibility(triggerViewport: boolean): void {

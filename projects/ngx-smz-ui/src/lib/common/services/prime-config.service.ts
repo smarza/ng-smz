@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { SimpleNamedEntity } from '../models/simple-named-entity';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 import { GlobalInjector } from './global-injector';
 import moment from 'moment';
 import { SmzFilterMatchMode, SmzFilterService, SmzLocaleService } from '@ngx-smz/ui-kit';
@@ -78,6 +79,22 @@ export class PrimeConfigService {
       }
 
       return value == null ? false : !moment(value)?.isSame(filter);
+    });
+
+    // todas as palavras (separadas por espaco) precisam existir no valor, em qualquer ordem; sem acento e sem diferenciar maiusculas
+    this.filterUtils.register('containsAllWords', (value: unknown, filter: unknown, locale?: string): boolean => {
+      if (filter == null || String(filter).trim() === '') {
+        return true;
+      }
+
+      if (value == null) {
+        return false;
+      }
+
+      const normalize = (text: string): string => (SmzObjectUtils.removeAccents(text) as string).toLocaleLowerCase(locale);
+      const subject = normalize(String(value));
+
+      return normalize(String(filter)).split(/\s+/).filter(word => word !== '').every(word => subject.includes(word));
     });
 
     this.filterUtils.register('multiselectById', (value: string, filter: { id: string }[]): boolean => filter?.findIndex(x => x.id === value) > -1);

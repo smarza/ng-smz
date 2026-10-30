@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.18 — pesquisa por palavras soltas na `smz-ui-table` (ng-smz#75)
+
+Os três pacotes sobem para `21.10.0-next.18`. `@ngx-smz/core`: `setGlobalFilterMode('allWords')` e `setFilterAllWords()` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `columns-with-filter` usa os dois; e2e `e2e/tables/table-all-words-search.spec.ts`.
+
 ### 21.10.0-next.17 — rodapé de totais, seleção por linha e ordem dos botões do dialog
 
 Os três pacotes sobem para `21.10.0-next.17`. `@ngx-smz/core`: rodapé de totais na `smz-ui-table`, seleção única/por linha/limpeza programática e `customButtonsOrder` no builder de botões do dialog (smarza/ng-smz#65; detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `footer-totals`, `footer-only`, `row-selectable`, `single-selection`, `selection-clear` (tabelas) e `custom-buttons-order` (dialogs); e2e `e2e/tables/table-footer.spec.ts`, `e2e/tables/table-selection.spec.ts` e `e2e/dialogs/dialog-custom-buttons-order.spec.ts`. Baselines visuais win32 de `/table` e das páginas de dialog regerados (novas entradas no índice lateral); os linux são regerados pelo workflow `e2e-demos` (`update_baselines`).

@@ -304,6 +304,20 @@ export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBu
     return this;
   }
 
+  /**
+   * Defines how the global search term is matched. With `allWords` the term is split by spaces and every word must appear
+   * in at least one searchable field, in any order (accent and case insensitive). Default is `contains`.
+   */
+  public setGlobalFilterMode(matchMode: 'contains' | 'allWords'): SmzTableBuilder<TData> {
+
+    if (!this.tableState.caption.globalFilter.isVisible) {
+      throw Error('You need to call \'enableGlobalFilter\' before');
+    }
+
+    this.tableState.caption.globalFilter.matchMode = matchMode;
+    return this;
+  }
+
   public expandGlobalFilterInput(): SmzTableBuilder<TData> {
 
     if (!this.tableState.caption.globalFilter.isVisible) {

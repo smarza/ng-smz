@@ -352,6 +352,15 @@ export class SmzTextColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzTextCol
     return this;
   }
 
+  /**
+   * Text filter only: splits the typed text by spaces and requires every word to appear in the cell, in any order
+   * (accent and case insensitive).
+   */
+  public setFilterAllWords(): SmzTextColumnBuilder<TData> {
+    this.columnRef.filter.matchMode = 'allWords';
+    return this;
+  }
+
 }
 
 export class SmzCustomColumnBuilder<TData, TField extends string = string> extends SmzBaseColumnBuilder<SmzCustomColumnBuilder<TData, TField>, TData> {
