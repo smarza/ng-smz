@@ -233,6 +233,11 @@ export interface SmzTableState {
        * If true the input will expand to 100% of the width table
        */
       expanded: boolean;
+      /**
+       * How the typed term is matched. `contains` (default) looks for the whole term as a substring;
+       * `allWords` splits the term by spaces and requires every word to appear in at least one searchable field, in any order
+       */
+      matchMode?: 'contains' | 'allWords';
     };
     /**
      * Allows the end user to export the table content to PDF

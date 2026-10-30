@@ -153,7 +153,7 @@
                             <smz-column-filter type="date" [field]="col.filterField" [showTime]="col.filter.showTime"></smz-column-filter>
                           }
                           @case (filterTypes.text) {
-                            <smz-column-filter type="text" [field]="col.filterField"></smz-column-filter>
+                            <smz-column-filter type="text" [field]="col.filterField" [matchMode]="col.filter.matchMode === 'allWords' ? 'containsAllWords' : undefined" [showMatchModes]="col.filter.matchMode !== 'allWords'"></smz-column-filter>
                           }
                           @case (filterTypes.boolean) {
                             <smz-column-filter type="boolean" [field]="col.filterField"></smz-column-filter>

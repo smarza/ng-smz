@@ -195,6 +195,10 @@ export interface SmzTableColumn {
      * Controls whether the field should be filterable using the global filter
      */
     showTime?: boolean;
+    /**
+     * Text filters only. `allWords` splits the typed text by spaces and requires every word to appear in the cell, in any order
+     */
+    matchMode?: 'allWords';
   };
   /**
    *  Actions are inserted in each cell of the content rows

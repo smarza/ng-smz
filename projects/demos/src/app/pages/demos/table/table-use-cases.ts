@@ -155,6 +155,7 @@ function buildColumnsWithFilterTable(): SmzTableState {
     .withTableTestId('columns-with-filter')
     .setTitle('Columns with Filters')
     .enableGlobalFilter()
+    .setGlobalFilterMode('allWords')
     .enableClearFilters()
     .enableColumnVisibility()
     .usePagination()
@@ -198,6 +199,7 @@ function buildDataTransformTable(): SmzTableState {
     .useStrippedStyle()
     .columns()
       .text('name', 'Product', '16em')
+        .setFilterAllWords()
         .columns
 
       .dataTransform('price', 'Formatted Price', (price) => `R$ ${price.toFixed(2)}`, '10em')
@@ -603,6 +605,7 @@ const SNIPPET_COLUMNS_WITH_FILTER = `new SmzTableBuilder<SampleProduct>()
   .withTableTestId('columns-with-filter')
   .setTitle('Columns with Filters')
   .enableGlobalFilter()
+  .setGlobalFilterMode('allWords')
   .enableClearFilters()
   .enableColumnVisibility()
   .usePagination()
@@ -633,6 +636,7 @@ new SmzTableBuilder<SampleProduct>()
   .useStrippedStyle()
   .columns()
     .text('name', 'Product', '16em')
+      .setFilterAllWords()
       .columns
     .dataTransform('price', 'Formatted Price',
       (price) => \`R$ \${price.toFixed(2)}\`, '10em')

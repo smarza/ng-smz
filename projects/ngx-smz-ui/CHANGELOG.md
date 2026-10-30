@@ -8,6 +8,7 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 ### Adicionado
 
+- **`smz-ui-table` / pesquisa por palavras soltas (smarza/ng-smz#75)**: `.setGlobalFilterMode('allWords')` (depois de `enableGlobalFilter()`) divide o termo digitado por espaços e exige que **cada palavra** apareça em pelo menos um campo pesquisável da linha, em qualquer ordem (E entre palavras, OU entre campos; sem acento e sem diferenciar maiúsculas). Um termo de uma palavra continua como substring. Padrão segue `contains` (sem mudança de comportamento). No filtro de coluna de texto, `.setFilterAllWords()` aplica a mesma regra à célula (esconde o seletor de modo). Novo modo de filtro registrado `containsAllWords`, e `caption.globalFilter.matchMode` / `filter.matchMode` nos modelos. Funciona com campos derivados (`setFilterableData`) e com a persistência do viewport.
 - **`smz-ui-cards` / Pesquisa Global**: `setGlobalFilterProperties(...)` informa quais dados do item a busca considera, inclusive em flip card e card com conteúdo próprio. `hideGlobalFilter()` esconde só o campo. Sem caminhos configurados, digitar não filtra a lista. Textos marcados com `enableGlobalFilter()` continuam entrando na mesma busca.
 
 [21.10.0-next.16] - 2026-10-23

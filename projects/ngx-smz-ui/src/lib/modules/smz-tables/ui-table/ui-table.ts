@@ -1658,6 +1658,8 @@ export class Table<RowData = any> implements OnInit, AfterViewInit, AfterContent
               }
             }
 
+            const allWordsRowTexts: string[] = [];
+
             if (this.filters['global'] && !globalMatch && globalFilterFieldsArray) {
               for (let j = 0; j < globalFilterFieldsArray.length; j++) {
 
@@ -1704,6 +1706,12 @@ export class Table<RowData = any> implements OnInit, AfterViewInit, AfterContent
 
                 const globalFilterValue = filterGlobal.value;
 
+                if (matchMode === 'containsAllWords') {
+                  // cada palavra pode estar em um campo diferente: acumula os textos da linha e avalia ao final
+                  allWordsRowTexts.push(cellSearchData == null ? '' : String(cellSearchData));
+                  continue;
+                }
+
                 globalMatch = this.filterService.filters[matchMode](
                   cellSearchData,
                   globalFilterValue,
@@ -1714,6 +1722,11 @@ export class Table<RowData = any> implements OnInit, AfterViewInit, AfterContent
                   break;
                 }
               }
+            }
+
+            if (allWordsRowTexts.length > 0) {
+              const global = <SmzFilterMetadata>this.filters['global'];
+              globalMatch = this.filterService.filters['containsAllWords'](allWordsRowTexts.join(' '), global.value, this.filterLocale);
             }
 
             let matches: boolean;
