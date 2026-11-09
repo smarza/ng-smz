@@ -193,6 +193,12 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
         this.linkInputControls();
 
+        for (const group of this.config.groups) {
+          for (const input of group.children) {
+            this.manager.setupVisibilityValueResolver(input, this.config, () => this.viewdata?.form?.get(input.propertyName)?.value);
+          }
+        }
+
         setTimeout(() => {
           this.viewdata.updateFormValues();
 
@@ -314,11 +320,16 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
 
           const nextVisible = input.visibilityFunction(formValues);
 
-          if (input.isVisible !== nextVisible) {
+          const inputChanged = input.isVisible !== nextVisible;
+          if (inputChanged) {
             visibilityChanged = true;
           }
 
           input.isVisible = nextVisible;
+
+          if (inputChanged && this.config.formId != null) {
+            this.manager.notifyVisibilityChanged(input, this.config);
+          }
 
           if (this.config.isDebug) {
             console.log(`UpdateVisibilityDependsOnFormData called for ${input.propertyName} | After: ${input.isVisible}`);

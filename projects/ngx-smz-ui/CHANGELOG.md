@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.8.2] - 2026-11-09
+
+### Corrigido
+
+- **`smz-forms` / Visibilidade**: a cascata de visibilidade agora funciona em N níveis. Esconder um campo (ou grupo) esconde também os campos que dependem dele, e reexibir restaura a cadeia. A visibilidade inicial considera campos `RADIO`, e dependências circulares são ignoradas para evitar loop infinito (issue #77).
+
 [21.8.1] - 2026-10-23
 
 ### Adicionado
