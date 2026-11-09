@@ -320,6 +320,35 @@ function buildDropdownVisibilityCondition(): FormConfig {
     .build();
 }
 
+function buildVisibilityCascade(): FormConfig {
+  return new SmzFormBuilder<unknown>()
+    .group()
+      .setLayout('EXTRA_SMALL', 'col-12')
+
+      .radioGroup('importRtiData', 'Import RTI data?', [
+        { id: 'no', name: 'No' },
+        { id: 'yes', name: 'Yes' },
+      ], 'no')
+        .group
+
+      .radioGroup('rtiMappingBehavior', 'RTI mapping', [
+        { id: 'new', name: 'Create new' },
+        { id: 'existing', name: 'Continue from an existing one' },
+      ], 'new')
+        .setVisibilityCondition('importRtiData', false, ['yes'])
+        .group
+
+      .dropdown('existingPlanningWithRti', 'Choose a planning', [
+        { id: 'p1', name: 'Planning 1' },
+        { id: 'p2', name: 'Planning 2' },
+      ])
+        .setVisibilityCondition('rtiMappingBehavior', false, ['existing'])
+        .group
+
+      .form
+    .build();
+}
+
 function buildVisibleDropdownCondition(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
@@ -1040,6 +1069,21 @@ new SmzFormBuilder<any>()
     .form
   .build();`;
 
+const SNIPPET_VISIBILITY_CASCADE = `// Chained visibility: hiding the first input hides the whole chain; showing it again
+// re-evaluates the dependents from the current value of each control.
+new SmzFormBuilder<any>()
+  .group()
+    .radioGroup('importRtiData', 'Import RTI data?', [{ id: 'no', name: 'No' }, { id: 'yes', name: 'Yes' }], 'no')
+      .group
+    .radioGroup('rtiMappingBehavior', 'RTI mapping', [{ id: 'new', name: 'Create new' }, { id: 'existing', name: 'Continue from an existing one' }], 'new')
+      .setVisibilityCondition('importRtiData', false, ['yes'])
+      .group
+    .dropdown('existingPlanningWithRti', 'Choose a planning', options)
+      .setVisibilityCondition('rtiMappingBehavior', false, ['existing'])
+      .group
+    .form
+  .build();`;
+
 const SNIPPET_VISIBLE_DROPDOWN_CONDITION = `// setVisibilityCondition on the dropdown itself (driven by another control).
 new SmzFormBuilder<any>()
   .group()
@@ -1343,6 +1387,12 @@ export const FORMS_USE_CASES: FormUseCase[] = [
     title: 'Visibility condition',
     getConfig: buildVisibilityCondition,
     snippet: SNIPPET_VISIBILITY,
+  },
+  {
+    id: 'visibility-cascade',
+    title: 'Visibility condition (cascade)',
+    getConfig: buildVisibilityCascade,
+    snippet: SNIPPET_VISIBILITY_CASCADE,
   },
   {
     id: 'validator-utilities',

@@ -6,7 +6,7 @@
 import { Injectable } from '@angular/core';
 import { Validators, ValidatorFn } from '@angular/forms';
 import { ValidationMessage } from '../models/advanced';
-import { SmzControlType, SmzControlTypes, SmzDropDownControl, SmzLinkedDropDownControl } from '../models/control-types';
+import { SmzControlTypes, SmzDropDownControl, SmzLinkedDropDownControl } from '../models/control-types';
 import { SmzTemplate } from '../../../common/models/templates';
 import { SmzFormsDropdownService } from './smz-forms-dropdown.service';
 import { SmzForm } from '../models/smz-forms';
@@ -145,60 +145,64 @@ export class SmzFormsManagerService {
   }
 
   public setupVisibilityServices(inputData: SmzControlTypes, form: SmzForm<any>): void {
+    this.service.registrySource(inputData, form.formId);
+
     if (inputData.visibilityDependsOn != null) {
       this.service.registryObserver(inputData, form.formId);
 
       if (inputData.visibilityDependsOn.formId == null) {
-        for (const group of form.groups) {
-          for (const input of group.children) {
-            // console.log('--------');
-            if (input.propertyName === inputData.visibilityDependsOn.propertyName) {
-
-              let eventValue = null;
-
-              switch (input.type) {
-              case SmzControlType.CHECKBOX:
-                eventValue = input.defaultValue;
-                break;
-
-              case SmzControlType.DROPDOWN:
-
-                if (inputData.visibilityDependsOn.conditions != null) {
-                  eventValue = inputData.visibilityDependsOn.conditions.findIndex(c => c === input.defaultValue) !== -1;
-                }
-                else {
-                  eventValue = input.defaultValue === inputData.visibilityDependsOn.condition;
-                }
-
-                break;
-
-              case SmzControlType.MULTI_SELECT:
-
-                if (inputData.visibilityDependsOn.conditions != null) {
-                  // console.log('inputData.visibilityDependsOn.conditions', inputData.visibilityDependsOn.conditions);
-                  eventValue = inputData.visibilityDependsOn.conditions?.some(c => input.defaultValue?.some(v => v === c));
-                }
-                else {
-                  eventValue = input.defaultValue.some(x => x === inputData.visibilityDependsOn.condition);
-                }
-
-                break;
-              default:
-                break;
-              }
-
-              // console.log('input', input);
-              // console.log('inputData', inputData);
-              inputData.isVisible = !inputData.visibilityDependsOn.reversed && eventValue || inputData.visibilityDependsOn.reversed && !eventValue;
-            }
-          }
+        const visible = this.resolveInitialVisibility(inputData, form, new Set<SmzControlTypes>());
+        if (visible != null) {
+          inputData.isVisible = visible;
         }
       }
       else {
         console.log(`Não foi encontrada a dependencia para o Input ${inputData.propertyName}. Provavelmente o formId está setado errado ou é de form de terceiros.`);
       }
-
     }
+  }
+
+  /** Registers how to read the current raw value of an input (used when visibility is re-evaluated). */
+  public setupVisibilityValueResolver(inputData: SmzControlTypes, form: SmzForm<any>, resolver: () => unknown): void {
+    this.service.registryValueResolver(inputData, form.formId, resolver);
+  }
+
+  /** Re-evaluates (and cascades) the observers of an input whose visibility changed. */
+  public notifyVisibilityChanged(inputData: SmzControlTypes, form: SmzForm<any>): void {
+    this.service.notifyVisibilityChanged(inputData, form.formId);
+  }
+
+  /**
+   * Initial visibility from the dependency's default value. A hidden dependency hides its observers;
+   * the chain is resolved recursively (guarded against circular dependencies).
+   */
+  private resolveInitialVisibility(inputData: SmzControlTypes, form: SmzForm<any>, seen: Set<SmzControlTypes>): boolean | null {
+    const dependsOn = inputData.visibilityDependsOn;
+    if (dependsOn == null || dependsOn.formId != null || seen.has(inputData)) {
+      return inputData.isVisible ?? true;
+    }
+    seen.add(inputData);
+
+    for (const group of form.groups) {
+      for (const input of group.children) {
+        if (input.propertyName === dependsOn.propertyName) {
+          if (input.visibilityDependsOn != null) {
+            const sourceVisible = this.resolveInitialVisibility(input, form, seen);
+            if (sourceVisible === false) {
+              return false;
+            }
+          }
+          else if (input.isVisible === false) {
+            return false;
+          }
+
+          const value = this.service.normalizeValue(input.type, input.defaultValue);
+          return this.service.evaluateVisibility(input.type, value, dependsOn);
+        }
+      }
+    }
+
+    return null;
   }
 
 }
