@@ -49,7 +49,7 @@ jobs:
   e2e-demos:
     if: ${{ !inputs.update_baselines }}
     name: e2e-demos (shard ${{ matrix.shard }}/4)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -100,7 +100,7 @@ jobs:
   # Job separado e sem shards: gera tudo e faz um unico commit na branch.
   update-baselines:
     if: ${{ inputs.update_baselines }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout
