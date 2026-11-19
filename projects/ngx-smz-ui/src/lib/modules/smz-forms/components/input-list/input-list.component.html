@@ -40,9 +40,9 @@
 
         @if (isInlineEditingEnabled && current === item) {
           @if (editForm != null) {
-            <div class="flex-1 flex flex-wrap items-center justify-center py-3 px-0 -m-2" clickStopPropagation>
+            <div class="flex-1 flex flex-wrap items-center justify-center py-3 px-0 -m-2" clickStopPropagation (keydown)="$event.stopPropagation()">
               <form #form [formGroup]="editForm" class="flex-1 relative p-2">
-                <input type="text" clickStopPropagation smzInputText formControlName="value"/>
+                <input type="text" clickStopPropagation smzInputText formControlName="value" (keydown.enter)="onInlineEditorEnter($event, item)"/>
                 @if (editForm.get('value'); as valueInput) {
                   @if (valueInput.touched && valueInput.hasError('required')) {
                     <div class="text-xs text-red-500 absolute right-3 my-1">Campo Obrigatório.</div>
@@ -59,7 +59,7 @@
         }
 
         @if (current === item && !isInlineEditingEnabled) {
-          <div class="smz__list_item-actions" clickStopPropagation>
+          <div class="smz__list_item-actions" clickStopPropagation (keydown)="$event.stopPropagation()">
             @if (input.showEditButton) {
               <button clickStopPropagation smzButton type="button" icon="fa-solid fa-pencil" class="p-nocustom" (click)="onEdit(item)" [rounded]="true" variant="text"></button>
             }
