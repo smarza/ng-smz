@@ -16,6 +16,8 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 - **`smz-input-list` (controle LIST) / botões ausentes (smarza/ng-smz#81)**: o `NgxSmzFormsModule` não importava o `SmzTemplateDirective`, então os templates `header`, `item` e `footer` não eram aplicados e a lista aparecia sem os botões de adicionar, editar, remover, mover, ordenar e limpar. O mesmo valia para os templates do `smz-input-tree`.
 - **`smz-input-list` / edição inline (`editMode: 'inline'`)**: Enter confirma a edição quando o valor é válido e não vaza mais para o formulário externo nem para o `confirmOnEnter` do dialog; setas ↑/↓ deixam de tirar o foco do input; o lápis abre o editor mesmo sem um clique anterior na linha (inclusive acionado pelo teclado).
 
+- **`smz-input-list` / descartar alterações**: `undoChanges()` (e qualquer mudança externa do valor do controle, como limpar ou `updateInputValue`) passa a atualizar a lista exibida. Antes o controle era restaurado mas a lista continuava com os itens descartados, e a edição seguinte os gravava de volta. `CONTROL_FUNCTIONS[LIST].clear` grava `[]` em vez de `''`.
+
 [21.10.0-next.16] - 2026-10-23
 
 ### Corrigido

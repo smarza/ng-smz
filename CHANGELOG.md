@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.20 — controle LIST acompanha o descarte do formulário
+
+Os três pacotes sobem para `21.10.0-next.20`. `@ngx-smz/core`: o `smz-input-list` reconstrói a lista quando o valor do controle muda por fora, por exemplo em `undoChanges()` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). e2e `e2e/forms/smz-form-list-inline-edit.spec.ts`.
+
 ### 21.10.0-next.19 — controle LIST: botões de volta e edição inline (ng-smz#81)
 
 Os três pacotes sobem para `21.10.0-next.19`. `@ngx-smz/core`: o `smz-input-list` volta a renderizar cabeçalho, ações da linha e rodapé, e a edição inline trata o teclado corretamente (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). `@ngx-smz/ui-kit`: o `ui-listbox` ignora Enter e setas ↑/↓ vindos de conteúdo projetado no item (inputs, botões). e2e `e2e/forms/smz-form-list-inline-edit.spec.ts`.
