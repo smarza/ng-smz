@@ -102,3 +102,38 @@ test.describe('smz-input-list inline edit', () => {
     await expect(editor).toHaveValue('Option 1');
   });
 });
+
+test.describe('smz-input-list undo changes', () => {
+  test('undo restores the displayed items and later edits start from the restored list', async ({ page }) => {
+    await navigateToFormsUseCase(page, useCaseId);
+
+    const section = getSection(page);
+    const rows = getRows(section);
+    const hasUnsavedChanges = page.getByTestId(`form-status-${useCaseId}`);
+
+    await rows.nth(1).click();
+    await rows.nth(1).locator('button:has(.fa-trash)').click();
+    await expect(rows).toHaveText(['Option 1', 'Option 3']);
+    await expect(hasUnsavedChanges).toHaveText('true');
+
+    await page.getByTestId(`form-undo-${useCaseId}`).dispatchEvent('click');
+
+    await expect(hasUnsavedChanges).toHaveText('false');
+    await expect(rows).toHaveText(['Option 1', 'Option 2', 'Option 3']);
+
+    // Uma edicao depois do descarte parte da lista restaurada, sem trazer de volta o que foi descartado.
+    await rows.nth(0).click();
+    await rows.nth(0).locator('button:has(.fa-trash)').click();
+    await expect(rows).toHaveText(['Option 2', 'Option 3']);
+  });
+
+  test('undo while the inline editor is open closes the editor', async ({ page }) => {
+    const { section, editor } = await openInlineEditor(page, 0);
+
+    await editor.fill('Pending rename');
+    await page.getByTestId(`form-undo-${useCaseId}`).dispatchEvent('click');
+
+    await expect(editor).toHaveCount(0);
+    await expect(getRows(section)).toHaveText(['Option 1', 'Option 2', 'Option 3']);
+  });
+});
