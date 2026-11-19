@@ -65,7 +65,7 @@ export interface SmzListboxChangeEvent {
             [attr.tabindex]="index === 0 ? 0 : -1"
             [class]="rowClass(option)"
             (click)="onItemClick(option, $event)"
-            (keydown.enter)="onItemClick(option, $event)"
+            (keydown.enter)="onItemEnter(option, $event)"
             (keydown.arrowdown)="focusSibling($event, 1)"
             (keydown.arrowup)="focusSibling($event, -1)"
           >
@@ -187,7 +187,14 @@ export class SmzListboxComponent extends SmzValueAccessor<any> {
     this.touch();
   }
 
+  protected onItemEnter(option: any, event: Event): void {
+    // Teclas vindas de conteudo projetado no item (inputs, botoes) pertencem a esse conteudo.
+    if (event.target !== event.currentTarget) return;
+    this.onItemClick(option, event);
+  }
+
   protected focusSibling(event: Event, step: 1 | -1): void {
+    if (event.target !== event.currentTarget) return;
     event.preventDefault();
     const row = event.currentTarget as HTMLElement;
     const sibling = (step === 1 ? row.nextElementSibling : row.previousElementSibling) as HTMLElement | null;

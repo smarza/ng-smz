@@ -124,7 +124,11 @@ export class InputListComponent {
       break;
 
     case 'inline':
+      // Monta o estado aqui: nao depende de `onClick` ter rodado antes nem da ordem de eventos do listbox.
+      this.current = option as any;
+      this.editForm = this.createEditForm(option.name);
       this.isInlineEditingEnabled = true;
+      this.cdf.markForCheck();
       break;
 
     default:
@@ -150,6 +154,15 @@ export class InputListComponent {
 
     this.confirmEdit(option, value);
     this.isInlineEditingEnabled = false;
+    this.editForm = null;
+  }
+
+  public onInlineEditorEnter(event: Event, option: SimpleEntity<any>): void {
+    event.preventDefault();
+
+    if (this.editForm?.valid) {
+      this.onConfirmInlineEditing(option);
+    }
   }
 
   public confirmEdit(old: SimpleEntity<any>, newName: string): void {
@@ -166,6 +179,7 @@ export class InputListComponent {
 
   public cancelEdit(): void {
     this.isInlineEditingEnabled = false;
+    this.editForm = null;
   }
 
   public onAdd(): void {
