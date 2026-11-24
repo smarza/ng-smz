@@ -70,6 +70,8 @@ export class NgxRbkUtilsConfig {
     allowSuperuser: boolean;
     useSingleTenantAplication: boolean;
     allowTenantSwitching: boolean;
+    /** When true, switching tenant reloads the page keeping the current route instead of going to the root. */
+    keepRouteOnTenantSwitch?: boolean;
     login: {
       route: string;
       superuserRoute?: string;

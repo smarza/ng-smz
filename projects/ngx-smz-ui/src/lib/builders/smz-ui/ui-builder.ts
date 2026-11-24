@@ -123,6 +123,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         allowSuperuser: false,
         useSingleTenantAplication: false,
         allowTenantSwitching: false,
+        keepRouteOnTenantSwitch: false,
         login: {
           route: 'login',
           errorHandlingType: 'toast',
