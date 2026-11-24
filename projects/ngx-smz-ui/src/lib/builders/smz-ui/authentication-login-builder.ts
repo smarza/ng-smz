@@ -53,6 +53,12 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
     return this.that;
   }
 
+  /** After switching tenant, reloads the page keeping the current route instead of going back to the root. Use together with allowTenantSwitching(). */
+  public keepRouteOnTenantSwitch(): SmzUiAuthenticationLoginBuilder {
+    this._state.rbkUtils.authentication.keepRouteOnTenantSwitch = true;
+    return this.that;
+  }
+
   public addToLoginPayload(property: string, value: string): SmzUiAuthenticationLoginBuilder {
     Reflect.set(this._state.rbkUtils.authentication.refreshToken.extraProperties, property, value);
     return this.that;

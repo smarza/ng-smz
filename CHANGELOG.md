@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.21 — troca de tenant mantendo a rota atual
+
+Os três pacotes sobem para `21.10.0-next.21`. `@ngx-smz/core`: `.allowTenantSwitching().keepRouteOnTenantSwitch()` faz a troca de tenant recarregar a página na rota atual, em vez de voltar para `authenticatedRoot` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Ativado no `athena`.
+
 ### 21.10.0-next.20 — controle LIST acompanha o descarte do formulário
 
 Os três pacotes sobem para `21.10.0-next.20`. `@ngx-smz/core`: o `smz-input-list` reconstrói a lista quando o valor do controle muda por fora, por exemplo em `undoChanges()` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). e2e `e2e/forms/smz-form-list-inline-edit.spec.ts`.

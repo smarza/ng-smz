@@ -34,6 +34,7 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
       .useWindowsAuthentication()
       .allowSuperuser()
       .allowTenantSwitching()
+      .keepRouteOnTenantSwitch()
       .authorization
     .builder
   .authorization()
