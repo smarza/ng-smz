@@ -40,6 +40,7 @@ pnpm run lint:e2e
 | `dialogs/` | `SmzDialogBuilder`, validação do footer, dialog sobre drawer |
 | `tables/` | `SmzTableBuilder`, filtros de coluna, multi-seleção, persistência de viewport |
 | `login-return/` | retorno à rota tentada após login (`@ngx-smz/core`) |
+| `tooltip/` | `smzTooltip` do ui-kit na página `/tooltip`: hover, foco por teclado, seta e inversão de lado, aquecimento, overflow, conteúdo rico, toque longo e contraste |
 | `layout/` | rede de proteção do grid: geometria (`grid-geometry.spec.ts`) e visual (`grid-visual.spec.ts`) |
 
 Helpers de navegação em `e2e/helpers/` (`demos-forms-navigation.ts`, `demos-dialog-navigation.ts`, `demos-table-navigation.ts`, `geometry.ts`).

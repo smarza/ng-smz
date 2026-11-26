@@ -5,6 +5,7 @@ import { SmzDialogsConfig } from '../../modules/smz-dialogs/smz-dialogs.config';
 import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.module';
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
+import { SmzTooltipDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { SmzUiAuthorizationBuilder } from './authorization-builder';
@@ -283,6 +284,15 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
     return this.that;
   }
 
+  /**
+   * Padrões globais do `smzTooltip`: variante (`dark`/`light`), seta, `showDelay`, `hideDelay`, janela de aquecimento
+   * (`warmupWindow`), evento e posição.
+   */
+  public setTooltipDefaults(defaults: Partial<SmzTooltipDefaults>): SmzUiBuilder {
+    this._state.tooltips = { ...(this._state.tooltips ?? {}), ...defaults };
+    return this.that;
+  }
+
   public setDialogsConfigManually(config: SmzDialogsConfig): SmzUiBuilder {
     this._state.dialogs = mergeClone(defaultDialogsModuleConfig, config);
     return this.that;
@@ -459,6 +469,8 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
   }
 
   public build(): NgxSmzUiConfig {
+    smzSetTooltipDefaults(this._state.tooltips);
+
     if (this._state.debugMode) {
       console.log(this._state);
     }

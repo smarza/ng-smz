@@ -16,6 +16,21 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.24 — novo `smzTooltip`: seta, animação, conteúdo rico e atalhos (ng-smz#88)
+
+Os três pacotes sobem para `21.10.0-next.24`. `@ngx-smz/ui-kit`, `smzTooltip`:
+
+- **Visual**: seta que aponta para o host e acompanha o lado real quando o CDK inverte a posição; texto em `text-ui-sm`, `px-2.5 py-1.5`, largura máxima de 280px; animação de 120ms (fade + 4px), desligada com `prefers-reduced-motion`. Variantes `tooltipVariant="dark"` (padrão) e `"light"`; `tooltipSeverity` (`primary`, `secondary`, `success`, `warning`, `danger` e os nomes antigos). Contraste texto/fundo ≥ 4.5:1 em tema claro e escuro (`success` usa o tom `-hover`, porque branco sobre o tom base dá 3.3:1).
+- **Conteúdo**: `tooltipShortcut="Ctrl+S"` (teclas em chips), `tooltipTitle` (título + descrição) e `smzTooltip` aceitando `TemplateRef`.
+- **Comportamento**: aquecimento (com um tooltip aberto, ou fechado há menos de 500ms, o próximo abre na hora e sem animação); um tooltip por vez; o mouse pode entrar no tooltip sem fechá-lo (WCAG 1.4.13); `tooltipOnOverflow` (só mostra se o host está truncado); toque longo (~450ms) abre e tocar fora fecha; posições `top-start`, `top-end`, `bottom-start`, `bottom-end`; `Esc` fecha também quando o foco não está no host; o tooltip fechado por rolagem volta a abrir.
+- **Acessibilidade**: `id` no tooltip e `aria-describedby` no host enquanto aberto.
+- **Mudança de comportamento padrão**: `tooltipEvent` passa de `'hover'` para `'both'`. O foco só abre com `:focus-visible` (teclado) e sem atraso; clique de mouse não abre. Quem quiser o comportamento antigo usa `tooltipEvent="hover"` ou `provideSmzTooltipDefaults({ tooltipEvent: 'hover' })`.
+- **Corrigido**: `tooltipStyleClass` (input e `tooltipOptions`) era aceito mas nunca aplicado.
+- **Padrões globais**: `provideSmzTooltipDefaults({ variant, arrow, showDelay, hideDelay, warmupWindow, tooltipEvent, position })` (token `SMZ_TOOLTIP_DEFAULTS`) ou `smzSetTooltipDefaults(...)`; no core, `SmzUiBuilder.setTooltipDefaults(...)`.
+- Tooltip em botão desabilitado: wrapper com `tabindex="0"` e `pointer-events-none` no botão (o navegador não entrega hover sobre `disabled`).
+
+Demo `/tooltip`; e2e `e2e/tooltip/tooltip-demo.spec.ts` (pasta `tooltip` adicionada ao `testMatch` do Playwright).
+
 ### 21.10.0-next.23 — `customBehavior` volta a rodar quando o linked dropdown recebe opções (ng-smz#86)
 
 Os três pacotes sobem para `21.10.0-next.23`. `@ngx-smz/core`: linked dropdown com `defaultValue: undefined` volta a ser limpo quando o pai muda, o que dispara o `statusChanges` do formulário e o `customBehavior` logo depois da carga, como na 17 (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `forms#linked-dropdown-custom-behavior`; e2e `e2e/forms/smz-form-linked-dropdown-custom-behavior.spec.ts`; unit `smz-forms-dropdown.service.spec.ts`.
