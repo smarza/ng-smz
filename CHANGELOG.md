@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### e2e — screenshots de layout sem o menu lateral (ng-smz#94)
+
+Sem mudança nos pacotes. `e2e/layout/grid-visual.spec.ts` esconde o conteúdo do menu lateral do demos nos screenshots de página e de dialog: cada página nova de demo mudava os baselines de todas as outras. Screenshots win32 regerados (estavam defasados desde 17/10); os de Linux pelo workflow `e2e-demos` (`update_baselines`). Geometria win32 mantida (regerar esvaziaria os baselines, porque a captura descobre os elementos pelas classes do grid legado).
+
 ### 21.10.0-next.25 — novo `ui-toast`: barra de progresso, ícone por severidade e animações (ng-smz#85)
 
 Os três pacotes sobem para `21.10.0-next.25`. `@ngx-smz/ui-kit`, `ui-toast` / `SmzMessageService`:

@@ -10,6 +10,12 @@ import { GRID_VIEWPORTS, prepareDeterministicPage } from '../helpers/geometry';
 
 const SHOT = { animations: 'disabled' as const, caret: 'hide' as const, maxDiffPixels: 0 };
 
+/**
+ * O menu lateral lista todas as páginas do demos: cada página nova mudava os screenshots de todas as outras
+ * (ng-smz#94). O conteúdo do menu fica invisível aqui (o espaço dele continua no layout); a navegação tem os próprios testes.
+ */
+const HIDE_NAV_CSS = '.demos-nav { visibility: hidden !important; }';
+
 /** Formularios do catalogo que combinam larguras de coluna (os primeiros use cases cobrem layout/templates). */
 const FORM_SECTIONS = 6;
 
@@ -31,6 +37,7 @@ for (const viewport of GRID_VIEWPORTS) {
       test(`pagina /${route}`, async ({ page }) => {
         await page.goto(`/${route}`);
         await prepareDeterministicPage(page, viewport);
+        await page.addStyleTag({ content: HIDE_NAV_CSS });
         await expect(page).toHaveScreenshot(`page-${route}-${viewport}.png`, SHOT);
       });
     }
@@ -40,6 +47,7 @@ for (const viewport of GRID_VIEWPORTS) {
         await page.setViewportSize({ width: viewport, height: 900 });
         await openDialogUseCase(page, dialog);
         await prepareDeterministicPage(page, viewport);
+        await page.addStyleTag({ content: HIDE_NAV_CSS });
         await expect(page).toHaveScreenshot(`dialog-${dialog}-${viewport}.png`, SHOT);
       });
     }

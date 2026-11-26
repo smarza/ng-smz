@@ -57,7 +57,7 @@ Helpers de navegação em `e2e/helpers/` (`demos-forms-navigation.ts`, `demos-di
 Criada em ng-smz#27 para a migração do grid legado (ng-smz#26). Roda em **5 viewports** (375, 576, 768, 992 e 1200 px).
 
 - **`grid-geometry.spec.ts`** (gate fino): mede os retângulos dos elementos de layout (colunas, contentores, campos de formulário, dialogs) e compara com `e2e/layout/__geometry__/<tela>-<viewport>-<plataforma>.json`. Os elementos são localizados pelo **caminho no DOM**, não pelas classes. Falha com desvio de **0,5 %** na posição/largura relativa ao pai ou **1 px** vertical/altura/padding.
-- **`grid-visual.spec.ts`** (apoio à revisão humana): `toHaveScreenshot` com `maxDiffPixels: 0`, snapshots em `e2e/layout/__screenshots__/<nome>-<plataforma>.png`.
+- **`grid-visual.spec.ts`** (apoio à revisão humana): `toHaveScreenshot` com `maxDiffPixels: 0`, snapshots em `e2e/layout/__screenshots__/<nome>-<plataforma>.png`. O conteúdo do menu lateral do demos fica invisível nesses screenshots (ng-smz#94), então adicionar uma página ao menu não altera os baselines das outras.
 
 Os baselines são **por plataforma** (`win32` gerado localmente, `linux` gerado no CI), porque a renderização de texto difere entre sistemas.
 

@@ -633,6 +633,26 @@
    "pr": 0
   },
   {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 187.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 187.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
    "path": "[data-testid=\"visibility-condition\"] > div > div > div > div > div",
    "cls": "min-w-0 col-span-12",
    "fx": 0,
@@ -1293,6 +1313,26 @@
    "pr": 0
   },
   {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div > div > div > div:nth-of-type(1)",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 8,
+   "h": 69.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div > div > div > div:nth-of-type(2)",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 109.6,
+   "h": 69.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
    "path": "[data-testid=\"visibility-condition\"]",
    "cls": "",
    "fx": 0,
@@ -1589,6 +1629,16 @@
    "fw": 1,
    "py": 0,
    "h": 303,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 203.2,
    "pl": 0,
    "pr": 0
   },
