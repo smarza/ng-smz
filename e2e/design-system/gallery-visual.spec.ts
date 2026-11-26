@@ -19,10 +19,14 @@ const HIDE_CHROME_CSS = '.demos-header, .demos-sidebar, smz-faqs { visibility: h
 
 const MODES: ThemeMode[] = ['light', 'dark'];
 
+/** Relógio fixo: o calendário marca "hoje" e a captura não pode depender do dia em que roda. */
+const FIXED_NOW = new Date('2026-03-10T12:00:00');
+
 for (const mode of MODES) {
   test.describe(`galeria @${mode}`, () => {
     for (const scene of listGalleryScenes()) {
       test(scene.name, async ({ page }) => {
+        await page.clock.setFixedTime(FIXED_NOW);
         await seedThemeMode(page, mode);
         await openGalleryScene(page, scene);
         await prepareDeterministicPage(page, GALLERY_VIEWPORT);

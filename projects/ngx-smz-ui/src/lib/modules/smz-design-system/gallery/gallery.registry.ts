@@ -2,10 +2,14 @@ import { SmzGalleryEntry } from './gallery.models';
 import { SMZ_GALLERY_MANIFEST } from './manifest/gallery-manifest';
 import { SmzGalleryLoader } from './registry/gallery-loader';
 import { KIT_BASE_LOADERS } from './registry/kit-base.loaders';
+import { KIT_FORMS_LOADERS } from './registry/kit-forms.loaders';
+import { KIT_OVERLAYS_LOADERS } from './registry/kit-overlays.loaders';
 
 /** Carregamento tardio de cada entrada do manifesto, por id. */
 const LOADERS: Record<string, SmzGalleryLoader> = {
   ...KIT_BASE_LOADERS,
+  ...KIT_FORMS_LOADERS,
+  ...KIT_OVERLAYS_LOADERS,
 };
 
 /** Entradas distribuídas com @ngx-smz/core: manifesto + componente. Entrada sem componente é erro de montagem da galeria. */

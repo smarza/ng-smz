@@ -1,0 +1,16 @@
+import { SmzGalleryManifestEntry } from './gallery-manifest.models';
+
+export const KIT_FORMS_MANIFEST: SmzGalleryManifestEntry[] = [
+  { id: 'input', label: 'Input', group: 'kit' },
+  { id: 'input-mask', label: 'Input Mask', group: 'kit' },
+  { id: 'input-number', label: 'Input Number', group: 'kit' },
+  { id: 'password', label: 'Password', group: 'kit' },
+  { id: 'float-label', label: 'Float Label', group: 'kit' },
+  { id: 'icon-field', label: 'Icon Field', group: 'kit' },
+  { id: 'checkbox', label: 'Checkbox', group: 'kit' },
+  { id: 'radio-button', label: 'Radio Button', group: 'kit' },
+  { id: 'toggle-switch', label: 'Toggle Switch', group: 'kit' },
+  { id: 'select-button', label: 'Select Button', group: 'kit' },
+  { id: 'color-picker', label: 'Color Picker', group: 'kit' },
+  { id: 'file-upload', label: 'File Upload', group: 'kit' },
+];
