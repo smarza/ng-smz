@@ -5,7 +5,7 @@ import { SmzDialogsConfig } from '../../modules/smz-dialogs/smz-dialogs.config';
 import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.module';
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
-import { SmzTooltipDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
+import { SmzTheme, SmzThemeDefinition, SmzTooltipDefaults, defineSmzTheme, smzSetComponentDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { SmzUiAuthorizationBuilder } from './authorization-builder';
@@ -307,6 +307,19 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
     return this.that;
   }
 
+  /**
+   * Tema do app: o arquivo de tema é o contrato de toda a aparência das libs `@ngx-smz/*`.
+   * Aceita o tema pronto (`defineSmzTheme({...})`) ou a definição. É aplicado na inicialização do app.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme)
+   * ```
+   */
+  public setTheme(theme: SmzTheme | SmzThemeDefinition): SmzUiBuilder {
+    this._state.theme = 'overrides' in theme ? theme : defineSmzTheme(theme);
+    return this.that;
+  }
+
   public setDialogsConfigManually(config: SmzDialogsConfig): SmzUiBuilder {
     this._state.dialogs = mergeClone(defaultDialogsModuleConfig, config);
     return this.that;
@@ -484,6 +497,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
 
   public build(): NgxSmzUiConfig {
     smzSetTooltipDefaults(this._state.tooltips);
+    smzSetComponentDefaults(this._state.theme?.defaults);
 
     const toastConfig = this._state.rbkUtils.toastConfig;
     smzSetToastDefaults({

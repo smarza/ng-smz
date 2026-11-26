@@ -66,6 +66,17 @@ export * from './lib/tree/tree.component';
 export * from './lib/tree-select/tree-select.component';
 
 export * from './lib/theme/theme.service';
+export * from './lib/theme/theme.directive';
+export * from './lib/theme/theme-scope';
+export * from './lib/theme/provide-theme';
+export * from './lib/theme/component-defaults';
+export * from './lib/theme/catalog/token.models';
+export * from './lib/theme/catalog/catalog';
+export * from './lib/theme/engine/theme.models';
+export * from './lib/theme/engine/define';
+export * from './lib/theme/engine/to-css';
+export * from './lib/theme/engine/color';
+export * from './lib/theme/generated/theme-types';
 export * from './lib/card/card.component';
 export * from './lib/panel/panel.component';
 export * from './lib/progress-spinner/progress-spinner.component';

@@ -81,6 +81,10 @@ export const routes: Routes = [
           import('./pages/demos/ui-kit/ui-kit-extras-demo.component').then((m) => m.UiKitExtrasDemoComponent),
       },
       {
+        path: 'design-system/gallery',
+        loadChildren: () => import('@ngx-smz/core').then((m) => m.SMZ_DESIGN_SYSTEM_GALLERY_ROUTES),
+      },
+      {
         path: 'gauge',
         loadComponent: () =>
           import('./pages/demos/gauge/gauge-demo.component').then((m) => m.GaugeDemoComponent),

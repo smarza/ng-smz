@@ -1,4 +1,5 @@
 import { expect, Locator, Page, test } from '@playwright/test';
+import { parseCssColor } from '../helpers/color';
 
 const KIT_TYPES = ['success', 'info', 'warn', 'error', 'secondary', 'contrast'];
 const ASSERTIVE = ['warn', 'error'];
@@ -24,7 +25,7 @@ function ratio(a: number[], b: number[]): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-const parse = (css: string): number[] => (css.match(/[\d.]+/g) ?? []).map(Number);
+const parse = parseCssColor;
 
 async function setTheme(page: Page, dark: boolean): Promise<void> {
   await page.evaluate((isDark) => document.documentElement.classList.toggle('app-dark', isDark), dark);
@@ -66,11 +67,10 @@ test.describe('Toast demo', () => {
           return {
             color: style.color,
             background: bg,
-            alpha: bg.startsWith('rgba') ? Number(bg.split(',')[3].replace(')', '')) : 1,
             detail: detail ? getComputedStyle(detail).color : style.color,
           };
         });
-        expect(colors.alpha, `${type}: fundo opaco`).toBe(1);
+        expect(parse(colors.background)[3] ?? 1, `${type}: fundo opaco`).toBe(1);
         expect(ratio(parse(colors.color), parse(colors.background)), `${type}: contraste do título`).toBeGreaterThanOrEqual(4.5);
         expect(ratio(parse(colors.detail), parse(colors.background)), `${type}: contraste do detalhe`).toBeGreaterThanOrEqual(4.5);
       }

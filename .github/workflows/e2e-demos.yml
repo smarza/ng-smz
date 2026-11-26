@@ -8,9 +8,13 @@ on:
   workflow_dispatch:
     inputs:
       update_baselines:
-        description: 'Regerar baselines de geometria e screenshots do grid (e2e/layout) nesta branch e commitar (Linux)'
+        description: 'Regerar baselines (geometria e screenshots) nesta branch e commitar (Linux)'
         type: boolean
         default: false
+      baseline_dirs:
+        description: 'Pastas de spec cujas baselines serao regeradas (separadas por espaco)'
+        type: string
+        default: 'e2e/layout e2e/design-system'
   push:
     branches:
       - main
@@ -76,6 +80,13 @@ jobs:
       - name: Build workspace libraries
         run: pnpm run build:libs
 
+      # O download do Chromium se repete nos 4 shards: guardado por versao do lockfile.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+
       - name: Install Playwright Chromium
         # Local clones get Chromium from package.json postinstall; CI skips that hook (CI=true) so deploy jobs do not download browsers.
         run: pnpm exec playwright install chromium
@@ -96,7 +107,8 @@ jobs:
             test-results/
           if-no-files-found: warn
 
-  # Baselines do grid (ng-smz#27) sao por plataforma: os de Linux so podem nascer aqui. Revisar o diff antes de aceitar.
+  # Baselines visuais (grid ng-smz#27, galeria do Design System ng-smz#89) sao por plataforma: os de Linux so podem nascer aqui.
+  # Revisar o diff antes de aceitar: na galeria, diferenca em baseline existente e regressao, nao atualizacao.
   # Job separado e sem shards: gera tudo e faz um unico commit na branch.
   update-baselines:
     if: ${{ inputs.update_baselines }}
@@ -124,16 +136,16 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium
 
-      - name: Update grid baselines (geometry + screenshots)
+      - name: Update baselines (geometry + screenshots)
         env:
           GEOMETRY_UPDATE: '1'
-        run: CI=true pnpm exec playwright test e2e/layout --project=chromium-demos --update-snapshots
+        run: CI=true pnpm exec playwright test ${{ inputs.baseline_dirs }} --project=chromium-demos --update-snapshots
 
       - name: Commit updated baselines
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add e2e/layout/__geometry__ e2e/layout/__screenshots__
+          git add e2e/layout/__geometry__ e2e/*/__screenshots__
           git diff --cached --quiet && echo "baselines sem mudanca" && exit 0
-          git commit -m "test(e2e): update grid baselines (linux)"
+          git commit -m "test(e2e): update visual baselines (linux)"
           git push

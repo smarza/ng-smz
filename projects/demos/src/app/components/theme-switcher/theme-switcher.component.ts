@@ -113,14 +113,13 @@ export class ThemeSwitcherComponent {
 
   private apply(): void {
     const { dark, primary, radius, density } = this.state();
-    const root = document.documentElement;
-    root.classList.toggle('app-dark', dark);
+    this.theme.setMode(dark ? 'dark' : 'light');
 
     this.theme.reset();
     const option = PRIMARIES.find((p) => p.name === primary);
     if (option) this.theme.setPrimaryPalette(option.palette, dark);
     for (const [name, value] of Object.entries({ ...RADII[radius], ...DENSITIES[density] })) {
-      root.style.setProperty(name, value);
+      this.theme.setVariable(name, value);
     }
   }
 

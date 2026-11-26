@@ -1,13 +1,11 @@
 {
   "name": "@ngx-smz/ui-kit",
-  "version": "21.10.0-next.25",
+  "version": "21.10.0-next.26",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/smarza/ng-smz.git",
     "directory": "projects/ngx-smz-ui-kit"
   },
-
-
   "peerDependencies": {
     "@angular/cdk": ">=21.0.0 <22.0.0",
     "@angular/common": ">=21.0.0 <22.0.0",
@@ -32,6 +30,10 @@
     "./tailwind.preset.js": "./tailwind.preset.js",
     "./tailwind.content": "./tailwind.content.js",
     "./tailwind.content.js": "./tailwind.content.js",
-    "./themes/*": "./themes/*"
+    "./themes/*": "./themes/*",
+    "./tokens/*": "./tokens/*"
+  },
+  "bin": {
+    "smz-theme": "./bin/smz-theme.mjs"
   }
 }

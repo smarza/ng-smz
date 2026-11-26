@@ -47,8 +47,19 @@ jobs:
       - name: Unit tests (@ngx-smz/core)
         run: pnpm run test:smz-ui
 
+      - name: Unit tests (@ngx-smz/ui-kit theme engine)
+        run: pnpm run test:smz-ui-kit
+
       - name: PrimeNG import gate
         run: pnpm run check:primeng
+
+      # Design System (ng-smz#89): os artefatos gerados do catalogo de tokens precisam estar em dia, e a contagem de
+      # valores de estilo fixos por componente so pode descer.
+      - name: Design tokens artifacts up to date
+        run: pnpm run check:design-tokens-generated
+
+      - name: Hardcoded style values gate
+        run: pnpm run check:design-tokens
 
       - name: Build demos (production)
         run: pnpm run build:demos

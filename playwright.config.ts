@@ -9,8 +9,9 @@ export default defineConfig({
   retries: isContinuousIntegration ? 1 : 0,
   workers: isContinuousIntegration ? 1 : undefined,
   reporter: [['html', { open: 'never' }], ['list']],
-  // Baselines visuais do grid (e2e/layout): um arquivo por snapshot e plataforma, sem pasta por teste.
-  snapshotPathTemplate: '{testDir}/layout/__screenshots__/{arg}-{platform}{ext}',
+  // Baselines visuais: um arquivo por snapshot e plataforma, na pasta `__screenshots__` ao lado do spec
+  // (e2e/layout para o grid, e2e/design-system para a galeria), sem pasta por teste.
+  snapshotPathTemplate: '{testDir}/{testFileDir}/__screenshots__/{arg}-{platform}{ext}',
   expect: { toHaveScreenshot: { maxDiffPixels: 0 } },
   use: {
     trace: isContinuousIntegration ? 'retain-on-failure' : 'on-first-retry',
@@ -24,7 +25,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4105',
       },
-      testMatch: /(forms|tables|dialogs|login-return|layout|toast|tooltip)\/.*\.spec\.ts$/,
+      testMatch: /(forms|tables|dialogs|login-return|layout|toast|tooltip|design-system)\/.*\.spec\.ts$/,
     },
   ],
   webServer: {

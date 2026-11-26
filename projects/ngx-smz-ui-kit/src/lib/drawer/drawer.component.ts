@@ -22,6 +22,7 @@ import {
 import { filter } from 'rxjs';
 import { smzFindTemplate, SmzTemplateDirective } from '../core/template.directive';
 import { SmzZIndex } from '../core/zindex';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 
 export type SmzDrawerPosition = 'left' | 'right' | 'top' | 'bottom' | 'full';
 
@@ -146,6 +147,7 @@ export class SmzDrawerComponent implements OnDestroy {
     });
 
     SmzZIndex.set('modal', this.overlayRef.hostElement, 1100);
+    smzInheritThemeScope(this.overlayRef, this.host.nativeElement);
     if (this.overlayRef.backdropElement) {
       this.overlayRef.backdropElement.style.zIndex = String(SmzZIndex.get(this.overlayRef.hostElement) - 1);
     }

@@ -1,28 +1,81 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Signal, inject, isDevMode, signal } from '@angular/core';
+import { SmzDensity, SmzThemeMode } from './catalog/token.models';
+import { smzParseColor, smzToChannels } from './engine/color';
+import { SMZ_DEFAULT_THEME, defineSmzTheme } from './engine/define';
+import { SmzTheme, SmzThemeDefinition } from './engine/theme.models';
+import { smzThemeCssBlocks, smzThemeToCss } from './engine/to-css';
 
 /** Paleta no formato Tailwind (`500`, `600`...) em hexadecimal. */
 export type SmzPalette = Partial<Record<0 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950, string>>;
 
-const hexToChannels = (hex: string): string => {
-  const value = hex.replace('#', '');
-  const full = value.length === 3 ? value.split('').map((c) => c + c).join('') : value;
-  const n = parseInt(full, 16);
-  return `${Math.floor(n / 65536) % 256} ${Math.floor(n / 256) % 256} ${n % 256}`;
-};
+/** Id da folha de estilo que o serviço mantém no `<head>` com as variáveis do tema do app. */
+export const SMZ_THEME_STYLE_ID = 'smz-theme';
+
+const MODE_ATTRIBUTE = 'data-smz-mode';
+const DENSITY_ATTRIBUTE = 'data-smz-density';
+/** Classe que as folhas de estilo anteriores ao contrato usam para o modo escuro. */
+const LEGACY_DARK_CLASS = 'app-dark';
 
 /**
- * Altera tokens do tema em tempo de execucao (cores sao canais RGB em `--smz-color-*`).
- * O tema base vem do CSS (themes/*.css); este servico apenas sobrescreve variaveis no `<html>`.
+ * Tema em runtime: aplica o arquivo de tema (`setTheme`), troca modo, densidade e escala, e mantém os atalhos
+ * anteriores ao contrato (`setColors`, `setPrimaryPalette`).
+ *
+ * O tema do app vira uma folha de estilo no `<head>` (só as variáveis que diferem do preset padrão). Os atalhos
+ * escrevem variáveis no `style` do `<html>`, que têm precedência sobre a folha.
  */
 @Injectable({ providedIn: 'root' })
 export class SmzThemeService {
-  private readonly root = inject(DOCUMENT).documentElement;
+  private readonly document = inject(DOCUMENT);
+  private readonly root = this.document.documentElement;
+  private readonly current = signal<SmzTheme>(SMZ_DEFAULT_THEME);
+  private readonly currentMode = signal<SmzThemeMode>(this.isDark() ? 'dark' : 'light');
+  /** Variáveis que este serviço escreveu no `<html>`; `reset()` remove só estas. */
+  private readonly inline = new Set<string>();
+
+  /** Tema aplicado. */
+  public readonly theme: Signal<SmzTheme> = this.current.asReadonly();
+  /** Modo aplicado por `setMode` (ou o encontrado no `<html>` ao iniciar). */
+  public readonly mode: Signal<SmzThemeMode> = this.currentMode.asReadonly();
+
+  /** Aplica um tema: substitui a folha de estilo do tema e a densidade. Aceita o tema pronto ou a definição. */
+  public setTheme(theme: SmzTheme | SmzThemeDefinition): void {
+    const resolved = 'overrides' in theme ? theme : defineSmzTheme(theme);
+    this.current.set(resolved);
+    this.styleElement().textContent = smzThemeToCss(resolved);
+    this.applyDensity(resolved.density);
+    if (isDevMode()) {
+      // eslint-disable-next-line no-console
+      for (const warning of smzThemeCssBlocks(resolved).warnings) console.warn(`[smz-theme] ${warning}`);
+    }
+  }
+
+  /** Aplica uma alteração sobre o tema atual (o que o editor de tema faz a cada mudança). */
+  public patch(definition: Omit<SmzThemeDefinition, 'extends'>): void {
+    this.setTheme(defineSmzTheme({ ...definition, extends: this.current() }));
+  }
+
+  /** Modo claro ou escuro. Marca `data-smz-mode` e, por compatibilidade, a classe `app-dark` no `<html>`. */
+  public setMode(mode: SmzThemeMode): void {
+    this.root.setAttribute(MODE_ATTRIBUTE, mode);
+    this.root.classList.toggle(LEGACY_DARK_CLASS, mode === 'dark');
+    this.currentMode.set(mode);
+  }
+
+  public setDensity(density: SmzDensity): void {
+    this.patch({ density });
+  }
+
+  /** Fator de escala das dimensões do tema (1 = sem escala). */
+  public setScale(scale: number): void {
+    this.patch({ base: { scale } });
+  }
 
   /** Sobrescreve cores: `{ primary: '#6366f1' }` -> `--smz-color-primary`. Aceita hexadecimal ou canais ("99 102 241"). */
   public setColors(colors: Record<string, string>): void {
     for (const [name, value] of Object.entries(colors)) {
-      this.root.style.setProperty(`--smz-color-${name}`, value.startsWith('#') ? hexToChannels(value) : value);
+      const parsed = smzParseColor(value);
+      this.setInline(`--smz-color-${name}`, parsed != null ? smzToChannels(parsed) : value);
     }
   }
 
@@ -38,16 +91,38 @@ export class SmzThemeService {
     });
   }
 
-  /** Remove todas as sobrescritas feitas por este servico (volta ao tema do CSS). */
+  /** Escreve uma variável CSS do tema direto no `<html>` (tem precedência sobre o tema aplicado). */
+  public setVariable(name: string, value: string): void {
+    this.setInline(name, value);
+  }
+
+  /** Remove as sobrescritas feitas por `setColors`, `setPrimaryPalette` e `setVariable`. O tema aplicado por `setTheme` fica. */
   public reset(): void {
-    const style = this.root.style;
-    for (let i = style.length - 1; i >= 0; i--) {
-      const prop = style.item(i);
-      if (prop.startsWith('--smz-')) style.removeProperty(prop);
-    }
+    for (const name of this.inline) this.root.style.removeProperty(name);
+    this.inline.clear();
   }
 
   public isDark(): boolean {
-    return this.root.classList.contains('app-dark') || this.root.getAttribute('data-smz-mode') === 'dark';
+    return this.root.classList.contains(LEGACY_DARK_CLASS) || this.root.classList.contains('dark') || this.root.getAttribute(MODE_ATTRIBUTE) === 'dark';
+  }
+
+  private setInline(name: string, value: string): void {
+    this.root.style.setProperty(name, value);
+    this.inline.add(name);
+  }
+
+  private applyDensity(density: SmzDensity): void {
+    if (density === 'normal') this.root.removeAttribute(DENSITY_ATTRIBUTE);
+    else this.root.setAttribute(DENSITY_ATTRIBUTE, density);
+  }
+
+  private styleElement(): HTMLStyleElement {
+    const existing = this.document.getElementById(SMZ_THEME_STYLE_ID);
+    if (existing instanceof HTMLStyleElement) return existing;
+    const created = this.document.createElement('style');
+    created.id = SMZ_THEME_STYLE_ID;
+    this.document.head.appendChild(created);
+
+    return created;
   }
 }

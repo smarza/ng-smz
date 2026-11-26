@@ -16,6 +16,7 @@ module.exports = {
             "./projects/ngx-smz-ui/tsconfig.spec.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
             "./projects/ngx-smz-ui-kit/tsconfig.lib.json",
+            "./projects/ngx-smz-ui-kit/tsconfig.spec.json",
             "./projects/athena/tsconfig.app.eslint.json",
             "./projects/hephaestus/tsconfig.app.eslint.json"
         ],

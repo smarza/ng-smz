@@ -1,42 +1,65 @@
 /*
- * Tema padrao do @ngx-smz/ui-kit.
- * Cores sao canais RGB separados por espaco ("37 99 235") para o Tailwind aplicar opacidade (bg-primary/10).
- * Para criar um tema, copie este arquivo e altere os valores. Para desplugar, remova o import.
+ * Tema padrao do @ngx-smz/ui-kit. ARQUIVO GERADO: nao edite.
+ * Fonte: src/lib/theme/catalog (rode `npm run build:design-tokens`).
+ *
+ * Cada cor existe em duas variaveis: a cor completa (--smz-primary), que os componentes leem, e os canais RGB
+ * (--smz-color-primary: 37 99 235), mantidos para temas anteriores ao arquivo de tema. No preset padrao a
+ * primeira e definida a partir da segunda, entao sobrescrever os canais continua funcionando.
+ * Para criar um tema, use defineSmzTheme (arquivo de tema) em vez de copiar este arquivo.
  */
 :root {
   --smz-color-primary: 37 99 235;
+  --smz-primary: rgb(var(--smz-color-primary));
   --smz-color-primary-hover: 29 78 216;
+  --smz-primary-hover: rgb(var(--smz-color-primary-hover));
   --smz-color-primary-active: 30 64 175;
+  --smz-primary-active: rgb(var(--smz-color-primary-active));
   --smz-color-on-primary: 255 255 255;
-
+  --smz-on-primary: rgb(var(--smz-color-on-primary));
   --smz-color-danger: 220 38 38;
+  --smz-danger: rgb(var(--smz-color-danger));
   --smz-color-danger-hover: 185 28 28;
+  --smz-danger-hover: rgb(var(--smz-color-danger-hover));
   --smz-color-danger-active: 153 27 27;
+  --smz-danger-active: rgb(var(--smz-color-danger-active));
   --smz-color-on-danger: 255 255 255;
-
+  --smz-on-danger: rgb(var(--smz-color-on-danger));
   --smz-color-success: 22 163 74;
+  --smz-success: rgb(var(--smz-color-success));
   --smz-color-success-hover: 21 128 61;
+  --smz-success-hover: rgb(var(--smz-color-success-hover));
   --smz-color-success-active: 22 101 52;
+  --smz-success-active: rgb(var(--smz-color-success-active));
   --smz-color-on-success: 255 255 255;
-
+  --smz-on-success: rgb(var(--smz-color-on-success));
   --smz-color-warning: 245 158 11;
+  --smz-warning: rgb(var(--smz-color-warning));
   --smz-color-warning-hover: 217 119 6;
+  --smz-warning-hover: rgb(var(--smz-color-warning-hover));
   --smz-color-warning-active: 180 83 9;
+  --smz-warning-active: rgb(var(--smz-color-warning-active));
   --smz-color-on-warning: 31 41 55;
-
+  --smz-on-warning: rgb(var(--smz-color-on-warning));
   --smz-color-surface-0: 248 250 252;
+  --smz-surface-0: rgb(var(--smz-color-surface-0));
   --smz-color-surface-1: 255 255 255;
+  --smz-surface-1: rgb(var(--smz-color-surface-1));
   --smz-color-surface-2: 255 255 255;
+  --smz-surface-2: rgb(var(--smz-color-surface-2));
   --smz-color-surface-3: 241 245 249;
-
+  --smz-surface-3: rgb(var(--smz-color-surface-3));
   --smz-color-fg: 15 23 42;
+  --smz-fg: rgb(var(--smz-color-fg));
   --smz-color-fg-muted: 71 85 105;
+  --smz-fg-muted: rgb(var(--smz-color-fg-muted));
   --smz-color-fg-subtle: 148 163 184;
-
+  --smz-fg-subtle: rgb(var(--smz-color-fg-subtle));
   --smz-color-line: 226 232 240;
+  --smz-line: rgb(var(--smz-color-line));
   --smz-color-line-strong: 203 213 225;
+  --smz-line-strong: rgb(var(--smz-color-line-strong));
   --smz-color-focus: 37 99 235;
-
+  --smz-focus: rgb(var(--smz-color-focus));
   --smz-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --smz-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --smz-text-xs: 0.75rem;
@@ -45,24 +68,19 @@
   --smz-text-lg: 1rem;
   --smz-text-xl: 1.125rem;
   --smz-leading: 1.5;
-
   --smz-control-h-sm: 2rem;
   --smz-control-h: 2.5rem;
   --smz-control-h-lg: 3rem;
   --smz-control-px-sm: 0.75rem;
   --smz-control-px: 1rem;
   --smz-control-px-lg: 1.5rem;
-  /* Padding horizontal de campos de formulario (padrao: o mesmo dos controles); ajuste so os campos com este token. */
   --smz-input-px-sm: var(--smz-control-px-sm);
   --smz-input-px: var(--smz-control-px);
-
   --smz-radius-control: 0.5rem;
   --smz-radius-card: 0.75rem;
   --smz-radius-overlay: 0.75rem;
-
   --smz-shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1);
   --smz-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
-
   --smz-duration: 150ms;
 }
 
@@ -73,17 +91,27 @@
   --smz-color-primary-hover: 147 197 253;
   --smz-color-primary-active: 191 219 254;
   --smz-color-on-primary: 15 23 42;
-
   --smz-color-surface-0: 2 6 23;
   --smz-color-surface-1: 15 23 42;
   --smz-color-surface-2: 30 41 59;
   --smz-color-surface-3: 51 65 85;
-
   --smz-color-fg: 241 245 249;
   --smz-color-fg-muted: 203 213 225;
-  --smz-color-fg-subtle: 148 163 184;
-
   --smz-color-line: 51 65 85;
   --smz-color-line-strong: 71 85 105;
   --smz-color-focus: 96 165 250;
+}
+
+:root[data-smz-density='compact'] {
+  --smz-control-h-sm: 1.75rem;
+  --smz-control-h: 2rem;
+  --smz-control-h-lg: 2.5rem;
+  --smz-control-px: 0.75rem;
+}
+
+:root[data-smz-density='comfortable'] {
+  --smz-control-h-sm: 2.5rem;
+  --smz-control-h: 3rem;
+  --smz-control-h-lg: 3.5rem;
+  --smz-control-px: 1.25rem;
 }
