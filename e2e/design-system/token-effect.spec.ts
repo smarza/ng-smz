@@ -1,0 +1,107 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Page, expect, test } from '@playwright/test';
+import { GALLERY_VIEWPORT, GalleryScene, forceGalleryPseudoStates, listGalleryScenes, openGalleryScene } from '../helpers/gallery';
+import { prepareDeterministicPage } from '../helpers/geometry';
+
+/**
+ * Efeito por token (ng-smz#89): todo token do catálogo que vira variável CSS precisa mudar a renderização de
+ * alguma cena da galeria. Um token declarado e ignorado pelos componentes falha aqui.
+ *
+ * Para cada token, a variável é trocada por um valor sentinela no `<html>` e a assinatura de estilo computado
+ * da cena é comparada com a original.
+ */
+
+interface CatalogToken {
+  path: string;
+  layer: 'primitive' | 'semantic' | 'component';
+  type: string;
+  cssVar?: string;
+  legacyChannels?: string;
+}
+
+const CATALOG = JSON.parse(readFileSync(join(__dirname, '../../projects/ngx-smz-ui-kit/tokens/tokens.json'), 'utf8')) as { tokens: CatalogToken[] };
+const TOKENS = CATALOG.tokens.filter((item) => item.layer !== 'primitive' && item.cssVar != null);
+
+/** Cenas que, juntas, exercitam os tokens. Acrescente a cena do componente ao criar tokens novos. */
+const SCENES = ['button', 'input', 'select-open', 'card', 'dialog-open', 'tooltip-dark-rich', 'paginator', 'tabs'];
+
+/**
+ * Sem transição de propriedade, o estilo computado reflete a variável trocada na hora. A especificidade com id vence
+ * os utilitários `!important` do Tailwind do demos; a duração fica intacta porque também é um token medido aqui.
+ */
+const NO_TRANSITION_CSS = 'html *:not(#smz-no-transition) { transition-property: none !important; }';
+
+const SENTINEL: Record<string, string> = {
+  color: 'rgb(1 2 3)',
+  dimension: '7.5px',
+  fontFamily: 'Courier New',
+  fontWeight: '900',
+  number: '3',
+  shadow: '0 0 0 9px rgb(1 2 3)',
+  duration: '777ms',
+  string: 'smz-sentinel',
+};
+
+/** Variáveis e valores a aplicar para um token: a cor também troca o alias em canais, de onde o preset a deriva. */
+function overridesFor(item: CatalogToken): Record<string, string> {
+  const out: Record<string, string> = { [item.cssVar as string]: SENTINEL[item.type] ?? SENTINEL['string'] };
+  if (item.legacyChannels != null) out[item.legacyChannels] = '1 2 3';
+
+  return out;
+}
+
+/** Tokens cuja troca altera o estilo computado de algum elemento da página. */
+async function effectiveTokens(page: Page, pending: CatalogToken[]): Promise<string[]> {
+  const jobs = pending.map((item) => ({ path: item.path, overrides: overridesFor(item) }));
+
+  return page.evaluate((items) => {
+    const PROPERTIES = [
+      'color', 'background-color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
+      'outline-color', 'box-shadow', 'border-top-left-radius', 'border-bottom-right-radius', 'font-family', 'font-size',
+      'font-weight', 'line-height', 'height', 'min-height', 'width', 'padding-left', 'padding-right', 'padding-top',
+      'gap', 'transition-duration', 'fill', 'stroke', 'opacity',
+    ];
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('body *'));
+    const signature = (): string => {
+      const parts: string[] = [];
+      for (const element of elements) {
+        const style = getComputedStyle(element);
+        parts.push(PROPERTIES.map((property) => style.getPropertyValue(property)).join('|'));
+        if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+          parts.push(getComputedStyle(element, '::placeholder').getPropertyValue('color'));
+        }
+      }
+
+      return parts.join('\n');
+    };
+    const root = document.documentElement;
+    const original = signature();
+    const changed: string[] = [];
+    for (const item of items) {
+      for (const [name, value] of Object.entries(item.overrides)) root.style.setProperty(name, value);
+      if (signature() !== original) changed.push(item.path);
+      for (const name of Object.keys(item.overrides)) root.style.removeProperty(name);
+    }
+
+    return changed;
+  }, jobs);
+}
+
+test('todo token do catálogo altera a renderização de alguma cena da galeria', async ({ page }) => {
+  test.setTimeout(180_000);
+  const scenes = listGalleryScenes();
+  let pending = [...TOKENS];
+  for (const name of SCENES) {
+    const scene = scenes.find((candidate) => candidate.name === name) as GalleryScene;
+    expect(scene, `cena "${name}" não existe na galeria`).toBeDefined();
+    await openGalleryScene(page, scene);
+    await prepareDeterministicPage(page, GALLERY_VIEWPORT);
+    await page.addStyleTag({ content: NO_TRANSITION_CSS });
+    await forceGalleryPseudoStates(page);
+    const effective = new Set(await effectiveTokens(page, pending));
+    pending = pending.filter((item) => !effective.has(item.path));
+    if (pending.length === 0) break;
+  }
+  expect(pending.map((item) => `${item.path} (${item.cssVar})`), 'tokens sem efeito em nenhuma cena').toEqual([]);
+});
