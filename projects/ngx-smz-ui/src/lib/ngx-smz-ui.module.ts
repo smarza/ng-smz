@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { NgxSmzDialogsModule } from './modules/smz-dialogs/smz-dialogs.module';
 import { NgxSmzLayoutsModule } from './modules/smz-layouts/ngx-smz-layouts.module';
 import { SmzDialogBuilder, SmzDialogsService } from '../public-api';
+import { provideSmzTheme } from '@ngx-smz/ui-kit';
 
 @NgModule({
   declarations: [NgxSmzUiComponent],
@@ -65,8 +66,8 @@ export class NgxSmzUiModule {
 
     return {
       ngModule: NgxSmzUiModule,
-      providers: [
-      ]
+      // O tema do app (builder.setTheme) é aplicado na inicialização; sem tema, vale o preset padrão do kit.
+      providers: GlobalInjector.config.theme != null ? [provideSmzTheme(GlobalInjector.config.theme)] : []
     };
   }
 }

@@ -2,7 +2,7 @@ import { NgxRbkUtilsConfig } from './modules/rbk-utils/ngx-rbk-utils.config';
 import { SmzDialogsConfig } from './modules/smz-dialogs/smz-dialogs.config';
 import { SmzLayoutsConfig } from './modules/smz-layouts/core/globals/smz-layouts.config';
 import { SmzTablesConfig } from './modules/smz-tables/models/table-configs';
-import { SmzTooltipDefaults, SmzTranslation } from '@ngx-smz/ui-kit';
+import { SmzTheme, SmzTooltipDefaults, SmzTranslation } from '@ngx-smz/ui-kit';
 
 export const SmzUiEnvironment = {
   production: false,
@@ -21,6 +21,8 @@ export class NgxSmzUiConfig {
   public locale: SmzLocaleConfig;
   /** Padrões globais do `smzTooltip` (variante, seta, atrasos, janela de aquecimento). */
   public tooltips?: Partial<SmzTooltipDefaults>;
+  /** Arquivo de tema do app (`defineSmzTheme`): o contrato de aparência das libs. Sem ele vale o preset padrão. */
+  public theme?: SmzTheme;
 }
 
 export interface SmzLocaleConfig {
