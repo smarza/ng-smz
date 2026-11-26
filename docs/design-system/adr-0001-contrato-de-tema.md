@@ -132,6 +132,18 @@ Entra na épica (pergunta 3), como modo separado do editor de desenvolvimento:
 - **Persistência** por uma interface que o app implementa (`SmzThemeStore`: ler e gravar a sobrescrita por usuário ou por tenant). A lib entrega uma implementação em `localStorage`; persistência em servidor é do app.
 - O aviso de contraste da decisão 11 vale também aqui: o editor de usuário final bloqueia, ou pede confirmação, quando a combinação fica abaixo de AA.
 
+## Refinamentos na implementação da fundação (#96)
+
+O que a implementação ajustou em relação ao texto acima, e por quê:
+
+- **Cores (decisões 2 e 5).** As variáveis `--smz-color-*` guardam canais RGB e os temas dos apps as definem assim; mudar o formato delas quebraria esses temas. Por isso cada cor semântica tem duas variáveis: a cor completa, que os componentes leem e que aceita qualquer valor CSS (`--smz-primary`, `--smz-surface-1`, `--smz-fg`…), e os canais com o nome de sempre (`--smz-color-primary`). No preset padrão a primeira é `rgb(var(--smz-color-primary))`, então um `theme.css` antigo continua valendo. Quando o arquivo de tema define uma cor literal, o motor atualiza as duas; quando define algo que só o navegador resolve (`color-mix`, `oklch`, `var`), só a cor completa muda e o motor avisa em desenvolvimento. Os demais tokens mantêm o nome sem exceção.
+- **Opacidade no Tailwind (decisão 5).** O spike confirmou o plano A: `color-mix(in srgb, var(--token) calc(<alpha-value> * 100%), transparent)` produz os mesmos pixels do formato de canais em todas as capturas da galeria e do grid.
+- **Estados forçados na galeria (decisão 11).** Hover, foco e ativo são forçados pelo protocolo do Chromium (`CSS.forcePseudoState`) no teste, e não por uma variante Tailwind. Assim a regressão visual não acrescenta CSS às libs. Na galeria aberta em um app, o estado é obtido interagindo com o componente.
+- **Escopo (decisão 8).** Uma variável declarada em `:root` com `var()` chega resolvida aos descendentes. O CSS de um escopo redeclara, além do que o tema sobrescreve, tudo o que depende disso.
+- **`enableThemeEditor`.** O método entra no builder junto com o editor (#100), para não existir API sem efeito.
+- **Aliases legados (decisão 10).** Tornar `--surface-a…f`, `--surface-0…900` e `--gray-*` sensíveis ao modo e definir as variáveis hoje referenciadas e nunca definidas muda o visual de quem usa `legacy-layout.scss`; isso entra com a migração do core (#98) e do layout (#99), coberto pelas capturas de lá.
+- **Contraste (decisão 11).** O teste encontrou um par abaixo de AA no preset atual: texto branco sobre o verde de sucesso (3,30:1). Corrigir muda a aparência, então fica registrado como exceção conhecida e é decidido no marco de presets (#99).
+
 ## Consequências
 
 - O kit ganha um subpacote de tema sem dependência de Angular, usado também em Node (build, codemod, testes).
