@@ -20,6 +20,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
     items: [
       { path: '', label: 'Início' },
       { path: 'login-return', label: 'Login return' },
+      { path: 'design-system/gallery', label: 'Design System: galeria' },
     ],
   },
   {

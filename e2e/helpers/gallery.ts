@@ -1,0 +1,85 @@
+import { Page } from '@playwright/test';
+import { SMZ_GALLERY_MANIFEST } from '../../projects/ngx-smz-ui/src/lib/modules/smz-design-system/gallery/manifest/gallery-manifest';
+import { SMZ_GALLERY_DEFAULT_SCENE, SmzGalleryManifestEntry } from '../../projects/ngx-smz-ui/src/lib/modules/smz-design-system/gallery/manifest/gallery-manifest.models';
+
+export const GALLERY_ROUTE_PATH = '/design-system/gallery';
+
+/** Largura única das capturas da galeria: o que se compara aqui é estilo por estado, não responsividade. */
+export const GALLERY_VIEWPORT = 1200;
+
+export interface GalleryScene {
+  entry: SmzGalleryManifestEntry;
+  scene: string;
+  /** Nome estável da captura, sem modo nem plataforma: `<id>` ou `<id>-<cena>`. */
+  name: string;
+  url: string;
+}
+
+/** Uma cena por captura: a padrão de cada entrada e as declaradas no manifesto. */
+export function listGalleryScenes(manifest: SmzGalleryManifestEntry[] = SMZ_GALLERY_MANIFEST): GalleryScene[] {
+  return manifest.flatMap((entry) =>
+    [SMZ_GALLERY_DEFAULT_SCENE, ...(entry.scenes ?? [])].map((scene) => ({
+      entry,
+      scene,
+      name: scene === SMZ_GALLERY_DEFAULT_SCENE ? entry.id : `${entry.id}-${scene}`,
+      url: scene === SMZ_GALLERY_DEFAULT_SCENE ? `${GALLERY_ROUTE_PATH}/${entry.id}` : `${GALLERY_ROUTE_PATH}/${entry.id}?scene=${scene}`,
+    })),
+  );
+}
+
+/** Abre uma cena da galeria e espera a entrada renderizar e abrir os overlays da cena. */
+export async function openGalleryScene(page: Page, scene: GalleryScene): Promise<void> {
+  await page.goto(scene.url);
+  await page.locator('[data-smz-gallery-entry][data-smz-gallery-ready]').waitFor({ state: 'attached' });
+}
+
+const FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"]), [role="combobox"], [role="switch"], [role="checkbox"], [role="radio"]';
+const TARGET_ATTRIBUTE = 'data-smz-forced';
+
+/**
+ * Aplica os pseudo-estados declarados pelos casos da galeria (`<smz-gallery-case force="hover" target="...">`).
+ *
+ * Usa o protocolo do Chromium (`CSS.forcePseudoState`) para forçar `:hover`, `:focus`, `:focus-visible` e `:active`
+ * em vários elementos ao mesmo tempo, o que o mouse e o foco reais não permitem. Para hover, o estado também é
+ * forçado nos ancestrais dentro do caso (como no hover real) e os eventos `mouseenter`/`mouseover` são disparados,
+ * porque parte dos componentes marca o item ativo por evento e não por `:hover`.
+ */
+export async function forceGalleryPseudoStates(page: Page): Promise<number> {
+  const marked = await page.evaluate(
+    ([focusable, attribute]) => {
+      let count = 0;
+      for (const item of Array.from(document.querySelectorAll<HTMLElement>('[data-smz-force]'))) {
+        const states = (item.getAttribute('data-smz-force') ?? '').split(/\s+/).filter(Boolean);
+        const selector = item.getAttribute('data-smz-force-target');
+        const target = item.querySelector<HTMLElement>(selector != null && selector !== '' ? selector : focusable);
+        if (target == null || states.length === 0) continue;
+        target.setAttribute(attribute, states.join(' '));
+        count += 1;
+        if (states.includes('hover')) {
+          for (let parent = target.parentElement; parent != null && parent !== item; parent = parent.parentElement) {
+            if (!parent.hasAttribute(attribute)) parent.setAttribute(attribute, 'hover');
+          }
+          target.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+          target.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+        }
+      }
+
+      return count;
+    },
+    [FOCUSABLE, TARGET_ATTRIBUTE] as const,
+  );
+  if (marked === 0) return 0;
+
+  const client = await page.context().newCDPSession(page);
+  await client.send('DOM.enable');
+  await client.send('CSS.enable');
+  const { root } = await client.send('DOM.getDocument', { depth: 0 });
+  const { nodeIds } = await client.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: `[${TARGET_ATTRIBUTE}]` });
+  for (const nodeId of nodeIds) {
+    const { attributes } = await client.send('DOM.getAttributes', { nodeId });
+    const states = (attributes[attributes.indexOf(TARGET_ATTRIBUTE) + 1] ?? '').split(' ').filter(Boolean);
+    await client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: states });
+  }
+
+  return marked;
+}
