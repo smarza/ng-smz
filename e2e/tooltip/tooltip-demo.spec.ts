@@ -19,6 +19,22 @@ const parse = (css: string): number[] => (css.match(/[\d.]+/g) ?? []).map(Number
 
 const tooltip = (page: Page): Locator => page.getByRole('tooltip');
 
+/**
+ * Hover em elemento que pode estar fora da tela: o demos usa `scroll-behavior: smooth`, e o hover do Playwright mira
+ * no elemento enquanto ele ainda está andando. Rola primeiro, espera a posição parar e só então move o mouse.
+ */
+async function hoverSettled(host: Locator): Promise<void> {
+  await host.scrollIntoViewIfNeeded();
+  let previous = -1;
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const top = (await host.boundingBox())?.y ?? 0;
+    if (top === previous) break;
+    previous = top;
+    await host.page().waitForTimeout(60);
+  }
+  await host.hover();
+}
+
 /** Tira o mouse de cima de qualquer host e espera a janela de aquecimento (500 ms) passar. */
 async function coolDown(page: Page): Promise<void> {
   await page.mouse.move(2, 2);
@@ -50,7 +66,7 @@ test.describe('Tooltip demo', () => {
   for (const position of ['top', 'bottom', 'left', 'right', 'top-start', 'top-end', 'bottom-start', 'bottom-end']) {
     test(`posição ${position}: lado e seta apontando para o host`, async ({ page }) => {
       const host = page.getByTestId(`tt-pos-${position}`);
-      await host.hover();
+      await hoverSettled(host);
       const tip = tooltip(page);
       await expect(tip).toHaveText(`Tooltip em ${position}`);
       const side = position.split('-')[0];
@@ -125,30 +141,30 @@ test.describe('Tooltip demo', () => {
 
   test('aquecimento: o vizinho abre na hora e sem animação', async ({ page }) => {
     await coolDown(page);
-    await page.getByTestId('tt-tool-save').hover();
+    await hoverSettled(page.getByTestId('tt-tool-save'));
     const tip = tooltip(page);
     await expect(tip).toContainText('Salvar');
     await expect(tip).toHaveAttribute('data-instant', 'false');
 
-    await page.getByTestId('tt-tool-undo').hover();
+    await hoverSettled(page.getByTestId('tt-tool-undo'));
     await expect(tip).toContainText('Desfazer', { timeout: 150 });
     await expect(tip).toHaveAttribute('data-instant', 'true');
     await expect(tip).toHaveCount(1);
   });
 
   test('atalho de teclado em chips, título + descrição', async ({ page }) => {
-    await page.getByTestId('tt-tool-redo').hover();
+    await hoverSettled(page.getByTestId('tt-tool-redo'));
     const tip = tooltip(page);
     await expect(tip.locator('[data-part="text"]')).toHaveText('Refazer');
     await expect(tip.locator('kbd')).toHaveText(['Ctrl', 'Shift', 'Z']);
 
-    await page.getByTestId('tt-title').hover();
+    await hoverSettled(page.getByTestId('tt-title'));
     await expect(tip.locator('[data-part="title"]')).toHaveText('Exportar para Excel');
     await expect(tip.locator('[data-part="text"]')).toHaveText('Gera um arquivo .xlsx com os filtros atuais.');
   });
 
   test('template: o mouse entra no tooltip sem fechar e o link é clicável', async ({ page }) => {
-    await page.getByTestId('tt-template').hover();
+    await hoverSettled(page.getByTestId('tt-template'));
     const tip = tooltip(page);
     await expect(tip).toContainText('Sincronização');
 
@@ -165,18 +181,18 @@ test.describe('Tooltip demo', () => {
   });
 
   test('tooltipOnOverflow só mostra quando o texto está cortado', async ({ page }) => {
-    await page.getByTestId('tt-overflow-long').hover();
+    await hoverSettled(page.getByTestId('tt-overflow-long'));
     await expect(tooltip(page)).toContainText('Plataforma de produção P-76');
 
     await coolDown(page);
-    await page.getByTestId('tt-overflow-short').hover();
+    await hoverSettled(page.getByTestId('tt-overflow-short'));
     await page.waitForTimeout(600);
     await expect(tooltip(page)).toHaveCount(0);
   });
 
   test('botão desabilitado: tooltip no wrapper, por hover e por teclado', async ({ page }) => {
     const wrapper = page.getByTestId('tt-disabled-wrapper');
-    await wrapper.hover();
+    await hoverSettled(wrapper);
     await expect(tooltip(page)).toHaveText('Preencha os campos obrigatórios para salvar');
 
     await coolDown(page);
@@ -190,24 +206,24 @@ test.describe('Tooltip demo', () => {
   test('opções: tooltipStyleClass, sem seta, HTML, tooltipOptions, desligado', async ({ page }) => {
     const tip = tooltip(page);
 
-    await page.getByTestId('tt-style-class').hover();
+    await hoverSettled(page.getByTestId('tt-style-class'));
     await expect(tip).toHaveClass(/tt-demo-custom/);
     await expect(tip).toHaveCSS('font-style', 'italic');
 
-    await page.getByTestId('tt-no-arrow').hover();
+    await hoverSettled(page.getByTestId('tt-no-arrow'));
     await expect(tip).toHaveText('tooltipArrow=false');
     await expect(tip.locator('.smz-tooltip-arrow')).toHaveCount(0);
 
-    await page.getByTestId('tt-html').hover();
+    await hoverSettled(page.getByTestId('tt-html'));
     await expect(tip.locator('b')).toHaveText('negrito');
 
-    await page.getByTestId('tt-grouped').hover();
+    await hoverSettled(page.getByTestId('tt-grouped'));
     await expect(tip).toHaveAttribute('data-side', 'right');
     await expect(tip).toHaveAttribute('data-variant', 'light');
     await expect(tip.locator('[data-part="title"]')).toHaveText('tooltipOptions');
 
     await coolDown(page);
-    await page.getByTestId('tt-disabled').hover();
+    await hoverSettled(page.getByTestId('tt-disabled'));
     await page.waitForTimeout(600);
     await expect(tip).toHaveCount(0);
   });
@@ -242,7 +258,7 @@ test.describe('Tooltip demo', () => {
   test('prefers-reduced-motion: sem animação', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await coolDown(page);
-    await page.getByTestId('tt-variant-dark').hover();
+    await hoverSettled(page.getByTestId('tt-variant-dark'));
     const tip = tooltip(page);
     await expect(tip).toBeVisible();
     await expect(tip).toHaveCSS('animation-name', 'none');
@@ -250,7 +266,7 @@ test.describe('Tooltip demo', () => {
 
   test('animação de entrada quando não há restrição de movimento', async ({ page }) => {
     await coolDown(page);
-    await page.getByTestId('tt-variant-dark').hover();
+    await hoverSettled(page.getByTestId('tt-variant-dark'));
     const tip = tooltip(page);
     await expect(tip).toBeVisible();
     await expect(tip).not.toHaveCSS('animation-name', 'none');

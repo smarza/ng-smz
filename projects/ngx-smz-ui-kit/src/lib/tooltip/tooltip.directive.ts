@@ -569,7 +569,10 @@ export class SmzTooltipDirective implements OnDestroy {
       .withPositions(POSITIONS[this.option('tooltipPosition')] ?? POSITIONS.top)
       .withPush(true);
 
-    const overlayRef = this.overlay.create({ positionStrategy, scrollStrategy: this.overlay.scrollStrategies.close() });
+    // Acompanha o host durante a rolagem e fecha so quando sai da vista. Fechar em qualquer rolagem derrubava o tooltip
+    // aberto por foco quando o proprio foco rolava a pagina (Tab ate um elemento fora da tela).
+    const scrollStrategy = this.overlay.scrollStrategies.reposition({ scrollThrottle: 20, autoClose: true });
+    const overlayRef = this.overlay.create({ positionStrategy, scrollStrategy });
     this.overlayRef = overlayRef;
 
     const zIndex = this.option('tooltipZIndex');
@@ -594,7 +597,7 @@ export class SmzTooltipDirective implements OnDestroy {
 
     this.subscriptions = new Subscription();
     this.subscriptions.add(this.watchPosition(positionStrategy, ref));
-    // Fechado pelo CDK (rolagem): limpa o estado para poder abrir de novo.
+    // Fechado pelo CDK (host rolou para fora da vista): limpa o estado para poder abrir de novo.
     this.subscriptions.add(overlayRef.detachments().subscribe(() => this.hide()));
 
     overlayRef.overlayElement.addEventListener('mouseenter', this.onPanelEnter);
