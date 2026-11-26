@@ -1,6 +1,7 @@
 import { SmzLoader, SmzUiBuilder } from '@ngx-smz/core';
 import { smzDialogsConfig } from './smz-config';
 import { smzLayoutsConfig } from './smz-layouts.config';
+import { demosTheme } from '../app.theme';
 
 export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .httpBehaviors()
@@ -8,6 +9,7 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
     .useRfc9110ProblemDetails()
     .builder
   .setApplicationName('Demos')
+  .setTheme(demosTheme)
   .setDialogsConfigManually(smzDialogsConfig)
   .disableDiagnostics()
   .setLocale('pt-BR')
