@@ -5,7 +5,7 @@ import { SmzDialogsConfig } from '../../modules/smz-dialogs/smz-dialogs.config';
 import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.module';
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
-import { SmzTooltipDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
+import { SmzTooltipDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { SmzUiAuthorizationBuilder } from './authorization-builder';
@@ -184,7 +184,12 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         errorTitle: 'ERRO',
         warningTitle: 'ALERTA',
         infoTitle: 'AVISO',
-        debounceDistinctDelay: 200
+        debounceDistinctDelay: 200,
+        showProgress: true,
+        pauseOnHover: true,
+        maxVisible: 5,
+        groupDuplicates: true,
+        lifeBySeverity: { warn: 8000, error: 8000 }
       },
       dialogsConfig: {
         errorDialogTitle: 'ERRO',
@@ -290,6 +295,15 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
    */
   public setTooltipDefaults(defaults: Partial<SmzTooltipDefaults>): SmzUiBuilder {
     this._state.tooltips = { ...(this._state.tooltips ?? {}), ...defaults };
+    return this.that;
+  }
+
+  /**
+   * Padrões dos toasts (`ToastActions.*`, `ToastService`): `life`, `lifeBySeverity`, `showProgress`, `pauseOnHover`,
+   * `maxVisible`, `groupDuplicates`, títulos padrão etc. Mescla com `rbkUtils.toastConfig`.
+   */
+  public setToastDefaults(defaults: Partial<NgxRbkUtilsConfig['toastConfig']>): SmzUiBuilder {
+    this._state.rbkUtils.toastConfig = { ...this._state.rbkUtils.toastConfig, ...defaults };
     return this.that;
   }
 
@@ -470,6 +484,14 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
 
   public build(): NgxSmzUiConfig {
     smzSetTooltipDefaults(this._state.tooltips);
+
+    const toastConfig = this._state.rbkUtils.toastConfig;
+    smzSetToastDefaults({
+      showProgress: toastConfig?.showProgress,
+      pauseOnHover: toastConfig?.pauseOnHover,
+      maxVisible: toastConfig?.maxVisible,
+      groupDuplicates: toastConfig?.groupDuplicates,
+    });
 
     if (this._state.debugMode) {
       console.log(this._state);
