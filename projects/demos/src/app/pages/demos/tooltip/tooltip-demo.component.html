@@ -1,0 +1,84 @@
+<h1 class="demos-page-title">Tooltip</h1>
+<p class="demos-page-lead">
+  <code>smzTooltip</code> do ui-kit: seta, animação, variantes, conteúdo rico e atalhos de teclado.
+  Abre no hover e no foco por teclado (<kbd>Tab</kbd>); <kbd>Esc</kbd> fecha. Alterne o tema claro/escuro no seletor do topo para conferir o contraste.
+</p>
+
+<section class="demos-demo-section">
+  <h2 id="posicoes">Posições</h2>
+  <div class="demos-demo-section__example flex flex-wrap justify-center gap-3 py-10" data-testid="tooltip-positions">
+    @for (position of positions; track position) {
+      <button smzButton variant="outlined" [label]="position" [attr.data-testid]="'tt-pos-' + position" [smzTooltip]="'Tooltip em ' + position" [tooltipPosition]="position"></button>
+    }
+  </div>
+  <p class="text-ui-sm text-ui-fg-muted">Sem espaço do lado pedido, o tooltip inverte e a seta acompanha o lado real.</p>
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="variantes">Variantes e severidade</h2>
+  <div class="demos-demo-section__example flex flex-wrap gap-3" data-testid="tooltip-variants">
+    <button smzButton variant="outlined" label="dark (padrão)" data-testid="tt-variant-dark" smzTooltip="Variante dark"></button>
+    <button smzButton variant="outlined" label="light" data-testid="tt-variant-light" smzTooltip="Variante light" tooltipVariant="light"></button>
+    @for (severity of severities; track severity) {
+      <button smzButton variant="outlined" severity="secondary" [label]="severity" [attr.data-testid]="'tt-severity-' + severity" [smzTooltip]="'Severidade ' + severity" [tooltipSeverity]="severity"></button>
+    }
+    <input class="h-control rounded-control border border-ui-danger bg-ui-surface-1 px-input-x text-ui-fg" value="12/13/2026" aria-label="Data" aria-invalid="true" data-testid="tt-invalid-field" smzTooltip="Data inválida" tooltipSeverity="danger" tooltipPosition="bottom-start" />
+  </div>
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="conteudo">Conteúdo rico</h2>
+  <div class="demos-demo-section__example flex flex-wrap items-center gap-6">
+    <div class="inline-flex gap-1 rounded-control border border-ui-line p-1" role="toolbar" aria-label="Ações" data-testid="tooltip-toolbar">
+      @for (action of toolbar; track action.id) {
+        <button smzButton variant="text" severity="secondary" [icon]="action.icon" [attr.aria-label]="action.label" [attr.data-testid]="'tt-tool-' + action.id" [smzTooltip]="action.label" [tooltipShortcut]="action.shortcut" tooltipPosition="bottom"></button>
+      }
+    </div>
+
+    <button smzButton variant="outlined" label="Título + descrição" data-testid="tt-title" smzTooltip="Gera um arquivo .xlsx com os filtros atuais." tooltipTitle="Exportar para Excel" tooltipVariant="light" tooltipPosition="bottom"></button>
+
+    <button smzButton variant="outlined" label="Template com link" data-testid="tt-template" [smzTooltip]="richTemplate" tooltipVariant="light" tooltipPosition="bottom"></button>
+    <ng-template #richTemplate>
+      <div class="font-semibold">Sincronização</div>
+      <div class="text-ui-fg-muted">A última sincronização terminou há 5 minutos.</div>
+      <a href="#conteudo" class="mt-1 inline-block font-semibold underline" data-testid="tt-template-link" (click)="countLinkClick($event)">Saiba mais</a>
+    </ng-template>
+    <span class="text-ui-sm text-ui-fg-muted">Cliques no link: <strong data-testid="tt-template-clicks">{{ linkClicks() }}</strong></span>
+  </div>
+  <p class="text-ui-sm text-ui-fg-muted">Na barra de ícones, depois que o primeiro tooltip abre, os vizinhos abrem na hora (aquecimento).</p>
+  <app-demo-code-block [code]="basicSnippet" />
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="overflow">Só quando truncado e botão desabilitado</h2>
+  <div class="demos-demo-section__example flex flex-wrap items-center gap-6">
+    <table class="border-collapse text-ui-sm" data-testid="tooltip-overflow-table">
+      <tbody>
+        <tr>
+          <td class="border border-ui-line px-3 py-2"><span class="block w-40 truncate" data-testid="tt-overflow-long" [smzTooltip]="longName" tooltipOnOverflow>{{ longName }}</span></td>
+          <td class="border border-ui-line px-3 py-2"><span class="block w-40 truncate" data-testid="tt-overflow-short" [smzTooltip]="shortName" tooltipOnOverflow>{{ shortName }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span tabindex="0" class="inline-block rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" data-testid="tt-disabled-wrapper" smzTooltip="Preencha os campos obrigatórios para salvar">
+      <button smzButton label="Salvar" class="pointer-events-none" [disabled]="true"></button>
+    </span>
+  </div>
+  <app-demo-code-block [code]="overflowSnippet" />
+</section>
+
+<section class="demos-demo-section">
+  <h2 id="opcoes">Opções</h2>
+  <div class="demos-demo-section__example flex flex-wrap items-center gap-3" data-testid="tooltip-options">
+    <button smzButton variant="outlined" severity="secondary" label="Sem seta" data-testid="tt-no-arrow" smzTooltip="tooltipArrow=false" [tooltipArrow]="false"></button>
+    <button smzButton variant="outlined" severity="secondary" label="tooltipStyleClass" data-testid="tt-style-class" smzTooltip="Classe própria" tooltipStyleClass="italic tt-demo-custom"></button>
+    <button smzButton variant="outlined" severity="secondary" label="HTML (escape=false)" data-testid="tt-html" smzTooltip="Texto com <b>negrito</b>" [escape]="false"></button>
+    <button smzButton variant="outlined" severity="secondary" label="Só hover" data-testid="tt-hover-only" smzTooltip="tooltipEvent=hover" tooltipEvent="hover"></button>
+    <button smzButton variant="outlined" severity="secondary" label="tooltipOptions" data-testid="tt-grouped" smzTooltip="Opções agrupadas" [tooltipOptions]="grouped"></button>
+    <button smzButton variant="outlined" severity="secondary" label="Desligado" data-testid="tt-disabled" smzTooltip="Não aparece" [tooltipDisabled]="true"></button>
+    <i class="fa-solid fa-circle-info text-ui-fg-muted" data-testid="tt-touch-support" appTooltipTouchSupport smzTooltip="appTooltipTouchSupport: abre no foco/toque"></i>
+  </div>
+  <p class="text-ui-sm text-ui-fg-muted">Em telas de toque, um toque longo (~450 ms) abre o tooltip e tocar fora fecha, sem diretiva extra.</p>
+  <app-demo-code-block [code]="defaultsSnippet" />
+</section>

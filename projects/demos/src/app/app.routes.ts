@@ -50,6 +50,11 @@ export const routes: Routes = [
           import('./pages/demos/toast/toast-demo.component').then((m) => m.ToastDemoComponent),
       },
       {
+        path: 'tooltip',
+        loadComponent: () =>
+          import('./pages/demos/tooltip/tooltip-demo.component').then((m) => m.TooltipDemoComponent),
+      },
+      {
         path: 'timeline',
         loadComponent: () =>
           import('./pages/demos/timeline/timeline-demo.component').then((m) => m.TimelineDemoComponent),
