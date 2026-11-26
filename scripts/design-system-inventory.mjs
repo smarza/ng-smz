@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// Inventario do Design System (issue #89, marco M0).
+// Conta, por biblioteca e por componente/modulo, os valores de estilo que hoje vivem fora dos tokens `--smz-*`.
+// A contagem e por expressao regular: serve de ordem de grandeza e de baseline, nao de analise de CSS.
+//
+//   node scripts/design-system-inventory.mjs            -> tabela no terminal
+//   node scripts/design-system-inventory.mjs --json     -> JSON completo (por grupo e por arquivo)
+//   node scripts/design-system-inventory.mjs --md       -> tabelas em markdown (usadas em docs/design-system)
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(fileURLToPath(new URL('.', import.meta.url)), '..');
+
+const TW_COLOR_PREFIX = '(?:bg|text|border|ring|outline|fill|stroke|divide|from|to|via|placeholder|accent|caret|decoration|shadow)';
+const TW_PALETTE = '(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)';
+const TW_SPACING_PREFIX = '(?:p|px|py|pt|pb|pl|pr|ps|pe|m|mx|my|mt|mb|ml|mr|ms|me|gap|gap-x|gap-y|space-x|space-y|h|w|min-w|min-h|max-w|max-h|size|inset|top|right|bottom|left)';
+
+/** Metricas aplicadas a classes utilitarias (templates .html e .ts). */
+const classMetrics = {
+  // Ja no contrato atual: utilitarios semanticos do preset do kit.
+  uiToken: new RegExp(`\\b${TW_COLOR_PREFIX}-ui-[a-z0-9-]+|\\b(?:rounded(?:-[trblse]{1,2})?-(?:control|card|overlay)|shadow-(?:card|overlay)|duration-ui|text-ui-(?:xs|sm|md|lg|xl)|font-ui(?:-mono)?|(?:h|min-h)-control(?:-sm|-lg)?|p[xlrse]?-(?:control|input)-x(?:-sm|-lg)?)\\b`, 'g'),
+  // Vocabulario herdado do tailwindcss-primeui, mapeado pelo preset para os mesmos tokens.
+  legacyUtility: /\b(?:bg|text|border|ring|outline)-(?:primary(?:-contrast|-hover|-active)?|color|muted-color|surface(?:-border|-\d{1,3})?|emphasis)\b|\brounded-border\b/g,
+  // Vocabulario do preset do core (aponta para --surface-*, --text-color, --primary-color).
+  coreLegacyUtility: /\b(?:bg|text|border)-(?:surface-[a-f]|surface-(?:ground|section|card|overlay|hover)|text-color(?:-secondary)?|primary-color(?:-text)?|secondary-color(?:-text)?)\b/g,
+  twPalette: new RegExp(`\\b${TW_COLOR_PREFIX}-(?:${TW_PALETTE}-\\d{2,3}|white|black)\\b`, 'g'),
+  twArbitrary: /(?<=[\s"'`:])!?-?[a-z][a-z0-9-]*-\[[^\]\s]+\]/g,
+  twRadius: /(?<=[\s"'`:])rounded(?:-[trblse]{1,2})?(?:-(?:none|sm|md|lg|xl|2xl|3xl|full))?(?=[\s"'`])/g,
+  twShadow: /(?<=[\s"'`:])(?:shadow(?:-(?:sm|md|lg|xl|2xl|inner|none))?|drop-shadow(?:-(?:sm|md|lg|xl|2xl|none))?)(?=[\s"'`])/g,
+  twOpacity: /(?<=[\s"'`:])(?:opacity|bg-opacity|text-opacity|border-opacity)-\d{1,3}(?=[\s"'`])/g,
+  twFontSize: /(?<=[\s"'`:])text-(?:xs|sm|base|lg|xl|[2-9]xl)(?=[\s"'`])/g,
+  twFontWeight: /(?<=[\s"'`:])font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)(?=[\s"'`])/g,
+  twDuration: /(?<=[\s"'`:])(?:duration|delay)-\d{2,4}(?=[\s"'`])/g,
+  twSpacing: new RegExp(`(?<=[\\s"'\`:])-?${TW_SPACING_PREFIX}-(?:\\d+(?:\\.5)?|px)(?![\\w-/])`, 'g'),
+  // Classes PrimeNG/PrimeFlex ainda usadas como gancho de estilo.
+  primeClass: /(?<=[\s"'`.])p-(?!px\b)[a-z]{3,}(?:-[a-z]+)*/g,
+};
+
+/** Metricas aplicadas a qualquer fonte (css, scss, html, ts). */
+const valueMetrics = {
+  hex: /(?<![\w&/-])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b(?!\s*[{(=.])/g,
+  colorFn: /\b(?:rgba?|hsla?)\(\s*[\d.]/g,
+  smzVar: /--smz-[a-z0-9-]+/g,
+  legacyVar: /var\(\s*--(?!smz-|tw-)[a-z0-9-]+/g,
+};
+
+/** Metricas so de folha de estilo. */
+const styleMetrics = {
+  important: /!important/g,
+  scssColorVar: /\$[a-zA-Z][\w-]*/g,
+  fixedDecl: /(?:^|[;{\s])(?:font-size|font-weight|line-height|border-radius|box-shadow|opacity|transition(?:-duration)?|animation(?:-duration)?|padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|gap|height|width|min-height|min-width|max-width|border(?:-[a-z]+)?)\s*:\s*(?![^;]*(?:var\(|\$|inherit|initial|unset|auto\s*;|none\s*;|100%|\b0\s*;))[^;{}]*\d[^;{}]*;/g,
+};
+
+const metricNames = [...Object.keys(valueMetrics), ...Object.keys(styleMetrics), ...Object.keys(classMetrics)];
+
+const libs = [
+  {
+    key: 'ui-kit', pkg: '@ngx-smz/ui-kit', dir: 'projects/ngx-smz-ui-kit',
+    group: (p) => (p[0] === 'src' && p[1] === 'lib' ? p[2].replace(/\.ts$/, '') : p[0] === 'src' ? '(raiz)' : p[0]),
+  },
+  {
+    key: 'core', pkg: '@ngx-smz/core', dir: 'projects/ngx-smz-ui',
+    group: (p) => {
+      if (p[0] === 'resources') return `resources/scss/${p[3] && p.length > 4 ? p[3] : '(raiz)'}`;
+      if (p[2] === 'modules') return p[3] === 'smz-layouts' && p[4] === 'layouts' ? `smz-layouts/${p[5]}` : p[3];
+      if (p[2] === 'standalones') return `standalones/${p[3]}`;
+      return p.length > 3 ? p[2] : '(raiz)';
+    },
+  },
+  {
+    key: 'layout', pkg: '@ngx-smz/layout', dir: 'projects/ngx-smz-ui-layout',
+    group: (p) => (p[0] === 'resources' ? 'resources/layout (scss)' : p.length < 4 ? '(raiz)' : `${p[2]}${p.length > 4 ? '/' + p[3] : ''}`),
+  },
+];
+
+const walk = (dir, out = []) => {
+  for (const name of readdirSync(dir)) {
+    if (name === 'node_modules' || name === 'dist') continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name)) out.push(full);
+  }
+  return out;
+};
+
+const count = (text, regex) => (text.match(regex) ?? []).length;
+const stripComments = (text, isStyle) => {
+  const withoutBlocks = text.replace(/\/\*[\s\S]*?\*\//g, '');
+  return isStyle ? withoutBlocks.replace(/(^|[^:])\/\/.*$/gm, '$1') : withoutBlocks;
+};
+
+const empty = () => Object.fromEntries([['files', 0], ...metricNames.map((m) => [m, 0])]);
+const add = (target, source) => { for (const k of Object.keys(source)) target[k] = (target[k] ?? 0) + source[k]; };
+
+const measure = (file) => {
+  const isStyle = /\.(scss|css)$/.test(file);
+  const text = stripComments(readFileSync(file, 'utf8'), isStyle);
+  const result = empty();
+  result.files = 1;
+  for (const [name, regex] of Object.entries(valueMetrics)) result[name] = count(text, regex);
+  if (isStyle) for (const [name, regex] of Object.entries(styleMetrics)) result[name] = count(text, regex);
+  else for (const [name, regex] of Object.entries(classMetrics)) result[name] = count(text, regex);
+  return result;
+};
+
+const report = libs.map((lib) => {
+  const groups = {};
+  const files = {};
+  const total = empty();
+  for (const file of walk(join(root, lib.dir))) {
+    const rel = relative(join(root, lib.dir), file).split(sep);
+    if (rel[0] !== 'src' && rel[0] !== 'resources' && rel[0] !== 'themes') continue;
+    const result = measure(file);
+    const group = lib.group(rel);
+    add((groups[group] ??= empty()), result);
+    add(total, result);
+    files[rel.join('/')] = result;
+  }
+  return { key: lib.key, pkg: lib.pkg, total, groups, files };
+});
+
+/** Soma do que precisa migrar: tudo, menos o que ja e token (`uiToken`, `smzVar`) e a contagem de arquivos. */
+const debt = (r) => metricNames.filter((m) => !['uiToken', 'smzVar', 'twSpacing', 'scssColorVar'].includes(m)).reduce((sum, m) => sum + r[m], 0);
+
+const columns = [
+  ['files', 'arq.'], ['uiToken', 'ui-*'], ['smzVar', '--smz'], ['hex', 'hex'], ['colorFn', 'rgb()'], ['legacyVar', 'var legada'],
+  ['important', '!imp'], ['fixedDecl', 'decl. fixa'], ['twPalette', 'tw cor'], ['twArbitrary', 'tw [x]'], ['twRadius', 'tw raio'],
+  ['twShadow', 'tw sombra'], ['twOpacity', 'tw opac.'], ['twFontSize', 'tw fonte'], ['twFontWeight', 'tw peso'], ['twDuration', 'tw dur.'],
+  ['legacyUtility', 'util. legado'], ['coreLegacyUtility', 'util. core'], ['primeClass', 'p-*'], ['twSpacing', 'tw espac.'],
+];
+
+const toMarkdown = () => {
+  const lines = [];
+  const header = `| Grupo | ${columns.map(([, label]) => label).join(' | ')} | divida |`;
+  const rule = `|---|${columns.map(() => '--:').join('|')}|--:|`;
+  const row = (name, r) => `| ${name} | ${columns.map(([key]) => r[key] || '').join(' | ')} | ${debt(r)} |`;
+  for (const lib of report) {
+    lines.push(`### ${lib.pkg}`, '', header, rule);
+    for (const [name, r] of Object.entries(lib.groups).sort((a, b) => debt(b[1]) - debt(a[1]))) lines.push(row(`\`${name}\``, r));
+    lines.push(row('**total**', lib.total), '');
+  }
+  return lines.join('\n');
+};
+
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify(report, null, 2));
+} else if (process.argv.includes('--md')) {
+  console.log(toMarkdown());
+} else {
+  for (const lib of report) {
+    console.log(`\n${lib.pkg}`);
+    console.table(Object.fromEntries(
+      [...Object.entries(lib.groups).sort((a, b) => debt(b[1]) - debt(a[1])), ['TOTAL', lib.total]]
+        .map(([name, r]) => [name, { ...Object.fromEntries(columns.map(([key, label]) => [label, r[key]])), divida: debt(r) }]),
+    ));
+  }
+}
