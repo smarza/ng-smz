@@ -104,7 +104,9 @@ export class SmzFormsDropdownService {
         // console.log('Emitindo opções.', newList);
         this.observers[observer].options.next(newList);
 
-        if (match.input.defaultValue === null) {
+        // `undefined` conta como "sem valor padrão" (ng-smz#86): a 17 comparava com `== null` e limpava o controle,
+        // o que também dispara o `statusChanges` do formulário (e o `customBehavior`) quando as opções chegam.
+        if (match.input.defaultValue === null || match.input.defaultValue === undefined) {
           // console.log('Setando valor padrão.');
           match.input._inputFormControl.setValue('');
           emitValue = null;

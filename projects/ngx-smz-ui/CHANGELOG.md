@@ -14,6 +14,7 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 ### Corrigido
 
+- **Forms / linked dropdown sem valor padrão (smarza/ng-smz#86)**: `SmzFormsDropdownService` voltou a tratar `defaultValue: undefined` como "sem valor padrão". Na 17 a comparação era `== null`; a limpeza de lint trocou por `=== null`, e o linked dropdown (e o linked multiselect) com `defaultValue` indefinido deixou de ser limpo quando o pai emitia. Efeitos da regressão: o `statusChanges` do formulário não era mais emitido depois da carga, então um `customBehavior` com `runCustomFunctionsOnLoad: false` só rodava na primeira edição do usuário, e trocar o pai mantinha no filho um valor que não existe nas opções novas. Quem adotou o contorno `runCustomFunctionsOnLoad: true` pode mantê-lo ou removê-lo.
 - **`smz-input-list` (controle LIST) / botões ausentes (smarza/ng-smz#81)**: o `NgxSmzFormsModule` não importava o `SmzTemplateDirective`, então os templates `header`, `item` e `footer` não eram aplicados e a lista aparecia sem os botões de adicionar, editar, remover, mover, ordenar e limpar. O mesmo valia para os templates do `smz-input-tree`.
 - **`smz-input-list` / edição inline (`editMode: 'inline'`)**: Enter confirma a edição quando o valor é válido e não vaza mais para o formulário externo nem para o `confirmOnEnter` do dialog; setas ↑/↓ deixam de tirar o foco do input; o lápis abre o editor mesmo sem um clique anterior na linha (inclusive acionado pelo teclado).
 
