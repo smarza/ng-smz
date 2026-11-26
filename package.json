@@ -80,6 +80,7 @@
     "@typescript-eslint/parser": "^8.0.0",
     "@vitest/coverage-v8": "^4.1.1",
     "cross-env": "^7.0.3",
+    "esbuild": "0.27.3",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-local-rules": "file:./tooling/eslint-rules",
