@@ -22,6 +22,7 @@ import { SMZ_GALLERY_DEFAULT_SCENE } from './manifest/gallery-manifest.models';
     '[attr.data-smz-gallery-id]': 'id()',
     '[attr.data-smz-gallery-scene]': 'scene()',
     '[attr.data-smz-gallery-ready]': 'ready() ? "" : null',
+    '[attr.data-smz-gallery-missing]': 'ready() && entry() == null ? "" : null',
   },
   template: `
     @if (entry(); as current) {

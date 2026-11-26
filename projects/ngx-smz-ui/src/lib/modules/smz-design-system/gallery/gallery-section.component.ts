@@ -7,7 +7,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   host: { class: 'flex flex-col gap-3', 'data-smz-gallery-section': '' },
   template: `
     <h3 class="m-0 font-ui text-ui-sm text-ui-fg">{{ label() }}</h3>
-    <div class="grid gap-4" [style.grid-template-columns]="'repeat(' + columns() + ', minmax(0, 1fr))'"><ng-content /></div>
+    <!-- Grade por estilo: o número de colunas é dado da entrada, e a classe de grid sozinha é barrada pelo gate do grid legado. -->
+    <div class="gap-4" [style.display]="'grid'" [style.grid-template-columns]="'repeat(' + columns() + ', minmax(0, 1fr))'"><ng-content /></div>
   `,
 })
 export class SmzGallerySectionComponent {

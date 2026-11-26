@@ -5,6 +5,7 @@ import { KIT_BASE_LOADERS } from './registry/kit-base.loaders';
 import { KIT_FORMS_LOADERS } from './registry/kit-forms.loaders';
 import { KIT_OVERLAYS_LOADERS } from './registry/kit-overlays.loaders';
 import { KIT_DATA_LOADERS } from './registry/kit-data.loaders';
+import { KIT_FEEDBACK_LOADERS } from './registry/kit-feedback.loaders';
 
 /** Carregamento tardio de cada entrada do manifesto, por id. */
 const LOADERS: Record<string, SmzGalleryLoader> = {
@@ -12,6 +13,7 @@ const LOADERS: Record<string, SmzGalleryLoader> = {
   ...KIT_FORMS_LOADERS,
   ...KIT_OVERLAYS_LOADERS,
   ...KIT_DATA_LOADERS,
+  ...KIT_FEEDBACK_LOADERS,
 };
 
 /** Entradas distribuídas com @ngx-smz/core: manifesto + componente. Entrada sem componente é erro de montagem da galeria. */

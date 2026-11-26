@@ -16,6 +16,29 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.26 — Design System: arquivo de tema, catálogo de tokens e galeria de referência (ng-smz#96, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.26`. Primeira entrega da épica do Design System: a fundação. **Sem mudança visual**: o preset padrão reproduz a aparência atual, conferida por captura de tela de cada componente em claro e escuro.
+
+`@ngx-smz/ui-kit`:
+
+- **Arquivo de tema**: `defineSmzTheme({ extends, primitive, semantic, components, base, density, defaults })` declara o tema do app em um objeto tipado, com referências entre tokens (`'{blue.600}'`), valores por modo (`semantic.dark`) e herança. `provideSmzTheme(tema)` o aplica na inicialização. Decisões em `docs/design-system/adr-0001-contrato-de-tema.md`.
+- **Catálogo de tokens** (`src/lib/theme/catalog`) como fonte única: 68 primitivos (paletas) e 48 semânticos. Os 48 `--smz-*` existentes mantêm nome e valor. Dele são gerados (`npm run build:design-tokens`) o `themes/default.css`, o preset Tailwind, os tipos do tema e os arquivos publicados em `tokens/`: `tokens.json` (catálogo legível por máquina) e `theme.schema.json`.
+- **Qualquer cor CSS no tema**: cada cor semântica ganhou a variável com a cor completa (`--smz-primary`, `--smz-surface-1`, `--smz-fg`…), que os utilitários `ui-*` passam a ler por `color-mix`. As variáveis em canais (`--smz-color-primary: 37 99 235`) continuam existindo e continuam sendo aceitas: no preset padrão a cor completa é definida a partir delas, então um `theme.css` anterior segue funcionando sem alteração.
+- **`SmzThemeService`**: novos `setTheme`, `patch`, `setMode` (marca `data-smz-mode` e a classe `app-dark`), `setDensity`, `setScale` e `setVariable`. `reset()` passa a remover só o que o próprio serviço escreveu no `<html>` (antes removia todo `--smz-*` inline).
+- **Densidade e escala**: `data-smz-density="compact|comfortable"` no `<html>` e `base.rootFontSize` no tema (apps com raiz diferente de 16px não precisam mais recalcular os tokens em `rem`).
+- **Tema por escopo**: diretiva `[smzTheme]` aplica um tema ou sobrescrita parcial a um contêiner; os overlays do kit (select, menu, popover, tooltip, dialog, drawer) abertos a partir dele herdam o escopo.
+- **Props padrão por componente**: `defaults` do tema, `SMZ_COMPONENT_DEFAULTS` e `smzSetComponentDefaults` (os componentes passam a ler na próxima entrega).
+- **CLI `smz-theme build <arquivo-de-tema>`**: gera o CSS do tema em build, a partir de JSON ou de um módulo TS/JS, para ter o tema no primeiro paint.
+
+Workspace:
+
+- **Galeria de referência** em `/design-system/gallery` no demos (distribuída no `@ngx-smz/core`): uma página por componente do kit com variantes e estados lado a lado.
+- **Regressão visual por componente** (`e2e/design-system`): uma captura por cena da galeria, em claro e escuro, com hover, foco e ativo forçados pelo protocolo do Chromium. As baselines foram gravadas antes da troca do preset e não mudaram.
+- **Teste de efeito por token**: todo token do catálogo precisa alterar a renderização de alguma cena.
+- **Gates**: `check:design-tokens` (a contagem de valores de estilo fixos por componente só pode descer; baseline em `scripts/design-tokens-baseline.json`) e `check:design-tokens-generated` (artefatos do catálogo em dia), ambos no CI, com os testes unitários do motor (`test:smz-ui-kit`).
+- `playwright.config.ts`: as baselines visuais ficam em `__screenshots__` ao lado de cada spec. O workflow `e2e-demos` (`update_baselines`) aceita as pastas a regerar e guarda os browsers do Playwright em cache.
+
 ### e2e — screenshots de layout sem o menu lateral (ng-smz#94)
 
 Sem mudança nos pacotes. `e2e/layout/grid-visual.spec.ts` esconde o conteúdo do menu lateral do demos nos screenshots de página e de dialog: cada página nova de demo mudava os baselines de todas as outras. Screenshots win32 regerados (estavam defasados desde 17/10); os de Linux pelo workflow `e2e-demos` (`update_baselines`). Geometria win32 mantida (regerar esvaziaria os baselines, porque a captura descobre os elementos pelas classes do grid legado).

@@ -30,7 +30,10 @@ export function listGalleryScenes(manifest: SmzGalleryManifestEntry[] = SMZ_GALL
 /** Abre uma cena da galeria e espera a entrada renderizar e abrir os overlays da cena. */
 export async function openGalleryScene(page: Page, scene: GalleryScene): Promise<void> {
   await page.goto(scene.url);
-  await page.locator('[data-smz-gallery-entry][data-smz-gallery-ready]').waitFor({ state: 'attached' });
+  const host = page.locator('[data-smz-gallery-entry][data-smz-gallery-ready]');
+  await host.waitFor({ state: 'attached' });
+  // Entrada do manifesto que o app não conhece (bundle defasado ou erro de compilação): falha em vez de capturar o aviso.
+  if ((await host.getAttribute('data-smz-gallery-missing')) != null) throw new Error(`Galeria: a entrada "${scene.entry.id}" não existe no app em execução.`);
 }
 
 const FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"]), [role="combobox"], [role="switch"], [role="checkbox"], [role="radio"]';
