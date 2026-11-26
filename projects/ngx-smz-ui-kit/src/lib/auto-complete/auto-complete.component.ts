@@ -82,7 +82,7 @@ export interface SmzAutoCompleteSelectEvent {
     </div>
 
     <ng-template #panel>
-      <div class="max-h-72 overflow-auto rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay" (mousedown)="$event.preventDefault()">
+      <div class="max-h-72 min-w-full overflow-auto rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay" (mousedown)="$event.preventDefault()">
         @if (headerTemplate(); as headerTpl) {
           <ng-container [ngTemplateOutlet]="headerTpl" />
         }

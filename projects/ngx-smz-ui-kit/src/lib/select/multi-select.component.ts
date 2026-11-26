@@ -87,7 +87,7 @@ export interface SmzMultiSelectChangeEvent {
     </button>
 
     <ng-template #panel>
-      <div class="flex max-h-72 flex-col overflow-hidden rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay" [ngStyle]="panelStyle()">
+      <div class="flex max-h-72 min-w-full flex-col overflow-hidden rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay" [ngStyle]="panelStyle()">
         <div class="flex items-center gap-2 border-b border-ui-line p-2">
           @if (showToggleAll()) {
             <button

@@ -90,7 +90,7 @@ export interface SmzSelectChangeEvent {
     </button>
 
     <ng-template #panel>
-      <div class="flex max-h-72 flex-col overflow-hidden rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay">
+      <div class="flex max-h-72 min-w-full flex-col overflow-hidden rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay">
         @if (filter()) {
           <div class="border-b border-ui-line p-2">
             <input
