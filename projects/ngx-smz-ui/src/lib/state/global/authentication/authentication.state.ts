@@ -130,7 +130,8 @@ export class AuthenticationState {
         ctx.dispatch(new AuthenticationActions.RemoteLoginSuccess(result.accessToken, result.refreshToken));
         if (GlobalInjector.config.rbkUtils.authentication.keepRouteOnTenantSwitch) {
           window.location.reload();
-        } else {
+        }
+        else {
           window.location.href = '';
         }
       })
