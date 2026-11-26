@@ -5,7 +5,8 @@
     "./tailwind.preset.js",
     "./tailwind.content.js",
     "./themes/*.css",
-    "./tokens/*"
+    "./tokens/*",
+    "./bin/*"
   ],
   "lib": {
     "entryFile": "src/public-api.ts"

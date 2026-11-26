@@ -32,5 +32,8 @@
     "./tailwind.content.js": "./tailwind.content.js",
     "./themes/*": "./themes/*",
     "./tokens/*": "./tokens/*"
+  },
+  "bin": {
+    "smz-theme": "./bin/smz-theme.mjs"
   }
 }

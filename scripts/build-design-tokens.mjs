@@ -6,6 +6,7 @@
 //   tokens/tokens.json                       catálogo legível por máquina
 //   tokens/theme.schema.json                 JSON Schema do arquivo de tema em JSON
 //   tokens/tailwind-tokens.cjs               entradas do theme.extend, lidas por tailwind.preset.js
+//   tokens/theme-engine.cjs                  catálogo e motor em JS puro, usados pelo CLI smz-theme
 //   src/lib/theme/generated/theme-types.ts   tipos do arquivo de tema, com JSDoc por token
 //
 //   node scripts/build-design-tokens.mjs           grava os artefatos
@@ -22,28 +23,42 @@ const kit = join(root, 'projects/ngx-smz-ui-kit');
 const themeDir = join(kit, 'src/lib/theme');
 const check = process.argv.includes('--check');
 
-/** Compila o catálogo e o motor (TS puro) para um módulo que o Node carrega. */
-async function loadTheme() {
+/**
+ * Compila o catálogo e o motor (TS puro, sem Angular) para um único módulo CommonJS.
+ * O mesmo texto é carregado aqui e publicado em `tokens/theme-engine.cjs`, que o CLI `smz-theme` usa em Node.
+ */
+async function bundleEngine() {
+  const result = await build({
+    stdin: {
+      contents: [
+        "export * from './catalog/catalog';",
+        "export * from './catalog/token.models';",
+        "export * from './engine/color';",
+        "export * from './engine/define';",
+        "export * from './engine/to-css';",
+      ].join('\n'),
+      resolveDir: themeDir,
+      loader: 'ts',
+    },
+    // Os comentários de origem do bundle são relativos a este diretório: fixo, para o artefato não variar com o cwd.
+    absWorkingDir: root,
+    bundle: true,
+    platform: 'node',
+    format: 'cjs',
+    target: 'node18',
+    charset: 'utf8',
+    write: false,
+    logLevel: 'silent',
+  });
+
+  return result.outputFiles[0].text.replace(/\r\n/g, '\n').replace(/^\/\/ .*$/gm, (line) => (line.includes(':\\') || line.includes('<stdin>') ? '' : line));
+}
+
+function loadModule(code) {
   const outdir = mkdtempSync(join(tmpdir(), 'smz-tokens-'));
   const outfile = join(outdir, 'theme.cjs');
   try {
-    await build({
-      stdin: {
-        contents: [
-          "export * from './catalog/catalog';",
-          "export * from './catalog/token.models';",
-          "export * from './engine/define';",
-          "export * from './engine/to-css';",
-        ].join('\n'),
-        resolveDir: themeDir,
-        loader: 'ts',
-      },
-      bundle: true,
-      platform: 'node',
-      format: 'cjs',
-      outfile,
-      logLevel: 'silent',
-    });
+    writeFileSync(outfile, code);
 
     return createRequire(import.meta.url)(outfile);
   } finally {
@@ -51,7 +66,16 @@ async function loadTheme() {
   }
 }
 
-const theme = await loadTheme();
+const engineCode = await bundleEngine();
+const theme = loadModule(engineCode);
+
+function themeEngine() {
+  return [
+    '// ARQUIVO GERADO: nao edite. Fonte: src/lib/theme (rode `npm run build:design-tokens`).',
+    '// Catalogo de tokens e motor de tema do @ngx-smz/ui-kit em JavaScript puro, sem Angular: usado pelo CLI smz-theme.',
+    engineCode,
+  ].join('\n');
+}
 const tokens = theme.SMZ_TOKENS;
 
 // ---------------------------------------------------------------------------------------------- default.css
@@ -223,6 +247,7 @@ const artifacts = [
   ['tokens/tokens.json', tokensJson()],
   ['tokens/theme.schema.json', themeSchema()],
   ['tokens/tailwind-tokens.cjs', tailwindTokens()],
+  ['tokens/theme-engine.cjs', themeEngine()],
   ['src/lib/theme/generated/theme-types.ts', themeTypes()],
 ];
 
