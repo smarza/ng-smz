@@ -12,6 +12,10 @@ import { SMZ_GALLERY_DEFAULT_SCENE } from './manifest/gallery-manifest.models';
  * Depois de renderizar a entrada, clica em cada `[data-smz-auto-click]` (abre os overlays da cena) e marca
  * `data-smz-gallery-ready`, que é o sinal que a captura automática espera.
  */
+const ROUND_MS = 50;
+const QUIET_ROUNDS = 3;
+const MAX_ROUNDS = 40;
+
 @Component({
   selector: 'smz-gallery-entry-host',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,13 +69,27 @@ export class SmzGalleryEntryHostComponent {
       }
       void entry.load().then((type) => {
         this.component.set(type);
-        // Duas voltas: uma para a entrada renderizar, outra para os overlays abertos pelos cliques.
-        // setTimeout e não requestAnimationFrame, que não dispara em aba em segundo plano.
-        setTimeout(() => {
-          this.element.nativeElement.querySelectorAll<HTMLElement>('[data-smz-auto-click]').forEach((target) => target.click());
-          setTimeout(() => this.ready.set(true), 50);
-        }, 50);
+        this.settle(0, 0);
       });
     });
+  }
+
+  /**
+   * Clica em cada `[data-smz-auto-click]` ainda não clicado e marca a entrada como pronta quando passam
+   * `QUIET_ROUNDS` voltas sem alvo novo. Os alvos podem aparecer depois da primeira renderização (tabela que
+   * monta as linhas a partir do estado, alvo interno marcado pela entrada em `afterEveryRender`).
+   * setTimeout e não requestAnimationFrame, que não dispara em aba em segundo plano.
+   */
+  private settle(round: number, quiet: number): void {
+    setTimeout(() => {
+      const targets = this.element.nativeElement.querySelectorAll<HTMLElement>('[data-smz-auto-click]:not([data-smz-auto-clicked])');
+      targets.forEach((target) => {
+        target.setAttribute('data-smz-auto-clicked', '');
+        target.click();
+      });
+      const nextQuiet = targets.length === 0 ? quiet + 1 : 0;
+      if (nextQuiet >= QUIET_ROUNDS || round >= MAX_ROUNDS) this.ready.set(true);
+      else this.settle(round + 1, nextQuiet);
+    }, ROUND_MS);
   }
 }

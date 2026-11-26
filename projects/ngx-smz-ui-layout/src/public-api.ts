@@ -25,3 +25,6 @@ export type { ScopedLogger } from'./lib/logging/logging.service';
 export { LoggingService } from './lib/logging/logging.service';
 export { LoggingScope } from './lib/logging/logging-scope';
 export type { LoggingConfig } from './lib/logging/logging-config';
+
+// DESIGN SYSTEM GALLERY
+export * from './lib/gallery';

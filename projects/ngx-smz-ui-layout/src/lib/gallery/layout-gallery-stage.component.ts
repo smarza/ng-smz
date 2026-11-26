@@ -1,0 +1,154 @@
+import { NgComponentOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, DestroyableInjector, Injector, Type, afterRenderEffect, computed, inject, input, signal } from '@angular/core';
+import { SmzThemeService, SmzUiMenuItem } from '@ngx-smz/ui-kit';
+import { SmzUILayout, SmzUILayoutConfigType } from '../config/config';
+import { SMZ_UI_LAYOUT_CONFIG } from '../config/provide';
+import { AccessPageComponent } from '../errors/access';
+import { ErrorPageComponent } from '../errors/error';
+import { ErrorPagesConfig, ErrorPagesConfigService } from '../errors/errors-pages-service';
+import { NotfoundPageComponent } from '../errors/notfound';
+import { AppFooter, Footer } from '../layout/component/app.footer';
+import { AppLayout } from '../layout/component/app.layout';
+import { AppSidebar } from '../layout/component/app.sidebar';
+import { AppTopbar, Topbar } from '../layout/component/app.topbar';
+import { LayoutConfig, LayoutService, LayoutState } from '../layout/service/layout.service';
+import { NavigationService } from '../layout/service/navigation.service';
+import { PageTitleService } from '../layout/service/page-title.service';
+
+export type SmzLayoutGalleryPiece = 'layout' | 'topbar' | 'sidebar' | 'footer' | 'error' | 'access' | 'notfound';
+
+/** Configuração de um palco: os mesmos dados que o app entrega em `configureSmzUILayout()`, como valores simples. */
+export interface SmzLayoutGalleryStageConfig {
+  sidebar?: SmzUiMenuItem[];
+  footer?: Footer;
+  topbar?: Topbar;
+  layout?: LayoutConfig;
+  state?: LayoutState;
+  hasClaim?: (claims: string[]) => boolean;
+  /** Título da página na topbar. No app vem de `data.title` da rota (`PageTitleService`). */
+  pageTitle?: string;
+  /** Habilita o botão voltar da topbar. No app vem do histórico de navegação (`NavigationService`). */
+  canGoBack?: boolean;
+  errors?: Partial<ErrorPagesConfig>;
+}
+
+const PIECES: Record<SmzLayoutGalleryPiece, Type<unknown>> = {
+  layout: AppLayout,
+  topbar: AppTopbar,
+  sidebar: AppSidebar,
+  footer: AppFooter,
+  error: ErrorPageComponent,
+  access: AccessPageComponent,
+  notfound: NotfoundPageComponent,
+};
+
+/**
+ * Palco da galeria para as peças do shell: renderiza uma peça dentro de uma caixa com borda, com a
+ * configuração do layout fornecida por um injector próprio (o app da galeria não precisa de
+ * `configureSmzUILayout()`), de modo que cada caso tem o seu `LayoutService`.
+ *
+ * A caixa interna tem `transform`, então os filhos com `position: fixed` (topbar, sidebar, máscara) ficam
+ * presos nela. Com `scale` diferente de 1, `width` e `height` devem ser em unidades de viewport: a peça é
+ * desenhada nesse tamanho e reduzida (páginas de erro, que são `w-screen h-screen`).
+ */
+@Component({
+  selector: 'smz-gallery-layout-stage',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgComponentOutlet],
+  host: { class: 'block w-full min-w-0' },
+  template: `
+    <div class="relative max-w-full overflow-hidden border border-ui-line" data-smz-gallery-layout-stage [style.width]="boxWidth()" [style.height]="boxHeight()">
+      <div [style.width]="scaled() ? width() : '100%'" [style.height]="scaled() ? height() : '100%'" [style.transform]="transform()" [style.transform-origin]="'top left'">
+        <ng-container [ngComponentOutlet]="component()" [ngComponentOutletInjector]="injector()" />
+      </div>
+    </div>
+  `,
+})
+export class SmzLayoutGalleryStageComponent {
+  public readonly piece = input.required<SmzLayoutGalleryPiece>();
+  public readonly config = input<SmzLayoutGalleryStageConfig>({});
+  public readonly width = input('100%');
+  public readonly height = input('auto');
+  public readonly scale = input(1);
+
+  protected readonly component = computed(() => PIECES[this.piece()]);
+  protected readonly scaled = computed(() => this.scale() !== 1);
+  protected readonly boxWidth = computed(() => (this.scaled() ? `calc(${this.width()} * ${this.scale()})` : this.width()));
+  protected readonly boxHeight = computed(() => (this.scaled() ? `calc(${this.height()} * ${this.scale()})` : this.height()));
+  protected readonly transform = computed(() => (this.scaled() ? `scale(${this.scale()})` : 'translateZ(0)'));
+  protected readonly injector = computed(() => this.createInjector(this.config(), this.theme.mode() === 'dark' || this.theme.isDark()));
+
+  private readonly theme = inject(SmzThemeService);
+  private readonly parent = inject(Injector);
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly created: DestroyableInjector[] = [];
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.created.forEach((injector) => injector.destroy()));
+
+    // `AppMenuitem` marca o item ativo dentro de um `Promise.then`, sem sinal nem `markForCheck`. Sem zone.js
+    // isso não é desenhado; esta volta extra de detecção garante o submenu da rota ativa expandido na captura.
+    afterRenderEffect(() => {
+      this.injector();
+      queueMicrotask(() => this.changeDetector.markForCheck());
+    });
+  }
+
+  private createInjector(config: SmzLayoutGalleryStageConfig, dark: boolean): DestroyableInjector {
+    const feature: SmzUILayoutConfigType = {
+      sidebar: signal(config.sidebar ?? []),
+      footer: signal(config.footer ?? {}),
+      topbar: signal(config.topbar ?? {}),
+      // Sem `primary`/`surface`: o configurador não reaplica paleta sobre o tema da galeria.
+      layout: signal({ menuMode: 'static', darkTheme: dark, ...config.layout }),
+      state: signal({
+        staticMenuDesktopInactive: false,
+        overlayMenuActive: false,
+        configSidebarVisible: false,
+        staticMenuMobileActive: false,
+        menuHoverActive: false,
+        ...config.state,
+      }),
+      hasClaim: config.hasClaim,
+    };
+    const pageTitle: Pick<PageTitleService, 'title' | 'hasTitle'> = {
+      title: signal(config.pageTitle ?? ''),
+      hasTitle: signal(config.pageTitle != null),
+    };
+    const navigation: Pick<NavigationService, 'canGoBackSignal' | 'goBack'> = {
+      canGoBackSignal: (): boolean => config.canGoBack === true,
+      goBack: (): void => {},
+    };
+
+    const injector = Injector.create({
+      parent: this.parent,
+      providers: [
+        { provide: SMZ_UI_LAYOUT_CONFIG, useValue: feature },
+        LayoutService,
+        {
+          provide: SmzUILayout,
+          useFactory: (): SmzUILayout => {
+            const layout = new SmzUILayout();
+            layout.setConfig(feature);
+
+            return layout;
+          },
+        },
+        { provide: PageTitleService, useValue: pageTitle },
+        { provide: NavigationService, useValue: navigation },
+        {
+          provide: ErrorPagesConfigService,
+          useFactory: (): ErrorPagesConfigService => {
+            const errors = new ErrorPagesConfigService();
+            errors.updateConfig(config.errors ?? {});
+
+            return errors;
+          },
+        },
+      ],
+    });
+    this.created.push(injector);
+
+    return injector;
+  }
+}

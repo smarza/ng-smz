@@ -3,6 +3,8 @@
 @use '@angular/cdk/overlay-prebuilt.css';
 @use '../../ngx-smz-ui/resources/assets/scss/fontawesome-free.scss';
 @use '../../ngx-smz-ui/resources/assets/scss/styles.scss';
+// Casca de @ngx-smz/layout, só dentro do palco da galeria do Design System (o demos tem a própria moldura).
+@use '../../ngx-smz-ui-layout/resources/layout/gallery-stage.scss';
 
 /* Variaveis do shell do demo: seguem os tokens do kit (claro/escuro/cor primaria trocados pelo seletor de tema). */
 :root {
