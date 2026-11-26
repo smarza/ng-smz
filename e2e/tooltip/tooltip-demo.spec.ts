@@ -1,4 +1,5 @@
 import { expect, Locator, Page, test } from '@playwright/test';
+import { parseCssColor } from '../helpers/color';
 
 /** ng-smz#88: novo `smzTooltip` (seta, animação, conteúdo rico, aquecimento, foco por teclado, overflow). */
 
@@ -15,7 +16,7 @@ function ratio(a: number[], b: number[]): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-const parse = (css: string): number[] => (css.match(/[\d.]+/g) ?? []).map(Number);
+const parse = parseCssColor;
 
 const tooltip = (page: Page): Locator => page.getByRole('tooltip');
 
