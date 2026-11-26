@@ -6,7 +6,9 @@
 //   node scripts/design-system-inventory.mjs            -> tabela no terminal
 //   node scripts/design-system-inventory.mjs --json     -> JSON completo (por grupo e por arquivo)
 //   node scripts/design-system-inventory.mjs --md       -> tabelas em markdown (usadas em docs/design-system)
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+//   node scripts/design-system-inventory.mjs --check    -> gate: falha se a divida de algum grupo subir (npm run check:design-tokens)
+//   node scripts/design-system-inventory.mjs --update   -> regrava scripts/design-tokens-baseline.json
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,12 +76,15 @@ const libs = [
   },
 ];
 
+/** Fora da contagem: a fonte e os artefatos dos proprios tokens, que sao o lugar certo de um valor literal. */
+const TOKEN_SOURCES = [/[\\/]src[\\/]lib[\\/]theme[\\/](?:catalog|generated)[\\/]/, /[\\/]ngx-smz-ui-kit[\\/]themes[\\/]/];
+
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
     if (name === 'node_modules' || name === 'dist') continue;
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name)) out.push(full);
+    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && !TOKEN_SOURCES.some((pattern) => pattern.test(full))) out.push(full);
   }
   return out;
 };
@@ -143,7 +148,40 @@ const toMarkdown = () => {
   return lines.join('\n');
 };
 
-if (process.argv.includes('--json')) {
+const baselineFile = join(root, 'scripts/design-tokens-baseline.json');
+
+/** Divida por lib e grupo, so os grupos com divida, em ordem estavel. */
+const currentDebt = () => Object.fromEntries(report.map((lib) => [
+  lib.key,
+  Object.fromEntries(Object.entries(lib.groups).map(([name, r]) => [name, debt(r)]).filter(([, value]) => value > 0).sort(([a], [b]) => a.localeCompare(b))),
+]));
+
+if (process.argv.includes('--update')) {
+  writeFileSync(baselineFile, JSON.stringify(currentDebt(), null, 2) + '\n');
+  console.log('Baseline de valores de estilo fixos regravada em scripts/design-tokens-baseline.json.');
+} else if (process.argv.includes('--check')) {
+  const baseline = JSON.parse(readFileSync(baselineFile, 'utf8'));
+  const now = currentDebt();
+  const worse = [];
+  const better = [];
+  for (const [lib, groups] of Object.entries(now)) {
+    for (const [group, value] of Object.entries(groups)) {
+      const allowed = baseline[lib]?.[group] ?? 0;
+      if (value > allowed) worse.push(`  ${lib} / ${group}: ${allowed} -> ${value}`);
+      else if (value < allowed) better.push(`  ${lib} / ${group}: ${allowed} -> ${value}`);
+    }
+  }
+  for (const [lib, groups] of Object.entries(baseline)) {
+    for (const [group, allowed] of Object.entries(groups)) if (now[lib]?.[group] == null) better.push(`  ${lib} / ${group}: ${allowed} -> 0`);
+  }
+  if (better.length > 0) console.log(`Grupos com menos valores fixos que a baseline (rode npm run check:design-tokens -- --update):\n${better.join('\n')}`);
+  if (worse.length > 0) {
+    console.error(`Valores de estilo fixos aumentaram (Design System, ng-smz#89). Use tokens do tema no lugar de cor, raio, sombra, opacidade, fonte ou valor arbitrario:\n${worse.join('\n')}`);
+    console.error('Detalhe por coluna: node scripts/design-system-inventory.mjs');
+    process.exit(1);
+  }
+  console.log('Valores de estilo fixos: nenhum grupo acima da baseline.');
+} else if (process.argv.includes('--json')) {
   console.log(JSON.stringify(report, null, 2));
 } else if (process.argv.includes('--md')) {
   console.log(toMarkdown());
