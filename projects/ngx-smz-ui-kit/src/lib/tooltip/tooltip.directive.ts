@@ -21,6 +21,7 @@ import {
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } from '../core/severity';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 
 export type SmzTooltipPosition = 'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
 export type SmzTooltipEvent = 'hover' | 'focus' | 'both';
@@ -574,6 +575,7 @@ export class SmzTooltipDirective implements OnDestroy {
     const scrollStrategy = this.overlay.scrollStrategies.reposition({ scrollThrottle: 20, autoClose: true });
     const overlayRef = this.overlay.create({ positionStrategy, scrollStrategy });
     this.overlayRef = overlayRef;
+    smzInheritThemeScope(overlayRef, this.host.nativeElement);
 
     const zIndex = this.option('tooltipZIndex');
     if (zIndex !== '') overlayRef.hostElement.style.zIndex = String(zIndex);

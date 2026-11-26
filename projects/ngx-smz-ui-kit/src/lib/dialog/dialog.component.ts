@@ -24,6 +24,7 @@ import { filter } from 'rxjs';
 import { smzFindTemplate, SmzTemplateDirective } from '../core/template.directive';
 import { SmzZIndex } from '../core/zindex';
 import { smzSplitDialogSize } from './dialog-size';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 
 /** Posicoes aceitas por `ui-dialog`. */
 export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' | 'topleft' | 'topright' | 'bottomleft' | 'bottomright';
@@ -223,6 +224,7 @@ export class SmzDialogComponent implements OnDestroy {
     });
 
     SmzZIndex.set('modal', this.overlayRef.hostElement, 1100 + this.baseZIndex());
+    smzInheritThemeScope(this.overlayRef, this.host.nativeElement);
     if (this.overlayRef.backdropElement) {
       this.overlayRef.backdropElement.style.zIndex = String(SmzZIndex.get(this.overlayRef.hostElement) - 1);
     }

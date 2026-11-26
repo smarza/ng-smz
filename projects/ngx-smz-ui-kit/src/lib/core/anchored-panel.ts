@@ -3,6 +3,7 @@ import { TemplatePortal } from '@angular/cdk/portal';
 import { TemplateRef, ViewContainerRef } from '@angular/core';
 import { filter, merge, Observable, Subscription } from 'rxjs';
 import { SmzZIndex } from './zindex';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 
 const POSITIONS: ConnectedPosition[] = [
   { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
@@ -50,6 +51,7 @@ export class SmzAnchoredPanel {
     });
 
     SmzZIndex.set('overlay', this.overlayRef.hostElement, 1000);
+    smzInheritThemeScope(this.overlayRef, anchor);
 
     const dismiss = (): void => {
       this.close();

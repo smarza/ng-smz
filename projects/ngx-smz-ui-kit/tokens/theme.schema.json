@@ -1,0 +1,1293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/smarza/ng-smz/blob/main/projects/ngx-smz-ui-kit/tokens/theme.schema.json",
+  "title": "Tema SMZ",
+  "description": "Arquivo de tema do Design System SMZ em JSON (equivalente ao objeto passado a defineSmzTheme).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "extends": {
+      "type": "string",
+      "description": "Nome do preset de que o tema parte."
+    },
+    "primitive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "white": {
+          "type": "string",
+          "description": "Branco Padrão: #ffffff."
+        },
+        "black": {
+          "type": "string",
+          "description": "Preto Padrão: #000000."
+        },
+        "slate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Slate 50 Padrão: #f8fafc."
+            },
+            "100": {
+              "type": "string",
+              "description": "Slate 100 Padrão: #f1f5f9."
+            },
+            "200": {
+              "type": "string",
+              "description": "Slate 200 Padrão: #e2e8f0."
+            },
+            "300": {
+              "type": "string",
+              "description": "Slate 300 Padrão: #cbd5e1."
+            },
+            "400": {
+              "type": "string",
+              "description": "Slate 400 Padrão: #94a3b8."
+            },
+            "500": {
+              "type": "string",
+              "description": "Slate 500 Padrão: #64748b."
+            },
+            "600": {
+              "type": "string",
+              "description": "Slate 600 Padrão: #475569."
+            },
+            "700": {
+              "type": "string",
+              "description": "Slate 700 Padrão: #334155."
+            },
+            "800": {
+              "type": "string",
+              "description": "Slate 800 Padrão: #1e293b."
+            },
+            "900": {
+              "type": "string",
+              "description": "Slate 900 Padrão: #0f172a."
+            },
+            "950": {
+              "type": "string",
+              "description": "Slate 950 Padrão: #020617."
+            }
+          }
+        },
+        "gray": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Gray 50 Padrão: #f9fafb."
+            },
+            "100": {
+              "type": "string",
+              "description": "Gray 100 Padrão: #f3f4f6."
+            },
+            "200": {
+              "type": "string",
+              "description": "Gray 200 Padrão: #e5e7eb."
+            },
+            "300": {
+              "type": "string",
+              "description": "Gray 300 Padrão: #d1d5db."
+            },
+            "400": {
+              "type": "string",
+              "description": "Gray 400 Padrão: #9ca3af."
+            },
+            "500": {
+              "type": "string",
+              "description": "Gray 500 Padrão: #6b7280."
+            },
+            "600": {
+              "type": "string",
+              "description": "Gray 600 Padrão: #4b5563."
+            },
+            "700": {
+              "type": "string",
+              "description": "Gray 700 Padrão: #374151."
+            },
+            "800": {
+              "type": "string",
+              "description": "Gray 800 Padrão: #1f2937."
+            },
+            "900": {
+              "type": "string",
+              "description": "Gray 900 Padrão: #111827."
+            },
+            "950": {
+              "type": "string",
+              "description": "Gray 950 Padrão: #030712."
+            }
+          }
+        },
+        "blue": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Blue 50 Padrão: #eff6ff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Blue 100 Padrão: #dbeafe."
+            },
+            "200": {
+              "type": "string",
+              "description": "Blue 200 Padrão: #bfdbfe."
+            },
+            "300": {
+              "type": "string",
+              "description": "Blue 300 Padrão: #93c5fd."
+            },
+            "400": {
+              "type": "string",
+              "description": "Blue 400 Padrão: #60a5fa."
+            },
+            "500": {
+              "type": "string",
+              "description": "Blue 500 Padrão: #3b82f6."
+            },
+            "600": {
+              "type": "string",
+              "description": "Blue 600 Padrão: #2563eb."
+            },
+            "700": {
+              "type": "string",
+              "description": "Blue 700 Padrão: #1d4ed8."
+            },
+            "800": {
+              "type": "string",
+              "description": "Blue 800 Padrão: #1e40af."
+            },
+            "900": {
+              "type": "string",
+              "description": "Blue 900 Padrão: #1e3a8a."
+            },
+            "950": {
+              "type": "string",
+              "description": "Blue 950 Padrão: #172554."
+            }
+          }
+        },
+        "red": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Red 50 Padrão: #fef2f2."
+            },
+            "100": {
+              "type": "string",
+              "description": "Red 100 Padrão: #fee2e2."
+            },
+            "200": {
+              "type": "string",
+              "description": "Red 200 Padrão: #fecaca."
+            },
+            "300": {
+              "type": "string",
+              "description": "Red 300 Padrão: #fca5a5."
+            },
+            "400": {
+              "type": "string",
+              "description": "Red 400 Padrão: #f87171."
+            },
+            "500": {
+              "type": "string",
+              "description": "Red 500 Padrão: #ef4444."
+            },
+            "600": {
+              "type": "string",
+              "description": "Red 600 Padrão: #dc2626."
+            },
+            "700": {
+              "type": "string",
+              "description": "Red 700 Padrão: #b91c1c."
+            },
+            "800": {
+              "type": "string",
+              "description": "Red 800 Padrão: #991b1b."
+            },
+            "900": {
+              "type": "string",
+              "description": "Red 900 Padrão: #7f1d1d."
+            },
+            "950": {
+              "type": "string",
+              "description": "Red 950 Padrão: #450a0a."
+            }
+          }
+        },
+        "green": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Green 50 Padrão: #f0fdf4."
+            },
+            "100": {
+              "type": "string",
+              "description": "Green 100 Padrão: #dcfce7."
+            },
+            "200": {
+              "type": "string",
+              "description": "Green 200 Padrão: #bbf7d0."
+            },
+            "300": {
+              "type": "string",
+              "description": "Green 300 Padrão: #86efac."
+            },
+            "400": {
+              "type": "string",
+              "description": "Green 400 Padrão: #4ade80."
+            },
+            "500": {
+              "type": "string",
+              "description": "Green 500 Padrão: #22c55e."
+            },
+            "600": {
+              "type": "string",
+              "description": "Green 600 Padrão: #16a34a."
+            },
+            "700": {
+              "type": "string",
+              "description": "Green 700 Padrão: #15803d."
+            },
+            "800": {
+              "type": "string",
+              "description": "Green 800 Padrão: #166534."
+            },
+            "900": {
+              "type": "string",
+              "description": "Green 900 Padrão: #14532d."
+            },
+            "950": {
+              "type": "string",
+              "description": "Green 950 Padrão: #052e16."
+            }
+          }
+        },
+        "amber": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Amber 50 Padrão: #fffbeb."
+            },
+            "100": {
+              "type": "string",
+              "description": "Amber 100 Padrão: #fef3c7."
+            },
+            "200": {
+              "type": "string",
+              "description": "Amber 200 Padrão: #fde68a."
+            },
+            "300": {
+              "type": "string",
+              "description": "Amber 300 Padrão: #fcd34d."
+            },
+            "400": {
+              "type": "string",
+              "description": "Amber 400 Padrão: #fbbf24."
+            },
+            "500": {
+              "type": "string",
+              "description": "Amber 500 Padrão: #f59e0b."
+            },
+            "600": {
+              "type": "string",
+              "description": "Amber 600 Padrão: #d97706."
+            },
+            "700": {
+              "type": "string",
+              "description": "Amber 700 Padrão: #b45309."
+            },
+            "800": {
+              "type": "string",
+              "description": "Amber 800 Padrão: #92400e."
+            },
+            "900": {
+              "type": "string",
+              "description": "Amber 900 Padrão: #78350f."
+            },
+            "950": {
+              "type": "string",
+              "description": "Amber 950 Padrão: #451a03."
+            }
+          }
+        }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "primary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Cor primária: fundo de botão sólido, texto e borda de destaque. Padrão: claro {blue.600}, escuro {blue.400}."
+                },
+                "hover": {
+                  "type": "string",
+                  "description": "Cor primária sob o ponteiro. Padrão: claro {blue.700}, escuro {blue.300}."
+                },
+                "active": {
+                  "type": "string",
+                  "description": "Cor primária pressionada. Padrão: claro {blue.800}, escuro {blue.200}."
+                },
+                "contrast": {
+                  "type": "string",
+                  "description": "Texto e ícone sobre a cor primária. Padrão: claro {white}, escuro {slate.900}."
+                }
+              }
+            },
+            "danger": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Cor de perigo: fundo de botão sólido, texto e borda de destaque. Padrão: claro {red.600}, escuro {red.600}."
+                },
+                "hover": {
+                  "type": "string",
+                  "description": "Cor de perigo sob o ponteiro. Padrão: claro {red.700}, escuro {red.700}."
+                },
+                "active": {
+                  "type": "string",
+                  "description": "Cor de perigo pressionada. Padrão: claro {red.800}, escuro {red.800}."
+                },
+                "contrast": {
+                  "type": "string",
+                  "description": "Texto e ícone sobre a cor de perigo. Padrão: claro {white}, escuro {white}."
+                }
+              }
+            },
+            "success": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Cor de sucesso: fundo de botão sólido, texto e borda de destaque. Padrão: claro {green.600}, escuro {green.600}."
+                },
+                "hover": {
+                  "type": "string",
+                  "description": "Cor de sucesso sob o ponteiro. Padrão: claro {green.700}, escuro {green.700}."
+                },
+                "active": {
+                  "type": "string",
+                  "description": "Cor de sucesso pressionada. Padrão: claro {green.800}, escuro {green.800}."
+                },
+                "contrast": {
+                  "type": "string",
+                  "description": "Texto e ícone sobre a cor de sucesso. Padrão: claro {white}, escuro {white}."
+                }
+              }
+            },
+            "warning": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Cor de alerta: fundo de botão sólido, texto e borda de destaque. Padrão: claro {amber.500}, escuro {amber.500}."
+                },
+                "hover": {
+                  "type": "string",
+                  "description": "Cor de alerta sob o ponteiro. Padrão: claro {amber.600}, escuro {amber.600}."
+                },
+                "active": {
+                  "type": "string",
+                  "description": "Cor de alerta pressionada. Padrão: claro {amber.700}, escuro {amber.700}."
+                },
+                "contrast": {
+                  "type": "string",
+                  "description": "Texto e ícone sobre a cor de alerta. Padrão: claro {gray.800}, escuro {gray.800}."
+                }
+              }
+            },
+            "surface": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "0": {
+                  "type": "string",
+                  "description": "Fundo da página. Padrão: claro {slate.50}, escuro {slate.950}."
+                },
+                "1": {
+                  "type": "string",
+                  "description": "Fundo de cartões e de campos de formulário. Padrão: claro {white}, escuro {slate.900}."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Fundo de overlays: painéis, menus, diálogos. Padrão: claro {white}, escuro {slate.800}."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Fundo de item sob o ponteiro e de áreas rebaixadas. Padrão: claro {slate.100}, escuro {slate.700}."
+                }
+              }
+            },
+            "fg": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Texto principal. Padrão: claro {slate.900}, escuro {slate.100}."
+                },
+                "muted": {
+                  "type": "string",
+                  "description": "Texto secundário. Padrão: claro {slate.600}, escuro {slate.300}."
+                },
+                "subtle": {
+                  "type": "string",
+                  "description": "Texto de apoio e placeholder. Padrão: claro {slate.400}, escuro {slate.400}."
+                }
+              }
+            },
+            "line": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Borda e divisor. Padrão: claro {slate.200}, escuro {slate.700}."
+                },
+                "strong": {
+                  "type": "string",
+                  "description": "Borda de campo de formulário. Padrão: claro {slate.300}, escuro {slate.600}."
+                }
+              }
+            },
+            "focus": {
+              "type": "string",
+              "description": "Anel de foco. Padrão: claro {blue.600}, escuro {blue.400}."
+            }
+          }
+        },
+        "font": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sans": {
+              "type": "string",
+              "description": "Família de fonte da interface. Padrão: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif."
+            },
+            "mono": {
+              "type": "string",
+              "description": "Família de fonte monoespaçada. Padrão: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace."
+            }
+          }
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xs": {
+              "type": "string",
+              "description": "Tamanho de fonte extra pequeno. Padrão: 0.75rem."
+            },
+            "sm": {
+              "type": "string",
+              "description": "Tamanho de fonte pequeno. Padrão: 0.8125rem."
+            },
+            "md": {
+              "type": "string",
+              "description": "Tamanho de fonte padrão. Padrão: 0.875rem."
+            },
+            "lg": {
+              "type": "string",
+              "description": "Tamanho de fonte grande. Padrão: 1rem."
+            },
+            "xl": {
+              "type": "string",
+              "description": "Tamanho de fonte extra grande. Padrão: 1.125rem."
+            },
+            "leading": {
+              "type": "string",
+              "description": "Altura de linha. Padrão: 1.5."
+            }
+          }
+        },
+        "control": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sm": {
+                  "type": "string",
+                  "description": "Altura de controle pequeno (botão, campo). Padrão: 2rem."
+                },
+                "md": {
+                  "type": "string",
+                  "description": "Altura de controle padrão. Padrão: 2.5rem."
+                },
+                "lg": {
+                  "type": "string",
+                  "description": "Altura de controle grande. Padrão: 3rem."
+                }
+              }
+            },
+            "paddingX": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sm": {
+                  "type": "string",
+                  "description": "Padding horizontal de controle pequeno. Padrão: 0.75rem."
+                },
+                "md": {
+                  "type": "string",
+                  "description": "Padding horizontal de controle padrão. Padrão: 1rem."
+                },
+                "lg": {
+                  "type": "string",
+                  "description": "Padding horizontal de controle grande. Padrão: 1.5rem."
+                }
+              }
+            }
+          }
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "paddingX": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sm": {
+                  "type": "string",
+                  "description": "Padding horizontal de campo de formulário pequeno. Padrão: {control.paddingX.sm}."
+                },
+                "md": {
+                  "type": "string",
+                  "description": "Padding horizontal de campo de formulário. Padrão: {control.paddingX.md}."
+                }
+              }
+            }
+          }
+        },
+        "radius": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "control": {
+              "type": "string",
+              "description": "Raio de controles: botão, campo, item de lista. Padrão: 0.5rem."
+            },
+            "card": {
+              "type": "string",
+              "description": "Raio de cartões e painéis. Padrão: 0.75rem."
+            },
+            "overlay": {
+              "type": "string",
+              "description": "Raio de overlays: painel de select, menu, diálogo. Padrão: 0.75rem."
+            }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "type": "string",
+              "description": "Sombra de cartão. Padrão: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)."
+            },
+            "overlay": {
+              "type": "string",
+              "description": "Sombra de overlay. Padrão: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08)."
+            }
+          }
+        },
+        "duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "type": "string",
+              "description": "Duração das transições de estado. Padrão: 150ms."
+            }
+          }
+        },
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor primária: fundo de botão sólido, texto e borda de destaque. Padrão: claro {blue.600}, escuro {blue.400}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor primária sob o ponteiro. Padrão: claro {blue.700}, escuro {blue.300}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor primária pressionada. Padrão: claro {blue.800}, escuro {blue.200}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor primária. Padrão: claro {white}, escuro {slate.900}."
+                    }
+                  }
+                },
+                "danger": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor de perigo: fundo de botão sólido, texto e borda de destaque. Padrão: claro {red.600}, escuro {red.600}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor de perigo sob o ponteiro. Padrão: claro {red.700}, escuro {red.700}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor de perigo pressionada. Padrão: claro {red.800}, escuro {red.800}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor de perigo. Padrão: claro {white}, escuro {white}."
+                    }
+                  }
+                },
+                "success": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor de sucesso: fundo de botão sólido, texto e borda de destaque. Padrão: claro {green.600}, escuro {green.600}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor de sucesso sob o ponteiro. Padrão: claro {green.700}, escuro {green.700}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor de sucesso pressionada. Padrão: claro {green.800}, escuro {green.800}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor de sucesso. Padrão: claro {white}, escuro {white}."
+                    }
+                  }
+                },
+                "warning": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor de alerta: fundo de botão sólido, texto e borda de destaque. Padrão: claro {amber.500}, escuro {amber.500}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor de alerta sob o ponteiro. Padrão: claro {amber.600}, escuro {amber.600}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor de alerta pressionada. Padrão: claro {amber.700}, escuro {amber.700}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor de alerta. Padrão: claro {gray.800}, escuro {gray.800}."
+                    }
+                  }
+                },
+                "surface": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "0": {
+                      "type": "string",
+                      "description": "Fundo da página. Padrão: claro {slate.50}, escuro {slate.950}."
+                    },
+                    "1": {
+                      "type": "string",
+                      "description": "Fundo de cartões e de campos de formulário. Padrão: claro {white}, escuro {slate.900}."
+                    },
+                    "2": {
+                      "type": "string",
+                      "description": "Fundo de overlays: painéis, menus, diálogos. Padrão: claro {white}, escuro {slate.800}."
+                    },
+                    "3": {
+                      "type": "string",
+                      "description": "Fundo de item sob o ponteiro e de áreas rebaixadas. Padrão: claro {slate.100}, escuro {slate.700}."
+                    }
+                  }
+                },
+                "fg": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Texto principal. Padrão: claro {slate.900}, escuro {slate.100}."
+                    },
+                    "muted": {
+                      "type": "string",
+                      "description": "Texto secundário. Padrão: claro {slate.600}, escuro {slate.300}."
+                    },
+                    "subtle": {
+                      "type": "string",
+                      "description": "Texto de apoio e placeholder. Padrão: claro {slate.400}, escuro {slate.400}."
+                    }
+                  }
+                },
+                "line": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Borda e divisor. Padrão: claro {slate.200}, escuro {slate.700}."
+                    },
+                    "strong": {
+                      "type": "string",
+                      "description": "Borda de campo de formulário. Padrão: claro {slate.300}, escuro {slate.600}."
+                    }
+                  }
+                },
+                "focus": {
+                  "type": "string",
+                  "description": "Anel de foco. Padrão: claro {blue.600}, escuro {blue.400}."
+                }
+              }
+            },
+            "font": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sans": {
+                  "type": "string",
+                  "description": "Família de fonte da interface. Padrão: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif."
+                },
+                "mono": {
+                  "type": "string",
+                  "description": "Família de fonte monoespaçada. Padrão: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace."
+                }
+              }
+            },
+            "text": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "xs": {
+                  "type": "string",
+                  "description": "Tamanho de fonte extra pequeno. Padrão: 0.75rem."
+                },
+                "sm": {
+                  "type": "string",
+                  "description": "Tamanho de fonte pequeno. Padrão: 0.8125rem."
+                },
+                "md": {
+                  "type": "string",
+                  "description": "Tamanho de fonte padrão. Padrão: 0.875rem."
+                },
+                "lg": {
+                  "type": "string",
+                  "description": "Tamanho de fonte grande. Padrão: 1rem."
+                },
+                "xl": {
+                  "type": "string",
+                  "description": "Tamanho de fonte extra grande. Padrão: 1.125rem."
+                },
+                "leading": {
+                  "type": "string",
+                  "description": "Altura de linha. Padrão: 1.5."
+                }
+              }
+            },
+            "control": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sm": {
+                      "type": "string",
+                      "description": "Altura de controle pequeno (botão, campo). Padrão: 2rem."
+                    },
+                    "md": {
+                      "type": "string",
+                      "description": "Altura de controle padrão. Padrão: 2.5rem."
+                    },
+                    "lg": {
+                      "type": "string",
+                      "description": "Altura de controle grande. Padrão: 3rem."
+                    }
+                  }
+                },
+                "paddingX": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sm": {
+                      "type": "string",
+                      "description": "Padding horizontal de controle pequeno. Padrão: 0.75rem."
+                    },
+                    "md": {
+                      "type": "string",
+                      "description": "Padding horizontal de controle padrão. Padrão: 1rem."
+                    },
+                    "lg": {
+                      "type": "string",
+                      "description": "Padding horizontal de controle grande. Padrão: 1.5rem."
+                    }
+                  }
+                }
+              }
+            },
+            "input": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sm": {
+                      "type": "string",
+                      "description": "Padding horizontal de campo de formulário pequeno. Padrão: {control.paddingX.sm}."
+                    },
+                    "md": {
+                      "type": "string",
+                      "description": "Padding horizontal de campo de formulário. Padrão: {control.paddingX.md}."
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "control": {
+                  "type": "string",
+                  "description": "Raio de controles: botão, campo, item de lista. Padrão: 0.5rem."
+                },
+                "card": {
+                  "type": "string",
+                  "description": "Raio de cartões e painéis. Padrão: 0.75rem."
+                },
+                "overlay": {
+                  "type": "string",
+                  "description": "Raio de overlays: painel de select, menu, diálogo. Padrão: 0.75rem."
+                }
+              }
+            },
+            "shadow": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "card": {
+                  "type": "string",
+                  "description": "Sombra de cartão. Padrão: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)."
+                },
+                "overlay": {
+                  "type": "string",
+                  "description": "Sombra de overlay. Padrão: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08)."
+                }
+              }
+            },
+            "duration": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Duração das transições de estado. Padrão: 150ms."
+                }
+              }
+            }
+          }
+        },
+        "dark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor primária: fundo de botão sólido, texto e borda de destaque. Padrão: claro {blue.600}, escuro {blue.400}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor primária sob o ponteiro. Padrão: claro {blue.700}, escuro {blue.300}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor primária pressionada. Padrão: claro {blue.800}, escuro {blue.200}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor primária. Padrão: claro {white}, escuro {slate.900}."
+                    }
+                  }
+                },
+                "danger": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor de perigo: fundo de botão sólido, texto e borda de destaque. Padrão: claro {red.600}, escuro {red.600}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor de perigo sob o ponteiro. Padrão: claro {red.700}, escuro {red.700}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor de perigo pressionada. Padrão: claro {red.800}, escuro {red.800}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor de perigo. Padrão: claro {white}, escuro {white}."
+                    }
+                  }
+                },
+                "success": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor de sucesso: fundo de botão sólido, texto e borda de destaque. Padrão: claro {green.600}, escuro {green.600}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor de sucesso sob o ponteiro. Padrão: claro {green.700}, escuro {green.700}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor de sucesso pressionada. Padrão: claro {green.800}, escuro {green.800}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor de sucesso. Padrão: claro {white}, escuro {white}."
+                    }
+                  }
+                },
+                "warning": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Cor de alerta: fundo de botão sólido, texto e borda de destaque. Padrão: claro {amber.500}, escuro {amber.500}."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "description": "Cor de alerta sob o ponteiro. Padrão: claro {amber.600}, escuro {amber.600}."
+                    },
+                    "active": {
+                      "type": "string",
+                      "description": "Cor de alerta pressionada. Padrão: claro {amber.700}, escuro {amber.700}."
+                    },
+                    "contrast": {
+                      "type": "string",
+                      "description": "Texto e ícone sobre a cor de alerta. Padrão: claro {gray.800}, escuro {gray.800}."
+                    }
+                  }
+                },
+                "surface": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "0": {
+                      "type": "string",
+                      "description": "Fundo da página. Padrão: claro {slate.50}, escuro {slate.950}."
+                    },
+                    "1": {
+                      "type": "string",
+                      "description": "Fundo de cartões e de campos de formulário. Padrão: claro {white}, escuro {slate.900}."
+                    },
+                    "2": {
+                      "type": "string",
+                      "description": "Fundo de overlays: painéis, menus, diálogos. Padrão: claro {white}, escuro {slate.800}."
+                    },
+                    "3": {
+                      "type": "string",
+                      "description": "Fundo de item sob o ponteiro e de áreas rebaixadas. Padrão: claro {slate.100}, escuro {slate.700}."
+                    }
+                  }
+                },
+                "fg": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Texto principal. Padrão: claro {slate.900}, escuro {slate.100}."
+                    },
+                    "muted": {
+                      "type": "string",
+                      "description": "Texto secundário. Padrão: claro {slate.600}, escuro {slate.300}."
+                    },
+                    "subtle": {
+                      "type": "string",
+                      "description": "Texto de apoio e placeholder. Padrão: claro {slate.400}, escuro {slate.400}."
+                    }
+                  }
+                },
+                "line": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "default": {
+                      "type": "string",
+                      "description": "Borda e divisor. Padrão: claro {slate.200}, escuro {slate.700}."
+                    },
+                    "strong": {
+                      "type": "string",
+                      "description": "Borda de campo de formulário. Padrão: claro {slate.300}, escuro {slate.600}."
+                    }
+                  }
+                },
+                "focus": {
+                  "type": "string",
+                  "description": "Anel de foco. Padrão: claro {blue.600}, escuro {blue.400}."
+                }
+              }
+            },
+            "font": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sans": {
+                  "type": "string",
+                  "description": "Família de fonte da interface. Padrão: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif."
+                },
+                "mono": {
+                  "type": "string",
+                  "description": "Família de fonte monoespaçada. Padrão: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace."
+                }
+              }
+            },
+            "text": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "xs": {
+                  "type": "string",
+                  "description": "Tamanho de fonte extra pequeno. Padrão: 0.75rem."
+                },
+                "sm": {
+                  "type": "string",
+                  "description": "Tamanho de fonte pequeno. Padrão: 0.8125rem."
+                },
+                "md": {
+                  "type": "string",
+                  "description": "Tamanho de fonte padrão. Padrão: 0.875rem."
+                },
+                "lg": {
+                  "type": "string",
+                  "description": "Tamanho de fonte grande. Padrão: 1rem."
+                },
+                "xl": {
+                  "type": "string",
+                  "description": "Tamanho de fonte extra grande. Padrão: 1.125rem."
+                },
+                "leading": {
+                  "type": "string",
+                  "description": "Altura de linha. Padrão: 1.5."
+                }
+              }
+            },
+            "control": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sm": {
+                      "type": "string",
+                      "description": "Altura de controle pequeno (botão, campo). Padrão: 2rem."
+                    },
+                    "md": {
+                      "type": "string",
+                      "description": "Altura de controle padrão. Padrão: 2.5rem."
+                    },
+                    "lg": {
+                      "type": "string",
+                      "description": "Altura de controle grande. Padrão: 3rem."
+                    }
+                  }
+                },
+                "paddingX": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sm": {
+                      "type": "string",
+                      "description": "Padding horizontal de controle pequeno. Padrão: 0.75rem."
+                    },
+                    "md": {
+                      "type": "string",
+                      "description": "Padding horizontal de controle padrão. Padrão: 1rem."
+                    },
+                    "lg": {
+                      "type": "string",
+                      "description": "Padding horizontal de controle grande. Padrão: 1.5rem."
+                    }
+                  }
+                }
+              }
+            },
+            "input": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sm": {
+                      "type": "string",
+                      "description": "Padding horizontal de campo de formulário pequeno. Padrão: {control.paddingX.sm}."
+                    },
+                    "md": {
+                      "type": "string",
+                      "description": "Padding horizontal de campo de formulário. Padrão: {control.paddingX.md}."
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "control": {
+                  "type": "string",
+                  "description": "Raio de controles: botão, campo, item de lista. Padrão: 0.5rem."
+                },
+                "card": {
+                  "type": "string",
+                  "description": "Raio de cartões e painéis. Padrão: 0.75rem."
+                },
+                "overlay": {
+                  "type": "string",
+                  "description": "Raio de overlays: painel de select, menu, diálogo. Padrão: 0.75rem."
+                }
+              }
+            },
+            "shadow": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "card": {
+                  "type": "string",
+                  "description": "Sombra de cartão. Padrão: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)."
+                },
+                "overlay": {
+                  "type": "string",
+                  "description": "Sombra de overlay. Padrão: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08)."
+                }
+              }
+            },
+            "duration": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default": {
+                  "type": "string",
+                  "description": "Duração das transições de estado. Padrão: 150ms."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "light": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "dark": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rootFontSize": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number"
+        }
+      }
+    },
+    "density": {
+      "enum": [
+        "compact",
+        "normal",
+        "comfortable"
+      ]
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  }
+}

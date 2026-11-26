@@ -16,6 +16,7 @@ import {
 } from '@angular/core';
 import { filter, merge } from 'rxjs';
 import { SmzZIndex } from '../core/zindex';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 
 /** Elemento real ou ancora virtual que apenas informa o retangulo. */
 export type SmzPopoverTarget = Element | { getBoundingClientRect(): { left: number; top: number; width: number; height: number } };
@@ -91,6 +92,7 @@ export class SmzPopoverComponent implements OnDestroy {
     });
 
     if (this.autoZIndex()) SmzZIndex.set('overlay', this.overlayRef.hostElement, 1000);
+    smzInheritThemeScope(this.overlayRef, this.origin ?? this.host.nativeElement);
 
     if (this.dismissable()) {
       merge(

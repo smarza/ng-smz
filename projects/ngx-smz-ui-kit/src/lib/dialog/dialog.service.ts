@@ -6,6 +6,7 @@ import { SmzZIndex } from '../core/zindex';
 import { SMZ_DIALOG_CONTENT, SmzDialogFrameComponent } from './dialog-frame.component';
 import { SmzDialogConfig, SmzDialogRef } from './dialog-ref';
 import { smzSplitDialogSize } from './dialog-size';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 
 /**
  * Abre um componente dentro de um dialog modal (CDK Overlay). Substitui o `DialogService` do PrimeNG.
@@ -34,6 +35,9 @@ export class SmzDialogService {
       ...pane,
       maxWidth: pane.maxWidth ?? '95vw',
     });
+
+    // Sem elemento de origem: o diálogo herda o tema de onde está o foco (o gatilho que o abriu).
+    smzInheritThemeScope(overlayRef, overlayRef.overlayElement.ownerDocument.activeElement);
 
     if (resolved.baseZIndex != null) {
       overlayRef.hostElement.style.zIndex = String(resolved.baseZIndex + 1);

@@ -4,7 +4,8 @@
   "assets": [
     "./tailwind.preset.js",
     "./tailwind.content.js",
-    "./themes/*.css"
+    "./themes/*.css",
+    "./tokens/*"
   ],
   "lib": {
     "entryFile": "src/public-api.ts"

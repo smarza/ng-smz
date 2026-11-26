@@ -18,6 +18,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { filter, merge } from 'rxjs';
 import { SmzZIndex } from '../core/zindex';
+import { smzInheritThemeScope } from '../theme/theme-scope';
 import { SmzTooltipDirective } from '../tooltip/tooltip.directive';
 import { SmzUiMenuItem } from '../types/menu-item';
 
@@ -215,6 +216,7 @@ export class SmzMenuListComponent implements OnDestroy {
     });
 
     if (this.autoZIndex()) SmzZIndex.set('menu', this.overlayRef.hostElement, 1000 + this.baseZIndex());
+    smzInheritThemeScope(this.overlayRef, origin ?? this.host.nativeElement);
 
     merge(
       this.overlayRef.outsidePointerEvents().pipe(filter((outside) => !this.origin?.contains(outside.target as Node))),

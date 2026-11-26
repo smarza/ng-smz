@@ -1,0 +1,12 @@
+/* Vitest specs of @ngx-smz/ui-kit (run with `npm run test:smz-ui-kit`; this file exists so ESLint can type-check the specs). */
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "types": ["vitest/globals"]
+  },
+  "include": [
+    "src/**/*.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}
