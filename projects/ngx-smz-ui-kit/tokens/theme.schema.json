@@ -607,6 +607,20 @@
             "overlay": {
               "type": "string",
               "description": "Raio de overlays: painel de select, menu, diálogo. Padrão: 0.75rem."
+            },
+            "pill": {
+              "type": "string",
+              "description": "Raio \"pílula\": botão arredondado, tag e badge arredondados, trilho de switch. Padrão: 9999px."
+            }
+          }
+        },
+        "opacity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "disabled": {
+              "type": "string",
+              "description": "Opacidade de controle desabilitado. Padrão: 0.5."
             }
           }
         },
@@ -911,6 +925,20 @@
                 "overlay": {
                   "type": "string",
                   "description": "Raio de overlays: painel de select, menu, diálogo. Padrão: 0.75rem."
+                },
+                "pill": {
+                  "type": "string",
+                  "description": "Raio \"pílula\": botão arredondado, tag e badge arredondados, trilho de switch. Padrão: 9999px."
+                }
+              }
+            },
+            "opacity": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "disabled": {
+                  "type": "string",
+                  "description": "Opacidade de controle desabilitado. Padrão: 0.5."
                 }
               }
             },
@@ -1217,6 +1245,20 @@
                 "overlay": {
                   "type": "string",
                   "description": "Raio de overlays: painel de select, menu, diálogo. Padrão: 0.75rem."
+                },
+                "pill": {
+                  "type": "string",
+                  "description": "Raio \"pílula\": botão arredondado, tag e badge arredondados, trilho de switch. Padrão: 9999px."
+                }
+              }
+            },
+            "opacity": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "disabled": {
+                  "type": "string",
+                  "description": "Opacidade de controle desabilitado. Padrão: 0.5."
                 }
               }
             },
@@ -1252,15 +1294,1787 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "button": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "radius": {
+              "type": "string",
+              "description": "Raio do botão. Padrão: {radius.control}."
+            },
+            "rounded": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do botão arredondado (`rounded`). Padrão: {radius.pill}."
+                }
+              }
+            },
+            "gap": {
+              "type": "string",
+              "description": "Espaço entre o ícone e o rótulo do botão. Padrão: 0.5rem."
+            },
+            "fontWeight": {
+              "type": "string",
+              "description": "Peso da fonte do rótulo do botão. Padrão: 500."
+            },
+            "duration": {
+              "type": "string",
+              "description": "Duração da transição de cor do botão. Padrão: {duration.default}."
+            },
+            "focus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "ringColor": {
+                  "type": "string",
+                  "description": "Cor do anel de foco do botão. Padrão: {color.focus}."
+                }
+              }
+            },
+            "disabled": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "opacity": {
+                  "type": "string",
+                  "description": "Opacidade do botão desabilitado. Padrão: {opacity.disabled}."
+                }
+              }
+            },
+            "loading": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "opacity": {
+                  "type": "string",
+                  "description": "Opacidade do botão em carregamento. Padrão: 0.75."
+                }
+              }
+            },
+            "spinner": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "track": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do trilho do indicador de carregamento do botão. Padrão: 0.25."
+                    }
+                  }
+                }
+              }
+            },
+            "sm": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do botão pequeno. Padrão: {control.height.sm}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do botão pequeno. Padrão: {control.paddingX.sm}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do botão pequeno. Padrão: {text.sm}."
+                },
+                "iconOnly": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão pequeno que só tem ícone. Padrão: {control.height.sm}."
+                    }
+                  }
+                }
+              }
+            },
+            "md": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do botão padrão. Padrão: {control.height.md}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do botão padrão. Padrão: {control.paddingX.md}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do botão padrão. Padrão: {text.md}."
+                },
+                "iconOnly": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão padrão que só tem ícone. Padrão: {control.height.md}."
+                    }
+                  }
+                }
+              }
+            },
+            "lg": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do botão grande. Padrão: {control.height.lg}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do botão grande. Padrão: {control.paddingX.lg}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do botão grande. Padrão: {text.lg}."
+                },
+                "iconOnly": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão grande que só tem ícone. Padrão: {control.height.lg}."
+                    }
+                  }
+                }
+              }
+            },
+            "solid": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão sólido primário. Padrão: {color.primary.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão sólido primário. Padrão: {color.primary.contrast}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão sólido primário. Padrão: transparent."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido primário sob o ponteiro. Padrão: {color.primary.hover}."
+                        }
+                      }
+                    },
+                    "active": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido primário pressionado. Padrão: {color.primary.active}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "secondary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão sólido secundário. Padrão: {color.surface.3}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão sólido secundário. Padrão: {color.fg.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão sólido secundário. Padrão: transparent."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido secundário sob o ponteiro. Padrão: {color.line.default}."
+                        }
+                      }
+                    },
+                    "active": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido secundário pressionado. Padrão: {color.line.strong}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "danger": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão sólido de perigo. Padrão: {color.danger.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão sólido de perigo. Padrão: {color.danger.contrast}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão sólido de perigo. Padrão: transparent."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de perigo sob o ponteiro. Padrão: {color.danger.hover}."
+                        }
+                      }
+                    },
+                    "active": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de perigo pressionado. Padrão: {color.danger.active}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "success": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão sólido de sucesso. Padrão: {color.success.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão sólido de sucesso. Padrão: {color.success.contrast}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão sólido de sucesso. Padrão: transparent."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de sucesso sob o ponteiro. Padrão: {color.success.hover}."
+                        }
+                      }
+                    },
+                    "active": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de sucesso pressionado. Padrão: {color.success.active}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "warning": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão sólido de alerta. Padrão: {color.warning.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão sólido de alerta. Padrão: {color.warning.contrast}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão sólido de alerta. Padrão: transparent."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de alerta sob o ponteiro. Padrão: {color.warning.hover}."
+                        }
+                      }
+                    },
+                    "active": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de alerta pressionado. Padrão: {color.warning.active}."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "outlined": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão com contorno primário. Padrão: {color.primary.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão com contorno primário. Padrão: {color.primary.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão com contorno primário sob o ponteiro. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "secondary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão com contorno secundário. Padrão: {color.fg.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão com contorno secundário. Padrão: {color.line.strong}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão com contorno secundário sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "danger": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão com contorno de perigo. Padrão: {color.danger.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão com contorno de perigo. Padrão: {color.danger.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão com contorno de perigo sob o ponteiro. Padrão: color-mix(in srgb, {color.danger.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "success": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão com contorno de sucesso. Padrão: {color.success.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão com contorno de sucesso. Padrão: {color.success.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão com contorno de sucesso sob o ponteiro. Padrão: color-mix(in srgb, {color.success.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "warning": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão com contorno de alerta. Padrão: {color.warning.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão com contorno de alerta. Padrão: {color.warning.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão com contorno de alerta sob o ponteiro. Padrão: color-mix(in srgb, {color.warning.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "text": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão de texto primário. Padrão: {color.primary.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de texto primário sob o ponteiro. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "secondary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão de texto secundário. Padrão: {color.fg.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de texto secundário sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "danger": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão de texto de perigo. Padrão: {color.danger.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de texto de perigo sob o ponteiro. Padrão: color-mix(in srgb, {color.danger.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "success": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão de texto de sucesso. Padrão: {color.success.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de texto de sucesso sob o ponteiro. Padrão: color-mix(in srgb, {color.success.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "warning": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone do botão de texto de alerta. Padrão: {color.warning.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de texto de alerta sob o ponteiro. Padrão: color-mix(in srgb, {color.warning.default} 10%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "light": {
           "type": "object",
           "additionalProperties": false,
-          "properties": {}
+          "properties": {
+            "button": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do botão. Padrão: {radius.control}."
+                },
+                "rounded": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão arredondado (`rounded`). Padrão: {radius.pill}."
+                    }
+                  }
+                },
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre o ícone e o rótulo do botão. Padrão: 0.5rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do rótulo do botão. Padrão: 500."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Duração da transição de cor do botão. Padrão: {duration.default}."
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ringColor": {
+                      "type": "string",
+                      "description": "Cor do anel de foco do botão. Padrão: {color.focus}."
+                    }
+                  }
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do botão desabilitado. Padrão: {opacity.disabled}."
+                    }
+                  }
+                },
+                "loading": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do botão em carregamento. Padrão: 0.75."
+                    }
+                  }
+                },
+                "spinner": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "track": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do trilho do indicador de carregamento do botão. Padrão: 0.25."
+                        }
+                      }
+                    }
+                  }
+                },
+                "sm": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão pequeno. Padrão: {control.height.sm}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do botão pequeno. Padrão: {control.paddingX.sm}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do botão pequeno. Padrão: {text.sm}."
+                    },
+                    "iconOnly": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura do botão pequeno que só tem ícone. Padrão: {control.height.sm}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "md": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão padrão. Padrão: {control.height.md}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do botão padrão. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do botão padrão. Padrão: {text.md}."
+                    },
+                    "iconOnly": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura do botão padrão que só tem ícone. Padrão: {control.height.md}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "lg": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão grande. Padrão: {control.height.lg}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do botão grande. Padrão: {control.paddingX.lg}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do botão grande. Padrão: {text.lg}."
+                    },
+                    "iconOnly": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura do botão grande que só tem ícone. Padrão: {control.height.lg}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "solid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "primary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido primário. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido primário. Padrão: {color.primary.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido primário. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido primário sob o ponteiro. Padrão: {color.primary.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido primário pressionado. Padrão: {color.primary.active}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido secundário. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido secundário. Padrão: {color.fg.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido secundário. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido secundário sob o ponteiro. Padrão: {color.line.default}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido secundário pressionado. Padrão: {color.line.strong}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "danger": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de perigo. Padrão: {color.danger.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido de perigo. Padrão: {color.danger.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido de perigo. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de perigo sob o ponteiro. Padrão: {color.danger.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de perigo pressionado. Padrão: {color.danger.active}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de sucesso. Padrão: {color.success.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido de sucesso. Padrão: {color.success.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido de sucesso. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de sucesso sob o ponteiro. Padrão: {color.success.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de sucesso pressionado. Padrão: {color.success.active}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "warning": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de alerta. Padrão: {color.warning.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido de alerta. Padrão: {color.warning.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido de alerta. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de alerta sob o ponteiro. Padrão: {color.warning.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de alerta pressionado. Padrão: {color.warning.active}."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "outlined": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "primary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno primário. Padrão: {color.primary.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno primário. Padrão: {color.primary.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno primário sob o ponteiro. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno secundário. Padrão: {color.fg.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno secundário. Padrão: {color.line.strong}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno secundário sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "danger": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno de perigo. Padrão: {color.danger.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno de perigo. Padrão: {color.danger.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno de perigo sob o ponteiro. Padrão: color-mix(in srgb, {color.danger.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno de sucesso. Padrão: {color.success.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno de sucesso. Padrão: {color.success.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno de sucesso sob o ponteiro. Padrão: color-mix(in srgb, {color.success.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "warning": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno de alerta. Padrão: {color.warning.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno de alerta. Padrão: {color.warning.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno de alerta sob o ponteiro. Padrão: color-mix(in srgb, {color.warning.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "text": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "primary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto primário. Padrão: {color.primary.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto primário sob o ponteiro. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto secundário. Padrão: {color.fg.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto secundário sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "danger": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto de perigo. Padrão: {color.danger.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto de perigo sob o ponteiro. Padrão: color-mix(in srgb, {color.danger.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto de sucesso. Padrão: {color.success.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto de sucesso sob o ponteiro. Padrão: color-mix(in srgb, {color.success.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "warning": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto de alerta. Padrão: {color.warning.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto de alerta sob o ponteiro. Padrão: color-mix(in srgb, {color.warning.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         "dark": {
           "type": "object",
           "additionalProperties": false,
-          "properties": {}
+          "properties": {
+            "button": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do botão. Padrão: {radius.control}."
+                },
+                "rounded": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão arredondado (`rounded`). Padrão: {radius.pill}."
+                    }
+                  }
+                },
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre o ícone e o rótulo do botão. Padrão: 0.5rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do rótulo do botão. Padrão: 500."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Duração da transição de cor do botão. Padrão: {duration.default}."
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ringColor": {
+                      "type": "string",
+                      "description": "Cor do anel de foco do botão. Padrão: {color.focus}."
+                    }
+                  }
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do botão desabilitado. Padrão: {opacity.disabled}."
+                    }
+                  }
+                },
+                "loading": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do botão em carregamento. Padrão: 0.75."
+                    }
+                  }
+                },
+                "spinner": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "track": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do trilho do indicador de carregamento do botão. Padrão: 0.25."
+                        }
+                      }
+                    }
+                  }
+                },
+                "sm": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão pequeno. Padrão: {control.height.sm}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do botão pequeno. Padrão: {control.paddingX.sm}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do botão pequeno. Padrão: {text.sm}."
+                    },
+                    "iconOnly": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura do botão pequeno que só tem ícone. Padrão: {control.height.sm}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "md": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão padrão. Padrão: {control.height.md}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do botão padrão. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do botão padrão. Padrão: {text.md}."
+                    },
+                    "iconOnly": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura do botão padrão que só tem ícone. Padrão: {control.height.md}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "lg": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão grande. Padrão: {control.height.lg}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do botão grande. Padrão: {control.paddingX.lg}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do botão grande. Padrão: {text.lg}."
+                    },
+                    "iconOnly": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura do botão grande que só tem ícone. Padrão: {control.height.lg}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "solid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "primary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido primário. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido primário. Padrão: {color.primary.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido primário. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido primário sob o ponteiro. Padrão: {color.primary.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido primário pressionado. Padrão: {color.primary.active}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido secundário. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido secundário. Padrão: {color.fg.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido secundário. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido secundário sob o ponteiro. Padrão: {color.line.default}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido secundário pressionado. Padrão: {color.line.strong}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "danger": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de perigo. Padrão: {color.danger.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido de perigo. Padrão: {color.danger.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido de perigo. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de perigo sob o ponteiro. Padrão: {color.danger.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de perigo pressionado. Padrão: {color.danger.active}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de sucesso. Padrão: {color.success.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido de sucesso. Padrão: {color.success.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido de sucesso. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de sucesso sob o ponteiro. Padrão: {color.success.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de sucesso pressionado. Padrão: {color.success.active}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "warning": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão sólido de alerta. Padrão: {color.warning.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão sólido de alerta. Padrão: {color.warning.contrast}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão sólido de alerta. Padrão: transparent."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de alerta sob o ponteiro. Padrão: {color.warning.hover}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão sólido de alerta pressionado. Padrão: {color.warning.active}."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "outlined": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "primary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno primário. Padrão: {color.primary.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno primário. Padrão: {color.primary.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno primário sob o ponteiro. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno secundário. Padrão: {color.fg.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno secundário. Padrão: {color.line.strong}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno secundário sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "danger": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno de perigo. Padrão: {color.danger.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno de perigo. Padrão: {color.danger.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno de perigo sob o ponteiro. Padrão: color-mix(in srgb, {color.danger.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno de sucesso. Padrão: {color.success.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno de sucesso. Padrão: {color.success.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno de sucesso sob o ponteiro. Padrão: color-mix(in srgb, {color.success.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "warning": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão com contorno de alerta. Padrão: {color.warning.default}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do botão com contorno de alerta. Padrão: {color.warning.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão com contorno de alerta sob o ponteiro. Padrão: color-mix(in srgb, {color.warning.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "text": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "primary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto primário. Padrão: {color.primary.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto primário sob o ponteiro. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "secondary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto secundário. Padrão: {color.fg.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto secundário sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "danger": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto de perigo. Padrão: {color.danger.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto de perigo sob o ponteiro. Padrão: color-mix(in srgb, {color.danger.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto de sucesso. Padrão: {color.success.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto de sucesso sob o ponteiro. Padrão: color-mix(in srgb, {color.success.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "warning": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do botão de texto de alerta. Padrão: {color.warning.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do botão de texto de alerta sob o ponteiro. Padrão: color-mix(in srgb, {color.warning.default} 10%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

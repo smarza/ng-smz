@@ -17,10 +17,10 @@ function tokensOf(value: string | null | undefined): string[] {
 }
 
 /**
- * Utilitario de padding de verdade (`p-4`, `px-[3px]`, `pl-px`, `px-input-x`), e nao uma classe qualquer que
+ * Utilitario de padding de verdade (`p-4`, `px-[3px]`, `pl-px`, `px-input-x`, `px-ui-button-md-x`), e nao uma classe qualquer que
  * so comeca com "p-" (`p-col-12`, `p-column-filter`, ...), que nao pode remover o padding base do componente.
  */
-const PADDING_UTILITY = /^p([xytblrse]?)-(?:\d|\[|px$|auto$|input-|control-)/;
+const PADDING_UTILITY = /^p([xytblrse]?)-(?:\d|\[|px$|auto$|input-|control-|ui-)/;
 
 function isPadding(token: string, sides: string[]): boolean {
   const match = PADDING_UTILITY.exec(token);

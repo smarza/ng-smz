@@ -123,13 +123,18 @@ function tokensJson() {
 // ---------------------------------------------------------------------------------------------- tailwind
 
 /** Cor com opacidade do Tailwind (`bg-ui-primary/10`) sobre qualquer valor CSS de cor. */
-const tailwindColor = (cssVar) => `color-mix(in srgb, var(${cssVar}) calc(<alpha-value> * 100%), transparent)`;
+const tailwindColor = (expression) => `color-mix(in srgb, ${expression} calc(<alpha-value> * 100%), transparent)`;
+const COLOR_KEYS = new Set(['colors', 'backgroundColor', 'textColor', 'borderColor', 'ringColor', 'outlineColor', 'fill', 'stroke']);
 
 function tailwindTokens() {
   const extend = {};
   for (const item of tokens) {
     for (const utility of item.$utilities ?? []) {
-      (extend[utility.key] ??= {})[utility.name] = utility.key === 'colors' ? tailwindColor(item.cssVar) : `var(${item.cssVar})`;
+      const expression = theme.smzTokenVarExpression(item);
+      const value = COLOR_KEYS.has(utility.key) ? tailwindColor(expression) : utility.key === 'fontSize' ? [expression, 'var(--smz-leading)'] : expression;
+      const group = (extend[utility.key] ??= {});
+      if (utility.name in group) throw new Error(`Design tokens: utilitario ${utility.key}.${utility.name} declarado duas vezes (${item.path}).`);
+      group[utility.name] = value;
     }
   }
   const body = JSON.stringify(extend, null, 2);

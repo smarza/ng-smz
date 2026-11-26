@@ -18,10 +18,12 @@ interface CatalogToken {
   type: string;
   cssVar?: string;
   legacyChannels?: string;
+  components?: string[];
 }
 
 const CATALOG = JSON.parse(readFileSync(join(__dirname, '../../projects/ngx-smz-ui-kit/tokens/tokens.json'), 'utf8')) as { tokens: CatalogToken[] };
-const TOKENS = CATALOG.tokens.filter((item) => item.layer !== 'primitive' && item.cssVar != null);
+const TOKENS = CATALOG.tokens.filter((item) => item.layer === 'semantic' && item.cssVar != null);
+const COMPONENT_TOKENS = CATALOG.tokens.filter((item) => item.layer === 'component');
 
 /** Cenas que, juntas, exercitam os tokens. Acrescente a cena do componente ao criar tokens novos. */
 const SCENES = ['button', 'input', 'select-open', 'card', 'dialog-open', 'tooltip-dark-rich', 'paginator', 'tabs'];
@@ -60,7 +62,8 @@ async function effectiveTokens(page: Page, pending: CatalogToken[]): Promise<str
       'color', 'background-color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
       'outline-color', 'box-shadow', 'border-top-left-radius', 'border-bottom-right-radius', 'font-family', 'font-size',
       'font-weight', 'line-height', 'height', 'min-height', 'width', 'padding-left', 'padding-right', 'padding-top',
-      'gap', 'transition-duration', 'fill', 'stroke', 'opacity',
+      'gap', 'transition-duration', 'fill', 'stroke', 'opacity', 'min-width', 'max-width', 'max-height', 'margin-top', 'margin-left',
+      'border-top-width', 'border-left-width', 'outline-width', 'z-index', 'top', 'left',
     ];
     const elements = Array.from(document.querySelectorAll<HTMLElement>('body *'));
     const signature = (): string => {
@@ -105,3 +108,32 @@ test('todo token do catálogo altera a renderização de alguma cena da galeria'
   }
   expect(pending.map((item) => `${item.path} (${item.cssVar})`), 'tokens sem efeito em nenhuma cena').toEqual([]);
 });
+
+/**
+ * Tokens de componente: cada um precisa mudar a renderização de alguma cena da entrada do próprio componente
+ * (o primeiro segmento do caminho é o id da entrada na galeria: `selectButton.*` -> `select-button`).
+ */
+const BY_COMPONENT = new Map<string, CatalogToken[]>();
+for (const item of COMPONENT_TOKENS) {
+  const component = item.components?.[0] ?? item.path.split('.')[0];
+  BY_COMPONENT.set(component, [...(BY_COMPONENT.get(component) ?? []), item]);
+}
+
+for (const [component, tokens] of BY_COMPONENT) {
+  test(`todo token de ${component} altera a renderização da entrada na galeria`, async ({ page }) => {
+    test.setTimeout(180_000);
+    const scenes = listGalleryScenes().filter((candidate) => candidate.entry.id === component);
+    expect(scenes.length, `o componente "${component}" não tem entrada na galeria`).toBeGreaterThan(0);
+    let pending = [...tokens];
+    for (const scene of scenes) {
+      await openGalleryScene(page, scene);
+      await prepareDeterministicPage(page, GALLERY_VIEWPORT);
+      await page.addStyleTag({ content: NO_TRANSITION_CSS });
+      await forceGalleryPseudoStates(page);
+      const effective = new Set(await effectiveTokens(page, pending));
+      pending = pending.filter((item) => !effective.has(item.path));
+      if (pending.length === 0) break;
+    }
+    expect(pending.map((item) => `${item.path} (${item.cssVar})`), 'tokens sem efeito em nenhuma cena').toEqual([]);
+  });
+}

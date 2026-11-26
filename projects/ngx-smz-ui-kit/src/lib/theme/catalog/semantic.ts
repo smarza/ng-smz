@@ -118,6 +118,14 @@ export const SMZ_SEMANTIC_TOKENS = {
     overlay: token('dimension', '0.75rem', 'Raio de overlays: painel de select, menu, diálogo.', {
       $cssVar: '--smz-radius-overlay', $utilities: [utility('borderRadius', 'overlay')],
     }),
+    pill: token('dimension', '9999px', 'Raio "pílula": botão arredondado, tag e badge arredondados, trilho de switch.', {
+      $cssVar: '--smz-radius-pill', $utilities: [utility('borderRadius', 'pill')],
+    }),
+  },
+  opacity: {
+    disabled: token('number', '0.5', 'Opacidade de controle desabilitado.', {
+      $cssVar: '--smz-opacity-disabled', $utilities: [utility('opacity', 'ui-disabled')],
+    }),
   },
   shadow: {
     card: token('shadow', '0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)', 'Sombra de cartão.', {

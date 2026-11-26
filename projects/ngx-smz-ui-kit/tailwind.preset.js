@@ -37,6 +37,7 @@ module.exports = {
       colors: { ...tokens.colors, ...legacyColors },
       // Tamanho de fonte e altura de linha andam juntos, o que o catalogo nao expressa em um token so.
       fontSize: {
+        ...tokens.fontSize,
         'ui-xs': ['var(--smz-text-xs)', 'var(--smz-leading)'],
         'ui-sm': ['var(--smz-text-sm)', 'var(--smz-leading)'],
         'ui-md': ['var(--smz-text-md)', 'var(--smz-leading)'],

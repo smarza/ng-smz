@@ -276,6 +276,12 @@ export interface SmzSemanticTheme {
     card?: string;
     /** Raio de overlays: painel de select, menu, diálogo. Padrão: `0.75rem`. Variável CSS: `--smz-radius-overlay`. */
     overlay?: string;
+    /** Raio "pílula": botão arredondado, tag e badge arredondados, trilho de switch. Padrão: `9999px`. Variável CSS: `--smz-radius-pill`. */
+    pill?: string;
+  };
+  opacity?: {
+    /** Opacidade de controle desabilitado. Padrão: `0.5`. Variável CSS: `--smz-opacity-disabled`. */
+    disabled?: string;
   };
   shadow?: {
     /** Sombra de cartão. Padrão: `0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1)`. Variável CSS: `--smz-shadow-card`. */
@@ -290,4 +296,249 @@ export interface SmzSemanticTheme {
 }
 
 /** Camada de componente do arquivo de tema: partes e estados de cada componente. */
-export interface SmzComponentsTheme {}
+export interface SmzComponentsTheme {
+  button?: {
+    /** Raio do botão. Padrão: `{radius.control}`. Variável CSS: `--smz-button-radius`. */
+    radius?: string;
+    rounded?: {
+      /** Raio do botão arredondado (`rounded`). Padrão: `{radius.pill}`. Variável CSS: `--smz-button-rounded-radius`. */
+      radius?: string;
+    };
+    /** Espaço entre o ícone e o rótulo do botão. Padrão: `0.5rem`. Variável CSS: `--smz-button-gap`. */
+    gap?: string;
+    /** Peso da fonte do rótulo do botão. Padrão: `500`. Variável CSS: `--smz-button-font-weight`. */
+    fontWeight?: string;
+    /** Duração da transição de cor do botão. Padrão: `{duration.default}`. Variável CSS: `--smz-button-duration`. */
+    duration?: string;
+    focus?: {
+      /** Cor do anel de foco do botão. Padrão: `{color.focus}`. Variável CSS: `--smz-button-focus-ring-color`. */
+      ringColor?: string;
+    };
+    disabled?: {
+      /** Opacidade do botão desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-button-disabled-opacity`. */
+      opacity?: string;
+    };
+    loading?: {
+      /** Opacidade do botão em carregamento. Padrão: `0.75`. Variável CSS: `--smz-button-loading-opacity`. */
+      opacity?: string;
+    };
+    spinner?: {
+      track?: {
+        /** Opacidade do trilho do indicador de carregamento do botão. Padrão: `0.25`. Variável CSS: `--smz-button-spinner-track-opacity`. */
+        opacity?: string;
+      };
+    };
+    sm?: {
+      /** Altura do botão pequeno. Padrão: `{control.height.sm}`. Variável CSS: `--smz-button-sm-height`. */
+      height?: string;
+      /** Padding horizontal do botão pequeno. Padrão: `{control.paddingX.sm}`. Variável CSS: `--smz-button-sm-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte do botão pequeno. Padrão: `{text.sm}`. Variável CSS: `--smz-button-sm-font-size`. */
+      fontSize?: string;
+      iconOnly?: {
+        /** Largura do botão pequeno que só tem ícone. Padrão: `{control.height.sm}`. Variável CSS: `--smz-button-sm-icon-only-width`. */
+        width?: string;
+      };
+    };
+    md?: {
+      /** Altura do botão padrão. Padrão: `{control.height.md}`. Variável CSS: `--smz-button-md-height`. */
+      height?: string;
+      /** Padding horizontal do botão padrão. Padrão: `{control.paddingX.md}`. Variável CSS: `--smz-button-md-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte do botão padrão. Padrão: `{text.md}`. Variável CSS: `--smz-button-md-font-size`. */
+      fontSize?: string;
+      iconOnly?: {
+        /** Largura do botão padrão que só tem ícone. Padrão: `{control.height.md}`. Variável CSS: `--smz-button-md-icon-only-width`. */
+        width?: string;
+      };
+    };
+    lg?: {
+      /** Altura do botão grande. Padrão: `{control.height.lg}`. Variável CSS: `--smz-button-lg-height`. */
+      height?: string;
+      /** Padding horizontal do botão grande. Padrão: `{control.paddingX.lg}`. Variável CSS: `--smz-button-lg-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte do botão grande. Padrão: `{text.lg}`. Variável CSS: `--smz-button-lg-font-size`. */
+      fontSize?: string;
+      iconOnly?: {
+        /** Largura do botão grande que só tem ícone. Padrão: `{control.height.lg}`. Variável CSS: `--smz-button-lg-icon-only-width`. */
+        width?: string;
+      };
+    };
+    solid?: {
+      primary?: {
+        /** Fundo do botão sólido primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-button-solid-primary-background`. */
+        background?: string;
+        /** Texto e ícone do botão sólido primário. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-button-solid-primary-color`. */
+        color?: string;
+        /** Borda do botão sólido primário. Padrão: `transparent`. Variável CSS: `--smz-button-solid-primary-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão sólido primário sob o ponteiro. Padrão: `{color.primary.hover}`. Variável CSS: `--smz-button-solid-primary-hover-background`. */
+          background?: string;
+        };
+        active?: {
+          /** Fundo do botão sólido primário pressionado. Padrão: `{color.primary.active}`. Variável CSS: `--smz-button-solid-primary-active-background`. */
+          background?: string;
+        };
+      };
+      secondary?: {
+        /** Fundo do botão sólido secundário. Padrão: `{color.surface.3}`. Variável CSS: `--smz-button-solid-secondary-background`. */
+        background?: string;
+        /** Texto e ícone do botão sólido secundário. Padrão: `{color.fg.default}`. Variável CSS: `--smz-button-solid-secondary-color`. */
+        color?: string;
+        /** Borda do botão sólido secundário. Padrão: `transparent`. Variável CSS: `--smz-button-solid-secondary-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão sólido secundário sob o ponteiro. Padrão: `{color.line.default}`. Variável CSS: `--smz-button-solid-secondary-hover-background`. */
+          background?: string;
+        };
+        active?: {
+          /** Fundo do botão sólido secundário pressionado. Padrão: `{color.line.strong}`. Variável CSS: `--smz-button-solid-secondary-active-background`. */
+          background?: string;
+        };
+      };
+      danger?: {
+        /** Fundo do botão sólido de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-button-solid-danger-background`. */
+        background?: string;
+        /** Texto e ícone do botão sólido de perigo. Padrão: `{color.danger.contrast}`. Variável CSS: `--smz-button-solid-danger-color`. */
+        color?: string;
+        /** Borda do botão sólido de perigo. Padrão: `transparent`. Variável CSS: `--smz-button-solid-danger-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão sólido de perigo sob o ponteiro. Padrão: `{color.danger.hover}`. Variável CSS: `--smz-button-solid-danger-hover-background`. */
+          background?: string;
+        };
+        active?: {
+          /** Fundo do botão sólido de perigo pressionado. Padrão: `{color.danger.active}`. Variável CSS: `--smz-button-solid-danger-active-background`. */
+          background?: string;
+        };
+      };
+      success?: {
+        /** Fundo do botão sólido de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-button-solid-success-background`. */
+        background?: string;
+        /** Texto e ícone do botão sólido de sucesso. Padrão: `{color.success.contrast}`. Variável CSS: `--smz-button-solid-success-color`. */
+        color?: string;
+        /** Borda do botão sólido de sucesso. Padrão: `transparent`. Variável CSS: `--smz-button-solid-success-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão sólido de sucesso sob o ponteiro. Padrão: `{color.success.hover}`. Variável CSS: `--smz-button-solid-success-hover-background`. */
+          background?: string;
+        };
+        active?: {
+          /** Fundo do botão sólido de sucesso pressionado. Padrão: `{color.success.active}`. Variável CSS: `--smz-button-solid-success-active-background`. */
+          background?: string;
+        };
+      };
+      warning?: {
+        /** Fundo do botão sólido de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-button-solid-warning-background`. */
+        background?: string;
+        /** Texto e ícone do botão sólido de alerta. Padrão: `{color.warning.contrast}`. Variável CSS: `--smz-button-solid-warning-color`. */
+        color?: string;
+        /** Borda do botão sólido de alerta. Padrão: `transparent`. Variável CSS: `--smz-button-solid-warning-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão sólido de alerta sob o ponteiro. Padrão: `{color.warning.hover}`. Variável CSS: `--smz-button-solid-warning-hover-background`. */
+          background?: string;
+        };
+        active?: {
+          /** Fundo do botão sólido de alerta pressionado. Padrão: `{color.warning.active}`. Variável CSS: `--smz-button-solid-warning-active-background`. */
+          background?: string;
+        };
+      };
+    };
+    outlined?: {
+      primary?: {
+        /** Texto e ícone do botão com contorno primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-button-outlined-primary-color`. */
+        color?: string;
+        /** Borda do botão com contorno primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-button-outlined-primary-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão com contorno primário sob o ponteiro. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-button-outlined-primary-hover-background`. */
+          background?: string;
+        };
+      };
+      secondary?: {
+        /** Texto e ícone do botão com contorno secundário. Padrão: `{color.fg.default}`. Variável CSS: `--smz-button-outlined-secondary-color`. */
+        color?: string;
+        /** Borda do botão com contorno secundário. Padrão: `{color.line.strong}`. Variável CSS: `--smz-button-outlined-secondary-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão com contorno secundário sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-button-outlined-secondary-hover-background`. */
+          background?: string;
+        };
+      };
+      danger?: {
+        /** Texto e ícone do botão com contorno de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-button-outlined-danger-color`. */
+        color?: string;
+        /** Borda do botão com contorno de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-button-outlined-danger-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão com contorno de perigo sob o ponteiro. Padrão: `color-mix(in srgb, {color.danger.default} 10%, transparent)`. Variável CSS: `--smz-button-outlined-danger-hover-background`. */
+          background?: string;
+        };
+      };
+      success?: {
+        /** Texto e ícone do botão com contorno de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-button-outlined-success-color`. */
+        color?: string;
+        /** Borda do botão com contorno de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-button-outlined-success-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão com contorno de sucesso sob o ponteiro. Padrão: `color-mix(in srgb, {color.success.default} 10%, transparent)`. Variável CSS: `--smz-button-outlined-success-hover-background`. */
+          background?: string;
+        };
+      };
+      warning?: {
+        /** Texto e ícone do botão com contorno de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-button-outlined-warning-color`. */
+        color?: string;
+        /** Borda do botão com contorno de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-button-outlined-warning-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão com contorno de alerta sob o ponteiro. Padrão: `color-mix(in srgb, {color.warning.default} 10%, transparent)`. Variável CSS: `--smz-button-outlined-warning-hover-background`. */
+          background?: string;
+        };
+      };
+    };
+    text?: {
+      primary?: {
+        /** Texto e ícone do botão de texto primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-button-text-primary-color`. */
+        color?: string;
+        hover?: {
+          /** Fundo do botão de texto primário sob o ponteiro. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-button-text-primary-hover-background`. */
+          background?: string;
+        };
+      };
+      secondary?: {
+        /** Texto e ícone do botão de texto secundário. Padrão: `{color.fg.default}`. Variável CSS: `--smz-button-text-secondary-color`. */
+        color?: string;
+        hover?: {
+          /** Fundo do botão de texto secundário sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-button-text-secondary-hover-background`. */
+          background?: string;
+        };
+      };
+      danger?: {
+        /** Texto e ícone do botão de texto de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-button-text-danger-color`. */
+        color?: string;
+        hover?: {
+          /** Fundo do botão de texto de perigo sob o ponteiro. Padrão: `color-mix(in srgb, {color.danger.default} 10%, transparent)`. Variável CSS: `--smz-button-text-danger-hover-background`. */
+          background?: string;
+        };
+      };
+      success?: {
+        /** Texto e ícone do botão de texto de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-button-text-success-color`. */
+        color?: string;
+        hover?: {
+          /** Fundo do botão de texto de sucesso sob o ponteiro. Padrão: `color-mix(in srgb, {color.success.default} 10%, transparent)`. Variável CSS: `--smz-button-text-success-hover-background`. */
+          background?: string;
+        };
+      };
+      warning?: {
+        /** Texto e ícone do botão de texto de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-button-text-warning-color`. */
+        color?: string;
+        hover?: {
+          /** Fundo do botão de texto de alerta sob o ponteiro. Padrão: `color-mix(in srgb, {color.warning.default} 10%, transparent)`. Variável CSS: `--smz-button-text-warning-hover-background`. */
+          background?: string;
+        };
+      };
+    };
+  };
+}
