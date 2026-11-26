@@ -138,10 +138,17 @@ export class ApplicationState {
       });
     }
 
+    /** Padrões do `toastConfig` para a mensagem, com o tempo de vida da severidade (`lifeBySeverity`) quando houver. */
+    private toastDefaults(severity?: string): Record<string, unknown> {
+      const defaults = GlobalInjector.config.rbkUtils.toastConfig;
+      const life = defaults.lifeBySeverity?.[severity as keyof typeof defaults.lifeBySeverity] ?? defaults.life;
+      return { ...defaults, life };
+    }
+
     @Action(ToastActions.Custom)
     public showToastMessage(ctx: StateContext<ApplicationStateModel>, action: ToastActions.Custom): void {
       const message = {
-        ...GlobalInjector.config.rbkUtils.toastConfig,
+        ...this.toastDefaults(action.message?.severity),
         ...action.message
       };
 
@@ -151,7 +158,7 @@ export class ApplicationState {
     @Action(ToastActions.Success)
     public showToastSuccessMessage(ctx: StateContext<ApplicationStateModel>, action: ToastActions.Success): void {
       const message = {
-        ...GlobalInjector.config.rbkUtils.toastConfig,
+        ...this.toastDefaults('success'),
         severity: 'success',
         summary: action.title ?? GlobalInjector.config.rbkUtils.toastConfig.successTitle,
         detail: action.message
@@ -163,7 +170,7 @@ export class ApplicationState {
     @Action(ToastActions.Error)
     public showToastErrorMessage(ctx: StateContext<ApplicationStateModel>, action: ToastActions.Error): void {
       const message = {
-        ...GlobalInjector.config.rbkUtils.toastConfig,
+        ...this.toastDefaults('error'),
         severity: 'error',
         summary: action.title ?? GlobalInjector.config.rbkUtils.toastConfig.errorTitle,
         detail: action.message
@@ -175,7 +182,7 @@ export class ApplicationState {
     @Action(ToastActions.Info)
     public showToastInfoMessage(ctx: StateContext<ApplicationStateModel>, action: ToastActions.Info): void {
       const message = {
-        ...GlobalInjector.config.rbkUtils.toastConfig,
+        ...this.toastDefaults('info'),
         severity: 'info',
         summary: action.title ?? GlobalInjector.config.rbkUtils.toastConfig.infoTitle,
         detail: action.message
@@ -187,7 +194,7 @@ export class ApplicationState {
     @Action(ToastActions.Warning)
     public showToastWarningMessage(ctx: StateContext<ApplicationStateModel>, action: ToastActions.Warning): void {
       const message = {
-        ...GlobalInjector.config.rbkUtils.toastConfig,
+        ...this.toastDefaults('warn'),
         severity: 'warn',
         summary: action.title ?? GlobalInjector.config.rbkUtils.toastConfig.warningTitle,
         detail: action.message

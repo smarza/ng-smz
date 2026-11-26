@@ -25,6 +25,20 @@ export class ToastDemoComponent {
   public readonly kitSnippet = `<ui-toast position="top-right" />
 
 messages.add({ severity: 'warn', summary: 'Atenção', detail: 'Texto', icon: 'fa-solid fa-triangle-exclamation', life: 5000 });`;
+  public readonly undoCount = signal(0);
+  public readonly featuresSnippet = `// ação
+messages.add({ severity: 'success', summary: 'Item arquivado', life: 8000, action: { label: 'Desfazer', callback: () => desfazer() } });
+
+// carregamento que vira o resultado, no mesmo toast
+const toast = messages.loading({ summary: 'Gerando Excel...' });
+exportar().subscribe({ next: () => toast.success('Excel gerado com sucesso.'), error: () => toast.error('Falha ao gerar o Excel.') });
+
+// por mensagem ou por container
+messages.add({ severity: 'info', detail: 'Sem barra', showProgress: false, pauseOnHover: false });
+<ui-toast position="bottom-right" [maxVisible]="3" [showProgress]="true" [lifeBySeverity]="{ error: 10000 }" />
+
+// padrões globais
+providers: [provideSmzToastDefaults({ maxVisible: 5, lifeBySeverity: { warn: 6000, error: 6000 } })]`;
   public readonly coreSnippet = `store.dispatch(new ToastActions.Warning('Mensagem', 'Título'));
 store.dispatch(new ToastActions.Custom({ severity: 'error', summary: 'Falha', detail: 'Texto', sticky: true }));`;
 
@@ -34,7 +48,43 @@ store.dispatch(new ToastActions.Custom({ severity: 'error', summary: 'Falha', de
 
   public atPosition(position: SmzToastPosition): void {
     this.position.set(position);
+    this.messages.clear('demo-pos');
     this.messages.add({ key: 'demo-pos', severity: 'info', summary: `Posição ${position}`, detail: 'ui-toast com key própria.', life: 4000 });
+  }
+
+  public withAction(): void {
+    this.messages.add({
+      severity: 'success',
+      summary: 'Item arquivado',
+      detail: 'O registro foi movido para o arquivo.',
+      life: 8000,
+      action: { label: 'Desfazer', callback: () => this.undoCount.update((count) => count + 1) },
+    });
+  }
+
+  public stack(): void {
+    this.messages.addAll([
+      { severity: 'success', summary: 'Salvo', detail: 'Alterações gravadas.' },
+      { severity: 'info', summary: 'Sincronizando', detail: 'Os dados estão sendo atualizados.' },
+      { severity: 'warn', summary: 'Atenção', detail: 'Há pedidos sem valor líquido.' },
+      { severity: 'error', summary: 'Falha', detail: 'Não foi possível enviar o e-mail.' },
+    ]);
+  }
+
+  public flood(): void {
+    this.messages.addAll(Array.from({ length: 8 }, (_, index) => ({ severity: 'info', summary: `Mensagem ${index + 1} de 8`, detail: 'A pilha mostra no máximo 5; as demais entram quando abrir espaço.', life: 2500 })));
+  }
+
+  public repeat(): void {
+    this.messages.add({ severity: 'warn', summary: 'Conexão instável', detail: 'Tentando reconectar...', life: 6000 });
+  }
+
+  public loading(fail: boolean = false): void {
+    const toast = this.messages.loading({ summary: 'Gerando Excel...', detail: 'Isso pode levar alguns segundos.' });
+    setTimeout(() => {
+      if (fail) toast.error({ summary: 'Falha ao gerar o Excel', detail: 'Tente novamente em instantes.' });
+      else toast.success({ summary: 'Excel gerado', detail: 'Excel gerado com sucesso.', life: 4000 });
+    }, 1500);
   }
 
   public clearAll(): void {

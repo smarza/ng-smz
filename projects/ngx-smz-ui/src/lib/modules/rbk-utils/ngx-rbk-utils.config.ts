@@ -114,6 +114,16 @@ export class NgxRbkUtilsConfig {
     errorTitle: string;
     infoTitle: string;
     debounceDistinctDelay: number;
+    /** Barra de progresso do tempo de vida (padrão: true). */
+    showProgress?: boolean;
+    /** Mouse ou foco sobre a pilha seguram o fechamento (padrão: true). */
+    pauseOnHover?: boolean;
+    /** Máximo de toasts visíveis ao mesmo tempo; os excedentes entram quando abrir espaço (padrão: 5). */
+    maxVisible?: number;
+    /** Mensagem idêntica a uma ainda visível reinicia o tempo e mostra um contador em vez de empilhar (padrão: true). */
+    groupDuplicates?: boolean;
+    /** Tempo de vida (ms) por severidade; sem valor vale o `life`. Padrão: aviso e erro ficam 8s. */
+    lifeBySeverity?: { success?: number; info?: number; warn?: number; error?: number };
   };
   public dialogsConfig: {
     errorDialogTitle: string;

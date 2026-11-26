@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { Injectable, NgZone, signal, WritableSignal } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import { isWithinTime } from '../utils/utils';
 import { GlobalInjector } from '../../../common/services/global-injector';
 import { Message } from '../../smz-toast/toast';
-import { SmzMessageService } from '@ngx-smz/ui-kit';
+import { SmzMessageService, SmzToastHandle } from '@ngx-smz/ui-kit';
 
 @Injectable({providedIn: 'root'})
 export class ToastService {
@@ -47,87 +47,22 @@ export class ToastService {
     }
   }
 
+  /**
+   * Toast de carregamento que depois vira o resultado, no mesmo lugar:
+   * `const toast = toastService.loading('Gerando Excel...'); ... toast.success('Excel gerado com sucesso.');`
+   */
+  public loading(message: string | Message): SmzToastHandle {
+    return this.messageService.loading(message);
+  }
+
   private send(message: Message): void {
-    // Definir as opções de progresso
-    const progressOptions = this.initializeProgressOptions(message);
-
-    // TODO: Implementar o timeout do ProgressBar do Toast
-    // Definir o timeout para finalizar a execução após o tempo de vida da mensagem
-    // progressOptions.timeout = setTimeout(() => {
-    //   this.finalizeMessage(progressOptions);
-    // }, message.life);
-
-    // // Iniciar o timer de progresso
-    // progressOptions.progressTimer = this.startProgressTimer(progressOptions);
-
-    // Adicionar a mensagem ao serviço de mensagens
-    this.messageService.add({ ...message, ...progressOptions });
+    this.messageService.add(message);
     this.registry(message);
-  }
-
-  private initializeProgressOptions(message: Message) {
-    const tick = 200;
-    const add = (100 * tick) / message.life;
-
-    return {
-      showProgress: true,
-      progress: signal(0),
-      progressTimer: null,
-      timeout: null,
-      add,
-      tick,
-    };
-  }
-
-  private startProgressTimer(progressOptions: any) {
-    return setInterval(() => {
-      progressOptions.progress.update((progress: number) => {
-        console.log('progress', progress);
-        return progress + progressOptions.add;
-      });
-
-      // Verificar se o progresso atingiu 100 e parar o timer
-      if (progressOptions.progress() >= 100) {
-        progressOptions.progress.set(100);
-        clearInterval(progressOptions.progressTimer);
-        console.log('Progress complete:', progressOptions.progress);
-        this.messageService.clear(); // Limpar a mensagem quando o progresso for completo
-      }
-    }, progressOptions.tick);
-  }
-
-  private finalizeMessage(progressOptions: any) {
-    // Função de finalização, pode incluir outras lógicas se necessário
-    console.log('Message lifecycle complete.');
-    this.messageService.clear();
   }
 
   private registry(message: Message): void {
     this.lastUpdated = new Date();
     this.lastMessage = message;
-  }
-
-  private test(): void {
-    const messages = [
-      { severity: 'error', detail: 'message' },
-      { severity: 'error', detail: 'message' },
-      { severity: 'error', detail: 'message' },
-      { severity: 'error', detail: 'other' },
-      { severity: 'error', detail: 'message' },
-      { severity: 'error', detail: 'message' },
-    ];
-
-    let index = 0;
-    const timer = setInterval(() => {
-
-      if (index === messages.length - 1) {
-        clearInterval(timer);
-      }
-
-      this.add(messages[index]);
-      index ++;
-
-    }, 900);
   }
 
 }

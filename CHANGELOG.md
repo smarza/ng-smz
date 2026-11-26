@@ -16,6 +16,24 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.25 — novo `ui-toast`: barra de progresso, ícone por severidade e animações (ng-smz#85)
+
+Os três pacotes sobem para `21.10.0-next.25`. `@ngx-smz/ui-kit`, `ui-toast` / `SmzMessageService`:
+
+- **Visual**: ícone padrão por severidade (SVG inline em círculo na cor da severidade; `message.icon` continua sobrescrevendo), título em `font-semibold`, detalhe em `text-ui-fg-muted`, largura `w-96`, sombra mais marcada. Sai a faixa lateral `border-l-4`; a severidade fica no ícone, na barra e numa tinta leve sobre fundo opaco.
+- **Barra de progresso** de 3px na cor da severidade, por padrão em todo toast com tempo de vida. Barra e fechamento são a mesma animação (Web Animations API): pausar é pausar a animação e o toast fecha quando ela termina, então nunca dessincronizam. Pausa com o mouse ou o foco em qualquer toast da pilha (a pilha inteira espera) e com a aba em segundo plano. `sticky` não tem barra. Com `showProgress: false` a barra fica invisível e continua sendo o relógio.
+- **Animação**: entrada deslizando do lado do container, saída com fade + leve escala e colapso da altura. Com `prefers-reduced-motion` só fade; a barra continua.
+- **Novo na mensagem**: `showProgress`, `pauseOnHover`, `action: { label, callback, closeOnClick? }`, `group`. **Novo no serviço**: `loading(msg)` (handle com `success`/`error`/`update`/`close`, troca o spinner pelo resultado no mesmo toast) e `update(id, changes)`. Mensagem idêntica a uma ainda visível reinicia o tempo e mostra um contador (`×3`).
+- **Novo no container**: inputs `showProgress`, `pauseOnHover`, `maxVisible` (padrão 5; as excedentes entram quando abrir espaço) e `lifeBySeverity`. Arrastar para o lado dispensa o toast em telas de toque. `Esc` com foco no toast fecha.
+- **Acessibilidade**: `success`/`info`/`secondary`/`contrast` usam `role="status"` + `aria-live="polite"`; `warn`/`error` seguem `role="alert"`. Barra com `aria-hidden`.
+- **Padrões globais**: `provideSmzToastDefaults({ showProgress, pauseOnHover, maxVisible, life, lifeBySeverity, groupDuplicates })` (token `SMZ_TOAST_DEFAULTS`) ou `smzSetToastDefaults(...)`.
+- **Mudanças de comportamento padrão**: sem `life` na mensagem nem no container, aviso e erro ficam 6s (antes 3s); no máximo 5 toasts visíveis por container; repetidas viram contador (desligue com `groupDuplicates: false` ou `group: false` na mensagem); o input `life` do `ui-toast` não tem mais valor inicial (`undefined` = padrão global de 3s).
+- **Contraste** (texto sobre o fundo do card, medido no e2e, mínimo AA 4.5:1): título `ui-fg` e detalhe `ui-fg-muted` passam nas 6 severidades em tema claro e escuro.
+
+Decisão de implementação: a proposta falava em animação CSS + `animationend`; foi usada a Web Animations API porque resets globais de `prefers-reduced-motion` (`animation-duration: 0.01ms !important`) fechariam o toast na hora. Sem `Element.animate` (SSR, testes) cai para `setTimeout`.
+
+`@ngx-smz/core`: padrões expostos em `rbkUtils.toastConfig` / `SmzUiBuilder.setToastDefaults`, `ToastService.loading`, código morto de progresso removido (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `/toast` com progresso ligado/desligado, sticky, ação, carregamento, repetidas, pilha e as 7 posições; e2e `e2e/toast/toast-demo.spec.ts`.
+
 ### 21.10.0-next.24 — novo `smzTooltip`: seta, animação, conteúdo rico e atalhos (ng-smz#88)
 
 Os três pacotes sobem para `21.10.0-next.24`. `@ngx-smz/ui-kit`, `smzTooltip`:
