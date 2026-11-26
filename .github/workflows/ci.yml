@@ -58,6 +58,9 @@ jobs:
       - name: Design tokens artifacts up to date
         run: pnpm run check:design-tokens-generated
 
+      - name: Component tokens in sync with the component classes
+        run: pnpm run check:component-tokens
+
       - name: Hardcoded style values gate
         run: pnpm run check:design-tokens
 
