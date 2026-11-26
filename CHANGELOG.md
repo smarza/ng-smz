@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.23 — `customBehavior` volta a rodar quando o linked dropdown recebe opções (ng-smz#86)
+
+Os três pacotes sobem para `21.10.0-next.23`. `@ngx-smz/core`: linked dropdown com `defaultValue: undefined` volta a ser limpo quando o pai muda, o que dispara o `statusChanges` do formulário e o `customBehavior` logo depois da carga, como na 17 (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `forms#linked-dropdown-custom-behavior`; e2e `e2e/forms/smz-form-linked-dropdown-custom-behavior.spec.ts`; unit `smz-forms-dropdown.service.spec.ts`.
+
 ### 21.10.0-next.22 — painel do `ui-select` com a largura do campo (ng-smz#87)
 
 Os três pacotes sobem para `21.10.0-next.22`. `@ngx-smz/ui-kit`: o painel suspenso do `ui-select`, `ui-multi-select`, `ui-auto-complete` e `ui-tree-select` volta a ocupar pelo menos a largura do campo (`min-w-full`); antes encolhia para o texto das opções, porque o `.cdk-overlay-pane` é `display: flex`. Opções mais largas que o campo continuam alargando o painel. e2e `e2e/forms/ui-kit-select-panel-width.spec.ts`.

@@ -293,6 +293,40 @@ function buildLinkedDropdown(): FormConfig {
     .build();
 }
 
+function buildLinkedDropdownCustomBehavior(): FormConfig {
+  const years = [
+    { parentId: 'A', data: [{ id: 'A1', name: '2024' }, { id: 'A2', name: '2025' }] },
+    { parentId: 'B', data: [{ id: 'B1', name: '2026' }, { id: 'B2', name: '2027' }] },
+  ];
+
+  return new SmzFormBuilder<unknown>()
+    .withFormTestId('linked-dropdown-custom-behavior')
+    .disableFlattenResponse()
+    .setCustomBehavior((data, config, form) => {
+      // Linked dropdown vazio: aplica a primeira opção da planta selecionada.
+      const values = data.data as { plant?: { id: string }; year?: unknown };
+      const options = years.find((x) => x.parentId === values.plant?.id)?.data ?? [];
+      if (!values.year && options.length > 0) {
+        form.get('year').patchValue(options[0], { emitEvent: false });
+        config.context.cdf.markForCheck();
+      }
+    })
+    .group()
+      .setLayout('EXTRA_SMALL', 12)
+
+      .dropdown('plant', 'Planta', [
+        { id: 'A', name: 'Plant A' },
+        { id: 'B', name: 'Plant B' },
+      ], 'B')
+        .group
+
+      .linkedDropdown('year', 'plant', 'Ano', years)
+        .group
+
+      .form
+    .build();
+}
+
 function buildDropdownVisibilityCondition(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
@@ -1051,6 +1085,22 @@ const SNIPPET_LINKED_DROPDOWN = `new SmzFormBuilder<any>()
     .form
   .build();`;
 
+const SNIPPET_LINKED_DROPDOWN_CUSTOM_BEHAVIOR = `// Sem runCustomFunctionsOnLoad: o customBehavior roda quando o linked dropdown recebe as opções do pai.
+new SmzFormBuilder<any>()
+  .disableFlattenResponse()
+  .setCustomBehavior((data, config, form) => {
+    const options = years.find((x) => x.parentId === data.data.plant?.id)?.data ?? [];
+    if (!data.data.year && options.length > 0) {
+      form.get('year').patchValue(options[0], { emitEvent: false });
+      config.context.cdf.markForCheck();
+    }
+  })
+  .group()
+    .dropdown('plant', 'Planta', plants, 'B').group
+    .linkedDropdown('year', 'plant', 'Ano', years).group
+    .form
+  .build();`;
+
 const SNIPPET_DROPDOWN_VISIBILITY_CONDITION = `// Show/hide fields from dropdown option ids (value compared to option.id).
 // reversed=false → visible when the dropdown matches one of the conditions.
 new SmzFormBuilder<any>()
@@ -1564,5 +1614,11 @@ export const FORMS_USE_CASES: FormUseCase[] = [
     title: 'Multiple groups',
     getConfig: buildMultipleGroups,
     snippet: SNIPPET_MULTIPLE_GROUPS,
+  },
+  {
+    id: 'linked-dropdown-custom-behavior',
+    title: 'Linked dropdown + customBehavior (sem runCustomFunctionsOnLoad)',
+    getConfig: buildLinkedDropdownCustomBehavior,
+    snippet: SNIPPET_LINKED_DROPDOWN_CUSTOM_BEHAVIOR,
   },
 ];
