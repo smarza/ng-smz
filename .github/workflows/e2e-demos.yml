@@ -113,7 +113,7 @@ jobs:
   update-baselines:
     if: ${{ inputs.update_baselines }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
