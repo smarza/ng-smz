@@ -299,34 +299,34 @@ export interface SmzSemanticTheme {
 export interface SmzComponentsTheme {
   autoComplete?: {
     field?: {
-      /** Altura do campo do auto-complete. Padrão: `{control.height.md}`. Variável CSS: `--smz-auto-complete-field-height`. */
+      /** Altura do campo do auto-complete. Padrão: `{input.md.height}`. Variável CSS: `--smz-auto-complete-field-height`. */
       height?: string;
-      /** Raio do campo do auto-complete. Padrão: `{radius.control}`. Variável CSS: `--smz-auto-complete-field-radius`. */
+      /** Raio do campo do auto-complete. Padrão: `{input.radius}`. Variável CSS: `--smz-auto-complete-field-radius`. */
       radius?: string;
-      /** Padding horizontal do campo do auto-complete. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-auto-complete-field-padding-x`. */
+      /** Padding horizontal do campo do auto-complete. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-auto-complete-field-padding-x`. */
       paddingX?: string;
-      /** Tamanho de fonte do campo do auto-complete. Padrão: `{text.md}`. Variável CSS: `--smz-auto-complete-field-font-size`. */
+      /** Tamanho de fonte do campo do auto-complete. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-auto-complete-field-font-size`. */
       fontSize?: string;
-      /** Fundo do campo do auto-complete. Padrão: `{color.surface.1}`. Variável CSS: `--smz-auto-complete-field-background`. */
+      /** Fundo do campo do auto-complete. Padrão: `{input.background}`. Variável CSS: `--smz-auto-complete-field-background`. */
       background?: string;
-      /** Texto digitado no campo do auto-complete. Padrão: `{color.fg.default}`. Variável CSS: `--smz-auto-complete-field-color`. */
+      /** Texto digitado no campo do auto-complete. Padrão: `{input.color}`. Variável CSS: `--smz-auto-complete-field-color`. */
       color?: string;
-      /** Borda do campo do auto-complete. Padrão: `{color.line.strong}`. Variável CSS: `--smz-auto-complete-field-border-color`. */
+      /** Borda do campo do auto-complete. Padrão: `{input.borderColor}`. Variável CSS: `--smz-auto-complete-field-border-color`. */
       borderColor?: string;
-      /** Duração da transição de cor do campo do auto-complete. Padrão: `{duration.default}`. Variável CSS: `--smz-auto-complete-field-duration`. */
+      /** Duração da transição de cor do campo do auto-complete. Padrão: `{input.duration}`. Variável CSS: `--smz-auto-complete-field-duration`. */
       duration?: string;
       focus?: {
-        /** Borda do campo do auto-complete em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-auto-complete-field-focus-border-color`. */
+        /** Borda do campo do auto-complete em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-auto-complete-field-focus-border-color`. */
         borderColor?: string;
-        /** Anel de foco do campo do auto-complete. Padrão: `{color.focus}`. Variável CSS: `--smz-auto-complete-field-focus-ring-color`. */
+        /** Anel de foco do campo do auto-complete. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-auto-complete-field-focus-ring-color`. */
         ringColor?: string;
       };
       invalid?: {
-        /** Borda do campo do auto-complete inválido. Padrão: `{color.danger.default}`. Variável CSS: `--smz-auto-complete-field-invalid-border-color`. */
+        /** Borda do campo do auto-complete inválido. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-auto-complete-field-invalid-border-color`. */
         borderColor?: string;
       };
       disabled?: {
-        /** Opacidade do campo do auto-complete desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-auto-complete-field-disabled-opacity`. */
+        /** Opacidade do campo do auto-complete desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-auto-complete-field-disabled-opacity`. */
         opacity?: string;
       };
     };
@@ -705,34 +705,34 @@ export interface SmzComponentsTheme {
   };
   datePicker?: {
     field?: {
-      /** Altura do campo do date-picker. Padrão: `{control.height.md}`. Variável CSS: `--smz-date-picker-field-height`. */
+      /** Altura do campo do date-picker. Padrão: `{input.md.height}`. Variável CSS: `--smz-date-picker-field-height`. */
       height?: string;
-      /** Raio do campo do date-picker. Padrão: `{radius.control}`. Variável CSS: `--smz-date-picker-field-radius`. */
+      /** Raio do campo do date-picker. Padrão: `{input.radius}`. Variável CSS: `--smz-date-picker-field-radius`. */
       radius?: string;
-      /** Padding horizontal do campo do date-picker. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-date-picker-field-padding-x`. */
+      /** Padding horizontal do campo do date-picker. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-date-picker-field-padding-x`. */
       paddingX?: string;
-      /** Tamanho de fonte do campo do date-picker. Padrão: `{text.md}`. Variável CSS: `--smz-date-picker-field-font-size`. */
+      /** Tamanho de fonte do campo do date-picker. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-date-picker-field-font-size`. */
       fontSize?: string;
-      /** Fundo do campo do date-picker. Padrão: `{color.surface.1}`. Variável CSS: `--smz-date-picker-field-background`. */
+      /** Fundo do campo do date-picker. Padrão: `{input.background}`. Variável CSS: `--smz-date-picker-field-background`. */
       background?: string;
-      /** Texto da data no campo do date-picker. Padrão: `{color.fg.default}`. Variável CSS: `--smz-date-picker-field-color`. */
+      /** Texto da data no campo do date-picker. Padrão: `{input.color}`. Variável CSS: `--smz-date-picker-field-color`. */
       color?: string;
-      /** Borda do campo do date-picker. Padrão: `{color.line.strong}`. Variável CSS: `--smz-date-picker-field-border-color`. */
+      /** Borda do campo do date-picker. Padrão: `{input.borderColor}`. Variável CSS: `--smz-date-picker-field-border-color`. */
       borderColor?: string;
-      /** Duração da transição de cor do campo do date-picker. Padrão: `{duration.default}`. Variável CSS: `--smz-date-picker-field-duration`. */
+      /** Duração da transição de cor do campo do date-picker. Padrão: `{input.duration}`. Variável CSS: `--smz-date-picker-field-duration`. */
       duration?: string;
       focus?: {
-        /** Borda do campo do date-picker em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-date-picker-field-focus-border-color`. */
+        /** Borda do campo do date-picker em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-date-picker-field-focus-border-color`. */
         borderColor?: string;
-        /** Anel de foco do campo do date-picker. Padrão: `{color.focus}`. Variável CSS: `--smz-date-picker-field-focus-ring-color`. */
+        /** Anel de foco do campo do date-picker. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-date-picker-field-focus-ring-color`. */
         ringColor?: string;
       };
       invalid?: {
-        /** Borda do campo do date-picker inválido. Padrão: `{color.danger.default}`. Variável CSS: `--smz-date-picker-field-invalid-border-color`. */
+        /** Borda do campo do date-picker inválido. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-date-picker-field-invalid-border-color`. */
         borderColor?: string;
       };
       disabled?: {
-        /** Opacidade do campo do date-picker desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-date-picker-field-disabled-opacity`. */
+        /** Opacidade do campo do date-picker desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-date-picker-field-disabled-opacity`. */
         opacity?: string;
       };
     };
@@ -1246,70 +1246,70 @@ export interface SmzComponentsTheme {
     };
   };
   inputMask?: {
-    /** Fundo do campo com máscara. Padrão: `{color.surface.1}`. Variável CSS: `--smz-input-mask-background`. */
+    /** Fundo do campo com máscara. Padrão: `{input.background}`. Variável CSS: `--smz-input-mask-background`. */
     background?: string;
-    /** Texto digitado no campo com máscara. Padrão: `{color.fg.default}`. Variável CSS: `--smz-input-mask-color`. */
+    /** Texto digitado no campo com máscara. Padrão: `{input.color}`. Variável CSS: `--smz-input-mask-color`. */
     color?: string;
-    /** Borda do campo com máscara. Padrão: `{color.line.strong}`. Variável CSS: `--smz-input-mask-border-color`. */
+    /** Borda do campo com máscara. Padrão: `{input.borderColor}`. Variável CSS: `--smz-input-mask-border-color`. */
     borderColor?: string;
-    /** Raio do campo com máscara. Padrão: `{radius.control}`. Variável CSS: `--smz-input-mask-radius`. */
+    /** Raio do campo com máscara. Padrão: `{input.radius}`. Variável CSS: `--smz-input-mask-radius`. */
     radius?: string;
-    /** Altura do campo com máscara. Padrão: `{control.height.md}`. Variável CSS: `--smz-input-mask-height`. */
+    /** Altura do campo com máscara. Padrão: `{input.md.height}`. Variável CSS: `--smz-input-mask-height`. */
     height?: string;
-    /** Padding horizontal do campo com máscara. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-input-mask-padding-x`. */
+    /** Padding horizontal do campo com máscara. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-input-mask-padding-x`. */
     paddingX?: string;
-    /** Tamanho de fonte do campo com máscara. Padrão: `{text.md}`. Variável CSS: `--smz-input-mask-font-size`. */
+    /** Tamanho de fonte do campo com máscara. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-input-mask-font-size`. */
     fontSize?: string;
-    /** Duração da transição de cor do campo com máscara. Padrão: `{duration.default}`. Variável CSS: `--smz-input-mask-duration`. */
+    /** Duração da transição de cor do campo com máscara. Padrão: `{input.duration}`. Variável CSS: `--smz-input-mask-duration`. */
     duration?: string;
     placeholder?: {
-      /** Texto de placeholder do campo com máscara. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-input-mask-placeholder-color`. */
+      /** Texto de placeholder do campo com máscara. Padrão: `{input.placeholder.color}`. Variável CSS: `--smz-input-mask-placeholder-color`. */
       color?: string;
     };
     focus?: {
-      /** Borda do campo com máscara em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-input-mask-focus-border-color`. */
+      /** Borda do campo com máscara em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-input-mask-focus-border-color`. */
       borderColor?: string;
-      /** Anel de foco do campo com máscara. Padrão: `{color.focus}`. Variável CSS: `--smz-input-mask-focus-ring-color`. */
+      /** Anel de foco do campo com máscara. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-input-mask-focus-ring-color`. */
       ringColor?: string;
     };
     invalid?: {
-      /** Borda do campo com máscara quando o controle está inválido e sujo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-input-mask-invalid-border-color`. */
+      /** Borda do campo com máscara quando o controle está inválido e sujo. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-input-mask-invalid-border-color`. */
       borderColor?: string;
     };
     disabled?: {
-      /** Opacidade do campo com máscara desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-input-mask-disabled-opacity`. */
+      /** Opacidade do campo com máscara desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-input-mask-disabled-opacity`. */
       opacity?: string;
     };
   };
   inputNumber?: {
-    /** Fundo do campo numérico. Padrão: `{color.surface.1}`. Variável CSS: `--smz-input-number-background`. */
+    /** Fundo do campo numérico. Padrão: `{input.background}`. Variável CSS: `--smz-input-number-background`. */
     background?: string;
-    /** Texto digitado no campo numérico. Padrão: `{color.fg.default}`. Variável CSS: `--smz-input-number-color`. */
+    /** Texto digitado no campo numérico. Padrão: `{input.color}`. Variável CSS: `--smz-input-number-color`. */
     color?: string;
-    /** Borda do campo numérico. Padrão: `{color.line.strong}`. Variável CSS: `--smz-input-number-border-color`. */
+    /** Borda do campo numérico. Padrão: `{input.borderColor}`. Variável CSS: `--smz-input-number-border-color`. */
     borderColor?: string;
-    /** Raio do campo numérico. Padrão: `{radius.control}`. Variável CSS: `--smz-input-number-radius`. */
+    /** Raio do campo numérico. Padrão: `{input.radius}`. Variável CSS: `--smz-input-number-radius`. */
     radius?: string;
-    /** Altura do campo numérico. Padrão: `{control.height.md}`. Variável CSS: `--smz-input-number-height`. */
+    /** Altura do campo numérico. Padrão: `{input.md.height}`. Variável CSS: `--smz-input-number-height`. */
     height?: string;
-    /** Padding horizontal do campo numérico. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-input-number-padding-x`. */
+    /** Padding horizontal do campo numérico. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-input-number-padding-x`. */
     paddingX?: string;
-    /** Tamanho de fonte do campo numérico. Padrão: `{text.md}`. Variável CSS: `--smz-input-number-font-size`. */
+    /** Tamanho de fonte do campo numérico. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-input-number-font-size`. */
     fontSize?: string;
-    /** Duração da transição de cor do campo numérico. Padrão: `{duration.default}`. Variável CSS: `--smz-input-number-duration`. */
+    /** Duração da transição de cor do campo numérico. Padrão: `{input.duration}`. Variável CSS: `--smz-input-number-duration`. */
     duration?: string;
     placeholder?: {
-      /** Texto de placeholder do campo numérico. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-input-number-placeholder-color`. */
+      /** Texto de placeholder do campo numérico. Padrão: `{input.placeholder.color}`. Variável CSS: `--smz-input-number-placeholder-color`. */
       color?: string;
     };
     focus?: {
-      /** Borda do campo numérico em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-input-number-focus-border-color`. */
+      /** Borda do campo numérico em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-input-number-focus-border-color`. */
       borderColor?: string;
-      /** Anel de foco do campo numérico. Padrão: `{color.focus}`. Variável CSS: `--smz-input-number-focus-ring-color`. */
+      /** Anel de foco do campo numérico. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-input-number-focus-ring-color`. */
       ringColor?: string;
     };
     disabled?: {
-      /** Opacidade do campo numérico desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-input-number-disabled-opacity`. */
+      /** Opacidade do campo numérico desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-input-number-disabled-opacity`. */
       opacity?: string;
     };
     clear?: {
@@ -1505,37 +1505,37 @@ export interface SmzComponentsTheme {
   };
   multiSelect?: {
     trigger?: {
-      /** Altura do campo do multi-select. Padrão: `{control.height.md}`. Variável CSS: `--smz-multi-select-trigger-height`. */
+      /** Altura do campo do multi-select. Padrão: `{input.md.height}`. Variável CSS: `--smz-multi-select-trigger-height`. */
       height?: string;
       /** Espaço entre o valor, o botão de limpar e a seta do multi-select. Padrão: `0.5rem`. Variável CSS: `--smz-multi-select-trigger-gap`. */
       gap?: string;
-      /** Raio do campo do multi-select. Padrão: `{radius.control}`. Variável CSS: `--smz-multi-select-trigger-radius`. */
+      /** Raio do campo do multi-select. Padrão: `{input.radius}`. Variável CSS: `--smz-multi-select-trigger-radius`. */
       radius?: string;
-      /** Padding horizontal do campo do multi-select. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-multi-select-trigger-padding-x`. */
+      /** Padding horizontal do campo do multi-select. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-multi-select-trigger-padding-x`. */
       paddingX?: string;
-      /** Tamanho de fonte do campo do multi-select. Padrão: `{text.md}`. Variável CSS: `--smz-multi-select-trigger-font-size`. */
+      /** Tamanho de fonte do campo do multi-select. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-multi-select-trigger-font-size`. */
       fontSize?: string;
-      /** Fundo do campo do multi-select. Padrão: `{color.surface.1}`. Variável CSS: `--smz-multi-select-trigger-background`. */
+      /** Fundo do campo do multi-select. Padrão: `{input.background}`. Variável CSS: `--smz-multi-select-trigger-background`. */
       background?: string;
-      /** Texto dos valores selecionados no campo do multi-select. Padrão: `{color.fg.default}`. Variável CSS: `--smz-multi-select-trigger-color`. */
+      /** Texto dos valores selecionados no campo do multi-select. Padrão: `{input.color}`. Variável CSS: `--smz-multi-select-trigger-color`. */
       color?: string;
-      /** Borda do campo do multi-select. Padrão: `{color.line.strong}`. Variável CSS: `--smz-multi-select-trigger-border-color`. */
+      /** Borda do campo do multi-select. Padrão: `{input.borderColor}`. Variável CSS: `--smz-multi-select-trigger-border-color`. */
       borderColor?: string;
-      /** Duração da transição de cor do campo do multi-select. Padrão: `{duration.default}`. Variável CSS: `--smz-multi-select-trigger-duration`. */
+      /** Duração da transição de cor do campo do multi-select. Padrão: `{input.duration}`. Variável CSS: `--smz-multi-select-trigger-duration`. */
       duration?: string;
       focus?: {
-        /** Borda do campo do multi-select em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-multi-select-trigger-focus-border-color`. */
+        /** Borda do campo do multi-select em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-multi-select-trigger-focus-border-color`. */
         borderColor?: string;
-        /** Anel de foco do campo do multi-select. Padrão: `{color.focus}`. Variável CSS: `--smz-multi-select-trigger-focus-ring-color`. */
+        /** Anel de foco do campo do multi-select. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-multi-select-trigger-focus-ring-color`. */
         ringColor?: string;
       };
       disabled?: {
-        /** Opacidade do campo do multi-select desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-multi-select-trigger-disabled-opacity`. */
+        /** Opacidade do campo do multi-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-multi-select-trigger-disabled-opacity`. */
         opacity?: string;
       };
     };
     placeholder?: {
-      /** Texto do placeholder do multi-select. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-multi-select-placeholder-color`. */
+      /** Texto do placeholder do multi-select. Padrão: `{input.placeholder.color}`. Variável CSS: `--smz-multi-select-placeholder-color`. */
       color?: string;
     };
     clear?: {
@@ -1626,38 +1626,38 @@ export interface SmzComponentsTheme {
     };
   };
   password?: {
-    /** Fundo do campo de senha. Padrão: `{color.surface.1}`. Variável CSS: `--smz-password-background`. */
+    /** Fundo do campo de senha. Padrão: `{input.background}`. Variável CSS: `--smz-password-background`. */
     background?: string;
-    /** Texto digitado no campo de senha. Padrão: `{color.fg.default}`. Variável CSS: `--smz-password-color`. */
+    /** Texto digitado no campo de senha. Padrão: `{input.color}`. Variável CSS: `--smz-password-color`. */
     color?: string;
-    /** Borda do campo de senha. Padrão: `{color.line.strong}`. Variável CSS: `--smz-password-border-color`. */
+    /** Borda do campo de senha. Padrão: `{input.borderColor}`. Variável CSS: `--smz-password-border-color`. */
     borderColor?: string;
-    /** Raio do campo de senha. Padrão: `{radius.control}`. Variável CSS: `--smz-password-radius`. */
+    /** Raio do campo de senha. Padrão: `{input.radius}`. Variável CSS: `--smz-password-radius`. */
     radius?: string;
-    /** Altura do campo de senha. Padrão: `{control.height.md}`. Variável CSS: `--smz-password-height`. */
+    /** Altura do campo de senha. Padrão: `{input.md.height}`. Variável CSS: `--smz-password-height`. */
     height?: string;
-    /** Padding horizontal do campo de senha. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-password-padding-x`. */
+    /** Padding horizontal do campo de senha. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-password-padding-x`. */
     paddingX?: string;
-    /** Tamanho de fonte do campo de senha. Padrão: `{text.md}`. Variável CSS: `--smz-password-font-size`. */
+    /** Tamanho de fonte do campo de senha. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-password-font-size`. */
     fontSize?: string;
-    /** Duração da transição de cor do campo de senha. Padrão: `{duration.default}`. Variável CSS: `--smz-password-duration`. */
+    /** Duração da transição de cor do campo de senha. Padrão: `{input.duration}`. Variável CSS: `--smz-password-duration`. */
     duration?: string;
     placeholder?: {
-      /** Texto de placeholder do campo de senha. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-password-placeholder-color`. */
+      /** Texto de placeholder do campo de senha. Padrão: `{input.placeholder.color}`. Variável CSS: `--smz-password-placeholder-color`. */
       color?: string;
     };
     focus?: {
-      /** Borda do campo de senha em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-password-focus-border-color`. */
+      /** Borda do campo de senha em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-password-focus-border-color`. */
       borderColor?: string;
-      /** Anel de foco do campo de senha. Padrão: `{color.focus}`. Variável CSS: `--smz-password-focus-ring-color`. */
+      /** Anel de foco do campo de senha. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-password-focus-ring-color`. */
       ringColor?: string;
     };
     invalid?: {
-      /** Borda do campo de senha quando o controle está inválido e sujo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-password-invalid-border-color`. */
+      /** Borda do campo de senha quando o controle está inválido e sujo. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-password-invalid-border-color`. */
       borderColor?: string;
     };
     disabled?: {
-      /** Opacidade do campo de senha desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-password-disabled-opacity`. */
+      /** Opacidade do campo de senha desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-password-disabled-opacity`. */
       opacity?: string;
     };
     toggle?: {
@@ -1855,37 +1855,37 @@ export interface SmzComponentsTheme {
   };
   select?: {
     trigger?: {
-      /** Altura do campo do select. Padrão: `{control.height.md}`. Variável CSS: `--smz-select-trigger-height`. */
+      /** Altura do campo do select. Padrão: `{input.md.height}`. Variável CSS: `--smz-select-trigger-height`. */
       height?: string;
       /** Espaço entre o valor, o botão de limpar e a seta do select. Padrão: `0.5rem`. Variável CSS: `--smz-select-trigger-gap`. */
       gap?: string;
-      /** Raio do campo do select. Padrão: `{radius.control}`. Variável CSS: `--smz-select-trigger-radius`. */
+      /** Raio do campo do select. Padrão: `{input.radius}`. Variável CSS: `--smz-select-trigger-radius`. */
       radius?: string;
-      /** Padding horizontal do campo do select. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-select-trigger-padding-x`. */
+      /** Padding horizontal do campo do select. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-select-trigger-padding-x`. */
       paddingX?: string;
-      /** Tamanho de fonte do campo do select. Padrão: `{text.md}`. Variável CSS: `--smz-select-trigger-font-size`. */
+      /** Tamanho de fonte do campo do select. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-select-trigger-font-size`. */
       fontSize?: string;
-      /** Fundo do campo do select. Padrão: `{color.surface.1}`. Variável CSS: `--smz-select-trigger-background`. */
+      /** Fundo do campo do select. Padrão: `{input.background}`. Variável CSS: `--smz-select-trigger-background`. */
       background?: string;
-      /** Texto do valor selecionado no campo do select. Padrão: `{color.fg.default}`. Variável CSS: `--smz-select-trigger-color`. */
+      /** Texto do valor selecionado no campo do select. Padrão: `{input.color}`. Variável CSS: `--smz-select-trigger-color`. */
       color?: string;
-      /** Borda do campo do select. Padrão: `{color.line.strong}`. Variável CSS: `--smz-select-trigger-border-color`. */
+      /** Borda do campo do select. Padrão: `{input.borderColor}`. Variável CSS: `--smz-select-trigger-border-color`. */
       borderColor?: string;
-      /** Duração da transição de cor do campo do select. Padrão: `{duration.default}`. Variável CSS: `--smz-select-trigger-duration`. */
+      /** Duração da transição de cor do campo do select. Padrão: `{input.duration}`. Variável CSS: `--smz-select-trigger-duration`. */
       duration?: string;
       focus?: {
-        /** Borda do campo do select em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-select-trigger-focus-border-color`. */
+        /** Borda do campo do select em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-select-trigger-focus-border-color`. */
         borderColor?: string;
-        /** Anel de foco do campo do select. Padrão: `{color.focus}`. Variável CSS: `--smz-select-trigger-focus-ring-color`. */
+        /** Anel de foco do campo do select. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-select-trigger-focus-ring-color`. */
         ringColor?: string;
       };
       disabled?: {
-        /** Opacidade do campo do select desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-select-trigger-disabled-opacity`. */
+        /** Opacidade do campo do select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-select-trigger-disabled-opacity`. */
         opacity?: string;
       };
     };
     placeholder?: {
-      /** Texto do placeholder do select. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-select-placeholder-color`. */
+      /** Texto do placeholder do select. Padrão: `{input.placeholder.color}`. Variável CSS: `--smz-select-placeholder-color`. */
       color?: string;
     };
     clear?: {
@@ -2365,37 +2365,37 @@ export interface SmzComponentsTheme {
   };
   treeSelect?: {
     trigger?: {
-      /** Altura do campo do tree-select. Padrão: `{control.height.md}`. Variável CSS: `--smz-tree-select-trigger-height`. */
+      /** Altura do campo do tree-select. Padrão: `{input.md.height}`. Variável CSS: `--smz-tree-select-trigger-height`. */
       height?: string;
       /** Espaço entre o valor, o botão de limpar e a seta do tree-select. Padrão: `0.5rem`. Variável CSS: `--smz-tree-select-trigger-gap`. */
       gap?: string;
-      /** Raio do campo do tree-select. Padrão: `{radius.control}`. Variável CSS: `--smz-tree-select-trigger-radius`. */
+      /** Raio do campo do tree-select. Padrão: `{input.radius}`. Variável CSS: `--smz-tree-select-trigger-radius`. */
       radius?: string;
-      /** Padding horizontal do campo do tree-select. Padrão: `{input.paddingX.md}`. Variável CSS: `--smz-tree-select-trigger-padding-x`. */
+      /** Padding horizontal do campo do tree-select. Padrão: `{input.md.paddingX}`. Variável CSS: `--smz-tree-select-trigger-padding-x`. */
       paddingX?: string;
-      /** Tamanho de fonte do campo do tree-select. Padrão: `{text.md}`. Variável CSS: `--smz-tree-select-trigger-font-size`. */
+      /** Tamanho de fonte do campo do tree-select. Padrão: `{input.md.fontSize}`. Variável CSS: `--smz-tree-select-trigger-font-size`. */
       fontSize?: string;
-      /** Fundo do campo do tree-select. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-select-trigger-background`. */
+      /** Fundo do campo do tree-select. Padrão: `{input.background}`. Variável CSS: `--smz-tree-select-trigger-background`. */
       background?: string;
-      /** Texto dos nós selecionados no campo do tree-select. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-select-trigger-color`. */
+      /** Texto dos nós selecionados no campo do tree-select. Padrão: `{input.color}`. Variável CSS: `--smz-tree-select-trigger-color`. */
       color?: string;
-      /** Borda do campo do tree-select. Padrão: `{color.line.strong}`. Variável CSS: `--smz-tree-select-trigger-border-color`. */
+      /** Borda do campo do tree-select. Padrão: `{input.borderColor}`. Variável CSS: `--smz-tree-select-trigger-border-color`. */
       borderColor?: string;
-      /** Duração da transição de cor do campo do tree-select. Padrão: `{duration.default}`. Variável CSS: `--smz-tree-select-trigger-duration`. */
+      /** Duração da transição de cor do campo do tree-select. Padrão: `{input.duration}`. Variável CSS: `--smz-tree-select-trigger-duration`. */
       duration?: string;
       focus?: {
-        /** Borda do campo e do filtro do tree-select em foco. Padrão: `{color.focus}`. Variável CSS: `--smz-tree-select-trigger-focus-border-color`. */
+        /** Borda do campo e do filtro do tree-select em foco. Padrão: `{input.focus.borderColor}`. Variável CSS: `--smz-tree-select-trigger-focus-border-color`. */
         borderColor?: string;
-        /** Anel de foco do campo e do filtro do tree-select. Padrão: `{color.focus}`. Variável CSS: `--smz-tree-select-trigger-focus-ring-color`. */
+        /** Anel de foco do campo e do filtro do tree-select. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-tree-select-trigger-focus-ring-color`. */
         ringColor?: string;
       };
       disabled?: {
-        /** Opacidade do campo do tree-select desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-tree-select-trigger-disabled-opacity`. */
+        /** Opacidade do campo do tree-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-tree-select-trigger-disabled-opacity`. */
         opacity?: string;
       };
     };
     placeholder?: {
-      /** Texto do placeholder do tree-select. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-tree-select-placeholder-color`. */
+      /** Texto do placeholder do tree-select. Padrão: `{input.placeholder.color}`. Variável CSS: `--smz-tree-select-placeholder-color`. */
       color?: string;
     };
     clear?: {

@@ -4,25 +4,25 @@ import { alpha, color, dimension, duration, number, shadow } from './helpers';
 /** Tokens de `ui-select`. */
 export const SELECT_TOKENS = {
   trigger: {
-    height: dimension('{control.height.md}', 'Altura do campo do select.'),
+    height: dimension('{input.md.height}', 'Altura do campo do select.'),
     gap: dimension('0.5rem', 'Espaço entre o valor, o botão de limpar e a seta do select.'),
-    radius: dimension('{radius.control}', 'Raio do campo do select.'),
-    paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo do select.'),
-    fontSize: dimension('{text.md}', 'Tamanho de fonte do campo do select.'),
-    background: color('{color.surface.1}', 'Fundo do campo do select.'),
-    color: color('{color.fg.default}', 'Texto do valor selecionado no campo do select.'),
-    borderColor: color('{color.line.strong}', 'Borda do campo do select.'),
-    duration: duration('{duration.default}', 'Duração da transição de cor do campo do select.'),
+    radius: dimension('{input.radius}', 'Raio do campo do select.'),
+    paddingX: dimension('{input.md.paddingX}', 'Padding horizontal do campo do select.'),
+    fontSize: dimension('{input.md.fontSize}', 'Tamanho de fonte do campo do select.'),
+    background: color('{input.background}', 'Fundo do campo do select.'),
+    color: color('{input.color}', 'Texto do valor selecionado no campo do select.'),
+    borderColor: color('{input.borderColor}', 'Borda do campo do select.'),
+    duration: duration('{input.duration}', 'Duração da transição de cor do campo do select.'),
     focus: {
-      borderColor: color('{color.focus}', 'Borda do campo do select em foco.'),
-      ringColor: color('{color.focus}', 'Anel de foco do campo do select.'),
+      borderColor: color('{input.focus.borderColor}', 'Borda do campo do select em foco.'),
+      ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo do select.'),
     },
     disabled: {
-      opacity: number('{opacity.disabled}', 'Opacidade do campo do select desabilitado.'),
+      opacity: number('{input.disabled.opacity}', 'Opacidade do campo do select desabilitado.'),
     },
   },
   placeholder: {
-    color: color('{color.fg.subtle}', 'Texto do placeholder do select.'),
+    color: color('{input.placeholder.color}', 'Texto do placeholder do select.'),
   },
   clear: {
     radius: dimension('{radius.pill}', 'Raio do botão de limpar do select.'),

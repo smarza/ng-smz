@@ -3,26 +3,26 @@ import { color, dimension, duration, number } from './helpers';
 
 /** Tokens de `ui-password`. */
 export const PASSWORD_TOKENS = {
-  background: color('{color.surface.1}', 'Fundo do campo de senha.'),
-  color: color('{color.fg.default}', 'Texto digitado no campo de senha.'),
-  borderColor: color('{color.line.strong}', 'Borda do campo de senha.'),
-  radius: dimension('{radius.control}', 'Raio do campo de senha.'),
-  height: dimension('{control.height.md}', 'Altura do campo de senha.'),
-  paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo de senha.'),
-  fontSize: dimension('{text.md}', 'Tamanho de fonte do campo de senha.'),
-  duration: duration('{duration.default}', 'Duração da transição de cor do campo de senha.'),
+  background: color('{input.background}', 'Fundo do campo de senha.'),
+  color: color('{input.color}', 'Texto digitado no campo de senha.'),
+  borderColor: color('{input.borderColor}', 'Borda do campo de senha.'),
+  radius: dimension('{input.radius}', 'Raio do campo de senha.'),
+  height: dimension('{input.md.height}', 'Altura do campo de senha.'),
+  paddingX: dimension('{input.md.paddingX}', 'Padding horizontal do campo de senha.'),
+  fontSize: dimension('{input.md.fontSize}', 'Tamanho de fonte do campo de senha.'),
+  duration: duration('{input.duration}', 'Duração da transição de cor do campo de senha.'),
   placeholder: {
-    color: color('{color.fg.subtle}', 'Texto de placeholder do campo de senha.'),
+    color: color('{input.placeholder.color}', 'Texto de placeholder do campo de senha.'),
   },
   focus: {
-    borderColor: color('{color.focus}', 'Borda do campo de senha em foco.'),
-    ringColor: color('{color.focus}', 'Anel de foco do campo de senha.'),
+    borderColor: color('{input.focus.borderColor}', 'Borda do campo de senha em foco.'),
+    ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo de senha.'),
   },
   invalid: {
-    borderColor: color('{color.danger.default}', 'Borda do campo de senha quando o controle está inválido e sujo.'),
+    borderColor: color('{input.invalid.borderColor}', 'Borda do campo de senha quando o controle está inválido e sujo.'),
   },
   disabled: {
-    opacity: number('{opacity.disabled}', 'Opacidade do campo de senha desabilitado.'),
+    opacity: number('{input.disabled.opacity}', 'Opacidade do campo de senha desabilitado.'),
   },
   toggle: {
     radius: dimension('{radius.control}', 'Raio do lado direito do botão que mostra ou oculta a senha.'),

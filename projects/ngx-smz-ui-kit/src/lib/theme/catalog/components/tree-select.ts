@@ -4,25 +4,25 @@ import { color, dimension, duration, number, shadow } from './helpers';
 /** Tokens de `ui-tree-select`. A árvore dentro do painel usa os tokens de `ui-tree`. */
 export const TREE_SELECT_TOKENS = {
   trigger: {
-    height: dimension('{control.height.md}', 'Altura do campo do tree-select.'),
+    height: dimension('{input.md.height}', 'Altura do campo do tree-select.'),
     gap: dimension('0.5rem', 'Espaço entre o valor, o botão de limpar e a seta do tree-select.'),
-    radius: dimension('{radius.control}', 'Raio do campo do tree-select.'),
-    paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo do tree-select.'),
-    fontSize: dimension('{text.md}', 'Tamanho de fonte do campo do tree-select.'),
-    background: color('{color.surface.1}', 'Fundo do campo do tree-select.'),
-    color: color('{color.fg.default}', 'Texto dos nós selecionados no campo do tree-select.'),
-    borderColor: color('{color.line.strong}', 'Borda do campo do tree-select.'),
-    duration: duration('{duration.default}', 'Duração da transição de cor do campo do tree-select.'),
+    radius: dimension('{input.radius}', 'Raio do campo do tree-select.'),
+    paddingX: dimension('{input.md.paddingX}', 'Padding horizontal do campo do tree-select.'),
+    fontSize: dimension('{input.md.fontSize}', 'Tamanho de fonte do campo do tree-select.'),
+    background: color('{input.background}', 'Fundo do campo do tree-select.'),
+    color: color('{input.color}', 'Texto dos nós selecionados no campo do tree-select.'),
+    borderColor: color('{input.borderColor}', 'Borda do campo do tree-select.'),
+    duration: duration('{input.duration}', 'Duração da transição de cor do campo do tree-select.'),
     focus: {
-      borderColor: color('{color.focus}', 'Borda do campo e do filtro do tree-select em foco.'),
-      ringColor: color('{color.focus}', 'Anel de foco do campo e do filtro do tree-select.'),
+      borderColor: color('{input.focus.borderColor}', 'Borda do campo e do filtro do tree-select em foco.'),
+      ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo e do filtro do tree-select.'),
     },
     disabled: {
-      opacity: number('{opacity.disabled}', 'Opacidade do campo do tree-select desabilitado.'),
+      opacity: number('{input.disabled.opacity}', 'Opacidade do campo do tree-select desabilitado.'),
     },
   },
   placeholder: {
-    color: color('{color.fg.subtle}', 'Texto do placeholder do tree-select.'),
+    color: color('{input.placeholder.color}', 'Texto do placeholder do tree-select.'),
   },
   clear: {
     radius: dimension('{radius.pill}', 'Raio do botão de limpar do tree-select.'),

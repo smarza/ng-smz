@@ -1304,35 +1304,35 @@
               "properties": {
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo do auto-complete. Padrão: {control.height.md}."
+                  "description": "Altura do campo do auto-complete. Padrão: {input.md.height}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo do auto-complete. Padrão: {radius.control}."
+                  "description": "Raio do campo do auto-complete. Padrão: {input.radius}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo do auto-complete. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo do auto-complete. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo do auto-complete. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo do auto-complete. Padrão: {input.md.fontSize}."
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo do auto-complete. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo do auto-complete. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo do auto-complete. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo do auto-complete. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo do auto-complete. Padrão: {color.line.strong}."
+                  "description": "Borda do campo do auto-complete. Padrão: {input.borderColor}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo do auto-complete. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo do auto-complete. Padrão: {input.duration}."
                 },
                 "focus": {
                   "type": "object",
@@ -1340,11 +1340,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do auto-complete em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo do auto-complete em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo do auto-complete. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo do auto-complete. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -1354,7 +1354,7 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do auto-complete inválido. Padrão: {color.danger.default}."
+                      "description": "Borda do campo do auto-complete inválido. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -1364,7 +1364,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -2268,35 +2268,35 @@
               "properties": {
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo do date-picker. Padrão: {control.height.md}."
+                  "description": "Altura do campo do date-picker. Padrão: {input.md.height}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo do date-picker. Padrão: {radius.control}."
+                  "description": "Raio do campo do date-picker. Padrão: {input.radius}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo do date-picker. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo do date-picker. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo do date-picker. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo do date-picker. Padrão: {input.md.fontSize}."
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo do date-picker. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo do date-picker. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto da data no campo do date-picker. Padrão: {color.fg.default}."
+                  "description": "Texto da data no campo do date-picker. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo do date-picker. Padrão: {color.line.strong}."
+                  "description": "Borda do campo do date-picker. Padrão: {input.borderColor}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo do date-picker. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo do date-picker. Padrão: {input.duration}."
                 },
                 "focus": {
                   "type": "object",
@@ -2304,11 +2304,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do date-picker em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo do date-picker em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo do date-picker. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo do date-picker. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -2318,7 +2318,7 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do date-picker inválido. Padrão: {color.danger.default}."
+                      "description": "Borda do campo do date-picker inválido. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -2328,7 +2328,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo do date-picker desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -3514,35 +3514,35 @@
           "properties": {
             "background": {
               "type": "string",
-              "description": "Fundo do campo com máscara. Padrão: {color.surface.1}."
+              "description": "Fundo do campo com máscara. Padrão: {input.background}."
             },
             "color": {
               "type": "string",
-              "description": "Texto digitado no campo com máscara. Padrão: {color.fg.default}."
+              "description": "Texto digitado no campo com máscara. Padrão: {input.color}."
             },
             "borderColor": {
               "type": "string",
-              "description": "Borda do campo com máscara. Padrão: {color.line.strong}."
+              "description": "Borda do campo com máscara. Padrão: {input.borderColor}."
             },
             "radius": {
               "type": "string",
-              "description": "Raio do campo com máscara. Padrão: {radius.control}."
+              "description": "Raio do campo com máscara. Padrão: {input.radius}."
             },
             "height": {
               "type": "string",
-              "description": "Altura do campo com máscara. Padrão: {control.height.md}."
+              "description": "Altura do campo com máscara. Padrão: {input.md.height}."
             },
             "paddingX": {
               "type": "string",
-              "description": "Padding horizontal do campo com máscara. Padrão: {input.paddingX.md}."
+              "description": "Padding horizontal do campo com máscara. Padrão: {input.md.paddingX}."
             },
             "fontSize": {
               "type": "string",
-              "description": "Tamanho de fonte do campo com máscara. Padrão: {text.md}."
+              "description": "Tamanho de fonte do campo com máscara. Padrão: {input.md.fontSize}."
             },
             "duration": {
               "type": "string",
-              "description": "Duração da transição de cor do campo com máscara. Padrão: {duration.default}."
+              "description": "Duração da transição de cor do campo com máscara. Padrão: {input.duration}."
             },
             "placeholder": {
               "type": "object",
@@ -3550,7 +3550,7 @@
               "properties": {
                 "color": {
                   "type": "string",
-                  "description": "Texto de placeholder do campo com máscara. Padrão: {color.fg.subtle}."
+                  "description": "Texto de placeholder do campo com máscara. Padrão: {input.placeholder.color}."
                 }
               }
             },
@@ -3560,11 +3560,11 @@
               "properties": {
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo com máscara em foco. Padrão: {color.focus}."
+                  "description": "Borda do campo com máscara em foco. Padrão: {input.focus.borderColor}."
                 },
                 "ringColor": {
                   "type": "string",
-                  "description": "Anel de foco do campo com máscara. Padrão: {color.focus}."
+                  "description": "Anel de foco do campo com máscara. Padrão: {input.focus.ringColor}."
                 }
               }
             },
@@ -3574,7 +3574,7 @@
               "properties": {
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo com máscara quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                  "description": "Borda do campo com máscara quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                 }
               }
             },
@@ -3584,7 +3584,7 @@
               "properties": {
                 "opacity": {
                   "type": "string",
-                  "description": "Opacidade do campo com máscara desabilitado. Padrão: {opacity.disabled}."
+                  "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
                 }
               }
             }
@@ -3596,35 +3596,35 @@
           "properties": {
             "background": {
               "type": "string",
-              "description": "Fundo do campo numérico. Padrão: {color.surface.1}."
+              "description": "Fundo do campo numérico. Padrão: {input.background}."
             },
             "color": {
               "type": "string",
-              "description": "Texto digitado no campo numérico. Padrão: {color.fg.default}."
+              "description": "Texto digitado no campo numérico. Padrão: {input.color}."
             },
             "borderColor": {
               "type": "string",
-              "description": "Borda do campo numérico. Padrão: {color.line.strong}."
+              "description": "Borda do campo numérico. Padrão: {input.borderColor}."
             },
             "radius": {
               "type": "string",
-              "description": "Raio do campo numérico. Padrão: {radius.control}."
+              "description": "Raio do campo numérico. Padrão: {input.radius}."
             },
             "height": {
               "type": "string",
-              "description": "Altura do campo numérico. Padrão: {control.height.md}."
+              "description": "Altura do campo numérico. Padrão: {input.md.height}."
             },
             "paddingX": {
               "type": "string",
-              "description": "Padding horizontal do campo numérico. Padrão: {input.paddingX.md}."
+              "description": "Padding horizontal do campo numérico. Padrão: {input.md.paddingX}."
             },
             "fontSize": {
               "type": "string",
-              "description": "Tamanho de fonte do campo numérico. Padrão: {text.md}."
+              "description": "Tamanho de fonte do campo numérico. Padrão: {input.md.fontSize}."
             },
             "duration": {
               "type": "string",
-              "description": "Duração da transição de cor do campo numérico. Padrão: {duration.default}."
+              "description": "Duração da transição de cor do campo numérico. Padrão: {input.duration}."
             },
             "placeholder": {
               "type": "object",
@@ -3632,7 +3632,7 @@
               "properties": {
                 "color": {
                   "type": "string",
-                  "description": "Texto de placeholder do campo numérico. Padrão: {color.fg.subtle}."
+                  "description": "Texto de placeholder do campo numérico. Padrão: {input.placeholder.color}."
                 }
               }
             },
@@ -3642,11 +3642,11 @@
               "properties": {
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo numérico em foco. Padrão: {color.focus}."
+                  "description": "Borda do campo numérico em foco. Padrão: {input.focus.borderColor}."
                 },
                 "ringColor": {
                   "type": "string",
-                  "description": "Anel de foco do campo numérico. Padrão: {color.focus}."
+                  "description": "Anel de foco do campo numérico. Padrão: {input.focus.ringColor}."
                 }
               }
             },
@@ -3656,7 +3656,7 @@
               "properties": {
                 "opacity": {
                   "type": "string",
-                  "description": "Opacidade do campo numérico desabilitado. Padrão: {opacity.disabled}."
+                  "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
                 }
               }
             },
@@ -4108,7 +4108,7 @@
               "properties": {
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo do multi-select. Padrão: {control.height.md}."
+                  "description": "Altura do campo do multi-select. Padrão: {input.md.height}."
                 },
                 "gap": {
                   "type": "string",
@@ -4116,31 +4116,31 @@
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo do multi-select. Padrão: {radius.control}."
+                  "description": "Raio do campo do multi-select. Padrão: {input.radius}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo do multi-select. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo do multi-select. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo do multi-select. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo do multi-select. Padrão: {input.md.fontSize}."
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo do multi-select. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo do multi-select. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto dos valores selecionados no campo do multi-select. Padrão: {color.fg.default}."
+                  "description": "Texto dos valores selecionados no campo do multi-select. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo do multi-select. Padrão: {color.line.strong}."
+                  "description": "Borda do campo do multi-select. Padrão: {input.borderColor}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo do multi-select. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo do multi-select. Padrão: {input.duration}."
                 },
                 "focus": {
                   "type": "object",
@@ -4148,11 +4148,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do multi-select em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo do multi-select em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo do multi-select. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo do multi-select. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -4162,7 +4162,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo do multi-select desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -4174,7 +4174,7 @@
               "properties": {
                 "color": {
                   "type": "string",
-                  "description": "Texto do placeholder do multi-select. Padrão: {color.fg.subtle}."
+                  "description": "Texto do placeholder do multi-select. Padrão: {input.placeholder.color}."
                 }
               }
             },
@@ -4384,35 +4384,35 @@
           "properties": {
             "background": {
               "type": "string",
-              "description": "Fundo do campo de senha. Padrão: {color.surface.1}."
+              "description": "Fundo do campo de senha. Padrão: {input.background}."
             },
             "color": {
               "type": "string",
-              "description": "Texto digitado no campo de senha. Padrão: {color.fg.default}."
+              "description": "Texto digitado no campo de senha. Padrão: {input.color}."
             },
             "borderColor": {
               "type": "string",
-              "description": "Borda do campo de senha. Padrão: {color.line.strong}."
+              "description": "Borda do campo de senha. Padrão: {input.borderColor}."
             },
             "radius": {
               "type": "string",
-              "description": "Raio do campo de senha. Padrão: {radius.control}."
+              "description": "Raio do campo de senha. Padrão: {input.radius}."
             },
             "height": {
               "type": "string",
-              "description": "Altura do campo de senha. Padrão: {control.height.md}."
+              "description": "Altura do campo de senha. Padrão: {input.md.height}."
             },
             "paddingX": {
               "type": "string",
-              "description": "Padding horizontal do campo de senha. Padrão: {input.paddingX.md}."
+              "description": "Padding horizontal do campo de senha. Padrão: {input.md.paddingX}."
             },
             "fontSize": {
               "type": "string",
-              "description": "Tamanho de fonte do campo de senha. Padrão: {text.md}."
+              "description": "Tamanho de fonte do campo de senha. Padrão: {input.md.fontSize}."
             },
             "duration": {
               "type": "string",
-              "description": "Duração da transição de cor do campo de senha. Padrão: {duration.default}."
+              "description": "Duração da transição de cor do campo de senha. Padrão: {input.duration}."
             },
             "placeholder": {
               "type": "object",
@@ -4420,7 +4420,7 @@
               "properties": {
                 "color": {
                   "type": "string",
-                  "description": "Texto de placeholder do campo de senha. Padrão: {color.fg.subtle}."
+                  "description": "Texto de placeholder do campo de senha. Padrão: {input.placeholder.color}."
                 }
               }
             },
@@ -4430,11 +4430,11 @@
               "properties": {
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo de senha em foco. Padrão: {color.focus}."
+                  "description": "Borda do campo de senha em foco. Padrão: {input.focus.borderColor}."
                 },
                 "ringColor": {
                   "type": "string",
-                  "description": "Anel de foco do campo de senha. Padrão: {color.focus}."
+                  "description": "Anel de foco do campo de senha. Padrão: {input.focus.ringColor}."
                 }
               }
             },
@@ -4444,7 +4444,7 @@
               "properties": {
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo de senha quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                  "description": "Borda do campo de senha quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                 }
               }
             },
@@ -4454,7 +4454,7 @@
               "properties": {
                 "opacity": {
                   "type": "string",
-                  "description": "Opacidade do campo de senha desabilitado. Padrão: {opacity.disabled}."
+                  "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
                 }
               }
             },
@@ -4912,7 +4912,7 @@
               "properties": {
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo do select. Padrão: {control.height.md}."
+                  "description": "Altura do campo do select. Padrão: {input.md.height}."
                 },
                 "gap": {
                   "type": "string",
@@ -4920,31 +4920,31 @@
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo do select. Padrão: {radius.control}."
+                  "description": "Raio do campo do select. Padrão: {input.radius}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo do select. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo do select. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo do select. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo do select. Padrão: {input.md.fontSize}."
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo do select. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo do select. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto do valor selecionado no campo do select. Padrão: {color.fg.default}."
+                  "description": "Texto do valor selecionado no campo do select. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo do select. Padrão: {color.line.strong}."
+                  "description": "Borda do campo do select. Padrão: {input.borderColor}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo do select. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo do select. Padrão: {input.duration}."
                 },
                 "focus": {
                   "type": "object",
@@ -4952,11 +4952,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do select em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo do select em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo do select. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo do select. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -4966,7 +4966,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo do select desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -4978,7 +4978,7 @@
               "properties": {
                 "color": {
                   "type": "string",
-                  "description": "Texto do placeholder do select. Padrão: {color.fg.subtle}."
+                  "description": "Texto do placeholder do select. Padrão: {input.placeholder.color}."
                 }
               }
             },
@@ -6094,7 +6094,7 @@
               "properties": {
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo do tree-select. Padrão: {control.height.md}."
+                  "description": "Altura do campo do tree-select. Padrão: {input.md.height}."
                 },
                 "gap": {
                   "type": "string",
@@ -6102,31 +6102,31 @@
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo do tree-select. Padrão: {radius.control}."
+                  "description": "Raio do campo do tree-select. Padrão: {input.radius}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo do tree-select. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo do tree-select. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo do tree-select. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo do tree-select. Padrão: {input.md.fontSize}."
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo do tree-select. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo do tree-select. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto dos nós selecionados no campo do tree-select. Padrão: {color.fg.default}."
+                  "description": "Texto dos nós selecionados no campo do tree-select. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo do tree-select. Padrão: {color.line.strong}."
+                  "description": "Borda do campo do tree-select. Padrão: {input.borderColor}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo do tree-select. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo do tree-select. Padrão: {input.duration}."
                 },
                 "focus": {
                   "type": "object",
@@ -6134,11 +6134,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo e do filtro do tree-select em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo e do filtro do tree-select em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -6148,7 +6148,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo do tree-select desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -6160,7 +6160,7 @@
               "properties": {
                 "color": {
                   "type": "string",
-                  "description": "Texto do placeholder do tree-select. Padrão: {color.fg.subtle}."
+                  "description": "Texto do placeholder do tree-select. Padrão: {input.placeholder.color}."
                 }
               }
             },
@@ -6296,35 +6296,35 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do auto-complete. Padrão: {control.height.md}."
+                      "description": "Altura do campo do auto-complete. Padrão: {input.md.height}."
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do auto-complete. Padrão: {radius.control}."
+                      "description": "Raio do campo do auto-complete. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do auto-complete. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do auto-complete. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do auto-complete. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do auto-complete. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do auto-complete. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do auto-complete. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto digitado no campo do auto-complete. Padrão: {color.fg.default}."
+                      "description": "Texto digitado no campo do auto-complete. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do auto-complete. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do auto-complete. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do auto-complete. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do auto-complete. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -6332,11 +6332,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do auto-complete em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do auto-complete em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do auto-complete. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do auto-complete. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -6346,7 +6346,7 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do auto-complete inválido. Padrão: {color.danger.default}."
+                          "description": "Borda do campo do auto-complete inválido. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -6356,7 +6356,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -7260,35 +7260,35 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do date-picker. Padrão: {control.height.md}."
+                      "description": "Altura do campo do date-picker. Padrão: {input.md.height}."
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do date-picker. Padrão: {radius.control}."
+                      "description": "Raio do campo do date-picker. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do date-picker. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do date-picker. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do date-picker. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do date-picker. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do date-picker. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do date-picker. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto da data no campo do date-picker. Padrão: {color.fg.default}."
+                      "description": "Texto da data no campo do date-picker. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do date-picker. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do date-picker. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do date-picker. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do date-picker. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -7296,11 +7296,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do date-picker em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do date-picker em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do date-picker. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do date-picker. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -7310,7 +7310,7 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do date-picker inválido. Padrão: {color.danger.default}."
+                          "description": "Borda do campo do date-picker inválido. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -7320,7 +7320,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do date-picker desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -8506,35 +8506,35 @@
               "properties": {
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo com máscara. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo com máscara. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo com máscara. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo com máscara. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo com máscara. Padrão: {color.line.strong}."
+                  "description": "Borda do campo com máscara. Padrão: {input.borderColor}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo com máscara. Padrão: {radius.control}."
+                  "description": "Raio do campo com máscara. Padrão: {input.radius}."
                 },
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo com máscara. Padrão: {control.height.md}."
+                  "description": "Altura do campo com máscara. Padrão: {input.md.height}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo com máscara. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo com máscara. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo com máscara. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo com máscara. Padrão: {input.md.fontSize}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo com máscara. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo com máscara. Padrão: {input.duration}."
                 },
                 "placeholder": {
                   "type": "object",
@@ -8542,7 +8542,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto de placeholder do campo com máscara. Padrão: {color.fg.subtle}."
+                      "description": "Texto de placeholder do campo com máscara. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -8552,11 +8552,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo com máscara em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo com máscara em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo com máscara. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo com máscara. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -8566,7 +8566,7 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo com máscara quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                      "description": "Borda do campo com máscara quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -8576,7 +8576,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo com máscara desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -8588,35 +8588,35 @@
               "properties": {
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo numérico. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo numérico. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo numérico. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo numérico. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo numérico. Padrão: {color.line.strong}."
+                  "description": "Borda do campo numérico. Padrão: {input.borderColor}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo numérico. Padrão: {radius.control}."
+                  "description": "Raio do campo numérico. Padrão: {input.radius}."
                 },
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo numérico. Padrão: {control.height.md}."
+                  "description": "Altura do campo numérico. Padrão: {input.md.height}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo numérico. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo numérico. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo numérico. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo numérico. Padrão: {input.md.fontSize}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo numérico. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo numérico. Padrão: {input.duration}."
                 },
                 "placeholder": {
                   "type": "object",
@@ -8624,7 +8624,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto de placeholder do campo numérico. Padrão: {color.fg.subtle}."
+                      "description": "Texto de placeholder do campo numérico. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -8634,11 +8634,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo numérico em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo numérico em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo numérico. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo numérico. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -8648,7 +8648,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo numérico desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 },
@@ -9100,7 +9100,7 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do multi-select. Padrão: {control.height.md}."
+                      "description": "Altura do campo do multi-select. Padrão: {input.md.height}."
                     },
                     "gap": {
                       "type": "string",
@@ -9108,31 +9108,31 @@
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do multi-select. Padrão: {radius.control}."
+                      "description": "Raio do campo do multi-select. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do multi-select. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do multi-select. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do multi-select. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do multi-select. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do multi-select. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do multi-select. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto dos valores selecionados no campo do multi-select. Padrão: {color.fg.default}."
+                      "description": "Texto dos valores selecionados no campo do multi-select. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do multi-select. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do multi-select. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do multi-select. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do multi-select. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -9140,11 +9140,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do multi-select em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do multi-select em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do multi-select. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do multi-select. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -9154,7 +9154,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do multi-select desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -9166,7 +9166,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto do placeholder do multi-select. Padrão: {color.fg.subtle}."
+                      "description": "Texto do placeholder do multi-select. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -9376,35 +9376,35 @@
               "properties": {
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo de senha. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo de senha. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo de senha. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo de senha. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo de senha. Padrão: {color.line.strong}."
+                  "description": "Borda do campo de senha. Padrão: {input.borderColor}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo de senha. Padrão: {radius.control}."
+                  "description": "Raio do campo de senha. Padrão: {input.radius}."
                 },
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo de senha. Padrão: {control.height.md}."
+                  "description": "Altura do campo de senha. Padrão: {input.md.height}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo de senha. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo de senha. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo de senha. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo de senha. Padrão: {input.md.fontSize}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo de senha. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo de senha. Padrão: {input.duration}."
                 },
                 "placeholder": {
                   "type": "object",
@@ -9412,7 +9412,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto de placeholder do campo de senha. Padrão: {color.fg.subtle}."
+                      "description": "Texto de placeholder do campo de senha. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -9422,11 +9422,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo de senha em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo de senha em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo de senha. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo de senha. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -9436,7 +9436,7 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo de senha quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                      "description": "Borda do campo de senha quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -9446,7 +9446,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo de senha desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 },
@@ -9904,7 +9904,7 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do select. Padrão: {control.height.md}."
+                      "description": "Altura do campo do select. Padrão: {input.md.height}."
                     },
                     "gap": {
                       "type": "string",
@@ -9912,31 +9912,31 @@
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do select. Padrão: {radius.control}."
+                      "description": "Raio do campo do select. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do select. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do select. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do select. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do select. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do select. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do select. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do valor selecionado no campo do select. Padrão: {color.fg.default}."
+                      "description": "Texto do valor selecionado no campo do select. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do select. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do select. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do select. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do select. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -9944,11 +9944,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do select em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do select em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do select. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do select. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -9958,7 +9958,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do select desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -9970,7 +9970,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto do placeholder do select. Padrão: {color.fg.subtle}."
+                      "description": "Texto do placeholder do select. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -11086,7 +11086,7 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do tree-select. Padrão: {control.height.md}."
+                      "description": "Altura do campo do tree-select. Padrão: {input.md.height}."
                     },
                     "gap": {
                       "type": "string",
@@ -11094,31 +11094,31 @@
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do tree-select. Padrão: {radius.control}."
+                      "description": "Raio do campo do tree-select. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do tree-select. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do tree-select. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do tree-select. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do tree-select. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do tree-select. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do tree-select. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto dos nós selecionados no campo do tree-select. Padrão: {color.fg.default}."
+                      "description": "Texto dos nós selecionados no campo do tree-select. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do tree-select. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do tree-select. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do tree-select. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do tree-select. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -11126,11 +11126,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo e do filtro do tree-select em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo e do filtro do tree-select em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -11140,7 +11140,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do tree-select desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -11152,7 +11152,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto do placeholder do tree-select. Padrão: {color.fg.subtle}."
+                      "description": "Texto do placeholder do tree-select. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -11290,35 +11290,35 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do auto-complete. Padrão: {control.height.md}."
+                      "description": "Altura do campo do auto-complete. Padrão: {input.md.height}."
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do auto-complete. Padrão: {radius.control}."
+                      "description": "Raio do campo do auto-complete. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do auto-complete. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do auto-complete. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do auto-complete. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do auto-complete. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do auto-complete. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do auto-complete. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto digitado no campo do auto-complete. Padrão: {color.fg.default}."
+                      "description": "Texto digitado no campo do auto-complete. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do auto-complete. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do auto-complete. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do auto-complete. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do auto-complete. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -11326,11 +11326,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do auto-complete em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do auto-complete em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do auto-complete. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do auto-complete. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -11340,7 +11340,7 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do auto-complete inválido. Padrão: {color.danger.default}."
+                          "description": "Borda do campo do auto-complete inválido. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -11350,7 +11350,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -12254,35 +12254,35 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do date-picker. Padrão: {control.height.md}."
+                      "description": "Altura do campo do date-picker. Padrão: {input.md.height}."
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do date-picker. Padrão: {radius.control}."
+                      "description": "Raio do campo do date-picker. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do date-picker. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do date-picker. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do date-picker. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do date-picker. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do date-picker. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do date-picker. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto da data no campo do date-picker. Padrão: {color.fg.default}."
+                      "description": "Texto da data no campo do date-picker. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do date-picker. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do date-picker. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do date-picker. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do date-picker. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -12290,11 +12290,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do date-picker em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do date-picker em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do date-picker. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do date-picker. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -12304,7 +12304,7 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do date-picker inválido. Padrão: {color.danger.default}."
+                          "description": "Borda do campo do date-picker inválido. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -12314,7 +12314,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do date-picker desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -13500,35 +13500,35 @@
               "properties": {
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo com máscara. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo com máscara. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo com máscara. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo com máscara. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo com máscara. Padrão: {color.line.strong}."
+                  "description": "Borda do campo com máscara. Padrão: {input.borderColor}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo com máscara. Padrão: {radius.control}."
+                  "description": "Raio do campo com máscara. Padrão: {input.radius}."
                 },
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo com máscara. Padrão: {control.height.md}."
+                  "description": "Altura do campo com máscara. Padrão: {input.md.height}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo com máscara. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo com máscara. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo com máscara. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo com máscara. Padrão: {input.md.fontSize}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo com máscara. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo com máscara. Padrão: {input.duration}."
                 },
                 "placeholder": {
                   "type": "object",
@@ -13536,7 +13536,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto de placeholder do campo com máscara. Padrão: {color.fg.subtle}."
+                      "description": "Texto de placeholder do campo com máscara. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -13546,11 +13546,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo com máscara em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo com máscara em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo com máscara. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo com máscara. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -13560,7 +13560,7 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo com máscara quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                      "description": "Borda do campo com máscara quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -13570,7 +13570,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo com máscara desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 }
@@ -13582,35 +13582,35 @@
               "properties": {
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo numérico. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo numérico. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo numérico. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo numérico. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo numérico. Padrão: {color.line.strong}."
+                  "description": "Borda do campo numérico. Padrão: {input.borderColor}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo numérico. Padrão: {radius.control}."
+                  "description": "Raio do campo numérico. Padrão: {input.radius}."
                 },
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo numérico. Padrão: {control.height.md}."
+                  "description": "Altura do campo numérico. Padrão: {input.md.height}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo numérico. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo numérico. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo numérico. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo numérico. Padrão: {input.md.fontSize}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo numérico. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo numérico. Padrão: {input.duration}."
                 },
                 "placeholder": {
                   "type": "object",
@@ -13618,7 +13618,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto de placeholder do campo numérico. Padrão: {color.fg.subtle}."
+                      "description": "Texto de placeholder do campo numérico. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -13628,11 +13628,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo numérico em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo numérico em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo numérico. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo numérico. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -13642,7 +13642,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo numérico desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 },
@@ -14094,7 +14094,7 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do multi-select. Padrão: {control.height.md}."
+                      "description": "Altura do campo do multi-select. Padrão: {input.md.height}."
                     },
                     "gap": {
                       "type": "string",
@@ -14102,31 +14102,31 @@
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do multi-select. Padrão: {radius.control}."
+                      "description": "Raio do campo do multi-select. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do multi-select. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do multi-select. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do multi-select. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do multi-select. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do multi-select. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do multi-select. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto dos valores selecionados no campo do multi-select. Padrão: {color.fg.default}."
+                      "description": "Texto dos valores selecionados no campo do multi-select. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do multi-select. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do multi-select. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do multi-select. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do multi-select. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -14134,11 +14134,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do multi-select em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do multi-select em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do multi-select. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do multi-select. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -14148,7 +14148,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do multi-select desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -14160,7 +14160,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto do placeholder do multi-select. Padrão: {color.fg.subtle}."
+                      "description": "Texto do placeholder do multi-select. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -14370,35 +14370,35 @@
               "properties": {
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo de senha. Padrão: {color.surface.1}."
+                  "description": "Fundo do campo de senha. Padrão: {input.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto digitado no campo de senha. Padrão: {color.fg.default}."
+                  "description": "Texto digitado no campo de senha. Padrão: {input.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo de senha. Padrão: {color.line.strong}."
+                  "description": "Borda do campo de senha. Padrão: {input.borderColor}."
                 },
                 "radius": {
                   "type": "string",
-                  "description": "Raio do campo de senha. Padrão: {radius.control}."
+                  "description": "Raio do campo de senha. Padrão: {input.radius}."
                 },
                 "height": {
                   "type": "string",
-                  "description": "Altura do campo de senha. Padrão: {control.height.md}."
+                  "description": "Altura do campo de senha. Padrão: {input.md.height}."
                 },
                 "paddingX": {
                   "type": "string",
-                  "description": "Padding horizontal do campo de senha. Padrão: {input.paddingX.md}."
+                  "description": "Padding horizontal do campo de senha. Padrão: {input.md.paddingX}."
                 },
                 "fontSize": {
                   "type": "string",
-                  "description": "Tamanho de fonte do campo de senha. Padrão: {text.md}."
+                  "description": "Tamanho de fonte do campo de senha. Padrão: {input.md.fontSize}."
                 },
                 "duration": {
                   "type": "string",
-                  "description": "Duração da transição de cor do campo de senha. Padrão: {duration.default}."
+                  "description": "Duração da transição de cor do campo de senha. Padrão: {input.duration}."
                 },
                 "placeholder": {
                   "type": "object",
@@ -14406,7 +14406,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto de placeholder do campo de senha. Padrão: {color.fg.subtle}."
+                      "description": "Texto de placeholder do campo de senha. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -14416,11 +14416,11 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo de senha em foco. Padrão: {color.focus}."
+                      "description": "Borda do campo de senha em foco. Padrão: {input.focus.borderColor}."
                     },
                     "ringColor": {
                       "type": "string",
-                      "description": "Anel de foco do campo de senha. Padrão: {color.focus}."
+                      "description": "Anel de foco do campo de senha. Padrão: {input.focus.ringColor}."
                     }
                   }
                 },
@@ -14430,7 +14430,7 @@
                   "properties": {
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo de senha quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                      "description": "Borda do campo de senha quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -14440,7 +14440,7 @@
                   "properties": {
                     "opacity": {
                       "type": "string",
-                      "description": "Opacidade do campo de senha desabilitado. Padrão: {opacity.disabled}."
+                      "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
                     }
                   }
                 },
@@ -14898,7 +14898,7 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do select. Padrão: {control.height.md}."
+                      "description": "Altura do campo do select. Padrão: {input.md.height}."
                     },
                     "gap": {
                       "type": "string",
@@ -14906,31 +14906,31 @@
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do select. Padrão: {radius.control}."
+                      "description": "Raio do campo do select. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do select. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do select. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do select. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do select. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do select. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do select. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do valor selecionado no campo do select. Padrão: {color.fg.default}."
+                      "description": "Texto do valor selecionado no campo do select. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do select. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do select. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do select. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do select. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -14938,11 +14938,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do select em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo do select em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo do select. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo do select. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -14952,7 +14952,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do select desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -14964,7 +14964,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto do placeholder do select. Padrão: {color.fg.subtle}."
+                      "description": "Texto do placeholder do select. Padrão: {input.placeholder.color}."
                     }
                   }
                 },
@@ -16080,7 +16080,7 @@
                   "properties": {
                     "height": {
                       "type": "string",
-                      "description": "Altura do campo do tree-select. Padrão: {control.height.md}."
+                      "description": "Altura do campo do tree-select. Padrão: {input.md.height}."
                     },
                     "gap": {
                       "type": "string",
@@ -16088,31 +16088,31 @@
                     },
                     "radius": {
                       "type": "string",
-                      "description": "Raio do campo do tree-select. Padrão: {radius.control}."
+                      "description": "Raio do campo do tree-select. Padrão: {input.radius}."
                     },
                     "paddingX": {
                       "type": "string",
-                      "description": "Padding horizontal do campo do tree-select. Padrão: {input.paddingX.md}."
+                      "description": "Padding horizontal do campo do tree-select. Padrão: {input.md.paddingX}."
                     },
                     "fontSize": {
                       "type": "string",
-                      "description": "Tamanho de fonte do campo do tree-select. Padrão: {text.md}."
+                      "description": "Tamanho de fonte do campo do tree-select. Padrão: {input.md.fontSize}."
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do tree-select. Padrão: {color.surface.1}."
+                      "description": "Fundo do campo do tree-select. Padrão: {input.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto dos nós selecionados no campo do tree-select. Padrão: {color.fg.default}."
+                      "description": "Texto dos nós selecionados no campo do tree-select. Padrão: {input.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do tree-select. Padrão: {color.line.strong}."
+                      "description": "Borda do campo do tree-select. Padrão: {input.borderColor}."
                     },
                     "duration": {
                       "type": "string",
-                      "description": "Duração da transição de cor do campo do tree-select. Padrão: {duration.default}."
+                      "description": "Duração da transição de cor do campo do tree-select. Padrão: {input.duration}."
                     },
                     "focus": {
                       "type": "object",
@@ -16120,11 +16120,11 @@
                       "properties": {
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo e do filtro do tree-select em foco. Padrão: {color.focus}."
+                          "description": "Borda do campo e do filtro do tree-select em foco. Padrão: {input.focus.borderColor}."
                         },
                         "ringColor": {
                           "type": "string",
-                          "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {color.focus}."
+                          "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {input.focus.ringColor}."
                         }
                       }
                     },
@@ -16134,7 +16134,7 @@
                       "properties": {
                         "opacity": {
                           "type": "string",
-                          "description": "Opacidade do campo do tree-select desabilitado. Padrão: {opacity.disabled}."
+                          "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
                         }
                       }
                     }
@@ -16146,7 +16146,7 @@
                   "properties": {
                     "color": {
                       "type": "string",
-                      "description": "Texto do placeholder do tree-select. Padrão: {color.fg.subtle}."
+                      "description": "Texto do placeholder do tree-select. Padrão: {input.placeholder.color}."
                     }
                   }
                 },

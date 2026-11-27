@@ -4,23 +4,23 @@ import { alpha, color, dimension, duration, fontWeight, number, shadow } from '.
 /** Tokens de `ui-date-picker`. */
 export const DATE_PICKER_TOKENS = {
   field: {
-    height: dimension('{control.height.md}', 'Altura do campo do date-picker.'),
-    radius: dimension('{radius.control}', 'Raio do campo do date-picker.'),
-    paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo do date-picker.'),
-    fontSize: dimension('{text.md}', 'Tamanho de fonte do campo do date-picker.'),
-    background: color('{color.surface.1}', 'Fundo do campo do date-picker.'),
-    color: color('{color.fg.default}', 'Texto da data no campo do date-picker.'),
-    borderColor: color('{color.line.strong}', 'Borda do campo do date-picker.'),
-    duration: duration('{duration.default}', 'Duração da transição de cor do campo do date-picker.'),
+    height: dimension('{input.md.height}', 'Altura do campo do date-picker.'),
+    radius: dimension('{input.radius}', 'Raio do campo do date-picker.'),
+    paddingX: dimension('{input.md.paddingX}', 'Padding horizontal do campo do date-picker.'),
+    fontSize: dimension('{input.md.fontSize}', 'Tamanho de fonte do campo do date-picker.'),
+    background: color('{input.background}', 'Fundo do campo do date-picker.'),
+    color: color('{input.color}', 'Texto da data no campo do date-picker.'),
+    borderColor: color('{input.borderColor}', 'Borda do campo do date-picker.'),
+    duration: duration('{input.duration}', 'Duração da transição de cor do campo do date-picker.'),
     focus: {
-      borderColor: color('{color.focus}', 'Borda do campo do date-picker em foco.'),
-      ringColor: color('{color.focus}', 'Anel de foco do campo do date-picker.'),
+      borderColor: color('{input.focus.borderColor}', 'Borda do campo do date-picker em foco.'),
+      ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo do date-picker.'),
     },
     invalid: {
-      borderColor: color('{color.danger.default}', 'Borda do campo do date-picker inválido.'),
+      borderColor: color('{input.invalid.borderColor}', 'Borda do campo do date-picker inválido.'),
     },
     disabled: {
-      opacity: number('{opacity.disabled}', 'Opacidade do campo do date-picker desabilitado.'),
+      opacity: number('{input.disabled.opacity}', 'Opacidade do campo do date-picker desabilitado.'),
     },
   },
   placeholder: {

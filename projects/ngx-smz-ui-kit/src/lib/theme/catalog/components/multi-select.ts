@@ -4,25 +4,25 @@ import { alpha, color, dimension, duration, number, shadow } from './helpers';
 /** Tokens de `ui-multi-select`. */
 export const MULTI_SELECT_TOKENS = {
   trigger: {
-    height: dimension('{control.height.md}', 'Altura do campo do multi-select.'),
+    height: dimension('{input.md.height}', 'Altura do campo do multi-select.'),
     gap: dimension('0.5rem', 'Espaço entre o valor, o botão de limpar e a seta do multi-select.'),
-    radius: dimension('{radius.control}', 'Raio do campo do multi-select.'),
-    paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo do multi-select.'),
-    fontSize: dimension('{text.md}', 'Tamanho de fonte do campo do multi-select.'),
-    background: color('{color.surface.1}', 'Fundo do campo do multi-select.'),
-    color: color('{color.fg.default}', 'Texto dos valores selecionados no campo do multi-select.'),
-    borderColor: color('{color.line.strong}', 'Borda do campo do multi-select.'),
-    duration: duration('{duration.default}', 'Duração da transição de cor do campo do multi-select.'),
+    radius: dimension('{input.radius}', 'Raio do campo do multi-select.'),
+    paddingX: dimension('{input.md.paddingX}', 'Padding horizontal do campo do multi-select.'),
+    fontSize: dimension('{input.md.fontSize}', 'Tamanho de fonte do campo do multi-select.'),
+    background: color('{input.background}', 'Fundo do campo do multi-select.'),
+    color: color('{input.color}', 'Texto dos valores selecionados no campo do multi-select.'),
+    borderColor: color('{input.borderColor}', 'Borda do campo do multi-select.'),
+    duration: duration('{input.duration}', 'Duração da transição de cor do campo do multi-select.'),
     focus: {
-      borderColor: color('{color.focus}', 'Borda do campo do multi-select em foco.'),
-      ringColor: color('{color.focus}', 'Anel de foco do campo do multi-select.'),
+      borderColor: color('{input.focus.borderColor}', 'Borda do campo do multi-select em foco.'),
+      ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo do multi-select.'),
     },
     disabled: {
-      opacity: number('{opacity.disabled}', 'Opacidade do campo do multi-select desabilitado.'),
+      opacity: number('{input.disabled.opacity}', 'Opacidade do campo do multi-select desabilitado.'),
     },
   },
   placeholder: {
-    color: color('{color.fg.subtle}', 'Texto do placeholder do multi-select.'),
+    color: color('{input.placeholder.color}', 'Texto do placeholder do multi-select.'),
   },
   clear: {
     radius: dimension('{radius.pill}', 'Raio do botão de limpar do multi-select.'),

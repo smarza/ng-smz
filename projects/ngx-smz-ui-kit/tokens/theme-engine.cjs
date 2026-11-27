@@ -79,23 +79,23 @@ function bySeverity(build2) {
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/auto-complete.ts
 var AUTO_COMPLETE_TOKENS = {
   field: {
-    height: dimension("{control.height.md}", "Altura do campo do auto-complete."),
-    radius: dimension("{radius.control}", "Raio do campo do auto-complete."),
-    paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo do auto-complete."),
-    fontSize: dimension("{text.md}", "Tamanho de fonte do campo do auto-complete."),
-    background: color("{color.surface.1}", "Fundo do campo do auto-complete."),
-    color: color("{color.fg.default}", "Texto digitado no campo do auto-complete."),
-    borderColor: color("{color.line.strong}", "Borda do campo do auto-complete."),
-    duration: duration("{duration.default}", "Duração da transição de cor do campo do auto-complete."),
+    height: dimension("{input.md.height}", "Altura do campo do auto-complete."),
+    radius: dimension("{input.radius}", "Raio do campo do auto-complete."),
+    paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo do auto-complete."),
+    fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo do auto-complete."),
+    background: color("{input.background}", "Fundo do campo do auto-complete."),
+    color: color("{input.color}", "Texto digitado no campo do auto-complete."),
+    borderColor: color("{input.borderColor}", "Borda do campo do auto-complete."),
+    duration: duration("{input.duration}", "Duração da transição de cor do campo do auto-complete."),
     focus: {
-      borderColor: color("{color.focus}", "Borda do campo do auto-complete em foco."),
-      ringColor: color("{color.focus}", "Anel de foco do campo do auto-complete.")
+      borderColor: color("{input.focus.borderColor}", "Borda do campo do auto-complete em foco."),
+      ringColor: color("{input.focus.ringColor}", "Anel de foco do campo do auto-complete.")
     },
     invalid: {
-      borderColor: color("{color.danger.default}", "Borda do campo do auto-complete inválido.")
+      borderColor: color("{input.invalid.borderColor}", "Borda do campo do auto-complete inválido.")
     },
     disabled: {
-      opacity: number("{opacity.disabled}", "Opacidade do campo do auto-complete desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do auto-complete desabilitado.")
     }
   },
   placeholder: {
@@ -265,23 +265,23 @@ var COLOR_PICKER_TOKENS = {
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/date-picker.ts
 var DATE_PICKER_TOKENS = {
   field: {
-    height: dimension("{control.height.md}", "Altura do campo do date-picker."),
-    radius: dimension("{radius.control}", "Raio do campo do date-picker."),
-    paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo do date-picker."),
-    fontSize: dimension("{text.md}", "Tamanho de fonte do campo do date-picker."),
-    background: color("{color.surface.1}", "Fundo do campo do date-picker."),
-    color: color("{color.fg.default}", "Texto da data no campo do date-picker."),
-    borderColor: color("{color.line.strong}", "Borda do campo do date-picker."),
-    duration: duration("{duration.default}", "Duração da transição de cor do campo do date-picker."),
+    height: dimension("{input.md.height}", "Altura do campo do date-picker."),
+    radius: dimension("{input.radius}", "Raio do campo do date-picker."),
+    paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo do date-picker."),
+    fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo do date-picker."),
+    background: color("{input.background}", "Fundo do campo do date-picker."),
+    color: color("{input.color}", "Texto da data no campo do date-picker."),
+    borderColor: color("{input.borderColor}", "Borda do campo do date-picker."),
+    duration: duration("{input.duration}", "Duração da transição de cor do campo do date-picker."),
     focus: {
-      borderColor: color("{color.focus}", "Borda do campo do date-picker em foco."),
-      ringColor: color("{color.focus}", "Anel de foco do campo do date-picker.")
+      borderColor: color("{input.focus.borderColor}", "Borda do campo do date-picker em foco."),
+      ringColor: color("{input.focus.ringColor}", "Anel de foco do campo do date-picker.")
     },
     invalid: {
-      borderColor: color("{color.danger.default}", "Borda do campo do date-picker inválido.")
+      borderColor: color("{input.invalid.borderColor}", "Borda do campo do date-picker inválido.")
     },
     disabled: {
-      opacity: number("{opacity.disabled}", "Opacidade do campo do date-picker desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do date-picker desabilitado.")
     }
   },
   placeholder: {
@@ -632,48 +632,48 @@ var INPUT_TOKENS = {
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/input-mask.ts
 var INPUT_MASK_TOKENS = {
-  background: color("{color.surface.1}", "Fundo do campo com máscara."),
-  color: color("{color.fg.default}", "Texto digitado no campo com máscara."),
-  borderColor: color("{color.line.strong}", "Borda do campo com máscara."),
-  radius: dimension("{radius.control}", "Raio do campo com máscara."),
-  height: dimension("{control.height.md}", "Altura do campo com máscara."),
-  paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo com máscara."),
-  fontSize: dimension("{text.md}", "Tamanho de fonte do campo com máscara."),
-  duration: duration("{duration.default}", "Duração da transição de cor do campo com máscara."),
+  background: color("{input.background}", "Fundo do campo com máscara."),
+  color: color("{input.color}", "Texto digitado no campo com máscara."),
+  borderColor: color("{input.borderColor}", "Borda do campo com máscara."),
+  radius: dimension("{input.radius}", "Raio do campo com máscara."),
+  height: dimension("{input.md.height}", "Altura do campo com máscara."),
+  paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo com máscara."),
+  fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo com máscara."),
+  duration: duration("{input.duration}", "Duração da transição de cor do campo com máscara."),
   placeholder: {
-    color: color("{color.fg.subtle}", "Texto de placeholder do campo com máscara.")
+    color: color("{input.placeholder.color}", "Texto de placeholder do campo com máscara.")
   },
   focus: {
-    borderColor: color("{color.focus}", "Borda do campo com máscara em foco."),
-    ringColor: color("{color.focus}", "Anel de foco do campo com máscara.")
+    borderColor: color("{input.focus.borderColor}", "Borda do campo com máscara em foco."),
+    ringColor: color("{input.focus.ringColor}", "Anel de foco do campo com máscara.")
   },
   invalid: {
-    borderColor: color("{color.danger.default}", "Borda do campo com máscara quando o controle está inválido e sujo.")
+    borderColor: color("{input.invalid.borderColor}", "Borda do campo com máscara quando o controle está inválido e sujo.")
   },
   disabled: {
-    opacity: number("{opacity.disabled}", "Opacidade do campo com máscara desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo com máscara desabilitado.")
   }
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/input-number.ts
 var INPUT_NUMBER_TOKENS = {
-  background: color("{color.surface.1}", "Fundo do campo numérico."),
-  color: color("{color.fg.default}", "Texto digitado no campo numérico."),
-  borderColor: color("{color.line.strong}", "Borda do campo numérico."),
-  radius: dimension("{radius.control}", "Raio do campo numérico."),
-  height: dimension("{control.height.md}", "Altura do campo numérico."),
-  paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo numérico."),
-  fontSize: dimension("{text.md}", "Tamanho de fonte do campo numérico."),
-  duration: duration("{duration.default}", "Duração da transição de cor do campo numérico."),
+  background: color("{input.background}", "Fundo do campo numérico."),
+  color: color("{input.color}", "Texto digitado no campo numérico."),
+  borderColor: color("{input.borderColor}", "Borda do campo numérico."),
+  radius: dimension("{input.radius}", "Raio do campo numérico."),
+  height: dimension("{input.md.height}", "Altura do campo numérico."),
+  paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo numérico."),
+  fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo numérico."),
+  duration: duration("{input.duration}", "Duração da transição de cor do campo numérico."),
   placeholder: {
-    color: color("{color.fg.subtle}", "Texto de placeholder do campo numérico.")
+    color: color("{input.placeholder.color}", "Texto de placeholder do campo numérico.")
   },
   focus: {
-    borderColor: color("{color.focus}", "Borda do campo numérico em foco."),
-    ringColor: color("{color.focus}", "Anel de foco do campo numérico.")
+    borderColor: color("{input.focus.borderColor}", "Borda do campo numérico em foco."),
+    ringColor: color("{input.focus.ringColor}", "Anel de foco do campo numérico.")
   },
   disabled: {
-    opacity: number("{opacity.disabled}", "Opacidade do campo numérico desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo numérico desabilitado.")
   },
   clear: {
     size: dimension("1.5rem", "Largura e altura do botão de limpar do campo numérico."),
@@ -807,25 +807,25 @@ var MENU_TOKENS = {
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/multi-select.ts
 var MULTI_SELECT_TOKENS = {
   trigger: {
-    height: dimension("{control.height.md}", "Altura do campo do multi-select."),
+    height: dimension("{input.md.height}", "Altura do campo do multi-select."),
     gap: dimension("0.5rem", "Espaço entre o valor, o botão de limpar e a seta do multi-select."),
-    radius: dimension("{radius.control}", "Raio do campo do multi-select."),
-    paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo do multi-select."),
-    fontSize: dimension("{text.md}", "Tamanho de fonte do campo do multi-select."),
-    background: color("{color.surface.1}", "Fundo do campo do multi-select."),
-    color: color("{color.fg.default}", "Texto dos valores selecionados no campo do multi-select."),
-    borderColor: color("{color.line.strong}", "Borda do campo do multi-select."),
-    duration: duration("{duration.default}", "Duração da transição de cor do campo do multi-select."),
+    radius: dimension("{input.radius}", "Raio do campo do multi-select."),
+    paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo do multi-select."),
+    fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo do multi-select."),
+    background: color("{input.background}", "Fundo do campo do multi-select."),
+    color: color("{input.color}", "Texto dos valores selecionados no campo do multi-select."),
+    borderColor: color("{input.borderColor}", "Borda do campo do multi-select."),
+    duration: duration("{input.duration}", "Duração da transição de cor do campo do multi-select."),
     focus: {
-      borderColor: color("{color.focus}", "Borda do campo do multi-select em foco."),
-      ringColor: color("{color.focus}", "Anel de foco do campo do multi-select.")
+      borderColor: color("{input.focus.borderColor}", "Borda do campo do multi-select em foco."),
+      ringColor: color("{input.focus.ringColor}", "Anel de foco do campo do multi-select.")
     },
     disabled: {
-      opacity: number("{opacity.disabled}", "Opacidade do campo do multi-select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado.")
     }
   },
   placeholder: {
-    color: color("{color.fg.subtle}", "Texto do placeholder do multi-select.")
+    color: color("{input.placeholder.color}", "Texto do placeholder do multi-select.")
   },
   clear: {
     radius: dimension("{radius.pill}", "Raio do botão de limpar do multi-select."),
@@ -887,26 +887,26 @@ var MULTI_SELECT_TOKENS = {
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/password.ts
 var PASSWORD_TOKENS = {
-  background: color("{color.surface.1}", "Fundo do campo de senha."),
-  color: color("{color.fg.default}", "Texto digitado no campo de senha."),
-  borderColor: color("{color.line.strong}", "Borda do campo de senha."),
-  radius: dimension("{radius.control}", "Raio do campo de senha."),
-  height: dimension("{control.height.md}", "Altura do campo de senha."),
-  paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo de senha."),
-  fontSize: dimension("{text.md}", "Tamanho de fonte do campo de senha."),
-  duration: duration("{duration.default}", "Duração da transição de cor do campo de senha."),
+  background: color("{input.background}", "Fundo do campo de senha."),
+  color: color("{input.color}", "Texto digitado no campo de senha."),
+  borderColor: color("{input.borderColor}", "Borda do campo de senha."),
+  radius: dimension("{input.radius}", "Raio do campo de senha."),
+  height: dimension("{input.md.height}", "Altura do campo de senha."),
+  paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo de senha."),
+  fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo de senha."),
+  duration: duration("{input.duration}", "Duração da transição de cor do campo de senha."),
   placeholder: {
-    color: color("{color.fg.subtle}", "Texto de placeholder do campo de senha.")
+    color: color("{input.placeholder.color}", "Texto de placeholder do campo de senha.")
   },
   focus: {
-    borderColor: color("{color.focus}", "Borda do campo de senha em foco."),
-    ringColor: color("{color.focus}", "Anel de foco do campo de senha.")
+    borderColor: color("{input.focus.borderColor}", "Borda do campo de senha em foco."),
+    ringColor: color("{input.focus.ringColor}", "Anel de foco do campo de senha.")
   },
   invalid: {
-    borderColor: color("{color.danger.default}", "Borda do campo de senha quando o controle está inválido e sujo.")
+    borderColor: color("{input.invalid.borderColor}", "Borda do campo de senha quando o controle está inválido e sujo.")
   },
   disabled: {
-    opacity: number("{opacity.disabled}", "Opacidade do campo de senha desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo de senha desabilitado.")
   },
   toggle: {
     radius: dimension("{radius.control}", "Raio do lado direito do botão que mostra ou oculta a senha."),
@@ -1044,25 +1044,25 @@ var RADIO_BUTTON_TOKENS = {
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/select.ts
 var SELECT_TOKENS = {
   trigger: {
-    height: dimension("{control.height.md}", "Altura do campo do select."),
+    height: dimension("{input.md.height}", "Altura do campo do select."),
     gap: dimension("0.5rem", "Espaço entre o valor, o botão de limpar e a seta do select."),
-    radius: dimension("{radius.control}", "Raio do campo do select."),
-    paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo do select."),
-    fontSize: dimension("{text.md}", "Tamanho de fonte do campo do select."),
-    background: color("{color.surface.1}", "Fundo do campo do select."),
-    color: color("{color.fg.default}", "Texto do valor selecionado no campo do select."),
-    borderColor: color("{color.line.strong}", "Borda do campo do select."),
-    duration: duration("{duration.default}", "Duração da transição de cor do campo do select."),
+    radius: dimension("{input.radius}", "Raio do campo do select."),
+    paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo do select."),
+    fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo do select."),
+    background: color("{input.background}", "Fundo do campo do select."),
+    color: color("{input.color}", "Texto do valor selecionado no campo do select."),
+    borderColor: color("{input.borderColor}", "Borda do campo do select."),
+    duration: duration("{input.duration}", "Duração da transição de cor do campo do select."),
     focus: {
-      borderColor: color("{color.focus}", "Borda do campo do select em foco."),
-      ringColor: color("{color.focus}", "Anel de foco do campo do select.")
+      borderColor: color("{input.focus.borderColor}", "Borda do campo do select em foco."),
+      ringColor: color("{input.focus.ringColor}", "Anel de foco do campo do select.")
     },
     disabled: {
-      opacity: number("{opacity.disabled}", "Opacidade do campo do select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado.")
     }
   },
   placeholder: {
-    color: color("{color.fg.subtle}", "Texto do placeholder do select.")
+    color: color("{input.placeholder.color}", "Texto do placeholder do select.")
   },
   clear: {
     radius: dimension("{radius.pill}", "Raio do botão de limpar do select."),
@@ -1363,25 +1363,25 @@ var TOOLTIP_TOKENS = {
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tree-select.ts
 var TREE_SELECT_TOKENS = {
   trigger: {
-    height: dimension("{control.height.md}", "Altura do campo do tree-select."),
+    height: dimension("{input.md.height}", "Altura do campo do tree-select."),
     gap: dimension("0.5rem", "Espaço entre o valor, o botão de limpar e a seta do tree-select."),
-    radius: dimension("{radius.control}", "Raio do campo do tree-select."),
-    paddingX: dimension("{input.paddingX.md}", "Padding horizontal do campo do tree-select."),
-    fontSize: dimension("{text.md}", "Tamanho de fonte do campo do tree-select."),
-    background: color("{color.surface.1}", "Fundo do campo do tree-select."),
-    color: color("{color.fg.default}", "Texto dos nós selecionados no campo do tree-select."),
-    borderColor: color("{color.line.strong}", "Borda do campo do tree-select."),
-    duration: duration("{duration.default}", "Duração da transição de cor do campo do tree-select."),
+    radius: dimension("{input.radius}", "Raio do campo do tree-select."),
+    paddingX: dimension("{input.md.paddingX}", "Padding horizontal do campo do tree-select."),
+    fontSize: dimension("{input.md.fontSize}", "Tamanho de fonte do campo do tree-select."),
+    background: color("{input.background}", "Fundo do campo do tree-select."),
+    color: color("{input.color}", "Texto dos nós selecionados no campo do tree-select."),
+    borderColor: color("{input.borderColor}", "Borda do campo do tree-select."),
+    duration: duration("{input.duration}", "Duração da transição de cor do campo do tree-select."),
     focus: {
-      borderColor: color("{color.focus}", "Borda do campo e do filtro do tree-select em foco."),
-      ringColor: color("{color.focus}", "Anel de foco do campo e do filtro do tree-select.")
+      borderColor: color("{input.focus.borderColor}", "Borda do campo e do filtro do tree-select em foco."),
+      ringColor: color("{input.focus.ringColor}", "Anel de foco do campo e do filtro do tree-select.")
     },
     disabled: {
-      opacity: number("{opacity.disabled}", "Opacidade do campo do tree-select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado.")
     }
   },
   placeholder: {
-    color: color("{color.fg.subtle}", "Texto do placeholder do tree-select.")
+    color: color("{input.placeholder.color}", "Texto do placeholder do tree-select.")
   },
   clear: {
     radius: dimension("{radius.pill}", "Raio do botão de limpar do tree-select."),

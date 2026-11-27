@@ -4,23 +4,23 @@ import { color, dimension, duration, number, shadow } from './helpers';
 /** Tokens de `ui-auto-complete`. */
 export const AUTO_COMPLETE_TOKENS = {
   field: {
-    height: dimension('{control.height.md}', 'Altura do campo do auto-complete.'),
-    radius: dimension('{radius.control}', 'Raio do campo do auto-complete.'),
-    paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo do auto-complete.'),
-    fontSize: dimension('{text.md}', 'Tamanho de fonte do campo do auto-complete.'),
-    background: color('{color.surface.1}', 'Fundo do campo do auto-complete.'),
-    color: color('{color.fg.default}', 'Texto digitado no campo do auto-complete.'),
-    borderColor: color('{color.line.strong}', 'Borda do campo do auto-complete.'),
-    duration: duration('{duration.default}', 'Duração da transição de cor do campo do auto-complete.'),
+    height: dimension('{input.md.height}', 'Altura do campo do auto-complete.'),
+    radius: dimension('{input.radius}', 'Raio do campo do auto-complete.'),
+    paddingX: dimension('{input.md.paddingX}', 'Padding horizontal do campo do auto-complete.'),
+    fontSize: dimension('{input.md.fontSize}', 'Tamanho de fonte do campo do auto-complete.'),
+    background: color('{input.background}', 'Fundo do campo do auto-complete.'),
+    color: color('{input.color}', 'Texto digitado no campo do auto-complete.'),
+    borderColor: color('{input.borderColor}', 'Borda do campo do auto-complete.'),
+    duration: duration('{input.duration}', 'Duração da transição de cor do campo do auto-complete.'),
     focus: {
-      borderColor: color('{color.focus}', 'Borda do campo do auto-complete em foco.'),
-      ringColor: color('{color.focus}', 'Anel de foco do campo do auto-complete.'),
+      borderColor: color('{input.focus.borderColor}', 'Borda do campo do auto-complete em foco.'),
+      ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo do auto-complete.'),
     },
     invalid: {
-      borderColor: color('{color.danger.default}', 'Borda do campo do auto-complete inválido.'),
+      borderColor: color('{input.invalid.borderColor}', 'Borda do campo do auto-complete inválido.'),
     },
     disabled: {
-      opacity: number('{opacity.disabled}', 'Opacidade do campo do auto-complete desabilitado.'),
+      opacity: number('{input.disabled.opacity}', 'Opacidade do campo do auto-complete desabilitado.'),
     },
   },
   placeholder: {
