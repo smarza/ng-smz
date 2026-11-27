@@ -57,6 +57,43 @@
             }
         }
 
+        /* Menu slim: a área principal recua a largura do painel estreito mais a margem. */
+        &.layout-slim {
+            .layout-main-container {
+                margin-left: calc(var(--smz-layout-sidebar-slim-width, 6rem) + 2rem);
+            }
+        }
+
+        /* Menu horizontal: a área principal começa abaixo da topbar e da barra do menu. */
+        &.layout-horizontal:not(.layout-sidebar-hidden) {
+            .layout-main-container {
+                padding-top: calc(var(--smz-layout-topbar-height, 4rem) + var(--smz-layout-sidebar-horizontal-height, 4rem) + 2rem);
+            }
+
+            /* Layout por rota (`_core.scss`): sem topbar a barra sobe; com `contentPadding` sai o espaçamento da casca. */
+            &.layout-topbar-hidden .layout-main-container {
+                padding-top: calc(var(--smz-layout-sidebar-horizontal-height, 4rem) + 2rem);
+            }
+
+            &.layout-route-padding.layout-route-padding.layout-route-padding {
+                .layout-main-container {
+                    padding-top: calc(var(--smz-layout-topbar-height, 4rem) + var(--smz-layout-sidebar-horizontal-height, 4rem));
+                }
+
+                &.layout-topbar-hidden .layout-main-container {
+                    padding-top: var(--smz-layout-sidebar-horizontal-height, 4rem);
+                }
+            }
+        }
+
+        /* Nos dois modos o menu fica sempre à vista: o alternador da topbar só aparece quando o menu vira gaveta. */
+        &.layout-slim,
+        &.layout-horizontal {
+            .layout-topbar-logo-container .layout-menu-button {
+                display: none;
+            }
+        }
+
         &.layout-sidebar-hidden {
             .layout-main-container {
                 margin-left: 0;

@@ -65,6 +65,11 @@ export const LAYOUT_TOKENS = {
     avatar: {
       radius: dimension('{radius.pill}', 'Raio do avatar de perfil na topbar.'),
     },
+    profile: {
+      fontSize: dimension('{text.md}', 'Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar.'),
+      fontWeight: fontWeight('500', 'Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar.'),
+      color: color('{color.fg.default}', 'Texto da mensagem e do nome do usuário ao lado do perfil na topbar.'),
+    },
   },
   sidebar: {
     width: dimension('20rem', 'Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem.'),
@@ -73,6 +78,12 @@ export const LAYOUT_TOKENS = {
     overlay: {
       borderColor: color('{color.line.default}', 'Cor da borda direita da sidebar em modo overlay.'),
       duration: duration('0.4s', 'Duração do deslize da sidebar em modo overlay e no menu móvel.'),
+    },
+    slim: {
+      width: dimension('6rem', 'Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem.'),
+    },
+    horizontal: {
+      height: dimension('4rem', 'Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela.'),
     },
   },
   menu: {
@@ -130,5 +141,37 @@ export const LAYOUT_TOKENS = {
     color: color('{color.primary.default}', 'Cor dos anéis da tela de pré-carregamento.'),
     radius: dimension('50%', 'Raio dos anéis da tela de pré-carregamento.'),
     borderWidth: dimension('1em', 'Espessura dos anéis da tela de pré-carregamento.'),
+    box: {
+      background: color('{color.surface.1}', 'Fundo da caixa do loader da casca (`app-loader`).'),
+      borderColor: color('{color.line.default}', 'Cor da borda da caixa do loader da casca.'),
+      radius: dimension('{radius.pill}', 'Raio da caixa do loader da casca.'),
+      shadow: shadow('{shadow.overlay}', 'Sombra da caixa do loader da casca.'),
+    },
+    spinner: {
+      background: color('{color.primary.default}', 'Fundo do círculo do indicador (`cube` ou `square`) do loader da casca.'),
+      color: color('{color.primary.contrast}', 'Cor dos cubos e do quadrado do indicador do loader da casca.'),
+      radius: dimension('{radius.pill}', 'Raio do círculo do indicador do loader da casca.'),
+    },
+    title: {
+      fontSize: dimension('{text.xl}', 'Tamanho de fonte do título do loader da casca.'),
+      fontWeight: fontWeight('700', 'Peso de fonte do título do loader da casca.'),
+      color: color('{color.fg.default}', 'Texto do título do loader da casca.'),
+    },
+    message: {
+      fontSize: dimension('{text.md}', 'Tamanho de fonte da mensagem do loader da casca.'),
+      color: color('{color.fg.muted}', 'Texto da mensagem do loader da casca.'),
+    },
+  },
+  assistance: {
+    button: {
+      size: dimension('3.5rem', 'Largura e altura do botão flutuante da assistência.'),
+      background: color('{color.primary.default}', 'Fundo do botão flutuante da assistência.'),
+      color: color('{color.primary.contrast}', 'Ícone do botão flutuante da assistência.'),
+      radius: dimension('{radius.pill}', 'Raio do botão flutuante da assistência.'),
+      shadow: shadow('{shadow.overlay}', 'Sombra do botão flutuante da assistência.'),
+      icon: {
+        fontSize: dimension('1.5rem', 'Tamanho do ícone do botão flutuante da assistência.'),
+      },
+    },
   },
 } satisfies SmzTokenGroup;

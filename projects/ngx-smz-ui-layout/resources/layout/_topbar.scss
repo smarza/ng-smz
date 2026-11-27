@@ -124,6 +124,39 @@
         border-left: 1px solid var(--smz-layout-topbar-separator-border-color, var(--smz-line));
         margin: 0 1rem;
     }
+
+    /* Conteúdo extra projetado pelo app (`smzTemplate="headerExtras"`). */
+    .layout-topbar-extras {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 1rem;
+        min-width: 0;
+    }
+
+    /* Sino de notificações do core (`topbar.showNotifications`). */
+    .layout-topbar-notifications {
+        display: inline-flex;
+        align-items: center;
+        align-self: center;
+    }
+
+    /* Mensagem e nome do usuário ao lado do avatar ou do ícone de perfil. */
+    .layout-topbar-profile-text {
+        align-self: center;
+        max-width: 16rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: var(--smz-layout-topbar-profile-font-size, var(--smz-text-md));
+        font-weight: var(--smz-layout-topbar-profile-font-weight, 500);
+        color: var(--smz-layout-topbar-profile-color, var(--smz-fg));
+        cursor: pointer;
+
+        &:focus-visible {
+            @include focused();
+        }
+    }
 }
 
 /*
@@ -198,6 +231,10 @@
         }
 
         .topbar-separator {
+            display: none;
+        }
+
+        .layout-topbar-profile-text {
             display: none;
         }
     }

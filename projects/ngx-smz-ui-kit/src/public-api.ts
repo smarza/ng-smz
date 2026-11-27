@@ -75,6 +75,7 @@ export * from './lib/theme/catalog/catalog';
 export * from './lib/theme/engine/theme.models';
 export * from './lib/theme/engine/define';
 export * from './lib/theme/engine/to-css';
+export * from './lib/theme/presets/index';
 export * from './lib/theme/engine/color';
 export * from './lib/theme/generated/theme-types';
 export * from './lib/card/card.component';

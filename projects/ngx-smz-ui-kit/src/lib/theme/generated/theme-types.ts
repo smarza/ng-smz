@@ -3463,6 +3463,14 @@ export interface SmzComponentsTheme {
         /** Raio do avatar de perfil na topbar. Padrão: `{radius.pill}`. Variável CSS: `--smz-layout-topbar-avatar-radius`. */
         radius?: string;
       };
+      profile?: {
+        /** Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: `{text.md}`. Variável CSS: `--smz-layout-topbar-profile-font-size`. */
+        fontSize?: string;
+        /** Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: `500`. Variável CSS: `--smz-layout-topbar-profile-font-weight`. */
+        fontWeight?: string;
+        /** Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-topbar-profile-color`. */
+        color?: string;
+      };
     };
     sidebar?: {
       /** Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem. Padrão: `20rem`. Variável CSS: `--smz-layout-sidebar-width`. */
@@ -3476,6 +3484,14 @@ export interface SmzComponentsTheme {
         borderColor?: string;
         /** Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: `0.4s`. Variável CSS: `--smz-layout-sidebar-overlay-duration`. */
         duration?: string;
+      };
+      slim?: {
+        /** Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem. Padrão: `6rem`. Variável CSS: `--smz-layout-sidebar-slim-width`. */
+        width?: string;
+      };
+      horizontal?: {
+        /** Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: `4rem`. Variável CSS: `--smz-layout-sidebar-horizontal-height`. */
+        height?: string;
       };
     };
     menu?: {
@@ -3575,6 +3591,56 @@ export interface SmzComponentsTheme {
       radius?: string;
       /** Espessura dos anéis da tela de pré-carregamento. Padrão: `1em`. Variável CSS: `--smz-layout-preloader-border-width`. */
       borderWidth?: string;
+      box?: {
+        /** Fundo da caixa do loader da casca (`app-loader`). Padrão: `{color.surface.1}`. Variável CSS: `--smz-layout-preloader-box-background`. */
+        background?: string;
+        /** Cor da borda da caixa do loader da casca. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-preloader-box-border-color`. */
+        borderColor?: string;
+        /** Raio da caixa do loader da casca. Padrão: `{radius.pill}`. Variável CSS: `--smz-layout-preloader-box-radius`. */
+        radius?: string;
+        /** Sombra da caixa do loader da casca. Padrão: `{shadow.overlay}`. Variável CSS: `--smz-layout-preloader-box-shadow`. */
+        shadow?: string;
+      };
+      spinner?: {
+        /** Fundo do círculo do indicador (`cube` ou `square`) do loader da casca. Padrão: `{color.primary.default}`. Variável CSS: `--smz-layout-preloader-spinner-background`. */
+        background?: string;
+        /** Cor dos cubos e do quadrado do indicador do loader da casca. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-layout-preloader-spinner-color`. */
+        color?: string;
+        /** Raio do círculo do indicador do loader da casca. Padrão: `{radius.pill}`. Variável CSS: `--smz-layout-preloader-spinner-radius`. */
+        radius?: string;
+      };
+      title?: {
+        /** Tamanho de fonte do título do loader da casca. Padrão: `{text.xl}`. Variável CSS: `--smz-layout-preloader-title-font-size`. */
+        fontSize?: string;
+        /** Peso de fonte do título do loader da casca. Padrão: `700`. Variável CSS: `--smz-layout-preloader-title-font-weight`. */
+        fontWeight?: string;
+        /** Texto do título do loader da casca. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-preloader-title-color`. */
+        color?: string;
+      };
+      message?: {
+        /** Tamanho de fonte da mensagem do loader da casca. Padrão: `{text.md}`. Variável CSS: `--smz-layout-preloader-message-font-size`. */
+        fontSize?: string;
+        /** Texto da mensagem do loader da casca. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-layout-preloader-message-color`. */
+        color?: string;
+      };
+    };
+    assistance?: {
+      button?: {
+        /** Largura e altura do botão flutuante da assistência. Padrão: `3.5rem`. Variável CSS: `--smz-layout-assistance-button-size`. */
+        size?: string;
+        /** Fundo do botão flutuante da assistência. Padrão: `{color.primary.default}`. Variável CSS: `--smz-layout-assistance-button-background`. */
+        background?: string;
+        /** Ícone do botão flutuante da assistência. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-layout-assistance-button-color`. */
+        color?: string;
+        /** Raio do botão flutuante da assistência. Padrão: `{radius.pill}`. Variável CSS: `--smz-layout-assistance-button-radius`. */
+        radius?: string;
+        /** Sombra do botão flutuante da assistência. Padrão: `{shadow.overlay}`. Variável CSS: `--smz-layout-assistance-button-shadow`. */
+        shadow?: string;
+        icon?: {
+          /** Tamanho do ícone do botão flutuante da assistência. Padrão: `1.5rem`. Variável CSS: `--smz-layout-assistance-button-icon-font-size`. */
+          fontSize?: string;
+        };
+      };
     };
   };
   layoutErrors?: {

@@ -16,6 +16,10 @@ interface ShellScene {
  * A área principal fica vazia: o conteúdo do shell vem do `<router-outlet>`, que aqui não tem rota filha.
  * As regras de `max-width: 991px` (menu móvel) dependem da viewport, não da caixa, e não são cobertas.
  *
+ * As cenas `loader*`, `route-*` e `assistance` mostram o que a casca monta por configuração (`withLoader`,
+ * `withAssistance`) e o layout por rota. O palco não navega: o `data.layout` da cena entra por `routeLayout`, que o
+ * palco impõe com `RouteLayoutService.set()`.
+ *
  * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
  * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
  * caixa com o mesmo atributo do palco.
@@ -106,6 +110,51 @@ export class LayoutShellGalleryEntryComponent {
       section: 'Sem sidebar',
       label: 'showSidebar false · topbar sem alternador de menu',
       config: { ...this.base, topbar: { ...GALLERY_TOPBAR, showMenuToggle: false }, layout: { menuMode: 'static', showSidebar: false } },
+    },
+    'menu-horizontal': {
+      section: 'Menu horizontal',
+      label: 'menuMode horizontal · barra abaixo da topbar, alternador de menu oculto, área principal abaixo da barra',
+      config: { ...this.base, layout: { menuMode: 'horizontal' } },
+    },
+    'menu-slim': {
+      section: 'Menu slim',
+      label: 'menuMode slim · sidebar só com ícones, alternador de menu oculto, área principal recuada pela largura slim',
+      config: { ...this.base, layout: { menuMode: 'slim' } },
+    },
+    'sidebar-width': {
+      section: 'Largura da sidebar pela configuração',
+      label: 'menuMode static · sidebarWidth 14rem (sobrescreve o token layout.sidebar.width)',
+      config: { ...this.base, layout: { menuMode: 'static', sidebarWidth: '14rem' } },
+    },
+    loader: {
+      section: 'Loader da casca: cube',
+      label: 'withLoader · type cube · título e mensagem padrão (os cubos pulsam com a animação)',
+      config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'cube' } },
+    },
+    'loader-square': {
+      section: 'Loader da casca: square',
+      label: 'withLoader · type square · título e mensagem da configuração',
+      config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'square', title: 'Gestão Comercial', message: 'Carregando os cadastros da sua unidade' } },
+    },
+    'route-full': {
+      section: 'Layout por rota: full',
+      label: 'data.layout · mode full · hideFooter · contentPadding 0 · contentStyleClass bg-ui-surface-1',
+      config: { ...this.base, layout: { menuMode: 'static' }, routeLayout: { mode: 'full', hideFooter: true, contentPadding: '0', contentStyleClass: 'bg-ui-surface-1' } },
+    },
+    'route-topbar-only': {
+      section: 'Layout por rota: topbar-only',
+      label: 'data.layout · mode topbar-only · sem menu e sem rodapé',
+      config: { ...this.base, topbar: { ...GALLERY_TOPBAR, showMenuToggle: false }, layout: { menuMode: 'static' }, routeLayout: { mode: 'topbar-only' } },
+    },
+    'route-menu-only': {
+      section: 'Layout por rota: menu-only',
+      label: 'data.layout · mode menu-only · sem topbar e sem rodapé',
+      config: { ...this.base, layout: { menuMode: 'static' }, routeLayout: { mode: 'menu-only' } },
+    },
+    assistance: {
+      section: 'Assistência',
+      label: 'withAssistance · botão flutuante em right-bottom (o painel abre em um overlay, fora do palco)',
+      config: { ...this.base, layout: { menuMode: 'static' }, assistance: { buttonPosition: 'right-bottom', position: 'right' } },
     },
   };
 

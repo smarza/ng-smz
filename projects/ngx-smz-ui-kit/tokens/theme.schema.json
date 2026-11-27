@@ -8471,6 +8471,24 @@
                       "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
                     }
                   }
+                },
+                "profile": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {text.md}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: 500."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {color.fg.default}."
+                    }
+                  }
                 }
               }
             },
@@ -8501,6 +8519,26 @@
                     "duration": {
                       "type": "string",
                       "description": "Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: 0.4s."
+                    }
+                  }
+                },
+                "slim": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem. Padrão: 6rem."
+                    }
+                  }
+                },
+                "horizontal": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: 4rem."
                     }
                   }
                 }
@@ -8737,6 +8775,120 @@
                 "borderWidth": {
                   "type": "string",
                   "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                },
+                "box": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da caixa do loader da casca (`app-loader`). Padrão: {color.surface.1}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da borda da caixa do loader da casca. Padrão: {color.line.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da caixa do loader da casca. Padrão: {radius.pill}."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra da caixa do loader da casca. Padrão: {shadow.overlay}."
+                    }
+                  }
+                },
+                "spinner": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do círculo do indicador (`cube` ou `square`) do loader da casca. Padrão: {color.primary.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Cor dos cubos e do quadrado do indicador do loader da casca. Padrão: {color.primary.contrast}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do círculo do indicador do loader da casca. Padrão: {radius.pill}."
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do loader da casca. Padrão: {text.xl}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título do loader da casca. Padrão: 700."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do título do loader da casca. Padrão: {color.fg.default}."
+                    }
+                  }
+                },
+                "message": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da mensagem do loader da casca. Padrão: {text.md}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto da mensagem do loader da casca. Padrão: {color.fg.muted}."
+                    }
+                  }
+                }
+              }
+            },
+            "assistance": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "button": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do botão flutuante da assistência. Padrão: 3.5rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão flutuante da assistência. Padrão: {color.primary.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone do botão flutuante da assistência. Padrão: {color.primary.contrast}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão flutuante da assistência. Padrão: {radius.pill}."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra do botão flutuante da assistência. Padrão: {shadow.overlay}."
+                    },
+                    "icon": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho do ícone do botão flutuante da assistência. Padrão: 1.5rem."
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -18535,6 +18687,24 @@
                           "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
                         }
                       }
+                    },
+                    "profile": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {text.md}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: 500."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {color.fg.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -18565,6 +18735,26 @@
                         "duration": {
                           "type": "string",
                           "description": "Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: 0.4s."
+                        }
+                      }
+                    },
+                    "slim": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem. Padrão: 6rem."
+                        }
+                      }
+                    },
+                    "horizontal": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: 4rem."
                         }
                       }
                     }
@@ -18801,6 +18991,120 @@
                     "borderWidth": {
                       "type": "string",
                       "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                    },
+                    "box": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da caixa do loader da casca (`app-loader`). Padrão: {color.surface.1}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor da borda da caixa do loader da casca. Padrão: {color.line.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da caixa do loader da casca. Padrão: {radius.pill}."
+                        },
+                        "shadow": {
+                          "type": "string",
+                          "description": "Sombra da caixa do loader da casca. Padrão: {shadow.overlay}."
+                        }
+                      }
+                    },
+                    "spinner": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do círculo do indicador (`cube` ou `square`) do loader da casca. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Cor dos cubos e do quadrado do indicador do loader da casca. Padrão: {color.primary.contrast}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do círculo do indicador do loader da casca. Padrão: {radius.pill}."
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título do loader da casca. Padrão: {text.xl}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do título do loader da casca. Padrão: 700."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do título do loader da casca. Padrão: {color.fg.default}."
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte da mensagem do loader da casca. Padrão: {text.md}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da mensagem do loader da casca. Padrão: {color.fg.muted}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "assistance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "button": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Largura e altura do botão flutuante da assistência. Padrão: 3.5rem."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão flutuante da assistência. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone do botão flutuante da assistência. Padrão: {color.primary.contrast}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do botão flutuante da assistência. Padrão: {radius.pill}."
+                        },
+                        "shadow": {
+                          "type": "string",
+                          "description": "Sombra do botão flutuante da assistência. Padrão: {shadow.overlay}."
+                        },
+                        "icon": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho do ícone do botão flutuante da assistência. Padrão: 1.5rem."
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -28601,6 +28905,24 @@
                           "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
                         }
                       }
+                    },
+                    "profile": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {text.md}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: 500."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {color.fg.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -28631,6 +28953,26 @@
                         "duration": {
                           "type": "string",
                           "description": "Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: 0.4s."
+                        }
+                      }
+                    },
+                    "slim": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem. Padrão: 6rem."
+                        }
+                      }
+                    },
+                    "horizontal": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: 4rem."
                         }
                       }
                     }
@@ -28867,6 +29209,120 @@
                     "borderWidth": {
                       "type": "string",
                       "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                    },
+                    "box": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da caixa do loader da casca (`app-loader`). Padrão: {color.surface.1}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor da borda da caixa do loader da casca. Padrão: {color.line.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da caixa do loader da casca. Padrão: {radius.pill}."
+                        },
+                        "shadow": {
+                          "type": "string",
+                          "description": "Sombra da caixa do loader da casca. Padrão: {shadow.overlay}."
+                        }
+                      }
+                    },
+                    "spinner": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do círculo do indicador (`cube` ou `square`) do loader da casca. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Cor dos cubos e do quadrado do indicador do loader da casca. Padrão: {color.primary.contrast}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do círculo do indicador do loader da casca. Padrão: {radius.pill}."
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título do loader da casca. Padrão: {text.xl}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do título do loader da casca. Padrão: 700."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do título do loader da casca. Padrão: {color.fg.default}."
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte da mensagem do loader da casca. Padrão: {text.md}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da mensagem do loader da casca. Padrão: {color.fg.muted}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "assistance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "button": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Largura e altura do botão flutuante da assistência. Padrão: 3.5rem."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão flutuante da assistência. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone do botão flutuante da assistência. Padrão: {color.primary.contrast}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do botão flutuante da assistência. Padrão: {radius.pill}."
+                        },
+                        "shadow": {
+                          "type": "string",
+                          "description": "Sombra do botão flutuante da assistência. Padrão: {shadow.overlay}."
+                        },
+                        "icon": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho do ícone do botão flutuante da assistência. Padrão: 1.5rem."
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }

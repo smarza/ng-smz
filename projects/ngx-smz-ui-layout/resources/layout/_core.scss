@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 html {
     height: 100%;
     /* Na raiz, `rem` é relativo ao tamanho inicial do navegador (16px): o padrão do tema (0.875rem) dá os 14px de sempre. */
@@ -22,4 +24,87 @@ a {
 
 .layout-wrapper {
     min-height: 100vh;
+}
+
+/*
+ * Layout por rota (`data.layout`, `RouteLayoutService`). Sem topbar, a área principal e a sidebar sobem até o topo;
+ * com `contentPadding`, o espaçamento da casca sai e o valor da rota entra em `.layout-main` (estilo em linha).
+ */
+.layout-wrapper.layout-topbar-hidden {
+    .layout-main-container {
+        padding-top: 2rem;
+    }
+
+    .layout-sidebar {
+        top: 2rem;
+        height: calc(100vh - 4rem);
+    }
+}
+
+/* A classe repetida dá a especificidade que vence as regras por modo de menu de `_responsive.scss`. */
+.layout-wrapper.layout-route-padding.layout-route-padding.layout-route-padding {
+    .layout-main-container {
+        padding: var(--smz-layout-topbar-height, 4rem) 0 0 0;
+    }
+
+    &.layout-topbar-hidden .layout-main-container {
+        padding-top: 0;
+    }
+
+    .layout-footer {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Assistência (`app-assistance`): botão flutuante que abre o painel lateral. */
+.layout-assistance-button {
+    position: fixed;
+    z-index: 996;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--smz-layout-assistance-button-size, 3.5rem);
+    height: var(--smz-layout-assistance-button-size, 3.5rem);
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    color: var(--smz-layout-assistance-button-color, var(--smz-on-primary));
+    background-color: var(--smz-layout-assistance-button-background, var(--smz-primary));
+    border-radius: var(--smz-layout-assistance-button-radius, var(--smz-radius-pill));
+    box-shadow: var(--smz-layout-assistance-button-shadow, var(--smz-shadow-overlay));
+    transition: background-color var(--smz-duration);
+
+    &:hover {
+        background-color: var(--smz-primary-hover);
+    }
+
+    &:focus-visible {
+        @include focused();
+    }
+
+    i {
+        font-size: var(--smz-layout-assistance-button-icon-font-size, 1.5rem);
+    }
+
+    &[data-position^='left'] {
+        left: 2rem;
+    }
+
+    &[data-position^='right'] {
+        right: 2rem;
+    }
+
+    &[data-position$='top'] {
+        top: calc(var(--smz-layout-topbar-height, 4rem) + 2rem);
+    }
+
+    &[data-position$='center'] {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    &[data-position$='bottom'] {
+        bottom: 2rem;
+    }
 }

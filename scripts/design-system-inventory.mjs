@@ -82,7 +82,7 @@ const libs = [
 ];
 
 /** Fora da contagem: a fonte e os artefatos dos proprios tokens, que sao o lugar certo de um valor literal. */
-const TOKEN_SOURCES = [/[\\/]src[\\/]lib[\\/]theme[\\/](?:catalog|generated)[\\/]/, /[\\/]ngx-smz-ui-kit[\\/]themes[\\/]/];
+const TOKEN_SOURCES = [/[\\/]src[\\/]lib[\\/]theme[\\/](?:catalog|generated|presets)[\\/]/, /[\\/]ngx-smz-ui-kit[\\/]themes[\\/]/];
 
 /**
  * Tambem fora da contagem: as entradas da galeria de referencia. Sao dados de exemplo (cor de um grafico, valor de um
@@ -173,7 +173,8 @@ const FALSE_POSITIVES = {
   layout: {
     // `line-height` base do `body` (a altura de linha de cada peca da casca tem token proprio).
     'resources/layout/_core.scss': { fixedDecl: 1 },
-    // Ritmo da animacao do preloader (keyframes): nao e valor de tema.
+    // Ritmo da animacao do preloader (keyframes): nao e valor de tema. Os ciclos dos loaders `cube` e `square` do mesmo
+    // arquivo estao em variaveis Sass (`$preloader-*`), pela mesma razao.
     'resources/layout/_preloading.scss': { fixedDecl: 1 },
   },
   'ui-kit': {

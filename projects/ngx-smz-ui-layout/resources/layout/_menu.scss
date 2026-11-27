@@ -139,3 +139,191 @@
     }
 }
 
+/* O rótulo flutuante de um item só existe no menu slim, acima do ponto de quebra (regra mais abaixo). */
+.layout-menuitem-flyout-label {
+    display: none;
+}
+
+/*
+ * Menu horizontal (`menuMode: 'horizontal'`) e menu slim (`menuMode: 'slim'`). As classes vêm do `app-sidebar`.
+ * Só valem acima do ponto de quebra do menu (992px, literal como em `_responsive.scss`): abaixo dele o painel é a
+ * gaveta de sempre, com o menu completo.
+ */
+@media (min-width: 992px) {
+    /* Horizontal: o painel vira uma barra logo abaixo da topbar; cada grupo da raiz abre os seus itens em um painel. */
+    .layout-sidebar.layout-sidebar-horizontal {
+        top: var(--smz-layout-topbar-height, 4rem);
+        left: 0;
+        width: 100%;
+        height: var(--smz-layout-sidebar-horizontal-height, 4rem);
+        /* Abaixo da topbar (997), para os painéis dela (configurador, menu de perfil) ficarem por cima da barra. */
+        z-index: 996;
+        overflow: visible;
+        border-radius: 0;
+        padding: 0 2rem;
+
+        .layout-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            height: 100%;
+
+            > .menu-separator {
+                display: none;
+            }
+
+            > .layout-root-menuitem {
+                position: relative;
+
+                > .layout-menuitem-root-text {
+                    display: none;
+                }
+
+                > a {
+                    display: flex;
+                    align-items: center;
+                    outline: 0 none;
+                    white-space: nowrap;
+                    color: var(--smz-layout-menu-item-color, var(--smz-fg));
+                    cursor: pointer;
+                    padding: 0.75rem 1rem;
+                    border-radius: var(--smz-layout-menu-item-radius, var(--smz-radius-card));
+                    transition:
+                        background-color var(--smz-layout-menu-item-duration, var(--smz-duration)),
+                        box-shadow var(--smz-layout-menu-item-duration, var(--smz-duration));
+
+                    /* Com ícone, a classe do `i` tem mais de um nome: sem ícone não sobra margem antes do rótulo. */
+                    .layout-menuitem-icon[class*=' '] {
+                        margin-right: 0.5rem;
+                    }
+
+                    .layout-submenu-toggler {
+                        font-size: var(--smz-layout-menu-item-toggler-font-size, 75%);
+                        margin-left: 0.5rem;
+                        transition: transform var(--smz-layout-menu-item-duration, var(--smz-duration));
+                    }
+
+                    &.active-route {
+                        font-weight: var(--smz-layout-menu-item-active-font-weight, 700);
+                        color: var(--smz-layout-menu-item-active-color, var(--smz-primary));
+                    }
+
+                    &:hover {
+                        background-color: var(--smz-layout-menu-item-hover-background, var(--smz-surface-3));
+                    }
+
+                    &:focus {
+                        @include focused-inset();
+                    }
+                }
+
+                /* Grupo que contém a rota ativa. */
+                &.layout-menuitem-route-active > a {
+                    color: var(--smz-layout-menu-item-active-color, var(--smz-primary));
+                }
+
+                > ul {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    min-width: 15rem;
+                    padding: 0.5rem;
+                    background-color: var(--smz-layout-sidebar-background, var(--smz-surface-2));
+                    border-radius: var(--smz-layout-menu-submenu-radius, var(--smz-radius-card));
+                    box-shadow: var(--smz-layout-floating-shadow, 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08));
+                }
+
+                &.active-menuitem > ul {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    /* Rota sem topbar (`layout-topbar-hidden`, `_core.scss`): a barra sobe até o topo e mantém a altura dela. */
+    .layout-wrapper.layout-topbar-hidden .layout-sidebar.layout-sidebar-horizontal {
+        top: 0;
+        height: var(--smz-layout-sidebar-horizontal-height, 4rem);
+    }
+
+    /* Slim: painel estreito só com os ícones; o rótulo e o submenu de um item aparecem ao lado dele. */
+    .layout-sidebar.layout-sidebar-slim {
+        width: var(--smz-layout-sidebar-slim-width, 6rem);
+        /* Como no layout antigo, o painel não rola: os painéis flutuantes precisam sair dele. */
+        overflow: visible;
+        padding: 0.5rem;
+
+        .layout-menu {
+            .layout-root-menuitem {
+                > .layout-menuitem-root-text {
+                    display: none;
+                }
+
+                + .layout-root-menuitem {
+                    margin-top: 0.5rem;
+                }
+
+                > ul > li {
+                    position: relative;
+
+                    > a {
+                        justify-content: center;
+
+                        .layout-menuitem-icon {
+                            margin-right: 0;
+                        }
+
+                        .layout-menuitem-text,
+                        .layout-submenu-toggler {
+                            display: none;
+                        }
+                    }
+
+                    /* Item que contém a rota ativa. */
+                    &.layout-menuitem-route-active > a {
+                        color: var(--smz-layout-menu-item-active-color, var(--smz-primary));
+                    }
+
+                    > .layout-menuitem-flyout-label,
+                    > ul {
+                        display: none;
+                        position: absolute;
+                        left: 100%;
+                        min-width: 15rem;
+                        background-color: var(--smz-layout-sidebar-background, var(--smz-surface-2));
+                        box-shadow: var(--smz-layout-floating-shadow, 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08));
+                    }
+
+                    > .layout-menuitem-flyout-label {
+                        top: 0;
+                        height: 100%;
+                        align-items: center;
+                        padding: 0 1rem;
+                        white-space: nowrap;
+                        color: var(--smz-layout-menu-item-color, var(--smz-fg));
+                        border-radius: var(--smz-layout-menu-item-radius, var(--smz-radius-card));
+                    }
+
+                    > ul {
+                        top: 100%;
+                        padding: 0.5rem;
+                    }
+
+                    &:hover,
+                    &:focus-within,
+                    &.active-menuitem {
+                        > .layout-menuitem-flyout-label {
+                            display: flex;
+                        }
+
+                        > ul {
+                            display: block;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
