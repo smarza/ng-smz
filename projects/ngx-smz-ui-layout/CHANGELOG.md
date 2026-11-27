@@ -6,6 +6,16 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.30 — botão do editor de tema na topbar (smarza/ng-smz#100)
+
+### Adicionado
+
+- **`Topbar.showThemeEditor`**: botão na topbar que abre o editor de tema do `@ngx-smz/core`. Só aparece quando o app ligou o editor com `SmzUiBuilder.enableThemeEditor()`.
+
+### Alterado
+
+- Com o painel do editor acoplado à lateral, a topbar, a sidebar, a barra do menu horizontal e a assistência recuam a largura do painel, em vez de ficarem por baixo dele. Sem o editor aberto nada muda.
+
 ### 21.10.0-next.29 — casca no contrato de tema e paridade com os layouts do core (smarza/ng-smz#99)
 
 ### Adicionado
