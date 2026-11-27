@@ -328,6 +328,956 @@
             }
           }
         },
+        "emerald": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Emerald 50 Padrão: #ecfdf5."
+            },
+            "100": {
+              "type": "string",
+              "description": "Emerald 100 Padrão: #d1fae5."
+            },
+            "200": {
+              "type": "string",
+              "description": "Emerald 200 Padrão: #a7f3d0."
+            },
+            "300": {
+              "type": "string",
+              "description": "Emerald 300 Padrão: #6ee7b7."
+            },
+            "400": {
+              "type": "string",
+              "description": "Emerald 400 Padrão: #34d399."
+            },
+            "500": {
+              "type": "string",
+              "description": "Emerald 500 Padrão: #10b981."
+            },
+            "600": {
+              "type": "string",
+              "description": "Emerald 600 Padrão: #059669."
+            },
+            "700": {
+              "type": "string",
+              "description": "Emerald 700 Padrão: #047857."
+            },
+            "800": {
+              "type": "string",
+              "description": "Emerald 800 Padrão: #065f46."
+            },
+            "900": {
+              "type": "string",
+              "description": "Emerald 900 Padrão: #064e3b."
+            },
+            "950": {
+              "type": "string",
+              "description": "Emerald 950 Padrão: #022c22."
+            }
+          }
+        },
+        "lime": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Lime 50 Padrão: #f7fee7."
+            },
+            "100": {
+              "type": "string",
+              "description": "Lime 100 Padrão: #ecfccb."
+            },
+            "200": {
+              "type": "string",
+              "description": "Lime 200 Padrão: #d9f99d."
+            },
+            "300": {
+              "type": "string",
+              "description": "Lime 300 Padrão: #bef264."
+            },
+            "400": {
+              "type": "string",
+              "description": "Lime 400 Padrão: #a3e635."
+            },
+            "500": {
+              "type": "string",
+              "description": "Lime 500 Padrão: #84cc16."
+            },
+            "600": {
+              "type": "string",
+              "description": "Lime 600 Padrão: #65a30d."
+            },
+            "700": {
+              "type": "string",
+              "description": "Lime 700 Padrão: #4d7c0f."
+            },
+            "800": {
+              "type": "string",
+              "description": "Lime 800 Padrão: #3f6212."
+            },
+            "900": {
+              "type": "string",
+              "description": "Lime 900 Padrão: #365314."
+            },
+            "950": {
+              "type": "string",
+              "description": "Lime 950 Padrão: #1a2e05."
+            }
+          }
+        },
+        "orange": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Orange 50 Padrão: #fff7ed."
+            },
+            "100": {
+              "type": "string",
+              "description": "Orange 100 Padrão: #ffedd5."
+            },
+            "200": {
+              "type": "string",
+              "description": "Orange 200 Padrão: #fed7aa."
+            },
+            "300": {
+              "type": "string",
+              "description": "Orange 300 Padrão: #fdba74."
+            },
+            "400": {
+              "type": "string",
+              "description": "Orange 400 Padrão: #fb923c."
+            },
+            "500": {
+              "type": "string",
+              "description": "Orange 500 Padrão: #f97316."
+            },
+            "600": {
+              "type": "string",
+              "description": "Orange 600 Padrão: #ea580c."
+            },
+            "700": {
+              "type": "string",
+              "description": "Orange 700 Padrão: #c2410c."
+            },
+            "800": {
+              "type": "string",
+              "description": "Orange 800 Padrão: #9a3412."
+            },
+            "900": {
+              "type": "string",
+              "description": "Orange 900 Padrão: #7c2d12."
+            },
+            "950": {
+              "type": "string",
+              "description": "Orange 950 Padrão: #431407."
+            }
+          }
+        },
+        "yellow": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Yellow 50 Padrão: #fefce8."
+            },
+            "100": {
+              "type": "string",
+              "description": "Yellow 100 Padrão: #fef9c3."
+            },
+            "200": {
+              "type": "string",
+              "description": "Yellow 200 Padrão: #fef08a."
+            },
+            "300": {
+              "type": "string",
+              "description": "Yellow 300 Padrão: #fde047."
+            },
+            "400": {
+              "type": "string",
+              "description": "Yellow 400 Padrão: #facc15."
+            },
+            "500": {
+              "type": "string",
+              "description": "Yellow 500 Padrão: #eab308."
+            },
+            "600": {
+              "type": "string",
+              "description": "Yellow 600 Padrão: #ca8a04."
+            },
+            "700": {
+              "type": "string",
+              "description": "Yellow 700 Padrão: #a16207."
+            },
+            "800": {
+              "type": "string",
+              "description": "Yellow 800 Padrão: #854d0e."
+            },
+            "900": {
+              "type": "string",
+              "description": "Yellow 900 Padrão: #713f12."
+            },
+            "950": {
+              "type": "string",
+              "description": "Yellow 950 Padrão: #422006."
+            }
+          }
+        },
+        "teal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Teal 50 Padrão: #f0fdfa."
+            },
+            "100": {
+              "type": "string",
+              "description": "Teal 100 Padrão: #ccfbf1."
+            },
+            "200": {
+              "type": "string",
+              "description": "Teal 200 Padrão: #99f6e4."
+            },
+            "300": {
+              "type": "string",
+              "description": "Teal 300 Padrão: #5eead4."
+            },
+            "400": {
+              "type": "string",
+              "description": "Teal 400 Padrão: #2dd4bf."
+            },
+            "500": {
+              "type": "string",
+              "description": "Teal 500 Padrão: #14b8a6."
+            },
+            "600": {
+              "type": "string",
+              "description": "Teal 600 Padrão: #0d9488."
+            },
+            "700": {
+              "type": "string",
+              "description": "Teal 700 Padrão: #0f766e."
+            },
+            "800": {
+              "type": "string",
+              "description": "Teal 800 Padrão: #115e59."
+            },
+            "900": {
+              "type": "string",
+              "description": "Teal 900 Padrão: #134e4a."
+            },
+            "950": {
+              "type": "string",
+              "description": "Teal 950 Padrão: #042f2e."
+            }
+          }
+        },
+        "cyan": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Cyan 50 Padrão: #ecfeff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Cyan 100 Padrão: #cffafe."
+            },
+            "200": {
+              "type": "string",
+              "description": "Cyan 200 Padrão: #a5f3fc."
+            },
+            "300": {
+              "type": "string",
+              "description": "Cyan 300 Padrão: #67e8f9."
+            },
+            "400": {
+              "type": "string",
+              "description": "Cyan 400 Padrão: #22d3ee."
+            },
+            "500": {
+              "type": "string",
+              "description": "Cyan 500 Padrão: #06b6d4."
+            },
+            "600": {
+              "type": "string",
+              "description": "Cyan 600 Padrão: #0891b2."
+            },
+            "700": {
+              "type": "string",
+              "description": "Cyan 700 Padrão: #0e7490."
+            },
+            "800": {
+              "type": "string",
+              "description": "Cyan 800 Padrão: #155e75."
+            },
+            "900": {
+              "type": "string",
+              "description": "Cyan 900 Padrão: #164e63."
+            },
+            "950": {
+              "type": "string",
+              "description": "Cyan 950 Padrão: #083344."
+            }
+          }
+        },
+        "sky": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Sky 50 Padrão: #f0f9ff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Sky 100 Padrão: #e0f2fe."
+            },
+            "200": {
+              "type": "string",
+              "description": "Sky 200 Padrão: #bae6fd."
+            },
+            "300": {
+              "type": "string",
+              "description": "Sky 300 Padrão: #7dd3fc."
+            },
+            "400": {
+              "type": "string",
+              "description": "Sky 400 Padrão: #38bdf8."
+            },
+            "500": {
+              "type": "string",
+              "description": "Sky 500 Padrão: #0ea5e9."
+            },
+            "600": {
+              "type": "string",
+              "description": "Sky 600 Padrão: #0284c7."
+            },
+            "700": {
+              "type": "string",
+              "description": "Sky 700 Padrão: #0369a1."
+            },
+            "800": {
+              "type": "string",
+              "description": "Sky 800 Padrão: #075985."
+            },
+            "900": {
+              "type": "string",
+              "description": "Sky 900 Padrão: #0c4a6e."
+            },
+            "950": {
+              "type": "string",
+              "description": "Sky 950 Padrão: #082f49."
+            }
+          }
+        },
+        "indigo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Indigo 50 Padrão: #eef2ff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Indigo 100 Padrão: #e0e7ff."
+            },
+            "200": {
+              "type": "string",
+              "description": "Indigo 200 Padrão: #c7d2fe."
+            },
+            "300": {
+              "type": "string",
+              "description": "Indigo 300 Padrão: #a5b4fc."
+            },
+            "400": {
+              "type": "string",
+              "description": "Indigo 400 Padrão: #818cf8."
+            },
+            "500": {
+              "type": "string",
+              "description": "Indigo 500 Padrão: #6366f1."
+            },
+            "600": {
+              "type": "string",
+              "description": "Indigo 600 Padrão: #4f46e5."
+            },
+            "700": {
+              "type": "string",
+              "description": "Indigo 700 Padrão: #4338ca."
+            },
+            "800": {
+              "type": "string",
+              "description": "Indigo 800 Padrão: #3730a3."
+            },
+            "900": {
+              "type": "string",
+              "description": "Indigo 900 Padrão: #312e81."
+            },
+            "950": {
+              "type": "string",
+              "description": "Indigo 950 Padrão: #1e1b4b."
+            }
+          }
+        },
+        "violet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Violet 50 Padrão: #f5f3ff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Violet 100 Padrão: #ede9fe."
+            },
+            "200": {
+              "type": "string",
+              "description": "Violet 200 Padrão: #ddd6fe."
+            },
+            "300": {
+              "type": "string",
+              "description": "Violet 300 Padrão: #c4b5fd."
+            },
+            "400": {
+              "type": "string",
+              "description": "Violet 400 Padrão: #a78bfa."
+            },
+            "500": {
+              "type": "string",
+              "description": "Violet 500 Padrão: #8b5cf6."
+            },
+            "600": {
+              "type": "string",
+              "description": "Violet 600 Padrão: #7c3aed."
+            },
+            "700": {
+              "type": "string",
+              "description": "Violet 700 Padrão: #6d28d9."
+            },
+            "800": {
+              "type": "string",
+              "description": "Violet 800 Padrão: #5b21b6."
+            },
+            "900": {
+              "type": "string",
+              "description": "Violet 900 Padrão: #4c1d95."
+            },
+            "950": {
+              "type": "string",
+              "description": "Violet 950 Padrão: #2e1065."
+            }
+          }
+        },
+        "purple": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Purple 50 Padrão: #faf5ff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Purple 100 Padrão: #f3e8ff."
+            },
+            "200": {
+              "type": "string",
+              "description": "Purple 200 Padrão: #e9d5ff."
+            },
+            "300": {
+              "type": "string",
+              "description": "Purple 300 Padrão: #d8b4fe."
+            },
+            "400": {
+              "type": "string",
+              "description": "Purple 400 Padrão: #c084fc."
+            },
+            "500": {
+              "type": "string",
+              "description": "Purple 500 Padrão: #a855f7."
+            },
+            "600": {
+              "type": "string",
+              "description": "Purple 600 Padrão: #9333ea."
+            },
+            "700": {
+              "type": "string",
+              "description": "Purple 700 Padrão: #7e22ce."
+            },
+            "800": {
+              "type": "string",
+              "description": "Purple 800 Padrão: #6b21a8."
+            },
+            "900": {
+              "type": "string",
+              "description": "Purple 900 Padrão: #581c87."
+            },
+            "950": {
+              "type": "string",
+              "description": "Purple 950 Padrão: #3b0764."
+            }
+          }
+        },
+        "fuchsia": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Fuchsia 50 Padrão: #fdf4ff."
+            },
+            "100": {
+              "type": "string",
+              "description": "Fuchsia 100 Padrão: #fae8ff."
+            },
+            "200": {
+              "type": "string",
+              "description": "Fuchsia 200 Padrão: #f5d0fe."
+            },
+            "300": {
+              "type": "string",
+              "description": "Fuchsia 300 Padrão: #f0abfc."
+            },
+            "400": {
+              "type": "string",
+              "description": "Fuchsia 400 Padrão: #e879f9."
+            },
+            "500": {
+              "type": "string",
+              "description": "Fuchsia 500 Padrão: #d946ef."
+            },
+            "600": {
+              "type": "string",
+              "description": "Fuchsia 600 Padrão: #c026d3."
+            },
+            "700": {
+              "type": "string",
+              "description": "Fuchsia 700 Padrão: #a21caf."
+            },
+            "800": {
+              "type": "string",
+              "description": "Fuchsia 800 Padrão: #86198f."
+            },
+            "900": {
+              "type": "string",
+              "description": "Fuchsia 900 Padrão: #701a75."
+            },
+            "950": {
+              "type": "string",
+              "description": "Fuchsia 950 Padrão: #4a044e."
+            }
+          }
+        },
+        "pink": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Pink 50 Padrão: #fdf2f8."
+            },
+            "100": {
+              "type": "string",
+              "description": "Pink 100 Padrão: #fce7f3."
+            },
+            "200": {
+              "type": "string",
+              "description": "Pink 200 Padrão: #fbcfe8."
+            },
+            "300": {
+              "type": "string",
+              "description": "Pink 300 Padrão: #f9a8d4."
+            },
+            "400": {
+              "type": "string",
+              "description": "Pink 400 Padrão: #f472b6."
+            },
+            "500": {
+              "type": "string",
+              "description": "Pink 500 Padrão: #ec4899."
+            },
+            "600": {
+              "type": "string",
+              "description": "Pink 600 Padrão: #db2777."
+            },
+            "700": {
+              "type": "string",
+              "description": "Pink 700 Padrão: #be185d."
+            },
+            "800": {
+              "type": "string",
+              "description": "Pink 800 Padrão: #9d174d."
+            },
+            "900": {
+              "type": "string",
+              "description": "Pink 900 Padrão: #831843."
+            },
+            "950": {
+              "type": "string",
+              "description": "Pink 950 Padrão: #500724."
+            }
+          }
+        },
+        "rose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Rose 50 Padrão: #fff1f2."
+            },
+            "100": {
+              "type": "string",
+              "description": "Rose 100 Padrão: #ffe4e6."
+            },
+            "200": {
+              "type": "string",
+              "description": "Rose 200 Padrão: #fecdd3."
+            },
+            "300": {
+              "type": "string",
+              "description": "Rose 300 Padrão: #fda4af."
+            },
+            "400": {
+              "type": "string",
+              "description": "Rose 400 Padrão: #fb7185."
+            },
+            "500": {
+              "type": "string",
+              "description": "Rose 500 Padrão: #f43f5e."
+            },
+            "600": {
+              "type": "string",
+              "description": "Rose 600 Padrão: #e11d48."
+            },
+            "700": {
+              "type": "string",
+              "description": "Rose 700 Padrão: #be123c."
+            },
+            "800": {
+              "type": "string",
+              "description": "Rose 800 Padrão: #9f1239."
+            },
+            "900": {
+              "type": "string",
+              "description": "Rose 900 Padrão: #881337."
+            },
+            "950": {
+              "type": "string",
+              "description": "Rose 950 Padrão: #4c0519."
+            }
+          }
+        },
+        "zinc": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Zinc 50 Padrão: #fafafa."
+            },
+            "100": {
+              "type": "string",
+              "description": "Zinc 100 Padrão: #f4f4f5."
+            },
+            "200": {
+              "type": "string",
+              "description": "Zinc 200 Padrão: #e4e4e7."
+            },
+            "300": {
+              "type": "string",
+              "description": "Zinc 300 Padrão: #d4d4d8."
+            },
+            "400": {
+              "type": "string",
+              "description": "Zinc 400 Padrão: #a1a1aa."
+            },
+            "500": {
+              "type": "string",
+              "description": "Zinc 500 Padrão: #71717a."
+            },
+            "600": {
+              "type": "string",
+              "description": "Zinc 600 Padrão: #52525b."
+            },
+            "700": {
+              "type": "string",
+              "description": "Zinc 700 Padrão: #3f3f46."
+            },
+            "800": {
+              "type": "string",
+              "description": "Zinc 800 Padrão: #27272a."
+            },
+            "900": {
+              "type": "string",
+              "description": "Zinc 900 Padrão: #18181b."
+            },
+            "950": {
+              "type": "string",
+              "description": "Zinc 950 Padrão: #09090b."
+            }
+          }
+        },
+        "neutral": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Neutral 50 Padrão: #fafafa."
+            },
+            "100": {
+              "type": "string",
+              "description": "Neutral 100 Padrão: #f5f5f5."
+            },
+            "200": {
+              "type": "string",
+              "description": "Neutral 200 Padrão: #e5e5e5."
+            },
+            "300": {
+              "type": "string",
+              "description": "Neutral 300 Padrão: #d4d4d4."
+            },
+            "400": {
+              "type": "string",
+              "description": "Neutral 400 Padrão: #a3a3a3."
+            },
+            "500": {
+              "type": "string",
+              "description": "Neutral 500 Padrão: #737373."
+            },
+            "600": {
+              "type": "string",
+              "description": "Neutral 600 Padrão: #525252."
+            },
+            "700": {
+              "type": "string",
+              "description": "Neutral 700 Padrão: #404040."
+            },
+            "800": {
+              "type": "string",
+              "description": "Neutral 800 Padrão: #262626."
+            },
+            "900": {
+              "type": "string",
+              "description": "Neutral 900 Padrão: #171717."
+            },
+            "950": {
+              "type": "string",
+              "description": "Neutral 950 Padrão: #0a0a0a."
+            }
+          }
+        },
+        "stone": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Stone 50 Padrão: #fafaf9."
+            },
+            "100": {
+              "type": "string",
+              "description": "Stone 100 Padrão: #f5f5f4."
+            },
+            "200": {
+              "type": "string",
+              "description": "Stone 200 Padrão: #e7e5e4."
+            },
+            "300": {
+              "type": "string",
+              "description": "Stone 300 Padrão: #d6d3d1."
+            },
+            "400": {
+              "type": "string",
+              "description": "Stone 400 Padrão: #a8a29e."
+            },
+            "500": {
+              "type": "string",
+              "description": "Stone 500 Padrão: #78716c."
+            },
+            "600": {
+              "type": "string",
+              "description": "Stone 600 Padrão: #57534e."
+            },
+            "700": {
+              "type": "string",
+              "description": "Stone 700 Padrão: #44403c."
+            },
+            "800": {
+              "type": "string",
+              "description": "Stone 800 Padrão: #292524."
+            },
+            "900": {
+              "type": "string",
+              "description": "Stone 900 Padrão: #1c1917."
+            },
+            "950": {
+              "type": "string",
+              "description": "Stone 950 Padrão: #0c0a09."
+            }
+          }
+        },
+        "soho": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Soho 50 Padrão: #ececec."
+            },
+            "100": {
+              "type": "string",
+              "description": "Soho 100 Padrão: #dedfdf."
+            },
+            "200": {
+              "type": "string",
+              "description": "Soho 200 Padrão: #c4c4c6."
+            },
+            "300": {
+              "type": "string",
+              "description": "Soho 300 Padrão: #adaeb0."
+            },
+            "400": {
+              "type": "string",
+              "description": "Soho 400 Padrão: #97979b."
+            },
+            "500": {
+              "type": "string",
+              "description": "Soho 500 Padrão: #7f8084."
+            },
+            "600": {
+              "type": "string",
+              "description": "Soho 600 Padrão: #6a6b70."
+            },
+            "700": {
+              "type": "string",
+              "description": "Soho 700 Padrão: #55565b."
+            },
+            "800": {
+              "type": "string",
+              "description": "Soho 800 Padrão: #3f4046."
+            },
+            "900": {
+              "type": "string",
+              "description": "Soho 900 Padrão: #2c2c34."
+            },
+            "950": {
+              "type": "string",
+              "description": "Soho 950 Padrão: #16161d."
+            }
+          }
+        },
+        "viva": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Viva 50 Padrão: #f3f3f3."
+            },
+            "100": {
+              "type": "string",
+              "description": "Viva 100 Padrão: #e7e7e8."
+            },
+            "200": {
+              "type": "string",
+              "description": "Viva 200 Padrão: #cfd0d0."
+            },
+            "300": {
+              "type": "string",
+              "description": "Viva 300 Padrão: #b7b8b9."
+            },
+            "400": {
+              "type": "string",
+              "description": "Viva 400 Padrão: #9fa1a1."
+            },
+            "500": {
+              "type": "string",
+              "description": "Viva 500 Padrão: #87898a."
+            },
+            "600": {
+              "type": "string",
+              "description": "Viva 600 Padrão: #6e7173."
+            },
+            "700": {
+              "type": "string",
+              "description": "Viva 700 Padrão: #565a5b."
+            },
+            "800": {
+              "type": "string",
+              "description": "Viva 800 Padrão: #3e4244."
+            },
+            "900": {
+              "type": "string",
+              "description": "Viva 900 Padrão: #262b2c."
+            },
+            "950": {
+              "type": "string",
+              "description": "Viva 950 Padrão: #0e1315."
+            }
+          }
+        },
+        "ocean": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "50": {
+              "type": "string",
+              "description": "Ocean 50 Padrão: #fbfcfc."
+            },
+            "100": {
+              "type": "string",
+              "description": "Ocean 100 Padrão: #F7F9F8."
+            },
+            "200": {
+              "type": "string",
+              "description": "Ocean 200 Padrão: #EFF3F2."
+            },
+            "300": {
+              "type": "string",
+              "description": "Ocean 300 Padrão: #DADEDD."
+            },
+            "400": {
+              "type": "string",
+              "description": "Ocean 400 Padrão: #B1B7B6."
+            },
+            "500": {
+              "type": "string",
+              "description": "Ocean 500 Padrão: #828787."
+            },
+            "600": {
+              "type": "string",
+              "description": "Ocean 600 Padrão: #5F7274."
+            },
+            "700": {
+              "type": "string",
+              "description": "Ocean 700 Padrão: #415B61."
+            },
+            "800": {
+              "type": "string",
+              "description": "Ocean 800 Padrão: #29444E."
+            },
+            "900": {
+              "type": "string",
+              "description": "Ocean 900 Padrão: #183240."
+            },
+            "950": {
+              "type": "string",
+              "description": "Ocean 950 Padrão: #0c1920."
+            }
+          }
+        },
         "chart": {
           "type": "object",
           "additionalProperties": false,
@@ -4654,6 +5604,30 @@
             }
           }
         },
+        "configurator": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "offset": {
+              "type": "string",
+              "description": "Distância do painel do configurador ao topo do botão que o abre. Padrão: 3.25rem."
+            },
+            "shadow": {
+              "type": "string",
+              "description": "Sombra do painel do configurador. Padrão: 0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)."
+            },
+            "label": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte dos rótulos das seções do configurador. Padrão: 600."
+                }
+              }
+            }
+          }
+        },
         "dataView": {
           "type": "object",
           "additionalProperties": false,
@@ -7321,6 +8295,582 @@
                           "description": "Opacidade dos botões de aumentar e diminuir do campo numérico desabilitado. Padrão: {opacity.disabled}."
                         }
                       }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fontFamily": {
+              "type": "string",
+              "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
+            },
+            "duration": {
+              "type": "string",
+              "description": "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: 0.2s."
+            },
+            "focus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "outlineColor": {
+                  "type": "string",
+                  "description": "Cor do contorno de foco do logotipo e das ações da topbar. Padrão: {color.focus}."
+                },
+                "ringWidth": {
+                  "type": "string",
+                  "description": "Espessura do contorno de foco do logotipo e das ações da topbar. Padrão: 2px."
+                },
+                "shadow": {
+                  "type": "string",
+                  "description": "Sombra de foco do logotipo e das ações da topbar e, por dentro, dos itens do menu lateral. Padrão: none."
+                }
+              }
+            },
+            "floating": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shadow": {
+                  "type": "string",
+                  "description": "Sombra das partes flutuantes da casca: sidebar em modo overlay e menu móvel da topbar. Padrão: 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08)."
+                }
+              }
+            },
+            "mask": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da máscara que cobre o conteúdo com o menu móvel aberto. Padrão: rgb(0 0 0 / 0.4)."
+                }
+              }
+            },
+            "topbar": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura da topbar; a área principal e a sidebar começam abaixo dela. Padrão: 4rem."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da topbar. Padrão: {color.surface.1}."
+                },
+                "brand": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do logotipo e do nome do app na topbar. Padrão: 1.5rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do logotipo e do nome do app na topbar. Padrão: 500."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do logotipo e do nome do app na topbar. Padrão: {color.fg.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: {radius.card}."
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título da página na topbar. Padrão: 1.25rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título da página na topbar. Padrão: 500."
+                    }
+                  }
+                },
+                "separator": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor do separador vertical entre a marca e a navegação da topbar. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "action": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura de uma ação da topbar. Padrão: 2.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio de uma ação da topbar. Padrão: 50%."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone de uma ação da topbar. Padrão: {color.fg.default}."
+                    },
+                    "duration": {
+                      "type": "string",
+                      "description": "Duração da transição de fundo de uma ação da topbar. Padrão: {duration.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo de uma ação da topbar sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "icon": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho do ícone de uma ação da topbar. Padrão: 1.25rem."
+                        }
+                      }
+                    },
+                    "label": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho). Padrão: 1rem."
+                        }
+                      }
+                    }
+                  }
+                },
+                "avatar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
+                    }
+                  }
+                }
+              }
+            },
+            "sidebar": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "string",
+                  "description": "Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem. Padrão: 20rem."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da sidebar. Padrão: {color.surface.2}."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio da sidebar. Padrão: {radius.card}."
+                },
+                "overlay": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da borda direita da sidebar em modo overlay. Padrão: {color.line.default}."
+                    },
+                    "duration": {
+                      "type": "string",
+                      "description": "Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: 0.4s."
+                    }
+                  }
+                }
+              }
+            },
+            "menu": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de um grupo do menu lateral. Padrão: 0.857rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título de um grupo do menu lateral. Padrão: 700."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do título de um grupo do menu lateral. Padrão: {color.fg.default}."
+                    }
+                  }
+                },
+                "item": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto e ícone de um item do menu lateral. Padrão: {color.fg.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio de um item do menu lateral. Padrão: {radius.card}."
+                    },
+                    "duration": {
+                      "type": "string",
+                      "description": "Duração das transições de um item do menu lateral (fundo, sombra e giro da seta). Padrão: {duration.default}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo de um item do menu lateral sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "active": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone do item do menu lateral da rota ativa. Padrão: {color.primary.default}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do item do menu lateral da rota ativa. Padrão: 700."
+                        }
+                      }
+                    },
+                    "toggler": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho da seta de um item do menu lateral com submenu. Padrão: 75%."
+                        }
+                      }
+                    }
+                  }
+                },
+                "submenu": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da lista de um submenu do menu lateral. Padrão: {radius.card}."
+                    }
+                  }
+                }
+              }
+            },
+            "footer": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "borderColor": {
+                  "type": "string",
+                  "description": "Cor da linha superior do rodapé. Padrão: {color.line.default}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da versão e do copyright no rodapé. Padrão: {text.md}."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte da versão e do copyright no rodapé. Padrão: 500."
+                }
+              }
+            },
+            "heading": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: 700."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto dos títulos (h1 a h6) no conteúdo da casca. Padrão: {color.fg.default}."
+                },
+                "h1": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de nível 1 (h1) no conteúdo da casca. Padrão: 2.5rem."
+                    }
+                  }
+                },
+                "h2": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de nível 2 (h2) no conteúdo da casca. Padrão: 2rem."
+                    }
+                  }
+                },
+                "h3": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de nível 3 (h3) no conteúdo da casca. Padrão: 1.75rem."
+                    }
+                  }
+                },
+                "h4": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de nível 4 (h4) no conteúdo da casca. Padrão: 1.5rem."
+                    }
+                  }
+                },
+                "h5": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de nível 5 (h5) no conteúdo da casca. Padrão: 1.25rem."
+                    }
+                  }
+                },
+                "h6": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título de nível 6 (h6) no conteúdo da casca. Padrão: 1rem."
+                    }
+                  }
+                }
+              }
+            },
+            "mark": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo de texto marcado (`mark`) no conteúdo da casca. Padrão: #fff8e1."
+                }
+              }
+            },
+            "blockquote": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "borderColor": {
+                  "type": "string",
+                  "description": "Cor da barra lateral de uma citação (`blockquote`) no conteúdo da casca. Padrão: #90a4ae."
+                }
+              }
+            },
+            "card": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cartão de conteúdo (`.card`) da casca. Padrão: {color.surface.1}."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do cartão de conteúdo (`.card`) da casca. Padrão: {radius.card}."
+                }
+              }
+            },
+            "preloader": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da tela de pré-carregamento do app. Padrão: #edf1f5."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Cor dos anéis da tela de pré-carregamento. Padrão: {color.primary.default}."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio dos anéis da tela de pré-carregamento. Padrão: 50%."
+                },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                }
+              }
+            }
+          }
+        },
+        "layoutErrors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "background": {
+              "type": "string",
+              "description": "Fundo do painel de texto das páginas de erro. Padrão: {color.surface.0}."
+            },
+            "color": {
+              "type": "string",
+              "description": "Texto das páginas de erro. Padrão: {color.fg.default}."
+            },
+            "title": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do destaque das páginas de erro: o título, ou o código na página não encontrada. Padrão: 5em."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte do destaque das páginas de erro. Padrão: 700."
+                }
+              }
+            },
+            "accent": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "string",
+                  "description": "Largura da barra de destaque abaixo do título das páginas de erro. Padrão: 30%."
+                },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da barra de destaque das páginas de erro. Padrão: 4px."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Cor da barra de destaque das páginas de erro. Padrão: #f44336."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio da barra de destaque das páginas de erro. Padrão: 0.25rem."
+                },
+                "margin": {
+                  "type": "string",
+                  "description": "Espaço abaixo da barra de destaque das páginas de erro. Padrão: 2em."
+                }
+              }
+            },
+            "subtitle": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: 1.4em."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: 500."
+                },
+                "margin": {
+                  "type": "string",
+                  "description": "Espaço abaixo da mensagem das páginas de erro e de acesso. Padrão: 2em."
+                }
+              }
+            },
+            "text": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da mensagem da página não encontrada. Padrão: 1rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte da mensagem da página não encontrada. Padrão: 500."
+                }
+              }
+            },
+            "link": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "borderColor": {
+                  "type": "string",
+                  "description": "Cor da linha entre os atalhos da página não encontrada. Padrão: {color.line.default}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do título e da descrição de um atalho da página não encontrada, em telas largas. Padrão: 1.25rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte do título de um atalho da página não encontrada. Padrão: 500."
+                },
+                "description": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto da descrição de um atalho da página não encontrada. Padrão: {color.fg.muted}."
+                    }
+                  }
+                },
+                "icon": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da borda da caixa do ícone de um atalho da página não encontrada. Padrão: {color.primary.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone de um atalho da página não encontrada. Padrão: {color.primary.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da caixa do ícone de um atalho da página não encontrada. Padrão: 0.5rem."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho do ícone de um atalho da página não encontrada. Padrão: 1.5rem."
                     }
                   }
                 }
@@ -14118,6 +15668,30 @@
                 }
               }
             },
+            "configurator": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Distância do painel do configurador ao topo do botão que o abre. Padrão: 3.25rem."
+                },
+                "shadow": {
+                  "type": "string",
+                  "description": "Sombra do painel do configurador. Padrão: 0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)."
+                },
+                "label": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte dos rótulos das seções do configurador. Padrão: 600."
+                    }
+                  }
+                }
+              }
+            },
             "dataView": {
               "type": "object",
               "additionalProperties": false,
@@ -16785,6 +18359,582 @@
                               "description": "Opacidade dos botões de aumentar e diminuir do campo numérico desabilitado. Padrão: {opacity.disabled}."
                             }
                           }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "layout": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontFamily": {
+                  "type": "string",
+                  "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: 0.2s."
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "outlineColor": {
+                      "type": "string",
+                      "description": "Cor do contorno de foco do logotipo e das ações da topbar. Padrão: {color.focus}."
+                    },
+                    "ringWidth": {
+                      "type": "string",
+                      "description": "Espessura do contorno de foco do logotipo e das ações da topbar. Padrão: 2px."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra de foco do logotipo e das ações da topbar e, por dentro, dos itens do menu lateral. Padrão: none."
+                    }
+                  }
+                },
+                "floating": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra das partes flutuantes da casca: sidebar em modo overlay e menu móvel da topbar. Padrão: 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08)."
+                    }
+                  }
+                },
+                "mask": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da máscara que cobre o conteúdo com o menu móvel aberto. Padrão: rgb(0 0 0 / 0.4)."
+                    }
+                  }
+                },
+                "topbar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da topbar; a área principal e a sidebar começam abaixo dela. Padrão: 4rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da topbar. Padrão: {color.surface.1}."
+                    },
+                    "brand": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do logotipo e do nome do app na topbar. Padrão: 1.5rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do logotipo e do nome do app na topbar. Padrão: 500."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do logotipo e do nome do app na topbar. Padrão: {color.fg.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: {radius.card}."
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título da página na topbar. Padrão: 1.25rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do título da página na topbar. Padrão: 500."
+                        }
+                      }
+                    },
+                    "separator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor do separador vertical entre a marca e a navegação da topbar. Padrão: {color.line.default}."
+                        }
+                      }
+                    },
+                    "action": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Largura e altura de uma ação da topbar. Padrão: 2.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio de uma ação da topbar. Padrão: 50%."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone de uma ação da topbar. Padrão: {color.fg.default}."
+                        },
+                        "duration": {
+                          "type": "string",
+                          "description": "Duração da transição de fundo de uma ação da topbar. Padrão: {duration.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo de uma ação da topbar sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        },
+                        "icon": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho do ícone de uma ação da topbar. Padrão: 1.25rem."
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho). Padrão: 1rem."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "avatar": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "sidebar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem. Padrão: 20rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da sidebar. Padrão: {color.surface.2}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da sidebar. Padrão: {radius.card}."
+                    },
+                    "overlay": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor da borda direita da sidebar em modo overlay. Padrão: {color.line.default}."
+                        },
+                        "duration": {
+                          "type": "string",
+                          "description": "Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: 0.4s."
+                        }
+                      }
+                    }
+                  }
+                },
+                "menu": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "group": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de um grupo do menu lateral. Padrão: 0.857rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do título de um grupo do menu lateral. Padrão: 700."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do título de um grupo do menu lateral. Padrão: {color.fg.default}."
+                        }
+                      }
+                    },
+                    "item": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone de um item do menu lateral. Padrão: {color.fg.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio de um item do menu lateral. Padrão: {radius.card}."
+                        },
+                        "duration": {
+                          "type": "string",
+                          "description": "Duração das transições de um item do menu lateral (fundo, sombra e giro da seta). Padrão: {duration.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo de um item do menu lateral sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "description": "Texto e ícone do item do menu lateral da rota ativa. Padrão: {color.primary.default}."
+                            },
+                            "fontWeight": {
+                              "type": "string",
+                              "description": "Peso de fonte do item do menu lateral da rota ativa. Padrão: 700."
+                            }
+                          }
+                        },
+                        "toggler": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho da seta de um item do menu lateral com submenu. Padrão: 75%."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "submenu": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da lista de um submenu do menu lateral. Padrão: {radius.card}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "footer": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da linha superior do rodapé. Padrão: {color.line.default}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da versão e do copyright no rodapé. Padrão: {text.md}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da versão e do copyright no rodapé. Padrão: 500."
+                    }
+                  }
+                },
+                "heading": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: 700."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto dos títulos (h1 a h6) no conteúdo da casca. Padrão: {color.fg.default}."
+                    },
+                    "h1": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 1 (h1) no conteúdo da casca. Padrão: 2.5rem."
+                        }
+                      }
+                    },
+                    "h2": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 2 (h2) no conteúdo da casca. Padrão: 2rem."
+                        }
+                      }
+                    },
+                    "h3": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 3 (h3) no conteúdo da casca. Padrão: 1.75rem."
+                        }
+                      }
+                    },
+                    "h4": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 4 (h4) no conteúdo da casca. Padrão: 1.5rem."
+                        }
+                      }
+                    },
+                    "h5": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 5 (h5) no conteúdo da casca. Padrão: 1.25rem."
+                        }
+                      }
+                    },
+                    "h6": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 6 (h6) no conteúdo da casca. Padrão: 1rem."
+                        }
+                      }
+                    }
+                  }
+                },
+                "mark": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo de texto marcado (`mark`) no conteúdo da casca. Padrão: #fff8e1."
+                    }
+                  }
+                },
+                "blockquote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da barra lateral de uma citação (`blockquote`) no conteúdo da casca. Padrão: #90a4ae."
+                    }
+                  }
+                },
+                "card": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cartão de conteúdo (`.card`) da casca. Padrão: {color.surface.1}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do cartão de conteúdo (`.card`) da casca. Padrão: {radius.card}."
+                    }
+                  }
+                },
+                "preloader": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da tela de pré-carregamento do app. Padrão: #edf1f5."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Cor dos anéis da tela de pré-carregamento. Padrão: {color.primary.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio dos anéis da tela de pré-carregamento. Padrão: 50%."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                    }
+                  }
+                }
+              }
+            },
+            "layoutErrors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do painel de texto das páginas de erro. Padrão: {color.surface.0}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto das páginas de erro. Padrão: {color.fg.default}."
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do destaque das páginas de erro: o título, ou o código na página não encontrada. Padrão: 5em."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do destaque das páginas de erro. Padrão: 700."
+                    }
+                  }
+                },
+                "accent": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da barra de destaque abaixo do título das páginas de erro. Padrão: 30%."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da barra de destaque das páginas de erro. Padrão: 4px."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da barra de destaque das páginas de erro. Padrão: #f44336."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da barra de destaque das páginas de erro. Padrão: 0.25rem."
+                    },
+                    "margin": {
+                      "type": "string",
+                      "description": "Espaço abaixo da barra de destaque das páginas de erro. Padrão: 2em."
+                    }
+                  }
+                },
+                "subtitle": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: 1.4em."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: 500."
+                    },
+                    "margin": {
+                      "type": "string",
+                      "description": "Espaço abaixo da mensagem das páginas de erro e de acesso. Padrão: 2em."
+                    }
+                  }
+                },
+                "text": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da mensagem da página não encontrada. Padrão: 1rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da mensagem da página não encontrada. Padrão: 500."
+                    }
+                  }
+                },
+                "link": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da linha entre os atalhos da página não encontrada. Padrão: {color.line.default}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título e da descrição de um atalho da página não encontrada, em telas largas. Padrão: 1.25rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título de um atalho da página não encontrada. Padrão: 500."
+                    },
+                    "description": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da descrição de um atalho da página não encontrada. Padrão: {color.fg.muted}."
+                        }
+                      }
+                    },
+                    "icon": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor da borda da caixa do ícone de um atalho da página não encontrada. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone de um atalho da página não encontrada. Padrão: {color.primary.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da caixa do ícone de um atalho da página não encontrada. Padrão: 0.5rem."
+                        },
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho do ícone de um atalho da página não encontrada. Padrão: 1.5rem."
                         }
                       }
                     }
@@ -23584,6 +25734,30 @@
                 }
               }
             },
+            "configurator": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "offset": {
+                  "type": "string",
+                  "description": "Distância do painel do configurador ao topo do botão que o abre. Padrão: 3.25rem."
+                },
+                "shadow": {
+                  "type": "string",
+                  "description": "Sombra do painel do configurador. Padrão: 0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)."
+                },
+                "label": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte dos rótulos das seções do configurador. Padrão: 600."
+                    }
+                  }
+                }
+              }
+            },
             "dataView": {
               "type": "object",
               "additionalProperties": false,
@@ -26251,6 +28425,582 @@
                               "description": "Opacidade dos botões de aumentar e diminuir do campo numérico desabilitado. Padrão: {opacity.disabled}."
                             }
                           }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "layout": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontFamily": {
+                  "type": "string",
+                  "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: 0.2s."
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "outlineColor": {
+                      "type": "string",
+                      "description": "Cor do contorno de foco do logotipo e das ações da topbar. Padrão: {color.focus}."
+                    },
+                    "ringWidth": {
+                      "type": "string",
+                      "description": "Espessura do contorno de foco do logotipo e das ações da topbar. Padrão: 2px."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra de foco do logotipo e das ações da topbar e, por dentro, dos itens do menu lateral. Padrão: none."
+                    }
+                  }
+                },
+                "floating": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra das partes flutuantes da casca: sidebar em modo overlay e menu móvel da topbar. Padrão: 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08)."
+                    }
+                  }
+                },
+                "mask": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da máscara que cobre o conteúdo com o menu móvel aberto. Padrão: rgb(0 0 0 / 0.4)."
+                    }
+                  }
+                },
+                "topbar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da topbar; a área principal e a sidebar começam abaixo dela. Padrão: 4rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da topbar. Padrão: {color.surface.1}."
+                    },
+                    "brand": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do logotipo e do nome do app na topbar. Padrão: 1.5rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do logotipo e do nome do app na topbar. Padrão: 500."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do logotipo e do nome do app na topbar. Padrão: {color.fg.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: {radius.card}."
+                        }
+                      }
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título da página na topbar. Padrão: 1.25rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do título da página na topbar. Padrão: 500."
+                        }
+                      }
+                    },
+                    "separator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor do separador vertical entre a marca e a navegação da topbar. Padrão: {color.line.default}."
+                        }
+                      }
+                    },
+                    "action": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Largura e altura de uma ação da topbar. Padrão: 2.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio de uma ação da topbar. Padrão: 50%."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone de uma ação da topbar. Padrão: {color.fg.default}."
+                        },
+                        "duration": {
+                          "type": "string",
+                          "description": "Duração da transição de fundo de uma ação da topbar. Padrão: {duration.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo de uma ação da topbar sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        },
+                        "icon": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho do ícone de uma ação da topbar. Padrão: 1.25rem."
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho). Padrão: 1rem."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "avatar": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "sidebar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem. Padrão: 20rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da sidebar. Padrão: {color.surface.2}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da sidebar. Padrão: {radius.card}."
+                    },
+                    "overlay": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor da borda direita da sidebar em modo overlay. Padrão: {color.line.default}."
+                        },
+                        "duration": {
+                          "type": "string",
+                          "description": "Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: 0.4s."
+                        }
+                      }
+                    }
+                  }
+                },
+                "menu": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "group": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de um grupo do menu lateral. Padrão: 0.857rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso de fonte do título de um grupo do menu lateral. Padrão: 700."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do título de um grupo do menu lateral. Padrão: {color.fg.default}."
+                        }
+                      }
+                    },
+                    "item": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto e ícone de um item do menu lateral. Padrão: {color.fg.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio de um item do menu lateral. Padrão: {radius.card}."
+                        },
+                        "duration": {
+                          "type": "string",
+                          "description": "Duração das transições de um item do menu lateral (fundo, sombra e giro da seta). Padrão: {duration.default}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo de um item do menu lateral sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "description": "Texto e ícone do item do menu lateral da rota ativa. Padrão: {color.primary.default}."
+                            },
+                            "fontWeight": {
+                              "type": "string",
+                              "description": "Peso de fonte do item do menu lateral da rota ativa. Padrão: 700."
+                            }
+                          }
+                        },
+                        "toggler": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho da seta de um item do menu lateral com submenu. Padrão: 75%."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "submenu": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da lista de um submenu do menu lateral. Padrão: {radius.card}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "footer": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da linha superior do rodapé. Padrão: {color.line.default}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da versão e do copyright no rodapé. Padrão: {text.md}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da versão e do copyright no rodapé. Padrão: 500."
+                    }
+                  }
+                },
+                "heading": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: 700."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto dos títulos (h1 a h6) no conteúdo da casca. Padrão: {color.fg.default}."
+                    },
+                    "h1": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 1 (h1) no conteúdo da casca. Padrão: 2.5rem."
+                        }
+                      }
+                    },
+                    "h2": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 2 (h2) no conteúdo da casca. Padrão: 2rem."
+                        }
+                      }
+                    },
+                    "h3": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 3 (h3) no conteúdo da casca. Padrão: 1.75rem."
+                        }
+                      }
+                    },
+                    "h4": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 4 (h4) no conteúdo da casca. Padrão: 1.5rem."
+                        }
+                      }
+                    },
+                    "h5": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 5 (h5) no conteúdo da casca. Padrão: 1.25rem."
+                        }
+                      }
+                    },
+                    "h6": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título de nível 6 (h6) no conteúdo da casca. Padrão: 1rem."
+                        }
+                      }
+                    }
+                  }
+                },
+                "mark": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo de texto marcado (`mark`) no conteúdo da casca. Padrão: #fff8e1."
+                    }
+                  }
+                },
+                "blockquote": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da barra lateral de uma citação (`blockquote`) no conteúdo da casca. Padrão: #90a4ae."
+                    }
+                  }
+                },
+                "card": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cartão de conteúdo (`.card`) da casca. Padrão: {color.surface.1}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do cartão de conteúdo (`.card`) da casca. Padrão: {radius.card}."
+                    }
+                  }
+                },
+                "preloader": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da tela de pré-carregamento do app. Padrão: #edf1f5."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Cor dos anéis da tela de pré-carregamento. Padrão: {color.primary.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio dos anéis da tela de pré-carregamento. Padrão: 50%."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                    }
+                  }
+                }
+              }
+            },
+            "layoutErrors": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do painel de texto das páginas de erro. Padrão: {color.surface.0}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto das páginas de erro. Padrão: {color.fg.default}."
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do destaque das páginas de erro: o título, ou o código na página não encontrada. Padrão: 5em."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do destaque das páginas de erro. Padrão: 700."
+                    }
+                  }
+                },
+                "accent": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da barra de destaque abaixo do título das páginas de erro. Padrão: 30%."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da barra de destaque das páginas de erro. Padrão: 4px."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da barra de destaque das páginas de erro. Padrão: #f44336."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da barra de destaque das páginas de erro. Padrão: 0.25rem."
+                    },
+                    "margin": {
+                      "type": "string",
+                      "description": "Espaço abaixo da barra de destaque das páginas de erro. Padrão: 2em."
+                    }
+                  }
+                },
+                "subtitle": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: 1.4em."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: 500."
+                    },
+                    "margin": {
+                      "type": "string",
+                      "description": "Espaço abaixo da mensagem das páginas de erro e de acesso. Padrão: 2em."
+                    }
+                  }
+                },
+                "text": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da mensagem da página não encontrada. Padrão: 1rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte da mensagem da página não encontrada. Padrão: 500."
+                    }
+                  }
+                },
+                "link": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da linha entre os atalhos da página não encontrada. Padrão: {color.line.default}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título e da descrição de um atalho da página não encontrada, em telas largas. Padrão: 1.25rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título de um atalho da página não encontrada. Padrão: 500."
+                    },
+                    "description": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da descrição de um atalho da página não encontrada. Padrão: {color.fg.muted}."
+                        }
+                      }
+                    },
+                    "icon": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Cor da borda da caixa do ícone de um atalho da página não encontrada. Padrão: {color.primary.default}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone de um atalho da página não encontrada. Padrão: {color.primary.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da caixa do ícone de um atalho da página não encontrada. Padrão: 0.5rem."
+                        },
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho do ícone de um atalho da página não encontrada. Padrão: 1.5rem."
                         }
                       }
                     }

@@ -151,6 +151,462 @@ export interface SmzPrimitiveTheme {
     /** Amber 950 Padrão: `#451a03`. */
     '950'?: string;
   };
+  emerald?: {
+    /** Emerald 50 Padrão: `#ecfdf5`. */
+    '50'?: string;
+    /** Emerald 100 Padrão: `#d1fae5`. */
+    '100'?: string;
+    /** Emerald 200 Padrão: `#a7f3d0`. */
+    '200'?: string;
+    /** Emerald 300 Padrão: `#6ee7b7`. */
+    '300'?: string;
+    /** Emerald 400 Padrão: `#34d399`. */
+    '400'?: string;
+    /** Emerald 500 Padrão: `#10b981`. */
+    '500'?: string;
+    /** Emerald 600 Padrão: `#059669`. */
+    '600'?: string;
+    /** Emerald 700 Padrão: `#047857`. */
+    '700'?: string;
+    /** Emerald 800 Padrão: `#065f46`. */
+    '800'?: string;
+    /** Emerald 900 Padrão: `#064e3b`. */
+    '900'?: string;
+    /** Emerald 950 Padrão: `#022c22`. */
+    '950'?: string;
+  };
+  lime?: {
+    /** Lime 50 Padrão: `#f7fee7`. */
+    '50'?: string;
+    /** Lime 100 Padrão: `#ecfccb`. */
+    '100'?: string;
+    /** Lime 200 Padrão: `#d9f99d`. */
+    '200'?: string;
+    /** Lime 300 Padrão: `#bef264`. */
+    '300'?: string;
+    /** Lime 400 Padrão: `#a3e635`. */
+    '400'?: string;
+    /** Lime 500 Padrão: `#84cc16`. */
+    '500'?: string;
+    /** Lime 600 Padrão: `#65a30d`. */
+    '600'?: string;
+    /** Lime 700 Padrão: `#4d7c0f`. */
+    '700'?: string;
+    /** Lime 800 Padrão: `#3f6212`. */
+    '800'?: string;
+    /** Lime 900 Padrão: `#365314`. */
+    '900'?: string;
+    /** Lime 950 Padrão: `#1a2e05`. */
+    '950'?: string;
+  };
+  orange?: {
+    /** Orange 50 Padrão: `#fff7ed`. */
+    '50'?: string;
+    /** Orange 100 Padrão: `#ffedd5`. */
+    '100'?: string;
+    /** Orange 200 Padrão: `#fed7aa`. */
+    '200'?: string;
+    /** Orange 300 Padrão: `#fdba74`. */
+    '300'?: string;
+    /** Orange 400 Padrão: `#fb923c`. */
+    '400'?: string;
+    /** Orange 500 Padrão: `#f97316`. */
+    '500'?: string;
+    /** Orange 600 Padrão: `#ea580c`. */
+    '600'?: string;
+    /** Orange 700 Padrão: `#c2410c`. */
+    '700'?: string;
+    /** Orange 800 Padrão: `#9a3412`. */
+    '800'?: string;
+    /** Orange 900 Padrão: `#7c2d12`. */
+    '900'?: string;
+    /** Orange 950 Padrão: `#431407`. */
+    '950'?: string;
+  };
+  yellow?: {
+    /** Yellow 50 Padrão: `#fefce8`. */
+    '50'?: string;
+    /** Yellow 100 Padrão: `#fef9c3`. */
+    '100'?: string;
+    /** Yellow 200 Padrão: `#fef08a`. */
+    '200'?: string;
+    /** Yellow 300 Padrão: `#fde047`. */
+    '300'?: string;
+    /** Yellow 400 Padrão: `#facc15`. */
+    '400'?: string;
+    /** Yellow 500 Padrão: `#eab308`. */
+    '500'?: string;
+    /** Yellow 600 Padrão: `#ca8a04`. */
+    '600'?: string;
+    /** Yellow 700 Padrão: `#a16207`. */
+    '700'?: string;
+    /** Yellow 800 Padrão: `#854d0e`. */
+    '800'?: string;
+    /** Yellow 900 Padrão: `#713f12`. */
+    '900'?: string;
+    /** Yellow 950 Padrão: `#422006`. */
+    '950'?: string;
+  };
+  teal?: {
+    /** Teal 50 Padrão: `#f0fdfa`. */
+    '50'?: string;
+    /** Teal 100 Padrão: `#ccfbf1`. */
+    '100'?: string;
+    /** Teal 200 Padrão: `#99f6e4`. */
+    '200'?: string;
+    /** Teal 300 Padrão: `#5eead4`. */
+    '300'?: string;
+    /** Teal 400 Padrão: `#2dd4bf`. */
+    '400'?: string;
+    /** Teal 500 Padrão: `#14b8a6`. */
+    '500'?: string;
+    /** Teal 600 Padrão: `#0d9488`. */
+    '600'?: string;
+    /** Teal 700 Padrão: `#0f766e`. */
+    '700'?: string;
+    /** Teal 800 Padrão: `#115e59`. */
+    '800'?: string;
+    /** Teal 900 Padrão: `#134e4a`. */
+    '900'?: string;
+    /** Teal 950 Padrão: `#042f2e`. */
+    '950'?: string;
+  };
+  cyan?: {
+    /** Cyan 50 Padrão: `#ecfeff`. */
+    '50'?: string;
+    /** Cyan 100 Padrão: `#cffafe`. */
+    '100'?: string;
+    /** Cyan 200 Padrão: `#a5f3fc`. */
+    '200'?: string;
+    /** Cyan 300 Padrão: `#67e8f9`. */
+    '300'?: string;
+    /** Cyan 400 Padrão: `#22d3ee`. */
+    '400'?: string;
+    /** Cyan 500 Padrão: `#06b6d4`. */
+    '500'?: string;
+    /** Cyan 600 Padrão: `#0891b2`. */
+    '600'?: string;
+    /** Cyan 700 Padrão: `#0e7490`. */
+    '700'?: string;
+    /** Cyan 800 Padrão: `#155e75`. */
+    '800'?: string;
+    /** Cyan 900 Padrão: `#164e63`. */
+    '900'?: string;
+    /** Cyan 950 Padrão: `#083344`. */
+    '950'?: string;
+  };
+  sky?: {
+    /** Sky 50 Padrão: `#f0f9ff`. */
+    '50'?: string;
+    /** Sky 100 Padrão: `#e0f2fe`. */
+    '100'?: string;
+    /** Sky 200 Padrão: `#bae6fd`. */
+    '200'?: string;
+    /** Sky 300 Padrão: `#7dd3fc`. */
+    '300'?: string;
+    /** Sky 400 Padrão: `#38bdf8`. */
+    '400'?: string;
+    /** Sky 500 Padrão: `#0ea5e9`. */
+    '500'?: string;
+    /** Sky 600 Padrão: `#0284c7`. */
+    '600'?: string;
+    /** Sky 700 Padrão: `#0369a1`. */
+    '700'?: string;
+    /** Sky 800 Padrão: `#075985`. */
+    '800'?: string;
+    /** Sky 900 Padrão: `#0c4a6e`. */
+    '900'?: string;
+    /** Sky 950 Padrão: `#082f49`. */
+    '950'?: string;
+  };
+  indigo?: {
+    /** Indigo 50 Padrão: `#eef2ff`. */
+    '50'?: string;
+    /** Indigo 100 Padrão: `#e0e7ff`. */
+    '100'?: string;
+    /** Indigo 200 Padrão: `#c7d2fe`. */
+    '200'?: string;
+    /** Indigo 300 Padrão: `#a5b4fc`. */
+    '300'?: string;
+    /** Indigo 400 Padrão: `#818cf8`. */
+    '400'?: string;
+    /** Indigo 500 Padrão: `#6366f1`. */
+    '500'?: string;
+    /** Indigo 600 Padrão: `#4f46e5`. */
+    '600'?: string;
+    /** Indigo 700 Padrão: `#4338ca`. */
+    '700'?: string;
+    /** Indigo 800 Padrão: `#3730a3`. */
+    '800'?: string;
+    /** Indigo 900 Padrão: `#312e81`. */
+    '900'?: string;
+    /** Indigo 950 Padrão: `#1e1b4b`. */
+    '950'?: string;
+  };
+  violet?: {
+    /** Violet 50 Padrão: `#f5f3ff`. */
+    '50'?: string;
+    /** Violet 100 Padrão: `#ede9fe`. */
+    '100'?: string;
+    /** Violet 200 Padrão: `#ddd6fe`. */
+    '200'?: string;
+    /** Violet 300 Padrão: `#c4b5fd`. */
+    '300'?: string;
+    /** Violet 400 Padrão: `#a78bfa`. */
+    '400'?: string;
+    /** Violet 500 Padrão: `#8b5cf6`. */
+    '500'?: string;
+    /** Violet 600 Padrão: `#7c3aed`. */
+    '600'?: string;
+    /** Violet 700 Padrão: `#6d28d9`. */
+    '700'?: string;
+    /** Violet 800 Padrão: `#5b21b6`. */
+    '800'?: string;
+    /** Violet 900 Padrão: `#4c1d95`. */
+    '900'?: string;
+    /** Violet 950 Padrão: `#2e1065`. */
+    '950'?: string;
+  };
+  purple?: {
+    /** Purple 50 Padrão: `#faf5ff`. */
+    '50'?: string;
+    /** Purple 100 Padrão: `#f3e8ff`. */
+    '100'?: string;
+    /** Purple 200 Padrão: `#e9d5ff`. */
+    '200'?: string;
+    /** Purple 300 Padrão: `#d8b4fe`. */
+    '300'?: string;
+    /** Purple 400 Padrão: `#c084fc`. */
+    '400'?: string;
+    /** Purple 500 Padrão: `#a855f7`. */
+    '500'?: string;
+    /** Purple 600 Padrão: `#9333ea`. */
+    '600'?: string;
+    /** Purple 700 Padrão: `#7e22ce`. */
+    '700'?: string;
+    /** Purple 800 Padrão: `#6b21a8`. */
+    '800'?: string;
+    /** Purple 900 Padrão: `#581c87`. */
+    '900'?: string;
+    /** Purple 950 Padrão: `#3b0764`. */
+    '950'?: string;
+  };
+  fuchsia?: {
+    /** Fuchsia 50 Padrão: `#fdf4ff`. */
+    '50'?: string;
+    /** Fuchsia 100 Padrão: `#fae8ff`. */
+    '100'?: string;
+    /** Fuchsia 200 Padrão: `#f5d0fe`. */
+    '200'?: string;
+    /** Fuchsia 300 Padrão: `#f0abfc`. */
+    '300'?: string;
+    /** Fuchsia 400 Padrão: `#e879f9`. */
+    '400'?: string;
+    /** Fuchsia 500 Padrão: `#d946ef`. */
+    '500'?: string;
+    /** Fuchsia 600 Padrão: `#c026d3`. */
+    '600'?: string;
+    /** Fuchsia 700 Padrão: `#a21caf`. */
+    '700'?: string;
+    /** Fuchsia 800 Padrão: `#86198f`. */
+    '800'?: string;
+    /** Fuchsia 900 Padrão: `#701a75`. */
+    '900'?: string;
+    /** Fuchsia 950 Padrão: `#4a044e`. */
+    '950'?: string;
+  };
+  pink?: {
+    /** Pink 50 Padrão: `#fdf2f8`. */
+    '50'?: string;
+    /** Pink 100 Padrão: `#fce7f3`. */
+    '100'?: string;
+    /** Pink 200 Padrão: `#fbcfe8`. */
+    '200'?: string;
+    /** Pink 300 Padrão: `#f9a8d4`. */
+    '300'?: string;
+    /** Pink 400 Padrão: `#f472b6`. */
+    '400'?: string;
+    /** Pink 500 Padrão: `#ec4899`. */
+    '500'?: string;
+    /** Pink 600 Padrão: `#db2777`. */
+    '600'?: string;
+    /** Pink 700 Padrão: `#be185d`. */
+    '700'?: string;
+    /** Pink 800 Padrão: `#9d174d`. */
+    '800'?: string;
+    /** Pink 900 Padrão: `#831843`. */
+    '900'?: string;
+    /** Pink 950 Padrão: `#500724`. */
+    '950'?: string;
+  };
+  rose?: {
+    /** Rose 50 Padrão: `#fff1f2`. */
+    '50'?: string;
+    /** Rose 100 Padrão: `#ffe4e6`. */
+    '100'?: string;
+    /** Rose 200 Padrão: `#fecdd3`. */
+    '200'?: string;
+    /** Rose 300 Padrão: `#fda4af`. */
+    '300'?: string;
+    /** Rose 400 Padrão: `#fb7185`. */
+    '400'?: string;
+    /** Rose 500 Padrão: `#f43f5e`. */
+    '500'?: string;
+    /** Rose 600 Padrão: `#e11d48`. */
+    '600'?: string;
+    /** Rose 700 Padrão: `#be123c`. */
+    '700'?: string;
+    /** Rose 800 Padrão: `#9f1239`. */
+    '800'?: string;
+    /** Rose 900 Padrão: `#881337`. */
+    '900'?: string;
+    /** Rose 950 Padrão: `#4c0519`. */
+    '950'?: string;
+  };
+  zinc?: {
+    /** Zinc 50 Padrão: `#fafafa`. */
+    '50'?: string;
+    /** Zinc 100 Padrão: `#f4f4f5`. */
+    '100'?: string;
+    /** Zinc 200 Padrão: `#e4e4e7`. */
+    '200'?: string;
+    /** Zinc 300 Padrão: `#d4d4d8`. */
+    '300'?: string;
+    /** Zinc 400 Padrão: `#a1a1aa`. */
+    '400'?: string;
+    /** Zinc 500 Padrão: `#71717a`. */
+    '500'?: string;
+    /** Zinc 600 Padrão: `#52525b`. */
+    '600'?: string;
+    /** Zinc 700 Padrão: `#3f3f46`. */
+    '700'?: string;
+    /** Zinc 800 Padrão: `#27272a`. */
+    '800'?: string;
+    /** Zinc 900 Padrão: `#18181b`. */
+    '900'?: string;
+    /** Zinc 950 Padrão: `#09090b`. */
+    '950'?: string;
+  };
+  neutral?: {
+    /** Neutral 50 Padrão: `#fafafa`. */
+    '50'?: string;
+    /** Neutral 100 Padrão: `#f5f5f5`. */
+    '100'?: string;
+    /** Neutral 200 Padrão: `#e5e5e5`. */
+    '200'?: string;
+    /** Neutral 300 Padrão: `#d4d4d4`. */
+    '300'?: string;
+    /** Neutral 400 Padrão: `#a3a3a3`. */
+    '400'?: string;
+    /** Neutral 500 Padrão: `#737373`. */
+    '500'?: string;
+    /** Neutral 600 Padrão: `#525252`. */
+    '600'?: string;
+    /** Neutral 700 Padrão: `#404040`. */
+    '700'?: string;
+    /** Neutral 800 Padrão: `#262626`. */
+    '800'?: string;
+    /** Neutral 900 Padrão: `#171717`. */
+    '900'?: string;
+    /** Neutral 950 Padrão: `#0a0a0a`. */
+    '950'?: string;
+  };
+  stone?: {
+    /** Stone 50 Padrão: `#fafaf9`. */
+    '50'?: string;
+    /** Stone 100 Padrão: `#f5f5f4`. */
+    '100'?: string;
+    /** Stone 200 Padrão: `#e7e5e4`. */
+    '200'?: string;
+    /** Stone 300 Padrão: `#d6d3d1`. */
+    '300'?: string;
+    /** Stone 400 Padrão: `#a8a29e`. */
+    '400'?: string;
+    /** Stone 500 Padrão: `#78716c`. */
+    '500'?: string;
+    /** Stone 600 Padrão: `#57534e`. */
+    '600'?: string;
+    /** Stone 700 Padrão: `#44403c`. */
+    '700'?: string;
+    /** Stone 800 Padrão: `#292524`. */
+    '800'?: string;
+    /** Stone 900 Padrão: `#1c1917`. */
+    '900'?: string;
+    /** Stone 950 Padrão: `#0c0a09`. */
+    '950'?: string;
+  };
+  soho?: {
+    /** Soho 50 Padrão: `#ececec`. */
+    '50'?: string;
+    /** Soho 100 Padrão: `#dedfdf`. */
+    '100'?: string;
+    /** Soho 200 Padrão: `#c4c4c6`. */
+    '200'?: string;
+    /** Soho 300 Padrão: `#adaeb0`. */
+    '300'?: string;
+    /** Soho 400 Padrão: `#97979b`. */
+    '400'?: string;
+    /** Soho 500 Padrão: `#7f8084`. */
+    '500'?: string;
+    /** Soho 600 Padrão: `#6a6b70`. */
+    '600'?: string;
+    /** Soho 700 Padrão: `#55565b`. */
+    '700'?: string;
+    /** Soho 800 Padrão: `#3f4046`. */
+    '800'?: string;
+    /** Soho 900 Padrão: `#2c2c34`. */
+    '900'?: string;
+    /** Soho 950 Padrão: `#16161d`. */
+    '950'?: string;
+  };
+  viva?: {
+    /** Viva 50 Padrão: `#f3f3f3`. */
+    '50'?: string;
+    /** Viva 100 Padrão: `#e7e7e8`. */
+    '100'?: string;
+    /** Viva 200 Padrão: `#cfd0d0`. */
+    '200'?: string;
+    /** Viva 300 Padrão: `#b7b8b9`. */
+    '300'?: string;
+    /** Viva 400 Padrão: `#9fa1a1`. */
+    '400'?: string;
+    /** Viva 500 Padrão: `#87898a`. */
+    '500'?: string;
+    /** Viva 600 Padrão: `#6e7173`. */
+    '600'?: string;
+    /** Viva 700 Padrão: `#565a5b`. */
+    '700'?: string;
+    /** Viva 800 Padrão: `#3e4244`. */
+    '800'?: string;
+    /** Viva 900 Padrão: `#262b2c`. */
+    '900'?: string;
+    /** Viva 950 Padrão: `#0e1315`. */
+    '950'?: string;
+  };
+  ocean?: {
+    /** Ocean 50 Padrão: `#fbfcfc`. */
+    '50'?: string;
+    /** Ocean 100 Padrão: `#F7F9F8`. */
+    '100'?: string;
+    /** Ocean 200 Padrão: `#EFF3F2`. */
+    '200'?: string;
+    /** Ocean 300 Padrão: `#DADEDD`. */
+    '300'?: string;
+    /** Ocean 400 Padrão: `#B1B7B6`. */
+    '400'?: string;
+    /** Ocean 500 Padrão: `#828787`. */
+    '500'?: string;
+    /** Ocean 600 Padrão: `#5F7274`. */
+    '600'?: string;
+    /** Ocean 700 Padrão: `#415B61`. */
+    '700'?: string;
+    /** Ocean 800 Padrão: `#29444E`. */
+    '800'?: string;
+    /** Ocean 900 Padrão: `#183240`. */
+    '900'?: string;
+    /** Ocean 950 Padrão: `#0c1920`. */
+    '950'?: string;
+  };
   chart?: {
     bright1?: {
       /** Paleta de gráfico Bright1, cor 1 Padrão: `#01A5E4`. */
@@ -1779,6 +2235,16 @@ export interface SmzComponentsTheme {
       fontWeight?: string;
     };
   };
+  configurator?: {
+    /** Distância do painel do configurador ao topo do botão que o abre. Padrão: `3.25rem`. Variável CSS: `--smz-configurator-offset`. */
+    offset?: string;
+    /** Sombra do painel do configurador. Padrão: `0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)`. Variável CSS: `--smz-configurator-shadow`. */
+    shadow?: string;
+    label?: {
+      /** Peso da fonte dos rótulos das seções do configurador. Padrão: `600`. Variável CSS: `--smz-configurator-label-font-weight`. */
+      fontWeight?: string;
+    };
+  };
   dataView?: {
     /** Texto do data-view. Padrão: `{color.fg.default}`. Variável CSS: `--smz-data-view-color`. */
     color?: string;
@@ -2922,6 +3388,252 @@ export interface SmzComponentsTheme {
           /** Opacidade dos botões de aumentar e diminuir do campo numérico desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-input-number-stepper-button-disabled-opacity`. */
           opacity?: string;
         };
+      };
+    };
+  };
+  layout?: {
+    /** Família de fonte da casca, aplicada em `body`. Padrão: `'Lato', sans-serif`. Variável CSS: `--smz-layout-font-family`. */
+    fontFamily?: string;
+    /** Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: `0.2s`. Variável CSS: `--smz-layout-duration`. */
+    duration?: string;
+    focus?: {
+      /** Cor do contorno de foco do logotipo e das ações da topbar. Padrão: `{color.focus}`. Variável CSS: `--smz-layout-focus-outline-color`. */
+      outlineColor?: string;
+      /** Espessura do contorno de foco do logotipo e das ações da topbar. Padrão: `2px`. Variável CSS: `--smz-layout-focus-ring-width`. */
+      ringWidth?: string;
+      /** Sombra de foco do logotipo e das ações da topbar e, por dentro, dos itens do menu lateral. Padrão: `none`. Variável CSS: `--smz-layout-focus-shadow`. */
+      shadow?: string;
+    };
+    floating?: {
+      /** Sombra das partes flutuantes da casca: sidebar em modo overlay e menu móvel da topbar. Padrão: `0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08)`. Variável CSS: `--smz-layout-floating-shadow`. */
+      shadow?: string;
+    };
+    mask?: {
+      /** Fundo da máscara que cobre o conteúdo com o menu móvel aberto. Padrão: `rgb(0 0 0 / 0.4)`. Variável CSS: `--smz-layout-mask-background`. */
+      background?: string;
+    };
+    topbar?: {
+      /** Altura da topbar; a área principal e a sidebar começam abaixo dela. Padrão: `4rem`. Variável CSS: `--smz-layout-topbar-height`. */
+      height?: string;
+      /** Fundo da topbar. Padrão: `{color.surface.1}`. Variável CSS: `--smz-layout-topbar-background`. */
+      background?: string;
+      brand?: {
+        /** Tamanho de fonte do logotipo e do nome do app na topbar. Padrão: `1.5rem`. Variável CSS: `--smz-layout-topbar-brand-font-size`. */
+        fontSize?: string;
+        /** Peso de fonte do logotipo e do nome do app na topbar. Padrão: `500`. Variável CSS: `--smz-layout-topbar-brand-font-weight`. */
+        fontWeight?: string;
+        /** Texto do logotipo e do nome do app na topbar. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-topbar-brand-color`. */
+        color?: string;
+        /** Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: `{radius.card}`. Variável CSS: `--smz-layout-topbar-brand-radius`. */
+        radius?: string;
+      };
+      title?: {
+        /** Tamanho de fonte do título da página na topbar. Padrão: `1.25rem`. Variável CSS: `--smz-layout-topbar-title-font-size`. */
+        fontSize?: string;
+        /** Peso de fonte do título da página na topbar. Padrão: `500`. Variável CSS: `--smz-layout-topbar-title-font-weight`. */
+        fontWeight?: string;
+      };
+      separator?: {
+        /** Cor do separador vertical entre a marca e a navegação da topbar. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-topbar-separator-border-color`. */
+        borderColor?: string;
+      };
+      action?: {
+        /** Largura e altura de uma ação da topbar. Padrão: `2.5rem`. Variável CSS: `--smz-layout-topbar-action-size`. */
+        size?: string;
+        /** Raio de uma ação da topbar. Padrão: `50%`. Variável CSS: `--smz-layout-topbar-action-radius`. */
+        radius?: string;
+        /** Ícone de uma ação da topbar. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-topbar-action-color`. */
+        color?: string;
+        /** Duração da transição de fundo de uma ação da topbar. Padrão: `{duration.default}`. Variável CSS: `--smz-layout-topbar-action-duration`. */
+        duration?: string;
+        hover?: {
+          /** Fundo de uma ação da topbar sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-layout-topbar-action-hover-background`. */
+          background?: string;
+        };
+        icon?: {
+          /** Tamanho do ícone de uma ação da topbar. Padrão: `1.25rem`. Variável CSS: `--smz-layout-topbar-action-icon-font-size`. */
+          fontSize?: string;
+        };
+        label?: {
+          /** Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho). Padrão: `1rem`. Variável CSS: `--smz-layout-topbar-action-label-font-size`. */
+          fontSize?: string;
+        };
+      };
+      avatar?: {
+        /** Raio do avatar de perfil na topbar. Padrão: `{radius.pill}`. Variável CSS: `--smz-layout-topbar-avatar-radius`. */
+        radius?: string;
+      };
+    };
+    sidebar?: {
+      /** Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem. Padrão: `20rem`. Variável CSS: `--smz-layout-sidebar-width`. */
+      width?: string;
+      /** Fundo da sidebar. Padrão: `{color.surface.2}`. Variável CSS: `--smz-layout-sidebar-background`. */
+      background?: string;
+      /** Raio da sidebar. Padrão: `{radius.card}`. Variável CSS: `--smz-layout-sidebar-radius`. */
+      radius?: string;
+      overlay?: {
+        /** Cor da borda direita da sidebar em modo overlay. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-sidebar-overlay-border-color`. */
+        borderColor?: string;
+        /** Duração do deslize da sidebar em modo overlay e no menu móvel. Padrão: `0.4s`. Variável CSS: `--smz-layout-sidebar-overlay-duration`. */
+        duration?: string;
+      };
+    };
+    menu?: {
+      group?: {
+        /** Tamanho de fonte do título de um grupo do menu lateral. Padrão: `0.857rem`. Variável CSS: `--smz-layout-menu-group-font-size`. */
+        fontSize?: string;
+        /** Peso de fonte do título de um grupo do menu lateral. Padrão: `700`. Variável CSS: `--smz-layout-menu-group-font-weight`. */
+        fontWeight?: string;
+        /** Texto do título de um grupo do menu lateral. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-menu-group-color`. */
+        color?: string;
+      };
+      item?: {
+        /** Texto e ícone de um item do menu lateral. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-menu-item-color`. */
+        color?: string;
+        /** Raio de um item do menu lateral. Padrão: `{radius.card}`. Variável CSS: `--smz-layout-menu-item-radius`. */
+        radius?: string;
+        /** Duração das transições de um item do menu lateral (fundo, sombra e giro da seta). Padrão: `{duration.default}`. Variável CSS: `--smz-layout-menu-item-duration`. */
+        duration?: string;
+        hover?: {
+          /** Fundo de um item do menu lateral sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-layout-menu-item-hover-background`. */
+          background?: string;
+        };
+        active?: {
+          /** Texto e ícone do item do menu lateral da rota ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-layout-menu-item-active-color`. */
+          color?: string;
+          /** Peso de fonte do item do menu lateral da rota ativa. Padrão: `700`. Variável CSS: `--smz-layout-menu-item-active-font-weight`. */
+          fontWeight?: string;
+        };
+        toggler?: {
+          /** Tamanho da seta de um item do menu lateral com submenu. Padrão: `75%`. Variável CSS: `--smz-layout-menu-item-toggler-font-size`. */
+          fontSize?: string;
+        };
+      };
+      submenu?: {
+        /** Raio da lista de um submenu do menu lateral. Padrão: `{radius.card}`. Variável CSS: `--smz-layout-menu-submenu-radius`. */
+        radius?: string;
+      };
+    };
+    footer?: {
+      /** Cor da linha superior do rodapé. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-footer-border-color`. */
+      borderColor?: string;
+      /** Tamanho de fonte da versão e do copyright no rodapé. Padrão: `{text.md}`. Variável CSS: `--smz-layout-footer-font-size`. */
+      fontSize?: string;
+      /** Peso de fonte da versão e do copyright no rodapé. Padrão: `500`. Variável CSS: `--smz-layout-footer-font-weight`. */
+      fontWeight?: string;
+    };
+    heading?: {
+      /** Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: `700`. Variável CSS: `--smz-layout-heading-font-weight`. */
+      fontWeight?: string;
+      /** Texto dos títulos (h1 a h6) no conteúdo da casca. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-heading-color`. */
+      color?: string;
+      h1?: {
+        /** Tamanho de fonte do título de nível 1 (h1) no conteúdo da casca. Padrão: `2.5rem`. Variável CSS: `--smz-layout-heading-h1-font-size`. */
+        fontSize?: string;
+      };
+      h2?: {
+        /** Tamanho de fonte do título de nível 2 (h2) no conteúdo da casca. Padrão: `2rem`. Variável CSS: `--smz-layout-heading-h2-font-size`. */
+        fontSize?: string;
+      };
+      h3?: {
+        /** Tamanho de fonte do título de nível 3 (h3) no conteúdo da casca. Padrão: `1.75rem`. Variável CSS: `--smz-layout-heading-h3-font-size`. */
+        fontSize?: string;
+      };
+      h4?: {
+        /** Tamanho de fonte do título de nível 4 (h4) no conteúdo da casca. Padrão: `1.5rem`. Variável CSS: `--smz-layout-heading-h4-font-size`. */
+        fontSize?: string;
+      };
+      h5?: {
+        /** Tamanho de fonte do título de nível 5 (h5) no conteúdo da casca. Padrão: `1.25rem`. Variável CSS: `--smz-layout-heading-h5-font-size`. */
+        fontSize?: string;
+      };
+      h6?: {
+        /** Tamanho de fonte do título de nível 6 (h6) no conteúdo da casca. Padrão: `1rem`. Variável CSS: `--smz-layout-heading-h6-font-size`. */
+        fontSize?: string;
+      };
+    };
+    mark?: {
+      /** Fundo de texto marcado (`mark`) no conteúdo da casca. Padrão: `#fff8e1`. Variável CSS: `--smz-layout-mark-background`. */
+      background?: string;
+    };
+    blockquote?: {
+      /** Cor da barra lateral de uma citação (`blockquote`) no conteúdo da casca. Padrão: `#90a4ae`. Variável CSS: `--smz-layout-blockquote-border-color`. */
+      borderColor?: string;
+    };
+    card?: {
+      /** Fundo do cartão de conteúdo (`.card`) da casca. Padrão: `{color.surface.1}`. Variável CSS: `--smz-layout-card-background`. */
+      background?: string;
+      /** Raio do cartão de conteúdo (`.card`) da casca. Padrão: `{radius.card}`. Variável CSS: `--smz-layout-card-radius`. */
+      radius?: string;
+    };
+    preloader?: {
+      /** Fundo da tela de pré-carregamento do app. Padrão: `#edf1f5`. Variável CSS: `--smz-layout-preloader-background`. */
+      background?: string;
+      /** Cor dos anéis da tela de pré-carregamento. Padrão: `{color.primary.default}`. Variável CSS: `--smz-layout-preloader-color`. */
+      color?: string;
+      /** Raio dos anéis da tela de pré-carregamento. Padrão: `50%`. Variável CSS: `--smz-layout-preloader-radius`. */
+      radius?: string;
+      /** Espessura dos anéis da tela de pré-carregamento. Padrão: `1em`. Variável CSS: `--smz-layout-preloader-border-width`. */
+      borderWidth?: string;
+    };
+  };
+  layoutErrors?: {
+    /** Fundo do painel de texto das páginas de erro. Padrão: `{color.surface.0}`. Variável CSS: `--smz-layout-errors-background`. */
+    background?: string;
+    /** Texto das páginas de erro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-errors-color`. */
+    color?: string;
+    title?: {
+      /** Tamanho de fonte do destaque das páginas de erro: o título, ou o código na página não encontrada. Padrão: `5em`. Variável CSS: `--smz-layout-errors-title-font-size`. */
+      fontSize?: string;
+      /** Peso de fonte do destaque das páginas de erro. Padrão: `700`. Variável CSS: `--smz-layout-errors-title-font-weight`. */
+      fontWeight?: string;
+    };
+    accent?: {
+      /** Largura da barra de destaque abaixo do título das páginas de erro. Padrão: `30%`. Variável CSS: `--smz-layout-errors-accent-width`. */
+      width?: string;
+      /** Espessura da barra de destaque das páginas de erro. Padrão: `4px`. Variável CSS: `--smz-layout-errors-accent-border-width`. */
+      borderWidth?: string;
+      /** Cor da barra de destaque das páginas de erro. Padrão: `#f44336`. Variável CSS: `--smz-layout-errors-accent-border-color`. */
+      borderColor?: string;
+      /** Raio da barra de destaque das páginas de erro. Padrão: `0.25rem`. Variável CSS: `--smz-layout-errors-accent-radius`. */
+      radius?: string;
+      /** Espaço abaixo da barra de destaque das páginas de erro. Padrão: `2em`. Variável CSS: `--smz-layout-errors-accent-margin`. */
+      margin?: string;
+    };
+    subtitle?: {
+      /** Tamanho de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: `1.4em`. Variável CSS: `--smz-layout-errors-subtitle-font-size`. */
+      fontSize?: string;
+      /** Peso de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada. Padrão: `500`. Variável CSS: `--smz-layout-errors-subtitle-font-weight`. */
+      fontWeight?: string;
+      /** Espaço abaixo da mensagem das páginas de erro e de acesso. Padrão: `2em`. Variável CSS: `--smz-layout-errors-subtitle-margin`. */
+      margin?: string;
+    };
+    text?: {
+      /** Tamanho de fonte da mensagem da página não encontrada. Padrão: `1rem`. Variável CSS: `--smz-layout-errors-text-font-size`. */
+      fontSize?: string;
+      /** Peso de fonte da mensagem da página não encontrada. Padrão: `500`. Variável CSS: `--smz-layout-errors-text-font-weight`. */
+      fontWeight?: string;
+    };
+    link?: {
+      /** Cor da linha entre os atalhos da página não encontrada. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-errors-link-border-color`. */
+      borderColor?: string;
+      /** Tamanho de fonte do título e da descrição de um atalho da página não encontrada, em telas largas. Padrão: `1.25rem`. Variável CSS: `--smz-layout-errors-link-font-size`. */
+      fontSize?: string;
+      /** Peso de fonte do título de um atalho da página não encontrada. Padrão: `500`. Variável CSS: `--smz-layout-errors-link-font-weight`. */
+      fontWeight?: string;
+      description?: {
+        /** Texto da descrição de um atalho da página não encontrada. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-layout-errors-link-description-color`. */
+        color?: string;
+      };
+      icon?: {
+        /** Cor da borda da caixa do ícone de um atalho da página não encontrada. Padrão: `{color.primary.default}`. Variável CSS: `--smz-layout-errors-link-icon-border-color`. */
+        borderColor?: string;
+        /** Ícone de um atalho da página não encontrada. Padrão: `{color.primary.default}`. Variável CSS: `--smz-layout-errors-link-icon-color`. */
+        color?: string;
+        /** Raio da caixa do ícone de um atalho da página não encontrada. Padrão: `0.5rem`. Variável CSS: `--smz-layout-errors-link-icon-radius`. */
+        radius?: string;
+        /** Tamanho do ícone de um atalho da página não encontrada. Padrão: `1.5rem`. Variável CSS: `--smz-layout-errors-link-icon-font-size`. */
+        fontSize?: string;
       };
     };
   };

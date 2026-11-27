@@ -15,6 +15,10 @@ interface ShellScene {
  * altura da viewport. Uma cena por modo/estado de menu, porque cada `<app-layout>` traz um `<router-outlet>`.
  * A área principal fica vazia: o conteúdo do shell vem do `<router-outlet>`, que aqui não tem rota filha.
  * As regras de `max-width: 991px` (menu móvel) dependem da viewport, não da caixa, e não são cobertas.
+ *
+ * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
+ * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
+ * caixa com o mesmo atributo do palco.
  */
 @Component({
   selector: 'smz-gallery-layout-shell-entry',
@@ -22,11 +26,48 @@ interface ShellScene {
   imports: [SmzGalleryCaseComponent, SmzGallerySectionComponent, SmzLayoutGalleryStageComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
-    <smz-gallery-section [label]="current.section" [columns]="1">
-      <smz-gallery-case [label]="current.label">
-        <smz-gallery-layout-stage piece="layout" height="100vh" [config]="current.config" />
-      </smz-gallery-case>
-    </smz-gallery-section>
+    @switch (scene()) {
+      @case ('content') {
+        <smz-gallery-section label="Conteúdo: cartão e tipografia" [columns]="1">
+          <smz-gallery-case label=".card com h1 a h6, parágrafo, mark, blockquote e hr">
+            <div class="relative max-w-full overflow-hidden border border-ui-line p-8" data-smz-gallery-layout-stage>
+              <div class="card">
+                <h1>Título de nível 1</h1>
+                <h2>Título de nível 2</h2>
+                <h3>Título de nível 3</h3>
+                <h4>Título de nível 4</h4>
+                <h5>Título de nível 5</h5>
+                <h6>Título de nível 6</h6>
+                <p>Parágrafo do conteúdo, com um <mark>texto marcado</mark> no meio da frase.</p>
+                <blockquote>Citação em bloco, com a barra lateral.</blockquote>
+                <hr />
+                <p>Último parágrafo do cartão.</p>
+              </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('preloader') {
+        <smz-gallery-section label="Pré-carregamento" [columns]="1">
+          <smz-gallery-case label=".preloader · tela cheia, reduzida à metade (os anéis só aparecem com a animação)">
+            <div class="relative max-w-full overflow-hidden border border-ui-line" data-smz-gallery-layout-stage [style.width]="'calc(100vw * 0.5)'" [style.height]="'calc(100vh * 0.5)'">
+              <div [style.width]="'100vw'" [style.height]="'100vh'" [style.transform]="'scale(0.5)'" [style.transform-origin]="'top left'">
+                <div class="preloader">
+                  <div class="preloader-content"></div>
+                </div>
+              </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @default {
+        <smz-gallery-section [label]="current.section" [columns]="1">
+          <smz-gallery-case [label]="current.label">
+            <smz-gallery-layout-stage piece="layout" height="100vh" [config]="current.config" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+    }
   `,
 })
 export class LayoutShellGalleryEntryComponent {

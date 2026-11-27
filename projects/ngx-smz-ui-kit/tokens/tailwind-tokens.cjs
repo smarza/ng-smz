@@ -32,6 +32,7 @@ module.exports = {
   "fontFamily": {
     "ui": "var(--smz-font-sans)",
     "ui-mono": "var(--smz-font-mono)",
+    "ui-layout-family": "var(--smz-layout-font-family, 'Lato', sans-serif)",
     "ui-messages-block-header-family": "var(--smz-messages-block-header-font-family, 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif)"
   },
   "height": {
@@ -63,6 +64,8 @@ module.exports = {
     "ui-input-mask": "var(--smz-input-mask-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-input-number": "var(--smz-input-number-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
+    "ui-layout-topbar": "var(--smz-layout-topbar-height, 4rem)",
+    "ui-layout-topbar-action-size": "var(--smz-layout-topbar-action-size, 2.5rem)",
     "ui-multi-select-trigger": "var(--smz-multi-select-trigger-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-notifications-item": "var(--smz-notifications-item-height, 90px)",
     "ui-paginator-button": "var(--smz-paginator-button-height, var(--smz-control-h-lg))",
@@ -109,6 +112,7 @@ module.exports = {
     "ui-input-textarea": "var(--smz-input-textarea-height, var(--smz-control-h))",
     "ui-input-mask": "var(--smz-input-mask-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-input-number": "var(--smz-input-number-height, var(--smz-input-md-height, var(--smz-control-h)))",
+    "ui-layout-topbar": "var(--smz-layout-topbar-height, 4rem)",
     "ui-multi-select-trigger": "var(--smz-multi-select-trigger-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-notifications-item": "var(--smz-notifications-item-height, 90px)",
     "ui-paginator-button": "var(--smz-paginator-button-height, var(--smz-control-h-lg))",
@@ -347,6 +351,16 @@ module.exports = {
     "ui-input-number": "var(--smz-input-number-radius, var(--smz-input-radius, var(--smz-radius-control)))",
     "ui-input-number-clear": "var(--smz-input-number-clear-radius, var(--smz-radius-pill))",
     "ui-input-number-stepper": "var(--smz-input-number-stepper-radius, var(--smz-radius-control))",
+    "ui-layout-topbar-brand": "var(--smz-layout-topbar-brand-radius, var(--smz-radius-card))",
+    "ui-layout-topbar-action": "var(--smz-layout-topbar-action-radius, 50%)",
+    "ui-layout-topbar-avatar": "var(--smz-layout-topbar-avatar-radius, var(--smz-radius-pill))",
+    "ui-layout-sidebar": "var(--smz-layout-sidebar-radius, var(--smz-radius-card))",
+    "ui-layout-menu-item": "var(--smz-layout-menu-item-radius, var(--smz-radius-card))",
+    "ui-layout-menu-submenu": "var(--smz-layout-menu-submenu-radius, var(--smz-radius-card))",
+    "ui-layout-card": "var(--smz-layout-card-radius, var(--smz-radius-card))",
+    "ui-layout-preloader": "var(--smz-layout-preloader-radius, 50%)",
+    "ui-layout-errors-accent": "var(--smz-layout-errors-accent-radius, 0.25rem)",
+    "ui-layout-errors-link-icon": "var(--smz-layout-errors-link-icon-radius, 0.5rem)",
     "ui-listbox": "var(--smz-listbox-radius, var(--smz-radius-control))",
     "ui-listbox-option": "var(--smz-listbox-option-radius, var(--smz-radius-control))",
     "ui-listbox-checkbox": "var(--smz-listbox-checkbox-radius, 0.25rem)",
@@ -460,6 +474,7 @@ module.exports = {
     "ui-access-role-more": "var(--smz-access-role-more-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05))",
     "ui-auto-complete-panel": "var(--smz-auto-complete-panel-shadow, var(--smz-shadow-overlay))",
     "ui-card": "var(--smz-card-shadow, var(--smz-shadow-card))",
+    "ui-configurator": "var(--smz-configurator-shadow, 0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08))",
     "ui-date-picker-panel": "var(--smz-date-picker-panel-shadow, var(--smz-shadow-overlay))",
     "ui-dialog": "var(--smz-dialog-shadow, var(--smz-shadow-overlay))",
     "ui-document-paper": "var(--smz-document-paper-shadow, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1))",
@@ -470,6 +485,8 @@ module.exports = {
     "ui-easy-table-paginator": "var(--smz-easy-table-paginator-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05))",
     "ui-faqs-panel": "var(--smz-faqs-panel-shadow, 0 2px 10px 0 rgba(0, 0, 0, 0.24))",
     "ui-faqs-button": "var(--smz-faqs-button-shadow, 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12))",
+    "ui-layout-focus": "var(--smz-layout-focus-shadow, none)",
+    "ui-layout-floating": "var(--smz-layout-floating-shadow, 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08))",
     "ui-menu-popup": "var(--smz-menu-popup-shadow, var(--smz-shadow-overlay))",
     "ui-multi-select-panel": "var(--smz-multi-select-panel-shadow, var(--smz-shadow-overlay))",
     "ui-popover": "var(--smz-popover-shadow, var(--smz-shadow-overlay))",
@@ -499,6 +516,10 @@ module.exports = {
     "ui-input": "var(--smz-input-duration, var(--smz-duration))",
     "ui-input-mask": "var(--smz-input-mask-duration, var(--smz-input-duration, var(--smz-duration)))",
     "ui-input-number": "var(--smz-input-number-duration, var(--smz-input-duration, var(--smz-duration)))",
+    "ui-layout": "var(--smz-layout-duration, 0.2s)",
+    "ui-layout-topbar-action": "var(--smz-layout-topbar-action-duration, var(--smz-duration))",
+    "ui-layout-sidebar-overlay": "var(--smz-layout-sidebar-overlay-duration, 0.4s)",
+    "ui-layout-menu-item": "var(--smz-layout-menu-item-duration, var(--smz-duration))",
     "ui-menu-item": "var(--smz-menu-item-duration, var(--smz-duration))",
     "ui-multi-select-trigger": "var(--smz-multi-select-trigger-duration, var(--smz-input-duration, var(--smz-duration)))",
     "ui-paginator-button": "var(--smz-paginator-button-duration, var(--smz-duration))",
@@ -764,6 +785,78 @@ module.exports = {
     ],
     "ui-input-number-size": [
       "var(--smz-input-number-font-size, var(--smz-input-md-font-size, var(--smz-text-md)))",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-topbar-brand-size": [
+      "var(--smz-layout-topbar-brand-font-size, 1.5rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-topbar-title-size": [
+      "var(--smz-layout-topbar-title-font-size, 1.25rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-topbar-action-icon-size": [
+      "var(--smz-layout-topbar-action-icon-font-size, 1.25rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-topbar-action-label-size": [
+      "var(--smz-layout-topbar-action-label-font-size, 1rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-menu-group-size": [
+      "var(--smz-layout-menu-group-font-size, 0.857rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-menu-item-toggler-size": [
+      "var(--smz-layout-menu-item-toggler-font-size, 75%)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-footer-size": [
+      "var(--smz-layout-footer-font-size, var(--smz-text-md))",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-heading-h1-size": [
+      "var(--smz-layout-heading-h1-font-size, 2.5rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-heading-h2-size": [
+      "var(--smz-layout-heading-h2-font-size, 2rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-heading-h3-size": [
+      "var(--smz-layout-heading-h3-font-size, 1.75rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-heading-h4-size": [
+      "var(--smz-layout-heading-h4-font-size, 1.5rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-heading-h5-size": [
+      "var(--smz-layout-heading-h5-font-size, 1.25rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-heading-h6-size": [
+      "var(--smz-layout-heading-h6-font-size, 1rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-errors-title-size": [
+      "var(--smz-layout-errors-title-font-size, 5em)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-errors-subtitle-size": [
+      "var(--smz-layout-errors-subtitle-font-size, 1.4em)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-errors-text-size": [
+      "var(--smz-layout-errors-text-font-size, 1rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-errors-link-size": [
+      "var(--smz-layout-errors-link-font-size, 1.25rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-errors-link-icon-size": [
+      "var(--smz-layout-errors-link-icon-font-size, 1.5rem)",
       "var(--smz-leading)"
     ],
     "ui-listbox-size": [
@@ -1122,6 +1215,16 @@ module.exports = {
     "ui-input-number-placeholder": "color-mix(in srgb, var(--smz-input-number-placeholder-color, var(--smz-input-placeholder-color, var(--smz-fg-subtle))) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-clear": "color-mix(in srgb, var(--smz-input-number-clear-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-stepper-button": "color-mix(in srgb, var(--smz-input-number-stepper-button-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-topbar-brand": "color-mix(in srgb, var(--smz-layout-topbar-brand-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-topbar-action": "color-mix(in srgb, var(--smz-layout-topbar-action-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-menu-group": "color-mix(in srgb, var(--smz-layout-menu-group-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-menu-item": "color-mix(in srgb, var(--smz-layout-menu-item-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-menu-item-active": "color-mix(in srgb, var(--smz-layout-menu-item-active-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-heading": "color-mix(in srgb, var(--smz-layout-heading-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-preloader": "color-mix(in srgb, var(--smz-layout-preloader-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors": "color-mix(in srgb, var(--smz-layout-errors-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors-link-description": "color-mix(in srgb, var(--smz-layout-errors-link-description-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors-link-icon": "color-mix(in srgb, var(--smz-layout-errors-link-icon-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox": "color-mix(in srgb, var(--smz-listbox-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-option-selected": "color-mix(in srgb, var(--smz-listbox-option-selected-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-checkbox-checked": "color-mix(in srgb, var(--smz-listbox-checkbox-checked-color, var(--smz-on-primary)) calc(<alpha-value> * 100%), transparent)",
@@ -1272,6 +1375,9 @@ module.exports = {
     "ui-faqs-close-size": "var(--smz-faqs-close-size, 25px)",
     "ui-file-upload-remove-size": "var(--smz-file-upload-remove-size, 1.5rem)",
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
+    "ui-layout-topbar-action-size": "var(--smz-layout-topbar-action-size, 2.5rem)",
+    "ui-layout-sidebar": "var(--smz-layout-sidebar-width, 20rem)",
+    "ui-layout-errors-accent": "var(--smz-layout-errors-accent-width, 30%)",
     "ui-notifications-item-indicator": "var(--smz-notifications-item-indicator-width, 5px)",
     "ui-radio-button-box-size": "var(--smz-radio-button-box-size, 1.25rem)",
     "ui-radio-button-dot-size": "var(--smz-radio-button-dot-size, 0.625rem)",
@@ -1298,6 +1404,8 @@ module.exports = {
     "ui-dock-item": "var(--smz-dock-item-width, 4rem)",
     "ui-drawer": "var(--smz-drawer-width, 20rem)",
     "ui-faqs-panel": "var(--smz-faqs-panel-width, 550px)",
+    "ui-layout-sidebar": "var(--smz-layout-sidebar-width, 20rem)",
+    "ui-layout-errors-accent": "var(--smz-layout-errors-accent-width, 30%)",
     "ui-menu-min": "var(--smz-menu-min-width, 12rem)",
     "ui-notifications-item-indicator": "var(--smz-notifications-item-indicator-width, 5px)",
     "ui-table-filter-panel-min": "var(--smz-table-filter-panel-min-width, 14rem)",
@@ -1313,6 +1421,7 @@ module.exports = {
     "ui-card-title": "var(--smz-card-title-font-weight, 600)",
     "ui-card-list-item-title": "var(--smz-card-list-item-title-font-weight, 700)",
     "ui-comments-author": "var(--smz-comments-author-font-weight, 700)",
+    "ui-configurator-label": "var(--smz-configurator-label-font-weight, 600)",
     "ui-date-picker-header": "var(--smz-date-picker-header-font-weight, 500)",
     "ui-date-picker-weekday": "var(--smz-date-picker-weekday-font-weight, 500)",
     "ui-dialog-title": "var(--smz-dialog-title-font-weight, 500)",
@@ -1327,6 +1436,16 @@ module.exports = {
     "ui-form-group-title": "var(--smz-form-group-title-font-weight, 600)",
     "ui-form-content-mask-variable": "var(--smz-form-content-mask-variable-font-weight, 700)",
     "ui-gauge-title": "var(--smz-gauge-title-font-weight, 700)",
+    "ui-layout-topbar-brand": "var(--smz-layout-topbar-brand-font-weight, 500)",
+    "ui-layout-topbar-title": "var(--smz-layout-topbar-title-font-weight, 500)",
+    "ui-layout-menu-group": "var(--smz-layout-menu-group-font-weight, 700)",
+    "ui-layout-menu-item-active": "var(--smz-layout-menu-item-active-font-weight, 700)",
+    "ui-layout-footer": "var(--smz-layout-footer-font-weight, 500)",
+    "ui-layout-heading": "var(--smz-layout-heading-font-weight, 700)",
+    "ui-layout-errors-title": "var(--smz-layout-errors-title-font-weight, 700)",
+    "ui-layout-errors-subtitle": "var(--smz-layout-errors-subtitle-font-weight, 500)",
+    "ui-layout-errors-text": "var(--smz-layout-errors-text-font-weight, 500)",
+    "ui-layout-errors-link": "var(--smz-layout-errors-link-font-weight, 500)",
     "ui-menu-group": "var(--smz-menu-group-font-weight, 500)",
     "ui-messages-block-header": "var(--smz-messages-block-header-font-weight, 700)",
     "ui-notifications-item-title": "var(--smz-notifications-item-title-font-weight, 500)",
@@ -1447,6 +1566,15 @@ module.exports = {
     "ui-input-number-clear-hover": "color-mix(in srgb, var(--smz-input-number-clear-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-stepper-button": "color-mix(in srgb, var(--smz-input-number-stepper-button-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-stepper-button-hover": "color-mix(in srgb, var(--smz-input-number-stepper-button-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-mask": "color-mix(in srgb, var(--smz-layout-mask-background, rgb(0 0 0 / 0.4)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-topbar": "color-mix(in srgb, var(--smz-layout-topbar-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-topbar-action-hover": "color-mix(in srgb, var(--smz-layout-topbar-action-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-sidebar": "color-mix(in srgb, var(--smz-layout-sidebar-background, var(--smz-surface-2)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-menu-item-hover": "color-mix(in srgb, var(--smz-layout-menu-item-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-mark": "color-mix(in srgb, var(--smz-layout-mark-background, #fff8e1) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-card": "color-mix(in srgb, var(--smz-layout-card-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-preloader": "color-mix(in srgb, var(--smz-layout-preloader-background, #edf1f5) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors": "color-mix(in srgb, var(--smz-layout-errors-background, var(--smz-surface-0)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox": "color-mix(in srgb, var(--smz-listbox-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-option-hover": "color-mix(in srgb, var(--smz-listbox-option-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-option-selected": "color-mix(in srgb, var(--smz-listbox-option-selected-background, color-mix(in srgb, var(--smz-primary) 10%, transparent)) calc(<alpha-value> * 100%), transparent)",
@@ -1593,6 +1721,7 @@ module.exports = {
   "outlineColor": {
     "ui-access-role-more-focus": "color-mix(in srgb, var(--smz-access-role-more-focus-outline-color, #f59e0b) calc(<alpha-value> * 100%), transparent)",
     "ui-dynamic-dialog-action-focus": "color-mix(in srgb, var(--smz-dynamic-dialog-action-focus-outline-color, var(--smz-dialog-action-focus-ring-color, var(--smz-focus))) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-focus": "color-mix(in srgb, var(--smz-layout-focus-outline-color, var(--smz-focus)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-header-focus": "color-mix(in srgb, var(--smz-table-header-focus-outline-color, var(--smz-focus)) calc(<alpha-value> * 100%), transparent)"
   },
   "borderColor": {
@@ -1655,6 +1784,13 @@ module.exports = {
     "ui-input-number": "color-mix(in srgb, var(--smz-input-number-border-color, var(--smz-input-border-color, var(--smz-line-strong))) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-focus": "color-mix(in srgb, var(--smz-input-number-focus-border-color, var(--smz-input-focus-border-color, var(--smz-focus))) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-stepper": "color-mix(in srgb, var(--smz-input-number-stepper-border-color, var(--smz-line-strong)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-topbar-separator": "color-mix(in srgb, var(--smz-layout-topbar-separator-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-sidebar-overlay": "color-mix(in srgb, var(--smz-layout-sidebar-overlay-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-footer": "color-mix(in srgb, var(--smz-layout-footer-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-blockquote": "color-mix(in srgb, var(--smz-layout-blockquote-border-color, #90a4ae) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors-accent": "color-mix(in srgb, var(--smz-layout-errors-accent-border-color, #f44336) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors-link": "color-mix(in srgb, var(--smz-layout-errors-link-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-errors-link-icon": "color-mix(in srgb, var(--smz-layout-errors-link-icon-border-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox": "color-mix(in srgb, var(--smz-listbox-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-header": "color-mix(in srgb, var(--smz-listbox-header-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-filter": "color-mix(in srgb, var(--smz-listbox-filter-border-color, var(--smz-line)) calc(<alpha-value> * 100%), transparent)",
@@ -1832,6 +1968,7 @@ module.exports = {
   },
   "inset": {
     "ui-auto-complete-panel-offset": "var(--smz-auto-complete-panel-offset, 4px)",
+    "ui-configurator-offset": "var(--smz-configurator-offset, 3.25rem)",
     "ui-date-picker-panel-offset": "var(--smz-date-picker-panel-offset, 4px)",
     "ui-dynamic-dialog-overlay-panel-offset": "var(--smz-dynamic-dialog-overlay-panel-offset, 10px)",
     "ui-icon-field-icon-offset": "var(--smz-icon-field-icon-offset, 0.75rem)",
@@ -1843,6 +1980,7 @@ module.exports = {
   },
   "margin": {
     "ui-auto-complete-panel-offset": "var(--smz-auto-complete-panel-offset, 4px)",
+    "ui-configurator-offset": "var(--smz-configurator-offset, 3.25rem)",
     "ui-data-view-header": "var(--smz-data-view-header-margin, 0.75rem)",
     "ui-data-view-footer": "var(--smz-data-view-footer-margin, 0.75rem)",
     "ui-date-picker-panel-offset": "var(--smz-date-picker-panel-offset, 4px)",
@@ -1852,6 +1990,8 @@ module.exports = {
     "ui-form-field": "var(--smz-form-field-margin, 0.5em)",
     "ui-form-group-title": "var(--smz-form-group-title-margin, 0.6em)",
     "ui-icon-field-icon-offset": "var(--smz-icon-field-icon-offset, 0.75rem)",
+    "ui-layout-errors-accent": "var(--smz-layout-errors-accent-margin, 2em)",
+    "ui-layout-errors-subtitle": "var(--smz-layout-errors-subtitle-margin, 2em)",
     "ui-menu-popup-offset": "var(--smz-menu-popup-offset, 4px)",
     "ui-messages-block-icon": "var(--smz-messages-block-icon-margin, 0.6em)",
     "ui-multi-select-panel-offset": "var(--smz-multi-select-panel-offset, 4px)",
@@ -1884,6 +2024,7 @@ module.exports = {
     "ui-faqs-close-size": "var(--smz-faqs-close-size, 25px)",
     "ui-file-upload-remove-size": "var(--smz-file-upload-remove-size, 1.5rem)",
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
+    "ui-layout-topbar-action-size": "var(--smz-layout-topbar-action-size, 2.5rem)",
     "ui-radio-button-box-size": "var(--smz-radio-button-box-size, 1.25rem)",
     "ui-radio-button-dot-size": "var(--smz-radio-button-dot-size, 0.625rem)",
     "ui-splitter-gutter-size": "var(--smz-splitter-gutter-size, 0.25rem)",
@@ -1898,6 +2039,8 @@ module.exports = {
   "borderWidth": {
     "ui-card-list-info-bar-width": "var(--smz-card-list-info-bar-border-width, 8px)",
     "ui-document-cell-width": "var(--smz-document-cell-border-width, 1px)",
+    "ui-layout-preloader-width": "var(--smz-layout-preloader-border-width, 1em)",
+    "ui-layout-errors-accent-width": "var(--smz-layout-errors-accent-border-width, 4px)",
     "ui-message-width": "var(--smz-message-border-width, 1px)"
   },
   "maxWidth": {
@@ -1913,5 +2056,8 @@ module.exports = {
   "fill": {
     "ui-gauge-value": "color-mix(in srgb, var(--smz-gauge-value-fill, #333) calc(<alpha-value> * 100%), transparent)",
     "ui-gauge-min-max": "color-mix(in srgb, var(--smz-gauge-min-max-fill, #333) calc(<alpha-value> * 100%), transparent)"
+  },
+  "ringWidth": {
+    "ui-layout-focus-width": "var(--smz-layout-focus-ring-width, 2px)"
   }
 };

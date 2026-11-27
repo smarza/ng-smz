@@ -10,11 +10,11 @@ import { SmzButtonComponent, SmzRippleDirective } from '@ngx-smz/ui-kit';
   template: `
   <div class="relative m-0 flex flex-wrap h-screen w-screen items-center justify-center overflow-hidden p-0">
 
-    <div class="flex flex-wrap justify-center items-center w-full flex-none lg:w-6/12 h-full bg-surface-ground p-2">
+    <div class="flex flex-wrap justify-center items-center w-full flex-none lg:w-6/12 h-full bg-ui-layout-errors p-2">
       <div class="flex flex-wrap w-8/12 flex-none items-center -mt-2 -mx-2">
-        <div class="w-full flex-none p-0 text-[5em] font-bold leading-tight text-text-color">{{ config.error.title }}</div>
-        <div class="w-4/12 flex-none mb-[2em] w-[30%] rounded border-b-4 border-solid border-b-[#f44336] p-0"></div>
-        <div class="w-full flex-none mb-[2em] max-w-prose p-0 text-[1.4em] font-medium leading-relaxed text-text-color">{{ config.error.message }}</div>
+        <div class="w-full flex-none p-0 text-ui-layout-errors-title-size font-ui-layout-errors-title leading-tight text-ui-layout-errors">{{ config.error.title }}</div>
+        <div class="w-4/12 flex-none mb-ui-layout-errors-accent w-ui-layout-errors-accent rounded-ui-layout-errors-accent border-b-ui-layout-errors-accent-width border-solid border-b-ui-layout-errors-accent p-0"></div>
+        <div class="w-full flex-none mb-ui-layout-errors-subtitle max-w-prose p-0 text-ui-layout-errors-subtitle-size font-ui-layout-errors-subtitle leading-relaxed text-ui-layout-errors">{{ config.error.message }}</div>
         <div class="flex flex-wrap items-center justify-start gap-2">
           @for (button of config.error.buttons; track button) {
             <button smzButton [label]="button.label" [routerLink]="button.url" (click)="button.command()" class="mt-8" [severity]="button.severity"></button>

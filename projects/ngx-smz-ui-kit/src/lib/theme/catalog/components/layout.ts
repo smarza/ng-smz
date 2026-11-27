@@ -1,0 +1,134 @@
+import { SmzTokenGroup, token } from '../token.models';
+import { color, dimension, duration, fontWeight, shadow } from './helpers';
+
+/** Tamanho de fonte de um nível de título (`h1` a `h6`) do conteúdo da casca. */
+const heading = (level: number, value: string): SmzTokenGroup => ({
+  fontSize: dimension(value, `Tamanho de fonte do título de nível ${level} (h${level}) no conteúdo da casca.`),
+});
+
+/**
+ * Tokens da casca do `@ngx-smz/layout` (`resources/layout/layout.scss`, `app-topbar`, `app-sidebar`, `app-menu` e
+ * `app-footer`): topbar, sidebar, menu lateral, rodapé, máscara, pré-carregamento e a tipografia global do conteúdo.
+ *
+ * O que só existe abaixo do ponto de quebra do menu (991px), como o menu móvel da topbar, lê semânticos direto: a
+ * galeria não tem como mostrar uma regra que depende da largura da viewport. O ponto de quebra em si é literal,
+ * porque uma media query não lê variável CSS. As páginas de erro têm grupo próprio (`layoutErrors`).
+ */
+export const LAYOUT_TOKENS = {
+  fontFamily: token('fontFamily', '\'Lato\', sans-serif', 'Família de fonte da casca, aplicada em `body`.'),
+  duration: duration('0.2s', 'Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu.'),
+  focus: {
+    outlineColor: color('{color.focus}', 'Cor do contorno de foco do logotipo e das ações da topbar.'),
+    ringWidth: dimension('2px', 'Espessura do contorno de foco do logotipo e das ações da topbar.'),
+    shadow: shadow('none', 'Sombra de foco do logotipo e das ações da topbar e, por dentro, dos itens do menu lateral.'),
+  },
+  floating: {
+    shadow: shadow(
+      '0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08)',
+      'Sombra das partes flutuantes da casca: sidebar em modo overlay e menu móvel da topbar.',
+    ),
+  },
+  mask: {
+    background: color('rgb(0 0 0 / 0.4)', 'Fundo da máscara que cobre o conteúdo com o menu móvel aberto.'),
+  },
+  topbar: {
+    height: dimension('4rem', 'Altura da topbar; a área principal e a sidebar começam abaixo dela.'),
+    background: color('{color.surface.1}', 'Fundo da topbar.'),
+    brand: {
+      fontSize: dimension('1.5rem', 'Tamanho de fonte do logotipo e do nome do app na topbar.'),
+      fontWeight: fontWeight('500', 'Peso de fonte do logotipo e do nome do app na topbar.'),
+      color: color('{color.fg.default}', 'Texto do logotipo e do nome do app na topbar.'),
+      radius: dimension('{radius.card}', 'Raio do link do logotipo na topbar (aparece no contorno de foco).'),
+    },
+    title: {
+      fontSize: dimension('1.25rem', 'Tamanho de fonte do título da página na topbar.'),
+      fontWeight: fontWeight('500', 'Peso de fonte do título da página na topbar.'),
+    },
+    separator: {
+      borderColor: color('{color.line.default}', 'Cor do separador vertical entre a marca e a navegação da topbar.'),
+    },
+    action: {
+      size: dimension('2.5rem', 'Largura e altura de uma ação da topbar.'),
+      radius: dimension('50%', 'Raio de uma ação da topbar.'),
+      color: color('{color.fg.default}', 'Ícone de uma ação da topbar.'),
+      duration: duration('{duration.default}', 'Duração da transição de fundo de uma ação da topbar.'),
+      hover: {
+        background: color('{color.surface.3}', 'Fundo de uma ação da topbar sob o ponteiro.'),
+      },
+      icon: {
+        fontSize: dimension('1.25rem', 'Tamanho do ícone de uma ação da topbar.'),
+      },
+      label: {
+        fontSize: dimension('1rem', 'Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho).'),
+      },
+    },
+    avatar: {
+      radius: dimension('{radius.pill}', 'Raio do avatar de perfil na topbar.'),
+    },
+  },
+  sidebar: {
+    width: dimension('20rem', 'Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem.'),
+    background: color('{color.surface.2}', 'Fundo da sidebar.'),
+    radius: dimension('{radius.card}', 'Raio da sidebar.'),
+    overlay: {
+      borderColor: color('{color.line.default}', 'Cor da borda direita da sidebar em modo overlay.'),
+      duration: duration('0.4s', 'Duração do deslize da sidebar em modo overlay e no menu móvel.'),
+    },
+  },
+  menu: {
+    group: {
+      fontSize: dimension('0.857rem', 'Tamanho de fonte do título de um grupo do menu lateral.'),
+      fontWeight: fontWeight('700', 'Peso de fonte do título de um grupo do menu lateral.'),
+      color: color('{color.fg.default}', 'Texto do título de um grupo do menu lateral.'),
+    },
+    item: {
+      color: color('{color.fg.default}', 'Texto e ícone de um item do menu lateral.'),
+      radius: dimension('{radius.card}', 'Raio de um item do menu lateral.'),
+      duration: duration('{duration.default}', 'Duração das transições de um item do menu lateral (fundo, sombra e giro da seta).'),
+      hover: {
+        background: color('{color.surface.3}', 'Fundo de um item do menu lateral sob o ponteiro.'),
+      },
+      active: {
+        color: color('{color.primary.default}', 'Texto e ícone do item do menu lateral da rota ativa.'),
+        fontWeight: fontWeight('700', 'Peso de fonte do item do menu lateral da rota ativa.'),
+      },
+      toggler: {
+        fontSize: dimension('75%', 'Tamanho da seta de um item do menu lateral com submenu.'),
+      },
+    },
+    submenu: {
+      radius: dimension('{radius.card}', 'Raio da lista de um submenu do menu lateral.'),
+    },
+  },
+  footer: {
+    borderColor: color('{color.line.default}', 'Cor da linha superior do rodapé.'),
+    fontSize: dimension('{text.md}', 'Tamanho de fonte da versão e do copyright no rodapé.'),
+    fontWeight: fontWeight('500', 'Peso de fonte da versão e do copyright no rodapé.'),
+  },
+  heading: {
+    fontWeight: fontWeight('700', 'Peso de fonte dos títulos (h1 a h6) no conteúdo da casca.'),
+    color: color('{color.fg.default}', 'Texto dos títulos (h1 a h6) no conteúdo da casca.'),
+    h1: heading(1, '2.5rem'),
+    h2: heading(2, '2rem'),
+    h3: heading(3, '1.75rem'),
+    h4: heading(4, '1.5rem'),
+    h5: heading(5, '1.25rem'),
+    h6: heading(6, '1rem'),
+  },
+  mark: {
+    background: color('#fff8e1', 'Fundo de texto marcado (`mark`) no conteúdo da casca.'),
+  },
+  blockquote: {
+    borderColor: color('#90a4ae', 'Cor da barra lateral de uma citação (`blockquote`) no conteúdo da casca.'),
+  },
+  card: {
+    background: color('{color.surface.1}', 'Fundo do cartão de conteúdo (`.card`) da casca.'),
+    radius: dimension('{radius.card}', 'Raio do cartão de conteúdo (`.card`) da casca.'),
+  },
+  preloader: {
+    background: color('#edf1f5', 'Fundo da tela de pré-carregamento do app.'),
+    color: color('{color.primary.default}', 'Cor dos anéis da tela de pré-carregamento.'),
+    radius: dimension('50%', 'Raio dos anéis da tela de pré-carregamento.'),
+    borderWidth: dimension('1em', 'Espessura dos anéis da tela de pré-carregamento.'),
+  },
+} satisfies SmzTokenGroup;

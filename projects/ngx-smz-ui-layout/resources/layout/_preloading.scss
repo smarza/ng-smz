@@ -1,13 +1,13 @@
 .preloader {
     position: fixed;
     z-index: 999999;
-    background: #edf1f5;
+    background: var(--smz-layout-preloader-background, #edf1f5);
     width: 100%;
     height: 100%;
 }
 .preloader-content {
-    border: 0 solid transparent;
-    border-radius: 50%;
+    border: 0;
+    border-radius: var(--smz-layout-preloader-radius, 50%);
     width: 150px;
     height: 150px;
     position: absolute;
@@ -17,8 +17,8 @@
 
 .preloader-content:before, .preloader-content:after{
     content: '';
-    border: 1em solid var(--primary-color);
-    border-radius: 50%;
+    border: var(--smz-layout-preloader-border-width, 1em) solid var(--smz-layout-preloader-color, var(--smz-primary));
+    border-radius: var(--smz-layout-preloader-radius, 50%);
     width: inherit;
     height: inherit;
     position: absolute;

@@ -9,7 +9,7 @@ import { LayoutService } from '../service/layout.service';
   imports: [],
   template: `
 @if (data(); as footer) {
-  <div class="flex items-center justify-between px-0 py-4 gap-4 border-t border-surface-border">
+  <div class="flex items-center justify-between px-0 py-4 gap-4 border-t border-ui-layout-footer">
     @if (footer.leftLogoPath?.light && !layoutService.isDarkTheme()) {
       <img [src]="footer.leftLogoPath?.light" [alt]="footer.leftLogoPath?.light" class="max-h-7" />
     }
@@ -24,10 +24,10 @@ import { LayoutService } from '../service/layout.service';
       <img [src]="footer.rightLogoPath?.dark" [alt]="footer.rightLogoPath?.dark" class="max-h-7" />
     }
     @if (footer.version) {
-      <span class="font-medium text-sm">{{ footer.version }}</span>
+      <span class="font-ui-layout-footer text-ui-layout-footer-size leading-5">{{ footer.version }}</span>
     }
     @if (footer.copyright) {
-      <span class="font-medium text-sm">{{ footer.copyright }}</span>
+      <span class="font-ui-layout-footer text-ui-layout-footer-size leading-5">{{ footer.copyright }}</span>
     }
   </div>
 }

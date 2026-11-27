@@ -28,7 +28,7 @@
   --focus-ring-shadow: none;
 
   /* O que `body` recebe em um app com a casca. */
-  font-family: 'Lato', sans-serif;
+  font-family: var(--smz-layout-font-family, 'Lato', sans-serif);
   color: var(--text-color);
   background-color: var(--surface-ground);
 

@@ -2,18 +2,18 @@
 
 .layout-sidebar {
     position: fixed;
-    width: 20rem;
-    height: calc(100vh - 8rem);
+    width: var(--smz-layout-sidebar-width, 20rem);
+    height: calc(100vh - var(--smz-layout-topbar-height, 4rem) - 4rem);
     z-index: 999;
     overflow-y: auto;
     user-select: none;
-    top: 6rem;
+    top: calc(var(--smz-layout-topbar-height, 4rem) + 2rem);
     left: 2rem;
     transition:
-        transform var(--layout-section-transition-duration),
-        left var(--layout-section-transition-duration);
-    background-color: var(--surface-overlay);
-    border-radius: var(--content-border-radius);
+        transform var(--smz-layout-duration, 0.2s),
+        left var(--smz-layout-duration, 0.2s);
+    background-color: var(--smz-layout-sidebar-background, var(--smz-surface-2));
+    border-radius: var(--smz-layout-sidebar-radius, var(--smz-radius-card));
     padding: 0.5rem 1.5rem;
 }
 
@@ -24,10 +24,10 @@
 
     .layout-root-menuitem {
         > .layout-menuitem-root-text {
-            font-size: 0.857rem;
+            font-size: var(--smz-layout-menu-group-font-size, 0.857rem);
             text-transform: uppercase;
-            font-weight: 700;
-            color: var(--text-color);
+            font-weight: var(--smz-layout-menu-group-font-weight, 700);
+            color: var(--smz-layout-menu-group-color, var(--smz-fg));
             margin: 0.75rem 0;
         }
 
@@ -64,31 +64,31 @@
             align-items: center;
             position: relative;
             outline: 0 none;
-            color: var(--text-color);
+            color: var(--smz-layout-menu-item-color, var(--smz-fg));
             cursor: pointer;
             padding: 0.75rem 1rem;
-            border-radius: var(--content-border-radius);
+            border-radius: var(--smz-layout-menu-item-radius, var(--smz-radius-card));
             transition:
-                background-color var(--element-transition-duration),
-                box-shadow var(--element-transition-duration);
+                background-color var(--smz-layout-menu-item-duration, var(--smz-duration)),
+                box-shadow var(--smz-layout-menu-item-duration, var(--smz-duration));
 
             .layout-menuitem-icon {
                 margin-right: 0.5rem;
             }
 
             .layout-submenu-toggler {
-                font-size: 75%;
+                font-size: var(--smz-layout-menu-item-toggler-font-size, 75%);
                 margin-left: auto;
-                transition: transform var(--element-transition-duration);
+                transition: transform var(--smz-layout-menu-item-duration, var(--smz-duration));
             }
 
             &.active-route {
-                font-weight: 700;
-                color: var(--primary-color);
+                font-weight: var(--smz-layout-menu-item-active-font-weight, 700);
+                color: var(--smz-layout-menu-item-active-color, var(--smz-primary));
             }
 
             &:hover {
-                background-color: var(--surface-hover);
+                background-color: var(--smz-layout-menu-item-hover-background, var(--smz-surface-3));
             }
 
             &:focus {
@@ -98,7 +98,7 @@
 
         ul {
             overflow: hidden;
-            border-radius: var(--content-border-radius);
+            border-radius: var(--smz-layout-menu-submenu-radius, var(--smz-radius-card));
 
             li {
                 a {

@@ -71,6 +71,10 @@ var SMZ_TOKEN_GALLERY_ENTRIES = {
   "drag-drop": ["smz-drag-drop"],
   "chart": ["smz-charts"],
   "gauge": ["smz-gauge"],
+  "layout": ["layout-shell", "layout-topbar", "layout-menu", "layout-footer"],
+  "layout-errors": ["layout-errors"],
+  // Sem entrada na galeria por enquanto: o painel do configurador abre a partir da topbar do app.
+  "configurator": [],
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
   "access": []
@@ -511,6 +515,15 @@ var COLOR_PICKER_TOKENS = {
 var COMMENTS_TOKENS = {
   author: {
     fontWeight: fontWeight("700", "Peso da fonte do nome de quem escreveu o comentário.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/configurator.ts
+var CONFIGURATOR_TOKENS = {
+  offset: dimension("3.25rem", "Distância do painel do configurador ao topo do botão que o abre."),
+  shadow: shadow("0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)", "Sombra do painel do configurador."),
+  label: {
+    fontWeight: fontWeight("600", "Peso da fonte dos rótulos das seções do configurador.")
   }
 };
 
@@ -1324,6 +1337,169 @@ var INPUT_NUMBER_TOKENS = {
       disabled: {
         opacity: number("{opacity.disabled}", "Opacidade dos botões de aumentar e diminuir do campo numérico desabilitado.")
       }
+    }
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/layout.ts
+var heading = (level, value) => ({
+  fontSize: dimension(value, `Tamanho de fonte do título de nível ${level} (h${level}) no conteúdo da casca.`)
+});
+var LAYOUT_TOKENS = {
+  fontFamily: token("fontFamily", "'Lato', sans-serif", "Família de fonte da casca, aplicada em `body`."),
+  duration: duration("0.2s", "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu."),
+  focus: {
+    outlineColor: color("{color.focus}", "Cor do contorno de foco do logotipo e das ações da topbar."),
+    ringWidth: dimension("2px", "Espessura do contorno de foco do logotipo e das ações da topbar."),
+    shadow: shadow("none", "Sombra de foco do logotipo e das ações da topbar e, por dentro, dos itens do menu lateral.")
+  },
+  floating: {
+    shadow: shadow(
+      "0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08)",
+      "Sombra das partes flutuantes da casca: sidebar em modo overlay e menu móvel da topbar."
+    )
+  },
+  mask: {
+    background: color("rgb(0 0 0 / 0.4)", "Fundo da máscara que cobre o conteúdo com o menu móvel aberto.")
+  },
+  topbar: {
+    height: dimension("4rem", "Altura da topbar; a área principal e a sidebar começam abaixo dela."),
+    background: color("{color.surface.1}", "Fundo da topbar."),
+    brand: {
+      fontSize: dimension("1.5rem", "Tamanho de fonte do logotipo e do nome do app na topbar."),
+      fontWeight: fontWeight("500", "Peso de fonte do logotipo e do nome do app na topbar."),
+      color: color("{color.fg.default}", "Texto do logotipo e do nome do app na topbar."),
+      radius: dimension("{radius.card}", "Raio do link do logotipo na topbar (aparece no contorno de foco).")
+    },
+    title: {
+      fontSize: dimension("1.25rem", "Tamanho de fonte do título da página na topbar."),
+      fontWeight: fontWeight("500", "Peso de fonte do título da página na topbar.")
+    },
+    separator: {
+      borderColor: color("{color.line.default}", "Cor do separador vertical entre a marca e a navegação da topbar.")
+    },
+    action: {
+      size: dimension("2.5rem", "Largura e altura de uma ação da topbar."),
+      radius: dimension("50%", "Raio de uma ação da topbar."),
+      color: color("{color.fg.default}", "Ícone de uma ação da topbar."),
+      duration: duration("{duration.default}", "Duração da transição de fundo de uma ação da topbar."),
+      hover: {
+        background: color("{color.surface.3}", "Fundo de uma ação da topbar sob o ponteiro.")
+      },
+      icon: {
+        fontSize: dimension("1.25rem", "Tamanho do ícone de uma ação da topbar.")
+      },
+      label: {
+        fontSize: dimension("1rem", "Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho).")
+      }
+    },
+    avatar: {
+      radius: dimension("{radius.pill}", "Raio do avatar de perfil na topbar.")
+    }
+  },
+  sidebar: {
+    width: dimension("20rem", "Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem."),
+    background: color("{color.surface.2}", "Fundo da sidebar."),
+    radius: dimension("{radius.card}", "Raio da sidebar."),
+    overlay: {
+      borderColor: color("{color.line.default}", "Cor da borda direita da sidebar em modo overlay."),
+      duration: duration("0.4s", "Duração do deslize da sidebar em modo overlay e no menu móvel.")
+    }
+  },
+  menu: {
+    group: {
+      fontSize: dimension("0.857rem", "Tamanho de fonte do título de um grupo do menu lateral."),
+      fontWeight: fontWeight("700", "Peso de fonte do título de um grupo do menu lateral."),
+      color: color("{color.fg.default}", "Texto do título de um grupo do menu lateral.")
+    },
+    item: {
+      color: color("{color.fg.default}", "Texto e ícone de um item do menu lateral."),
+      radius: dimension("{radius.card}", "Raio de um item do menu lateral."),
+      duration: duration("{duration.default}", "Duração das transições de um item do menu lateral (fundo, sombra e giro da seta)."),
+      hover: {
+        background: color("{color.surface.3}", "Fundo de um item do menu lateral sob o ponteiro.")
+      },
+      active: {
+        color: color("{color.primary.default}", "Texto e ícone do item do menu lateral da rota ativa."),
+        fontWeight: fontWeight("700", "Peso de fonte do item do menu lateral da rota ativa.")
+      },
+      toggler: {
+        fontSize: dimension("75%", "Tamanho da seta de um item do menu lateral com submenu.")
+      }
+    },
+    submenu: {
+      radius: dimension("{radius.card}", "Raio da lista de um submenu do menu lateral.")
+    }
+  },
+  footer: {
+    borderColor: color("{color.line.default}", "Cor da linha superior do rodapé."),
+    fontSize: dimension("{text.md}", "Tamanho de fonte da versão e do copyright no rodapé."),
+    fontWeight: fontWeight("500", "Peso de fonte da versão e do copyright no rodapé.")
+  },
+  heading: {
+    fontWeight: fontWeight("700", "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca."),
+    color: color("{color.fg.default}", "Texto dos títulos (h1 a h6) no conteúdo da casca."),
+    h1: heading(1, "2.5rem"),
+    h2: heading(2, "2rem"),
+    h3: heading(3, "1.75rem"),
+    h4: heading(4, "1.5rem"),
+    h5: heading(5, "1.25rem"),
+    h6: heading(6, "1rem")
+  },
+  mark: {
+    background: color("#fff8e1", "Fundo de texto marcado (`mark`) no conteúdo da casca.")
+  },
+  blockquote: {
+    borderColor: color("#90a4ae", "Cor da barra lateral de uma citação (`blockquote`) no conteúdo da casca.")
+  },
+  card: {
+    background: color("{color.surface.1}", "Fundo do cartão de conteúdo (`.card`) da casca."),
+    radius: dimension("{radius.card}", "Raio do cartão de conteúdo (`.card`) da casca.")
+  },
+  preloader: {
+    background: color("#edf1f5", "Fundo da tela de pré-carregamento do app."),
+    color: color("{color.primary.default}", "Cor dos anéis da tela de pré-carregamento."),
+    radius: dimension("50%", "Raio dos anéis da tela de pré-carregamento."),
+    borderWidth: dimension("1em", "Espessura dos anéis da tela de pré-carregamento.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/layout-errors.ts
+var LAYOUT_ERRORS_TOKENS = {
+  background: color("{color.surface.0}", "Fundo do painel de texto das páginas de erro."),
+  color: color("{color.fg.default}", "Texto das páginas de erro."),
+  title: {
+    fontSize: dimension("5em", "Tamanho de fonte do destaque das páginas de erro: o título, ou o código na página não encontrada."),
+    fontWeight: fontWeight("700", "Peso de fonte do destaque das páginas de erro.")
+  },
+  accent: {
+    width: dimension("30%", "Largura da barra de destaque abaixo do título das páginas de erro."),
+    borderWidth: dimension("4px", "Espessura da barra de destaque das páginas de erro."),
+    borderColor: color("#f44336", "Cor da barra de destaque das páginas de erro."),
+    radius: dimension("0.25rem", "Raio da barra de destaque das páginas de erro."),
+    margin: dimension("2em", "Espaço abaixo da barra de destaque das páginas de erro.")
+  },
+  subtitle: {
+    fontSize: dimension("1.4em", "Tamanho de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada."),
+    fontWeight: fontWeight("500", "Peso de fonte da mensagem das páginas de erro e de acesso, e do título da página não encontrada."),
+    margin: dimension("2em", "Espaço abaixo da mensagem das páginas de erro e de acesso.")
+  },
+  text: {
+    fontSize: dimension("1rem", "Tamanho de fonte da mensagem da página não encontrada."),
+    fontWeight: fontWeight("500", "Peso de fonte da mensagem da página não encontrada.")
+  },
+  link: {
+    borderColor: color("{color.line.default}", "Cor da linha entre os atalhos da página não encontrada."),
+    fontSize: dimension("1.25rem", "Tamanho de fonte do título e da descrição de um atalho da página não encontrada, em telas largas."),
+    fontWeight: fontWeight("500", "Peso de fonte do título de um atalho da página não encontrada."),
+    description: {
+      color: color("{color.fg.muted}", "Texto da descrição de um atalho da página não encontrada.")
+    },
+    icon: {
+      borderColor: color("{color.primary.default}", "Cor da borda da caixa do ícone de um atalho da página não encontrada."),
+      color: color("{color.primary.default}", "Ícone de um atalho da página não encontrada."),
+      radius: dimension("0.5rem", "Raio da caixa do ícone de um atalho da página não encontrada."),
+      fontSize: dimension("1.5rem", "Tamanho do ícone de um atalho da página não encontrada.")
     }
   }
 };
@@ -2774,6 +2950,7 @@ var SMZ_COMPONENT_TOKENS = {
   checkbox: CHECKBOX_TOKENS,
   colorPicker: COLOR_PICKER_TOKENS,
   comments: COMMENTS_TOKENS,
+  configurator: CONFIGURATOR_TOKENS,
   dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,
@@ -2795,6 +2972,8 @@ var SMZ_COMPONENT_TOKENS = {
   input: INPUT_TOKENS,
   inputMask: INPUT_MASK_TOKENS,
   inputNumber: INPUT_NUMBER_TOKENS,
+  layout: LAYOUT_TOKENS,
+  layoutErrors: LAYOUT_ERRORS_TOKENS,
   listbox: LISTBOX_TOKENS,
   login: LOGIN_TOKENS,
   menu: MENU_TOKENS,
@@ -2842,6 +3021,30 @@ var SMZ_PRIMITIVE_TOKENS = {
   red: palette("Red", ["fef2f2", "fee2e2", "fecaca", "fca5a5", "f87171", "ef4444", "dc2626", "b91c1c", "991b1b", "7f1d1d", "450a0a"]),
   green: palette("Green", ["f0fdf4", "dcfce7", "bbf7d0", "86efac", "4ade80", "22c55e", "16a34a", "15803d", "166534", "14532d", "052e16"]),
   amber: palette("Amber", ["fffbeb", "fef3c7", "fde68a", "fcd34d", "fbbf24", "f59e0b", "d97706", "b45309", "92400e", "78350f", "451a03"]),
+  /**
+   * Paletas que o configurador do `@ngx-smz/layout` oferece além das de cima. Cor primária: as do Tailwind
+   * (`emerald` a `rose`, mais `green`, `amber` e `blue`, que já estão acima). Superfície: os neutros do Tailwind
+   * (`zinc`, `neutral`, `stone`, mais `slate` e `gray`) e os três herdados dos temas antigos (`soho`, `viva`, `ocean`).
+   */
+  emerald: palette("Emerald", ["ecfdf5", "d1fae5", "a7f3d0", "6ee7b7", "34d399", "10b981", "059669", "047857", "065f46", "064e3b", "022c22"]),
+  lime: palette("Lime", ["f7fee7", "ecfccb", "d9f99d", "bef264", "a3e635", "84cc16", "65a30d", "4d7c0f", "3f6212", "365314", "1a2e05"]),
+  orange: palette("Orange", ["fff7ed", "ffedd5", "fed7aa", "fdba74", "fb923c", "f97316", "ea580c", "c2410c", "9a3412", "7c2d12", "431407"]),
+  yellow: palette("Yellow", ["fefce8", "fef9c3", "fef08a", "fde047", "facc15", "eab308", "ca8a04", "a16207", "854d0e", "713f12", "422006"]),
+  teal: palette("Teal", ["f0fdfa", "ccfbf1", "99f6e4", "5eead4", "2dd4bf", "14b8a6", "0d9488", "0f766e", "115e59", "134e4a", "042f2e"]),
+  cyan: palette("Cyan", ["ecfeff", "cffafe", "a5f3fc", "67e8f9", "22d3ee", "06b6d4", "0891b2", "0e7490", "155e75", "164e63", "083344"]),
+  sky: palette("Sky", ["f0f9ff", "e0f2fe", "bae6fd", "7dd3fc", "38bdf8", "0ea5e9", "0284c7", "0369a1", "075985", "0c4a6e", "082f49"]),
+  indigo: palette("Indigo", ["eef2ff", "e0e7ff", "c7d2fe", "a5b4fc", "818cf8", "6366f1", "4f46e5", "4338ca", "3730a3", "312e81", "1e1b4b"]),
+  violet: palette("Violet", ["f5f3ff", "ede9fe", "ddd6fe", "c4b5fd", "a78bfa", "8b5cf6", "7c3aed", "6d28d9", "5b21b6", "4c1d95", "2e1065"]),
+  purple: palette("Purple", ["faf5ff", "f3e8ff", "e9d5ff", "d8b4fe", "c084fc", "a855f7", "9333ea", "7e22ce", "6b21a8", "581c87", "3b0764"]),
+  fuchsia: palette("Fuchsia", ["fdf4ff", "fae8ff", "f5d0fe", "f0abfc", "e879f9", "d946ef", "c026d3", "a21caf", "86198f", "701a75", "4a044e"]),
+  pink: palette("Pink", ["fdf2f8", "fce7f3", "fbcfe8", "f9a8d4", "f472b6", "ec4899", "db2777", "be185d", "9d174d", "831843", "500724"]),
+  rose: palette("Rose", ["fff1f2", "ffe4e6", "fecdd3", "fda4af", "fb7185", "f43f5e", "e11d48", "be123c", "9f1239", "881337", "4c0519"]),
+  zinc: palette("Zinc", ["fafafa", "f4f4f5", "e4e4e7", "d4d4d8", "a1a1aa", "71717a", "52525b", "3f3f46", "27272a", "18181b", "09090b"]),
+  neutral: palette("Neutral", ["fafafa", "f5f5f5", "e5e5e5", "d4d4d4", "a3a3a3", "737373", "525252", "404040", "262626", "171717", "0a0a0a"]),
+  stone: palette("Stone", ["fafaf9", "f5f5f4", "e7e5e4", "d6d3d1", "a8a29e", "78716c", "57534e", "44403c", "292524", "1c1917", "0c0a09"]),
+  soho: palette("Soho", ["ececec", "dedfdf", "c4c4c6", "adaeb0", "97979b", "7f8084", "6a6b70", "55565b", "3f4046", "2c2c34", "16161d"]),
+  viva: palette("Viva", ["f3f3f3", "e7e7e8", "cfd0d0", "b7b8b9", "9fa1a1", "87898a", "6e7173", "565a5b", "3e4244", "262b2c", "0e1315"]),
+  ocean: palette("Ocean", ["fbfcfc", "F7F9F8", "EFF3F2", "DADEDD", "B1B7B6", "828787", "5F7274", "415B61", "29444E", "183240", "0c1920"]),
   /** Paletas dos gráficos (`ChartColorSelector` do `@ngx-smz/core`). O tema troca uma cor em `primitive.chart.<paleta>.<n>`. */
   chart: {
     bright1: chartPalette("Bright1", ["01A5E4", "8DD7BF", "FF96C5", "FF5768", "FFBF65"]),

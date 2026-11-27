@@ -1,10 +1,9 @@
-import { CommonModule } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SmzSelectButtonComponent, SmzThemeService } from '@ngx-smz/ui-kit';
+import { SmzSelectButtonComponent, SmzThemeService, SmzTokenOverride } from '@ngx-smz/ui-kit';
 import { LayoutService } from '../service/layout.service';
-import { PRIMARY_PALETTES } from './primary-palettes';
+import { NOIR_PALETTE_NAME, PRIMARY_PALETTE_NAMES, PaletteRole, SURFACE_PALETTE_NAMES, primaryPaletteRoles, resolvePalette, surfacePaletteRoles } from './primary-palettes';
 
 interface SurfacesType {
     name?: string;
@@ -24,56 +23,67 @@ interface SurfacesType {
     };
 }
 
+interface AppliedRole {
+  /** O que o tema definia para o token antes de o configurador escrever (nada, se era o padrão do catálogo). */
+  previous: SmzTokenOverride | undefined;
+  written: PaletteRole;
+}
+
+/**
+ * O que o configurador escreveu no tema, por token. Fica por serviço de tema, e não por instância, porque o
+ * configurador da topbar e o flutuante aplicam a mesma configuração.
+ */
+const APPLIED = new WeakMap<SmzThemeService, Map<string, AppliedRole>>();
+
+const sameOverride = (a: SmzTokenOverride | undefined, b: SmzTokenOverride | undefined): boolean => a?.light === b?.light && a?.dark === b?.dark;
+
 @Component({
   selector: 'app-configurator',
   standalone: true,
-  imports: [CommonModule, FormsModule, SmzSelectButtonComponent],
+  imports: [FormsModule, SmzSelectButtonComponent],
   template: `
         <div class="flex flex-col gap-4">
           <div>
-            <span class="text-sm text-muted-color font-semibold">Primary</span>
+            <span class="text-ui-md leading-5 text-ui-fg-muted font-ui-configurator-label">Primary</span>
             <div class="pt-2 flex gap-2 flex-wrap justify-start">
               @for (primaryColor of primaryColors(); track primaryColor.name) {
                 <button
                   type="button"
                   [title]="primaryColor.name"
                   (click)="updateColors($event, 'primary', primaryColor)"
-                  [ngClass]="{ 'outline-primary': primaryColor.name === selectedPrimaryColor() }"
-                  class="border-none w-5 h-5 rounded-full p-0 cursor-pointer outline-none outline-offset-1"
-                            [style]="{
-                                'background-color': primaryColor?.name === 'noir' ? 'var(--text-color)' : primaryColor?.palette?.['500']
-                            }"
+                  [class.outline-ui-primary]="primaryColor.name === selectedPrimaryColor()"
+                  [class.bg-ui-fg]="primaryColor.name === 'noir'"
+                  class="border-none w-5 h-5 rounded-pill p-0 cursor-pointer outline-none outline-offset-1"
+                  [style.background]="primaryColor.palette?.['500']"
                 ></button>
               }
             </div>
           </div>
           <div>
-            <span class="text-sm text-muted-color font-semibold">Surface</span>
+            <span class="text-ui-md leading-5 text-ui-fg-muted font-ui-configurator-label">Surface</span>
             <div class="pt-2 flex gap-2 flex-wrap justify-start">
               @for (surface of surfaces; track surface.name) {
                 <button
                   type="button"
                   [title]="surface.name"
                   (click)="updateColors($event, 'surface', surface)"
-                  [ngClass]="{ 'outline-primary': selectedSurfaceColor() ? selectedSurfaceColor() === surface.name : layoutService.layoutConfig().darkTheme ? surface.name === 'zinc' : surface.name === 'slate' }"
-                  class="border-none w-5 h-5 rounded-full p-0 cursor-pointer outline-none outline-offset-1"
-                            [style]="{
-                                'background-color': surface?.name === 'noir' ? 'var(--text-color)' : surface?.palette?.['500']
-                            }"
+                  [class.outline-ui-primary]="selectedSurfaceColor() ? selectedSurfaceColor() === surface.name : layoutService.layoutConfig().darkTheme ? surface.name === 'zinc' : surface.name === 'slate'"
+                  class="border-none w-5 h-5 rounded-pill p-0 cursor-pointer outline-none outline-offset-1"
+                  [style.background]="surface.palette?.['500']"
                 ></button>
               }
             </div>
           </div>
           @if (showMenuModeButton()) {
             <div class="flex flex-col gap-2">
-              <span class="text-sm text-muted-color font-semibold">Menu Mode</span>
+              <span class="text-ui-md leading-5 text-ui-fg-muted font-ui-configurator-label">Menu Mode</span>
               <ui-select-button [ngModel]="menuMode()" (ngModelChange)="onMenuModeChange($event)" [options]="menuModeOptions" [allowEmpty]="false" size="small"></ui-select-button>
             </div>
           }
         </div>
         `,
   host: {
-    class: 'hidden absolute top-[3.25rem] right-0 w-72 p-4 bg-surface-0 dark:bg-surface-900 border border-surface rounded-border origin-top shadow-[0px_3px_5px_rgba(0,0,0,0.02),0px_0px_2px_rgba(0,0,0,0.05),0px_1px_4px_rgba(0,0,0,0.08)]'
+    class: 'hidden absolute top-ui-configurator-offset right-0 w-72 p-4 bg-ui-surface-1 border border-ui-line rounded-control origin-top shadow-ui-configurator'
   }
 })
 export class AppConfigurator {
@@ -91,152 +101,23 @@ export class AppConfigurator {
   ];
 
   constructor() {
-    // Reaplica cor primaria e superficie quando o modo claro/escuro muda (as sobrescritas inline vencem o CSS do tema).
+    // Aplica cor primária e superfície no tema quando a configuração muda. Os valores valem para os dois modos:
+    // a troca de claro/escuro não precisa reaplicar nada.
     effect(() => {
-      // Reading the signal registers the dependency: any config change (dark theme, primary, surface) re-applies the colors.
+      // A leitura do sinal registra a dependência: qualquer mudança da configuração passa por `applyCurrent`.
       this.layoutService.layoutConfig();
       queueMicrotask(() => this.applyCurrent());
     });
   }
 
-  public surfaces: SurfacesType[] = [
-    {
-      name: 'slate',
-      palette: {
-        0: '#ffffff',
-        50: '#f8fafc',
-        100: '#f1f5f9',
-        200: '#e2e8f0',
-        300: '#cbd5e1',
-        400: '#94a3b8',
-        500: '#64748b',
-        600: '#475569',
-        700: '#334155',
-        800: '#1e293b',
-        900: '#0f172a',
-        950: '#020617'
-      }
-    },
-    {
-      name: 'gray',
-      palette: {
-        0: '#ffffff',
-        50: '#f9fafb',
-        100: '#f3f4f6',
-        200: '#e5e7eb',
-        300: '#d1d5db',
-        400: '#9ca3af',
-        500: '#6b7280',
-        600: '#4b5563',
-        700: '#374151',
-        800: '#1f2937',
-        900: '#111827',
-        950: '#030712'
-      }
-    },
-    {
-      name: 'zinc',
-      palette: {
-        0: '#ffffff',
-        50: '#fafafa',
-        100: '#f4f4f5',
-        200: '#e4e4e7',
-        300: '#d4d4d8',
-        400: '#a1a1aa',
-        500: '#71717a',
-        600: '#52525b',
-        700: '#3f3f46',
-        800: '#27272a',
-        900: '#18181b',
-        950: '#09090b'
-      }
-    },
-    {
-      name: 'neutral',
-      palette: {
-        0: '#ffffff',
-        50: '#fafafa',
-        100: '#f5f5f5',
-        200: '#e5e5e5',
-        300: '#d4d4d4',
-        400: '#a3a3a3',
-        500: '#737373',
-        600: '#525252',
-        700: '#404040',
-        800: '#262626',
-        900: '#171717',
-        950: '#0a0a0a'
-      }
-    },
-    {
-      name: 'stone',
-      palette: {
-        0: '#ffffff',
-        50: '#fafaf9',
-        100: '#f5f5f4',
-        200: '#e7e5e4',
-        300: '#d6d3d1',
-        400: '#a8a29e',
-        500: '#78716c',
-        600: '#57534e',
-        700: '#44403c',
-        800: '#292524',
-        900: '#1c1917',
-        950: '#0c0a09'
-      }
-    },
-    {
-      name: 'soho',
-      palette: {
-        0: '#ffffff',
-        50: '#ececec',
-        100: '#dedfdf',
-        200: '#c4c4c6',
-        300: '#adaeb0',
-        400: '#97979b',
-        500: '#7f8084',
-        600: '#6a6b70',
-        700: '#55565b',
-        800: '#3f4046',
-        900: '#2c2c34',
-        950: '#16161d'
-      }
-    },
-    {
-      name: 'viva',
-      palette: {
-        0: '#ffffff',
-        50: '#f3f3f3',
-        100: '#e7e7e8',
-        200: '#cfd0d0',
-        300: '#b7b8b9',
-        400: '#9fa1a1',
-        500: '#87898a',
-        600: '#6e7173',
-        700: '#565a5b',
-        800: '#3e4244',
-        900: '#262b2c',
-        950: '#0e1315'
-      }
-    },
-    {
-      name: 'ocean',
-      palette: {
-        0: '#ffffff',
-        50: '#fbfcfc',
-        100: '#F7F9F8',
-        200: '#EFF3F2',
-        300: '#DADEDD',
-        400: '#B1B7B6',
-        500: '#828787',
-        600: '#5F7274',
-        700: '#415B61',
-        800: '#29444E',
-        900: '#183240',
-        950: '#0c1920'
-      }
-    }
-  ];
+  private readonly resolveToken = (path: string): string => this.theme.resolve(path);
+
+  /** Paletas de superfície, com os tons resolvidos no tema aplicado (primitivos `<paleta>.<tom>` do catálogo). */
+  private surfacePalettes = computed<SurfacesType[]>(() => SURFACE_PALETTE_NAMES.map((name) => ({ name, palette: resolvePalette(name, this.resolveToken, true) })));
+
+  public get surfaces(): SurfacesType[] {
+    return this.surfacePalettes();
+  }
 
   public selectedPrimaryColor = computed(() => this.layoutService.layoutConfig().primary);
 
@@ -244,11 +125,11 @@ export class AppConfigurator {
 
   public menuMode = computed(() => this.layoutService.layoutConfig().menuMode);
 
-  public primaryColors = computed<SurfacesType[]>(() => {
-    const palettes: SurfacesType[] = [{ name: 'noir', palette: {} }];
-    Object.entries(PRIMARY_PALETTES).forEach(([name, palette]) => palettes.push({ name, palette }));
-    return palettes;
-  });
+  /** Opções de cor primária: `noir` (sem paleta própria) e as paletas do catálogo, com os tons resolvidos no tema aplicado. */
+  public primaryColors = computed<SurfacesType[]>(() => [
+    { name: NOIR_PALETTE_NAME, palette: {} },
+    ...PRIMARY_PALETTE_NAMES.map((name) => ({ name, palette: resolvePalette(name, this.resolveToken) })),
+  ]);
 
   public updateColors(event: Event, type: string, color: SurfacesType): void {
     if (type === 'primary') {
@@ -264,25 +145,37 @@ export class AppConfigurator {
     this.layoutService.layoutConfig.update((prev) => ({ ...prev, menuMode: event }));
   }
 
+  /**
+   * Leva a escolha de cor primária e de superfície para o tema aplicado (`SmzThemeService.setTheme`), como
+   * sobrescrita dos tokens semânticos com referências aos primitivos da paleta (`{emerald.500}`).
+   *
+   * Só mexe nos tokens que o próprio configurador escreveu: o resto do tema do app, o que outro código alterou
+   * depois e as variáveis postas por `setColors`/`setVariable` ficam como estão. Sem escolha (ou com um nome que
+   * não é de paleta), o token volta ao que o tema definia antes.
+   */
   private applyCurrent(): void {
     const config = this.layoutService.layoutConfig();
-    const dark = !!config.darkTheme;
-    this.theme.reset();
+    const wanted: Record<string, PaletteRole> = { ...primaryPaletteRoles(config.primary), ...surfacePaletteRoles(config.surface) };
+    const current = this.theme.theme();
+    const overrides: Record<string, SmzTokenOverride> = { ...current.overrides };
+    const applied = APPLIED.get(this.theme) ?? new Map<string, AppliedRole>();
+    APPLIED.set(this.theme, applied);
 
-    const primary = this.primaryColors().find((c) => c.name === config.primary);
-    if (primary?.name === 'noir') {
-      this.theme.setPrimaryPalette(dark ? { 500: '#f8fafc', 400: '#f8fafc', 300: '#e2e8f0', 200: '#cbd5e1', 600: '#1e293b', 700: '#334155' } : { 500: '#0f172a', 600: '#1e293b', 700: '#334155' }, dark);
+    // Desfaz a escolha anterior. Token que já não vale o que o configurador escreveu foi alterado por outro: fica.
+    for (const [path, entry] of applied) {
+      if (!sameOverride(overrides[path], entry.written)) continue;
+      if (entry.previous == null) delete overrides[path];
+      else overrides[path] = entry.previous;
     }
-    else if (primary?.palette && Object.keys(primary.palette).length) {
-      this.theme.setPrimaryPalette(primary.palette as Record<number, string>, dark);
+    applied.clear();
+
+    for (const [path, value] of Object.entries(wanted)) {
+      applied.set(path, { previous: overrides[path], written: value });
+      overrides[path] = { ...value };
     }
 
-    const surface = this.surfaces.find((s) => s.name === config.surface)?.palette;
-    if (surface) {
-      const p = surface as Record<number, string>;
-      this.theme.setColors(dark
-        ? { 'surface-0': p[950], 'surface-1': p[900], 'surface-2': p[800], 'surface-3': p[700], fg: p[50], 'fg-muted': p[300], 'fg-subtle': p[400], line: p[700], 'line-strong': p[600] }
-        : { 'surface-0': p[50], 'surface-1': p[0], 'surface-2': p[0], 'surface-3': p[100], fg: p[900], 'fg-muted': p[600], 'fg-subtle': p[400], line: p[200], 'line-strong': p[300] });
-    }
+    const paths = new Set([...Object.keys(current.overrides), ...Object.keys(overrides)]);
+    if ([...paths].every((path) => sameOverride(overrides[path], current.overrides[path]))) return;
+    this.theme.setTheme({ ...current, overrides });
   }
 }

@@ -11,6 +11,7 @@ import { CHART_TOKENS } from './chart';
 import { CHECKBOX_TOKENS } from './checkbox';
 import { COLOR_PICKER_TOKENS } from './color-picker';
 import { COMMENTS_TOKENS } from './comments';
+import { CONFIGURATOR_TOKENS } from './configurator';
 import { DATA_VIEW_TOKENS } from './data-view';
 import { DATE_PICKER_TOKENS } from './date-picker';
 import { DIALOG_TOKENS } from './dialog';
@@ -32,6 +33,8 @@ import { INFO_DATE_TOKENS } from './info-date';
 import { INPUT_TOKENS } from './input';
 import { INPUT_MASK_TOKENS } from './input-mask';
 import { INPUT_NUMBER_TOKENS } from './input-number';
+import { LAYOUT_TOKENS } from './layout';
+import { LAYOUT_ERRORS_TOKENS } from './layout-errors';
 import { LISTBOX_TOKENS } from './listbox';
 import { LOGIN_TOKENS } from './login';
 import { MENU_TOKENS } from './menu';
@@ -83,6 +86,7 @@ export const SMZ_COMPONENT_TOKENS = {
   checkbox: CHECKBOX_TOKENS,
   colorPicker: COLOR_PICKER_TOKENS,
   comments: COMMENTS_TOKENS,
+  configurator: CONFIGURATOR_TOKENS,
   dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,
@@ -104,6 +108,8 @@ export const SMZ_COMPONENT_TOKENS = {
   input: INPUT_TOKENS,
   inputMask: INPUT_MASK_TOKENS,
   inputNumber: INPUT_NUMBER_TOKENS,
+  layout: LAYOUT_TOKENS,
+  layoutErrors: LAYOUT_ERRORS_TOKENS,
   listbox: LISTBOX_TOKENS,
   login: LOGIN_TOKENS,
   menu: MENU_TOKENS,

@@ -2,14 +2,14 @@
 
 .layout-topbar {
     position: fixed;
-    height: 4rem;
+    height: var(--smz-layout-topbar-height, 4rem);
     z-index: 997;
     left: 0;
     top: 0;
     width: 100%;
     padding: 0 2rem;
-    background-color: var(--surface-card);
-    transition: left var(--layout-section-transition-duration);
+    background-color: var(--smz-layout-topbar-background, var(--smz-surface-1));
+    transition: left var(--smz-layout-duration, 0.2s);
     display: flex;
     align-items: center;
 
@@ -23,10 +23,10 @@
     .layout-topbar-logo {
         display: inline-flex;
         align-items: center;
-        font-size: 1.5rem;
-        border-radius: var(--content-border-radius);
-        color: var(--text-color);
-        font-weight: 500;
+        font-size: var(--smz-layout-topbar-brand-font-size, 1.5rem);
+        border-radius: var(--smz-layout-topbar-brand-radius, var(--smz-radius-card));
+        color: var(--smz-layout-topbar-brand-color, var(--smz-fg));
+        font-weight: var(--smz-layout-topbar-brand-font-weight, 500);
         gap: 0.5rem;
 
         svg {
@@ -39,25 +39,24 @@
     }
 
     .layout-topbar-app-name {
-        font-size: 1.5rem;
-        color: var(--text-color);
-        font-weight: 500;
+        font-size: var(--smz-layout-topbar-brand-font-size, 1.5rem);
+        color: var(--smz-layout-topbar-brand-color, var(--smz-fg));
+        font-weight: var(--smz-layout-topbar-brand-font-weight, 500);
     }
 
     .layout-topbar-action {
         display: inline-flex;
         justify-content: center;
         align-items: center;
-        color: var(--text-color-secondary);
-        border-radius: 50%;
-        width: 2.5rem;
-        height: 2.5rem;
-        color: var(--text-color);
-        transition: background-color var(--element-transition-duration);
+        border-radius: var(--smz-layout-topbar-action-radius, 50%);
+        width: var(--smz-layout-topbar-action-size, 2.5rem);
+        height: var(--smz-layout-topbar-action-size, 2.5rem);
+        color: var(--smz-layout-topbar-action-color, var(--smz-fg));
+        transition: background-color var(--smz-layout-topbar-action-duration, var(--smz-duration));
         cursor: pointer;
 
         &:hover {
-            background-color: var(--surface-hover);
+            background-color: var(--smz-layout-topbar-action-hover-background, var(--smz-surface-3));
         }
 
         &:focus-visible {
@@ -65,17 +64,17 @@
         }
 
         i {
-            font-size: 1.25rem;
+            font-size: var(--smz-layout-topbar-action-icon-font-size, 1.25rem);
         }
 
         span {
-            font-size: 1rem;
+            font-size: var(--smz-layout-topbar-action-label-font-size, 1rem);
             display: none;
         }
 
         &.layout-topbar-action-highlight {
-            background-color: var(--primary-color);
-            color: var(--primary-contrast-color);
+            background-color: var(--smz-primary);
+            color: var(--smz-on-primary);
         }
     }
 
@@ -88,8 +87,8 @@
     }
 
     .layout-topbar-page-title {
-        font-size: 1.25rem;
-        font-weight: 500;
+        font-size: var(--smz-layout-topbar-title-font-size, 1.25rem);
+        font-weight: var(--smz-layout-topbar-title-font-weight, 500);
         margin-left: 0.5rem;
     }
 
@@ -122,11 +121,15 @@
         display: block;
         width: 1px;
         align-self: stretch;
-        border-left: 1px solid var(--surface-border);
+        border-left: 1px solid var(--smz-layout-topbar-separator-border-color, var(--smz-line));
         margin: 0 1rem;
     }
 }
 
+/*
+ * Menu móvel da topbar. O ponto de quebra é literal (uma media query não lê variável CSS) e, como a galeria não
+ * mostra o que depende da largura da viewport, estas regras leem semânticos e os tokens já usados acima.
+ */
 @media (max-width: 991px) {
     .layout-topbar {
         padding: 0 2rem;
@@ -146,18 +149,15 @@
 
         .layout-topbar-menu {
             position: absolute;
-            background-color: var(--surface-overlay);
+            background-color: var(--smz-surface-2);
             transform-origin: top;
-            box-shadow:
-                0px 3px 5px rgba(0, 0, 0, 0.02),
-                0px 0px 2px rgba(0, 0, 0, 0.05),
-                0px 1px 4px rgba(0, 0, 0, 0.08);
-            border-radius: var(--content-border-radius);
+            box-shadow: var(--smz-layout-floating-shadow, 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08));
+            border-radius: var(--smz-radius-card);
             padding: 1rem;
             right: 2rem;
-            top: 4rem;
+            top: var(--smz-layout-topbar-height, 4rem);
             min-width: 15rem;
-            border: 1px solid var(--surface-border);
+            border: 1px solid var(--smz-line);
 
             .layout-topbar-menu-content {
                 gap: 0.5rem;
@@ -168,13 +168,13 @@
                 width: 100%;
                 height: auto;
                 justify-content: flex-start;
-                border-radius: var(--content-border-radius);
+                border-radius: var(--smz-radius-card);
                 padding: 0.5rem 1rem;
                 margin-top: auto;
                 margin-bottom: auto;
 
                 i {
-                    font-size: 1rem;
+                    font-size: var(--smz-layout-topbar-action-label-font-size, 1rem);
                     margin-right: 0.5rem;
                 }
 

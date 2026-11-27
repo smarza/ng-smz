@@ -57,14 +57,14 @@ body {
   margin: 0 0 1rem;
 }
 
-.demos-main h2 {
+.demos-main h2:not(:where([data-smz-gallery-layout-stage] *)) {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 1rem 0 0.75rem;
   padding-bottom: 0.25rem;
 }
 
-.demos-main h3 {
+.demos-main h3:not(:where([data-smz-gallery-layout-stage] *)) {
   font-size: 1.0625rem;
   font-weight: 600;
   margin: 1.5rem 0 0.5rem;

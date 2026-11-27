@@ -1,3 +1,7 @@
+/*
+ * Variáveis herdadas, mantidas para o CSS dos apps que ainda as lê. A casca não as lê mais: `layout.scss` usa os
+ * tokens `--smz-layout-*` e os semânticos `--smz-*`. Redefinir uma delas no app não muda mais a casca.
+ */
 :root {
     --primary-color: rgb(var(--smz-color-primary));
     --primary-contrast-color: rgb(var(--smz-color-on-primary));
@@ -8,13 +12,13 @@
     --surface-hover: rgb(var(--smz-color-surface-3));
     --surface-overlay: rgb(var(--smz-color-surface-2));
     --transition-duration: var(--smz-duration);
-    --maskbg: rgb(0 0 0 / 0.4);
+    --maskbg: var(--smz-layout-mask-background, rgb(0 0 0 / 0.4));
     --content-border-radius: var(--smz-radius-card);
-    --layout-section-transition-duration: 0.2s;
+    --layout-section-transition-duration: var(--smz-layout-duration, 0.2s);
     --element-transition-duration: var(--smz-duration);
-    --focus-ring-width: 2px;
+    --focus-ring-width: var(--smz-layout-focus-ring-width, 2px);
     --focus-ring-style: solid;
-    --focus-ring-color: rgb(var(--smz-color-focus));
+    --focus-ring-color: var(--smz-layout-focus-outline-color, var(--smz-focus));
     --focus-ring-offset: 2px;
-    --focus-ring-shadow: none;
+    --focus-ring-shadow: var(--smz-layout-focus-shadow, none);
 }
