@@ -1,12 +1,15 @@
 @media screen and (min-width: 1960px) {
-    .layout-main,
-    .landing-wrapper {
+    .layout-main {
         width: 1504px;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
 
+/*
+ * Ponto de quebra do menu (992px): literal, porque uma media query não lê variável CSS. Mudá-lo exige trocar
+ * `992px`/`991px` aqui e em `_topbar.scss`.
+ */
 @media (min-width: 992px) {
     .layout-wrapper {
         &.layout-overlay {
@@ -22,14 +25,11 @@
                 height: 100vh;
                 border-top-left-radius: 0;
                 border-bottom-left-radius: 0;
-                border-right: 1px solid var(--surface-border);
+                border-right: 1px solid var(--smz-layout-sidebar-overlay-border-color, var(--smz-line));
                 transition:
-                    transform 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99),
-                    left 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99);
-                box-shadow:
-                    0px 3px 5px rgba(0, 0, 0, 0.02),
-                    0px 0px 2px rgba(0, 0, 0, 0.05),
-                    0px 1px 4px rgba(0, 0, 0, 0.08);
+                    transform var(--smz-layout-sidebar-overlay-duration, 0.4s) cubic-bezier(0.05, 0.74, 0.2, 0.99),
+                    left var(--smz-layout-sidebar-overlay-duration, 0.4s) cubic-bezier(0.05, 0.74, 0.2, 0.99);
+                box-shadow: var(--smz-layout-floating-shadow, 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08));
             }
 
             &.layout-overlay-active {
@@ -41,7 +41,7 @@
 
         &.layout-static {
             .layout-main-container {
-                margin-left: 22rem;
+                margin-left: calc(var(--smz-layout-sidebar-width, 20rem) + 2rem);
             }
 
             &.layout-static-inactive {
@@ -54,6 +54,43 @@
                     margin-left: 0;
                     padding-left: 2rem;
                 }
+            }
+        }
+
+        /* Menu slim: a área principal recua a largura do painel estreito mais a margem. */
+        &.layout-slim {
+            .layout-main-container {
+                margin-left: calc(var(--smz-layout-sidebar-slim-width, 6rem) + 2rem);
+            }
+        }
+
+        /* Menu horizontal: a área principal começa abaixo da topbar e da barra do menu. */
+        &.layout-horizontal:not(.layout-sidebar-hidden) {
+            .layout-main-container {
+                padding-top: calc(var(--smz-layout-topbar-height, 4rem) + var(--smz-layout-sidebar-horizontal-height, 4rem) + 2rem);
+            }
+
+            /* Layout por rota (`_core.scss`): sem topbar a barra sobe; com `contentPadding` sai o espaçamento da casca. */
+            &.layout-topbar-hidden .layout-main-container {
+                padding-top: calc(var(--smz-layout-sidebar-horizontal-height, 4rem) + 2rem);
+            }
+
+            &.layout-route-padding.layout-route-padding.layout-route-padding {
+                .layout-main-container {
+                    padding-top: calc(var(--smz-layout-topbar-height, 4rem) + var(--smz-layout-sidebar-horizontal-height, 4rem));
+                }
+
+                &.layout-topbar-hidden .layout-main-container {
+                    padding-top: var(--smz-layout-sidebar-horizontal-height, 4rem);
+                }
+            }
+        }
+
+        /* Nos dois modos o menu fica sempre à vista: o alternador da topbar só aparece quando o menu vira gaveta. */
+        &.layout-slim,
+        &.layout-horizontal {
+            .layout-topbar-logo-container .layout-menu-button {
+                display: none;
             }
         }
 
@@ -89,8 +126,8 @@
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
             transition:
-                transform 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99),
-                left 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99);
+                transform var(--smz-layout-sidebar-overlay-duration, 0.4s) cubic-bezier(0.05, 0.74, 0.2, 0.99),
+                left var(--smz-layout-sidebar-overlay-duration, 0.4s) cubic-bezier(0.05, 0.74, 0.2, 0.99);
         }
 
         .layout-mask {
@@ -101,7 +138,6 @@
             z-index: 998;
             width: 100%;
             height: 100%;
-            background-color: var(--maskbg);
         }
 
         &.layout-mobile-active {

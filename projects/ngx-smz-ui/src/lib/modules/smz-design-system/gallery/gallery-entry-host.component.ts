@@ -13,7 +13,7 @@ import { SMZ_GALLERY_DEFAULT_SCENE } from './manifest/gallery-manifest.models';
  * `data-smz-gallery-ready`, que é o sinal que a captura automática espera.
  */
 const ROUND_MS = 50;
-const QUIET_ROUNDS = 3;
+const QUIET_ROUNDS = 8;
 const MAX_ROUNDS = 40;
 
 @Component({

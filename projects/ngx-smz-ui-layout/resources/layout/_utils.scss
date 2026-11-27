@@ -6,10 +6,10 @@
 }
 
 .card {
-    background: var(--surface-card);
+    background: var(--smz-layout-card-background, var(--smz-surface-1));
     padding: 2rem;
     margin-bottom: 2rem;
-    border-radius: var(--content-border-radius);
+    border-radius: var(--smz-layout-card-radius, var(--smz-radius-card));
 
     &:last-child {
         margin-bottom: 0;

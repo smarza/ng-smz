@@ -1,4 +1,7 @@
-import { Component, inject, Signal } from '@angular/core';
+import { Component, computed, inject, input, Signal, TemplateRef, Type } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { map } from 'rxjs';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AppConfigurator } from './app.configurator';
@@ -9,11 +12,15 @@ import { InjectableComponent } from '../../shared/component-injector/interfaces/
 import { NavigationService } from '../service/navigation.service';
 import { PageTitleService } from '../service/page-title.service';
 import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTooltipDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
+import { AppTopbarNotifications, smzTopbarNotificationsAvailable } from './app.topbar-notifications';
+import { AppTopbarProfileText, TopbarValue } from './app.topbar-profile';
+
+export type { TopbarValue } from './app.topbar-profile';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent],
+  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent, AppTopbarProfileText],
   template: `
   @if (data(); as topbar) {
     <div class="layout-topbar">
@@ -51,6 +58,11 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
         }
       </div>
       <div class="layout-topbar-right-actions">
+        @if (extrasTemplate(); as extras) {
+          <div class="layout-topbar-extras" data-smz-part="extras">
+            <ng-container [ngTemplateOutlet]="extras"></ng-container>
+          </div>
+        }
         <button class="layout-topbar-menu-button layout-topbar-action" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
           <i class="fa-solid fa-ellipsis-vertical"></i>
         </button>
@@ -84,11 +96,20 @@ import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTo
             <app-configurator></app-configurator>
           </div>
         }
+        @if (topbar.showNotifications === true && notificationsAvailable) {
+          <ng-container [ngComponentOutlet]="notificationsComponent"></ng-container>
+        }
         @if (topbar.showProfileMenu !== false) {
           @for (feature of topbar.features; track feature) {
             <ui-menu #menu [model]="feature.menuItems" [popup]="true"></ui-menu>
+            @if (feature.username != null || feature.profileMessage != null) {
+              <button type="button" class="layout-topbar-profile-text" data-smz-part="profile-text" (click)="menu.toggle($event)">
+                <app-topbar-profile-text [message]="feature.profileMessage" [username]="feature.username"></app-topbar-profile-text>
+              </button>
+            }
             @if (feature.avatar && feature.avatar() != null) {
-              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-full" (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
+              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-ui-layout-topbar-avatar"
+                (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
             }
             @else {
             <button type="button" class="layout-topbar-action" (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip">
@@ -108,6 +129,25 @@ export class AppTopbar {
   public navigationService: NavigationService = inject(NavigationService);
   public pageTitleService: PageTitleService = inject(PageTitleService);
 
+  /** Conteúdo extra da topbar (`<ng-template smzTemplate="headerExtras">` em `<app-layout>`), nas duas orientações. */
+  public readonly headerExtras = input<TemplateRef<unknown> | undefined>(undefined);
+  /** Variante do conteúdo extra com a tela em paisagem; tem precedência sobre `headerExtras`. */
+  public readonly headerExtrasLandscape = input<TemplateRef<unknown> | undefined>(undefined);
+  /** Variante do conteúdo extra com a tela em retrato; tem precedência sobre `headerExtras`. */
+  public readonly headerExtrasPortrait = input<TemplateRef<unknown> | undefined>(undefined);
+
+  protected readonly notificationsComponent: Type<unknown> = AppTopbarNotifications;
+  protected readonly notificationsAvailable = smzTopbarNotificationsAvailable();
+
+  private readonly portrait = toSignal(
+    inject(BreakpointObserver).observe('(orientation: portrait)').pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+
+  protected readonly extrasTemplate = computed(() =>
+    (this.portrait() ? this.headerExtrasPortrait() : this.headerExtrasLandscape()) ?? this.headerExtras(),
+  );
+
   public toggleDarkMode(): void {
     this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
   }
@@ -125,6 +165,12 @@ export interface Topbar
   showDarkModeToggle?: boolean;
   /** When false, hides profile/feature menus on the right of the topbar. Defaults to visible when omitted. */
   showProfileMenu?: boolean;
+  /**
+   * Mostra o sino de notificações do core (`smz-ui-notifications`) antes do perfil. Desligado por padrão.
+   * Exige o que o sino exige: `provideSmzUi()` com as notificações configuradas (`rbkUtils.notifications`) e o
+   * estado `ui.notifications` registrado. Sem a configuração do core, o sino não é criado.
+   */
+  showNotifications?: boolean;
   logoPath?: {
     light?: string;
     dark?: string;
@@ -137,6 +183,24 @@ export interface Topbar
     label?: string;
     tooltip?: string;
     menuItems?: SmzUiMenuItem[];
+    /**
+     * Nome do usuário, mostrado ao lado do avatar ou do ícone (antigo `usernameProperty`). Aceita texto fixo,
+     * `Signal` ou `Observable`: a casca não lê o estado de autenticação do app, o app entrega o valor.
+     * O avatar segue em `avatar` (antigos `useAvatar` e `avatarProperty`): sem valor, a topbar mostra o ícone.
+     *
+     * @example
+     * ```ts
+     * features: [{
+     *   icon: signal('fa-solid fa-user'),
+     *   profileMessage: 'Olá, ',
+     *   username: inject(Store).select(AuthenticationSelectors.username),
+     *   menuItems: profileItems,
+     * }]
+     * ```
+     */
+    username?: TopbarValue<string>;
+    /** Mensagem escrita antes do nome do usuário (antigo `profileMessage`, por exemplo `'Olá, '`). */
+    profileMessage?: TopbarValue<string>;
   }[]
   menuItems?: {
     icon?: string;
@@ -144,6 +208,15 @@ export interface Topbar
     tooltip?: string;
     routerLink?: string;
     callback?: () => void;
+    /**
+     * Componente injetado no lugar do botão.
+     *
+     * @example
+     * Troca de tenant com o `smz-tenant-switch` do core:
+     * ```ts
+     * menuItems: [{ component: { component: SmzTenantSwitchComponent, inputs: [], outputs: [] } }]
+     * ```
+     */
     component?: InjectableComponent<unknown>;
   }[];
 }

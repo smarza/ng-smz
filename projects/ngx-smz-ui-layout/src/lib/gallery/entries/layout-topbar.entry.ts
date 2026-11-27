@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { SmzGalleryCaseComponent, SmzGallerySectionComponent } from '@ngx-smz/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { SMZ_GALLERY_SCENE, SmzGalleryCaseComponent, SmzGallerySectionComponent } from '@ngx-smz/core';
 import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
+import { of } from 'rxjs';
 import { Topbar } from '../../layout/component/app.topbar';
+import { smzTopbarNotificationsAvailable } from '../../layout/component/app.topbar-notifications';
 import { SmzLayoutGalleryStageComponent, SmzLayoutGalleryStageConfig } from '../layout-gallery-stage.component';
 import { GALLERY_AVATAR, GALLERY_LOGO } from '../layout-gallery.fixtures';
 
@@ -15,8 +17,14 @@ function noop(): void {}
 /**
  * Galeria: topbar isolada (`app-topbar`), um caso por combinação do contrato `Topbar`. O título da página e
  * o botão voltar dependem de `PageTitleService` e `NavigationService`; o palco os fixa por `pageTitle` e
- * `canGoBack`. Os menus de perfil (popup) ficam fechados. `showConfigurator` fica de fora: o `AppConfigurator`
- * chama `SmzThemeService.reset()` ao nascer e apagaria as sobrescritas de tema feitas pela galeria.
+ * `canGoBack`. Os menus de perfil (popup) ficam fechados. `showConfigurator` fica na entrada
+ * `layout-configurator`, que abre o painel.
+ *
+ * Cenas: `slots` (conteúdo extra por template: `headerExtras` e a variante por orientação; o palco entrega os
+ * templates direto à topbar, como `<app-layout>` faz com os que recebe por projeção), `profile` (mensagem e nome do
+ * usuário ao lado do perfil, por texto fixo, `Signal` e `Observable`) e `notifications` (sino do core; depende da
+ * configuração de notificações e do estado `ui.notifications` do app hospedeiro, que a galeria não fornece: sem a
+ * configuração, a cena mostra um aviso no lugar da topbar).
  */
 @Component({
   selector: 'smz-gallery-layout-topbar-entry',
@@ -24,6 +32,58 @@ function noop(): void {}
   imports: [SmzGalleryCaseComponent, SmzGallerySectionComponent, SmzLayoutGalleryStageComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @switch (scene()) {
+      @case ('slots') {
+        <ng-template #extras>
+          <span class="text-ui-md leading-5 text-ui-fg-muted">Unidade</span>
+          <span class="rounded-pill border border-ui-line px-3 py-1 text-ui-xs leading-4 text-ui-fg">Matriz · Rio de Janeiro</span>
+        </ng-template>
+        <ng-template #landscape>
+          <span class="rounded-pill border border-ui-line px-3 py-1 text-ui-xs leading-4 text-ui-fg">Paisagem: unidade Matriz · Rio de Janeiro</span>
+        </ng-template>
+        <ng-template #portrait>
+          <span class="rounded-pill border border-ui-line px-3 py-1 text-ui-xs leading-4 text-ui-fg">Retrato: Matriz</span>
+        </ng-template>
+
+        <smz-gallery-section label="Conteúdo extra por template" [columns]="1">
+          <smz-gallery-case label="headerExtras (o mesmo template nas duas orientações)">
+            <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="slotsBrand" [inputs]="{ headerExtras: extras }" />
+          </smz-gallery-case>
+          <smz-gallery-case label="headerExtras ao lado de menuItems, modo escuro e perfil">
+            <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="complete" [inputs]="{ headerExtras: extras }" />
+          </smz-gallery-case>
+          <smz-gallery-case label="headerExtrasLandscape e headerExtrasPortrait (a tela da galeria está em paisagem)">
+            <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="slotsBrand" [inputs]="{ headerExtrasLandscape: landscape, headerExtrasPortrait: portrait }" />
+          </smz-gallery-case>
+          <smz-gallery-case label="headerExtrasLandscape tem precedência sobre headerExtras">
+            <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="slotsBrand" [inputs]="{ headerExtras: extras, headerExtrasLandscape: landscape }" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('profile') {
+        <smz-gallery-section label="Perfil: mensagem e nome do usuário" [columns]="1">
+          @for (item of profile; track item.label) {
+            <smz-gallery-case [label]="item.label">
+              <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="item.config" />
+            </smz-gallery-case>
+          }
+          <smz-gallery-case label="foco visível no texto do perfil" force="focus-visible" target=".layout-topbar-profile-text">
+            <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="profile[0].config" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('notifications') {
+        <smz-gallery-section label="Notificações na topbar" [columns]="1">
+          <smz-gallery-case label="showNotifications · sino do core antes do perfil">
+            @if (notificationsAvailable) {
+              <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="notifications" />
+            } @else {
+              <span class="text-ui-md leading-5 text-ui-fg-muted">Este app não configura as notificações do core; a topbar não cria o sino.</span>
+            }
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @default {
     <smz-gallery-section label="Marca: alternador de menu, logotipo e nome" [columns]="1">
       @for (item of brand; track item.label) {
         <smz-gallery-case [label]="item.label">
@@ -62,9 +122,14 @@ function noop(): void {}
         <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="complete" />
       </smz-gallery-case>
     </smz-gallery-section>
+      }
+    }
   `,
 })
 export class LayoutTopbarGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  protected readonly notificationsAvailable = smzTopbarNotificationsAvailable();
+
   private readonly profileItems: SmzUiMenuItem[] = [
     { label: 'Meu perfil', icon: 'fa-solid fa-user' },
     { label: 'Sair', icon: 'fa-solid fa-right-from-bracket' },
@@ -128,5 +193,41 @@ export class LayoutTopbarGalleryEntryComponent {
     },
     pageTitle: 'Clientes',
     canGoBack: true,
+  };
+
+  protected readonly slotsBrand: SmzLayoutGalleryStageConfig = {
+    topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, appName: 'Gestão Comercial' },
+  };
+
+  protected readonly profile: TopbarCase[] = [
+    {
+      label: 'profileMessage e username (texto fixo) com ícone',
+      config: { topbar: { logoPath: GALLERY_LOGO, features: [{ ...this.iconFeature, profileMessage: 'Olá, ', username: 'Maria Souza' }] } },
+    },
+    {
+      label: 'profileMessage e username (Signal) com avatar',
+      config: { topbar: { logoPath: GALLERY_LOGO, features: [{ ...this.avatarFeature, profileMessage: signal('Bem-vinda, '), username: signal('Maria Souza') }] } },
+    },
+    {
+      label: 'só username (Observable), sem mensagem',
+      config: { topbar: { logoPath: GALLERY_LOGO, features: [{ ...this.avatarFeature, username: of('Maria Souza') }] } },
+    },
+    {
+      label: 'nome longo (cortado com reticências)',
+      config: {
+        topbar: {
+          logoPath: GALLERY_LOGO,
+          features: [{ ...this.avatarFeature, profileMessage: 'Olá, ', username: 'Maria Aparecida de Souza Albuquerque Cavalcanti' }],
+        },
+      },
+    },
+    {
+      label: 'completo: menuItems, modo escuro e perfil com nome',
+      config: { ...this.complete, topbar: { ...this.complete.topbar, features: [{ ...this.avatarFeature, profileMessage: 'Olá, ', username: 'Maria Souza' }] } },
+    },
+  ];
+
+  protected readonly notifications: SmzLayoutGalleryStageConfig = {
+    topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showNotifications: true, features: [this.avatarFeature] },
   };
 }

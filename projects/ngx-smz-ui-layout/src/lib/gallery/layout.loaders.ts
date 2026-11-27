@@ -7,6 +7,7 @@ export const LAYOUT_GALLERY_LOADERS: Record<string, () => Promise<Type<unknown>>
   'layout-topbar': () => import('./entries/layout-topbar.entry').then((m) => m.LayoutTopbarGalleryEntryComponent),
   'layout-menu': () => import('./entries/layout-menu.entry').then((m) => m.LayoutMenuGalleryEntryComponent),
   'layout-footer': () => import('./entries/layout-footer.entry').then((m) => m.LayoutFooterGalleryEntryComponent),
+  'layout-configurator': () => import('./entries/layout-configurator.entry').then((m) => m.LayoutConfiguratorGalleryEntryComponent),
   'layout-errors': () => import('./entries/layout-errors.entry').then((m) => m.LayoutErrorsGalleryEntryComponent),
 };
 

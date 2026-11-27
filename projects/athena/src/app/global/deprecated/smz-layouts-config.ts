@@ -1,15 +1,10 @@
-import { SmzLayoutsConfig, SmzContentTheme, SmzLoader, MenuType, SidebarState, AthenaLayout } from '@ngx-smz/core';
+import { SmzLayoutsConfig, SmzContentTheme, SmzLoader } from '@ngx-smz/core';
 
-declare const require;
-
-export const smzAthenaConfig: AthenaLayout = {
-  menu: MenuType.HORIZONTAL,
-  sidebarState: SidebarState.INACTIVE,
-  mobileSidebarState: SidebarState.INACTIVE,
-  sidebarWidth: '16rem',
-  sidebarSlimWidth: '6rem',
-};
-
+/**
+ * Configuração que o builder do core ainda lê em `.layouts(...)` (diálogos, tabelas, estado de layout do core).
+ * A casca do app vem de `configureSmzUILayout()` em `app.config.ts`; logotipo, rodapé, loader e toast daqui não são
+ * mais desenhados.
+ */
 export const smzLayoutsConfig: SmzLayoutsConfig = {
   debugMode: false,
   appLogo: {
@@ -34,7 +29,7 @@ export const smzLayoutsConfig: SmzLayoutsConfig = {
   usernameProperty: 'username',
   profileMessage: 'Olá, ',
   footer: {
-    leftSideText: `(v11111) Tecgraf PUC-Rio | Petrobras`,
+    leftSideText: '(v11111) Tecgraf PUC-Rio | Petrobras',
     rightSideImages: ['assets/layout/company/TecgrafAzulHorizontal.svg', 'assets/layout/company/Principal_h_cor_RGB-no-margin.svg'],
     rightSideText: '',
     showAppName: true,

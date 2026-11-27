@@ -3,6 +3,9 @@ import { Footer } from '../layout/component/app.footer';
 import { Topbar } from '../layout/component/app.topbar';
 import { LayoutConfig, LayoutState } from '../layout/service/layout.service';
 import { cloneMenuItemsWithClaimVisibility } from './sidebar-claims-visibility';
+import type { LayoutAssistance } from '../layout/component/app.assistance';
+import type { LayoutLoader } from '../layout/component/app.loader';
+import type { SmzToastPosition } from '@ngx-smz/ui-kit';
 import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export interface SmzUILayoutConfigType {
@@ -12,6 +15,18 @@ export interface SmzUILayoutConfigType {
   layout: WritableSignal<LayoutConfig>;
   state: WritableSignal<LayoutState>;
   hasClaim?: (claims: string[]) => boolean;
+  /** Loader montado pela casca. Sem o campo, `<app-layout>` não monta loader. */
+  loader?: WritableSignal<LayoutLoader>;
+  /** Toast (`<ui-toast>`) montado pela casca. Sem o campo, `<app-layout>` não monta toast. */
+  toast?: WritableSignal<LayoutToast>;
+  /** Assistência (botão flutuante e painel lateral) montada pela casca. Sem o campo, não há assistência. */
+  assistance?: WritableSignal<LayoutAssistance>;
+}
+
+/** Toast montado pela casca (`configureSmzUILayout().withToast(...)`). */
+export interface LayoutToast {
+  /** Posição da pilha de mensagens. Padrão: `bottom-right`, a mesma do `smz-ui-outlet` do core. */
+  position?: SmzToastPosition;
 }
 
 @Injectable({ providedIn: 'root' })

@@ -1,9 +1,5 @@
 {
   "ui-kit": {},
   "core": {},
-  "layout": {
-    "errors": 51,
-    "layout/component": 308,
-    "resources/layout (scss)": 133
-  }
+  "layout": {}
 }

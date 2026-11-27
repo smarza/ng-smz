@@ -7,10 +7,12 @@ import { SSO_AUTH_STATE_NAME, SsoAuthState, getSsoAuthInitialState } from '../ui
 import { CustomUserTableBuilder } from '../ui/features/proteus/functions/custom-user-table-state';
 import { showUserCreationDialog } from '../ui/features/proteus/functions/show-user-creation-dialog';
 import { PROTEUS_STATE_NAME, ProteusState, getInitialProteusState } from '../ui/features/proteus/state/proteus.state';
+import { athenaTheme } from '../app.theme';
 
 export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .setApplicationName('ATHENA')
   .setLocale('pt-BR')
+  .setTheme(athenaTheme)
   .setDialogsConfigManually(smzDialogsConfig)
   .layouts(smzLayoutsConfig)
     .setLoader(SmzLoader.SQUARE)

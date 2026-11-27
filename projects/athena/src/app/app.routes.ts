@@ -1,6 +1,6 @@
 import { RbkAuthGuard, RbkDatabaseStateGuard, UI_DEFINITIONS_STATE_NAME } from '@ngx-smz/core';
 import { Routes } from '@angular/router';
-import { AppLayout, ErrorsRoutes } from '@ngx-smz/layout';
+import { ErrorsRoutes } from '@ngx-smz/layout';
 import { HomePageComponent } from './ui/features/home/home-page.component';
 import { HOME_PATH } from '../routes';
 import { SsoRoutes } from './ui/features/login-sso/sso.routes';
@@ -11,7 +11,6 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [RbkAuthGuard],
-    component: AppLayout,
     children: [
       {
         path: '',

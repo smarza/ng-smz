@@ -1,13 +1,13 @@
 .preloader {
     position: fixed;
     z-index: 999999;
-    background: #edf1f5;
+    background: var(--smz-layout-preloader-background, #edf1f5);
     width: 100%;
     height: 100%;
 }
 .preloader-content {
-    border: 0 solid transparent;
-    border-radius: 50%;
+    border: 0;
+    border-radius: var(--smz-layout-preloader-radius, 50%);
     width: 150px;
     height: 150px;
     position: absolute;
@@ -17,8 +17,8 @@
 
 .preloader-content:before, .preloader-content:after{
     content: '';
-    border: 1em solid var(--primary-color);
-    border-radius: 50%;
+    border: var(--smz-layout-preloader-border-width, 1em) solid var(--smz-layout-preloader-color, var(--smz-primary));
+    border-radius: var(--smz-layout-preloader-radius, 50%);
     width: inherit;
     height: inherit;
     position: absolute;
@@ -44,4 +44,166 @@
         transform: scale(1);
         opacity: 0;
     }
+}
+
+/*
+ * Loader montado pela casca (`app-loader`): a mesma tela de pré-carregamento, com uma caixa no centro (indicador,
+ * título e mensagem) no lugar dos anéis.
+ */
+
+/* Ritmo das animações dos indicadores (keyframes): não é valor de tema. */
+$preloader-cube-cycle: 1.3s;
+$preloader-square-cycle: 1s;
+$preloader-square-turn: 5s;
+.preloader.preloader-shell {
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.preloader-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 16rem;
+    max-width: min(36rem, calc(100% - 2rem));
+    padding: 0.75rem 1.75rem 0.75rem 0.75rem;
+    background: var(--smz-layout-preloader-box-background, var(--smz-surface-1));
+    border: 1px solid var(--smz-layout-preloader-box-border-color, var(--smz-line));
+    border-radius: var(--smz-layout-preloader-box-radius, var(--smz-radius-pill));
+    box-shadow: var(--smz-layout-preloader-box-shadow, var(--smz-shadow-overlay));
+}
+
+.preloader-spinner {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    background: var(--smz-layout-preloader-spinner-background, var(--smz-primary));
+    border-radius: var(--smz-layout-preloader-spinner-radius, var(--smz-radius-pill));
+}
+
+.preloader-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.preloader-title {
+    font-size: var(--smz-layout-preloader-title-font-size, var(--smz-text-xl));
+    font-weight: var(--smz-layout-preloader-title-font-weight, 700);
+    color: var(--smz-layout-preloader-title-color, var(--smz-fg));
+}
+
+.preloader-message {
+    font-size: var(--smz-layout-preloader-message-font-size, var(--smz-text-md));
+    color: var(--smz-layout-preloader-message-color, var(--smz-fg-muted));
+}
+
+/* Indicador `cube`: grade de nove cubos que encolhem em onda. */
+.preloader-cube-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.preloader-cube {
+    background-color: var(--smz-layout-preloader-spinner-color, var(--smz-on-primary));
+    animation: preloader-cube $preloader-cube-cycle infinite ease-in-out;
+}
+
+.preloader-cube:nth-child(7) { animation-delay: 0s; }
+.preloader-cube:nth-child(4), .preloader-cube:nth-child(8) { animation-delay: 0.1s; }
+.preloader-cube:nth-child(1), .preloader-cube:nth-child(5), .preloader-cube:nth-child(9) { animation-delay: 0.2s; }
+.preloader-cube:nth-child(2), .preloader-cube:nth-child(6) { animation-delay: 0.3s; }
+.preloader-cube:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes preloader-cube {
+    0%, 70%, 100% {
+        transform: scale3d(1, 1, 1);
+    }
+    35% {
+        transform: scale3d(0, 0, 1);
+    }
+}
+
+/* Indicador `square`: quadrado que gira enquanto os quatro quadrantes se preenchem. */
+.preloader-square {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.25rem;
+    font-size: 0;
+    line-height: 0;
+    border: 1px solid var(--smz-layout-preloader-spinner-color, var(--smz-on-primary));
+    transform: rotate(45deg);
+    animation: preloader-square-rotate $preloader-square-turn infinite;
+}
+
+.preloader-square-holder {
+    position: relative;
+    display: inline-block;
+    width: 50%;
+    height: 50%;
+}
+
+.preloader-square-segment {
+    position: absolute;
+    background: var(--smz-layout-preloader-spinner-color, var(--smz-on-primary));
+}
+
+.preloader-square-holder:nth-child(1) .preloader-square-segment {
+    bottom: 0;
+    width: 100%;
+    height: 0;
+    animation: preloader-square-rise $preloader-square-cycle infinite;
+}
+
+.preloader-square-holder:nth-child(2) .preloader-square-segment {
+    left: 0;
+    width: 0;
+    height: 100%;
+    animation: preloader-square-grow $preloader-square-cycle infinite $preloader-square-cycle * 0.25;
+}
+
+.preloader-square-holder:nth-child(3) .preloader-square-segment {
+    right: 0;
+    width: 0;
+    height: 100%;
+    animation: preloader-square-grow $preloader-square-cycle infinite $preloader-square-cycle * 0.75;
+}
+
+.preloader-square-holder:nth-child(4) .preloader-square-segment {
+    top: 0;
+    width: 100%;
+    height: 0;
+    animation: preloader-square-rise $preloader-square-cycle infinite $preloader-square-cycle * 0.5;
+}
+
+@keyframes preloader-square-rise {
+    0% { height: 0; opacity: 1; }
+    12.5% { height: 100%; opacity: 1; }
+    50% { opacity: 1; }
+    100% { height: 100%; opacity: 0; }
+}
+
+@keyframes preloader-square-grow {
+    0% { width: 0; opacity: 1; }
+    12.5% { width: 100%; opacity: 1; }
+    50% { opacity: 1; }
+    100% { width: 100%; opacity: 0; }
+}
+
+@keyframes preloader-square-rotate {
+    0%, 20% { transform: rotate(45deg); }
+    25%, 45% { transform: rotate(135deg); }
+    50%, 70% { transform: rotate(225deg); }
+    75%, 95% { transform: rotate(315deg); }
+    100% { transform: rotate(405deg); }
 }

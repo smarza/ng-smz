@@ -7,6 +7,7 @@ import { AccessPageComponent } from '../errors/access';
 import { ErrorPageComponent } from '../errors/error';
 import { ErrorPagesConfig, ErrorPagesConfigService } from '../errors/errors-pages-service';
 import { NotfoundPageComponent } from '../errors/notfound';
+import { AppConfigurator } from '../layout/component/app.configurator';
 import { AppFooter, Footer } from '../layout/component/app.footer';
 import { AppLayout } from '../layout/component/app.layout';
 import { AppSidebar } from '../layout/component/app.sidebar';
@@ -14,8 +15,13 @@ import { AppTopbar, Topbar } from '../layout/component/app.topbar';
 import { LayoutConfig, LayoutService, LayoutState } from '../layout/service/layout.service';
 import { NavigationService } from '../layout/service/navigation.service';
 import { PageTitleService } from '../layout/service/page-title.service';
+import type { LayoutToast } from '../config/config';
+import type { LayoutAssistance } from '../layout/component/app.assistance';
+import type { LayoutLoader } from '../layout/component/app.loader';
+import { LayoutLoaderService } from '../layout/service/layout-loader.service';
+import { LayoutRouteData, RouteLayoutService } from '../layout/service/route-layout.service';
 
-export type SmzLayoutGalleryPiece = 'layout' | 'topbar' | 'sidebar' | 'footer' | 'error' | 'access' | 'notfound';
+export type SmzLayoutGalleryPiece = 'layout' | 'topbar' | 'sidebar' | 'footer' | 'configurator' | 'error' | 'access' | 'notfound';
 
 /** Configuração de um palco: os mesmos dados que o app entrega em `configureSmzUILayout()`, como valores simples. */
 export interface SmzLayoutGalleryStageConfig {
@@ -30,6 +36,14 @@ export interface SmzLayoutGalleryStageConfig {
   /** Habilita o botão voltar da topbar. No app vem do histórico de navegação (`NavigationService`). */
   canGoBack?: boolean;
   errors?: Partial<ErrorPagesConfig>;
+  /** Loader da casca (`withLoader`). No palco ele fica visível o tempo todo; no app, até a primeira navegação terminar. */
+  loader?: LayoutLoader;
+  /** Toast da casca (`withToast`). */
+  toast?: LayoutToast;
+  /** Assistência da casca (`withAssistance`). */
+  assistance?: LayoutAssistance;
+  /** Layout por rota. No app vem de `data.layout` da rota ativa; o palco impõe o valor com `RouteLayoutService.set()`. */
+  routeLayout?: LayoutRouteData;
 }
 
 const PIECES: Record<SmzLayoutGalleryPiece, Type<unknown>> = {
@@ -37,6 +51,7 @@ const PIECES: Record<SmzLayoutGalleryPiece, Type<unknown>> = {
   topbar: AppTopbar,
   sidebar: AppSidebar,
   footer: AppFooter,
+  configurator: AppConfigurator,
   error: ErrorPageComponent,
   access: AccessPageComponent,
   notfound: NotfoundPageComponent,
@@ -59,7 +74,7 @@ const PIECES: Record<SmzLayoutGalleryPiece, Type<unknown>> = {
   template: `
     <div class="relative max-w-full overflow-hidden border border-ui-line" data-smz-gallery-layout-stage [style.width]="boxWidth()" [style.height]="boxHeight()">
       <div [style.width]="scaled() ? width() : '100%'" [style.height]="scaled() ? height() : '100%'" [style.transform]="transform()" [style.transform-origin]="'top left'">
-        <ng-container [ngComponentOutlet]="component()" [ngComponentOutletInjector]="injector()" />
+        <ng-container [ngComponentOutlet]="component()" [ngComponentOutletInjector]="injector()" [ngComponentOutletInputs]="inputs()" />
       </div>
     </div>
   `,
@@ -70,6 +85,8 @@ export class SmzLayoutGalleryStageComponent {
   public readonly width = input('100%');
   public readonly height = input('auto');
   public readonly scale = input(1);
+  /** Inputs da peça (por exemplo os templates de slot que `<app-layout>` repassa à topbar e ao rodapé). */
+  public readonly inputs = input<Record<string, unknown> | undefined>(undefined);
 
   protected readonly component = computed(() => PIECES[this.piece()]);
   protected readonly scaled = computed(() => this.scale() !== 1);
@@ -111,6 +128,9 @@ export class SmzLayoutGalleryStageComponent {
       }),
       hasClaim: config.hasClaim,
     };
+    if (config.loader != null) feature.loader = signal(config.loader);
+    if (config.toast != null) feature.toast = signal(config.toast);
+    if (config.assistance != null) feature.assistance = signal(config.assistance);
     const pageTitle: Pick<PageTitleService, 'title' | 'hasTitle'> = {
       title: signal(config.pageTitle ?? ''),
       hasTitle: signal(config.pageTitle != null),
@@ -136,6 +156,25 @@ export class SmzLayoutGalleryStageComponent {
         },
         { provide: PageTitleService, useValue: pageTitle },
         { provide: NavigationService, useValue: navigation },
+        {
+          // O palco não navega: o layout "da rota" é imposto, e o `data.layout` da rota da galeria não vaza para a peça.
+          provide: RouteLayoutService,
+          useFactory: (): RouteLayoutService => {
+            const routeLayout = new RouteLayoutService();
+            routeLayout.set(config.routeLayout ?? {});
+
+            return routeLayout;
+          },
+        },
+        {
+          provide: LayoutLoaderService,
+          useFactory: (): LayoutLoaderService => {
+            const loader = new LayoutLoaderService();
+            if (config.loader != null) loader.show();
+
+            return loader;
+          },
+        },
         {
           provide: ErrorPagesConfigService,
           useFactory: (): ErrorPagesConfigService => {

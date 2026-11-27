@@ -1,3 +1,4 @@
+/* @deprecated Variáveis do vocabulário antigo (PrimeNG), mantidas para os layouts legados e para CSS de app que ainda as lê. Use os tokens `--smz-*` do tema. Saem na 22.0. */
 :root {
     --primary-color: rgb(var(--smz-color-primary));
     --primary-contrast-color: rgb(var(--smz-color-on-primary));
@@ -18,12 +19,13 @@
     --focus-ring-offset: 2px;
     --focus-ring-shadow: none;
 
-    --surface-a: #ffffff;
-    --surface-b: #f8fafc;
-    --surface-c: #f1f5f9;
-    --surface-d: #e2e8f0;
-    --surface-e: #ffffff;
-    --surface-f: #ffffff;
+    /* Superfícies do vocabulário antigo: seguem o tema e o modo. As escalas `--surface-N` e `--gray-N` abaixo são fixas. */
+    --surface-a: rgb(var(--smz-color-surface-1));
+    --surface-b: rgb(var(--smz-color-surface-0));
+    --surface-c: rgb(var(--smz-color-surface-3));
+    --surface-d: rgb(var(--smz-color-line));
+    --surface-e: rgb(var(--smz-color-surface-2));
+    --surface-f: rgb(var(--smz-color-surface-2));
     --primary-color-text: rgb(var(--smz-color-on-primary));
     --surface-0: #ffffff;
     --surface-50: #f8fafc;
@@ -49,7 +51,7 @@
     --content-padding: 1.25rem;
     --inline-spacing: 0.5rem;
     --border-radius: 6px;
-    --surface-ground: #f1f5f9;
-    --surface-section: #ffffff;
+    --surface-ground: rgb(var(--smz-color-surface-0));
+    --surface-section: rgb(var(--smz-color-surface-1));
     --focus-ring: 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
 }

@@ -2,9 +2,11 @@ import type { SmzGalleryManifestEntry } from '@ngx-smz/core';
 
 /** Manifesto das entradas de `@ngx-smz/layout` na galeria do Design System: dado puro (o import acima é só de tipo). */
 export const LAYOUT_GALLERY_MANIFEST: SmzGalleryManifestEntry[] = [
-  { id: 'layout-shell', label: 'Layout: shell', group: 'layout', scenes: ['static-inactive', 'overlay', 'overlay-active', 'no-sidebar'] },
-  { id: 'layout-topbar', label: 'Layout: topbar', group: 'layout' },
-  { id: 'layout-menu', label: 'Layout: menu lateral', group: 'layout' },
-  { id: 'layout-footer', label: 'Layout: rodapé', group: 'layout' },
+  { id: 'layout-shell', label: 'Layout: shell', group: 'layout', scenes: ['static-inactive', 'overlay', 'overlay-active', 'no-sidebar', 'menu-horizontal', 'menu-slim', 'sidebar-width','content', 'preloader',
+    'loader', 'loader-square', 'route-full', 'route-topbar-only', 'route-menu-only', 'assistance'] },
+  { id: 'layout-topbar', label: 'Layout: topbar', group: 'layout', scenes: ['slots', 'profile', 'notifications'] },
+  { id: 'layout-menu', label: 'Layout: menu lateral', group: 'layout', scenes: ['horizontal', 'horizontal-open', 'slim', 'slim-hover', 'widths'] },
+  { id: 'layout-footer', label: 'Layout: rodapé', group: 'layout', scenes: ['texts-and-images', 'slot'] },
+  { id: 'layout-configurator', label: 'Layout: configurador', group: 'layout' },
   { id: 'layout-errors', label: 'Layout: páginas de erro', group: 'layout', scenes: ['error-buttons', 'access', 'notfound', 'notfound-links'] },
 ];

@@ -15,6 +15,14 @@ interface ShellScene {
  * altura da viewport. Uma cena por modo/estado de menu, porque cada `<app-layout>` traz um `<router-outlet>`.
  * A área principal fica vazia: o conteúdo do shell vem do `<router-outlet>`, que aqui não tem rota filha.
  * As regras de `max-width: 991px` (menu móvel) dependem da viewport, não da caixa, e não são cobertas.
+ *
+ * As cenas `loader*`, `route-*` e `assistance` mostram o que a casca monta por configuração (`withLoader`,
+ * `withAssistance`) e o layout por rota. O palco não navega: o `data.layout` da cena entra por `routeLayout`, que o
+ * palco impõe com `RouteLayoutService.set()`.
+ *
+ * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
+ * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
+ * caixa com o mesmo atributo do palco.
  */
 @Component({
   selector: 'smz-gallery-layout-shell-entry',
@@ -22,11 +30,48 @@ interface ShellScene {
   imports: [SmzGalleryCaseComponent, SmzGallerySectionComponent, SmzLayoutGalleryStageComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
-    <smz-gallery-section [label]="current.section" [columns]="1">
-      <smz-gallery-case [label]="current.label">
-        <smz-gallery-layout-stage piece="layout" height="100vh" [config]="current.config" />
-      </smz-gallery-case>
-    </smz-gallery-section>
+    @switch (scene()) {
+      @case ('content') {
+        <smz-gallery-section label="Conteúdo: cartão e tipografia" [columns]="1">
+          <smz-gallery-case label=".card com h1 a h6, parágrafo, mark, blockquote e hr">
+            <div class="relative max-w-full overflow-hidden border border-ui-line p-8" data-smz-gallery-layout-stage>
+              <div class="card">
+                <h1>Título de nível 1</h1>
+                <h2>Título de nível 2</h2>
+                <h3>Título de nível 3</h3>
+                <h4>Título de nível 4</h4>
+                <h5>Título de nível 5</h5>
+                <h6>Título de nível 6</h6>
+                <p>Parágrafo do conteúdo, com um <mark>texto marcado</mark> no meio da frase.</p>
+                <blockquote>Citação em bloco, com a barra lateral.</blockquote>
+                <hr />
+                <p>Último parágrafo do cartão.</p>
+              </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('preloader') {
+        <smz-gallery-section label="Pré-carregamento" [columns]="1">
+          <smz-gallery-case label=".preloader · tela cheia, reduzida à metade (os anéis só aparecem com a animação)">
+            <div class="relative max-w-full overflow-hidden border border-ui-line" data-smz-gallery-layout-stage [style.width]="'calc(100vw * 0.5)'" [style.height]="'calc(100vh * 0.5)'">
+              <div [style.width]="'100vw'" [style.height]="'100vh'" [style.transform]="'scale(0.5)'" [style.transform-origin]="'top left'">
+                <div class="preloader">
+                  <div class="preloader-content"></div>
+                </div>
+              </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @default {
+        <smz-gallery-section [label]="current.section" [columns]="1">
+          <smz-gallery-case [label]="current.label">
+            <smz-gallery-layout-stage piece="layout" height="100vh" [config]="current.config" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+    }
   `,
 })
 export class LayoutShellGalleryEntryComponent {
@@ -65,6 +110,51 @@ export class LayoutShellGalleryEntryComponent {
       section: 'Sem sidebar',
       label: 'showSidebar false · topbar sem alternador de menu',
       config: { ...this.base, topbar: { ...GALLERY_TOPBAR, showMenuToggle: false }, layout: { menuMode: 'static', showSidebar: false } },
+    },
+    'menu-horizontal': {
+      section: 'Menu horizontal',
+      label: 'menuMode horizontal · barra abaixo da topbar, alternador de menu oculto, área principal abaixo da barra',
+      config: { ...this.base, layout: { menuMode: 'horizontal' } },
+    },
+    'menu-slim': {
+      section: 'Menu slim',
+      label: 'menuMode slim · sidebar só com ícones, alternador de menu oculto, área principal recuada pela largura slim',
+      config: { ...this.base, layout: { menuMode: 'slim' } },
+    },
+    'sidebar-width': {
+      section: 'Largura da sidebar pela configuração',
+      label: 'menuMode static · sidebarWidth 14rem (sobrescreve o token layout.sidebar.width)',
+      config: { ...this.base, layout: { menuMode: 'static', sidebarWidth: '14rem' } },
+    },
+    loader: {
+      section: 'Loader da casca: cube',
+      label: 'withLoader · type cube · título e mensagem padrão (os cubos pulsam com a animação)',
+      config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'cube' } },
+    },
+    'loader-square': {
+      section: 'Loader da casca: square',
+      label: 'withLoader · type square · título e mensagem da configuração',
+      config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'square', title: 'Gestão Comercial', message: 'Carregando os cadastros da sua unidade' } },
+    },
+    'route-full': {
+      section: 'Layout por rota: full',
+      label: 'data.layout · mode full · hideFooter · contentPadding 0 · contentStyleClass bg-ui-surface-1',
+      config: { ...this.base, layout: { menuMode: 'static' }, routeLayout: { mode: 'full', hideFooter: true, contentPadding: '0', contentStyleClass: 'bg-ui-surface-1' } },
+    },
+    'route-topbar-only': {
+      section: 'Layout por rota: topbar-only',
+      label: 'data.layout · mode topbar-only · sem menu e sem rodapé',
+      config: { ...this.base, topbar: { ...GALLERY_TOPBAR, showMenuToggle: false }, layout: { menuMode: 'static' }, routeLayout: { mode: 'topbar-only' } },
+    },
+    'route-menu-only': {
+      section: 'Layout por rota: menu-only',
+      label: 'data.layout · mode menu-only · sem topbar e sem rodapé',
+      config: { ...this.base, layout: { menuMode: 'static' }, routeLayout: { mode: 'menu-only' } },
+    },
+    assistance: {
+      section: 'Assistência',
+      label: 'withAssistance · botão flutuante em right-bottom (o painel abre em um overlay, fora do palco)',
+      config: { ...this.base, layout: { menuMode: 'static' }, assistance: { buttonPosition: 'right-bottom', position: 'right' } },
     },
   };
 

@@ -11,6 +11,20 @@ export const GALLERY_ROUTE_PATH = '/design-system/gallery';
 /** Largura única das capturas da galeria: o que se compara aqui é estilo por estado, não responsividade. */
 export const GALLERY_VIEWPORT = 1200;
 
+/**
+ * Opções das capturas da galeria.
+ * Tolerância: 0,02 por pixel (o padrão do Playwright, 0,2, deixa passar troca real de cor) e até 16 pixels por captura.
+ * Com zero pixels, cenas com várias camadas sobrepostas (pilha de toasts) falham de vez em quando por 5 pixels de
+ * antialiasing na borda; qualquer mudança real de cor, borda ou texto passa muito de 16 pixels.
+ */
+export const GALLERY_SHOT = { animations: 'disabled' as const, caret: 'hide' as const, maxDiffPixels: 16, threshold: 0.02, fullPage: true };
+
+/** A moldura do demos (cabeçalho, menu, índice) não faz parte da galeria; o espaço dela continua no layout. */
+export const GALLERY_HIDE_CHROME_CSS = '.demos-header, .demos-sidebar, smz-faqs { visibility: hidden !important; }';
+
+/** Relógio fixo: o calendário marca "hoje" e a captura não pode depender do dia em que roda. */
+export const GALLERY_FIXED_NOW = new Date('2026-03-10T12:00:00');
+
 export interface GalleryScene {
   entry: SmzGalleryManifestEntry;
   scene: string;

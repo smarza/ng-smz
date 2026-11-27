@@ -3,11 +3,19 @@
     flex-direction: column;
     min-height: 100vh;
     justify-content: space-between;
-    padding: 6rem 2rem 0 2rem;
-    transition: margin-left var(--layout-section-transition-duration);
+    padding: calc(var(--smz-layout-topbar-height, 4rem) + 2rem) 2rem 0 2rem;
+    transition: margin-left var(--smz-layout-duration, 0.2s);
 }
 
 .layout-main {
     flex: 1 1 auto;
     padding-bottom: 2rem;
+}
+
+/*
+ * A máscara só aparece com o menu móvel aberto (`_responsive.scss`). A cor fica fora da media query para o token
+ * valer em qualquer largura; acima do ponto de quebra o elemento continua com `display: none`.
+ */
+.layout-mask {
+    background-color: var(--smz-layout-mask-background, rgb(0 0 0 / 0.4));
 }

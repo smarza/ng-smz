@@ -8,7 +8,16 @@ export interface LayoutConfig
   primary?: string;
   surface?: string | undefined | null;
   darkTheme?: boolean;
+  /**
+   * Modo do menu: `static` (padrão, sidebar fixa), `overlay` (sidebar sobre o conteúdo), `horizontal` (barra abaixo
+   * da topbar, com os grupos abrindo em painel) ou `slim` (sidebar estreita só com ícones; rótulo e submenu aparecem
+   * ao lado do item). Abaixo do ponto de quebra do menu (992px) todos os modos viram a gaveta.
+   */
   menuMode?: string;
+  /** Largura da sidebar (`16rem`, `280px`…). Sem valor, vale o token `layout.sidebar.width` do tema. */
+  sidebarWidth?: string;
+  /** Largura da sidebar no menu `slim`. Sem valor, vale o token `layout.sidebar.slim.width` do tema. */
+  sidebarSlimWidth?: string;
   /** When false, the sidebar is not rendered and main content uses full width. Defaults to true. */
   showSidebar?: boolean;
 }

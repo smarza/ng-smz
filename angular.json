@@ -130,7 +130,6 @@
             ],
             "styles": [
               "projects/ngx-smz-ui-kit/themes/default.css",
-              "projects/athena/src/theme.css",
               "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/athena/src/styles.scss"
             ],
@@ -238,7 +237,6 @@
             ],
             "styles": [
               "projects/ngx-smz-ui-kit/themes/default.css",
-              "projects/hephaestus/src/theme.css",
               "node_modules/@angular/cdk/overlay-prebuilt.css",
               "projects/hephaestus/src/styles.scss"
             ],
