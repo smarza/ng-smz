@@ -35,14 +35,15 @@ import { SmzUiTreeNode } from '../types/tree-node';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, SmzUiTreeComponent],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzTreeSelectComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0' },
   template: `
     <button
       #trigger
       type="button"
       role="combobox"
       aria-haspopup="tree"
-      class="flex h-control w-full cursor-pointer items-center gap-2 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x text-left font-ui text-ui-md text-ui-fg transition-colors duration-ui focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+      data-smz-part="trigger"
+      class="flex h-ui-tree-select-trigger w-full cursor-pointer items-center gap-ui-tree-select-trigger rounded-ui-tree-select-trigger border border-ui-tree-select-trigger bg-ui-tree-select-trigger px-ui-tree-select-trigger-x text-left font-ui text-ui-tree-select-trigger-size text-ui-tree-select-trigger transition-colors duration-ui-tree-select-trigger focus:outline-none focus:border-ui-tree-select-trigger-focus focus:ring-1 focus:ring-ui-tree-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-tree-select-trigger-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-tree-select-trigger-invalid"
       [ngClass]="[containerStyleClass() ?? '', styleClass() ?? '']"
       [attr.aria-expanded]="open()"
       [disabled]="isDisabled()"
@@ -50,20 +51,35 @@ import { SmzUiTreeNode } from '../types/tree-node';
       (keydown.escape)="close()"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-fg-subtle]="selectedNodes().length === 0">{{ label() }}</span>
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-tree-select-placeholder]="selectedNodes().length === 0" [attr.data-placeholder]="selectedNodes().length === 0 ? '' : null">{{ label() }}</span>
       @if (showClear() && selectedNodes().length > 0 && !isDisabled()) {
-        <span role="button" tabindex="-1" aria-label="Limpar" class="inline-flex h-5 w-5 items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3" (click)="clear($event)">
+        <span
+          role="button"
+          tabindex="-1"
+          aria-label="Limpar"
+          data-smz-part="clear"
+          class="inline-flex h-5 w-5 items-center justify-center rounded-ui-tree-select-clear text-ui-tree-select-clear hover:bg-ui-tree-select-clear-hover"
+          (click)="clear($event)"
+        >
           <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
         </span>
       }
-      <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ui-fg-muted" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ui-tree-select-chevron" fill="none" aria-hidden="true" data-smz-part="chevron"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
 
     <ng-template #panel>
-      <div class="max-h-80 min-w-full overflow-auto rounded-overlay border border-ui-line bg-ui-surface-2 p-1 font-ui text-ui-md text-ui-fg shadow-overlay">
+      <div
+        data-smz-part="panel"
+        class="max-h-ui-tree-select-panel-max min-w-full overflow-auto rounded-ui-tree-select-panel border border-ui-tree-select-panel bg-ui-tree-select-panel p-ui-tree-select-panel font-ui text-ui-tree-select-panel-size text-ui-tree-select-panel shadow-ui-tree-select-panel"
+      >
         @if (filter()) {
-          <div class="p-1">
-            <input type="text" class="h-control-sm w-full rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x-sm text-ui-sm focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus" [placeholder]="filterPlaceholder() ?? ''" (input)="tree._filter($any($event.target).value)" />
+          <div data-smz-part="filter" class="p-ui-tree-select-filter">
+            <input
+              type="text"
+              class="h-ui-tree-select-filter-field w-full rounded-ui-tree-select-filter-field border border-ui-tree-select-filter-field bg-ui-tree-select-filter-field px-ui-tree-select-filter-field-x text-ui-tree-select-filter-field-size focus:outline-none focus:border-ui-tree-select-trigger-focus focus:ring-1 focus:ring-ui-tree-select-trigger-focus"
+              [placeholder]="filterPlaceholder() ?? ''"
+              (input)="tree._filter($any($event.target).value)"
+            />
           </div>
         }
         <ui-tree
@@ -140,7 +156,11 @@ export class SmzTreeSelectComponent extends SmzValueAccessor<any> implements OnD
 
   private openPanel(): void {
     if (this.isDisabled() || this.open()) return;
-    this.anchored.open(this.trigger().nativeElement, this.panel(), { matchWidth: true, onDismiss: () => { this.open.set(false); this.touch(); } });
+    this.anchored.open(this.trigger().nativeElement, this.panel(), {
+      matchWidth: true,
+      offsetClass: 'my-ui-tree-select-panel-offset',
+      onDismiss: () => { this.open.set(false); this.touch(); },
+    });
     this.open.set(true);
   }
 

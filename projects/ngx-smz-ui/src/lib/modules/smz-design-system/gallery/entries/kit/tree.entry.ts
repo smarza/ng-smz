@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject } from '@angular/core';
 import { SmzTemplateDirective, SmzUiTreeComponent, SmzUiTreeNode } from '@ngx-smz/ui-kit';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 
@@ -55,6 +56,14 @@ function chaves(...keys: string[]): SmzUiTreeNode[] {
   imports: [SmzUiTreeComponent, SmzTemplateDirective, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'drag-drop') {
+      <smz-gallery-section label="Arrastar e soltar" [columns]="3">
+        <smz-gallery-case label="soltar acima do nó"><ui-tree class="w-full" data-drop="0.1" draggableNodes droppableNodes [value]="arrastarA" /></smz-gallery-case>
+        <smz-gallery-case label="soltar dentro do nó"><ui-tree class="w-full" data-drop="0.5" draggableNodes droppableNodes [value]="arrastarB" /></smz-gallery-case>
+        <smz-gallery-case label="soltar abaixo do nó"><ui-tree class="w-full" data-drop="0.9" draggableNodes droppableNodes [value]="arrastarC" /></smz-gallery-case>
+      </smz-gallery-section>
+    }
+    @else {
     <smz-gallery-section label="Expansão e níveis" [columns]="4">
       <smz-gallery-case label="tudo recolhido">
         <ui-tree class="w-full" [value]="recolhida" />
@@ -192,9 +201,35 @@ function chaves(...keys: string[]): SmzUiTreeNode[] {
         <ui-tree class="w-40" [value]="rotuloLongo" />
       </smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class TreeGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /** Cena `drag-drop`: os indicadores só existem durante o arrasto, então são disparados por eventos sintéticos. */
+  protected readonly arrastarA: SmzUiTreeNode[] = setores();
+  protected readonly arrastarB: SmzUiTreeNode[] = setores();
+  protected readonly arrastarC: SmzUiTreeNode[] = setores();
+
+  constructor() {
+    afterNextRender(() => {
+      if (this.scene() !== 'drag-drop') return;
+
+      this.host.nativeElement.querySelectorAll<HTMLElement>('ui-tree[data-drop]').forEach((tree) => {
+        const nodes = tree.querySelectorAll<HTMLElement>('[data-smz-part="node"]');
+        const dragged = nodes[2];
+        const target = nodes[1];
+        if (dragged == null || target == null) return;
+
+        const rect = target.getBoundingClientRect();
+        dragged.dispatchEvent(new MouseEvent('dragstart', { bubbles: true, cancelable: true }));
+        target.dispatchEvent(new MouseEvent('dragover', { bubbles: true, cancelable: true, clientY: rect.top + rect.height * Number(tree.dataset['drop']) }));
+      });
+    });
+  }
+
   protected readonly recolhida: SmzUiTreeNode[] = setores();
   protected readonly umNivel: SmzUiTreeNode[] = setores({ expandidos: ['administrativo', 'tecnologia'] });
   protected readonly expandida: SmzUiTreeNode[] = setores({ expandidos: TODOS });

@@ -27,7 +27,8 @@ function resolveElement(target: SmzBlockTarget): HTMLElement | null {
   template: `
     <div
       #mask
-      class="absolute inset-0 z-[1000] hidden items-center justify-center bg-ui-fg/30 text-ui-surface-1"
+      data-smz-part="mask"
+      class="absolute inset-0 z-ui-block-ui-mask hidden items-center justify-center bg-ui-block-ui-mask text-ui-block-ui-mask"
       aria-hidden="true"
     >
       <ng-content />

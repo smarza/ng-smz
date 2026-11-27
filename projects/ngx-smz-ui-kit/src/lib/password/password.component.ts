@@ -16,13 +16,14 @@ const DEFAULT_STRONG = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})';
   selector: 'ui-password',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzPasswordComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0', 'data-smz-part': 'root' },
   template: `
     <div class="relative flex w-full items-stretch">
       <input
         [type]="visible() ? 'text' : 'password'"
         autocomplete="off"
-        class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger"
+        data-smz-part="input"
+        class="h-ui-password w-full min-w-0 rounded-ui-password border border-ui-password bg-ui-password px-ui-password-x font-ui text-ui-password-size text-ui-password transition-colors duration-ui-password placeholder:text-ui-password-placeholder focus:outline-none focus:border-ui-password-focus focus:ring-1 focus:ring-ui-password-focus disabled:cursor-not-allowed disabled:opacity-ui-password-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-password-invalid"
         [class.pr-10]="toggleMask()"
         [attr.id]="inputId() || null"
         [attr.placeholder]="placeholder() || null"
@@ -34,7 +35,8 @@ const DEFAULT_STRONG = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})';
       @if (toggleMask()) {
         <button
           type="button"
-          class="absolute inset-y-0 right-0 inline-flex w-10 cursor-pointer items-center justify-center rounded-r-control text-ui-fg-muted hover:text-ui-fg disabled:cursor-not-allowed disabled:opacity-50"
+          data-smz-part="toggle"
+          class="absolute inset-y-0 right-0 inline-flex w-10 cursor-pointer items-center justify-center rounded-r-ui-password-toggle text-ui-password-toggle hover:text-ui-password-toggle-hover disabled:cursor-not-allowed disabled:opacity-ui-password-toggle-disabled"
           [attr.aria-label]="visible() ? 'Ocultar senha' : 'Mostrar senha'"
           [disabled]="isDisabled()"
           (click)="visible.set(!visible())"
@@ -54,11 +56,11 @@ const DEFAULT_STRONG = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})';
       }
     </div>
     @if (feedback() && !isDisabled()) {
-      <div class="mt-2" aria-live="polite">
-        <div class="h-1 w-full overflow-hidden rounded-full bg-ui-surface-3">
-          <div class="h-full rounded-full transition-all duration-ui" [class]="meterClass()" [style.width.%]="meterWidth()"></div>
+      <div class="mt-2" aria-live="polite" data-smz-part="feedback">
+        <div class="h-ui-password-meter w-full overflow-hidden rounded-ui-password-meter bg-ui-password-meter" data-smz-part="meter">
+          <div class="h-full rounded-ui-password-meter transition-all duration-ui-password-meter" data-smz-part="meter-fill" [class]="meterClass()" [style.width.%]="meterWidth()"></div>
         </div>
-        <div class="mt-1 text-ui-xs text-ui-fg-muted">{{ meterLabel() }}</div>
+        <div class="mt-1 text-ui-password-label-size text-ui-password-label" data-smz-part="label">{{ meterLabel() }}</div>
       </div>
     }
   `,
@@ -87,7 +89,7 @@ export class SmzPasswordComponent extends SmzValueAccessor<string> {
   });
 
   protected readonly meterWidth = computed(() => [0, 33, 66, 100][this.strength()]);
-  protected readonly meterClass = computed(() => ['bg-transparent', 'bg-ui-danger', 'bg-ui-warning', 'bg-ui-success'][this.strength()]);
+  protected readonly meterClass = computed(() => ['bg-transparent', 'bg-ui-password-meter-weak', 'bg-ui-password-meter-medium', 'bg-ui-password-meter-strong'][this.strength()]);
   protected readonly meterLabel = computed(() => {
     const t = this.locale.translation();
     return [

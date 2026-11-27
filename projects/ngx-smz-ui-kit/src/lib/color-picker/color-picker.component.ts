@@ -12,11 +12,13 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-color-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzColorPickerComponent), multi: true }],
-  host: { class: 'inline-flex' },
+  host: { class: 'inline-flex', 'data-smz-part': 'root' },
   template: `
     <input
       type="color"
-      class="h-control w-12 cursor-pointer rounded-control border border-ui-line-strong bg-ui-surface-1 p-1 focus:outline-none focus:ring-2 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+      data-smz-part="input"
+      class="h-ui-color-picker w-ui-color-picker cursor-pointer rounded-ui-color-picker border border-ui-color-picker bg-ui-color-picker p-ui-color-picker
+        focus:outline-none focus:ring-2 focus:ring-ui-color-picker-focus disabled:cursor-not-allowed disabled:opacity-ui-color-picker-disabled"
       [attr.id]="inputId() || null"
       [disabled]="isDisabled()"
       [value]="hex()"

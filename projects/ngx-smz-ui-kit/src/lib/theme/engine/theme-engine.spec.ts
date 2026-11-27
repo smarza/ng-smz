@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SMZ_TOKENS, smzFindToken, smzTokenCssVar } from '../catalog/catalog';
+import { SMZ_TOKENS, smzFindToken, smzTokenCssVar, smzTokenVarExpression } from '../catalog/catalog';
 import { SMZ_CONTRAST_AA, smzContrastRatio, smzParseColor, smzToChannels } from './color';
 import { SMZ_DEFAULT_THEME, defineSmzTheme, smzTokenReferences } from './define';
 import { SMZ_THEME_MODES } from './theme.models';
@@ -25,10 +25,14 @@ describe('catálogo de tokens', () => {
     }
   });
 
-  it('todo token de componente tem como padrão uma referência', () => {
+  it('token de componente tem um valor só (sem variação por modo) e nunca referencia primitivo', () => {
     for (const item of SMZ_TOKENS.filter((candidate) => candidate.layer === 'component')) {
-      const values = typeof item.$value === 'string' ? [item.$value] : [item.$value.light, item.$value.dark];
-      for (const value of values) expect(smzTokenReferences(value).length, item.path).toBeGreaterThan(0);
+      expect(typeof item.$value, item.path).toBe('string');
+      for (const reference of smzTokenReferences(item.$value as string)) {
+        expect(smzFindToken(reference)?.layer, `${item.path} -> {${reference}}`).not.toBe('primitive');
+      }
+      // O utilitário lê a variável com o padrão como fallback; a expressão precisa fechar sem erro.
+      expect(smzTokenVarExpression(item), item.path).toContain(item.cssVar);
     }
   });
 
@@ -169,5 +173,35 @@ describe('defineSmzTheme', () => {
     expect(css).toContain('--smz-primary: rgb(var(--smz-color-primary));');
     expect(css).toContain('--smz-input-px: var(--smz-control-px);');
     expect(css).toContain(':root[data-smz-mode=\'dark\'] [data-x]');
+  });
+});
+
+describe('tokens de componente', () => {
+  it('o preset padrão não declara token de componente: vale o fallback do utilitário', () => {
+    const css = smzThemeToCss(SMZ_DEFAULT_THEME, { full: true });
+    expect(css).not.toContain('--smz-button-');
+  });
+
+  it('o fallback do utilitário encadeia até o semântico', () => {
+    const item = smzFindToken('button.solid.primary.background');
+    expect(item && smzTokenVarExpression(item)).toBe('var(--smz-button-solid-primary-background, var(--smz-primary))');
+  });
+
+  it('tema que sobrescreve um token de componente emite só essa variável', () => {
+    const theme = defineSmzTheme({ components: { button: { radius: '2px', solid: { primary: { background: '{color.danger.default}' } } } } });
+    const css = smzThemeToCss(theme);
+    expect(css).toContain('--smz-button-radius: 2px;');
+    expect(css).toContain('--smz-button-solid-primary-background: var(--smz-danger);');
+    expect(css).not.toContain('--smz-button-gap');
+  });
+
+  it('referência a outro token de componente leva o padrão dele como fallback', () => {
+    const theme = defineSmzTheme({ components: { button: { rounded: { radius: '{button.radius}' } } } });
+    expect(smzThemeToCss(theme)).toContain('--smz-button-rounded-radius: var(--smz-button-radius, var(--smz-radius-control));');
+  });
+
+  it('mudar a escala declara as dimensões literais em rem dos componentes', () => {
+    const theme = defineSmzTheme({ base: { scale: 2 } });
+    expect(smzThemeToCss(theme)).toContain('--smz-button-gap: 1rem;');
   });
 });

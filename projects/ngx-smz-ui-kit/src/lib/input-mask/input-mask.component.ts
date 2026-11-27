@@ -39,12 +39,13 @@ interface ParsedMask {
   selector: 'ui-input-mask',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzInputMaskComponent), multi: true }],
-  host: { class: 'flex min-w-0' },
+  host: { class: 'group/smz-field flex min-w-0', 'data-smz-part': 'root' },
   template: `
     <input
       #field
       [attr.type]="type()"
-      class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger"
+      data-smz-part="input"
+      class="h-ui-input-mask w-full min-w-0 rounded-ui-input-mask border border-ui-input-mask bg-ui-input-mask px-ui-input-mask-x font-ui text-ui-input-mask-size text-ui-input-mask transition-colors duration-ui-input-mask placeholder:text-ui-input-mask-placeholder focus:outline-none focus:border-ui-input-mask-focus focus:ring-1 focus:ring-ui-input-mask-focus disabled:cursor-not-allowed disabled:opacity-ui-input-mask-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-input-mask-invalid"
       [attr.id]="inputId() || null"
       [attr.name]="name() || null"
       [attr.placeholder]="placeholder() || null"

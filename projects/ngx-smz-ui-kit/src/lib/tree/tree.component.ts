@@ -57,23 +57,23 @@ type DropPosition = -1 | 0 | 1;
   selector: 'ui-tree',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgStyle, NgTemplateOutlet],
-  host: { class: 'relative block font-ui text-ui-md text-ui-fg' },
+  host: { class: 'relative block font-ui text-ui-tree-size text-ui-tree' },
   template: `
-    <div class="relative rounded-control border border-ui-line bg-ui-surface-1 p-2" [class]="scrollHeight() === 'flex' ? 'flex h-full flex-col' : ''" [ngClass]="styleClass()" [ngStyle]="style()">
+    <div data-smz-part="root" class="relative rounded-ui-tree border border-ui-tree bg-ui-tree p-ui-tree" [class]="scrollHeight() === 'flex' ? 'flex h-full flex-col' : ''" [ngClass]="styleClass()" [ngStyle]="style()">
       @if (loading()) {
-        <div class="absolute inset-0 z-10 flex items-center justify-center rounded-control bg-ui-surface-1/70" aria-hidden="true">
-          <i [class]="loadingIcon() + ' animate-spin text-ui-xl'"></i>
+        <div data-smz-part="loading" class="absolute inset-0 z-10 flex items-center justify-center rounded-ui-tree bg-ui-tree-loading" aria-hidden="true">
+          <i [class]="loadingIcon() + ' animate-spin text-ui-tree-loading-icon-size'"></i>
         </div>
       }
       @if (headerTemplate(); as headerTpl) {
-        <div class="mb-2"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
+        <div data-smz-part="header" class="mb-ui-tree-header"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
       }
       @if (filter()) {
-        <div class="mb-2">
-          <input type="text" class="h-control-sm w-full rounded-control border border-ui-line-strong bg-ui-surface-1 px-control-x-sm text-ui-sm focus:outline-none focus:ring-2 focus:ring-ui-focus" [placeholder]="filterPlaceholder() ?? ''" (input)="_filter($any($event.target).value)" />
+        <div data-smz-part="filter" class="mb-ui-tree-filter">
+          <input type="text" class="h-ui-tree-filter-field w-full rounded-ui-tree-filter-field border border-ui-tree-filter-field bg-ui-tree-filter-field px-ui-tree-filter-field-x text-ui-tree-filter-field-size focus:outline-none focus:ring-2 focus:ring-ui-tree-filter-field-focus" [placeholder]="filterPlaceholder() ?? ''" (input)="_filter($any($event.target).value)" />
         </div>
       }
-      <ul role="tree" class="min-h-0 flex-1 overflow-auto" [style.max-height]="scrollHeight() && scrollHeight() !== 'flex' ? scrollHeight() : null" (dragover)="onRootDragOver($event)" (drop)="onRootDrop($event)">
+      <ul role="tree" data-smz-part="list" class="min-h-0 flex-1 overflow-auto" [style.max-height]="scrollHeight() && scrollHeight() !== 'flex' ? scrollHeight() : null" (dragover)="onRootDragOver($event)" (drop)="onRootDrop($event)">
         @for (row of rows(); track row.node) {
           <li
             role="treeitem"
@@ -83,7 +83,8 @@ type DropPosition = -1 | 0 | 1;
             [attr.aria-selected]="selectionMode() ? isSelected(row.node) : null"
           >
             <div
-              class="group relative flex items-center gap-1 rounded-control py-1 pr-2 outline-none transition-colors duration-ui focus-visible:ring-2 focus-visible:ring-ui-focus"
+              data-smz-part="node"
+              class="group relative flex items-center gap-ui-tree-node rounded-ui-tree-node py-ui-tree-node-y pr-ui-tree-node-x outline-none transition-colors duration-ui-tree-node focus-visible:ring-2 focus-visible:ring-ui-tree-node-focus"
               [class]="rowClasses(row)"
               [style.padding-left.rem]="0.25 + row.level * 1.25"
               tabindex="0"
@@ -99,27 +100,33 @@ type DropPosition = -1 | 0 | 1;
               (drop)="onDrop($event, row)"
             >
               @if (dropHover()?.key === row.node && dropHover()?.position === -1) {
-                <span class="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-ui-primary"></span>
+                <span data-smz-part="drop-indicator" class="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-ui-tree-drop-indicator"></span>
               }
               @if (dropHover()?.key === row.node && dropHover()?.position === 1) {
-                <span class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-ui-primary"></span>
+                <span data-smz-part="drop-indicator" class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-ui-tree-drop-indicator"></span>
               }
               <button
                 type="button"
                 tabindex="-1"
-                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3"
+                data-smz-part="toggler"
+                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-ui-tree-toggler text-ui-tree-toggler hover:bg-ui-tree-toggler-hover"
                 [class.invisible]="isLeaf(row.node)"
                 [attr.aria-label]="row.node.expanded ? 'Recolher' : 'Expandir'"
                 (click)="toggle($event, row.node)"
               >
-                <svg viewBox="0 0 16 16" class="h-3.5 w-3.5 transition-transform duration-ui" [class.rotate-90]="row.node.expanded" fill="none" aria-hidden="true">
+                <svg viewBox="0 0 16 16" class="h-3.5 w-3.5 transition-transform duration-ui-tree-toggler" [class.rotate-90]="row.node.expanded" fill="none" aria-hidden="true">
                   <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
               @if (selectionMode() === 'checkbox') {
                 <span
-                  class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border"
-                  [class]="isSelected(row.node) ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : row.node.partialSelected ? 'border-ui-primary bg-ui-primary/20 text-ui-primary' : 'border-ui-line-strong bg-ui-surface-1 text-transparent'"
+                  data-smz-part="checkbox"
+                  class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-ui-tree-checkbox border"
+                  [class]="isSelected(row.node)
+                    ? 'border-ui-tree-checkbox-checked bg-ui-tree-checkbox-checked text-ui-tree-checkbox-checked'
+                    : row.node.partialSelected
+                      ? 'border-ui-tree-checkbox-partial bg-ui-tree-checkbox-partial text-ui-tree-checkbox-partial'
+                      : 'border-ui-tree-checkbox bg-ui-tree-checkbox text-transparent'"
                 >
                   <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true">
                     @if (row.node.partialSelected && !isSelected(row.node)) {
@@ -150,12 +157,12 @@ type DropPosition = -1 | 0 | 1;
             <li class="list-none"><ng-container [ngTemplateOutlet]="emptyTpl" /></li>
           }
           @else if (emptyMessage()) {
-            <li class="list-none px-2 py-1 text-ui-fg-muted">{{ emptyMessage() }}</li>
+            <li data-smz-part="empty" class="list-none px-ui-tree-node-x py-ui-tree-node-y text-ui-tree-empty">{{ emptyMessage() }}</li>
           }
         }
       </ul>
       @if (footerTemplate(); as footerTpl) {
-        <div class="mt-2"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
+        <div data-smz-part="footer" class="mt-ui-tree-footer"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
       }
     </div>
   `,
@@ -274,8 +281,8 @@ export class SmzUiTreeComponent {
     const dropTarget = hover?.key === row.node && hover.position === 0;
     return [
       this.selectionMode() ? 'cursor-pointer' : '',
-      selected ? 'bg-ui-primary/10 text-ui-primary' : 'hover:bg-ui-surface-3',
-      dropTarget ? 'ring-2 ring-ui-primary' : '',
+      selected ? 'bg-ui-tree-node-selected text-ui-tree-node-selected' : 'hover:bg-ui-tree-node-hover',
+      dropTarget ? 'ring-2 ring-ui-tree-node-drop' : '',
     ].join(' ');
   }
 

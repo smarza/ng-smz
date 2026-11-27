@@ -47,20 +47,26 @@ export interface SmzListboxChangeEvent {
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzListboxComponent), multi: true }],
   host: { class: 'block min-w-0' },
   template: `
-    <div class="flex flex-col overflow-hidden rounded-control border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg" [ngClass]="styleClass()" [ngStyle]="style()">
+    <div
+      data-smz-part="root"
+      class="flex flex-col overflow-hidden rounded-ui-listbox border border-ui-listbox bg-ui-listbox font-ui text-ui-listbox-size text-ui-listbox"
+      [ngClass]="styleClass()"
+      [ngStyle]="style()"
+    >
       @if (headerTemplate(); as headerTpl) {
-        <div class="border-b border-ui-line p-2"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
+        <div data-smz-part="header" class="border-b border-ui-listbox-header p-ui-listbox-header"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
       }
       @if (filter()) {
-        <div class="border-b border-ui-line p-2">
+        <div data-smz-part="filter" class="border-b border-ui-listbox-filter p-ui-listbox-filter">
           <input smzInputText size="sm" type="text" role="searchbox" autocomplete="off" [value]="filterText()" (input)="onFilter($event)" />
         </div>
       }
-      <ul role="listbox" class="min-h-0 flex-1 overflow-auto p-1" [attr.aria-multiselectable]="multiple()" [ngStyle]="listStyle()">
+      <ul role="listbox" data-smz-part="list" class="min-h-0 flex-1 overflow-auto p-ui-listbox-list" [attr.aria-multiselectable]="multiple()" [ngStyle]="listStyle()">
         @for (option of visibleOptions(); track $index; let index = $index) {
           <li
             role="option"
-            class="flex cursor-pointer items-center gap-2 rounded-control px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+            data-smz-part="option"
+            class="flex cursor-pointer items-center gap-ui-listbox-option rounded-ui-listbox-option px-ui-listbox-option-x py-ui-listbox-option-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-listbox-option-focus"
             [attr.aria-selected]="isSelected(option)"
             [attr.tabindex]="index === 0 ? 0 : -1"
             [class]="rowClass(option)"
@@ -71,8 +77,11 @@ export interface SmzListboxChangeEvent {
           >
             @if (checkbox()) {
               <span
-                class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border"
-                [class]="isSelected(option) ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong bg-ui-surface-1 text-transparent'"
+                data-smz-part="checkbox"
+                class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-ui-listbox-checkbox border"
+                [class]="isSelected(option)
+                  ? 'border-ui-listbox-checkbox-checked bg-ui-listbox-checkbox-checked text-ui-listbox-checkbox-checked'
+                  : 'border-ui-listbox-checkbox bg-ui-listbox-checkbox text-transparent'"
               >
                 <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true">
                   <path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -92,12 +101,12 @@ export interface SmzListboxChangeEvent {
             <li><ng-container [ngTemplateOutlet]="emptyTpl" /></li>
           }
           @else {
-            <li class="px-3 py-2 text-ui-fg-muted">{{ filterText() ? emptyFilterMessage() : emptyMessage() }}</li>
+            <li data-smz-part="empty" class="px-ui-listbox-option-x py-ui-listbox-option-y text-ui-listbox-empty">{{ filterText() ? emptyFilterMessage() : emptyMessage() }}</li>
           }
         }
       </ul>
       @if (footerTemplate(); as footerTpl) {
-        <div class="border-t border-ui-line p-2"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
+        <div data-smz-part="footer" class="border-t border-ui-listbox-footer p-ui-listbox-footer"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
       }
     </div>
   `,
@@ -158,8 +167,8 @@ export class SmzListboxComponent extends SmzValueAccessor<any> {
   }
 
   protected rowClass(option: any): string {
-    if (this.isDisabled() || optionDisabled(option, this.config())) return 'opacity-50 cursor-not-allowed';
-    return this.isSelected(option) && !this.checkbox() ? 'bg-ui-primary/10 text-ui-primary' : 'hover:bg-ui-surface-3';
+    if (this.isDisabled() || optionDisabled(option, this.config())) return 'opacity-ui-listbox-option-disabled cursor-not-allowed';
+    return this.isSelected(option) && !this.checkbox() ? 'bg-ui-listbox-option-selected text-ui-listbox-option-selected' : 'hover:bg-ui-listbox-option-hover';
   }
 
   protected onFilter(event: Event): void {

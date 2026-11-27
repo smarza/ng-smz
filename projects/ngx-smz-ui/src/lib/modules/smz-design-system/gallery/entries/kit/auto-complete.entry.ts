@@ -30,6 +30,22 @@ const PAISES: readonly string[] = ['Brasil', 'Argentina', 'Chile', 'Colômbia', 
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('open-empty') {
+        <smz-gallery-section label="Painel de sugestões sem resultado" [columns]="2">
+          <smz-gallery-case label="mensagem de lista vazia">
+            <ui-auto-complete
+              class="w-64"
+              dropdown
+              data-smz-auto-click
+              (click)="clickInner($event, 'button')"
+              emptyMessage="Nenhum país encontrado"
+              [suggestions]="semResultado()"
+              (completeMethod)="buscarSemResultado()"
+              [ngModel]="'Peru'"
+            />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Estados" [columns]="4">
           <smz-gallery-case label="padrão (vazio)">
@@ -87,6 +103,7 @@ export class AutoCompleteGalleryEntryComponent {
 
   protected readonly paises = PAISES;
   protected readonly sugestoes = signal<readonly string[]>([]);
+  protected readonly semResultado = signal<readonly string[]>(PAISES);
   protected readonly invalido = new FormControl<string | null>(null, Validators.required);
 
   constructor() {
@@ -96,6 +113,11 @@ export class AutoCompleteGalleryEntryComponent {
   /** O painel só abre quando o consumidor entrega uma nova lista depois de `completeMethod`. */
   protected buscar(): void {
     this.sugestoes.set([...PAISES]);
+  }
+
+  /** Entrega uma lista nova e vazia: com `emptyMessage` o painel abre mostrando a mensagem. */
+  protected buscarSemResultado(): void {
+    this.semResultado.set([]);
   }
 
   /** Repassa o clique automático da cena (feito no hospedeiro) ao gatilho interno do componente. */

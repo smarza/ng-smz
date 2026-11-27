@@ -79,6 +79,8 @@
   --smz-radius-control: 0.5rem;
   --smz-radius-card: 0.75rem;
   --smz-radius-overlay: 0.75rem;
+  --smz-radius-pill: 9999px;
+  --smz-opacity-disabled: 0.5;
   --smz-shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.1);
   --smz-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.08);
   --smz-duration: 150ms;

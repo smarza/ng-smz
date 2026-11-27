@@ -12,15 +12,17 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzCheckboxComponent), multi: true }],
-  host: { class: 'inline-flex' },
+  host: { class: 'group/smz-field inline-flex','data-smz-part': 'root' },
   template: `
     <label
-      class="inline-flex items-center gap-2 font-ui text-ui-md text-ui-fg"
-      [class]="isDisabled() ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'"
+      data-smz-part="label"
+      class="inline-flex items-center gap-ui-checkbox font-ui text-ui-checkbox-size text-ui-checkbox"
+      [class]="isDisabled() ? 'cursor-not-allowed opacity-ui-checkbox-disabled' : 'cursor-pointer'"
     >
       <input
         type="checkbox"
         class="peer sr-only"
+        data-smz-part="input"
         [attr.id]="inputId() || null"
         [name]="name()"
         [checked]="checked()"
@@ -29,11 +31,15 @@ import { SmzValueAccessor } from '../core/value-accessor';
         (blur)="touch()"
       />
       <span
-        class="inline-flex h-5 w-5 items-center justify-center rounded border transition-colors duration-ui peer-focus-visible:ring-2 peer-focus-visible:ring-ui-focus"
+        data-smz-part="box"
+        class="inline-flex h-ui-checkbox-box-size w-ui-checkbox-box-size items-center justify-center rounded-ui-checkbox-box border transition-colors
+          duration-ui-checkbox-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-checkbox-focus
+          group-[.ng-invalid.ng-dirty]/smz-field:border-ui-checkbox-box-invalid"
         [class]="boxClasses()"
+        [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       >
         @if (checked()) {
-          <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true">
+          <svg viewBox="0 0 16 16" class="h-ui-checkbox-icon-size w-ui-checkbox-icon-size" fill="none" aria-hidden="true" data-smz-part="icon">
             <path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         }
@@ -64,8 +70,8 @@ export class SmzCheckboxComponent extends SmzValueAccessor<unknown> {
 
   protected readonly boxClasses = computed(() =>
     this.checked()
-      ? 'border-ui-primary bg-ui-primary text-ui-on-primary'
-      : 'border-ui-line-strong bg-ui-surface-1 text-transparent',
+      ? 'border-ui-checkbox-box-checked bg-ui-checkbox-box-checked text-ui-checkbox-box-checked'
+      : 'border-ui-checkbox-box bg-ui-checkbox-box text-transparent',
   );
 
   protected toggle(): void {

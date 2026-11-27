@@ -3,14 +3,23 @@ import { ChangeDetectionStrategy, Component, ElementRef, afterEveryRender, compu
 
 export type SmzFloatLabelVariant = 'over' | 'in' | 'on';
 
-const BASE = 'relative block [&_label]:pointer-events-none [&_label]:absolute [&_label]:left-3 [&_label]:z-10 [&_label]:text-ui-fg-subtle [&_label]:transition-all [&_label]:duration-ui';
-const RESTING = '[&_label]:top-1/2 [&_label]:-translate-y-1/2 [&_label]:text-ui-md';
+const BASE =
+  'relative block [&_label]:pointer-events-none [&_label]:absolute [&_label]:left-3 [&_label]:z-10 [&_label]:text-ui-float-label-label ' +
+  '[&_label]:transition-all [&_label]:duration-ui-float-label-label';
+const RESTING = '[&_label]:top-1/2 [&_label]:-translate-y-1/2 [&_label]:text-ui-float-label-label-size';
+/** O rótulo flutuado mantém a cor base (`floatLabel.label.color`): não há cor própria para o estado flutuado. */
 const FLOATED: Record<SmzFloatLabelVariant, string> = {
-  over: '[&_label]:-top-5 [&_label]:left-0 [&_label]:translate-y-0 [&_label]:text-ui-xs [&_label]:text-ui-fg-muted',
-  on: '[&_label]:top-0 [&_label]:left-2 [&_label]:-translate-y-1/2 [&_label]:bg-ui-surface-1 [&_label]:px-1 [&_label]:text-ui-xs [&_label]:text-ui-fg-muted',
-  in: '[&_label]:top-1.5 [&_label]:translate-y-0 [&_label]:text-ui-xs [&_label]:text-ui-fg-muted',
+  over: '[&_label]:-top-5 [&_label]:left-0 [&_label]:translate-y-0 [&_label]:text-ui-float-label-label-floated-size',
+  on: '[&_label]:top-0 [&_label]:left-2 [&_label]:-translate-y-1/2 [&_label]:bg-ui-float-label-on-label [&_label]:px-ui-float-label-on-label-x ' +
+    '[&_label]:text-ui-float-label-label-floated-size',
+  in: '[&_label]:top-1.5 [&_label]:translate-y-0 [&_label]:text-ui-float-label-label-floated-size',
 };
-const IN_PADDING = '[&_input]:pt-4 [&_textarea]:pt-5 [&_[role=combobox]]:pt-4';
+/**
+ * Atributo que os selects do kit (`ui-select`, `ui-multi-select`, `ui-tree-select`) põem no texto enquanto mostram o
+ * placeholder (sem valor): com ele presente o rótulo não flutua. Um controle próprio com `role="combobox"` usa o mesmo atributo.
+ */
+const PLACEHOLDER_SELECTOR = '[data-placeholder]';
+const IN_PADDING ='[&_input]:pt-4 [&_textarea]:pt-5 [&_[role=combobox]]:pt-4';
 
 /**
  * Rotulo flutuante. Substitui o `p-floatlabel` do PrimeNG.
@@ -24,6 +33,8 @@ const IN_PADDING = '[&_input]:pt-4 [&_textarea]:pt-5 [&_[role=combobox]]:pt-4';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'classes()',
+    'data-smz-part': 'root',
+    '[attr.data-state]': 'floated() ? \'floated\' : \'resting\'',
     '(focusin)': 'focused.set(true)',
     '(focusout)': 'focused.set(false); check()',
     '(input)': 'check()',
@@ -57,7 +68,7 @@ export class SmzFloatLabelComponent {
       const combo = root.querySelector('[role=combobox]');
       let filled = false;
       if (field && field.value !== '') filled = true;
-      else if (combo && !field) filled = !combo.querySelector('.text-ui-fg-subtle') && (combo.textContent ?? '').trim() !== '';
+      else if (combo && !field) filled = !combo.querySelector(PLACEHOLDER_SELECTOR) && (combo.textContent ?? '').trim() !== '';
       if (filled !== this.detected()) this.detected.set(filled);
     }
   }

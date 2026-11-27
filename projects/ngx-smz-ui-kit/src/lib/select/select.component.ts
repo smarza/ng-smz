@@ -45,14 +45,15 @@ export interface SmzSelectChangeEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgTemplateOutlet, SmzInputTextDirective],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzSelectComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0' },
   template: `
     <button
       #trigger
       type="button"
       role="combobox"
       aria-haspopup="listbox"
-      class="flex h-control w-full cursor-pointer items-center gap-2 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x text-left font-ui text-ui-md text-ui-fg transition-colors duration-ui focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+      data-smz-part="trigger"
+      class="flex h-ui-select-trigger w-full cursor-pointer items-center gap-ui-select-trigger rounded-ui-select-trigger border border-ui-select-trigger bg-ui-select-trigger px-ui-select-trigger-x text-left font-ui text-ui-select-trigger-size text-ui-select-trigger transition-colors duration-ui-select-trigger focus:outline-none focus:border-ui-select-trigger-focus focus:ring-1 focus:ring-ui-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-select-trigger-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-select-trigger-invalid"
       [ngClass]="styleClass()"
       [id]="inputId() || null"
       [attr.aria-expanded]="open()"
@@ -64,7 +65,7 @@ export interface SmzSelectChangeEvent {
       (keydown)="onKeydown($event)"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-fg-subtle]="!hasValue()">
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-select-placeholder]="!hasValue()" [attr.data-placeholder]="hasValue() ? null : ''">
         @if (hasValue() && selectedItemTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: selectedOption() }" />
         } @else {
@@ -76,7 +77,8 @@ export interface SmzSelectChangeEvent {
           role="button"
           tabindex="-1"
           aria-label="Limpar"
-          class="inline-flex h-5 w-5 items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3"
+          data-smz-part="clear"
+          class="inline-flex h-5 w-5 items-center justify-center rounded-ui-select-clear text-ui-select-clear hover:bg-ui-select-clear-hover"
           (click)="clear($event)"
         >
           <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true">
@@ -84,15 +86,18 @@ export interface SmzSelectChangeEvent {
           </svg>
         </span>
       }
-      <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ui-fg-muted" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ui-select-chevron" fill="none" aria-hidden="true" data-smz-part="chevron">
         <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </button>
 
     <ng-template #panel>
-      <div class="flex max-h-72 min-w-full flex-col overflow-hidden rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay">
+      <div
+        data-smz-part="panel"
+        class="flex max-h-ui-select-panel-max min-w-full flex-col overflow-hidden rounded-ui-select-panel border border-ui-select-panel bg-ui-select-panel font-ui text-ui-select-panel-size text-ui-select-panel shadow-ui-select-panel"
+      >
         @if (filter()) {
-          <div class="border-b border-ui-line p-2">
+          <div data-smz-part="filter" class="border-b border-ui-select-filter p-ui-select-filter">
             <input
               #filterInput
               smzInputText
@@ -107,11 +112,12 @@ export interface SmzSelectChangeEvent {
             />
           </div>
         }
-        <ul role="listbox" class="min-h-0 flex-1 overflow-auto p-1" [id]="listId">
+        <ul role="listbox" data-smz-part="list" class="min-h-0 flex-1 overflow-auto p-ui-select-list" [id]="listId">
           @for (option of visibleOptions(); track $index; let index = $index) {
             <li
               role="option"
-              class="cursor-pointer rounded-control px-3 py-2"
+              data-smz-part="option"
+              class="cursor-pointer rounded-ui-select-option px-ui-select-option-x py-ui-select-option-y"
               [id]="listId + '-' + index"
               [attr.aria-selected]="isSelected(option)"
               [attr.aria-disabled]="isOptionDisabled(option) || null"
@@ -127,7 +133,7 @@ export interface SmzSelectChangeEvent {
             </li>
           }
           @empty {
-            <li class="px-3 py-2 text-ui-fg-muted">{{ filterText() ? emptyFilterMessage() : emptyMessage() }}</li>
+            <li data-smz-part="empty" class="px-ui-select-option-x py-ui-select-option-y text-ui-select-empty">{{ filterText() ? emptyFilterMessage() : emptyMessage() }}</li>
           }
         </ul>
       </div>
@@ -214,9 +220,9 @@ export class SmzSelectComponent extends SmzValueAccessor<any> implements OnDestr
   }
 
   protected optionClasses(option: any, index: number): string {
-    if (this.isOptionDisabled(option)) return 'opacity-50 cursor-not-allowed';
-    if (this.isSelected(option)) return 'bg-ui-primary/10 text-ui-primary';
-    return this.activeIndex() === index ? 'bg-ui-surface-3' : '';
+    if (this.isOptionDisabled(option)) return 'opacity-ui-select-option-disabled cursor-not-allowed';
+    if (this.isSelected(option)) return 'bg-ui-select-option-selected text-ui-select-option-selected';
+    return this.activeIndex() === index ? 'bg-ui-select-option-hover' : '';
   }
 
   protected toggle(): void {
@@ -296,6 +302,7 @@ export class SmzSelectComponent extends SmzValueAccessor<any> implements OnDestr
 
     this.anchored.open(this.trigger().nativeElement, this.panel(), {
       matchWidth: true,
+      offsetClass: 'my-ui-select-panel-offset',
       onDismiss: () => this.afterClose(),
     });
     this.open.set(true);

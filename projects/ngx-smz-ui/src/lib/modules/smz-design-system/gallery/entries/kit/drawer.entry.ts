@@ -1,10 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, afterEveryRender, computed, inject, signal } from '@angular/core';
 import { SmzButtonComponent, SmzDrawerComponent, SmzDrawerPosition, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
-const SCENE_POSITIONS: Record<string, SmzDrawerPosition> = { right: 'right', left: 'left' };
+/** `right-hover` é a gaveta da direita com ponteiro e foco no botão fechar; `top` mostra a altura da gaveta horizontal. */
+const SCENE_POSITIONS: Record<string, SmzDrawerPosition> = { right: 'right', left: 'left', 'right-hover': 'right', top: 'top' };
 
 /**
  * Galeria: drawer. A cena `default` mostra só os gatilhos (fechado); as cenas `right` e `left` abrem a gaveta
@@ -56,4 +58,22 @@ export class DrawerGalleryEntryComponent {
 
   protected readonly positions: SmzDrawerPosition[] = ['left', 'right', 'top', 'bottom', 'full'];
   protected readonly aberto = signal<SmzDrawerPosition | null>(null);
+
+  private readonly document = inject(DOCUMENT);
+
+  constructor() {
+    afterEveryRender(() => this.forceCloseButtonStates());
+  }
+
+  /**
+   * Cena `right-hover`: a gaveta abre fora da entrada (overlay no `body`), onde `<smz-gallery-case force>` não alcança.
+   * O cabeçalho recebe os mesmos atributos que o caso da galeria usa, e a captura força `:hover` e foco no botão fechar.
+   */
+  private forceCloseButtonStates(): void {
+    if (this.scene() !== 'right-hover') return;
+    const holder = this.document.querySelector<HTMLElement>('.cdk-overlay-container [data-smz-part="header"]');
+    if (holder == null || holder.hasAttribute('data-smz-force')) return;
+    holder.setAttribute('data-smz-force', 'hover focus-visible');
+    holder.setAttribute('data-smz-force-target', '[data-smz-part="close"]');
+  }
 }

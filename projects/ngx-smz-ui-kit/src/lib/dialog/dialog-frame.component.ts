@@ -29,19 +29,21 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
       role="dialog"
       aria-modal="true"
       [attr.aria-label]="config.header || null"
-      class="flex max-h-[90vh] max-w-[95vw] flex-col rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
+      data-smz-part="root"
+      class="flex max-h-ui-dialog-max max-w-ui-dialog-max flex-col rounded-ui-dialog border border-ui-dialog bg-ui-dialog font-ui text-ui-dialog shadow-ui-dialog"
       [class]="config.styleClass ?? ''"
       [style.width]="size.pane.width ? '100%' : null"
       [style.height]="size.pane.height ? '100%' : null"
       [ngStyle]="size.rest"
     >
       @if (config.showHeader !== false) {
-        <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3">
-          <span class="text-ui-lg font-medium">{{ config.header }}</span>
+        <div data-smz-part="header" class="flex items-center justify-between gap-ui-dialog-header border-b border-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y">
+          <span data-smz-part="title" class="text-ui-dialog-title-size font-ui-dialog-title">{{ config.header }}</span>
           @if (config.closable !== false) {
             <button
               type="button"
-              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+              data-smz-part="close"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
               aria-label="Fechar"
               (click)="ref.close()"
             >
@@ -52,7 +54,7 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
           }
         </div>
       }
-      <div class="min-h-0 flex-1 overflow-auto p-4" [ngStyle]="config.contentStyle">
+      <div data-smz-part="content" class="min-h-0 flex-1 overflow-auto p-ui-dialog-content" [ngStyle]="config.contentStyle">
         <ng-container #content />
       </div>
     </div>

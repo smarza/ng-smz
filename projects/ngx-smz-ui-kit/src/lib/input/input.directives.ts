@@ -1,22 +1,24 @@
 import { Directive, ElementRef, afterEveryRender, booleanAttribute, computed, inject, input } from '@angular/core';
 import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 export type SmzInputSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'w-full border bg-ui-surface-1 font-ui text-ui-fg placeholder:text-ui-fg-subtle transition-colors duration-ui ' +
-  'focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger';
+  'w-full border bg-ui-input font-ui text-ui-input placeholder:text-ui-input-placeholder transition-colors duration-ui-input ' +
+  'focus:outline-none focus:border-ui-input-focus focus:ring-1 focus:ring-ui-input-focus disabled:cursor-not-allowed disabled:opacity-ui-input-disabled ' +
+  '[&.ng-invalid.ng-dirty]:border-ui-input-invalid';
 
-const invalidVariant = { true: 'border-ui-danger', false: 'border-ui-line-strong' };
+const invalidVariant = { true: 'border-ui-input-invalid', false: 'border-ui-input' };
 
 const inputClasses = smzVariants({
-  base: `${base} rounded-control`,
+  base: `${base} rounded-ui-input`,
   variants: {
     size: {
-      sm: 'h-control-sm px-input-x-sm text-ui-sm',
-      md: 'h-control px-input-x text-ui-md',
-      lg: 'h-control-lg px-input-x-lg text-ui-lg',
+      sm: 'h-ui-input-sm px-ui-input-sm-x text-ui-input-sm-size',
+      md: 'h-ui-input-md px-ui-input-md-x text-ui-input-md-size',
+      lg: 'h-ui-input-lg px-ui-input-lg-x text-ui-input-lg-size',
     },
     invalid: invalidVariant,
   },
@@ -24,7 +26,7 @@ const inputClasses = smzVariants({
 });
 
 const textareaClasses = smzVariants({
-  base: `${base} min-h-control rounded-control px-input-x py-2 text-ui-md`,
+  base: `${base} min-h-ui-input-textarea rounded-ui-input px-ui-input-md-x py-ui-input-textarea-y text-ui-input-md-size`,
   variants: { invalid: invalidVariant },
   defaults: { invalid: 'false' },
 });
@@ -32,17 +34,18 @@ const textareaClasses = smzVariants({
 /** Campo de texto. Substitui o `pInputText` do PrimeNG. */
 @Directive({
   selector: 'input[smzInputText]',
-  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null' },
+  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null', 'data-smz-part': 'input' },
 })
 export class SmzInputTextDirective {
-  public readonly size = input<SmzInputSize>('md');
+  public readonly size = input<SmzInputSize | null | undefined>(undefined);
   public readonly invalid = input(false, { transform: booleanAttribute });
 
   private readonly staticClass = smzStaticHostClass();
+  private readonly defaults = smzComponentDefaults<{ size: SmzInputSize }>('input', { size: 'md' });
 
   protected readonly classes = computed(() =>
     smzMergeClasses(
-      inputClasses({ size: this.size(), invalid: String(this.invalid()) as 'true' | 'false' }),
+      inputClasses({ size: this.size() ?? this.defaults.size, invalid: String(this.invalid()) as 'true' | 'false' }),
       this.staticClass,
     ),
   );
@@ -51,7 +54,7 @@ export class SmzInputTextDirective {
 /** Area de texto. Substitui o `pTextarea` / `pInputTextarea` do PrimeNG. */
 @Directive({
   selector: 'textarea[smzTextarea]',
-  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null', '(input)': 'resize()' },
+  host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null', '(input)': 'resize()', 'data-smz-part': 'textarea' },
 })
 export class SmzTextareaDirective {
   public readonly invalid = input(false, { transform: booleanAttribute });

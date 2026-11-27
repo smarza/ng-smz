@@ -34,7 +34,7 @@ export interface SmzTreeTableNodeEvent {
 
 export type SmzTreeTableSelectionMode = 'single' | 'multiple' | 'checkbox';
 
-const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
+const ROW_BASE = 'border-b border-ui-tree-table-cell transition-colors duration-ui-tree-table-row';
 
 /**
  * Tabela em arvore. Substitui o `p-treeTable` do PrimeNG.
@@ -52,13 +52,17 @@ const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
   selector: 'ui-tree-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, SmzPaginatorComponent],
-  host: { class: 'block overflow-hidden rounded-control border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg' },
+  host: { class: 'block overflow-hidden rounded-ui-tree-table border border-ui-tree-table bg-ui-tree-table font-ui text-ui-tree-table-size text-ui-tree-table' },
   template: `
     @if (captionTemplate(); as tpl) {
-      <div class="border-b border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
+      <div data-smz-part="caption" class="border-b border-ui-tree-table-caption px-ui-tree-table-caption-x py-ui-tree-table-caption-y"><ng-container [ngTemplateOutlet]="tpl" /></div>
     }
     <div class="relative overflow-auto" [style.max-height]="scrollable() ? scrollHeight() : null">
-      <table class="w-full border-separate border-spacing-0 text-left [&_td]:border-b [&_td]:border-ui-line [&_td]:px-4 [&_td]:py-3 [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-ui-line [&_th]:bg-ui-surface-1 [&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold" [class]="(colgroupTemplate() ? 'table-fixed ' : '') + (tableStyleClass() ?? '')">
+      <table
+        data-smz-part="table"
+        class="w-full border-separate border-spacing-0 text-left [&_td]:border-b [&_td]:border-ui-tree-table-cell [&_td]:px-ui-tree-table-cell-x [&_td]:py-ui-tree-table-cell-y [&_th]:sticky [&_th]:top-0 [&_th]:border-b [&_th]:border-ui-tree-table-header [&_th]:bg-ui-tree-table-header [&_th]:px-ui-tree-table-header-x [&_th]:py-ui-tree-table-header-y [&_th]:font-ui-tree-table-header"
+        [class]="(colgroupTemplate() ? 'table-fixed ' : '') + (tableStyleClass() ?? '')"
+      >
         @if (colgroupTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" />
         }
@@ -73,7 +77,7 @@ const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
           } @empty {
             @if (!loading()) {
               <tr>
-                <td [attr.colspan]="columns().length || 1" class="px-4 py-6 text-center text-ui-fg-muted">
+                <td [attr.colspan]="columns().length || 1" data-smz-part="empty" class="px-4 py-6 text-center text-ui-tree-table-empty">
                   @if (emptyTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: columns() }" /> } @else { {{ emptyMessage() }} }
                 </td>
               </tr>
@@ -85,16 +89,16 @@ const ROW_BASE = 'border-b border-ui-line transition-colors duration-ui';
         }
       </table>
       @if (loading()) {
-        <div class="absolute inset-0 flex items-center justify-center bg-ui-surface-1/60 text-ui-primary" role="status">
+        <div data-smz-part="loading" class="absolute inset-0 flex items-center justify-center bg-ui-tree-table-loading text-ui-tree-table-loading" role="status">
           <svg viewBox="0 0 50 50" class="h-8 w-8 animate-spin" fill="none" aria-hidden="true"><circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 150" /></svg>
         </div>
       }
     </div>
     @if (paginator()) {
-      <ui-paginator class="border-t border-ui-line" [first]="first()" [rows]="rows()" [totalRecords]="rootCount()" [rowsPerPageOptions]="rowsPerPageOptions()" [showCurrentPageReport]="showCurrentPageReport()" [currentPageReportTemplate]="currentPageReportTemplate()" (firstChange)="first.set($event)" (rowsChange)="rows.set($event)" (pageChanged)="page.emit($event)" />
+      <ui-paginator data-smz-part="paginator" class="border-t border-ui-tree-table-paginator" [first]="first()" [rows]="rows()" [totalRecords]="rootCount()" [rowsPerPageOptions]="rowsPerPageOptions()" [showCurrentPageReport]="showCurrentPageReport()" [currentPageReportTemplate]="currentPageReportTemplate()" (firstChange)="first.set($event)" (rowsChange)="rows.set($event)" (pageChanged)="page.emit($event)" />
     }
     @if (summaryTemplate(); as tpl) {
-      <div class="border-t border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="tpl" /></div>
+      <div data-smz-part="summary" class="border-t border-ui-tree-table-summary px-ui-tree-table-summary-x py-ui-tree-table-summary-y"><ng-container [ngTemplateOutlet]="tpl" /></div>
     }
   `,
 })
@@ -399,10 +403,10 @@ export class SmzTreeTableRowDirective {
   protected readonly classes = computed(() => {
     const mode = this.table.selectionMode();
     const selected = this.table.isSelected(this.rowNode().node);
-    const hover = this.table.rowHover() ? 'hover:bg-ui-surface-3' : '';
+    const hover = this.table.rowHover() ? 'hover:bg-ui-tree-table-row-hover' : '';
     const clickable = (mode && mode !== 'checkbox') || this.togglesOnRow();
     const interactive = clickable ? `cursor-pointer ${hover}` : this.table.expandOnRowClick() ? '' : hover;
-    return `${ROW_BASE} ${interactive} ${selected && mode !== 'checkbox' ? 'bg-ui-primary/10' : ''}`;
+    return `${ROW_BASE} ${interactive} ${selected && mode !== 'checkbox' ? 'bg-ui-tree-table-row-selected' : ''}`;
   });
 
   protected onClick(event: Event): void {
@@ -426,8 +430,8 @@ export class SmzTreeTableRowDirective {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex items-center align-middle', '[style.padding-left.rem]': 'rowNode().level * 1.5' },
   template: `
-    <button type="button" class="inline-flex shrink-0 items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class]="sizeClass()" [class.invisible]="!hasChildren()" [attr.aria-label]="rowNode().node.expanded ? 'Recolher' : 'Expandir'" (click)="$event.stopPropagation(); table.toggleNode(rowNode(), $event)">
-      <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-ui" [class.rotate-90]="rowNode().node.expanded" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <button type="button" data-smz-part="toggler" class="inline-flex shrink-0 items-center justify-center rounded-ui-tree-table-toggler text-ui-tree-table-toggler transition-colors duration-ui-tree-table-toggler hover:bg-ui-tree-table-toggler-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-tree-table-toggler-focus" [class]="sizeClass()" [class.invisible]="!hasChildren()" [attr.aria-label]="rowNode().node.expanded ? 'Recolher' : 'Expandir'" (click)="$event.stopPropagation(); table.toggleNode(rowNode(), $event)">
+      <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-ui-tree-table-toggler" [class.rotate-90]="rowNode().node.expanded" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </button>
   `,
 })
@@ -452,7 +456,7 @@ export class SmzTreeTableTogglerComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex align-middle' },
   template: `
-    <button type="button" role="checkbox" [attr.aria-checked]="state() === 'partial' ? 'mixed' : state() === 'checked'" class="inline-flex h-5 w-5 items-center justify-center rounded border transition-colors duration-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class]="state() === 'unchecked' ? 'border-ui-line-strong bg-ui-surface-1' : 'border-ui-primary bg-ui-primary text-ui-on-primary'" (click)="$event.stopPropagation(); table.toggleCheckbox(value(), $event)">
+    <button type="button" role="checkbox" [attr.aria-checked]="state() === 'partial' ? 'mixed' : state() === 'checked'" data-smz-part="checkbox" class="inline-flex h-5 w-5 items-center justify-center rounded-ui-tree-table-checkbox border transition-colors duration-ui-tree-table-checkbox focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-tree-table-checkbox-focus" [class]="state() === 'unchecked' ? 'border-ui-tree-table-checkbox bg-ui-tree-table-checkbox' : 'border-ui-tree-table-checkbox-checked bg-ui-tree-table-checkbox-checked text-ui-tree-table-checkbox-checked'" (click)="$event.stopPropagation(); table.toggleCheckbox(value(), $event)">
       @if (state() === 'checked') { <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> }
       @else if (state() === 'partial') { <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 8h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg> }
     </button>
@@ -472,7 +476,7 @@ export class SmzTreeTableCheckboxComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex align-middle' },
   template: `
-    <button type="button" role="checkbox" [attr.aria-checked]="table.allSelected()" class="inline-flex h-5 w-5 items-center justify-center rounded border transition-colors duration-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [class]="table.allSelected() ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong bg-ui-surface-1'" (click)="table.toggleAll(!table.allSelected())">
+    <button type="button" role="checkbox" [attr.aria-checked]="table.allSelected()" data-smz-part="header-checkbox" class="inline-flex h-5 w-5 items-center justify-center rounded-ui-tree-table-checkbox border transition-colors duration-ui-tree-table-checkbox focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-tree-table-checkbox-focus" [class]="table.allSelected() ? 'border-ui-tree-table-checkbox-checked bg-ui-tree-table-checkbox-checked text-ui-tree-table-checkbox-checked' : 'border-ui-tree-table-checkbox bg-ui-tree-table-checkbox'" (click)="table.toggleAll(!table.allSelected())">
       @if (table.allSelected()) { <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> }
     </button>
   `,
@@ -489,6 +493,7 @@ export class SmzTreeTableHeaderCheckboxComponent {
     '[class.p-highlight]': 'sorted()',
     '(click)': 'table.sortBy(field())',
     '[attr.aria-sort]': 'ariaSort()',
+    '[attr.data-state]': 'sorted() ? \'sorted\' : null',
   },
 })
 export class SmzTreeTableSortableColumnDirective {
@@ -497,18 +502,18 @@ export class SmzTreeTableSortableColumnDirective {
 
   /** Coluna ordenada agora (inclui o `sortField`/`sortOrder` iniciais da tabela, sem precisar de clique). */
   protected readonly sorted = computed(() => this.table.sortField() === this.field());
-  protected readonly classes = computed(() => 'cursor-pointer select-none ' + (this.sorted() ? 'bg-ui-primary/10 text-ui-primary' : ''));
+  protected readonly classes = computed(() => 'cursor-pointer select-none ' + (this.sorted() ? 'bg-ui-primary/10 text-ui-tree-table-header-sorted' : ''));
   protected readonly ariaSort = computed(() => (this.sorted() ? (this.table.sortOrder() === 1 ? 'ascending' : 'descending') : 'none'));
 }
 
 @Component({
   selector: 'ui-tree-table-sort-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'ml-1 inline-flex align-middle text-ui-fg-muted', '[attr.data-sort-dir]': 'dir()' },
+  host: { class: 'ml-1 inline-flex align-middle text-ui-tree-table-sort-icon', 'data-smz-part': 'sort-icon', '[attr.data-sort-dir]': 'dir()' },
   template: `
     <svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true">
-      <path d="M5 6l3-3 3 3" [attr.stroke]="dir() === 1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" [attr.stroke-width]="dir() === 1 ? 2.25 : 1.5" [attr.opacity]="dir() === -1 ? 0.3 : 1" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M5 10l3 3 3-3" [attr.stroke]="dir() === -1 ? 'rgb(var(--smz-color-primary))' : 'currentColor'" [attr.stroke-width]="dir() === -1 ? 2.25 : 1.5" [attr.opacity]="dir() === 1 ? 0.3 : 1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5 6l3-3 3 3" stroke="currentColor" [class.stroke-ui-tree-table-sort-icon-active]="dir() === 1" [attr.stroke-width]="dir() === 1 ? 2.25 : 1.5" [attr.opacity]="dir() === -1 ? 0.3 : 1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5 10l3 3 3-3" stroke="currentColor" [class.stroke-ui-tree-table-sort-icon-active]="dir() === -1" [attr.stroke-width]="dir() === -1 ? 2.25 : 1.5" [attr.opacity]="dir() === 1 ? 0.3 : 1" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
   `,
 })

@@ -1,6 +1,10 @@
 import { Page } from '@playwright/test';
 import { SMZ_GALLERY_MANIFEST } from '../../projects/ngx-smz-ui/src/lib/modules/smz-design-system/gallery/manifest/gallery-manifest';
 import { SMZ_GALLERY_DEFAULT_SCENE, SmzGalleryManifestEntry } from '../../projects/ngx-smz-ui/src/lib/modules/smz-design-system/gallery/manifest/gallery-manifest.models';
+import { LAYOUT_GALLERY_MANIFEST } from '../../projects/ngx-smz-ui-layout/src/lib/gallery/layout.manifest';
+
+/** Entradas do core e do kit, mais as da casca do layout que o demos registra por `SMZ_GALLERY_ENTRIES`. */
+export const GALLERY_MANIFEST: SmzGalleryManifestEntry[] = [...SMZ_GALLERY_MANIFEST, ...LAYOUT_GALLERY_MANIFEST];
 
 export const GALLERY_ROUTE_PATH = '/design-system/gallery';
 
@@ -16,7 +20,7 @@ export interface GalleryScene {
 }
 
 /** Uma cena por captura: a padrão de cada entrada e as declaradas no manifesto. */
-export function listGalleryScenes(manifest: SmzGalleryManifestEntry[] = SMZ_GALLERY_MANIFEST): GalleryScene[] {
+export function listGalleryScenes(manifest: SmzGalleryManifestEntry[] = GALLERY_MANIFEST): GalleryScene[] {
   return manifest.flatMap((entry) =>
     [SMZ_GALLERY_DEFAULT_SCENE, ...(entry.scenes ?? [])].map((scene) => ({
       entry,

@@ -32,7 +32,7 @@ export interface SmzInputNumberInputEvent {
   selector: 'ui-input-number',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzInputNumberComponent), multi: true }],
-  host: { class: 'flex min-w-0' },
+  host: { class: 'flex min-w-0', 'data-smz-part': 'root' },
   template: `
     <div class="relative flex w-full items-stretch">
       <input
@@ -40,7 +40,8 @@ export interface SmzInputNumberInputEvent {
         type="text"
         inputmode="decimal"
         autocomplete="off"
-        class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+        data-smz-part="input"
+        class="h-ui-input-number w-full min-w-0 rounded-ui-input-number border border-ui-input-number bg-ui-input-number px-ui-input-number-x font-ui text-ui-input-number-size text-ui-input-number transition-colors duration-ui-input-number placeholder:text-ui-input-number-placeholder focus:outline-none focus:border-ui-input-number-focus focus:ring-1 focus:ring-ui-input-number-focus disabled:cursor-not-allowed disabled:opacity-ui-input-number-disabled"
         [class.pr-14]="showButtons()"
         [attr.id]="inputId() || null"
         [attr.name]="name() || null"
@@ -62,7 +63,8 @@ export interface SmzInputNumberInputEvent {
           type="button"
           tabindex="-1"
           aria-label="Limpar"
-          class="absolute top-1/2 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3"
+          data-smz-part="clear"
+          class="absolute top-1/2 inline-flex h-ui-input-number-clear-size w-ui-input-number-clear-size -translate-y-1/2 cursor-pointer items-center justify-center rounded-ui-input-number-clear text-ui-input-number-clear hover:bg-ui-input-number-clear-hover"
           [class]="showButtons() ? 'right-9' : 'right-2'"
           (click)="clear()"
         >
@@ -72,11 +74,11 @@ export interface SmzInputNumberInputEvent {
         </button>
       }
       @if (showButtons()) {
-        <div class="absolute inset-y-px right-px flex w-8 flex-col overflow-hidden rounded-r-control border-l border-ui-line-strong">
-          <button type="button" tabindex="-1" aria-label="Aumentar" class="flex flex-1 cursor-pointer items-center justify-center bg-ui-surface-1 text-ui-fg-muted hover:bg-ui-surface-3 disabled:cursor-not-allowed disabled:opacity-50" [disabled]="isDisabled()" (click)="spin(1)">
+        <div data-smz-part="stepper" class="absolute inset-y-px right-px flex w-8 flex-col overflow-hidden rounded-r-ui-input-number-stepper border-l border-ui-input-number-stepper">
+          <button type="button" tabindex="-1" aria-label="Aumentar" data-smz-part="increment" class="flex flex-1 cursor-pointer items-center justify-center bg-ui-input-number-stepper-button text-ui-input-number-stepper-button hover:bg-ui-input-number-stepper-button-hover disabled:cursor-not-allowed disabled:opacity-ui-input-number-stepper-button-disabled" [disabled]="isDisabled()" (click)="spin(1)">
             <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
-          <button type="button" tabindex="-1" aria-label="Diminuir" class="flex flex-1 cursor-pointer items-center justify-center border-t border-ui-line-strong bg-ui-surface-1 text-ui-fg-muted hover:bg-ui-surface-3 disabled:cursor-not-allowed disabled:opacity-50" [disabled]="isDisabled()" (click)="spin(-1)">
+          <button type="button" tabindex="-1" aria-label="Diminuir" data-smz-part="decrement" class="flex flex-1 cursor-pointer items-center justify-center border-t border-ui-input-number-stepper bg-ui-input-number-stepper-button text-ui-input-number-stepper-button hover:bg-ui-input-number-stepper-button-hover disabled:cursor-not-allowed disabled:opacity-ui-input-number-stepper-button-disabled" [disabled]="isDisabled()" (click)="spin(-1)">
             <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
         </div>

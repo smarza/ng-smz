@@ -13,15 +13,17 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-radio-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzRadioButtonComponent), multi: true }],
-  host: { class: 'inline-flex' },
+  host: { class: 'group/smz-field inline-flex','data-smz-part': 'root' },
   template: `
     <label
-      class="inline-flex items-center gap-2 font-ui text-ui-md text-ui-fg"
-      [class]="isDisabled() ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'"
+      data-smz-part="label"
+      class="inline-flex items-center gap-ui-radio-button font-ui text-ui-radio-button-size text-ui-radio-button"
+      [class]="isDisabled() ? 'cursor-not-allowed opacity-ui-radio-button-disabled' : 'cursor-pointer'"
     >
       <input
         type="radio"
         class="peer sr-only"
+        data-smz-part="input"
         [name]="name()"
         [checked]="checked()"
         [disabled]="isDisabled()"
@@ -29,11 +31,15 @@ import { SmzValueAccessor } from '../core/value-accessor';
         (blur)="touch()"
       />
       <span
-        class="inline-flex h-5 w-5 items-center justify-center rounded-full border transition-colors duration-ui peer-focus-visible:ring-2 peer-focus-visible:ring-ui-focus"
-        [class]="checked() ? 'border-ui-primary' : 'border-ui-line-strong bg-ui-surface-1'"
+        data-smz-part="box"
+        class="inline-flex h-ui-radio-button-box-size w-ui-radio-button-box-size items-center justify-center rounded-ui-radio-button-box border transition-colors
+          duration-ui-radio-button-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-radio-button-focus
+          group-[.ng-invalid.ng-dirty]/smz-field:border-ui-radio-button-box-invalid"
+        [class]="checked() ? 'border-ui-radio-button-box-checked' : 'border-ui-radio-button-box bg-ui-radio-button-box'"
+        [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       >
         @if (checked()) {
-          <span class="h-2.5 w-2.5 rounded-full bg-ui-primary"></span>
+          <span data-smz-part="dot" class="h-ui-radio-button-dot-size w-ui-radio-button-dot-size rounded-ui-radio-button-dot bg-ui-radio-button-dot"></span>
         }
       </span>
       @if (label()) {

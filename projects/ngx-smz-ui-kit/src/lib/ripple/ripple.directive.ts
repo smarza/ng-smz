@@ -20,7 +20,7 @@ export class SmzRippleDirective {
     const size = Math.max(rect.width, rect.height) * 2;
 
     const wave = document.createElement('span');
-    wave.className = 'pointer-events-none absolute rounded-full bg-current';
+    wave.className = 'pointer-events-none absolute rounded-pill bg-current';
     wave.style.width = `${size}px`;
     wave.style.height = `${size}px`;
     wave.style.left = `${event.clientX - rect.left - size / 2}px`;

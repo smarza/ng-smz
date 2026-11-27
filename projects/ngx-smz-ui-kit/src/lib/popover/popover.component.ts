@@ -21,11 +21,12 @@ import { smzInheritThemeScope } from '../theme/theme-scope';
 /** Elemento real ou ancora virtual que apenas informa o retangulo. */
 export type SmzPopoverTarget = Element | { getBoundingClientRect(): { left: number; top: number; width: number; height: number } };
 
+/** O afastamento do gatilho vem da margem vertical do painel (token `popover.offset`), nao de `offsetY`. */
 const POSITIONS: ConnectedPosition[] = [
-  { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 8 },
-  { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -8 },
-  { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 8 },
-  { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -8 },
+  { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+  { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
+  { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top' },
+  { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom' },
 ];
 
 /**
@@ -43,7 +44,8 @@ const POSITIONS: ConnectedPosition[] = [
     <ng-template #panel>
       <div
         role="dialog"
-        class="rounded-overlay border border-ui-line bg-ui-surface-2 p-3 font-ui text-ui-fg shadow-overlay"
+        data-smz-part="panel"
+        class="rounded-ui-popover border border-ui-popover bg-ui-popover p-ui-popover font-ui text-ui-popover shadow-ui-popover"
         [class]="styleClass() ?? ''"
         [ngStyle]="style()"
       >
@@ -89,6 +91,7 @@ export class SmzPopoverComponent implements OnDestroy {
     this.overlayRef = this.overlay.create({
       positionStrategy: this.overlay.position().flexibleConnectedTo(origin).withPositions(POSITIONS).withPush(true),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
+      panelClass: 'my-ui-popover-offset',
     });
 
     if (this.autoZIndex()) SmzZIndex.set('overlay', this.overlayRef.hostElement, 1000);

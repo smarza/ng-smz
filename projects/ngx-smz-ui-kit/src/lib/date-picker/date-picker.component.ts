@@ -47,14 +47,15 @@ interface DayCell {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzDatePickerComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0' },
   template: `
     <div #anchor class="relative flex w-full items-stretch" [ngClass]="styleClass()">
       <input
         #field
         type="text"
         autocomplete="off"
-        class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger"
+        data-smz-part="field"
+        class="h-ui-date-picker-field w-full min-w-0 rounded-ui-date-picker-field border border-ui-date-picker-field bg-ui-date-picker-field px-ui-date-picker-field-x font-ui text-ui-date-picker-field-size text-ui-date-picker-field transition-colors duration-ui-date-picker-field placeholder:text-ui-date-picker-placeholder focus:outline-none focus:border-ui-date-picker-field-focus focus:ring-1 focus:ring-ui-date-picker-field-focus disabled:cursor-not-allowed disabled:opacity-ui-date-picker-field-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-date-picker-field-invalid"
         [class.pr-10]="showIcon()"
         [attr.id]="inputId() || null"
         [attr.placeholder]="placeholder() || null"
@@ -73,7 +74,8 @@ interface DayCell {
         <button
           type="button"
           aria-label="Abrir calendario"
-          class="absolute inset-y-0 right-0 inline-flex w-10 cursor-pointer items-center justify-center rounded-r-control text-ui-fg-muted hover:text-ui-fg disabled:cursor-not-allowed disabled:opacity-50"
+          data-smz-part="icon"
+          class="absolute inset-y-0 right-0 inline-flex w-10 cursor-pointer items-center justify-center rounded-r-ui-date-picker-icon text-ui-date-picker-icon hover:text-ui-date-picker-icon-hover disabled:cursor-not-allowed disabled:opacity-ui-date-picker-icon-disabled"
           [disabled]="isDisabled()"
           (click)="toggle()"
         >
@@ -86,37 +88,66 @@ interface DayCell {
     </div>
 
     <ng-template #panel>
-      <div class="w-72 rounded-overlay border border-ui-line bg-ui-surface-2 p-3 font-ui text-ui-md text-ui-fg shadow-overlay" role="dialog" aria-label="Calendario" (mousedown)="$event.preventDefault()">
+      <div
+        data-smz-part="panel"
+        class="w-ui-date-picker-panel rounded-ui-date-picker-panel border border-ui-date-picker-panel bg-ui-date-picker-panel p-ui-date-picker-panel font-ui text-ui-date-picker-panel-size text-ui-date-picker-panel shadow-ui-date-picker-panel"
+        role="dialog"
+        aria-label="Calendario"
+        (mousedown)="$event.preventDefault()"
+      >
         @if (!timeOnly()) {
-          <div class="mb-2 flex items-center justify-between gap-1">
-            <button type="button" class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-ui-surface-3" [attr.aria-label]="translation().prevMonth" (click)="shift(-1)">
+          <div data-smz-part="header" class="mb-2 flex items-center justify-between gap-ui-date-picker-header">
+            <button
+              type="button"
+              data-smz-part="nav"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-date-picker-nav hover:bg-ui-date-picker-button-hover"
+              [attr.aria-label]="translation().prevMonth"
+              (click)="shift(-1)"
+            >
               <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
-            <div class="flex items-center gap-1 font-medium">
+            <div data-smz-part="title" class="flex items-center gap-ui-date-picker-header font-ui-date-picker-header">
               @if (view() === 'date') {
-                <button type="button" class="cursor-pointer rounded-control px-2 py-1 hover:bg-ui-surface-3" (click)="view.set('month')">{{ monthName() }}</button>
+                <button
+                  type="button"
+                  data-smz-part="title-month"
+                  class="cursor-pointer rounded-ui-date-picker-title px-ui-date-picker-title-x py-ui-date-picker-title-y hover:bg-ui-date-picker-button-hover"
+                  (click)="view.set('month')"
+                >{{ monthName() }}</button>
               }
               @if (view() !== 'year') {
-                <button type="button" class="cursor-pointer rounded-control px-2 py-1 hover:bg-ui-surface-3" (click)="view.set('year')">{{ viewYear() }}</button>
+                <button
+                  type="button"
+                  data-smz-part="title-year"
+                  class="cursor-pointer rounded-ui-date-picker-title px-ui-date-picker-title-x py-ui-date-picker-title-y hover:bg-ui-date-picker-button-hover"
+                  (click)="view.set('year')"
+                >{{ viewYear() }}</button>
               }
               @else {
-                <span class="px-2 py-1">{{ decadeStart() }} - {{ decadeStart() + 9 }}</span>
+                <span class="px-ui-date-picker-title-x py-ui-date-picker-title-y">{{ decadeStart() }} - {{ decadeStart() + 9 }}</span>
               }
             </div>
-            <button type="button" class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-ui-surface-3" [attr.aria-label]="translation().nextMonth" (click)="shift(1)">
+            <button
+              type="button"
+              data-smz-part="nav"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-date-picker-nav hover:bg-ui-date-picker-button-hover"
+              [attr.aria-label]="translation().nextMonth"
+              (click)="shift(1)"
+            >
               <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </button>
           </div>
 
           @if (view() === 'date') {
-            <div class="grid grid-cols-7 gap-y-1 text-center" role="grid">
+            <div data-smz-part="days" class="grid grid-cols-7 gap-y-ui-date-picker-grid text-center" role="grid">
               @for (name of weekdayNames(); track $index) {
-                <span class="py-1 text-ui-xs font-medium text-ui-fg-muted">{{ name }}</span>
+                <span data-smz-part="weekday" class="py-ui-date-picker-weekday-y text-ui-date-picker-weekday-size font-ui-date-picker-weekday text-ui-date-picker-weekday">{{ name }}</span>
               }
               @for (cell of cells(); track cell.date.getTime()) {
                 <button
                   type="button"
-                  class="mx-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-sm transition-colors duration-ui disabled:cursor-not-allowed disabled:opacity-40"
+                  data-smz-part="day"
+                  class="mx-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-date-picker-day text-ui-date-picker-day-size transition-colors duration-ui-date-picker-day disabled:cursor-not-allowed disabled:opacity-ui-date-picker-day-disabled"
                   [class]="dayClasses(cell)"
                   [disabled]="cell.disabled"
                   [attr.aria-selected]="isSelected(cell.date)"
@@ -128,52 +159,77 @@ interface DayCell {
             </div>
           }
           @else if (view() === 'month') {
-            <div class="grid grid-cols-3 gap-1">
+            <div data-smz-part="months" class="grid grid-cols-3 gap-ui-date-picker-grid">
               @for (name of monthNamesShort(); track $index; let month = $index) {
-                <button type="button" class="cursor-pointer rounded-control px-2 py-3 text-ui-sm hover:bg-ui-surface-3" [class]="month === viewMonth() ? 'bg-ui-primary/10 text-ui-primary' : ''" (click)="pickMonth(month)">{{ name }}</button>
+                <button
+                  type="button"
+                  data-smz-part="cell"
+                  class="cursor-pointer rounded-ui-date-picker-cell px-ui-date-picker-cell-x py-ui-date-picker-cell-y text-ui-date-picker-cell-size hover:bg-ui-date-picker-cell-hover"
+                  [class]="month === viewMonth() ? 'bg-ui-date-picker-cell-selected text-ui-date-picker-cell-selected' : ''"
+                  (click)="pickMonth(month)"
+                >{{ name }}</button>
               }
             </div>
           }
           @else {
-            <div class="grid grid-cols-2 gap-1">
+            <div data-smz-part="years" class="grid grid-cols-2 gap-ui-date-picker-grid">
               @for (year of decadeYears(); track year) {
-                <button type="button" class="cursor-pointer rounded-control px-2 py-3 text-ui-sm hover:bg-ui-surface-3" [class]="year === viewYear() ? 'bg-ui-primary/10 text-ui-primary' : ''" (click)="pickYear(year)">{{ year }}</button>
+                <button
+                  type="button"
+                  data-smz-part="cell"
+                  class="cursor-pointer rounded-ui-date-picker-cell px-ui-date-picker-cell-x py-ui-date-picker-cell-y text-ui-date-picker-cell-size hover:bg-ui-date-picker-cell-hover"
+                  [class]="year === viewYear() ? 'bg-ui-date-picker-cell-selected text-ui-date-picker-cell-selected' : ''"
+                  (click)="pickYear(year)"
+                >{{ year }}</button>
               }
             </div>
           }
         }
 
         @if (showTime() || timeOnly()) {
-          <div class="flex items-center justify-center gap-1" [class]="timeOnly() ? '' : 'mt-3 border-t border-ui-line pt-3'">
+          <div data-smz-part="time" class="flex items-center justify-center gap-ui-date-picker-time" [class]="timeOnly() ? '' : 'mt-3 border-t border-ui-date-picker-time pt-3'">
             <div class="flex flex-col items-center">
-              <button type="button" class="h-6 w-8 cursor-pointer rounded hover:bg-ui-surface-3" aria-label="Aumentar hora" (click)="stepTime('h', 1)">+</button>
-              <span class="w-8 text-center text-ui-lg tabular-nums">{{ displayHour() }}</span>
-              <button type="button" class="h-6 w-8 cursor-pointer rounded hover:bg-ui-surface-3" aria-label="Diminuir hora" (click)="stepTime('h', -1)">-</button>
+              <button type="button" class="h-6 w-8 cursor-pointer rounded-ui-date-picker-time-step hover:bg-ui-date-picker-button-hover" aria-label="Aumentar hora" (click)="stepTime('h', 1)">+</button>
+              <span class="w-8 text-center text-ui-date-picker-time-size tabular-nums">{{ displayHour() }}</span>
+              <button type="button" class="h-6 w-8 cursor-pointer rounded-ui-date-picker-time-step hover:bg-ui-date-picker-button-hover" aria-label="Diminuir hora" (click)="stepTime('h', -1)">-</button>
             </div>
-            <span class="pb-0.5 text-ui-lg">:</span>
+            <span class="pb-0.5 text-ui-date-picker-time-size">:</span>
             <div class="flex flex-col items-center">
-              <button type="button" class="h-6 w-8 cursor-pointer rounded hover:bg-ui-surface-3" aria-label="Aumentar minuto" (click)="stepTime('m', 1)">+</button>
-              <span class="w-8 text-center text-ui-lg tabular-nums">{{ twoDigits(minute()) }}</span>
-              <button type="button" class="h-6 w-8 cursor-pointer rounded hover:bg-ui-surface-3" aria-label="Diminuir minuto" (click)="stepTime('m', -1)">-</button>
+              <button type="button" class="h-6 w-8 cursor-pointer rounded-ui-date-picker-time-step hover:bg-ui-date-picker-button-hover" aria-label="Aumentar minuto" (click)="stepTime('m', 1)">+</button>
+              <span class="w-8 text-center text-ui-date-picker-time-size tabular-nums">{{ twoDigits(minute()) }}</span>
+              <button type="button" class="h-6 w-8 cursor-pointer rounded-ui-date-picker-time-step hover:bg-ui-date-picker-button-hover" aria-label="Diminuir minuto" (click)="stepTime('m', -1)">-</button>
             </div>
             @if (showSeconds()) {
-              <span class="pb-0.5 text-ui-lg">:</span>
+              <span class="pb-0.5 text-ui-date-picker-time-size">:</span>
               <div class="flex flex-col items-center">
-                <button type="button" class="h-6 w-8 cursor-pointer rounded hover:bg-ui-surface-3" aria-label="Aumentar segundo" (click)="stepTime('s', 1)">+</button>
-                <span class="w-8 text-center text-ui-lg tabular-nums">{{ twoDigits(second()) }}</span>
-                <button type="button" class="h-6 w-8 cursor-pointer rounded hover:bg-ui-surface-3" aria-label="Diminuir segundo" (click)="stepTime('s', -1)">-</button>
+                <button type="button" class="h-6 w-8 cursor-pointer rounded-ui-date-picker-time-step hover:bg-ui-date-picker-button-hover" aria-label="Aumentar segundo" (click)="stepTime('s', 1)">+</button>
+                <span class="w-8 text-center text-ui-date-picker-time-size tabular-nums">{{ twoDigits(second()) }}</span>
+                <button type="button" class="h-6 w-8 cursor-pointer rounded-ui-date-picker-time-step hover:bg-ui-date-picker-button-hover" aria-label="Diminuir segundo" (click)="stepTime('s', -1)">-</button>
               </div>
             }
             @if (hourFormat() === '12') {
-              <button type="button" class="ml-2 h-8 w-10 cursor-pointer rounded-control border border-ui-line-strong text-ui-sm hover:bg-ui-surface-3" (click)="stepTime('h', 12)">{{ hour() >= 12 ? translation().pm : translation().am }}</button>
+              <button
+                type="button"
+                data-smz-part="ampm"
+                class="ml-2 h-8 w-10 cursor-pointer rounded-ui-date-picker-ampm border border-ui-date-picker-ampm text-ui-date-picker-ampm-size hover:bg-ui-date-picker-button-hover"
+                (click)="stepTime('h', 12)"
+              >{{ hour() >= 12 ? translation().pm : translation().am }}</button>
             }
           </div>
         }
 
         @if (showButtonBar()) {
-          <div class="smz-datepicker-buttonbar mt-3 flex items-center justify-between border-t border-ui-line pt-2">
-            <button type="button" class="cursor-pointer rounded-control px-3 py-1 text-ui-sm text-ui-primary hover:bg-ui-primary/10" (click)="goToday()">{{ translation().today }}</button>
-            <button type="button" class="cursor-pointer rounded-control px-3 py-1 text-ui-sm text-ui-primary hover:bg-ui-primary/10" (click)="clearValue()">{{ translation().clear }}</button>
+          <div data-smz-part="buttonbar" class="smz-datepicker-buttonbar mt-3 flex items-center justify-between border-t border-ui-date-picker-buttonbar pt-2">
+            <button
+              type="button"
+              class="cursor-pointer rounded-ui-date-picker-buttonbar-button px-ui-date-picker-buttonbar-button-x py-ui-date-picker-buttonbar-button-y text-ui-date-picker-buttonbar-button-size text-ui-date-picker-buttonbar-button hover:bg-ui-date-picker-buttonbar-button-hover"
+              (click)="goToday()"
+            >{{ translation().today }}</button>
+            <button
+              type="button"
+              class="cursor-pointer rounded-ui-date-picker-buttonbar-button px-ui-date-picker-buttonbar-button-x py-ui-date-picker-buttonbar-button-y text-ui-date-picker-buttonbar-button-size text-ui-date-picker-buttonbar-button hover:bg-ui-date-picker-buttonbar-button-hover"
+              (click)="clearValue()"
+            >{{ translation().clear }}</button>
           </div>
         }
       </div>
@@ -349,10 +405,10 @@ export class SmzDatePickerComponent extends SmzValueAccessor<SmzDatePickerValue>
   }
 
   protected dayClasses(cell: DayCell): string {
-    if (this.isSelected(cell.date)) return 'bg-ui-primary text-ui-on-primary';
-    if (this.isInRange(cell.date)) return 'bg-ui-primary/10 text-ui-primary';
-    if (cell.today) return 'border border-ui-primary text-ui-primary hover:bg-ui-surface-3';
-    return cell.inMonth ? 'hover:bg-ui-surface-3' : 'text-ui-fg-subtle hover:bg-ui-surface-3';
+    if (this.isSelected(cell.date)) return 'bg-ui-date-picker-day-selected text-ui-date-picker-day-selected';
+    if (this.isInRange(cell.date)) return 'bg-ui-date-picker-day-range text-ui-date-picker-day-range';
+    if (cell.today) return 'border border-ui-date-picker-day-today text-ui-date-picker-day-today hover:bg-ui-date-picker-day-hover';
+    return cell.inMonth ? 'hover:bg-ui-date-picker-day-hover' : 'text-ui-date-picker-day-outside hover:bg-ui-date-picker-day-hover';
   }
 
   protected pickDay(cell: DayCell): void {
@@ -428,6 +484,7 @@ export class SmzDatePickerComponent extends SmzValueAccessor<SmzDatePickerValue>
     this.view.set('date');
     this.syncViewTo(this.current());
     this.anchored.open(this.anchorRef().nativeElement, this.panel(), {
+      offsetClass: 'my-ui-date-picker-panel-offset',
       onDismiss: () => this.afterClose(),
     });
     this.open.set(true);

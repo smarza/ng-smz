@@ -23,11 +23,11 @@ const classMetrics = {
   // Ja no contrato atual: utilitarios semanticos do preset do kit.
   uiToken: new RegExp(`\\b${TW_COLOR_PREFIX}-ui-[a-z0-9-]+|\\b(?:rounded(?:-[trblse]{1,2})?-(?:control|card|overlay)|shadow-(?:card|overlay)|duration-ui|text-ui-(?:xs|sm|md|lg|xl)|font-ui(?:-mono)?|(?:h|min-h)-control(?:-sm|-lg)?|p[xlrse]?-(?:control|input)-x(?:-sm|-lg)?)\\b`, 'g'),
   // Vocabulario herdado do tailwindcss-primeui, mapeado pelo preset para os mesmos tokens.
-  legacyUtility: /\b(?:bg|text|border|ring|outline)-(?:primary(?:-contrast|-hover|-active)?|color|muted-color|surface(?:-border|-\d{1,3})?|emphasis)\b|\brounded-border\b/g,
+  legacyUtility: /(?<![\w-])(?:bg|text|border|ring|outline)-(?:primary(?:-contrast|-hover|-active)?|color|muted-color|surface(?:-border|-\d{1,3})?|emphasis)(?![\w-])|(?<![\w-])rounded-border(?![\w-])/g,
   // Vocabulario do preset do core (aponta para --surface-*, --text-color, --primary-color).
   coreLegacyUtility: /\b(?:bg|text|border)-(?:surface-[a-f]|surface-(?:ground|section|card|overlay|hover)|text-color(?:-secondary)?|primary-color(?:-text)?|secondary-color(?:-text)?)\b/g,
   twPalette: new RegExp(`\\b${TW_COLOR_PREFIX}-(?:${TW_PALETTE}-\\d{2,3}|white|black)\\b`, 'g'),
-  twArbitrary: /(?<=[\s"'`:])!?-?[a-z][a-z0-9-]*-\[[^\]\s]+\]/g,
+  twArbitrary: /(?<=[\s"'`:])!?-?[a-z][a-z0-9-]*-\[[^\]\s]+\](?!:|\/[\w-]+:)/g,
   twRadius: /(?<=[\s"'`:])rounded(?:-[trblse]{1,2})?(?:-(?:none|sm|md|lg|xl|2xl|3xl|full))?(?=[\s"'`])/g,
   twShadow: /(?<=[\s"'`:])(?:shadow(?:-(?:sm|md|lg|xl|2xl|inner|none))?|drop-shadow(?:-(?:sm|md|lg|xl|2xl|none))?)(?=[\s"'`])/g,
   twOpacity: /(?<=[\s"'`:])(?:opacity|bg-opacity|text-opacity|border-opacity)-\d{1,3}(?=[\s"'`])/g,
@@ -79,12 +79,22 @@ const libs = [
 /** Fora da contagem: a fonte e os artefatos dos proprios tokens, que sao o lugar certo de um valor literal. */
 const TOKEN_SOURCES = [/[\\/]src[\\/]lib[\\/]theme[\\/](?:catalog|generated)[\\/]/, /[\\/]ngx-smz-ui-kit[\\/]themes[\\/]/];
 
+/**
+ * Tambem fora da contagem: as entradas da galeria de referencia. Sao dados de exemplo (cor de um grafico, valor de um
+ * color-picker, largura de uma caixa de demonstracao), nao estilo de componente.
+ */
+const GALLERY_FIXTURES = [
+  /[\\/]smz-design-system[\\/]gallery[\\/]entries[\\/]/,
+  /[\\/]ngx-smz-ui-layout[\\/]src[\\/]lib[\\/]gallery[\\/]/,
+  /[\\/]resources[\\/]layout[\\/]gallery-stage\.scss$/,
+];
+
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
     if (name === 'node_modules' || name === 'dist') continue;
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && !TOKEN_SOURCES.some((pattern) => pattern.test(full))) out.push(full);
+    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && ![...TOKEN_SOURCES, ...GALLERY_FIXTURES].some((pattern) => pattern.test(full))) out.push(full);
   }
   return out;
 };
@@ -93,6 +103,29 @@ const count = (text, regex) => (text.match(regex) ?? []).length;
 const stripComments = (text, isStyle) => {
   const withoutBlocks = text.replace(/\/\*[\s\S]*?\*\//g, '');
   return isStyle ? withoutBlocks.replace(/(^|[^:])\/\/.*$/gm, '$1') : withoutBlocks;
+};
+
+/**
+ * Ocorrencias que a contagem por expressao regular nao distingue de uma classe: nome de input ou de propriedade
+ * igual ao de um utilitario do Tailwind (`rounded`, `shadow`). Chave: caminho do arquivo dentro da lib.
+ */
+const FALSE_POSITIVES = {
+  'ui-kit': {
+    // Input `rounded` e o token `p-button-rounded` do vocabulario antigo.
+    'src/lib/button/button.component.ts': { twRadius: 2 },
+    // Input `rounded` (a classe aplicada e `rounded-ui-tag-rounded`, de token).
+    'src/lib/tag/tag.component.ts': { twRadius: 1 },
+    // Nome do grupo de conflito `rounded` no mini "tailwind-merge": e dado do algoritmo, nao classe aplicada.
+    'src/lib/core/merge.ts': { twRadius: 1 },
+    // `#000000` e o valor (dado) devolvido ao `<input type="color">` quando o modelo nao tem uma cor valida, nao estilo do componente.
+    'src/lib/color-picker/color-picker.component.ts': { hex: 1 },
+    // Tabela de nomes de cor do parser (`white`, `black` -> hexadecimal): dado que o motor de tema le, nao estilo.
+    'src/lib/theme/engine/color.ts': { hex: 2 },
+    // `transition-[width]` / `transition-[height]` dizem qual propriedade CSS anima (o Tailwind nao tem utilitario para largura
+    // nem altura); nao carregam valor de estilo. A duracao vem de token (`duration-ui-progress-bar-value`, `duration-ui`).
+    'src/lib/progress-bar/progress-bar.component.ts': { twArbitrary: 1 },
+    'src/lib/toast/toast.component.ts': { twArbitrary: 1 },
+  },
 };
 
 const empty = () => Object.fromEntries([['files', 0], ...metricNames.map((m) => [m, 0])]);
@@ -117,6 +150,7 @@ const report = libs.map((lib) => {
     const rel = relative(join(root, lib.dir), file).split(sep);
     if (rel[0] !== 'src' && rel[0] !== 'resources' && rel[0] !== 'themes') continue;
     const result = measure(file);
+    for (const [metric, amount] of Object.entries(FALSE_POSITIVES[lib.key]?.[rel.join('/')] ?? {})) result[metric] = Math.max(0, result[metric] - amount);
     const group = lib.group(rel);
     add((groups[group] ??= empty()), result);
     add(total, result);
@@ -126,7 +160,10 @@ const report = libs.map((lib) => {
 });
 
 /** Soma do que precisa migrar: tudo, menos o que ja e token (`uiToken`, `smzVar`) e a contagem de arquivos. */
-const debt = (r) => metricNames.filter((m) => !['uiToken', 'smzVar', 'twSpacing', 'scssColorVar'].includes(m)).reduce((sum, m) => sum + r[m], 0);
+const NOT_DEBT = ['uiToken', 'smzVar', 'twSpacing', 'scssColorVar'];
+/** No kit, `p-*` nunca e seletor de estilo: e vocabulario antigo que os componentes interpretam ou gancho sem estilo. */
+const NOT_DEBT_BY_LIB = { 'ui-kit': ['primeClass'] };
+const debt = (r, lib) => metricNames.filter((m) => !NOT_DEBT.includes(m) && !(NOT_DEBT_BY_LIB[lib] ?? []).includes(m)).reduce((sum, m) => sum + r[m], 0);
 
 const columns = [
   ['files', 'arq.'], ['uiToken', 'ui-*'], ['smzVar', '--smz'], ['hex', 'hex'], ['colorFn', 'rgb()'], ['legacyVar', 'var legada'],
@@ -139,11 +176,11 @@ const toMarkdown = () => {
   const lines = [];
   const header = `| Grupo | ${columns.map(([, label]) => label).join(' | ')} | divida |`;
   const rule = `|---|${columns.map(() => '--:').join('|')}|--:|`;
-  const row = (name, r) => `| ${name} | ${columns.map(([key]) => r[key] || '').join(' | ')} | ${debt(r)} |`;
+  const row = (name, r, lib) => `| ${name} | ${columns.map(([key]) => r[key] || '').join(' | ')} | ${debt(r, lib.key)} |`;
   for (const lib of report) {
     lines.push(`### ${lib.pkg}`, '', header, rule);
-    for (const [name, r] of Object.entries(lib.groups).sort((a, b) => debt(b[1]) - debt(a[1]))) lines.push(row(`\`${name}\``, r));
-    lines.push(row('**total**', lib.total), '');
+    for (const [name, r] of Object.entries(lib.groups).sort((a, b) => debt(b[1], lib.key) - debt(a[1], lib.key))) lines.push(row(`\`${name}\``, r, lib));
+    lines.push(row('**total**', lib.total, lib), '');
   }
   return lines.join('\n');
 };
@@ -153,7 +190,7 @@ const baselineFile = join(root, 'scripts/design-tokens-baseline.json');
 /** Divida por lib e grupo, so os grupos com divida, em ordem estavel. */
 const currentDebt = () => Object.fromEntries(report.map((lib) => [
   lib.key,
-  Object.fromEntries(Object.entries(lib.groups).map(([name, r]) => [name, debt(r)]).filter(([, value]) => value > 0).sort(([a], [b]) => a.localeCompare(b))),
+  Object.fromEntries(Object.entries(lib.groups).map(([name, r]) => [name, debt(r, lib.key)]).filter(([, value]) => value > 0).sort(([a], [b]) => a.localeCompare(b))),
 ]));
 
 if (process.argv.includes('--update')) {
@@ -189,8 +226,8 @@ if (process.argv.includes('--update')) {
   for (const lib of report) {
     console.log(`\n${lib.pkg}`);
     console.table(Object.fromEntries(
-      [...Object.entries(lib.groups).sort((a, b) => debt(b[1]) - debt(a[1])), ['TOTAL', lib.total]]
-        .map(([name, r]) => [name, { ...Object.fromEntries(columns.map(([key, label]) => [label, r[key]])), divida: debt(r) }]),
+      [...Object.entries(lib.groups).sort((a, b) => debt(b[1], lib.key) - debt(a[1], lib.key)), ['TOTAL', lib.total]]
+        .map(([name, r]) => [name, { ...Object.fromEntries(columns.map(([key, label]) => [label, r[key]])), divida: debt(r, lib.key) }]),
     ));
   }
 }

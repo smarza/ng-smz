@@ -12,11 +12,19 @@ const POSITIONS: ConnectedPosition[] = [
   { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -4 },
 ];
 
+/** Mesmas posicoes sem o afastamento fixo: usadas quando ele vem de uma classe de margem (token do componente). */
+const FLUSH_POSITIONS: ConnectedPosition[] = POSITIONS.map((position) => ({ ...position, offsetY: 0 }));
+
 export interface SmzAnchoredPanelOptions {
   /** O painel tem pelo menos a largura da ancora. */
   matchWidth?: boolean;
   /** Fecha ao clicar fora (padrao: true). */
   closeOnOutsideClick?: boolean;
+  /**
+   * Classe de margem vertical aplicada ao painel (`my-ui-select-panel-offset`): o afastamento da ancora passa a vir
+   * do token do componente. Sem ela vale o afastamento fixo de 4px.
+   */
+  offsetClass?: string;
   /** Chamado quando o painel e fechado por clique fora ou Escape. */
   onDismiss?: () => void;
 }
@@ -45,9 +53,10 @@ export class SmzAnchoredPanel {
     if (this.overlayRef) return;
 
     this.overlayRef = this.overlay.create({
-      positionStrategy: this.overlay.position().flexibleConnectedTo(anchor).withPositions(POSITIONS).withPush(true),
+      positionStrategy: this.overlay.position().flexibleConnectedTo(anchor).withPositions(options.offsetClass ? FLUSH_POSITIONS : POSITIONS).withPush(true),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
       minWidth: options.matchWidth ? anchor.getBoundingClientRect().width : undefined,
+      panelClass: options.offsetClass || undefined,
     });
 
     SmzZIndex.set('overlay', this.overlayRef.hostElement, 1000);

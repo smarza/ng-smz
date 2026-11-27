@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, afterNextRender, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { SmzFileUploadComponent } from '@ngx-smz/ui-kit';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 
@@ -19,26 +20,36 @@ function sampleFile(name: string, type: string, bytes: number): File {
   imports: [SmzFileUploadComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
-    <smz-gallery-section label="Vazio · estados" [columns]="3">
-      <smz-gallery-case label="padrão"><ui-file-upload class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="botão · hover" force="hover" target="button"><ui-file-upload class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="botão · foco" force="focus-visible" target="button"><ui-file-upload class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="desabilitado"><ui-file-upload class="w-full" disabled /></smz-gallery-case>
-      <smz-gallery-case label="múltiplos com filtro (accept)"><ui-file-upload class="w-full" accept="image/*,.pdf" multiple [maxFileSize]="1000000" /></smz-gallery-case>
-      <smz-gallery-case label="rótulos personalizados"><ui-file-upload class="w-full" chooseLabel="Anexar comprovante" dropLabel="ou solte o PDF nesta área" /></smz-gallery-case>
-    </smz-gallery-section>
+    @if (scene() === 'dragging') {
+      <smz-gallery-section label="Arrastando um arquivo sobre a área" [columns]="3">
+        <smz-gallery-case label="arrastando"><ui-file-upload #dragging class="w-full" /></smz-gallery-case>
+      </smz-gallery-section>
+    }
+    @else {
+      <smz-gallery-section label="Vazio · estados" [columns]="3">
+        <smz-gallery-case label="padrão"><ui-file-upload class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="botão · hover" force="hover" target="button"><ui-file-upload class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="botão · foco" force="focus-visible" target="button"><ui-file-upload class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="desabilitado"><ui-file-upload class="w-full" disabled /></smz-gallery-case>
+        <smz-gallery-case label="múltiplos com filtro (accept)"><ui-file-upload class="w-full" accept="image/*,.pdf" multiple [maxFileSize]="1000000" /></smz-gallery-case>
+        <smz-gallery-case label="rótulos personalizados"><ui-file-upload class="w-full" chooseLabel="Anexar comprovante" dropLabel="ou solte o PDF nesta área" /></smz-gallery-case>
+      </smz-gallery-section>
 
-    <smz-gallery-section label="Com arquivos escolhidos" [columns]="3">
-      <smz-gallery-case label="um arquivo"><ui-file-upload #single class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="vários arquivos"><ui-file-upload #several class="w-full" multiple /></smz-gallery-case>
-      <smz-gallery-case label="nome longo (truncado)"><ui-file-upload #longName class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="remover · hover" force="hover" target="li button"><ui-file-upload #removeHover class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="remover · foco" force="focus-visible" target="li button"><ui-file-upload #removeFocus class="w-full" /></smz-gallery-case>
-      <smz-gallery-case label="desabilitado com arquivos"><ui-file-upload #disabledWithFiles class="w-full" multiple disabled /></smz-gallery-case>
-    </smz-gallery-section>
+      <smz-gallery-section label="Com arquivos escolhidos" [columns]="3">
+        <smz-gallery-case label="um arquivo"><ui-file-upload #single class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="vários arquivos"><ui-file-upload #several class="w-full" multiple /></smz-gallery-case>
+        <smz-gallery-case label="nome longo (truncado)"><ui-file-upload #longName class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="remover · hover" force="hover" target="li button"><ui-file-upload #removeHover class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="remover · foco" force="focus-visible" target="li button"><ui-file-upload #removeFocus class="w-full" /></smz-gallery-case>
+        <smz-gallery-case label="desabilitado com arquivos"><ui-file-upload #disabledWithFiles class="w-full" multiple disabled /></smz-gallery-case>
+      </smz-gallery-section>
+    }
   `,
 })
 export class FileUploadGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  /** Cena `dragging`: o estado só existe enquanto um arquivo é arrastado, então é disparado por um `dragover` sintético. */
+  private readonly dragging = viewChild<SmzFileUploadComponent, ElementRef<HTMLElement>>('dragging', { read: ElementRef });
   private readonly single = viewChild.required<SmzFileUploadComponent>('single');
   private readonly several = viewChild.required<SmzFileUploadComponent>('several');
   private readonly longName = viewChild.required<SmzFileUploadComponent>('longName');
@@ -48,6 +59,13 @@ export class FileUploadGalleryEntryComponent {
 
   constructor() {
     afterNextRender(() => {
+      if (this.scene() === 'dragging') {
+        const dropzone = this.dragging()?.nativeElement.querySelector('[data-smz-part="dropzone"]');
+        dropzone?.dispatchEvent(new Event('dragover', { bubbles: true, cancelable: true }));
+
+        return;
+      }
+
       const contract = sampleFile('contrato.pdf', 'application/pdf', 245760);
       const photo = sampleFile('foto-da-fachada.png', 'image/png', 3145728);
       const sheet = sampleFile('planilha.csv', 'text/csv', 512);

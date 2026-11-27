@@ -21,26 +21,28 @@ export interface SmzFileErrorEvent {
 @Component({
   selector: 'ui-file-upload',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block font-ui text-ui-md text-ui-fg' },
+  host: { class: 'block font-ui text-ui-file-upload-size text-ui-file-upload', 'data-smz-part': 'root' },
   template: `
-    <input #picker type="file" class="sr-only" [accept]="accept() ?? ''" [multiple]="multiple()" [disabled]="disabled()" (change)="onPick($event)" />
+    <input #picker type="file" class="sr-only" data-smz-part="input" [accept]="accept() ?? ''" [multiple]="multiple()" [disabled]="disabled()" (change)="onPick($event)" />
     <div
-      class="flex flex-col items-center justify-center gap-2 rounded-card border-2 border-dashed p-6 text-center transition-colors duration-ui"
-      [class]="dragging() ? 'border-ui-primary bg-ui-primary/10' : 'border-ui-line-strong bg-ui-surface-1'"
-      [class.opacity-50]="disabled()"
+      data-smz-part="dropzone"
+      class="flex flex-col items-center justify-center gap-ui-file-upload-dropzone rounded-ui-file-upload-dropzone border-2 border-dashed p-ui-file-upload-dropzone text-center transition-colors duration-ui-file-upload"
+      [class]="dragging() ? 'border-ui-file-upload-dropzone-dragging bg-ui-file-upload-dropzone-dragging' : 'border-ui-file-upload-dropzone bg-ui-file-upload-dropzone'"
+      [class.opacity-ui-file-upload-disabled]="disabled()"
+      [attr.data-state]="dragging() ? 'dragging' : 'idle'"
       (dragover)="onDragOver($event)"
       (dragleave)="dragging.set(false)"
       (drop)="onDrop($event)"
     >
-      <button type="button" class="rounded-control border border-ui-line-strong px-control-x py-2 font-medium transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:pointer-events-none" [disabled]="disabled()" (click)="picker.click()">{{ chooseLabel() }}</button>
-      <span class="text-ui-sm text-ui-fg-muted">{{ dropLabel() }}</span>
+      <button type="button" data-smz-part="button" class="rounded-ui-file-upload-button border border-ui-file-upload-button px-ui-file-upload-button-x py-ui-file-upload-button-y font-ui-file-upload-button transition-colors duration-ui-file-upload hover:bg-ui-file-upload-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-file-upload-button-focus disabled:pointer-events-none" [disabled]="disabled()" (click)="picker.click()">{{ chooseLabel() }}</button>
+      <span data-smz-part="hint" class="text-ui-file-upload-hint-size text-ui-file-upload-hint">{{ dropLabel() }}</span>
     </div>
     @if (files().length > 0) {
-      <ul class="m-0 mt-3 flex list-none flex-col gap-2 p-0">
+      <ul data-smz-part="list" class="m-0 mt-3 flex list-none flex-col gap-ui-file-upload-list p-0">
         @for (file of files(); track file) {
-          <li class="flex items-center justify-between gap-2 rounded-control border border-ui-line px-3 py-2">
-            <span class="min-w-0 flex-1 truncate">{{ file.name }} <span class="text-ui-sm text-ui-fg-muted">({{ size(file) }})</span></span>
-            <button type="button" class="inline-flex h-6 w-6 items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3" aria-label="Remover" (click)="remove(file)">
+          <li data-smz-part="item" class="flex items-center justify-between gap-ui-file-upload-item rounded-ui-file-upload-item border border-ui-file-upload-item px-ui-file-upload-item-x py-ui-file-upload-item-y">
+            <span class="min-w-0 flex-1 truncate">{{ file.name }} <span data-smz-part="meta" class="text-ui-file-upload-item-meta-size text-ui-file-upload-item-meta">({{ size(file) }})</span></span>
+            <button type="button" data-smz-part="remove" class="inline-flex h-ui-file-upload-remove-size w-ui-file-upload-remove-size items-center justify-center rounded-ui-file-upload-remove text-ui-file-upload-remove hover:bg-ui-file-upload-remove-hover" aria-label="Remover" (click)="remove(file)">
               <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
             </button>
           </li>

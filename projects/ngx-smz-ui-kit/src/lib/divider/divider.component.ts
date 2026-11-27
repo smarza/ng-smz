@@ -18,7 +18,7 @@ export class SmzDividerComponent {
 
   protected readonly classes = computed(() =>
     this.layout() === 'vertical'
-      ? 'mx-3 block w-px self-stretch bg-ui-line'
-      : 'my-4 block h-px w-full bg-ui-line',
+      ? 'mx-ui-divider-vertical block w-ui-divider-size self-stretch bg-ui-divider'
+      : 'my-ui-divider-horizontal block h-ui-divider-size w-full bg-ui-divider',
   );
 }

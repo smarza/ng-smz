@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'ui-icon-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'relative block [&>input]:w-full [&>input]:pl-9' },
+  host: { class: 'relative block [&>input]:w-full [&>input]:pl-ui-icon-field-input', 'data-smz-part': 'root' },
   template: '<ng-content />',
 })
 export class SmzIconFieldComponent {
@@ -14,7 +14,10 @@ export class SmzIconFieldComponent {
 @Component({
   selector: 'ui-input-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'pointer-events-none absolute left-3 top-1/2 inline-flex -translate-y-1/2 items-center text-ui-fg-muted' },
+  host: {
+    class: 'pointer-events-none absolute left-ui-icon-field-icon-offset top-1/2 inline-flex -translate-y-1/2 items-center text-ui-icon-field-icon',
+    'data-smz-part': 'icon',
+  },
   template: '<i [class]="styleClass()" aria-hidden="true"></i><ng-content />',
 })
 export class SmzInputIconComponent {
@@ -25,7 +28,10 @@ export class SmzInputIconComponent {
 @Component({
   selector: 'ui-input-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex items-stretch [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:-ml-px' },
+  host: {
+    class: 'flex items-stretch [&>*:not(:first-child)]:rounded-l-ui-icon-field-group-joined [&>*:not(:last-child)]:rounded-r-ui-icon-field-group-joined [&>*:not(:first-child)]:-ml-px',
+    'data-smz-part': 'group',
+  },
   template: '<ng-content />',
 })
 export class SmzInputGroupComponent {
@@ -35,7 +41,11 @@ export class SmzInputGroupComponent {
 @Component({
   selector: 'ui-input-group-addon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'inline-flex items-center rounded-control border border-ui-line-strong bg-ui-surface-3 px-input-x-sm font-ui text-ui-md text-ui-fg-muted' },
+  host: {
+    class: 'inline-flex items-center rounded-ui-icon-field-addon border border-ui-icon-field-addon bg-ui-icon-field-addon px-ui-icon-field-addon-x ' +
+      'font-ui text-ui-icon-field-addon-size text-ui-icon-field-addon',
+    'data-smz-part': 'addon',
+  },
   template: '<ng-content />',
 })
 export class SmzInputGroupAddonComponent {

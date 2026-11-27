@@ -44,14 +44,15 @@ export interface SmzMultiSelectChangeEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgStyle, NgTemplateOutlet, SmzInputTextDirective],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzMultiSelectComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0' },
   template: `
     <button
       #trigger
       type="button"
       role="combobox"
       aria-haspopup="listbox"
-      class="flex h-control w-full cursor-pointer items-center gap-2 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x text-left font-ui text-ui-md text-ui-fg transition-colors duration-ui focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+      data-smz-part="trigger"
+      class="flex h-ui-multi-select-trigger w-full cursor-pointer items-center gap-ui-multi-select-trigger rounded-ui-multi-select-trigger border border-ui-multi-select-trigger bg-ui-multi-select-trigger px-ui-multi-select-trigger-x text-left font-ui text-ui-multi-select-trigger-size text-ui-multi-select-trigger transition-colors duration-ui-multi-select-trigger focus:outline-none focus:border-ui-multi-select-trigger-focus focus:ring-1 focus:ring-ui-multi-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-multi-select-trigger-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-multi-select-trigger-invalid"
       [ngClass]="styleClass()"
       [id]="inputId() || null"
       [attr.aria-expanded]="open()"
@@ -61,7 +62,7 @@ export interface SmzMultiSelectChangeEvent {
       (keydown)="onKeydown($event)"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-fg-subtle]="selectedOptions().length === 0">
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-multi-select-placeholder]="selectedOptions().length === 0" [attr.data-placeholder]="selectedOptions().length === 0 ? '' : null">
         @if (selectedOptions().length > 0 && selectedItemsTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: selectedValues(), options: selectedOptions() }" />
         } @else {
@@ -73,7 +74,8 @@ export interface SmzMultiSelectChangeEvent {
           role="button"
           tabindex="-1"
           aria-label="Limpar"
-          class="inline-flex h-5 w-5 items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3"
+          data-smz-part="clear"
+          class="inline-flex h-5 w-5 items-center justify-center rounded-ui-multi-select-clear text-ui-multi-select-clear hover:bg-ui-multi-select-clear-hover"
           (click)="clear($event)"
         >
           <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true">
@@ -81,20 +83,27 @@ export interface SmzMultiSelectChangeEvent {
           </svg>
         </span>
       }
-      <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ui-fg-muted" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 16 16" class="h-4 w-4 shrink-0 text-ui-multi-select-chevron" fill="none" aria-hidden="true" data-smz-part="chevron">
         <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </button>
 
     <ng-template #panel>
-      <div class="flex max-h-72 min-w-full flex-col overflow-hidden rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay" [ngStyle]="panelStyle()">
-        <div class="flex items-center gap-2 border-b border-ui-line p-2">
+      <div
+        data-smz-part="panel"
+        class="flex max-h-ui-multi-select-panel-max min-w-full flex-col overflow-hidden rounded-ui-multi-select-panel border border-ui-multi-select-panel bg-ui-multi-select-panel font-ui text-ui-multi-select-panel-size text-ui-multi-select-panel shadow-ui-multi-select-panel"
+        [ngStyle]="panelStyle()"
+      >
+        <div data-smz-part="header" class="flex items-center gap-ui-multi-select-header border-b border-ui-multi-select-header p-ui-multi-select-header">
           @if (showToggleAll()) {
             <button
               type="button"
               role="checkbox"
-              class="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded border"
-              [class]="allSelected() ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong bg-ui-surface-1 text-transparent'"
+              data-smz-part="toggle-all"
+              class="inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-ui-multi-select-checkbox border"
+              [class]="allSelected()
+                ? 'border-ui-multi-select-checkbox-checked bg-ui-multi-select-checkbox-checked text-ui-multi-select-checkbox-checked'
+                : 'border-ui-multi-select-checkbox bg-ui-multi-select-checkbox text-transparent'"
               [attr.aria-checked]="allSelected()"
               aria-label="Selecionar todos"
               (click)="toggleAll($event)"
@@ -119,19 +128,23 @@ export interface SmzMultiSelectChangeEvent {
             />
           }
         </div>
-        <ul role="listbox" aria-multiselectable="true" class="min-h-0 flex-1 overflow-auto p-1" [id]="listId">
+        <ul role="listbox" aria-multiselectable="true" data-smz-part="list" class="min-h-0 flex-1 overflow-auto p-ui-multi-select-list" [id]="listId">
           @for (option of visibleOptions(); track $index; let index = $index) {
             <li
               role="option"
-              class="flex cursor-pointer items-center gap-2 rounded-control px-3 py-2"
+              data-smz-part="option"
+              class="flex cursor-pointer items-center gap-ui-multi-select-option rounded-ui-multi-select-option px-ui-multi-select-option-x py-ui-multi-select-option-y"
               [attr.aria-selected]="isSelected(option)"
               [class]="optionRowClass(option, index)"
               (mouseenter)="activeIndex.set(index)"
               (click)="toggleOption(option, $event)"
             >
               <span
-                class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border"
-                [class]="isSelected(option) ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong bg-ui-surface-1 text-transparent'"
+                data-smz-part="checkbox"
+                class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-ui-multi-select-checkbox border"
+                [class]="isSelected(option)
+                  ? 'border-ui-multi-select-checkbox-checked bg-ui-multi-select-checkbox-checked text-ui-multi-select-checkbox-checked'
+                  : 'border-ui-multi-select-checkbox bg-ui-multi-select-checkbox text-transparent'"
               >
                 <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true">
                   <path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -147,7 +160,7 @@ export interface SmzMultiSelectChangeEvent {
             </li>
           }
           @empty {
-            <li class="px-3 py-2 text-ui-fg-muted">{{ filterText() ? emptyFilterMessage() : emptyMessage() }}</li>
+            <li data-smz-part="empty" class="px-ui-multi-select-option-x py-ui-multi-select-option-y text-ui-multi-select-empty">{{ filterText() ? emptyFilterMessage() : emptyMessage() }}</li>
           }
         </ul>
       </div>
@@ -243,9 +256,9 @@ export class SmzMultiSelectComponent extends SmzValueAccessor<any[]> implements 
   }
 
   protected optionRowClass(option: any, index: number): string {
-    if (optionDisabled(option, this.config())) return 'opacity-50 cursor-not-allowed';
-    if (this.activeIndex() === index) return 'bg-ui-surface-3';
-    return this.selectedValues().length > 0 && this.isSelected(option) ? 'bg-ui-primary/10' : '';
+    if (optionDisabled(option, this.config())) return 'opacity-ui-multi-select-option-disabled cursor-not-allowed';
+    if (this.activeIndex() === index) return 'bg-ui-multi-select-option-hover';
+    return this.selectedValues().length > 0 && this.isSelected(option) ? 'bg-ui-multi-select-option-selected' : '';
   }
 
   protected toggle(): void {
@@ -323,7 +336,11 @@ export class SmzMultiSelectComponent extends SmzValueAccessor<any[]> implements 
     if (this.isDisabled() || this.open()) return;
     this.filterText.set('');
     this.activeIndex.set(this.visibleOptions().length > 0 ? 0 : -1);
-    this.anchored.open(this.trigger().nativeElement, this.panel(), { matchWidth: true, onDismiss: () => this.afterClose() });
+    this.anchored.open(this.trigger().nativeElement, this.panel(), {
+      matchWidth: true,
+      offsetClass: 'my-ui-multi-select-panel-offset',
+      onDismiss: () => this.afterClose(),
+    });
     this.open.set(true);
     this.panelShow.emit();
     if (this.filter() && this.autofocusFilter()) setTimeout(() => this.filterInput()?.nativeElement.focus(), 0);

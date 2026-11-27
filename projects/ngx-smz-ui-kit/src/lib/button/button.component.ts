@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
 import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 export type SmzButtonSeverity = 'primary' | 'secondary' | 'danger' | 'success' | 'warning';
 export type SmzButtonVariant = 'solid' | 'outlined' | 'text';
@@ -72,46 +73,135 @@ export function smzParseButtonStyleClass(styleClass: SmzStyleClass): ParsedStyle
   return parsed;
 }
 
+/** Props que o tema pode definir como padrão do botão (`defaults.button` do arquivo de tema). */
+export interface SmzButtonDefaults {
+  severity: SmzButtonSeverity | SmzButtonLegacySeverity;
+  variant: SmzButtonVariant;
+  size: SmzButtonSize;
+  rounded: boolean;
+}
+
+export const SMZ_BUTTON_DEFAULTS: SmzButtonDefaults = { severity: 'primary', variant: 'solid', size: 'md', rounded: false };
+
+/** O que o botão recebeu: inputs não informados chegam como `undefined` (ou `null`). */
+export interface SmzButtonInputs {
+  severity?: SmzButtonSeverity | SmzButtonLegacySeverity | null;
+  variant?: SmzButtonVariant | null;
+  size?: SmzButtonSize | null;
+  text?: boolean;
+  outlined?: boolean;
+  rounded?: boolean | null;
+  styleClass?: SmzStyleClass;
+}
+
+export interface SmzResolvedButtonProps {
+  severity: SmzButtonSeverity;
+  variant: SmzButtonVariant;
+  size: SmzButtonSize;
+  rounded: boolean;
+  /** Classes livres de `styleClass` (o que não é `p-button-*`). */
+  extra: string;
+}
+
+function normalizeSeverity(value: string | null | undefined): { severity?: SmzButtonSeverity; variant?: SmzButtonVariant } {
+  if (!value) return {};
+  return value in LEGACY_SEVERITY ? LEGACY_SEVERITY[value as SmzButtonLegacySeverity] : { severity: value as SmzButtonSeverity };
+}
+
+/**
+ * Resolve as props do botão. Precedência: input explícito, atalhos `text`/`outlined`, vocabulário antigo em
+ * `styleClass`, padrão do tema (`defaults`), padrão do componente.
+ */
+export function smzResolveButtonProps(inputs: SmzButtonInputs, defaults: Partial<SmzButtonDefaults> = SMZ_BUTTON_DEFAULTS): SmzResolvedButtonProps {
+  const parsed = smzParseButtonStyleClass(inputs.styleClass);
+  const own = normalizeSeverity(inputs.severity);
+  const fallback = normalizeSeverity(defaults.severity);
+
+  return {
+    severity: own.severity ?? parsed.severity ?? fallback.severity ?? SMZ_BUTTON_DEFAULTS.severity as SmzButtonSeverity,
+    variant:
+      inputs.variant ??
+      (inputs.text ? 'text' : inputs.outlined ? 'outlined' : undefined) ??
+      parsed.variant ??
+      own.variant ??
+      defaults.variant ??
+      SMZ_BUTTON_DEFAULTS.variant,
+    size: inputs.size ?? parsed.size ?? defaults.size ?? SMZ_BUTTON_DEFAULTS.size,
+    // `p-button-rounded` em `styleClass` sempre arredonda, como antes; fora isso vale o input e, sem ele, o padrão.
+    rounded: inputs.rounded || !!parsed.rounded || ((inputs.rounded ?? defaults.rounded ?? SMZ_BUTTON_DEFAULTS.rounded) === true),
+    extra: parsed.extra,
+  };
+}
+
+/** `booleanAttribute` que preserva "não informado", para o padrão do tema valer só nesse caso. */
+function optionalBoolean(value: unknown): boolean | undefined {
+  return value === undefined || value === null ? undefined : booleanAttribute(value);
+}
+
 const buttonClasses = smzVariants({
   base:
-    'inline-flex items-center justify-center gap-2 border font-ui font-medium whitespace-nowrap select-none cursor-pointer ' +
-    'transition-colors duration-ui ' +
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus ' +
-    'disabled:opacity-50 disabled:pointer-events-none',
+    'inline-flex items-center justify-center gap-ui-button border font-ui font-ui-button whitespace-nowrap select-none cursor-pointer ' +
+    'transition-colors duration-ui-button ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-button-focus ' +
+    'disabled:opacity-ui-button-disabled disabled:pointer-events-none',
   variants: {
     size: {
-      sm: 'h-control-sm px-control-x-sm text-ui-sm',
-      md: 'h-control px-control-x text-ui-md',
-      lg: 'h-control-lg px-control-x-lg text-ui-lg',
+      sm: 'h-ui-button-sm text-ui-button-sm-size',
+      md: 'h-ui-button-md text-ui-button-md-size',
+      lg: 'h-ui-button-lg text-ui-button-lg-size',
     },
-    variant: { solid: 'border-transparent', outlined: '', text: 'border-transparent' },
+    variant: { solid: '', outlined: '', text: 'border-transparent' },
     severity: { primary: '', secondary: '', danger: '', success: '', warning: '' },
-    rounded: { true: 'rounded-full', false: 'rounded-control' },
-    loading: { true: 'pointer-events-none opacity-75', false: '' },
-    iconOnly: { true: 'aspect-square !px-0', false: '' },
+    rounded: { true: 'rounded-ui-button-rounded', false: 'rounded-ui-button' },
+    loading: { true: 'pointer-events-none opacity-ui-button-loading', false: '' },
+    iconOnly: { true: 'aspect-square px-0', false: '' },
   },
   defaults: { size: 'md', variant: 'solid', severity: 'primary', rounded: 'false', loading: 'false', iconOnly: 'false' },
   compound: [
-    { when: { iconOnly: 'true', size: 'sm' }, class: 'w-[var(--smz-control-h-sm)]' },
-    { when: { iconOnly: 'true', size: 'md' }, class: 'w-[var(--smz-control-h)]' },
-    { when: { iconOnly: 'true', size: 'lg' }, class: 'w-[var(--smz-control-h-lg)]' },
-    { when: { variant: 'solid', severity: 'primary' }, class: 'bg-ui-primary text-ui-on-primary hover:bg-ui-primary-hover active:bg-ui-primary-active' },
-    { when: { variant: 'solid', severity: 'secondary' }, class: 'bg-ui-surface-3 text-ui-fg hover:bg-ui-line active:bg-ui-line-strong' },
-    { when: { variant: 'solid', severity: 'danger' }, class: 'bg-ui-danger text-ui-on-danger hover:bg-ui-danger-hover active:bg-ui-danger-active' },
-    { when: { variant: 'solid', severity: 'success' }, class: 'bg-ui-success text-ui-on-success hover:bg-ui-success-hover active:bg-ui-success-active' },
-    { when: { variant: 'solid', severity: 'warning' }, class: 'bg-ui-warning text-ui-on-warning hover:bg-ui-warning-hover active:bg-ui-warning-active' },
+    // O padding horizontal só entra no botão com rótulo: no botão só com ícone a largura vem do token próprio.
+    { when: { iconOnly: 'false', size: 'sm' }, class: 'px-ui-button-sm-x' },
+    { when: { iconOnly: 'false', size: 'md' }, class: 'px-ui-button-md-x' },
+    { when: { iconOnly: 'false', size: 'lg' }, class: 'px-ui-button-lg-x' },
+    { when: { iconOnly: 'true', size: 'sm' }, class: 'w-ui-button-sm-icon-only' },
+    { when: { iconOnly: 'true', size: 'md' }, class: 'w-ui-button-md-icon-only' },
+    { when: { iconOnly: 'true', size: 'lg' }, class: 'w-ui-button-lg-icon-only' },
+    {
+      when: { variant: 'solid', severity: 'primary' },
+      class: 'border-ui-button-solid-primary bg-ui-button-solid-primary text-ui-button-solid-primary ' +
+        'hover:bg-ui-button-solid-primary-hover active:bg-ui-button-solid-primary-active',
+    },
+    {
+      when: { variant: 'solid', severity: 'secondary' },
+      class: 'border-ui-button-solid-secondary bg-ui-button-solid-secondary text-ui-button-solid-secondary ' +
+        'hover:bg-ui-button-solid-secondary-hover active:bg-ui-button-solid-secondary-active',
+    },
+    {
+      when: { variant: 'solid', severity: 'danger' },
+      class: 'border-ui-button-solid-danger bg-ui-button-solid-danger text-ui-button-solid-danger ' +
+        'hover:bg-ui-button-solid-danger-hover active:bg-ui-button-solid-danger-active',
+    },
+    {
+      when: { variant: 'solid', severity: 'success' },
+      class: 'border-ui-button-solid-success bg-ui-button-solid-success text-ui-button-solid-success ' +
+        'hover:bg-ui-button-solid-success-hover active:bg-ui-button-solid-success-active',
+    },
+    {
+      when: { variant: 'solid', severity: 'warning' },
+      class: 'border-ui-button-solid-warning bg-ui-button-solid-warning text-ui-button-solid-warning ' +
+        'hover:bg-ui-button-solid-warning-hover active:bg-ui-button-solid-warning-active',
+    },
 
-    { when: { variant: 'outlined', severity: 'primary' }, class: 'border-ui-primary text-ui-primary hover:bg-ui-primary/10' },
-    { when: { variant: 'outlined', severity: 'secondary' }, class: 'border-ui-line-strong text-ui-fg hover:bg-ui-surface-3' },
-    { when: { variant: 'outlined', severity: 'danger' }, class: 'border-ui-danger text-ui-danger hover:bg-ui-danger/10' },
-    { when: { variant: 'outlined', severity: 'success' }, class: 'border-ui-success text-ui-success hover:bg-ui-success/10' },
-    { when: { variant: 'outlined', severity: 'warning' }, class: 'border-ui-warning text-ui-warning hover:bg-ui-warning/10' },
+    { when: { variant: 'outlined', severity: 'primary' }, class: 'border-ui-button-outlined-primary text-ui-button-outlined-primary hover:bg-ui-button-outlined-primary-hover' },
+    { when: { variant: 'outlined', severity: 'secondary' }, class: 'border-ui-button-outlined-secondary text-ui-button-outlined-secondary hover:bg-ui-button-outlined-secondary-hover' },
+    { when: { variant: 'outlined', severity: 'danger' }, class: 'border-ui-button-outlined-danger text-ui-button-outlined-danger hover:bg-ui-button-outlined-danger-hover' },
+    { when: { variant: 'outlined', severity: 'success' }, class: 'border-ui-button-outlined-success text-ui-button-outlined-success hover:bg-ui-button-outlined-success-hover' },
+    { when: { variant: 'outlined', severity: 'warning' }, class: 'border-ui-button-outlined-warning text-ui-button-outlined-warning hover:bg-ui-button-outlined-warning-hover' },
 
-    { when: { variant: 'text', severity: 'primary' }, class: 'text-ui-primary hover:bg-ui-primary/10' },
-    { when: { variant: 'text', severity: 'secondary' }, class: 'text-ui-fg hover:bg-ui-surface-3' },
-    { when: { variant: 'text', severity: 'danger' }, class: 'text-ui-danger hover:bg-ui-danger/10' },
-    { when: { variant: 'text', severity: 'success' }, class: 'text-ui-success hover:bg-ui-success/10' },
-    { when: { variant: 'text', severity: 'warning' }, class: 'text-ui-warning hover:bg-ui-warning/10' },
+    { when: { variant: 'text', severity: 'primary' }, class: 'text-ui-button-text-primary hover:bg-ui-button-text-primary-hover' },
+    { when: { variant: 'text', severity: 'secondary' }, class: 'text-ui-button-text-secondary hover:bg-ui-button-text-secondary-hover' },
+    { when: { variant: 'text', severity: 'danger' }, class: 'text-ui-button-text-danger hover:bg-ui-button-text-danger-hover' },
+    { when: { variant: 'text', severity: 'success' }, class: 'text-ui-button-text-success hover:bg-ui-button-text-success-hover' },
+    { when: { variant: 'text', severity: 'warning' }, class: 'text-ui-button-text-warning hover:bg-ui-button-text-warning-hover' },
   ],
 });
 
@@ -132,7 +222,7 @@ const buttonClasses = smzVariants({
   template: `
     @if (loading()) {
       <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" class="opacity-25" />
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" class="opacity-ui-button-spinner-track" />
         <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
       </svg>
     }
@@ -158,35 +248,37 @@ export class SmzButtonComponent {
   /** Atalhos do vocabulario antigo: equivalem a `variant="text"` e `variant="outlined"`. */
   public readonly text = input(false, { transform: booleanAttribute });
   public readonly outlined = input(false, { transform: booleanAttribute });
-  public readonly rounded = input(false, { transform: booleanAttribute });
+  public readonly rounded = input<boolean | undefined, unknown>(undefined, { transform: optionalBoolean });
   public readonly loading = input(false, { transform: booleanAttribute });
   public readonly styleClass = input<SmzStyleClass>('');
 
   private readonly staticClass = smzStaticHostClass();
 
-  protected readonly classes = computed(() => {
-    const parsed = smzParseButtonStyleClass(this.styleClass());
+  private readonly defaults = smzComponentDefaults<SmzButtonDefaults>('button', SMZ_BUTTON_DEFAULTS);
 
-    const legacy = this.severity() && this.severity() in LEGACY_SEVERITY
-      ? LEGACY_SEVERITY[this.severity() as SmzButtonLegacySeverity]
-      : undefined;
-    const severity = (legacy?.severity ?? (this.severity() as SmzButtonSeverity | undefined)) ?? parsed.severity ?? 'primary';
-    const variant =
-      this.variant() ??
-      (this.text() ? 'text' : this.outlined() ? 'outlined' : undefined) ??
-      parsed.variant ??
-      legacy?.variant ??
-      'solid';
+  protected readonly classes = computed(() => {
+    const props = smzResolveButtonProps(
+      {
+        severity: this.severity(),
+        variant: this.variant(),
+        size: this.size(),
+        text: this.text(),
+        outlined: this.outlined(),
+        rounded: this.rounded(),
+        styleClass: this.styleClass(),
+      },
+      this.defaults,
+    );
 
     const base = buttonClasses({
-      severity,
-      variant,
-      size: this.size() ?? parsed.size ?? 'md',
-      rounded: String(this.rounded() || !!parsed.rounded) as 'true' | 'false',
+      severity: props.severity,
+      variant: props.variant,
+      size: props.size,
+      rounded: String(props.rounded) as 'true' | 'false',
       loading: String(this.loading()) as 'true' | 'false',
       iconOnly: String(!this.label() && !!this.icon()) as 'true' | 'false',
     });
 
-    return smzMergeClasses(base, `${parsed.extra} ${this.staticClass}`);
+    return smzMergeClasses(base, `${props.extra} ${this.staticClass}`);
   });
 }

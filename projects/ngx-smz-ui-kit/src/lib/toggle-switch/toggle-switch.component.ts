@@ -11,22 +11,27 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-toggle-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzToggleSwitchComponent), multi: true }],
-  host: { class: 'inline-flex' },
+  host: { class: 'group/smz-field inline-flex','data-smz-part': 'root' },
   template: `
     <button
       type="button"
       role="switch"
       [attr.name]="name() || null"
-      class="relative inline-flex h-6 w-11 items-center rounded-full border border-transparent transition-colors duration-ui
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
-      [class]="current() ? 'bg-ui-primary' : 'bg-ui-line-strong'"
+      data-smz-part="track"
+      class="relative inline-flex h-ui-toggle-switch w-ui-toggle-switch items-center rounded-ui-toggle-switch border border-ui-toggle-switch transition-colors duration-ui-toggle-switch
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-toggle-switch-focus disabled:cursor-not-allowed disabled:opacity-ui-toggle-switch-disabled
+        group-[.ng-invalid.ng-dirty]/smz-field:border-ui-toggle-switch-invalid"
+      [class]="current() ? 'bg-ui-toggle-switch-checked' : 'bg-ui-toggle-switch'"
+      [attr.data-state]="current() ? 'checked' : 'unchecked'"
       [attr.aria-checked]="!!current()"
       [disabled]="isDisabled()"
       (click)="toggle()"
       (blur)="touch()"
     >
       <span
-        class="inline-block h-5 w-5 rounded-full bg-ui-surface-1 shadow-card transition-transform duration-ui"
+        data-smz-part="thumb"
+        class="inline-block h-ui-toggle-switch-thumb-size w-ui-toggle-switch-thumb-size rounded-ui-toggle-switch-thumb bg-ui-toggle-switch-thumb shadow-ui-toggle-switch-thumb
+          transition-transform duration-ui-toggle-switch"
         [class]="current() ? 'translate-x-5' : 'translate-x-0.5'"
       ></span>
     </button>

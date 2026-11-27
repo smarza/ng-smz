@@ -6,6 +6,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### Adicionado
+
+- **Design System / galeria da casca (smarza/ng-smz#97)**: `SMZ_LAYOUT_GALLERY_ENTRIES` registra na galeria de referência do `@ngx-smz/core` as peças da casca (shell nos modos de menu, topbar, menu lateral, rodapé e páginas de erro): `{ provide: SMZ_GALLERY_ENTRIES, multi: true, useValue: SMZ_LAYOUT_GALLERY_ENTRIES }`. App que mostra a galeria sem usar `<app-layout>` como casca importa `resources/layout/gallery-stage.scss`, que aplica os estilos da casca só dentro do palco da galeria.
+
 ### Alterado
 
 - **Tipagens (sem mudança de comportamento, ng-smz#61)**: `LoggingService`/`ScopedLogger` recebem `message?: unknown, ...optionalParams: unknown[]` em vez de `any`; `provideSmzUILayout` passa a ter uma única assinatura com `resolveHasClaim` opcional (mesmas chamadas); `LayoutService.overlayOpen$` é `Observable<null>`; `AppLayout.menuOutsideClickListener` é `(() => void) | null`. Membros sem modificador ganham `public`.

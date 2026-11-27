@@ -1,4 +1,4 @@
-import { SMZ_TOKENS, smzFindToken } from '../catalog/catalog';
+import { SMZ_TOKENS, smzFindToken, smzTokenVarExpression } from '../catalog/catalog';
 import { SmzCatalogToken, SmzDensity, SmzThemeMode } from '../catalog/token.models';
 import { smzParseColor, smzToChannels } from './color';
 import { SMZ_DEFAULT_THEME } from './define';
@@ -28,14 +28,15 @@ export function smzLiteralTokenValue(theme: SmzTheme, path: string, mode: SmzThe
 
 /**
  * Valor CSS de um token: referência a primitivo vira o literal (primitivos não são variáveis CSS);
- * referência a semântico ou a componente vira `var(--…)`, para a cascata continuar valendo em runtime e em escopos.
+ * referência a semântico ou a componente vira `var(--…)`, para a cascata continuar valendo em runtime e em escopos
+ * (a de componente leva o padrão do catálogo como fallback, porque o preset não a declara).
  */
 function compile(theme: SmzTheme, item: SmzCatalogToken, mode: SmzThemeMode): string {
   return smzRawTokenValue(theme, item, mode).replace(REFERENCE, (_, reference: string) => {
     const target = smzFindToken(reference);
     if (target == null) return '';
 
-    return target.layer === 'primitive' ? smzLiteralTokenValue(theme, reference, mode) : `var(${target.cssVar})`;
+    return target.layer === 'primitive' ? smzLiteralTokenValue(theme, reference, mode) : smzTokenVarExpression(target);
   });
 }
 
@@ -60,12 +61,23 @@ interface Desired {
   warnings: string[];
 }
 
+/**
+ * Token de componente só vira declaração quando o tema o sobrescreve, ou quando é uma dimensão literal em `rem`
+ * e o tema muda a escala: no resto dos casos vale o fallback embutido no utilitário.
+ */
+function declaresComponentToken(theme: SmzTheme, item: SmzCatalogToken, factor: number): boolean {
+  if (theme.overrides[item.path] != null) return true;
+
+  return factor !== 1 && item.$type === 'dimension' && typeof item.$value === 'string' && /\drem\b/.test(item.$value);
+}
+
 /** O que cada variável CSS deve valer em cada modo para um tema. */
 function desired(theme: SmzTheme): Desired {
   const out: Desired = { light: {}, dark: {}, warnings: [] };
   const factor = smzDimensionFactor(theme);
   for (const item of SMZ_TOKENS) {
     if (item.layer === 'primitive') continue;
+    if (item.layer === 'component' && !declaresComponentToken(theme, item, factor)) continue;
     for (const mode of SMZ_THEME_MODES) {
       const compiled = item.$type === 'dimension' ? scaleDimension(compile(theme, item, mode), factor) : compile(theme, item, mode);
       if (item.$legacyChannels == null) {
