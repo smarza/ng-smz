@@ -1,13 +1,9 @@
 {
   "ui-kit": {
-    "auto-complete": 1,
     "color-picker": 1,
     "core": 1,
-    "date-picker": 1,
     "dialog": 1,
     "icon-field": 2,
-    "input-mask": 1,
-    "password": 1,
     "progress-bar": 1,
     "ripple": 1,
     "tag": 1,

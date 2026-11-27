@@ -27,7 +27,7 @@ const classMetrics = {
   // Vocabulario do preset do core (aponta para --surface-*, --text-color, --primary-color).
   coreLegacyUtility: /\b(?:bg|text|border)-(?:surface-[a-f]|surface-(?:ground|section|card|overlay|hover)|text-color(?:-secondary)?|primary-color(?:-text)?|secondary-color(?:-text)?)\b/g,
   twPalette: new RegExp(`\\b${TW_COLOR_PREFIX}-(?:${TW_PALETTE}-\\d{2,3}|white|black)\\b`, 'g'),
-  twArbitrary: /(?<=[\s"'`:])!?-?[a-z][a-z0-9-]*-\[[^\]\s]+\]/g,
+  twArbitrary: /(?<=[\s"'`:])!?-?[a-z][a-z0-9-]*-\[[^\]\s]+\](?!:|\/[\w-]+:)/g,
   twRadius: /(?<=[\s"'`:])rounded(?:-[trblse]{1,2})?(?:-(?:none|sm|md|lg|xl|2xl|3xl|full))?(?=[\s"'`])/g,
   twShadow: /(?<=[\s"'`:])(?:shadow(?:-(?:sm|md|lg|xl|2xl|inner|none))?|drop-shadow(?:-(?:sm|md|lg|xl|2xl|none))?)(?=[\s"'`])/g,
   twOpacity: /(?<=[\s"'`:])(?:opacity|bg-opacity|text-opacity|border-opacity)-\d{1,3}(?=[\s"'`])/g,
