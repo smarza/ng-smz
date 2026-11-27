@@ -12,5 +12,5 @@ export const KIT_FORMS_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'toggle-switch', label: 'Toggle Switch', group: 'kit' },
   { id: 'select-button', label: 'Select Button', group: 'kit' },
   { id: 'color-picker', label: 'Color Picker', group: 'kit' },
-  { id: 'file-upload', label: 'File Upload', group: 'kit' },
+  { id: 'file-upload', label: 'File Upload', group: 'kit', scenes: ['dragging'] },
 ];

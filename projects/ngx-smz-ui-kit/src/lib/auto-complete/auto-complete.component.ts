@@ -48,7 +48,7 @@ export interface SmzAutoCompleteSelectEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgTemplateOutlet],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzAutoCompleteComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0' },
   template: `
     <div #anchor class="relative flex w-full items-stretch" [ngClass]="styleClass()">
       <input
@@ -57,7 +57,8 @@ export interface SmzAutoCompleteSelectEvent {
         role="combobox"
         autocomplete="off"
         aria-autocomplete="list"
-        class="h-control w-full min-w-0 rounded-control border border-ui-line-strong bg-ui-surface-1 px-input-x font-ui text-ui-md text-ui-fg transition-colors duration-ui placeholder:text-ui-fg-subtle focus:outline-none focus:border-ui-focus focus:ring-1 focus:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50 [&.ng-invalid.ng-dirty]:border-ui-danger"
+        data-smz-part="field"
+        class="h-ui-auto-complete-field w-full min-w-0 rounded-ui-auto-complete-field border border-ui-auto-complete-field bg-ui-auto-complete-field px-ui-auto-complete-field-x font-ui text-ui-auto-complete-field-size text-ui-auto-complete-field transition-colors duration-ui-auto-complete-field placeholder:text-ui-auto-complete-placeholder focus:outline-none focus:border-ui-auto-complete-field-focus focus:ring-1 focus:ring-ui-auto-complete-field-focus disabled:cursor-not-allowed disabled:opacity-ui-auto-complete-field-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-auto-complete-field-invalid"
         [class]="dropdown() ? 'pr-10' : ''"
         [attr.id]="inputId() || null"
         [attr.placeholder]="placeholder() || null"
@@ -70,28 +71,33 @@ export interface SmzAutoCompleteSelectEvent {
         (blur)="onBlur($event)"
       />
       @if (showClear() && text() && !isDisabled()) {
-        <button type="button" tabindex="-1" aria-label="Limpar" class="absolute top-1/2 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted hover:bg-ui-surface-3" [class]="dropdown() ? 'right-11' : 'right-2'" (click)="clear()">
+        <button type="button" tabindex="-1" aria-label="Limpar" data-smz-part="clear" class="absolute top-1/2 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-ui-auto-complete-clear text-ui-auto-complete-clear hover:bg-ui-auto-complete-clear-hover" [class]="dropdown() ? 'right-11' : 'right-2'" (click)="clear()">
           <svg viewBox="0 0 16 16" class="h-3 w-3" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
         </button>
       }
       @if (dropdown()) {
-        <button type="button" tabindex="-1" aria-label="Mostrar sugestoes" class="absolute inset-y-0 right-0 inline-flex w-10 cursor-pointer items-center justify-center rounded-r-control text-ui-fg-muted hover:text-ui-fg disabled:cursor-not-allowed disabled:opacity-50" [disabled]="isDisabled()" (mousedown)="$event.preventDefault()" (click)="toggleDropdown()">
+        <button type="button" tabindex="-1" aria-label="Mostrar sugestoes" data-smz-part="dropdown" class="absolute inset-y-0 right-0 inline-flex w-10 cursor-pointer items-center justify-center rounded-r-ui-auto-complete-dropdown text-ui-auto-complete-dropdown hover:text-ui-auto-complete-dropdown-hover disabled:cursor-not-allowed disabled:opacity-ui-auto-complete-dropdown-disabled" [disabled]="isDisabled()" (mousedown)="$event.preventDefault()" (click)="toggleDropdown()">
           <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
       }
     </div>
 
     <ng-template #panel>
-      <div class="max-h-72 min-w-full overflow-auto rounded-overlay border border-ui-line bg-ui-surface-2 font-ui text-ui-md text-ui-fg shadow-overlay" (mousedown)="$event.preventDefault()">
+      <div
+        data-smz-part="panel"
+        class="max-h-ui-auto-complete-panel-max min-w-full overflow-auto rounded-ui-auto-complete-panel border border-ui-auto-complete-panel bg-ui-auto-complete-panel font-ui text-ui-auto-complete-panel-size text-ui-auto-complete-panel shadow-ui-auto-complete-panel"
+        (mousedown)="$event.preventDefault()"
+      >
         @if (headerTemplate(); as headerTpl) {
           <ng-container [ngTemplateOutlet]="headerTpl" />
         }
-        <ul role="listbox" class="p-1">
+        <ul role="listbox" data-smz-part="list" class="p-ui-auto-complete-list">
           @for (item of suggestions(); track $index; let index = $index) {
             <li
               role="option"
-              class="cursor-pointer rounded-control px-3 py-2"
-              [class]="activeIndex() === index ? 'bg-ui-surface-3' : ''"
+              data-smz-part="option"
+              class="cursor-pointer rounded-ui-auto-complete-option px-ui-auto-complete-option-x py-ui-auto-complete-option-y"
+              [class]="activeIndex() === index ? 'bg-ui-auto-complete-option-hover' : ''"
               [attr.aria-selected]="activeIndex() === index"
               (mouseenter)="activeIndex.set(index)"
               (click)="select(item, $event)"
@@ -105,7 +111,7 @@ export interface SmzAutoCompleteSelectEvent {
             </li>
           }
           @empty {
-            <li class="px-3 py-2 text-ui-fg-muted">{{ emptyMessage() }}</li>
+            <li data-smz-part="empty" class="px-ui-auto-complete-option-x py-ui-auto-complete-option-y text-ui-auto-complete-empty">{{ emptyMessage() }}</li>
           }
         </ul>
       </div>
@@ -268,7 +274,11 @@ export class SmzAutoCompleteComponent extends SmzValueAccessor<any> implements O
 
   private openPanel(): void {
     if (!this.open()) {
-      this.anchored.open(this.anchorRef().nativeElement, this.panel(), { matchWidth: true, onDismiss: () => this.open.set(false) });
+      this.anchored.open(this.anchorRef().nativeElement, this.panel(), {
+        matchWidth: true,
+        offsetClass: 'my-ui-auto-complete-panel-offset',
+        onDismiss: () => this.open.set(false),
+      });
       this.open.set(true);
     }
     else {

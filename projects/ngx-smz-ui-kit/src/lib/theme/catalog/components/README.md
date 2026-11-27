@@ -23,8 +23,8 @@ O caminho do token define tudo:
 | `minWidth`, `maxWidth`, `maxHeight` | `min-w-ui-<nome>-min`, `max-w-ui-<nome>-max`, `max-h-ui-<nome>-max` | |
 | `size` | `size-ui-<nome>-size` (também `w-`/`h-`) | |
 | `fontSize` | `text-ui-<nome>-size` (leva a altura de linha do tema) | |
-| `fontWeight`, `lineHeight` | `font-ui-<nome>`, `leading-ui-<nome>` | |
-| `borderWidth`, `ringWidth` | `border-ui-<nome>`, `ring-ui-<nome>` | |
+| `fontWeight`, `lineHeight`, `fontFamily` | `font-ui-<nome>`, `leading-ui-<nome>`, `font-ui-<nome>-family` | |
+| `borderWidth`, `ringWidth` | `border-ui-<nome>-width`, `ring-ui-<nome>-width` | |
 | `opacity`, `duration`, `zIndex` | `opacity-`, `duration-`, `z-ui-<nome>` | |
 
 O preset padrão **não declara** variável de componente: o utilitário é gerado como `var(--smz-button-radius, var(--smz-radius-control))`. O tema do app só emite o que sobrescreve.

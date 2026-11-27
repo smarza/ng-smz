@@ -41,6 +41,13 @@ const DESENVOLVIMENTO: SmzUiTreeNode = { key: 'desenvolvimento', label: 'Desenvo
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('clear-hover') {
+        <smz-gallery-section label="Botão de limpar" [columns]="4">
+          <smz-gallery-case label="limpar · hover" force="hover" target="[data-smz-part=clear]">
+            <ui-tree-select class="w-full" [options]="setores" showClear [ngModel]="umSetor" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Estados" [columns]="4">
           <smz-gallery-case label="padrão (vazio)">

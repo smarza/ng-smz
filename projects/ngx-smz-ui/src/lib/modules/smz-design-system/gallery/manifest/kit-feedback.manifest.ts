@@ -10,5 +10,5 @@ export const KIT_FEEDBACK_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'progress-spinner', label: 'Progress Spinner', group: 'kit' },
   { id: 'skeleton', label: 'Skeleton', group: 'kit' },
   { id: 'block-ui', label: 'Block UI', group: 'kit' },
-  { id: 'toast', label: 'Toast', group: 'kit', scenes: ['severities', 'content', 'action', 'loading', 'grouped', 'positions'] },
+  { id: 'toast', label: 'Toast', group: 'kit', scenes: ['severities', 'content', 'action', 'loading', 'grouped', 'positions', 'action-hover'] },
 ];

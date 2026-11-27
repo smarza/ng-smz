@@ -47,6 +47,36 @@ import { SMZ_GALLERY_SCENE } from '../../gallery.models';
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('open-active') {
+        <smz-gallery-section label="Painel aberto sem valor" [columns]="2">
+          <smz-gallery-case label="primeira opção ativa">
+            <ui-select
+              class="w-64"
+              data-smz-auto-click
+              (click)="clickInner($event, 'button')"
+              [options]="cidades"
+              optionLabel="label"
+              optionValue="value"
+              optionDisabled="disabled"
+              [ngModel]="null"
+            />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('open-empty') {
+        <smz-gallery-section label="Painel aberto sem opções" [columns]="2">
+          <smz-gallery-case label="lista vazia">
+            <ui-select class="w-64" data-smz-auto-click (click)="clickInner($event, 'button')" [options]="[]" placeholder="Nenhuma opção" [ngModel]="null" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('clear-hover') {
+        <smz-gallery-section label="Botão de limpar" [columns]="4">
+          <smz-gallery-case label="limpar · hover" force="hover" target="[data-smz-part=clear]">
+            <ui-select class="w-full" [options]="cidades" optionLabel="label" optionValue="value" showClear [ngModel]="'sp'" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Estados" [columns]="4">
           <smz-gallery-case label="padrão (vazio)">

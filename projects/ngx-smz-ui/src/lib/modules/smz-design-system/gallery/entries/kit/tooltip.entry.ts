@@ -32,6 +32,7 @@ const SCENES: Record<string, TooltipScene> = {
   success: tooltipScene('severidade success', 'dark', { severity: 'success' }),
   warning: tooltipScene('severidade warning', 'dark', { severity: 'warning' }),
   danger: tooltipScene('severidade danger', 'dark', { severity: 'danger' }),
+  'primary-rich': tooltipScene('severidade primary · título e atalho', 'dark', { severity: 'primary', title: 'Salvar alterações', shortcut: 'Ctrl+S' }),
 };
 
 /**

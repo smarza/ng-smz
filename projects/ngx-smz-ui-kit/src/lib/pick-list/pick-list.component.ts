@@ -22,38 +22,38 @@ type Side = 'source' | 'target';
   selector: 'ui-pick-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CdkDropListGroup, CdkDropList, CdkDrag, NgTemplateOutlet],
-  host: { class: 'block font-ui text-ui-md text-ui-fg' },
+  host: { class: 'block font-ui text-ui-pick-list-size text-ui-pick-list' },
   template: `
-    <div class="flex flex-wrap items-stretch gap-3" cdkDropListGroup [class]="responsive() ? 'flex-col md:flex-row' : 'flex-row'">
-      <div class="flex min-w-0 flex-1 flex-col rounded-control border border-ui-line bg-ui-surface-1">
-        <div class="border-b border-ui-line bg-ui-surface-3 px-3 py-2 font-medium">{{ sourceHeader() }}</div>
-        <div class="border-b border-ui-line p-2">
-          <input class="h-control-sm w-full rounded-control border border-ui-line-strong bg-ui-surface-1 px-control-x-sm text-ui-sm focus:outline-none focus:ring-2 focus:ring-ui-focus" type="text" [placeholder]="sourceFilterPlaceholder() ?? ''" (input)="sourceQuery.set($any($event.target).value)" />
+    <div data-smz-part="root" class="flex flex-wrap items-stretch gap-ui-pick-list" cdkDropListGroup [class]="responsive() ? 'flex-col md:flex-row' : 'flex-row'">
+      <div data-smz-part="list" data-smz-side="source" class="flex min-w-0 flex-1 flex-col rounded-ui-pick-list-list border border-ui-pick-list-list bg-ui-pick-list-list">
+        <div data-smz-part="header" class="border-b border-ui-pick-list-header bg-ui-pick-list-header px-ui-pick-list-header-x py-ui-pick-list-header-y font-ui-pick-list-header">{{ sourceHeader() }}</div>
+        <div data-smz-part="filter" class="border-b border-ui-pick-list-filter p-ui-pick-list-filter">
+          <input class="h-ui-pick-list-filter-field w-full rounded-ui-pick-list-filter-field border border-ui-pick-list-filter-field bg-ui-pick-list-filter-field px-ui-pick-list-filter-field-x text-ui-pick-list-filter-field-size focus:outline-none focus:ring-2 focus:ring-ui-pick-list-filter-field-focus" type="text" [placeholder]="sourceFilterPlaceholder() ?? ''" (input)="sourceQuery.set($any($event.target).value)" />
         </div>
-        <ul class="min-h-40 flex-1 overflow-auto p-1" cdkDropList [cdkDropListData]="sourceView()" [cdkDropListDisabled]="!dragdrop()" (cdkDropListDropped)="dropped($event, 'source')" [style]="listStyle()" role="listbox" aria-multiselectable="true">
+        <ul data-smz-part="items" class="min-h-40 flex-1 overflow-auto p-ui-pick-list-items" cdkDropList [cdkDropListData]="sourceView()" [cdkDropListDisabled]="!dragdrop()" (cdkDropListDropped)="dropped($event, 'source')" [style]="listStyle()" role="listbox" aria-multiselectable="true">
           @for (item of sourceView(); track $index) {
-            <li cdkDrag [cdkDragData]="item" role="option" class="cursor-pointer rounded-control px-3 py-2" [class]="rowClass('source', item)" [attr.aria-selected]="isSelected('source', item)" (click)="toggle('source', item)" (dblclick)="moveOne('source', item)">
+            <li cdkDrag [cdkDragData]="item" role="option" data-smz-part="item" class="cursor-pointer rounded-ui-pick-list-item px-ui-pick-list-item-x py-ui-pick-list-item-y" [class]="rowClass('source', item)" [attr.aria-selected]="isSelected('source', item)" (click)="toggle('source', item)" (dblclick)="moveOne('source', item)">
               @if (itemTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: item }" /> } @else { {{ label(item) }} }
             </li>
           }
         </ul>
       </div>
 
-      <div class="flex items-center justify-center gap-2" [class]="responsive() ? 'flex-row md:flex-col' : 'flex-col'">
-        <button type="button" class="h-8 w-10 cursor-pointer rounded-control border border-ui-line-strong text-ui-fg hover:bg-ui-surface-3 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Mover selecionados para o destino" [disabled]="selectedSource().length === 0" (click)="moveSelected('source')">&rsaquo;</button>
-        <button type="button" class="h-8 w-10 cursor-pointer rounded-control border border-ui-line-strong text-ui-fg hover:bg-ui-surface-3 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Mover todos para o destino" [disabled]="source().length === 0" (click)="moveAll('source')">&raquo;</button>
-        <button type="button" class="h-8 w-10 cursor-pointer rounded-control border border-ui-line-strong text-ui-fg hover:bg-ui-surface-3 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Mover selecionados para a origem" [disabled]="selectedTarget().length === 0" (click)="moveSelected('target')">&lsaquo;</button>
-        <button type="button" class="h-8 w-10 cursor-pointer rounded-control border border-ui-line-strong text-ui-fg hover:bg-ui-surface-3 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Mover todos para a origem" [disabled]="target().length === 0" (click)="moveAll('target')">&laquo;</button>
+      <div data-smz-part="controls" class="flex items-center justify-center gap-ui-pick-list-controls" [class]="responsive() ? 'flex-row md:flex-col' : 'flex-col'">
+        <button type="button" class="h-8 w-10 cursor-pointer rounded-ui-pick-list-button border border-ui-pick-list-button text-ui-pick-list-button hover:bg-ui-pick-list-button-hover disabled:cursor-not-allowed disabled:opacity-ui-pick-list-button-disabled" aria-label="Mover selecionados para o destino" [disabled]="selectedSource().length === 0" (click)="moveSelected('source')">&rsaquo;</button>
+        <button type="button" class="h-8 w-10 cursor-pointer rounded-ui-pick-list-button border border-ui-pick-list-button text-ui-pick-list-button hover:bg-ui-pick-list-button-hover disabled:cursor-not-allowed disabled:opacity-ui-pick-list-button-disabled" aria-label="Mover todos para o destino" [disabled]="source().length === 0" (click)="moveAll('source')">&raquo;</button>
+        <button type="button" class="h-8 w-10 cursor-pointer rounded-ui-pick-list-button border border-ui-pick-list-button text-ui-pick-list-button hover:bg-ui-pick-list-button-hover disabled:cursor-not-allowed disabled:opacity-ui-pick-list-button-disabled" aria-label="Mover selecionados para a origem" [disabled]="selectedTarget().length === 0" (click)="moveSelected('target')">&lsaquo;</button>
+        <button type="button" class="h-8 w-10 cursor-pointer rounded-ui-pick-list-button border border-ui-pick-list-button text-ui-pick-list-button hover:bg-ui-pick-list-button-hover disabled:cursor-not-allowed disabled:opacity-ui-pick-list-button-disabled" aria-label="Mover todos para a origem" [disabled]="target().length === 0" (click)="moveAll('target')">&laquo;</button>
       </div>
 
-      <div class="flex min-w-0 flex-1 flex-col rounded-control border border-ui-line bg-ui-surface-1">
-        <div class="border-b border-ui-line bg-ui-surface-3 px-3 py-2 font-medium">{{ targetHeader() }}</div>
-        <div class="border-b border-ui-line p-2">
-          <input class="h-control-sm w-full rounded-control border border-ui-line-strong bg-ui-surface-1 px-control-x-sm text-ui-sm focus:outline-none focus:ring-2 focus:ring-ui-focus" type="text" [placeholder]="targetFilterPlaceholder() ?? ''" (input)="targetQuery.set($any($event.target).value)" />
+      <div data-smz-part="list" data-smz-side="target" class="flex min-w-0 flex-1 flex-col rounded-ui-pick-list-list border border-ui-pick-list-list bg-ui-pick-list-list">
+        <div data-smz-part="header" class="border-b border-ui-pick-list-header bg-ui-pick-list-header px-ui-pick-list-header-x py-ui-pick-list-header-y font-ui-pick-list-header">{{ targetHeader() }}</div>
+        <div data-smz-part="filter" class="border-b border-ui-pick-list-filter p-ui-pick-list-filter">
+          <input class="h-ui-pick-list-filter-field w-full rounded-ui-pick-list-filter-field border border-ui-pick-list-filter-field bg-ui-pick-list-filter-field px-ui-pick-list-filter-field-x text-ui-pick-list-filter-field-size focus:outline-none focus:ring-2 focus:ring-ui-pick-list-filter-field-focus" type="text" [placeholder]="targetFilterPlaceholder() ?? ''" (input)="targetQuery.set($any($event.target).value)" />
         </div>
-        <ul class="min-h-40 flex-1 overflow-auto p-1" cdkDropList [cdkDropListData]="targetView()" [cdkDropListDisabled]="!dragdrop()" (cdkDropListDropped)="dropped($event, 'target')" [style]="listStyle()" role="listbox" aria-multiselectable="true">
+        <ul data-smz-part="items" class="min-h-40 flex-1 overflow-auto p-ui-pick-list-items" cdkDropList [cdkDropListData]="targetView()" [cdkDropListDisabled]="!dragdrop()" (cdkDropListDropped)="dropped($event, 'target')" [style]="listStyle()" role="listbox" aria-multiselectable="true">
           @for (item of targetView(); track $index) {
-            <li cdkDrag [cdkDragData]="item" role="option" class="cursor-pointer rounded-control px-3 py-2" [class]="rowClass('target', item)" [attr.aria-selected]="isSelected('target', item)" (click)="toggle('target', item)" (dblclick)="moveOne('target', item)">
+            <li cdkDrag [cdkDragData]="item" role="option" data-smz-part="item" class="cursor-pointer rounded-ui-pick-list-item px-ui-pick-list-item-x py-ui-pick-list-item-y" [class]="rowClass('target', item)" [attr.aria-selected]="isSelected('target', item)" (click)="toggle('target', item)" (dblclick)="moveOne('target', item)">
               @if (itemTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: item }" /> } @else { {{ label(item) }} }
             </li>
           }
@@ -107,7 +107,7 @@ export class SmzPickListComponent {
   }
 
   protected rowClass(side: Side, item: any): string {
-    return this.isSelected(side, item) ? 'bg-ui-primary/10 text-ui-primary' : 'hover:bg-ui-surface-3';
+    return this.isSelected(side, item) ? 'bg-ui-pick-list-item-selected text-ui-pick-list-item-selected' : 'hover:bg-ui-pick-list-item-hover';
   }
 
   protected toggle(side: Side, item: any): void {

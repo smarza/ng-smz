@@ -21,14 +21,16 @@ export interface SmzSelectButtonChangeEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzSelectButtonComponent), multi: true }],
-  host: { class: 'inline-flex' },
+  host: { class: 'inline-flex', 'data-smz-part': 'root' },
   template: `
-    <div role="group" class="inline-flex gap-1 rounded-control bg-ui-surface-3 p-1" [ngClass]="styleClass()">
+    <div role="group" data-smz-part="group" class="inline-flex gap-ui-select-button rounded-ui-select-button bg-ui-select-button p-ui-select-button" [ngClass]="styleClass()">
       @for (option of options(); track $index) {
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-control px-control-x font-ui text-ui-md font-medium transition-colors duration-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+          data-smz-part="option"
+          class="inline-flex cursor-pointer items-center justify-center gap-ui-select-button-option whitespace-nowrap rounded-ui-select-button-option px-ui-select-button-option-x font-ui font-ui-select-button-option transition-colors duration-ui-select-button-option focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-select-button-option-focus disabled:cursor-not-allowed disabled:opacity-ui-select-button-option-disabled"
           [class]="buttonClasses(option)"
+          [attr.data-state]="isSelected(option) ? 'selected' : 'unselected'"
           [attr.aria-pressed]="isSelected(option)"
           [disabled]="isDisabled() || isOptionDisabled(option)"
           (click)="toggle(option, $event)"
@@ -88,8 +90,16 @@ export class SmzSelectButtonComponent extends SmzValueAccessor<any> {
   }
 
   protected buttonClasses(option: any): string {
-    const size = this.size() === 'small' ? 'h-[calc(var(--smz-control-h-sm)-0.5rem)] text-ui-sm' : this.size() === 'large' ? 'h-[calc(var(--smz-control-h-lg)-0.5rem)] text-ui-lg' : 'h-[calc(var(--smz-control-h)-0.5rem)]';
-    const tone = this.isSelected(option) ? 'bg-ui-surface-1 text-ui-fg shadow-card' : 'text-ui-fg-muted hover:text-ui-fg';
+    // O tamanho de fonte vem de uma classe só por tamanho. No grande, `text-ui-lg` fica como estava: sempre perdeu para o
+    // tamanho padrão (mesma especificidade, regra emitida antes), então não há token de fonte para o tamanho grande.
+    const size = this.size() === 'small'
+      ? 'h-ui-select-button-option-sm text-ui-select-button-option-sm-size'
+      : this.size() === 'large'
+        ? 'h-ui-select-button-option-lg text-ui-lg text-ui-select-button-option-size'
+        : 'h-ui-select-button-option-md text-ui-select-button-option-size';
+    const tone = this.isSelected(option)
+      ? 'bg-ui-select-button-option-selected text-ui-select-button-option-selected shadow-ui-select-button-option-selected'
+      : 'text-ui-select-button-option hover:text-ui-select-button-option-hover';
     return `${size} ${tone}`;
   }
 

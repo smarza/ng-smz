@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, afterEveryRender, inject, signal } from '@angular/core';
 import { SmzButtonComponent, SmzConfirmationService, SmzDialogComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
@@ -38,6 +39,11 @@ import { SMZ_GALLERY_SCENE } from '../../gallery.models';
             <button smzButton type="button" label="Cancelar" variant="outlined" severity="secondary"></button>
             <button smzButton type="button" label="Salvar"></button>
           </ng-template>
+        </ui-dialog>
+      }
+      @case ('open-hover') {
+        <ui-dialog header="Editar cadastro (ponteiro e foco no botão fechar)" maximizable [visible]="true" [style]="tamanho">
+          <span class="text-ui-md text-ui-fg">Revise os dados antes de salvar.</span>
         </ui-dialog>
       }
       @case ('confirm') {
@@ -82,6 +88,23 @@ export class DialogGalleryEntryComponent {
   protected readonly tamanho: Record<string, string> = { width: '32rem' };
 
   private readonly confirmation = inject(SmzConfirmationService);
+  private readonly document = inject(DOCUMENT);
+
+  constructor() {
+    afterEveryRender(() => this.forceCloseButtonStates());
+  }
+
+  /**
+   * Cena `open-hover`: o dialog abre fora da entrada (overlay no `body`), onde `<smz-gallery-case force>` não alcança.
+   * O pai do botão fechar recebe os mesmos atributos que o caso da galeria usa, e a captura força `:hover` e foco nele.
+   */
+  private forceCloseButtonStates(): void {
+    if (this.scene() !== 'open-hover') return;
+    const holder = this.document.querySelector<HTMLElement>('.cdk-overlay-container [data-smz-part="actions"]');
+    if (holder == null || holder.hasAttribute('data-smz-force')) return;
+    holder.setAttribute('data-smz-force', 'hover focus-visible');
+    holder.setAttribute('data-smz-force-target', '[data-smz-part="close"]');
+  }
 
   protected confirmar(): void {
     this.confirmation.confirm({

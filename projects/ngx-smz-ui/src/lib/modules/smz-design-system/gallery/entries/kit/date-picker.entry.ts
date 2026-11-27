@@ -1,9 +1,29 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { ChangeDetectionStrategy, Component, afterEveryRender, inject } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SmzDatePickerComponent } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 import { SMZ_GALLERY_SCENE } from '../../gallery.models';
+
+/** Cena -> elementos do painel aberto que a captura automática mostra sob o ponteiro (um por elemento pai). */
+const OVERLAY_HOVER_TARGETS: Record<string, string[] | undefined> = {
+  'open-hover': ['[data-smz-part="nav"]', '[data-smz-part="day"]:not([disabled]):not([class*="day-today"])', '[data-smz-part="buttonbar"] button'],
+  'open-month': ['[data-smz-part="cell"]:not([class*="cell-selected"])'],
+};
+
+/**
+ * O painel abre fora da entrada (overlay no `body`), onde `<smz-gallery-case force>` não alcança. Aqui o pai do
+ * alvo recebe os mesmos atributos que o caso da galeria usa, e a captura força o `:hover` no alvo.
+ */
+function forceOverlayHover(panel: HTMLElement, selector: string): void {
+  const target = panel.querySelector<HTMLElement>(selector);
+  const holder = target?.parentElement;
+  if (target == null || holder == null || holder.hasAttribute('data-smz-force')) return;
+  target.setAttribute('data-smz-hover-target', '');
+  holder.setAttribute('data-smz-force', 'hover');
+  holder.setAttribute('data-smz-force-target', ':scope > [data-smz-hover-target]');
+}
 
 /**
  * Galeria: date-picker fechado em todos os estados e, nas cenas, o calendário aberto.
@@ -61,6 +81,37 @@ import { SMZ_GALLERY_SCENE } from '../../gallery.models';
               showSeconds
               [showOnFocus]="false"
               [ngModel]="dataHora"
+            />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('open-hover') {
+        <smz-gallery-section label="Calendário aberto sem valor, com ponteiro" [columns]="2">
+          <smz-gallery-case label="hoje, hora em 12h, barra de botões, hover na navegação, em um dia e em um botão da barra">
+            <ui-date-picker
+              class="w-64"
+              data-smz-auto-click
+              (click)="clickInner($event, 'input')"
+              dateFormat="dd/mm/yy"
+              showTime
+              hourFormat="12"
+              showButtonBar
+              [showOnFocus]="false"
+              [ngModel]="null"
+            />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('open-month') {
+        <smz-gallery-section label="Calendário aberto na escolha do mês" [columns]="2">
+          <smz-gallery-case label="mês em exibição, hover em outro mês">
+            <ui-date-picker
+              class="w-64"
+              data-smz-auto-click
+              (click)="clickInner($event, 'input')"
+              dateFormat="dd/mm/yy"
+              [showOnFocus]="false"
+              [ngModel]="data"
             />
           </smz-gallery-case>
         </smz-gallery-section>
@@ -146,8 +197,27 @@ export class DatePickerGalleryEntryComponent {
   protected readonly maximo = new Date(2026, 2, 27);
   protected readonly invalido = new FormControl<Date | null>(null, Validators.required);
 
+  private readonly document = inject(DOCUMENT);
+  private monthViewOpened = false;
+
   constructor() {
     this.invalido.markAsDirty();
+    afterEveryRender(() => this.prepareOverlay());
+  }
+
+  /** Nas cenas de hover, troca a visão (cena `open-month`) e marca os alvos de `:hover` dentro do painel aberto. */
+  private prepareOverlay(): void {
+    const scene = this.scene();
+    const targets = OVERLAY_HOVER_TARGETS[scene];
+    const panel = targets == null ? null : this.document.querySelector<HTMLElement>('.cdk-overlay-container [data-smz-part="panel"]');
+    if (targets == null || panel == null) return;
+    if (scene === 'open-month' && !this.monthViewOpened) {
+      this.monthViewOpened = true;
+      panel.querySelector<HTMLElement>('[data-smz-part="title-month"]')?.click();
+
+      return;
+    }
+    for (const selector of targets) forceOverlayHover(panel, selector);
   }
 
   /** Repassa o clique automático da cena (feito no hospedeiro) ao gatilho interno do componente. */

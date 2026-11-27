@@ -24,11 +24,12 @@ import { SmzUiMenuItem } from '../types/menu-item';
 
 type MenuAnchor = Element | { x: number; y: number; width: number; height: number };
 
+/** O afastamento do gatilho vem da margem vertical do painel (token `menu.popup.offset`), nao de `offsetY`. */
 const POSITIONS = [
-  { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top', offsetY: 4 },
-  { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -4 },
-  { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top', offsetY: 4 },
-  { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom', offsetY: -4 },
+  { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+  { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
+  { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'top' },
+  { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'bottom' },
 ] as const;
 
 /**
@@ -46,7 +47,8 @@ const POSITIONS = [
       @if (item.routerLink) {
         <a
           role="menuitem"
-          class="flex w-full cursor-pointer items-center gap-2 rounded-control px-3 py-2 text-left text-ui-md text-ui-fg no-underline transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+          data-smz-part="item"
+          class="flex w-full cursor-pointer items-center gap-ui-menu-item rounded-ui-menu-item px-ui-menu-item-x py-ui-menu-item-y text-left text-ui-menu-item-size text-ui-menu-item no-underline transition-colors duration-ui-menu-item hover:bg-ui-menu-item-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-menu-item-focus disabled:cursor-not-allowed disabled:opacity-ui-menu-item-disabled"
           [routerLink]="item.routerLink"
           [queryParams]="item.queryParams"
           [fragment]="item.fragment"
@@ -60,7 +62,8 @@ const POSITIONS = [
       @else if (item.url) {
         <a
           role="menuitem"
-          class="flex w-full cursor-pointer items-center gap-2 rounded-control px-3 py-2 text-left text-ui-md text-ui-fg no-underline transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+          data-smz-part="item"
+          class="flex w-full cursor-pointer items-center gap-ui-menu-item rounded-ui-menu-item px-ui-menu-item-x py-ui-menu-item-y text-left text-ui-menu-item-size text-ui-menu-item no-underline transition-colors duration-ui-menu-item hover:bg-ui-menu-item-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-menu-item-focus disabled:cursor-not-allowed disabled:opacity-ui-menu-item-disabled"
           [href]="item.url"
           [attr.target]="item.target"
           [smzTooltip]="item.tooltip"
@@ -74,7 +77,8 @@ const POSITIONS = [
         <button
           type="button"
           role="menuitem"
-          class="flex w-full cursor-pointer items-center gap-2 rounded-control px-3 py-2 text-left text-ui-md text-ui-fg no-underline transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-50"
+          data-smz-part="item"
+          class="flex w-full cursor-pointer items-center gap-ui-menu-item rounded-ui-menu-item px-ui-menu-item-x py-ui-menu-item-y text-left text-ui-menu-item-size text-ui-menu-item no-underline transition-colors duration-ui-menu-item hover:bg-ui-menu-item-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-menu-item-focus disabled:cursor-not-allowed disabled:opacity-ui-menu-item-disabled"
           [disabled]="item.disabled"
           [smzTooltip]="item.tooltip"
           [ngClass]="item.styleClass"
@@ -96,29 +100,30 @@ const POSITIONS = [
         <span class="flex-1" [ngClass]="item.labelStyleClass">{{ item.label }}</span>
       }
       @if (item.badge) {
-        <span class="rounded-full bg-ui-primary px-1.5 text-ui-xs text-ui-on-primary" [ngClass]="item.badgeStyleClass">{{ item.badge }}</span>
+        <span data-smz-part="badge" class="rounded-ui-menu-badge bg-ui-menu-badge px-ui-menu-badge-x text-ui-menu-badge-size text-ui-menu-badge" [ngClass]="item.badgeStyleClass">{{ item.badge }}</span>
       }
     </ng-template>
 
     <ng-template #list>
       <div
         role="menu"
-        class="min-w-48 rounded-overlay border border-ui-line bg-ui-surface-2 p-1 font-ui text-ui-fg"
-        [class]="popup() ? 'shadow-overlay' : ''"
+        data-smz-part="root"
+        class="min-w-ui-menu-min rounded-ui-menu border border-ui-menu bg-ui-menu p-ui-menu font-ui text-ui-menu"
+        [class]="popup() ? 'shadow-ui-menu-popup' : ''"
         [ngClass]="styleClass()"
         [ngStyle]="style()"
       >
         @for (item of model(); track $index) {
           @if (item.visible !== false) {
             @if (item.separator) {
-              <div role="separator" class="my-1 h-px bg-ui-line"></div>
+              <div role="separator" data-smz-part="separator" class="my-1 h-px bg-ui-menu-separator"></div>
             }
             @else if (item.items && item.items.length) {
-              <div class="px-3 py-1.5 text-ui-xs font-medium text-ui-fg-muted" [smzTooltip]="item.tooltip">{{ item.label }}</div>
+              <div data-smz-part="group" class="px-ui-menu-group-x py-ui-menu-group-y text-ui-menu-group-size font-ui-menu-group text-ui-menu-group" [smzTooltip]="item.tooltip">{{ item.label }}</div>
               @for (child of item.items; track $index) {
                 @if (child.visible !== false) {
                   @if (child.separator) {
-                    <div role="separator" class="my-1 h-px bg-ui-line"></div>
+                    <div role="separator" data-smz-part="separator" class="my-1 h-px bg-ui-menu-separator"></div>
                   }
                   @else {
                     <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: child }" />
@@ -213,6 +218,7 @@ export class SmzMenuListComponent implements OnDestroy {
         .withPositions([...POSITIONS])
         .withPush(true),
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
+      panelClass: 'my-ui-menu-popup-offset',
     });
 
     if (this.autoZIndex()) SmzZIndex.set('menu', this.overlayRef.hostElement, 1000 + this.baseZIndex());

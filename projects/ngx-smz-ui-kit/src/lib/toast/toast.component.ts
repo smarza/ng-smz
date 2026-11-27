@@ -67,39 +67,39 @@ interface ToastTone {
  */
 const TOAST_TONE: Record<SmzSeverity, ToastTone> = {
   primary: {
-    card: 'border-ui-primary/40 bg-[linear-gradient(rgb(var(--smz-color-primary)/0.07),rgb(var(--smz-color-primary)/0.07))]',
-    solid: 'bg-ui-primary text-ui-on-primary',
+    card: 'border-ui-toast-primary bg-[linear-gradient(rgb(var(--smz-color-primary)/0.07),rgb(var(--smz-color-primary)/0.07))]',
+    solid: 'bg-ui-toast-primary-solid text-ui-toast-primary-solid',
     track: 'bg-ui-primary/20',
-    fill: 'bg-ui-primary',
-    action: 'border-ui-primary/50 hover:bg-ui-primary/15',
+    fill: 'bg-ui-toast-primary-solid',
+    action: 'border-ui-toast-primary-action hover:bg-ui-toast-primary-action-hover',
   },
   secondary: {
-    card: 'border-ui-line-strong bg-[linear-gradient(rgb(var(--smz-color-fg-muted)/0.07),rgb(var(--smz-color-fg-muted)/0.07))]',
-    solid: 'bg-ui-fg-muted text-ui-surface-1',
+    card: 'border-ui-toast-secondary bg-[linear-gradient(rgb(var(--smz-color-fg-muted)/0.07),rgb(var(--smz-color-fg-muted)/0.07))]',
+    solid: 'bg-ui-toast-secondary-solid text-ui-toast-secondary-solid',
     track: 'bg-ui-fg-muted/20',
-    fill: 'bg-ui-fg-muted',
-    action: 'border-ui-line-strong hover:bg-ui-fg-muted/15',
+    fill: 'bg-ui-toast-secondary-solid',
+    action: 'border-ui-toast-secondary-action hover:bg-ui-toast-secondary-action-hover',
   },
   success: {
-    card: 'border-ui-success/40 bg-[linear-gradient(rgb(var(--smz-color-success)/0.07),rgb(var(--smz-color-success)/0.07))]',
-    solid: 'bg-ui-success text-ui-on-success',
+    card: 'border-ui-toast-success bg-[linear-gradient(rgb(var(--smz-color-success)/0.07),rgb(var(--smz-color-success)/0.07))]',
+    solid: 'bg-ui-toast-success-solid text-ui-toast-success-solid',
     track: 'bg-ui-success/20',
-    fill: 'bg-ui-success',
-    action: 'border-ui-success/50 hover:bg-ui-success/15',
+    fill: 'bg-ui-toast-success-solid',
+    action: 'border-ui-toast-success-action hover:bg-ui-toast-success-action-hover',
   },
   warning: {
-    card: 'border-ui-warning/50 bg-[linear-gradient(rgb(var(--smz-color-warning)/0.09),rgb(var(--smz-color-warning)/0.09))]',
-    solid: 'bg-ui-warning text-ui-on-warning',
+    card: 'border-ui-toast-warning bg-[linear-gradient(rgb(var(--smz-color-warning)/0.09),rgb(var(--smz-color-warning)/0.09))]',
+    solid: 'bg-ui-toast-warning-solid text-ui-toast-warning-solid',
     track: 'bg-ui-warning/25',
-    fill: 'bg-ui-warning',
-    action: 'border-ui-warning/60 hover:bg-ui-warning/15',
+    fill: 'bg-ui-toast-warning-solid',
+    action: 'border-ui-toast-warning-action hover:bg-ui-toast-warning-action-hover',
   },
   danger: {
-    card: 'border-ui-danger/40 bg-[linear-gradient(rgb(var(--smz-color-danger)/0.07),rgb(var(--smz-color-danger)/0.07))]',
-    solid: 'bg-ui-danger text-ui-on-danger',
+    card: 'border-ui-toast-danger bg-[linear-gradient(rgb(var(--smz-color-danger)/0.07),rgb(var(--smz-color-danger)/0.07))]',
+    solid: 'bg-ui-toast-danger-solid text-ui-toast-danger-solid',
     track: 'bg-ui-danger/20',
-    fill: 'bg-ui-danger',
-    action: 'border-ui-danger/50 hover:bg-ui-danger/15',
+    fill: 'bg-ui-toast-danger-solid',
+    action: 'border-ui-toast-danger-action hover:bg-ui-toast-danger-action-hover',
   },
 };
 
@@ -240,7 +240,8 @@ export class SmzToastEnterDirective {
     <div #layer popover="manual" class="pointer-events-none fixed inset-0 m-0 h-full w-full overflow-visible border-0 bg-transparent p-0">
     <div
       #stack
-      class="pointer-events-none fixed z-[2000] flex w-96 max-w-[95vw] flex-col"
+      data-smz-part="stack"
+      class="pointer-events-none fixed z-ui-toast flex w-ui-toast max-w-ui-toast-max flex-col"
       [class]="positionClasses()"
       [ngClass]="styleClass()"
       [ngStyle]="style()"
@@ -252,9 +253,11 @@ export class SmzToastEnterDirective {
     >
       @for (message of shownMessages(); track message.id) {
         <!-- O espaco entre toasts e padding do slot (nao gap): o mouse atravessa a pilha sem "sair" dela. -->
-        <div class="pointer-events-auto w-full pb-2" data-part="slot" [attr.data-toast-id]="message.id">
+        <div class="pointer-events-auto w-full pb-ui-toast-slot" data-part="slot" [attr.data-toast-id]="message.id">
           <div
-            class="relative flex touch-pan-y items-start gap-3 overflow-hidden rounded-overlay border bg-ui-surface-2 py-3 pl-3.5 pr-3 font-ui text-ui-fg shadow-[0_12px_32px_-8px_rgb(0_0_0/0.28),0_2px_8px_rgb(0_0_0/0.08)]"
+            data-smz-part="card"
+            class="relative flex touch-pan-y items-start gap-ui-toast-card overflow-hidden rounded-ui-toast-card border bg-ui-toast-card
+              py-ui-toast-card-y pl-ui-toast-card-start-x pr-ui-toast-card-x font-ui text-ui-toast-card shadow-ui-toast-card"
             [class]="tone(message).card"
             [ngClass]="message.styleClass"
             [style.padding-bottom.px]="hasLife(message) ? 15 : null"
@@ -271,7 +274,7 @@ export class SmzToastEnterDirective {
             (pointercancel)="onPointerUp($event, message)"
           >
             @if (message.loading) {
-              <span class="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center text-ui-fg-muted" data-part="icon">
+              <span class="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center text-ui-toast-spinner" data-part="icon">
                 <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] animate-spin" fill="none" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" />
                   <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
@@ -279,9 +282,9 @@ export class SmzToastEnterDirective {
               </span>
             }
             @else {
-              <span class="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full" data-part="icon" [class]="tone(message).solid">
+              <span class="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-ui-toast-icon" data-part="icon" [class]="tone(message).solid">
                 @if (message.icon) {
-                  <i class="text-[14px] leading-none" [class]="message.icon" aria-hidden="true"></i>
+                  <i class="text-ui-toast-icon-size leading-none" [class]="message.icon" aria-hidden="true"></i>
                 }
                 @else {
                   <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true">
@@ -306,9 +309,9 @@ export class SmzToastEnterDirective {
               </span>
             }
 
-            <div class="flex min-w-0 flex-1 flex-col gap-px self-center" [ngClass]="message.contentStyleClass">
+            <div data-smz-part="content" class="flex min-w-0 flex-1 flex-col gap-px self-center" [ngClass]="message.contentStyleClass">
               @if (message.summary) {
-                <div class="flex items-center gap-2 text-ui-md font-semibold" data-part="summary">
+                <div class="flex items-center gap-ui-toast-summary text-ui-toast-summary-size font-ui-toast-summary" data-part="summary">
                   <span class="min-w-0 [overflow-wrap:anywhere]">{{ message.summary }}</span>
                   @if ((message.count ?? 1) > 1) {
                     <span data-part="count" [class]="countClasses(message)" [attr.aria-label]="message.count + ' vezes'">×{{ message.count }}</span>
@@ -316,7 +319,7 @@ export class SmzToastEnterDirective {
                 </div>
               }
               @if (message.detail) {
-                <div class="text-ui-sm [overflow-wrap:anywhere]" data-part="detail" [class]="message.summary ? 'text-ui-fg-muted' : 'text-ui-fg'">
+                <div class="text-ui-toast-detail-size [overflow-wrap:anywhere]" data-part="detail" [class]="message.summary ? 'text-ui-toast-detail' : 'text-ui-toast-card'">
                   {{ message.detail }}
                   @if (!message.summary && (message.count ?? 1) > 1) {
                     <span data-part="count" [class]="'ml-1 ' + countClasses(message)" [attr.aria-label]="message.count + ' vezes'">×{{ message.count }}</span>
@@ -326,8 +329,9 @@ export class SmzToastEnterDirective {
               @if (message.action; as action) {
                 <button
                   type="button"
-                  class="mt-2 cursor-pointer self-start rounded-control border bg-transparent px-2.5 py-0.5 text-ui-sm font-semibold text-ui-fg transition-colors duration-ui
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+                  class="mt-2 cursor-pointer self-start rounded-ui-toast-action border bg-transparent px-ui-toast-action-x py-ui-toast-action-y
+                    text-ui-toast-action-size font-ui-toast-action text-ui-toast-action transition-colors duration-ui-toast-action
+                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-toast-focus"
                   data-part="action"
                   [class]="tone(message).action"
                   (click)="runAction(message)"
@@ -338,8 +342,9 @@ export class SmzToastEnterDirective {
             @if (message.closable !== false) {
               <button
                 type="button"
-                class="inline-flex h-[26px] w-[26px] shrink-0 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui
-                  hover:bg-ui-fg/10 hover:text-ui-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+                data-smz-part="close"
+                class="inline-flex h-[26px] w-[26px] shrink-0 cursor-pointer items-center justify-center rounded-ui-toast-close text-ui-toast-close transition-colors duration-ui-toast-close
+                  hover:bg-ui-toast-close-hover hover:text-ui-toast-close-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-toast-focus"
                 aria-label="Fechar"
                 (click)="close(message)"
               >
@@ -453,7 +458,7 @@ export class SmzToastContainerComponent {
   }
 
   protected countClasses(message: SmzToastMessage): string {
-    return `inline-block shrink-0 rounded-full px-[7px] font-ui-mono text-[11px] font-medium leading-[18px] ${this.tone(message).solid}`;
+    return `inline-block shrink-0 rounded-ui-toast-count px-ui-toast-count-x font-ui-mono text-ui-toast-count-size font-ui-toast-count leading-ui-toast-count ${this.tone(message).solid}`;
   }
 
   protected iconOf(message: SmzToastMessage): SmzSeverity {

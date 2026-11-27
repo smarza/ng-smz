@@ -27,10 +27,10 @@ import { smzInheritThemeScope } from '../theme/theme-scope';
 export type SmzDrawerPosition = 'left' | 'right' | 'top' | 'bottom' | 'full';
 
 const PANEL_BY_POSITION: Record<SmzDrawerPosition, string> = {
-  left: 'h-screen w-80 max-w-full',
-  right: 'h-screen w-80 max-w-full',
-  top: 'h-80 max-h-full w-screen',
-  bottom: 'h-80 max-h-full w-screen',
+  left: 'h-screen w-ui-drawer max-w-full',
+  right: 'h-screen w-ui-drawer max-w-full',
+  top: 'h-ui-drawer max-h-full w-screen',
+  bottom: 'h-ui-drawer max-h-full w-screen',
   full: 'h-screen w-screen',
 };
 
@@ -48,20 +48,22 @@ const PANEL_BY_POSITION: Record<SmzDrawerPosition, string> = {
       <aside
         role="dialog"
         aria-modal="true"
-        class="pointer-events-auto flex flex-col border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
+        data-smz-part="root"
+        class="pointer-events-auto flex flex-col border-ui-drawer bg-ui-drawer font-ui text-ui-drawer shadow-ui-drawer"
         [class]="panelClasses()"
         [ngStyle]="style()"
       >
         @if (headerTemplate(); as headerTpl) {
-          <div class="border-b border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
+          <div data-smz-part="header" class="border-b border-ui-drawer-header px-ui-drawer-header-x py-ui-drawer-header-y"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
         }
         @else if (header() || showCloseIcon()) {
-          <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3">
-            <span class="text-ui-lg font-medium">{{ header() }}</span>
+          <div data-smz-part="header" class="flex items-center justify-between gap-ui-drawer-header border-b border-ui-drawer-header px-ui-drawer-header-x py-ui-drawer-header-y">
+            <span data-smz-part="title" class="text-ui-drawer-title-size font-ui-drawer-title">{{ header() }}</span>
             @if (showCloseIcon()) {
               <button
                 type="button"
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+                data-smz-part="close"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-drawer-close text-ui-drawer-close transition-colors duration-ui-drawer-close hover:bg-ui-drawer-close-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-drawer-close-focus"
                 aria-label="Fechar"
                 (click)="close()"
               >
@@ -72,9 +74,9 @@ const PANEL_BY_POSITION: Record<SmzDrawerPosition, string> = {
             }
           </div>
         }
-        <div class="min-h-0 flex-1 overflow-auto"><ng-content /></div>
+        <div data-smz-part="content" class="min-h-0 flex-1 overflow-auto"><ng-content /></div>
         @if (footerTemplate(); as footerTpl) {
-          <div class="border-t border-ui-line px-4 py-3"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
+          <div data-smz-part="footer" class="border-t border-ui-drawer-footer px-ui-drawer-footer-x py-ui-drawer-footer-y"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
         }
       </aside>
     </ng-template>

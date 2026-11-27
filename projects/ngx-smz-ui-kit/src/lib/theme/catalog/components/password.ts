@@ -1,0 +1,56 @@
+import { SmzTokenGroup } from '../token.models';
+import { color, dimension, duration, number } from './helpers';
+
+/** Tokens de `ui-password`. */
+export const PASSWORD_TOKENS = {
+  background: color('{color.surface.1}', 'Fundo do campo de senha.'),
+  color: color('{color.fg.default}', 'Texto digitado no campo de senha.'),
+  borderColor: color('{color.line.strong}', 'Borda do campo de senha.'),
+  radius: dimension('{radius.control}', 'Raio do campo de senha.'),
+  height: dimension('{control.height.md}', 'Altura do campo de senha.'),
+  paddingX: dimension('{input.paddingX.md}', 'Padding horizontal do campo de senha.'),
+  fontSize: dimension('{text.md}', 'Tamanho de fonte do campo de senha.'),
+  duration: duration('{duration.default}', 'Duração da transição de cor do campo de senha.'),
+  placeholder: {
+    color: color('{color.fg.subtle}', 'Texto de placeholder do campo de senha.'),
+  },
+  focus: {
+    borderColor: color('{color.focus}', 'Borda do campo de senha em foco.'),
+    ringColor: color('{color.focus}', 'Anel de foco do campo de senha.'),
+  },
+  invalid: {
+    borderColor: color('{color.danger.default}', 'Borda do campo de senha quando o controle está inválido e sujo.'),
+  },
+  disabled: {
+    opacity: number('{opacity.disabled}', 'Opacidade do campo de senha desabilitado.'),
+  },
+  toggle: {
+    radius: dimension('{radius.control}', 'Raio do lado direito do botão que mostra ou oculta a senha.'),
+    color: color('{color.fg.muted}', 'Ícone do botão que mostra ou oculta a senha.'),
+    hover: {
+      color: color('{color.fg.default}', 'Ícone do botão que mostra ou oculta a senha sob o ponteiro.'),
+    },
+    disabled: {
+      opacity: number('{opacity.disabled}', 'Opacidade do botão que mostra ou oculta a senha no campo desabilitado.'),
+    },
+  },
+  meter: {
+    height: dimension('0.25rem', 'Altura do medidor de força da senha.'),
+    radius: dimension('{radius.pill}', 'Raio do trilho e do preenchimento do medidor de força da senha.'),
+    background: color('{color.surface.3}', 'Fundo do trilho do medidor de força da senha.'),
+    duration: duration('{duration.default}', 'Duração da transição do preenchimento do medidor de força da senha.'),
+    weak: {
+      background: color('{color.danger.default}', 'Preenchimento do medidor de força para senha fraca.'),
+    },
+    medium: {
+      background: color('{color.warning.default}', 'Preenchimento do medidor de força para senha média.'),
+    },
+    strong: {
+      background: color('{color.success.default}', 'Preenchimento do medidor de força para senha forte.'),
+    },
+  },
+  label: {
+    color: color('{color.fg.muted}', 'Texto do rótulo abaixo do medidor de força da senha.'),
+    fontSize: dimension('{text.xs}', 'Tamanho de fonte do rótulo abaixo do medidor de força da senha.'),
+  },
+} satisfies SmzTokenGroup;

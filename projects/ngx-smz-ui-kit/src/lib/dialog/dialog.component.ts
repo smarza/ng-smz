@@ -47,22 +47,28 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
         role="dialog"
         aria-modal="true"
         [attr.aria-label]="header() || null"
-        class="pointer-events-auto flex flex-col border border-ui-line bg-ui-surface-2 font-ui text-ui-fg shadow-overlay"
-        [class]="(maximized() ? 'h-screen w-screen max-h-none max-w-none rounded-none ' : 'max-h-[90vh] max-w-[95vw] rounded-overlay ') + (resizable() && !maximized() ? 'resize overflow-auto ' : '') + (styleClass() ?? '')"
+        data-smz-part="root"
+        class="pointer-events-auto flex flex-col border border-ui-dialog bg-ui-dialog font-ui text-ui-dialog shadow-ui-dialog"
+        [class]="(maximized() ? 'h-screen w-screen max-h-none max-w-none rounded-none ' : 'max-h-ui-dialog-max max-w-ui-dialog-max rounded-ui-dialog ') + (resizable() && !maximized() ? 'resize overflow-auto ' : '') + (styleClass() ?? '')"
         [ngStyle]="maximized() ? null : sizing().rest"
         [style.width]="!maximized() && sizing().pane.width ? '100%' : null"
         [style.height]="!maximized() && sizing().pane.height ? '100%' : null"
         [style.transform]="maximized() || (dx() === 0 && dy() === 0) ? null : 'translate(' + dx() + 'px, ' + dy() + 'px)'"
       >
         @if (headerFullTemplate(); as fullTpl) {
-          <div class="border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
+          <div data-smz-part="header" class="border-b border-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
             <ng-container [ngTemplateOutlet]="fullTpl" />
           </div>
         }
         @else if (header() || headerTemplate() || closable() || maximizable()) {
-          <div class="flex items-center justify-between gap-4 border-b border-ui-line px-4 py-3" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
+          <div
+            data-smz-part="header"
+            class="flex items-center justify-between gap-ui-dialog-header border-b border-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y"
+            [class.cursor-move]="draggable() && !maximized()"
+            (pointerdown)="startDrag($event)"
+          >
             @if (header()) {
-              <span class="min-w-0 text-ui-lg font-medium">{{ header() }}</span>
+              <span data-smz-part="title" class="min-w-0 text-ui-dialog-title-size font-ui-dialog-title">{{ header() }}</span>
             }
             <!-- smzTemplate="header": acoes extras ao lado do titulo; maximizar/restaurar e fechar continuam na barra.
                  O titulo pode encolher/quebrar (min-w-0): com shrink-0 ele empurrava os botoes para fora do dialog em 375px (#53 follow-up). -->
@@ -71,9 +77,15 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
                 <ng-container [ngTemplateOutlet]="headerTpl" />
               }
             </div>
-            <div class="flex shrink-0 items-center gap-1">
+            <div data-smz-part="actions" class="flex shrink-0 items-center gap-ui-dialog-actions">
             @if (maximizable()) {
-              <button type="button" class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus" [attr.aria-label]="maximized() ? 'Restaurar' : 'Maximizar'" (click)="maximize()">
+              <button
+                type="button"
+                data-smz-part="maximize"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
+                [attr.aria-label]="maximized() ? 'Restaurar' : 'Maximizar'"
+                (click)="maximize()"
+              >
                 <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true">
                   @if (maximized()) { <path d="M5 3h8v8M3 5h8v8H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /> } @else { <rect x="3" y="3" width="10" height="10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /> }
                 </svg>
@@ -82,7 +94,8 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
             @if (closable()) {
               <button
                 type="button"
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ui-fg-muted transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus"
+                data-smz-part="close"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
                 aria-label="Fechar"
                 (click)="close()"
               >
@@ -94,9 +107,9 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
             </div>
           </div>
         }
-        <div class="min-h-0 flex-1 overflow-auto p-4"><ng-content /></div>
+        <div data-smz-part="content" class="min-h-0 flex-1 overflow-auto p-ui-dialog-content"><ng-content /></div>
         @if (footerTemplate(); as footerTpl) {
-          <div class="flex justify-end gap-2 border-t border-ui-line px-4 py-3">
+          <div data-smz-part="footer" class="flex justify-end gap-ui-dialog-footer border-t border-ui-dialog-footer px-ui-dialog-footer-x py-ui-dialog-footer-y">
             <ng-container [ngTemplateOutlet]="footerTpl" />
           </div>
         }

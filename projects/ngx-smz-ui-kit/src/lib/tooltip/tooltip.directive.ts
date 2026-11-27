@@ -134,24 +134,24 @@ function sideOf(position: ConnectionPositionPair): SmzTooltipSide {
 
 /** Cores por variante/severidade. Strings literais para o Tailwind encontrar no scan. */
 const VARIANT_TONE: Record<SmzTooltipVariant, string> = {
-  dark: 'border-transparent bg-ui-fg text-ui-surface-1',
-  light: 'border-ui-line-strong bg-ui-surface-2 text-ui-fg',
+  dark: 'border-ui-tooltip-dark bg-ui-tooltip-dark text-ui-tooltip-dark',
+  light: 'border-ui-tooltip-light bg-ui-tooltip-light text-ui-tooltip-light',
 };
 const VARIANT_MUTED: Record<SmzTooltipVariant, string> = {
-  dark: 'text-ui-surface-1/75',
-  light: 'text-ui-fg-muted',
+  dark: 'text-ui-tooltip-dark-description',
+  light: 'text-ui-tooltip-light-description',
 };
 const VARIANT_KEY: Record<SmzTooltipVariant, string> = {
-  dark: 'bg-ui-surface-1/15',
-  light: 'bg-ui-surface-3',
+  dark: 'bg-ui-tooltip-dark-key',
+  light: 'bg-ui-tooltip-light-key',
 };
-/** `success` usa o tom `-hover` (mais escuro): branco sobre o tom base fica abaixo de 4.5:1. */
+/** `success` usa o tom `-hover` (mais escuro) no padrao do token: branco sobre o tom base fica abaixo de 4.5:1. */
 const SEVERITY_TONE: Record<SmzSeverity, string> = {
-  primary: 'border-transparent bg-ui-primary text-ui-on-primary',
-  secondary: 'border-ui-line-strong bg-ui-surface-3 text-ui-fg',
-  success: 'border-transparent bg-ui-success-hover text-ui-on-success',
-  warning: 'border-transparent bg-ui-warning text-ui-on-warning',
-  danger: 'border-transparent bg-ui-danger text-ui-on-danger',
+  primary: 'border-ui-tooltip-primary bg-ui-tooltip-primary text-ui-tooltip-primary',
+  secondary: 'border-ui-tooltip-secondary bg-ui-tooltip-secondary text-ui-tooltip-secondary',
+  success: 'border-ui-tooltip-success bg-ui-tooltip-success text-ui-tooltip-success',
+  warning: 'border-ui-tooltip-warning bg-ui-tooltip-warning text-ui-tooltip-warning',
+  danger: 'border-ui-tooltip-danger bg-ui-tooltip-danger text-ui-tooltip-danger',
 };
 
 /** Lado do host: a area transparente que liga o host ao tooltip, para o mouse atravessar sem fechar. */
@@ -226,6 +226,7 @@ let nextId = 0;
   template: `
     <div
       role="tooltip"
+      data-smz-part="root"
       class="smz-tooltip"
       [id]="tooltipId()"
       [class]="classes()"
@@ -241,10 +242,10 @@ let nextId = 0;
       }
       @else {
         @if (title()) {
-          <div class="font-semibold" data-part="title">{{ title() }}</div>
+          <div class="font-ui-tooltip-title" data-part="title" data-smz-part="title">{{ title() }}</div>
         }
         @if (text() || keys().length > 0) {
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-ui-tooltip">
             @if (escape()) {
               <span data-part="text" [class]="textClasses()">{{ text() }}</span>
             }
@@ -252,9 +253,9 @@ let nextId = 0;
               <span data-part="text" [class]="textClasses()" [innerHTML]="text()"></span>
             }
             @if (keys().length > 0) {
-              <span class="ml-auto inline-flex flex-none gap-[3px]" data-part="shortcut">
+              <span class="ml-auto inline-flex flex-none gap-ui-tooltip-shortcut" data-part="shortcut" data-smz-part="shortcut">
                 @for (key of keys(); track $index) {
-                  <kbd class="rounded px-[5px] font-ui-mono text-[11px] leading-[18px]" [class]="keyClasses()">{{ key }}</kbd>
+                  <kbd data-smz-part="key" class="rounded-ui-tooltip-key px-ui-tooltip-key-x font-ui-mono text-ui-tooltip-key-size leading-ui-tooltip-key" [class]="keyClasses()">{{ key }}</kbd>
                 }
               </span>
             }
@@ -294,8 +295,8 @@ export class SmzTooltipComponent {
     const tone = this.tone();
     const rich = !!this.title() || !!this.template();
     return [
-      'w-max max-w-[min(280px,calc(100vw-16px))] rounded-control border font-ui text-ui-sm leading-snug shadow-overlay',
-      rich ? 'px-3 py-2' : 'px-2.5 py-1.5',
+      'w-max max-w-ui-tooltip-max rounded-ui-tooltip border font-ui text-ui-tooltip-size leading-snug shadow-ui-tooltip',
+      rich ? 'px-ui-tooltip-rich-x py-ui-tooltip-rich-y' : 'px-ui-tooltip-x py-ui-tooltip-y',
       tone ? SEVERITY_TONE[tone] : VARIANT_TONE[this.variant()],
       this.styleClass() ?? '',
     ].join(' ');
@@ -304,7 +305,7 @@ export class SmzTooltipComponent {
   /** Com titulo, o texto vira descricao em tom mais suave (so nas variantes; nas severidades herda a cor). */
   protected readonly textClasses = computed(() => (this.title() && !this.tone() ? VARIANT_MUTED[this.variant()] : ''));
 
-  protected readonly keyClasses = computed(() => (this.tone() ? 'bg-black/15' : VARIANT_KEY[this.variant()]));
+  protected readonly keyClasses = computed(() => (this.tone() ? 'bg-ui-tooltip-severity-key' : VARIANT_KEY[this.variant()]));
 
   protected readonly bridgeStyle = computed(() => {
     const side = this.side();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterEveryRender, computed, inject } from '@angular/core';
 import { SmzButtonComponent, SmzMessageService, SmzToastContainerComponent, SmzToastMessage, SmzToastPosition } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
@@ -35,6 +35,14 @@ const SCENES: ToastScene[] = [
   { id: 'loading', label: 'carregando (spinner, sem fechar)', button: 'Abrir carregando' },
   { id: 'grouped', label: 'mensagens repetidas agrupadas (contador)', button: 'Abrir agrupados' },
   { id: 'positions', label: 'um contêiner em cada posição', button: 'Abrir posições' },
+];
+
+/**
+ * Cenas que não têm gatilho na cena `default`: `action-hover` repete a cena `action` com o ponteiro em cada botão de
+ * ação e ponteiro e foco no primeiro botão fechar.
+ */
+const STATE_SCENES: ToastScene[] = [
+  { id: 'action-hover', label: 'hover no botão de ação de cada severidade; hover e foco no botão fechar', button: 'Abrir com ação' },
 ];
 
 /**
@@ -75,14 +83,35 @@ const SCENES: ToastScene[] = [
 export class ToastGalleryEntryComponent {
   protected readonly scene = inject(SMZ_GALLERY_SCENE);
   protected readonly scenes = SCENES;
-  protected readonly current = computed<ToastScene | null>(() => SCENES.find((item) => item.id === this.scene()) ?? null);
+  protected readonly current = computed<ToastScene | null>(() => [...SCENES, ...STATE_SCENES].find((item) => item.id === this.scene()) ?? null);
   protected readonly key = KEY;
   protected readonly positions = POSITIONS;
 
   private readonly messages = inject(SmzMessageService);
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   constructor() {
     inject(DestroyRef).onDestroy(() => this.clear());
+    afterEveryRender(() => this.forceButtonStates());
+  }
+
+  /**
+   * Cena `action-hover`: os toasts ficam fora de `<smz-gallery-case>`, onde `force` não alcança. O elemento pai de
+   * cada botão recebe os mesmos atributos que o caso da galeria usa, e a captura força os pseudo-estados neles.
+   */
+  private forceButtonStates(): void {
+    if (this.scene() !== 'action-hover') return;
+    const root = this.host.nativeElement;
+    for (const content of Array.from(root.querySelectorAll<HTMLElement>('[data-smz-part="content"]:not([data-smz-force])'))) {
+      content.setAttribute('data-smz-force', 'hover');
+      content.setAttribute('data-smz-force-target', '[data-part="action"]');
+    }
+    const card = root.querySelector<HTMLElement>('[data-smz-part="card"]');
+    if (card != null && !card.hasAttribute('data-smz-force')) {
+      card.setAttribute('data-smz-force', 'hover focus-visible');
+      card.setAttribute('data-smz-force-target', '[data-smz-part="close"]');
+    }
   }
 
   protected keyOf(position: SmzToastPosition): string {
@@ -119,6 +148,7 @@ export class ToastGalleryEntryComponent {
       ]);
       break;
     case 'action':
+    case 'action-hover':
       this.messages.addAll([
         sticky({ severity: 'info', summary: 'Relatório pronto', detail: 'O relatório mensal foi gerado.', action: { label: 'Abrir', callback: noop, closeOnClick: false } }),
         sticky({ severity: 'success', summary: 'Registro excluído', detail: 'Cliente Maria Souza removido.', action: { label: 'Desfazer', callback: noop, closeOnClick: false } }),

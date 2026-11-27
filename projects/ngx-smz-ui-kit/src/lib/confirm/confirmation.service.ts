@@ -28,13 +28,13 @@ export interface SmzConfirmation {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SmzButtonComponent],
   template: `
-    <div class="flex items-start gap-3 font-ui text-ui-md text-ui-fg">
+    <div data-smz-part="confirm" class="flex items-start gap-ui-dialog-confirm font-ui text-ui-dialog-confirm-size text-ui-dialog-confirm">
       @if (options.icon) {
-        <i [class]="options.icon + ' mt-0.5 text-ui-xl text-ui-warning'" aria-hidden="true"></i>
+        <i [class]="options.icon + ' mt-0.5 text-ui-dialog-confirm-icon-size text-ui-dialog-confirm-icon'" aria-hidden="true"></i>
       }
       <p class="m-0 flex-1">{{ options.message }}</p>
     </div>
-    <div class="mt-5 flex justify-end gap-2">
+    <div data-smz-part="confirm-actions" class="mt-5 flex justify-end gap-ui-dialog-confirm-actions">
       @if (options.rejectVisible !== false) {
         <button smzButton type="button" severity="secondary" variant="outlined" [label]="options.rejectLabel ?? 'Não'" (click)="close(false)"></button>
       }
