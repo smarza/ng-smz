@@ -79,6 +79,7 @@ var SMZ_TOKEN_GALLERY_ENTRIES = {
   "layout": ["layout-shell", "layout-topbar", "layout-menu", "layout-footer"],
   "layout-errors": ["layout-errors"],
   "configurator": ["layout-configurator"],
+  "theme-editor": ["smz-theme-editor"],
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
   "access": []
@@ -2491,6 +2492,68 @@ var TAG_TOKENS = {
   }))
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/theme-editor.ts
+var THEME_EDITOR_TOKENS = {
+  zIndex: number("900", "Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit."),
+  width: dimension("26.875rem", "Largura do painel do editor de tema ancorado à direita."),
+  background: color("{color.surface.1}", "Fundo do painel do editor de tema."),
+  color: color("{color.fg.default}", "Texto do painel do editor de tema."),
+  borderColor: color("{color.line.strong}", "Borda entre o painel do editor de tema e o app."),
+  sheet: {
+    height: dimension("66vh", "Altura do painel do editor de tema quando vira folha inferior (tela estreita)."),
+    shadow: shadow("{shadow.overlay}", "Sombra do painel do editor de tema como folha inferior, sobre o app.")
+  },
+  header: {
+    paddingX: dimension("0.875rem", "Espaço horizontal interno do cabeçalho do editor de tema."),
+    paddingY: dimension("0.625rem", "Espaço vertical interno do cabeçalho do editor de tema."),
+    gap: dimension("0.375rem", "Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema."),
+    borderColor: color("{color.line.default}", "Linha sob o cabeçalho do editor de tema.")
+  },
+  title: {
+    fontSize: dimension("{text.lg}", "Tamanho da fonte do título do editor de tema."),
+    fontWeight: fontWeight("600", "Peso da fonte do título do editor de tema.")
+  },
+  status: {
+    gap: dimension("0.375rem", "Espaço entre o marcador e o texto do estado do rascunho."),
+    fontSize: dimension("{text.xs}", "Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema."),
+    fontWeight: fontWeight("500", "Peso da fonte do estado do rascunho."),
+    color: color("{color.fg.muted}", "Texto do estado do rascunho.")
+  },
+  statusDot: {
+    size: dimension("0.5rem", "Diâmetro do marcador do estado do rascunho."),
+    radius: dimension("{radius.pill}", "Raio do marcador do estado do rascunho."),
+    background: color("{color.fg.subtle}", "Marcador do estado do rascunho quando não há alterações."),
+    draft: {
+      background: color("{color.warning.default}", "Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema.")
+    },
+    saved: {
+      background: color("{color.success.default}", "Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema.")
+    }
+  },
+  body: {
+    paddingX: dimension("0.875rem", "Espaço horizontal interno do corpo (aba ativa) do editor de tema."),
+    paddingY: dimension("0.75rem", "Espaço vertical interno do corpo do editor de tema."),
+    gap: dimension("0.75rem", "Espaço entre os blocos do corpo do editor de tema.")
+  },
+  launcherBadge: {
+    background: color("{color.warning.default}", "Fundo do selo DEV do botão que abre o editor de tema."),
+    color: color("{color.warning.contrast}", "Texto do selo DEV do botão que abre o editor de tema."),
+    fontSize: dimension("0.5625rem", "Tamanho da fonte do selo DEV do botão que abre o editor de tema."),
+    fontWeight: fontWeight("700", "Peso da fonte do selo DEV do botão que abre o editor de tema."),
+    radius: dimension("{radius.pill}", "Raio do selo DEV do botão que abre o editor de tema."),
+    paddingX: dimension("0.25rem", "Espaço horizontal interno do selo DEV do botão que abre o editor de tema.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/theme-editor-authoring.ts
+var THEME_EDITOR_AUTHORING_TOKENS = {};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/theme-editor-preview.ts
+var THEME_EDITOR_PREVIEW_TOKENS = {};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/theme-editor-workflow.ts
+var THEME_EDITOR_WORKFLOW_TOKENS = {};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/timeline.ts
 var TIMELINE_TOKENS = {
   color: color("{color.fg.default}", "Texto da linha do tempo."),
@@ -3045,6 +3108,8 @@ var SMZ_COMPONENT_TOKENS = {
   table: TABLE_TOKENS,
   tabs: TABS_TOKENS,
   tag: TAG_TOKENS,
+  // One group in four files, so each area of the editor grows in its own file.
+  themeEditor: { ...THEME_EDITOR_TOKENS, ...THEME_EDITOR_AUTHORING_TOKENS, ...THEME_EDITOR_PREVIEW_TOKENS, ...THEME_EDITOR_WORKFLOW_TOKENS },
   timeline: TIMELINE_TOKENS,
   toast: TOAST_TOKENS,
   toggleSwitch: TOGGLE_SWITCH_TOKENS,

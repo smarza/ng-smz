@@ -5129,6 +5129,88 @@ export interface SmzComponentsTheme {
       color?: string;
     };
   };
+  themeEditor?: {
+    /** Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit. Padrão: `900`. Variável CSS: `--smz-theme-editor-z-index`. */
+    zIndex?: string;
+    /** Largura do painel do editor de tema ancorado à direita. Padrão: `26.875rem`. Variável CSS: `--smz-theme-editor-width`. */
+    width?: string;
+    /** Fundo do painel do editor de tema. Padrão: `{color.surface.1}`. Variável CSS: `--smz-theme-editor-background`. */
+    background?: string;
+    /** Texto do painel do editor de tema. Padrão: `{color.fg.default}`. Variável CSS: `--smz-theme-editor-color`. */
+    color?: string;
+    /** Borda entre o painel do editor de tema e o app. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-border-color`. */
+    borderColor?: string;
+    sheet?: {
+      /** Altura do painel do editor de tema quando vira folha inferior (tela estreita). Padrão: `66vh`. Variável CSS: `--smz-theme-editor-sheet-height`. */
+      height?: string;
+      /** Sombra do painel do editor de tema como folha inferior, sobre o app. Padrão: `{shadow.overlay}`. Variável CSS: `--smz-theme-editor-sheet-shadow`. */
+      shadow?: string;
+    };
+    header?: {
+      /** Espaço horizontal interno do cabeçalho do editor de tema. Padrão: `0.875rem`. Variável CSS: `--smz-theme-editor-header-padding-x`. */
+      paddingX?: string;
+      /** Espaço vertical interno do cabeçalho do editor de tema. Padrão: `0.625rem`. Variável CSS: `--smz-theme-editor-header-padding-y`. */
+      paddingY?: string;
+      /** Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema. Padrão: `0.375rem`. Variável CSS: `--smz-theme-editor-header-gap`. */
+      gap?: string;
+      /** Linha sob o cabeçalho do editor de tema. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-header-border-color`. */
+      borderColor?: string;
+    };
+    title?: {
+      /** Tamanho da fonte do título do editor de tema. Padrão: `{text.lg}`. Variável CSS: `--smz-theme-editor-title-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do título do editor de tema. Padrão: `600`. Variável CSS: `--smz-theme-editor-title-font-weight`. */
+      fontWeight?: string;
+    };
+    status?: {
+      /** Espaço entre o marcador e o texto do estado do rascunho. Padrão: `0.375rem`. Variável CSS: `--smz-theme-editor-status-gap`. */
+      gap?: string;
+      /** Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema. Padrão: `{text.xs}`. Variável CSS: `--smz-theme-editor-status-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do estado do rascunho. Padrão: `500`. Variável CSS: `--smz-theme-editor-status-font-weight`. */
+      fontWeight?: string;
+      /** Texto do estado do rascunho. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-theme-editor-status-color`. */
+      color?: string;
+    };
+    statusDot?: {
+      /** Diâmetro do marcador do estado do rascunho. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-status-dot-size`. */
+      size?: string;
+      /** Raio do marcador do estado do rascunho. Padrão: `{radius.pill}`. Variável CSS: `--smz-theme-editor-status-dot-radius`. */
+      radius?: string;
+      /** Marcador do estado do rascunho quando não há alterações. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-theme-editor-status-dot-background`. */
+      background?: string;
+      draft?: {
+        /** Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema. Padrão: `{color.warning.default}`. Variável CSS: `--smz-theme-editor-status-dot-draft-background`. */
+        background?: string;
+      };
+      saved?: {
+        /** Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema. Padrão: `{color.success.default}`. Variável CSS: `--smz-theme-editor-status-dot-saved-background`. */
+        background?: string;
+      };
+    };
+    body?: {
+      /** Espaço horizontal interno do corpo (aba ativa) do editor de tema. Padrão: `0.875rem`. Variável CSS: `--smz-theme-editor-body-padding-x`. */
+      paddingX?: string;
+      /** Espaço vertical interno do corpo do editor de tema. Padrão: `0.75rem`. Variável CSS: `--smz-theme-editor-body-padding-y`. */
+      paddingY?: string;
+      /** Espaço entre os blocos do corpo do editor de tema. Padrão: `0.75rem`. Variável CSS: `--smz-theme-editor-body-gap`. */
+      gap?: string;
+    };
+    launcherBadge?: {
+      /** Fundo do selo DEV do botão que abre o editor de tema. Padrão: `{color.warning.default}`. Variável CSS: `--smz-theme-editor-launcher-badge-background`. */
+      background?: string;
+      /** Texto do selo DEV do botão que abre o editor de tema. Padrão: `{color.warning.contrast}`. Variável CSS: `--smz-theme-editor-launcher-badge-color`. */
+      color?: string;
+      /** Tamanho da fonte do selo DEV do botão que abre o editor de tema. Padrão: `0.5625rem`. Variável CSS: `--smz-theme-editor-launcher-badge-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do selo DEV do botão que abre o editor de tema. Padrão: `700`. Variável CSS: `--smz-theme-editor-launcher-badge-font-weight`. */
+      fontWeight?: string;
+      /** Raio do selo DEV do botão que abre o editor de tema. Padrão: `{radius.pill}`. Variável CSS: `--smz-theme-editor-launcher-badge-radius`. */
+      radius?: string;
+      /** Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: `0.25rem`. Variável CSS: `--smz-theme-editor-launcher-badge-padding-x`. */
+      paddingX?: string;
+    };
+  };
   timeline?: {
     /** Texto da linha do tempo. Padrão: `{color.fg.default}`. Variável CSS: `--smz-timeline-color`. */
     color?: string;

@@ -10,6 +10,8 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
     .builder
   .setApplicationName('Demos')
   .setTheme(demosTheme)
+  // Visual theme editor (development builds only): the button sits in the demos header.
+  .enableThemeEditor({ storageKey: 'demos', themeFile: 'projects/demos/src/app/app.theme.ts', themeExport: 'demosTheme' })
   .setDialogsConfigManually(smzDialogsConfig)
   .disableDiagnostics()
   .setLocale('pt-BR')

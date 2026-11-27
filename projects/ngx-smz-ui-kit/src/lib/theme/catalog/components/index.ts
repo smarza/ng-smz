@@ -58,6 +58,10 @@ import { SVG_TOKENS } from './svg';
 import { TABLE_TOKENS } from './table';
 import { TABS_TOKENS } from './tabs';
 import { TAG_TOKENS } from './tag';
+import { THEME_EDITOR_TOKENS } from './theme-editor';
+import { THEME_EDITOR_AUTHORING_TOKENS } from './theme-editor-authoring';
+import { THEME_EDITOR_PREVIEW_TOKENS } from './theme-editor-preview';
+import { THEME_EDITOR_WORKFLOW_TOKENS } from './theme-editor-workflow';
 import { TIMELINE_TOKENS } from './timeline';
 import { TOAST_TOKENS } from './toast';
 import { TOGGLE_SWITCH_TOKENS } from './toggle-switch';
@@ -133,6 +137,8 @@ export const SMZ_COMPONENT_TOKENS = {
   table: TABLE_TOKENS,
   tabs: TABS_TOKENS,
   tag: TAG_TOKENS,
+  // One group in four files, so each area of the editor grows in its own file.
+  themeEditor: { ...THEME_EDITOR_TOKENS, ...THEME_EDITOR_AUTHORING_TOKENS, ...THEME_EDITOR_PREVIEW_TOKENS, ...THEME_EDITOR_WORKFLOW_TOKENS },
   timeline: TIMELINE_TOKENS,
   toast: TOAST_TOKENS,
   toggleSwitch: TOGGLE_SWITCH_TOKENS,

@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1477 | 68 |
-| Total | 2119 | |
+| Componente | 1508 | 69 |
+| Total | 2150 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -85,6 +85,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`table`](#c-table) | 73 | `smz-tables` |
 | [`tabs`](#c-tabs) | 16 | `tabs` |
 | [`tag`](#c-tag) | 17 | `tag` |
+| [`themeEditor`](#c-theme-editor) | 31 | `smz-theme-editor` |
 | [`timeline`](#c-timeline) | 9 | `timeline` |
 | [`toast`](#c-toast) | 70 | `toast` |
 | [`toggleSwitch`](#c-toggle-switch) | 14 | `toggle-switch` |
@@ -2675,6 +2676,46 @@ Galeria: `tag`. Tokens: 17.
 | `tag.success.color` | `--smz-tag-success-color` | color | `{color.success.contrast}` | Texto e ícone da tag de sucesso. |
 | `tag.warning.background` | `--smz-tag-warning-background` | color | `{color.warning.default}` | Fundo da tag de alerta. |
 | `tag.warning.color` | `--smz-tag-warning-color` | color | `{color.warning.contrast}` | Texto e ícone da tag de alerta. |
+
+<a id="c-theme-editor"></a>
+
+### Componente `themeEditor`
+
+Galeria: `smz-theme-editor`. Tokens: 31.
+
+| Caminho | Variável CSS | Tipo | Padrão | Descrição |
+|---|---|---|---|---|
+| `themeEditor.zIndex` | `--smz-theme-editor-z-index` | number | `900` | Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit. |
+| `themeEditor.width` | `--smz-theme-editor-width` | dimension | `26.875rem` | Largura do painel do editor de tema ancorado à direita. |
+| `themeEditor.background` | `--smz-theme-editor-background` | color | `{color.surface.1}` | Fundo do painel do editor de tema. |
+| `themeEditor.color` | `--smz-theme-editor-color` | color | `{color.fg.default}` | Texto do painel do editor de tema. |
+| `themeEditor.borderColor` | `--smz-theme-editor-border-color` | color | `{color.line.strong}` | Borda entre o painel do editor de tema e o app. |
+| `themeEditor.sheet.height` | `--smz-theme-editor-sheet-height` | dimension | `66vh` | Altura do painel do editor de tema quando vira folha inferior (tela estreita). |
+| `themeEditor.sheet.shadow` | `--smz-theme-editor-sheet-shadow` | shadow | `{shadow.overlay}` | Sombra do painel do editor de tema como folha inferior, sobre o app. |
+| `themeEditor.header.paddingX` | `--smz-theme-editor-header-padding-x` | dimension | `0.875rem` | Espaço horizontal interno do cabeçalho do editor de tema. |
+| `themeEditor.header.paddingY` | `--smz-theme-editor-header-padding-y` | dimension | `0.625rem` | Espaço vertical interno do cabeçalho do editor de tema. |
+| `themeEditor.header.gap` | `--smz-theme-editor-header-gap` | dimension | `0.375rem` | Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema. |
+| `themeEditor.header.borderColor` | `--smz-theme-editor-header-border-color` | color | `{color.line.default}` | Linha sob o cabeçalho do editor de tema. |
+| `themeEditor.title.fontSize` | `--smz-theme-editor-title-font-size` | dimension | `{text.lg}` | Tamanho da fonte do título do editor de tema. |
+| `themeEditor.title.fontWeight` | `--smz-theme-editor-title-font-weight` | fontWeight | `600` | Peso da fonte do título do editor de tema. |
+| `themeEditor.status.gap` | `--smz-theme-editor-status-gap` | dimension | `0.375rem` | Espaço entre o marcador e o texto do estado do rascunho. |
+| `themeEditor.status.fontSize` | `--smz-theme-editor-status-font-size` | dimension | `{text.xs}` | Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema. |
+| `themeEditor.status.fontWeight` | `--smz-theme-editor-status-font-weight` | fontWeight | `500` | Peso da fonte do estado do rascunho. |
+| `themeEditor.status.color` | `--smz-theme-editor-status-color` | color | `{color.fg.muted}` | Texto do estado do rascunho. |
+| `themeEditor.statusDot.size` | `--smz-theme-editor-status-dot-size` | dimension | `0.5rem` | Diâmetro do marcador do estado do rascunho. |
+| `themeEditor.statusDot.radius` | `--smz-theme-editor-status-dot-radius` | dimension | `{radius.pill}` | Raio do marcador do estado do rascunho. |
+| `themeEditor.statusDot.background` | `--smz-theme-editor-status-dot-background` | color | `{color.fg.subtle}` | Marcador do estado do rascunho quando não há alterações. |
+| `themeEditor.statusDot.draft.background` | `--smz-theme-editor-status-dot-draft-background` | color | `{color.warning.default}` | Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema. |
+| `themeEditor.statusDot.saved.background` | `--smz-theme-editor-status-dot-saved-background` | color | `{color.success.default}` | Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema. |
+| `themeEditor.body.paddingX` | `--smz-theme-editor-body-padding-x` | dimension | `0.875rem` | Espaço horizontal interno do corpo (aba ativa) do editor de tema. |
+| `themeEditor.body.paddingY` | `--smz-theme-editor-body-padding-y` | dimension | `0.75rem` | Espaço vertical interno do corpo do editor de tema. |
+| `themeEditor.body.gap` | `--smz-theme-editor-body-gap` | dimension | `0.75rem` | Espaço entre os blocos do corpo do editor de tema. |
+| `themeEditor.launcherBadge.background` | `--smz-theme-editor-launcher-badge-background` | color | `{color.warning.default}` | Fundo do selo DEV do botão que abre o editor de tema. |
+| `themeEditor.launcherBadge.color` | `--smz-theme-editor-launcher-badge-color` | color | `{color.warning.contrast}` | Texto do selo DEV do botão que abre o editor de tema. |
+| `themeEditor.launcherBadge.fontSize` | `--smz-theme-editor-launcher-badge-font-size` | dimension | `0.5625rem` | Tamanho da fonte do selo DEV do botão que abre o editor de tema. |
+| `themeEditor.launcherBadge.fontWeight` | `--smz-theme-editor-launcher-badge-font-weight` | fontWeight | `700` | Peso da fonte do selo DEV do botão que abre o editor de tema. |
+| `themeEditor.launcherBadge.radius` | `--smz-theme-editor-launcher-badge-radius` | dimension | `{radius.pill}` | Raio do selo DEV do botão que abre o editor de tema. |
+| `themeEditor.launcherBadge.paddingX` | `--smz-theme-editor-launcher-badge-padding-x` | dimension | `0.25rem` | Espaço horizontal interno do selo DEV do botão que abre o editor de tema. |
 
 <a id="c-timeline"></a>
 

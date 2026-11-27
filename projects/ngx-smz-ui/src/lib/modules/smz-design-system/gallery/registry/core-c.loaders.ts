@@ -14,4 +14,5 @@ export const CORE_C_LOADERS: Record<string, SmzGalleryLoader> = {
   'smz-export-dialog': () => import('../entries/core/smz-export-dialog.entry').then((m) => m.SmzExportDialogGalleryEntryComponent),
   'smz-dock': () => import('../entries/core/smz-dock.entry').then((m) => m.SmzDockGalleryEntryComponent),
   'smz-ui-guides': () => import('../entries/core/smz-ui-guides.entry').then((m) => m.SmzUiGuidesGalleryEntryComponent),
+  'smz-theme-editor': () => import('../entries/core/smz-theme-editor.entry').then((m) => m.SmzThemeEditorGalleryEntryComponent),
 };

@@ -12320,6 +12320,190 @@
             }
           }
         },
+        "themeEditor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "zIndex": {
+              "type": "string",
+              "description": "Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit. Padrão: 900."
+            },
+            "width": {
+              "type": "string",
+              "description": "Largura do painel do editor de tema ancorado à direita. Padrão: 26.875rem."
+            },
+            "background": {
+              "type": "string",
+              "description": "Fundo do painel do editor de tema. Padrão: {color.surface.1}."
+            },
+            "color": {
+              "type": "string",
+              "description": "Texto do painel do editor de tema. Padrão: {color.fg.default}."
+            },
+            "borderColor": {
+              "type": "string",
+              "description": "Borda entre o painel do editor de tema e o app. Padrão: {color.line.strong}."
+            },
+            "sheet": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do painel do editor de tema quando vira folha inferior (tela estreita). Padrão: 66vh."
+                },
+                "shadow": {
+                  "type": "string",
+                  "description": "Sombra do painel do editor de tema como folha inferior, sobre o app. Padrão: {shadow.overlay}."
+                }
+              }
+            },
+            "header": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "string",
+                  "description": "Espaço horizontal interno do cabeçalho do editor de tema. Padrão: 0.875rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Espaço vertical interno do cabeçalho do editor de tema. Padrão: 0.625rem."
+                },
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema. Padrão: 0.375rem."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Linha sob o cabeçalho do editor de tema. Padrão: {color.line.default}."
+                }
+              }
+            },
+            "title": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho da fonte do título do editor de tema. Padrão: {text.lg}."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do título do editor de tema. Padrão: 600."
+                }
+              }
+            },
+            "status": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre o marcador e o texto do estado do rascunho. Padrão: 0.375rem."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema. Padrão: {text.xs}."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do estado do rascunho. Padrão: 500."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do estado do rascunho. Padrão: {color.fg.muted}."
+                }
+              }
+            },
+            "statusDot": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Diâmetro do marcador do estado do rascunho. Padrão: 0.5rem."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do marcador do estado do rascunho. Padrão: {radius.pill}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Marcador do estado do rascunho quando não há alterações. Padrão: {color.fg.subtle}."
+                },
+                "draft": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema. Padrão: {color.warning.default}."
+                    }
+                  }
+                },
+                "saved": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema. Padrão: {color.success.default}."
+                    }
+                  }
+                }
+              }
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "string",
+                  "description": "Espaço horizontal interno do corpo (aba ativa) do editor de tema. Padrão: 0.875rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Espaço vertical interno do corpo do editor de tema. Padrão: 0.75rem."
+                },
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os blocos do corpo do editor de tema. Padrão: 0.75rem."
+                }
+              }
+            },
+            "launcherBadge": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do selo DEV do botão que abre o editor de tema. Padrão: {color.warning.default}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do selo DEV do botão que abre o editor de tema. Padrão: {color.warning.contrast}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho da fonte do selo DEV do botão que abre o editor de tema. Padrão: 0.5625rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do selo DEV do botão que abre o editor de tema. Padrão: 700."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do selo DEV do botão que abre o editor de tema. Padrão: {radius.pill}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: 0.25rem."
+                }
+              }
+            }
+          }
+        },
         "timeline": {
           "type": "object",
           "additionalProperties": false,
@@ -22535,6 +22719,190 @@
                     "color": {
                       "type": "string",
                       "description": "Texto e ícone da tag de alerta. Padrão: {color.warning.contrast}."
+                    }
+                  }
+                }
+              }
+            },
+            "themeEditor": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "zIndex": {
+                  "type": "string",
+                  "description": "Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit. Padrão: 900."
+                },
+                "width": {
+                  "type": "string",
+                  "description": "Largura do painel do editor de tema ancorado à direita. Padrão: 26.875rem."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do painel do editor de tema. Padrão: {color.surface.1}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do painel do editor de tema. Padrão: {color.fg.default}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda entre o painel do editor de tema e o app. Padrão: {color.line.strong}."
+                },
+                "sheet": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do painel do editor de tema quando vira folha inferior (tela estreita). Padrão: 66vh."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra do painel do editor de tema como folha inferior, sobre o app. Padrão: {shadow.overlay}."
+                    }
+                  }
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno do cabeçalho do editor de tema. Padrão: 0.875rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno do cabeçalho do editor de tema. Padrão: 0.625rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema. Padrão: 0.375rem."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Linha sob o cabeçalho do editor de tema. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do título do editor de tema. Padrão: {text.lg}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do título do editor de tema. Padrão: 600."
+                    }
+                  }
+                },
+                "status": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre o marcador e o texto do estado do rascunho. Padrão: 0.375rem."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema. Padrão: {text.xs}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do estado do rascunho. Padrão: 500."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do estado do rascunho. Padrão: {color.fg.muted}."
+                    }
+                  }
+                },
+                "statusDot": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Diâmetro do marcador do estado do rascunho. Padrão: 0.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do marcador do estado do rascunho. Padrão: {radius.pill}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Marcador do estado do rascunho quando não há alterações. Padrão: {color.fg.subtle}."
+                    },
+                    "draft": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema. Padrão: {color.warning.default}."
+                        }
+                      }
+                    },
+                    "saved": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema. Padrão: {color.success.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "body": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno do corpo (aba ativa) do editor de tema. Padrão: 0.875rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno do corpo do editor de tema. Padrão: 0.75rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os blocos do corpo do editor de tema. Padrão: 0.75rem."
+                    }
+                  }
+                },
+                "launcherBadge": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do selo DEV do botão que abre o editor de tema. Padrão: {color.warning.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do selo DEV do botão que abre o editor de tema. Padrão: {color.warning.contrast}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do selo DEV do botão que abre o editor de tema. Padrão: 0.5625rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do selo DEV do botão que abre o editor de tema. Padrão: 700."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do selo DEV do botão que abre o editor de tema. Padrão: {radius.pill}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: 0.25rem."
                     }
                   }
                 }
@@ -32757,6 +33125,190 @@
                     "color": {
                       "type": "string",
                       "description": "Texto e ícone da tag de alerta. Padrão: {color.warning.contrast}."
+                    }
+                  }
+                }
+              }
+            },
+            "themeEditor": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "zIndex": {
+                  "type": "string",
+                  "description": "Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit. Padrão: 900."
+                },
+                "width": {
+                  "type": "string",
+                  "description": "Largura do painel do editor de tema ancorado à direita. Padrão: 26.875rem."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do painel do editor de tema. Padrão: {color.surface.1}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do painel do editor de tema. Padrão: {color.fg.default}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda entre o painel do editor de tema e o app. Padrão: {color.line.strong}."
+                },
+                "sheet": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do painel do editor de tema quando vira folha inferior (tela estreita). Padrão: 66vh."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra do painel do editor de tema como folha inferior, sobre o app. Padrão: {shadow.overlay}."
+                    }
+                  }
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno do cabeçalho do editor de tema. Padrão: 0.875rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno do cabeçalho do editor de tema. Padrão: 0.625rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema. Padrão: 0.375rem."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Linha sob o cabeçalho do editor de tema. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do título do editor de tema. Padrão: {text.lg}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do título do editor de tema. Padrão: 600."
+                    }
+                  }
+                },
+                "status": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre o marcador e o texto do estado do rascunho. Padrão: 0.375rem."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema. Padrão: {text.xs}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do estado do rascunho. Padrão: 500."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do estado do rascunho. Padrão: {color.fg.muted}."
+                    }
+                  }
+                },
+                "statusDot": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Diâmetro do marcador do estado do rascunho. Padrão: 0.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do marcador do estado do rascunho. Padrão: {radius.pill}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Marcador do estado do rascunho quando não há alterações. Padrão: {color.fg.subtle}."
+                    },
+                    "draft": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema. Padrão: {color.warning.default}."
+                        }
+                      }
+                    },
+                    "saved": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema. Padrão: {color.success.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "body": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno do corpo (aba ativa) do editor de tema. Padrão: 0.875rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno do corpo do editor de tema. Padrão: 0.75rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os blocos do corpo do editor de tema. Padrão: 0.75rem."
+                    }
+                  }
+                },
+                "launcherBadge": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do selo DEV do botão que abre o editor de tema. Padrão: {color.warning.default}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do selo DEV do botão que abre o editor de tema. Padrão: {color.warning.contrast}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do selo DEV do botão que abre o editor de tema. Padrão: 0.5625rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do selo DEV do botão que abre o editor de tema. Padrão: 700."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do selo DEV do botão que abre o editor de tema. Padrão: {radius.pill}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: 0.25rem."
                     }
                   }
                 }

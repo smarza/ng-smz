@@ -3,6 +3,7 @@ import { SmzDialogsConfig } from './modules/smz-dialogs/smz-dialogs.config';
 import { SmzLayoutsConfig } from './modules/smz-layouts/core/globals/smz-layouts.config';
 import { SmzTablesConfig } from './modules/smz-tables/models/table-configs';
 import { SmzTheme, SmzTooltipDefaults, SmzTranslation } from '@ngx-smz/ui-kit';
+import { SmzThemeEditorConfig } from './modules/smz-theme-editor/theme-editor.models';
 
 export const SmzUiEnvironment = {
   production: false,
@@ -23,6 +24,11 @@ export class NgxSmzUiConfig {
   public tooltips?: Partial<SmzTooltipDefaults>;
   /** Arquivo de tema do app (`defineSmzTheme`): o contrato de aparência das libs. Sem ele vale o preset padrão. */
   public theme?: SmzTheme;
+  /**
+   * Theme editor (`SmzUiBuilder.enableThemeEditor()`). Absent or `enabled: false`: the editor does not exist in the app.
+   * Even when enabled it stays off in production builds, unless `allowInProduction` is `true`.
+   */
+  public themeEditor?: SmzThemeEditorConfig;
 }
 
 export interface SmzLocaleConfig {

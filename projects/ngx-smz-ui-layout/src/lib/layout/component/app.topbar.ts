@@ -14,13 +14,14 @@ import { PageTitleService } from '../service/page-title.service';
 import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTooltipDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 import { AppTopbarNotifications, smzTopbarNotificationsAvailable } from './app.topbar-notifications';
 import { AppTopbarProfileText, TopbarValue } from './app.topbar-profile';
+import { SmzThemeEditorButtonComponent } from '@ngx-smz/core';
 
 export type { TopbarValue } from './app.topbar-profile';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent, AppTopbarProfileText],
+  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent, AppTopbarProfileText, SmzThemeEditorButtonComponent],
   template: `
   @if (data(); as topbar) {
     <div class="layout-topbar">
@@ -86,6 +87,9 @@ export type { TopbarValue } from './app.topbar-profile';
           <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()" smzTooltip="Dark/Light">
             <i [ngClass]="{ 'fa-solid': true, 'fa-moon': layoutService.isDarkTheme(), 'fa-sun': !layoutService.isDarkTheme() }"></i>
           </button>
+        }
+        @if (topbar.showThemeEditor) {
+          <button smzThemeEditorButton class="layout-topbar-action"></button>
         }
         @if (topbar.showConfigurator) {
           <div class="relative">
@@ -163,6 +167,12 @@ export interface Topbar
   showBackButton?: boolean;
   showConfigurator?: boolean;
   showDarkModeToggle?: boolean;
+  /**
+   * Shows the button that opens the theme editor of the core (controls icon with the DEV badge), before the
+   * configurator. Needs the editor turned on in the app (`SmzUiBuilder.enableThemeEditor()` or
+   * `provideSmzThemeEditor()`); without it, or in a production build, the button stays hidden.
+   */
+  showThemeEditor?: boolean;
   /** When false, hides profile/feature menus on the right of the topbar. Defaults to visible when omitted. */
   showProfileMenu?: boolean;
   /**

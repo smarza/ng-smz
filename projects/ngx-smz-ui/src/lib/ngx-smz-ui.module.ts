@@ -11,6 +11,7 @@ import { NgxSmzDialogsModule } from './modules/smz-dialogs/smz-dialogs.module';
 import { NgxSmzLayoutsModule } from './modules/smz-layouts/ngx-smz-layouts.module';
 import { SmzDialogBuilder, SmzDialogsService } from '../public-api';
 import { provideSmzTheme } from '@ngx-smz/ui-kit';
+import { provideSmzThemeEditorStartup } from './modules/smz-theme-editor/theme-editor.providers';
 
 @NgModule({
   declarations: [NgxSmzUiComponent],
@@ -67,7 +68,11 @@ export class NgxSmzUiModule {
     return {
       ngModule: NgxSmzUiModule,
       // O tema do app (builder.setTheme) é aplicado na inicialização; sem tema, vale o preset padrão do kit.
-      providers: GlobalInjector.config.theme != null ? [provideSmzTheme(GlobalInjector.config.theme)] : []
+      providers: [
+        ...(GlobalInjector.config.theme != null ? [provideSmzTheme(GlobalInjector.config.theme)] : []),
+        // Theme editor (builder.enableThemeEditor): creates the launcher at startup so a stored draft is applied.
+        ...(GlobalInjector.config.themeEditor?.enabled ? [provideSmzThemeEditorStartup()] : []),
+      ]
     };
   }
 }

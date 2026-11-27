@@ -5,6 +5,7 @@ import { SmzDialogsConfig } from '../../modules/smz-dialogs/smz-dialogs.config';
 import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.module';
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
+import { SmzThemeEditorOptions } from '../../modules/smz-theme-editor/theme-editor.models';
 import { SmzTheme, SmzThemeDefinition, SmzTooltipDefaults, defineSmzTheme, smzSetComponentDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
@@ -317,6 +318,23 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
    */
   public setTheme(theme: SmzTheme | SmzThemeDefinition): SmzUiBuilder {
     this._state.theme = 'overrides' in theme ? theme : defineSmzTheme(theme);
+    return this.that;
+  }
+
+  /**
+   * Turns on the visual theme editor: a panel docked to the app that edits the theme tokens live, keeps the draft in
+   * `localStorage` and writes the app theme file. Open it with `Topbar.showThemeEditor` (`@ngx-smz/layout`) or with a
+   * `<button smzThemeEditorButton>` in the `headerExtras` template of a legacy layout.
+   *
+   * Off in production builds by default: pass `{ allowInProduction: true }` to force it on. The editor code is loaded
+   * on demand, so an app that never opens it does not download it.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme).enableThemeEditor({ themeFile: 'src/app/app.theme.ts' })
+   * ```
+   */
+  public enableThemeEditor(options: SmzThemeEditorOptions = {}): SmzUiBuilder {
+    this._state.themeEditor = { ...options, enabled: true };
     return this.that;
   }
 
