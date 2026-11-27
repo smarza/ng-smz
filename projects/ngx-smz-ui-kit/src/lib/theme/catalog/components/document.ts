@@ -38,6 +38,7 @@ export const DOCUMENT_TOKENS = {
   },
   cell: {
     borderColor: color('#424242', 'Borda das células do documento (`smz-document-border` e variações por lado).'),
+    borderWidth: dimension('1px', 'Espessura da borda das células do documento.'),
   },
   content: {
     background: color('#ffffff', 'Fundo de cada bloco de conteúdo do documento.'),

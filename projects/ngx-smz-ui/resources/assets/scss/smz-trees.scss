@@ -1,3 +1,5 @@
-.p-tree.disable-focus .p-tree-container .p-treenode .p-treenode-content:focus {
-  box-shadow: unset !important;
-}
+/*
+ * Sem regras: a árvore é o `ui-tree` do kit, estilizado pelos tokens `tree.*`.
+ * A regra de foco dos nós do PrimeNG que ficava aqui não alcançava mais nenhum elemento.
+ * O arquivo continua publicado para não quebrar quem o importa.
+ */

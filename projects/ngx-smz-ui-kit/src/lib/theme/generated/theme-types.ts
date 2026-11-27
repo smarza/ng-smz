@@ -1773,6 +1773,12 @@ export interface SmzComponentsTheme {
       opacity?: string;
     };
   };
+  comments?: {
+    author?: {
+      /** Peso da fonte do nome de quem escreveu o comentário. Padrão: `700`. Variável CSS: `--smz-comments-author-font-weight`. */
+      fontWeight?: string;
+    };
+  };
   dataView?: {
     /** Texto do data-view. Padrão: `{color.fg.default}`. Variável CSS: `--smz-data-view-color`. */
     color?: string;
@@ -2153,6 +2159,8 @@ export interface SmzComponentsTheme {
     cell?: {
       /** Borda das células do documento (`smz-document-border` e variações por lado). Padrão: `#424242`. Variável CSS: `--smz-document-cell-border-color`. */
       borderColor?: string;
+      /** Espessura da borda das células do documento. Padrão: `1px`. Variável CSS: `--smz-document-cell-border-width`. */
+      borderWidth?: string;
     };
     content?: {
       /** Fundo de cada bloco de conteúdo do documento. Padrão: `#ffffff`. Variável CSS: `--smz-document-content-background`. */
@@ -2419,6 +2427,8 @@ export interface SmzComponentsTheme {
       color?: string;
       /** Peso da fonte do título do documento de exportação. Padrão: `700`. Variável CSS: `--smz-export-dialog-title-font-weight`. */
       fontWeight?: string;
+      /** Tamanho de fonte do título do documento de exportação. Padrão: `1.25rem`. Variável CSS: `--smz-export-dialog-title-font-size`. */
+      fontSize?: string;
     };
   };
   faqs?: {
@@ -2437,6 +2447,8 @@ export interface SmzComponentsTheme {
       color?: string;
       /** Sombra do painel de perguntas frequentes. Padrão: `0 2px 10px 0 rgba(0, 0, 0, 0.24)`. Variável CSS: `--smz-faqs-panel-shadow`. */
       shadow?: string;
+      /** Duração do deslize de abrir e fechar o painel de perguntas frequentes. Padrão: `0.4s`. Variável CSS: `--smz-faqs-panel-duration`. */
+      duration?: string;
       /** Padding lateral e inferior do conteúdo do painel de perguntas frequentes. Padrão: `2rem`. Variável CSS: `--smz-faqs-panel-padding`. */
       padding?: string;
     };
@@ -2666,6 +2678,8 @@ export interface SmzComponentsTheme {
       variable?: {
         /** Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: `#22c55e`. Variável CSS: `--smz-form-content-mask-variable-color`. */
         color?: string;
+        /** Peso da fonte das variáveis dentro do campo de conteúdo com variáveis. Padrão: `700`. Variável CSS: `--smz-form-content-mask-variable-font-weight`. */
+        fontWeight?: string;
       };
     };
   };
@@ -3198,6 +3212,8 @@ export interface SmzComponentsTheme {
         fontSize?: string;
         /** Peso da fonte do título do bloco de mensagem com ícone. Padrão: `700`. Variável CSS: `--smz-messages-block-header-font-weight`. */
         fontWeight?: string;
+        /** Família de fonte do título do bloco de mensagem com ícone. Padrão: `'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif`. Variável CSS: `--smz-messages-block-header-font-family`. */
+        fontFamily?: string;
       };
       text?: {
         /** Opacidade do comentário do bloco de mensagem com ícone. Padrão: `0.85`. Variável CSS: `--smz-messages-block-text-opacity`. */
@@ -3400,6 +3416,8 @@ export interface SmzComponentsTheme {
         lineHeight?: string;
       };
       indicator?: {
+        /** Largura da faixa lateral que marca o tipo da notificação. Padrão: `5px`. Variável CSS: `--smz-notifications-item-indicator-width`. */
+        width?: string;
         success?: {
           /** Faixa lateral da notificação de sucesso. Padrão: `#689F38`. Variável CSS: `--smz-notifications-item-indicator-success-color`. */
           color?: string;
@@ -4089,6 +4107,12 @@ export interface SmzComponentsTheme {
         /** Fundo da linha da tabela sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-table-row-hover-background`. */
         background?: string;
       };
+      selected?: {
+        /** Fundo da linha selecionada da tabela. Padrão: `color-mix(in srgb, {color.primary.default} 12%, transparent)`. Variável CSS: `--smz-table-row-selected-background`. */
+        background?: string;
+        /** Texto da linha selecionada da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-row-selected-color`. */
+        color?: string;
+      };
     };
     cell?: {
       /** Padding horizontal da célula da tabela. Padrão: `1rem`. Variável CSS: `--smz-table-cell-padding-x`. */
@@ -4115,6 +4139,10 @@ export interface SmzComponentsTheme {
     sm?: {
       /** Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena. Padrão: `0.5rem`. Variável CSS: `--smz-table-sm-padding`. */
       padding?: string;
+    };
+    xs?: {
+      /** Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena. Padrão: `0.8rem`. Variável CSS: `--smz-table-xs-font-size`. */
+      fontSize?: string;
     };
     lg?: {
       /** Padding horizontal das células (cabeçalho, corpo e rodapé) da tabela grande. Padrão: `1.25rem`. Variável CSS: `--smz-table-lg-padding-x`. */

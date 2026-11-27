@@ -2,25 +2,25 @@
   <ui-toolbar class="smz-guide-footer">
     <div class="w-full flex flex-wrap items-center justify-between gap-2">
       @if (overlay.state.allowBackNavigation) {
-        <button [disabled]="overlay.state.context.step <= 1" smzButton type="button" icon="fa-solid fa-arrow-left-long" class="text-lg w-11 h-11" (click)="previous()" [rounded]="true" variant="text">
+        <button [disabled]="overlay.state.context.step <= 1" smzButton type="button" icon="fa-solid fa-arrow-left-long" class="w-11 h-11" (click)="previous()" [rounded]="true" variant="text">
         </button>
       }
       @if (overlay.state.showSummaryCount) {
         <div class="flex flex-wrap items-center justify-center gap-2">
           @for (step of overlay.state.steps; track step; let index = $index) {
             <div
-              class="rounded-full h-4 w-4 border-1 border-surface-border"
+              class="rounded-pill h-4 w-4"
               [ngClass]="{ 'bg-ui-dynamic-dialog-guide-step-active' : overlay.state.context.step === (index + 1), 'bg-ui-dynamic-dialog-guide-step' : overlay.state.context.step !== (index + 1) }">
             </div>
           }
         </div>
       }
       @if (overlay.state.context.step === overlay.state.steps.length) {
-        <button smzButton type="button" icon="fa-solid fa-check" class="text-lg w-11 h-11" (click)="conclude()" [rounded]="true" variant="text">
+        <button smzButton type="button" icon="fa-solid fa-check" class="w-11 h-11" (click)="conclude()" [rounded]="true" variant="text">
         </button>
       }
       @if (overlay.state.context.step < overlay.state.steps.length) {
-        <button smzButton type="button" icon="fa-solid fa-arrow-right-long" class="text-lg w-11 h-11" (click)="next()" [rounded]="true" variant="text">
+        <button smzButton type="button" icon="fa-solid fa-arrow-right-long" class="w-11 h-11" (click)="next()" [rounded]="true" variant="text">
         </button>
       }
     </div>

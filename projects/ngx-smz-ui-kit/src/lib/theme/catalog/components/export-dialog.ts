@@ -1,5 +1,5 @@
 import { SmzTokenGroup } from '../token.models';
-import { color, fontWeight } from './helpers';
+import { color, dimension, fontWeight } from './helpers';
 
 /**
  * Tokens do diálogo de exportação do `@ngx-smz/core` (`SmzExportDialogService`): o título do documento gerado.
@@ -11,5 +11,6 @@ export const EXPORT_DIALOG_TOKENS = {
     background: color('#f8fafc', 'Fundo da faixa de título do documento de exportação.'),
     color: color('#000', 'Texto do título do documento de exportação.'),
     fontWeight: fontWeight('700', 'Peso da fonte do título do documento de exportação.'),
+    fontSize: dimension('1.25rem', 'Tamanho de fonte do título do documento de exportação.'),
   },
 } satisfies SmzTokenGroup;

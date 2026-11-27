@@ -15,3 +15,9 @@ smz-ui-chart > [data-smz-part='plot'] > canvas {
   color: var(--smz-chart-title-color, #666);
   border-color: var(--smz-chart-grid-color, rgba(0, 0, 0, 0.1));
 }
+
+/* Icone do estado vazio: o dobro do maior texto do tema. */
+.smz-chart-empty-icon {
+  font-size: calc(var(--smz-text-xl) * 2);
+  line-height: calc(var(--smz-text-xl) * 2 + 0.25rem);
+}

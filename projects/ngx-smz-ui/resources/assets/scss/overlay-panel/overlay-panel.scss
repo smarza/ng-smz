@@ -3,20 +3,13 @@
   margin-top: var(--smz-dynamic-dialog-overlay-panel-offset, 10px);
   top: 0;
   left: 0;
+  /* O painel também é um `.p-dialog`: o `!important` vence a sombra do diálogo. */
   box-shadow: var(--smz-dynamic-dialog-overlay-panel-shadow, 0 1px 3px rgb(0 0 0 / 30%)) !important;
 }
 
 .p-overlaypanel-flipped {
   margin-top: 0;
   margin-bottom: var(--smz-dynamic-dialog-overlay-panel-offset, 10px);
-}
-
-.p-overlaypanel-close {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  position: relative;
 }
 
 .p-overlaypanel:after, .p-overlaypanel:before {
@@ -30,19 +23,13 @@ pointer-events: none;
 }
 
 .p-overlaypanel:after {
-border-width: 8px !important;
-margin-left: -8px !important;
+border-width: calc(var(--smz-dynamic-dialog-overlay-panel-offset, 10px) - 2px);
+margin-left: calc(2px - var(--smz-dynamic-dialog-overlay-panel-offset, 10px));
 }
 
 .p-overlaypanel:before {
-border-width: 10px !important;
-margin-left: -10px !important;
-}
-
-.p-overlaypanel-shifted:after, .p-overlaypanel-shifted:before {
-  left: auto;
-  right: 1.25em;
-  margin-left: auto;
+border-width: var(--smz-dynamic-dialog-overlay-panel-offset, 10px);
+margin-left: calc(var(--smz-dynamic-dialog-overlay-panel-offset, 10px) * -1);
 }
 
 .p-overlaypanel-flipped:after, .p-overlaypanel-flipped:before {

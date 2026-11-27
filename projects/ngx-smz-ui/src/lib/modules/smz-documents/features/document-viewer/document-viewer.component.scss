@@ -2,10 +2,6 @@
 
 // $paper-width: calc(21 * 28.346px);
 // $paper-height: calc(29.7 * 28.346px);
-$paper-margin: calc(0.8 * 28.346px);
-
-$footer-margin: calc(0.5 * 28.346px);
-
 // kendo-pdf-export {
 //     font-family: 'Open Sans';
 //     font-weight: 700;
@@ -14,19 +10,11 @@ $footer-margin: calc(0.5 * 28.346px);
 .pager {
     // width: 595.276pt; // $paper-width;
     transform-origin: top center;
-    transition: transform 100ms ease-in-out;
+    transition: transform var(--smz-duration) ease-in-out;
 
     margin-top: 0px;
     margin-left: auto;
     margin-right: auto;
-}
-
-.footer-container {
-    position: absolute;
-    bottom: $footer-margin;
-    right: $paper-margin;
-    font-size: '0.8px';
-    // font-family: $font-family;
 }
 
 .sticky-header {

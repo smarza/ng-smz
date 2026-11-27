@@ -45,10 +45,10 @@
                 <input type="text" clickStopPropagation smzInputText formControlName="value" (keydown.enter)="onInlineEditorEnter($event, item)"/>
                 @if (editForm.get('value'); as valueInput) {
                   @if (valueInput.touched && valueInput.hasError('required')) {
-                    <div class="text-xs text-red-500 absolute right-3 my-1">Campo Obrigatório.</div>
+                    <div class="text-ui-xs leading-4 text-ui-form-error absolute right-3 my-1">Campo Obrigatório.</div>
                   }
                   @if (valueInput.touched && valueInput.hasError('unique')) {
-                    <div class="text-xs text-red-500 absolute right-3 my-1">Já existe um item com esse nome.</div>
+                    <div class="text-ui-xs leading-4 text-ui-form-error absolute right-3 my-1">Já existe um item com esse nome.</div>
                   }
                 }
               </form>
@@ -83,7 +83,7 @@
         <span class="w-full flex-none smz__footer-message p-2">*Campo obrigatório</span>
       }
       @if (input.limitCount != null && input.listBoxOptions?.length === input.limitCount) {
-        <span class="w-full flex-none smz__footer-message text-blue-300 p-2">*Limite atingido.</span>
+        <span class="w-full flex-none smz__footer-message text-ui-primary p-2">*Limite atingido.</span>
       }
       @if (input.limitCount != null && input.listBoxOptions?.length > input.limitCount) {
         <span class="w-full flex-none smz__footer-message p-2">*Limite ultrapassado</span>

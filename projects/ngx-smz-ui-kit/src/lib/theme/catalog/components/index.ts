@@ -10,6 +10,7 @@ import { CARD_LIST_TOKENS } from './card-list';
 import { CHART_TOKENS } from './chart';
 import { CHECKBOX_TOKENS } from './checkbox';
 import { COLOR_PICKER_TOKENS } from './color-picker';
+import { COMMENTS_TOKENS } from './comments';
 import { DATA_VIEW_TOKENS } from './data-view';
 import { DATE_PICKER_TOKENS } from './date-picker';
 import { DIALOG_TOKENS } from './dialog';
@@ -81,6 +82,7 @@ export const SMZ_COMPONENT_TOKENS = {
   chart: CHART_TOKENS,
   checkbox: CHECKBOX_TOKENS,
   colorPicker: COLOR_PICKER_TOKENS,
+  comments: COMMENTS_TOKENS,
   dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,

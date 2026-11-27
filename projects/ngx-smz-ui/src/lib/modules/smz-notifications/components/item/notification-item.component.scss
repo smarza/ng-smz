@@ -6,10 +6,10 @@ smz-notification-item {
     content: "";
     position: absolute;
     top: 5px;
-    left: -5px;
+    left: calc(var(--smz-notifications-item-indicator-width, 5px) * -1);
     width: 0;
     bottom: 5px;
-    border-left: 5px solid;
+    border-left: var(--smz-notifications-item-indicator-width, 5px) solid;
     border-color: inherit;
 }
 

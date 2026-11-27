@@ -16,7 +16,7 @@
 }
 
 .not-selectable-treenode > div:first-of-type {
-  opacity: 0.6 !important;
+  opacity: var(--smz-opacity-disabled) !important;
 }
 
 .selectable-treenode > div:first-of-type {

@@ -152,7 +152,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
       strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).'
     },
     [SmzControlType.CONTENT_MASK]: {
-      tagClass: 'text-ui-form-content-mask-variable font-bold',
+      tagClass: 'text-ui-form-content-mask-variable font-ui-form-content-mask-variable',
       variableBegin: '{{',
       variableEnd: '}}',
       exportHtmlNewLine: false,

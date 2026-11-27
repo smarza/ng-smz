@@ -109,8 +109,8 @@ export const ContentConvertions: ContentConvertionData[] = [
     filterType: SmzFilterType.BOOLEAN,
     content: () => ({ type: SmzContentType.ICON, contentStyleClass: 'flex flex-wrap items-center justify-start', styleClass: '', data: {
       matches: [
-        { icon: 'fa-solid fa-toggle-on', class: 'text-green-500', value: true },
-        { icon: 'fa-solid fa-toggle-off', class: 'text-gray-300', value: false }
+        { icon: 'fa-solid fa-toggle-on', class: 'text-ui-success', value: true },
+        { icon: 'fa-solid fa-toggle-off', class: 'text-ui-fg-subtle', value: false }
       ]
     }, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: SmzControlTypes) => (
@@ -131,8 +131,8 @@ export const ContentConvertions: ContentConvertionData[] = [
     filterType: SmzFilterType.BOOLEAN,
     content: () => ({ type: SmzContentType.ICON, contentStyleClass: 'flex flex-wrap items-center justify-start', styleClass: '', data: {
       matches: [
-        { icon: 'fa-solid fa-toggle-on', class: 'text-green-500', value: true },
-        { icon: 'fa-solid fa-toggle-off', class: 'text-gray-300', value: false }
+        { icon: 'fa-solid fa-toggle-on', class: 'text-ui-success', value: true },
+        { icon: 'fa-solid fa-toggle-off', class: 'text-ui-fg-subtle', value: false }
       ]
     }, ngStyle: {}, exportAs: null, exportSource: SmzExportableContentSource.DATA }),
     editable: (input: SmzControlTypes) => (

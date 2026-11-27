@@ -1,5 +1,5 @@
 import { SmzTokenGroup } from '../token.models';
-import { color, dimension, shadow } from './helpers';
+import { color, dimension, duration, shadow } from './helpers';
 
 /**
  * Tokens do módulo `smz-faqs` do `@ngx-smz/core`: botão flutuante de ajuda, painel lateral e fundo escurecido.
@@ -15,6 +15,7 @@ export const FAQS_TOKENS = {
     background: color('{color.surface.1}', 'Fundo do painel de perguntas frequentes.'),
     color: color('{color.fg.default}', 'Texto do painel de perguntas frequentes.'),
     shadow: shadow('0 2px 10px 0 rgba(0, 0, 0, 0.24)', 'Sombra do painel de perguntas frequentes.'),
+    duration: duration('0.4s', 'Duração do deslize de abrir e fechar o painel de perguntas frequentes.'),
     padding: dimension('2rem', 'Padding lateral e inferior do conteúdo do painel de perguntas frequentes.'),
   },
   button: {

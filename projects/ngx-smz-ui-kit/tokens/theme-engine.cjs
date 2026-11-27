@@ -62,6 +62,7 @@ var SMZ_TOKEN_GALLERY_ENTRIES = {
   "notifications": ["smz-notifications"],
   "faqs": ["smz-faqs"],
   "card-list": ["smz-cards"],
+  "comments": ["smz-comments"],
   "document": ["smz-documents"],
   "event-timeline": ["smz-timeline"],
   "info-date": ["smz-info-date"],
@@ -506,6 +507,13 @@ var COLOR_PICKER_TOKENS = {
   }
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/comments.ts
+var COMMENTS_TOKENS = {
+  author: {
+    fontWeight: fontWeight("700", "Peso da fonte do nome de quem escreveu o comentário.")
+  }
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/data-view.ts
 var DATA_VIEW_TOKENS = {
   color: color("{color.fg.default}", "Texto do data-view."),
@@ -769,7 +777,8 @@ var DOCUMENT_TOKENS = {
     }
   },
   cell: {
-    borderColor: color("#424242", "Borda das células do documento (`smz-document-border` e variações por lado).")
+    borderColor: color("#424242", "Borda das células do documento (`smz-document-border` e variações por lado)."),
+    borderWidth: dimension("1px", "Espessura da borda das células do documento.")
   },
   content: {
     background: color("#ffffff", "Fundo de cada bloco de conteúdo do documento.")
@@ -963,7 +972,8 @@ var EXPORT_DIALOG_TOKENS = {
   title: {
     background: color("#f8fafc", "Fundo da faixa de título do documento de exportação."),
     color: color("#000", "Texto do título do documento de exportação."),
-    fontWeight: fontWeight("700", "Peso da fonte do título do documento de exportação.")
+    fontWeight: fontWeight("700", "Peso da fonte do título do documento de exportação."),
+    fontSize: dimension("1.25rem", "Tamanho de fonte do título do documento de exportação.")
   }
 };
 
@@ -978,6 +988,7 @@ var FAQS_TOKENS = {
     background: color("{color.surface.1}", "Fundo do painel de perguntas frequentes."),
     color: color("{color.fg.default}", "Texto do painel de perguntas frequentes."),
     shadow: shadow("0 2px 10px 0 rgba(0, 0, 0, 0.24)", "Sombra do painel de perguntas frequentes."),
+    duration: duration("0.4s", "Duração do deslize de abrir e fechar o painel de perguntas frequentes."),
     padding: dimension("2rem", "Padding lateral e inferior do conteúdo do painel de perguntas frequentes.")
   },
   button: {
@@ -1138,7 +1149,8 @@ var FORM_TOKENS = {
       color: color("{color.surface.3}", "Texto do campo de conteúdo com variáveis desabilitado.")
     },
     variable: {
-      color: color("#22c55e", "Cor padrão das variáveis dentro do campo de conteúdo com variáveis.")
+      color: color("#22c55e", "Cor padrão das variáveis dentro do campo de conteúdo com variáveis."),
+      fontWeight: fontWeight("700", "Peso da fonte das variáveis dentro do campo de conteúdo com variáveis.")
     }
   }
 };
@@ -1484,7 +1496,8 @@ var MESSAGES_TOKENS = {
     lineHeight: dimension("1.4285em", "Altura de linha do bloco de mensagem com ícone."),
     header: {
       fontSize: dimension("1.14285714em", "Tamanho de fonte do título do bloco de mensagem com ícone."),
-      fontWeight: fontWeight("700", "Peso da fonte do título do bloco de mensagem com ícone.")
+      fontWeight: fontWeight("700", "Peso da fonte do título do bloco de mensagem com ícone."),
+      fontFamily: token("fontFamily", "'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif", "Família de fonte do título do bloco de mensagem com ícone.")
     },
     text: {
       opacity: number("0.85", "Opacidade do comentário do bloco de mensagem com ícone.")
@@ -1623,6 +1636,7 @@ var NOTIFICATIONS_TOKENS = {
       lineHeight: dimension("1rem", "Altura de linha da data da notificação.")
     },
     indicator: {
+      width: dimension("5px", "Largura da faixa lateral que marca o tipo da notificação."),
       success: {
         color: color("#689F38", "Faixa lateral da notificação de sucesso.")
       },
@@ -2096,6 +2110,10 @@ var TABLE_TOKENS = {
     },
     hover: {
       background: color("{color.surface.3}", "Fundo da linha da tabela sob o ponteiro.")
+    },
+    selected: {
+      background: color(alpha("{color.primary.default}", 12), "Fundo da linha selecionada da tabela."),
+      color: color("{color.fg.default}", "Texto da linha selecionada da tabela.")
     }
   },
   cell: {
@@ -2114,6 +2132,9 @@ var TABLE_TOKENS = {
   },
   sm: {
     padding: dimension("0.5rem", "Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena.")
+  },
+  xs: {
+    fontSize: dimension("0.8rem", "Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena.")
   },
   lg: {
     paddingX: dimension("1.25rem", "Padding horizontal das células (cabeçalho, corpo e rodapé) da tabela grande."),
@@ -2752,6 +2773,7 @@ var SMZ_COMPONENT_TOKENS = {
   chart: CHART_TOKENS,
   checkbox: CHECKBOX_TOKENS,
   colorPicker: COLOR_PICKER_TOKENS,
+  comments: COMMENTS_TOKENS,
   dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,

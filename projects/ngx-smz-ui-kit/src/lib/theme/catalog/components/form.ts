@@ -61,6 +61,7 @@ export const FORM_TOKENS = {
     },
     variable: {
       color: color('#22c55e', 'Cor padrão das variáveis dentro do campo de conteúdo com variáveis.'),
+      fontWeight: fontWeight('700', 'Peso da fonte das variáveis dentro do campo de conteúdo com variáveis.'),
     },
   },
 } satisfies SmzTokenGroup;

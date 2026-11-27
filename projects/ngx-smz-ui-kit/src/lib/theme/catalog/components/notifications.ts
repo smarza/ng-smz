@@ -46,6 +46,7 @@ export const NOTIFICATIONS_TOKENS = {
       lineHeight: dimension('1rem', 'Altura de linha da data da notificação.'),
     },
     indicator: {
+      width: dimension('5px', 'Largura da faixa lateral que marca o tipo da notificação.'),
       success: {
         color: color('#689F38', 'Faixa lateral da notificação de sucesso.'),
       },

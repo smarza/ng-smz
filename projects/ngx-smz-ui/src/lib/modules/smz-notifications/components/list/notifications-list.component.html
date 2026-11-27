@@ -9,7 +9,7 @@
       <ui-select-button appendTo="body" [options]="folders" [(ngModel)]="currentFolder" optionLabel="icon" (changed)="currentFolder.rebuild()">
         <ng-template #item let-item>
           <i [ngClass]="item.icon" [smzTooltip]="item.tooltip"></i>
-          <span class="ml-1 text-sm">({{ item.count$ | async }})</span>
+          <span class="ml-1 text-ui-md leading-5">({{ item.count$ | async }})</span>
         </ng-template>
       </ui-select-button>
     </ng-template>

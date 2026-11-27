@@ -135,7 +135,8 @@ export class SmzCommentsGalleryEntryComponent {
   private readonly secoes = viewChildren(SmzCommentsSectionComponent);
 
   constructor() {
-    this.disponivel = this.store.selectSnapshot((state: Record<string, unknown>) => state[COMMENTS_STATE_NAME]) != null;
+    // O estado de comentários é filho do estado `ui` do core; num app que o registre solto, fica na raiz.
+    this.disponivel = this.store.selectSnapshot((state: Record<string, Record<string, unknown> | undefined>) => state['ui']?.[COMMENTS_STATE_NAME] ?? state[COMMENTS_STATE_NAME]) != null;
     if (!this.disponivel) {
       return;
     }

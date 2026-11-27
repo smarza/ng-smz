@@ -21,7 +21,7 @@ smz-faqs {
         width: var(--smz-faqs-panel-width, 550px);
         z-index: 998;
         height: 100%;
-        transition: transform 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99);
+        transition: transform var(--smz-faqs-panel-duration, 0.4s) cubic-bezier(0.05, 0.74, 0.2, 0.99);
         -ms-transform: translateX(100%);
         transform: translateX(100%);
         -webkit-backface-visibility: hidden;
@@ -64,7 +64,6 @@ smz-faqs {
         cursor: pointer;
         -ms-transform: rotate(1turn);
         transform: rotate(1turn);
-        transition: transform 1s;
     }
 
     .layout-config.layout-config-active {
@@ -76,7 +75,7 @@ smz-faqs {
         position: absolute;
         width: var(--smz-faqs-close-size, 25px);
         height: var(--smz-faqs-close-size, 25px);
-        line-height: 26px;
+        line-height: calc(var(--smz-faqs-close-size, 25px) + 1px);
         text-align: center;
         right: 20px;
         top: 20px;
@@ -84,7 +83,7 @@ smz-faqs {
         background-color: var(--smz-faqs-close-background, var(--smz-primary));
         border-radius: var(--smz-faqs-close-radius, 50%);
         cursor: pointer;
-        transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+        transition: background-color var(--smz-duration), box-shadow var(--smz-duration), transform var(--smz-duration);
     }
 
     .layout-config .layout-config-content {

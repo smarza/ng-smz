@@ -304,8 +304,8 @@
 
 .p-datatable-tbody > tr.p-datatable-row-selected,
 .p-datatable-tbody > tr.p-highlight {
-    background: rgb(var(--smz-color-primary) / 0.12);
-    color: rgb(var(--smz-color-fg));
+    background: var(--smz-table-row-selected-background, color-mix(in srgb, var(--smz-primary) 12%, transparent));
+    color: var(--smz-table-row-selected-color, var(--smz-fg));
 }
 
 .p-datatable-gridlines .p-datatable-thead > tr > th,
@@ -422,7 +422,7 @@
 .p-datatable .p-radiobutton-icon {
     width: var(--smz-table-radio-icon-size, 0.5rem);
     height: var(--smz-table-radio-icon-size, 0.5rem);
-    border-radius: 9999px;
+    border-radius: var(--smz-radius-pill);
     background: var(--smz-table-checkbox-checked-color, var(--smz-on-primary));
     opacity: 0;
 }

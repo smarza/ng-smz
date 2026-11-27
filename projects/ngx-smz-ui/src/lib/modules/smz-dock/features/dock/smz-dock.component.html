@@ -5,7 +5,7 @@
         <img [src]="item.icon" width="100%" [alt]="item.label ?? ''">
         @if (item.label != null) {
           <div class="absolute inset-0 flex flex-wrap items-center justify-center flex-col">
-            <div class="text-center font-ui-dock-label my-auto pt-2 select-none text-ui-dock-label text-xs">{{ item.label }}</div>
+            <div class="text-center font-ui-dock-label my-auto pt-2 select-none text-ui-dock-label text-ui-xs leading-4">{{ item.label }}</div>
           </div>
         }
       </div>

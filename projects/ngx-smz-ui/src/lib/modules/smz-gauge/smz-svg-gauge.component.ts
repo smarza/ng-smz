@@ -122,11 +122,11 @@ export class SmzSvgGaugeComponent implements OnChanges {
 
   @Input() valuePipeFormat = '1.0-0';
   @Input() valueFontWeight = 'bold';
-  @Input() valueFontColor = '#000000';
+  @Input() valueFontColor: string;
 
   @Input() minMaxPipeFormat = '1.0-0';
   @Input() minMaxFontWeight = 'bold';
-  @Input() minMaxFontColor = '#000000';
+  @Input() minMaxFontColor: string;
 
   /** Cor do trilho. Sem valor, vale o token `gauge.track.stroke` do tema. */
   @Input() backgroundColor: string | null = null;

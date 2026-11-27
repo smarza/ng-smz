@@ -50,6 +50,10 @@ export const TABLE_TOKENS = {
     hover: {
       background: color('{color.surface.3}', 'Fundo da linha da tabela sob o ponteiro.'),
     },
+    selected: {
+      background: color(alpha('{color.primary.default}', 12), 'Fundo da linha selecionada da tabela.'),
+      color: color('{color.fg.default}', 'Texto da linha selecionada da tabela.'),
+    },
   },
   cell: {
     paddingX: dimension('1rem', 'Padding horizontal da célula da tabela.'),
@@ -67,6 +71,9 @@ export const TABLE_TOKENS = {
   },
   sm: {
     padding: dimension('0.5rem', 'Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena.'),
+  },
+  xs: {
+    fontSize: dimension('0.8rem', 'Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena.'),
   },
   lg: {
     paddingX: dimension('1.25rem', 'Padding horizontal das células (cabeçalho, corpo e rodapé) da tabela grande.'),

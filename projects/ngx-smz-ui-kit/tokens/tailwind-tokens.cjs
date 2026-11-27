@@ -31,7 +31,8 @@ module.exports = {
   },
   "fontFamily": {
     "ui": "var(--smz-font-sans)",
-    "ui-mono": "var(--smz-font-mono)"
+    "ui-mono": "var(--smz-font-mono)",
+    "ui-messages-block-header-family": "var(--smz-messages-block-header-font-family, 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif)"
   },
   "height": {
     "control-sm": "var(--smz-control-h-sm)",
@@ -492,6 +493,7 @@ module.exports = {
     "ui-dialog-action": "var(--smz-dialog-action-duration, var(--smz-duration))",
     "ui-drawer-close": "var(--smz-drawer-close-duration, var(--smz-duration))",
     "ui-dynamic-dialog-action": "var(--smz-dynamic-dialog-action-duration, var(--smz-dialog-action-duration, var(--smz-duration)))",
+    "ui-faqs-panel": "var(--smz-faqs-panel-duration, 0.4s)",
     "ui-file-upload": "var(--smz-file-upload-duration, var(--smz-duration))",
     "ui-float-label-label": "var(--smz-float-label-label-duration, var(--smz-duration))",
     "ui-input": "var(--smz-input-duration, var(--smz-duration))",
@@ -674,6 +676,10 @@ module.exports = {
     ],
     "ui-event-timeline-title-size": [
       "var(--smz-event-timeline-title-font-size, var(--smz-text-xl))",
+      "var(--smz-leading)"
+    ],
+    "ui-export-dialog-title-size": [
+      "var(--smz-export-dialog-title-font-size, 1.25rem)",
       "var(--smz-leading)"
     ],
     "ui-faqs-size": [
@@ -894,6 +900,10 @@ module.exports = {
     ],
     "ui-table-caption-size": [
       "var(--smz-table-caption-font-size, var(--smz-table-font-size, var(--smz-text-md)))",
+      "var(--smz-leading)"
+    ],
+    "ui-table-xs-size": [
+      "var(--smz-table-xs-font-size, 0.8rem)",
       "var(--smz-leading)"
     ],
     "ui-table-checkbox-icon-size": [
@@ -1181,6 +1191,7 @@ module.exports = {
     "ui-table-header": "color-mix(in srgb, var(--smz-table-header-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-header-sorted": "color-mix(in srgb, var(--smz-table-header-sorted-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-row": "color-mix(in srgb, var(--smz-table-row-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-table-row-selected": "color-mix(in srgb, var(--smz-table-row-selected-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-footer": "color-mix(in srgb, var(--smz-table-footer-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-loading": "color-mix(in srgb, var(--smz-table-loading-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-checkbox-checked": "color-mix(in srgb, var(--smz-table-checkbox-checked-color, var(--smz-on-primary)) calc(<alpha-value> * 100%), transparent)",
@@ -1261,6 +1272,7 @@ module.exports = {
     "ui-faqs-close-size": "var(--smz-faqs-close-size, 25px)",
     "ui-file-upload-remove-size": "var(--smz-file-upload-remove-size, 1.5rem)",
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
+    "ui-notifications-item-indicator": "var(--smz-notifications-item-indicator-width, 5px)",
     "ui-radio-button-box-size": "var(--smz-radio-button-box-size, 1.25rem)",
     "ui-radio-button-dot-size": "var(--smz-radio-button-dot-size, 0.625rem)",
     "ui-splitter-gutter-size": "var(--smz-splitter-gutter-size, 0.25rem)",
@@ -1287,6 +1299,7 @@ module.exports = {
     "ui-drawer": "var(--smz-drawer-width, 20rem)",
     "ui-faqs-panel": "var(--smz-faqs-panel-width, 550px)",
     "ui-menu-min": "var(--smz-menu-min-width, 12rem)",
+    "ui-notifications-item-indicator": "var(--smz-notifications-item-indicator-width, 5px)",
     "ui-table-filter-panel-min": "var(--smz-table-filter-panel-min-width, 14rem)",
     "ui-toast": "var(--smz-toast-width, 24rem)",
     "ui-toggle-switch": "var(--smz-toggle-switch-width, 2.75rem)"
@@ -1299,6 +1312,7 @@ module.exports = {
     "ui-button": "var(--smz-button-font-weight, 500)",
     "ui-card-title": "var(--smz-card-title-font-weight, 600)",
     "ui-card-list-item-title": "var(--smz-card-list-item-title-font-weight, 700)",
+    "ui-comments-author": "var(--smz-comments-author-font-weight, 700)",
     "ui-date-picker-header": "var(--smz-date-picker-header-font-weight, 500)",
     "ui-date-picker-weekday": "var(--smz-date-picker-weekday-font-weight, 500)",
     "ui-dialog-title": "var(--smz-dialog-title-font-weight, 500)",
@@ -1311,6 +1325,7 @@ module.exports = {
     "ui-export-dialog-title": "var(--smz-export-dialog-title-font-weight, 700)",
     "ui-file-upload-button": "var(--smz-file-upload-button-font-weight, 500)",
     "ui-form-group-title": "var(--smz-form-group-title-font-weight, 600)",
+    "ui-form-content-mask-variable": "var(--smz-form-content-mask-variable-font-weight, 700)",
     "ui-gauge-title": "var(--smz-gauge-title-font-weight, 700)",
     "ui-menu-group": "var(--smz-menu-group-font-weight, 500)",
     "ui-messages-block-header": "var(--smz-messages-block-header-font-weight, 700)",
@@ -1505,6 +1520,7 @@ module.exports = {
     "ui-table-row-odd": "color-mix(in srgb, var(--smz-table-row-odd-background, var(--smz-table-row-background, var(--smz-surface-1))) calc(<alpha-value> * 100%), transparent)",
     "ui-table-row-even": "color-mix(in srgb, var(--smz-table-row-even-background, color-mix(in srgb, var(--smz-surface-3) 50%, transparent)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-row-hover": "color-mix(in srgb, var(--smz-table-row-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
+    "ui-table-row-selected": "color-mix(in srgb, var(--smz-table-row-selected-background, color-mix(in srgb, var(--smz-primary) 12%, transparent)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-footer": "color-mix(in srgb, var(--smz-table-footer-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-loading": "color-mix(in srgb, var(--smz-table-loading-background, color-mix(in srgb, var(--smz-surface-1) 60%, transparent)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-checkbox": "color-mix(in srgb, var(--smz-table-checkbox-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
@@ -1881,6 +1897,7 @@ module.exports = {
   },
   "borderWidth": {
     "ui-card-list-info-bar-width": "var(--smz-card-list-info-bar-border-width, 8px)",
+    "ui-document-cell-width": "var(--smz-document-cell-border-width, 1px)",
     "ui-message-width": "var(--smz-message-border-width, 1px)"
   },
   "maxWidth": {

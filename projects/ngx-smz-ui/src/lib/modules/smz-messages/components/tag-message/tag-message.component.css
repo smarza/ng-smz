@@ -13,13 +13,3 @@
 .p-fluid .p-inline-message {
   display: flex;
 }
-
-.p-inline-message.p-inline-message-demo {
-  background: #FFF8E1;
-  border: solid #FFA726;
-  border-width: 0px;
-  color: #FB8C00;
-}
-.p-inline-message.p-inline-message-demo .p-inline-message-icon {
-  color: #FB8C00;
-}

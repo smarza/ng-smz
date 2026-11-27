@@ -17,6 +17,7 @@ export const SMZ_TOKEN_GALLERY_ENTRIES: Record<string, string[]> = {
   'notifications': ['smz-notifications'],
   'faqs': ['smz-faqs'],
   'card-list': ['smz-cards'],
+  'comments': ['smz-comments'],
   'document': ['smz-documents'],
   'event-timeline': ['smz-timeline'],
   'info-date': ['smz-info-date'],

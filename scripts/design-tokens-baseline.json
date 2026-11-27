@@ -1,39 +1,9 @@
 {
   "ui-kit": {},
-  "core": {
-    "builders": 18,
-    "resources/scss/(raiz)": 67,
-    "resources/scss/dialogs": 65,
-    "resources/scss/dock": 11,
-    "resources/scss/documents": 30,
-    "resources/scss/forms": 5,
-    "resources/scss/overlay-panel": 11,
-    "resources/scss/pages": 17,
-    "smz-access": 8,
-    "smz-cards": 24,
-    "smz-charts": 5,
-    "smz-comments": 4,
-    "smz-dialogs": 46,
-    "smz-dock": 1,
-    "smz-documents": 7,
-    "smz-export-dialog": 1,
-    "smz-faqs": 13,
-    "smz-forms": 19,
-    "smz-gauge": 6,
-    "smz-info-date": 5,
-    "smz-messages": 214,
-    "smz-notifications": 15,
-    "smz-side-content": 1,
-    "smz-svg": 3,
-    "smz-tables": 26,
-    "smz-timeline": 2,
-    "smz-trees": 7,
-    "standalones/easy-table": 57,
-    "standalones/smz-drag-drop": 2
-  },
+  "core": {},
   "layout": {
     "errors": 51,
     "layout/component": 308,
-    "resources/layout (scss)": 186
+    "resources/layout (scss)": 133
   }
 }

@@ -1,4 +1,4 @@
-import { SmzTokenGroup } from '../token.models';
+import { SmzTokenGroup, token } from '../token.models';
 import { SeverityName, alpha, bySeverity, color, dimension, fontWeight, number } from './helpers';
 
 /**
@@ -44,6 +44,7 @@ export const MESSAGES_TOKENS = {
     header: {
       fontSize: dimension('1.14285714em', 'Tamanho de fonte do título do bloco de mensagem com ícone.'),
       fontWeight: fontWeight('700', 'Peso da fonte do título do bloco de mensagem com ícone.'),
+      fontFamily: token('fontFamily', '\'Lato\', \'Helvetica Neue\', Arial, Helvetica, sans-serif', 'Família de fonte do título do bloco de mensagem com ícone.'),
     },
     text: {
       opacity: number('0.85', 'Opacidade do comentário do bloco de mensagem com ícone.'),

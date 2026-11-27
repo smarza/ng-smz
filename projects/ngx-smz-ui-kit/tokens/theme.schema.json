@@ -4638,6 +4638,22 @@
             }
           }
         },
+        "comments": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do nome de quem escreveu o comentário. Padrão: 700."
+                }
+              }
+            }
+          }
+        },
         "dataView": {
           "type": "object",
           "additionalProperties": false,
@@ -5525,6 +5541,10 @@
                 "borderColor": {
                   "type": "string",
                   "description": "Borda das células do documento (`smz-document-border` e variações por lado). Padrão: #424242."
+                },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da borda das células do documento. Padrão: 1px."
                 }
               }
             },
@@ -6149,6 +6169,10 @@
                 "fontWeight": {
                   "type": "string",
                   "description": "Peso da fonte do título do documento de exportação. Padrão: 700."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do título do documento de exportação. Padrão: 1.25rem."
                 }
               }
             }
@@ -6191,6 +6215,10 @@
                 "shadow": {
                   "type": "string",
                   "description": "Sombra do painel de perguntas frequentes. Padrão: 0 2px 10px 0 rgba(0, 0, 0, 0.24)."
+                },
+                "duration": {
+                  "type": "string",
+                  "description": "Duração do deslize de abrir e fechar o painel de perguntas frequentes. Padrão: 0.4s."
                 },
                 "padding": {
                   "type": "string",
@@ -6725,6 +6753,10 @@
                     "color": {
                       "type": "string",
                       "description": "Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: #22c55e."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte das variáveis dentro do campo de conteúdo com variáveis. Padrão: 700."
                     }
                   }
                 }
@@ -7949,6 +7981,10 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso da fonte do título do bloco de mensagem com ícone. Padrão: 700."
+                    },
+                    "fontFamily": {
+                      "type": "string",
+                      "description": "Família de fonte do título do bloco de mensagem com ícone. Padrão: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif."
                     }
                   }
                 },
@@ -8420,6 +8456,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da faixa lateral que marca o tipo da notificação. Padrão: 5px."
+                    },
                     "success": {
                       "type": "object",
                       "additionalProperties": false,
@@ -10013,6 +10053,20 @@
                       "description": "Fundo da linha da tabela sob o ponteiro. Padrão: {color.surface.3}."
                     }
                   }
+                },
+                "selected": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da linha selecionada da tabela. Padrão: color-mix(in srgb, {color.primary.default} 12%, transparent)."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto da linha selecionada da tabela. Padrão: {color.fg.default}."
+                    }
+                  }
                 }
               }
             },
@@ -10073,6 +10127,16 @@
                 "padding": {
                   "type": "string",
                   "description": "Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena. Padrão: 0.5rem."
+                }
+              }
+            },
+            "xs": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena. Padrão: 0.8rem."
                 }
               }
             },
@@ -14038,6 +14102,22 @@
                 }
               }
             },
+            "comments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "author": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do nome de quem escreveu o comentário. Padrão: 700."
+                    }
+                  }
+                }
+              }
+            },
             "dataView": {
               "type": "object",
               "additionalProperties": false,
@@ -14925,6 +15005,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Borda das células do documento (`smz-document-border` e variações por lado). Padrão: #424242."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda das células do documento. Padrão: 1px."
                     }
                   }
                 },
@@ -15549,6 +15633,10 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso da fonte do título do documento de exportação. Padrão: 700."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do documento de exportação. Padrão: 1.25rem."
                     }
                   }
                 }
@@ -15591,6 +15679,10 @@
                     "shadow": {
                       "type": "string",
                       "description": "Sombra do painel de perguntas frequentes. Padrão: 0 2px 10px 0 rgba(0, 0, 0, 0.24)."
+                    },
+                    "duration": {
+                      "type": "string",
+                      "description": "Duração do deslize de abrir e fechar o painel de perguntas frequentes. Padrão: 0.4s."
                     },
                     "padding": {
                       "type": "string",
@@ -16125,6 +16217,10 @@
                         "color": {
                           "type": "string",
                           "description": "Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: #22c55e."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte das variáveis dentro do campo de conteúdo com variáveis. Padrão: 700."
                         }
                       }
                     }
@@ -17349,6 +17445,10 @@
                         "fontWeight": {
                           "type": "string",
                           "description": "Peso da fonte do título do bloco de mensagem com ícone. Padrão: 700."
+                        },
+                        "fontFamily": {
+                          "type": "string",
+                          "description": "Família de fonte do título do bloco de mensagem com ícone. Padrão: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif."
                         }
                       }
                     },
@@ -17820,6 +17920,10 @@
                       "type": "object",
                       "additionalProperties": false,
                       "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura da faixa lateral que marca o tipo da notificação. Padrão: 5px."
+                        },
                         "success": {
                           "type": "object",
                           "additionalProperties": false,
@@ -19413,6 +19517,20 @@
                           "description": "Fundo da linha da tabela sob o ponteiro. Padrão: {color.surface.3}."
                         }
                       }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da linha selecionada da tabela. Padrão: color-mix(in srgb, {color.primary.default} 12%, transparent)."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da linha selecionada da tabela. Padrão: {color.fg.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -19473,6 +19591,16 @@
                     "padding": {
                       "type": "string",
                       "description": "Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "xs": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena. Padrão: 0.8rem."
                     }
                   }
                 },
@@ -23440,6 +23568,22 @@
                 }
               }
             },
+            "comments": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "author": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do nome de quem escreveu o comentário. Padrão: 700."
+                    }
+                  }
+                }
+              }
+            },
             "dataView": {
               "type": "object",
               "additionalProperties": false,
@@ -24327,6 +24471,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Borda das células do documento (`smz-document-border` e variações por lado). Padrão: #424242."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda das células do documento. Padrão: 1px."
                     }
                   }
                 },
@@ -24951,6 +25099,10 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso da fonte do título do documento de exportação. Padrão: 700."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do documento de exportação. Padrão: 1.25rem."
                     }
                   }
                 }
@@ -24993,6 +25145,10 @@
                     "shadow": {
                       "type": "string",
                       "description": "Sombra do painel de perguntas frequentes. Padrão: 0 2px 10px 0 rgba(0, 0, 0, 0.24)."
+                    },
+                    "duration": {
+                      "type": "string",
+                      "description": "Duração do deslize de abrir e fechar o painel de perguntas frequentes. Padrão: 0.4s."
                     },
                     "padding": {
                       "type": "string",
@@ -25527,6 +25683,10 @@
                         "color": {
                           "type": "string",
                           "description": "Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: #22c55e."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte das variáveis dentro do campo de conteúdo com variáveis. Padrão: 700."
                         }
                       }
                     }
@@ -26751,6 +26911,10 @@
                         "fontWeight": {
                           "type": "string",
                           "description": "Peso da fonte do título do bloco de mensagem com ícone. Padrão: 700."
+                        },
+                        "fontFamily": {
+                          "type": "string",
+                          "description": "Família de fonte do título do bloco de mensagem com ícone. Padrão: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif."
                         }
                       }
                     },
@@ -27222,6 +27386,10 @@
                       "type": "object",
                       "additionalProperties": false,
                       "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura da faixa lateral que marca o tipo da notificação. Padrão: 5px."
+                        },
                         "success": {
                           "type": "object",
                           "additionalProperties": false,
@@ -28815,6 +28983,20 @@
                           "description": "Fundo da linha da tabela sob o ponteiro. Padrão: {color.surface.3}."
                         }
                       }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da linha selecionada da tabela. Padrão: color-mix(in srgb, {color.primary.default} 12%, transparent)."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto da linha selecionada da tabela. Padrão: {color.fg.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -28875,6 +29057,16 @@
                     "padding": {
                       "type": "string",
                       "description": "Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "xs": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena. Padrão: 0.8rem."
                     }
                   }
                 },

@@ -7,23 +7,10 @@ smz-ui-notifications {
     color: var(--smz-notifications-bell-color, var(--smz-fg-muted));
   }
 
-  .p-badge {
-    background: var(--surface-a);
-    color: var(--primary-color);
-  }
-
   .regular-badge {
 
     font-size: var(--smz-notifications-bell-font-size, 1.6rem);
     line-height: var(--smz-notifications-bell-line-height, 1.6rem);
-
-    .p-badge {
-      font-size: 0.8rem;
-      font-weight: 700;
-      min-width: 1.1rem;
-      height: 1.1rem;
-      line-height: 1.1rem;
-    }
   }
 
 }
