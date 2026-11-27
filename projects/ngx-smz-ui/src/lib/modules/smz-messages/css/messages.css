@@ -17,17 +17,17 @@
   position: relative;
   min-height: 1em;
   margin: 1em 0em;
-  background: #F8F8F9;
-  padding: 1em 1.5em;
-  line-height: 1.4285em;
-  color: rgba(0, 0, 0, 0.87);
+  background: var(--smz-messages-block-background, #F8F8F9);
+  padding: var(--smz-messages-block-padding-y, 1em) var(--smz-messages-block-padding-x, 1.5em);
+  line-height: var(--smz-messages-block-line-height, 1.4285em);
+  color: var(--smz-messages-block-color, rgba(0, 0, 0, 0.87));
   -webkit-transition: opacity 0.1s ease, color 0.1s ease, background 0.1s ease, -webkit-box-shadow 0.1s ease;
   transition: opacity 0.1s ease, color 0.1s ease, background 0.1s ease, -webkit-box-shadow 0.1s ease;
   transition: opacity 0.1s ease, color 0.1s ease, background 0.1s ease, box-shadow 0.1s ease;
   transition: opacity 0.1s ease, color 0.1s ease, background 0.1s ease, box-shadow 0.1s ease, -webkit-box-shadow 0.1s ease;
-  border-radius: 0.28571429rem;
-  -webkit-box-shadow: 0px 0px 0px 1px rgba(34, 36, 38, 0.22) inset, 0px 0px 0px 0px rgba(0, 0, 0, 0);
-          box-shadow: 0px 0px 0px 1px rgba(34, 36, 38, 0.22) inset, 0px 0px 0px 0px rgba(0, 0, 0, 0);
+  border-radius: var(--smz-messages-block-radius, 0.28571429rem);
+  -webkit-box-shadow: 0px 0px 0px 1px var(--smz-messages-block-border-color, rgba(34, 36, 38, 0.22)) inset, 0px 0px 0px 0px rgba(0, 0, 0, 0);
+          box-shadow: 0px 0px 0px 1px var(--smz-messages-block-border-color, rgba(34, 36, 38, 0.22)) inset, 0px 0px 0px 0px rgba(0, 0, 0, 0);
 }
 .ui.message:first-child {
   margin-top: 0em;
@@ -45,18 +45,18 @@
 .ui.message .header {
   display: block;
   font-family: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif;
-  font-weight: bold;
+  font-weight: var(--smz-messages-block-header-font-weight, 700);
   margin: -0.14285714em 0em 0rem 0em;
 }
 
 /* Default font size */
 .ui.message .header:not(.ui) {
-  font-size: 1.14285714em;
+  font-size: var(--smz-messages-block-header-font-size, 1.14285714em);
 }
 
 /* Paragraph */
 .ui.message p {
-  opacity: 0.85;
+  opacity: var(--smz-messages-block-text-opacity, 0.85);
   margin: 0.75em 0em;
 }
 .ui.message p:first-child {
@@ -102,7 +102,7 @@
 
 /* Icon */
 .ui.message > .icon {
-  margin-right: 0.6em;
+  margin-right: var(--smz-messages-block-icon-margin, 0.6em);
 }
 
 /* Close Icon */
@@ -234,8 +234,8 @@
   width: auto;
   line-height: 1;
   vertical-align: middle;
-  font-size: 3em;
-  opacity: 0.8;
+  font-size: var(--smz-messages-block-icon-font-size, 3em);
+  opacity: var(--smz-messages-block-icon-opacity, 0.8);
 }
 .ui.icon.message > .content {
   display: block;
@@ -478,7 +478,7 @@
   font-size: 0.92857143em;
 }
 .ui.message {
-  font-size: 1em;
+  font-size: var(--smz-messages-block-font-size, 1em);
 }
 .ui.large.message {
   font-size: 1.14285714em;

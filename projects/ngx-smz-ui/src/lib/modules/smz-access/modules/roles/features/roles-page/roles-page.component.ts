@@ -61,7 +61,7 @@ export class RolesPageComponent implements OnInit {
         .table
       .columns()
         .text(nameof<RolesDetails>('name'), 'Nome do Perfil')
-          .addStyles('font-bold')
+          .addStyles('font-ui-access-role-name')
           .columns
         .custom(nameof<RolesDetails>('claims'), 'Permissões')
           .columns

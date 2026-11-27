@@ -27,11 +27,11 @@ app-user-claims {
   }
 
   .allow-text {
-      color: #1a9c2a;
+      color: var(--smz-access-claim-allow-color, #1a9c2a);
   }
 
   .block-text {
-      color: #9c1a1a;
+      color: var(--smz-access-claim-block-color, #9c1a1a);
   }
 
 

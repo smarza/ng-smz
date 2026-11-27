@@ -7,7 +7,7 @@
             <div class="flex flex-wrap lg:flex-row xl:flex-row md:flex-col sm:flex-col items-center justify-between gap-2">
               <div class="flex flex-wrap items-center justify-start gap-2">
                 @if (state.title.isVisible) {
-                  <div class="text-lg" [innerHtml]="state.title.getText() | safeHtml"></div>
+                  <div class="text-ui-card-list-header-title-size leading-ui-card-list-header-title" [innerHtml]="state.title.getText() | safeHtml"></div>
                 }
               </div>
               <div class="flex flex-wrap items-center justify-end gap-3">

@@ -18,17 +18,17 @@
         <div class="flex flex-wrap flex-col items-start justify-start flex-1 gap-2" [ngClass]="template.contentStyleClass">
           <!-- TITLE -->
           @if (template.title && !template.title.hideInGrid) {
-            <div contentSelector [content]="template.title" [data]="data" [ngClass]="template.title.conditionalStyleClass != null ? template.title.conditionalStyleClass(data) : (template.title.styleClass ?? 'font-bold')"></div>
+            <div contentSelector [content]="template.title" [data]="data" [ngClass]="template.title.conditionalStyleClass != null ? template.title.conditionalStyleClass(data) : (template.title.styleClass ?? 'font-ui-card-list-item-title')"></div>
           }
           <!-- SUBTITLE -->
           @if (template.subTitle && !template.subTitle.hideInGrid) {
-            <div contentSelector [content]="template.subTitle" [data]="data" [ngClass]="template.title.conditionalStyleClass != null ? template.title.conditionalStyleClass(data) : (template.subTitle.styleClass ?? 'text-sm')"></div>
+            <div contentSelector [content]="template.subTitle" [data]="data" [ngClass]="template.title.conditionalStyleClass != null ? template.title.conditionalStyleClass(data) : (template.subTitle.styleClass ?? 'text-ui-card-list-item-subtitle-size leading-ui-card-list-item-subtitle')"></div>
           }
           <!-- TAGS -->
           <div class="w-full flex-none flex flex-wrap items-center justify-start gap-2">
             @for (tag of template.tags; track tag) {
               @if (!tag.hideInGrid) {
-                <div contentSelector [content]="tag" [data]="data" [ngClass]="tag.conditionalStyleClass != null ? tag.conditionalStyleClass(data) : (tag.styleClass ?? 'px-2 py-1 text-sm bg-gray-200 text-surface-50 rounded')"></div>
+                <div contentSelector [content]="tag" [data]="data" [ngClass]="tag.conditionalStyleClass != null ? tag.conditionalStyleClass(data) : (tag.styleClass ?? 'px-ui-card-list-item-tag-x py-ui-card-list-item-tag-y text-ui-card-list-item-tag-size leading-ui-card-list-item-tag bg-ui-card-list-item-tag text-ui-card-list-item-tag rounded-ui-card-list-item-tag')"></div>
               }
             }
           </div>
@@ -39,7 +39,7 @@
           <!-- OTHERS -->
           @for (other of template.others; track other) {
             @if (!other.hideInGrid) {
-              <div contentSelector [content]="other" [data]="data" [ngClass]="other.conditionalStyleClass != null ? other.conditionalStyleClass(data) : (other.styleClass ?? 'text-sm')"></div>
+              <div contentSelector [content]="other" [data]="data" [ngClass]="other.conditionalStyleClass != null ? other.conditionalStyleClass(data) : (other.styleClass ?? 'text-ui-card-list-item-text-size leading-ui-card-list-item-text')"></div>
             }
           }
           <div class="flex-1"></div>
@@ -80,17 +80,17 @@
           <div class="h-full flex flex-wrap flex-col items-start justify-start relative flex-1 gap-2" [ngClass]="template.contentStyleClass">
             <!-- TITLE -->
             @if (template.title && !template.title.hideInList) {
-              <div contentSelector [content]="template.title" [data]="data" [ngClass]="template.title.styleClass ?? 'font-bold'"></div>
+              <div contentSelector [content]="template.title" [data]="data" [ngClass]="template.title.styleClass ?? 'font-ui-card-list-item-title'"></div>
             }
             <!-- SUBTITLE -->
             @if (template.subTitle && !template.subTitle.hideInList) {
-              <div contentSelector [content]="template.subTitle" [data]="data" [ngClass]="template.subTitle.styleClass ?? 'text-sm'"></div>
+              <div contentSelector [content]="template.subTitle" [data]="data" [ngClass]="template.subTitle.styleClass ?? 'text-ui-card-list-item-subtitle-size leading-ui-card-list-item-subtitle'"></div>
             }
             <!-- TAGS -->
             <div class="w-full flex-none flex flex-wrap items-center justify-start gap-2">
               @for (tag of template.tags; track tag) {
                 @if (!tag.hideInList) {
-                  <div contentSelector [content]="tag" [data]="data" [ngClass]="tag.styleClass ?? 'px-2 py-1 text-sm bg-gray-200 text-surface-50 rounded'"></div>
+                  <div contentSelector [content]="tag" [data]="data" [ngClass]="tag.styleClass ?? 'px-ui-card-list-item-tag-x py-ui-card-list-item-tag-y text-ui-card-list-item-tag-size leading-ui-card-list-item-tag bg-ui-card-list-item-tag text-ui-card-list-item-tag rounded-ui-card-list-item-tag'"></div>
                 }
               }
             </div>
@@ -101,7 +101,7 @@
             <!-- OTHERS -->
             @for (other of template.others; track other) {
               @if (!other.hideInList) {
-                <div contentSelector [content]="other" [data]="data" [ngClass]="other.styleClass ?? 'text-sm'"></div>
+                <div contentSelector [content]="other" [data]="data" [ngClass]="other.styleClass ?? 'text-ui-card-list-item-text-size leading-ui-card-list-item-text'"></div>
               }
             }
             <div class="flex-1"></div>

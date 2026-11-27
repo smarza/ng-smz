@@ -187,6 +187,19 @@ function vazia(): SmzEasyTableState {
         </smz-gallery-case>
       </smz-gallery-section>
     }
+    @else if (scene() === 'states') {
+      <smz-gallery-section label="Estados do paginador" [columns]="1">
+        <smz-gallery-case label="hover no botão de página" force="hover" target="et-pagination nav button:not([aria-current]):nth-of-type(3)">
+          <div class="w-full">
+            <smz-easy-table [state]="paginadorHover" [dataSource]="pedidos$">
+              <ng-template smzTemplate="content" let-valor>
+                <ng-container [ngTemplateOutlet]="situacao" [ngTemplateOutletContext]="{ $implicit: valor }" />
+              </ng-template>
+            </smz-easy-table>
+          </div>
+        </smz-gallery-case>
+      </smz-gallery-section>
+    }
     @else {
       <smz-gallery-section label="Tabela completa" [columns]="1">
         <smz-gallery-case label="título · busca global · coluna ordenada (asc) · texto, data, valor transformado e conteúdo customizado · ações por linha · paginação na primeira página">
@@ -239,6 +252,7 @@ export class EasyTableGalleryEntryComponent {
 
   protected readonly completa = completa();
   protected readonly muitasPaginas = muitasPaginas();
+  protected readonly paginadorHover = muitasPaginas();
   protected readonly enxuta = enxuta();
   protected readonly vazia = vazia();
 

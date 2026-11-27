@@ -1,11 +1,11 @@
-<div class="dock-window fixed bottom-0 left-0 right-0 z-50" [class.hidden]="dockService.dockItems().length === 0">
+<div class="dock-window fixed bottom-0 left-0 right-0 z-ui-dock" [class.hidden]="dockService.dockItems().length === 0">
   <div class="flex items-end justify-center gap-2 px-4 py-2" role="toolbar" aria-label="Janelas minimizadas">
     @for (item of dockService.dockItems(); track item.id) {
-      <div class="relative w-16 cursor-pointer transition-transform duration-ui hover:-translate-y-1" role="button" tabindex="0" (click)="execute(item)" (keydown.enter)="execute(item)">
+      <div class="relative w-ui-dock-item cursor-pointer transition-transform duration-ui hover:-translate-y-1" role="button" tabindex="0" (click)="execute(item)" (keydown.enter)="execute(item)">
         <img [src]="item.icon" width="100%" [alt]="item.label ?? ''">
         @if (item.label != null) {
           <div class="absolute inset-0 flex flex-wrap items-center justify-center flex-col">
-            <div class="text-center font-medium my-auto pt-2 select-none text-black text-xs">{{ item.label }}</div>
+            <div class="text-center font-ui-dock-label my-auto pt-2 select-none text-ui-dock-label text-xs">{{ item.label }}</div>
           </div>
         }
       </div>

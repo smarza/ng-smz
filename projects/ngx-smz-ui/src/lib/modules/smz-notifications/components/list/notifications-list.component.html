@@ -19,25 +19,25 @@
 
       @switch (col.field) {
         @case ('searchData') {
-          <div class="flex flex-wrap items-center justify-between" (mouseenter)="item._showActions = true" (mouseleave)="item._showActions = false">
+          <div class="flex flex-wrap items-center justify-between" data-smz-part="notification-row" (mouseenter)="item._showActions = true" (mouseleave)="item._showActions = false">
             <div class="flex-1">
               <smz-notification-item [item]="item" [showDate]="true"></smz-notification-item>
             </div>
             @if (item._showActions) {
               <div class="flex flex-wrap items-center justify-start flex-col pl-4 animate__animated animate__fadeIn relative gap-4" clickStopPropagation>
                 @if (item.status !== status.ARCHIVED) {
-                  <i #archiveButton smzTooltip="Arquivar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-box-archive p-button-rounded p-button-text p-button-plain relative text-gray-500" (click)="archive([item])"></i>
+                  <i #archiveButton smzTooltip="Arquivar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-box-archive p-button-rounded p-button-text p-button-plain relative text-ui-notifications-action" (click)="archive([item])"></i>
                 }
                 @if (item.status === status.ARCHIVED) {
-                  <i #inboxButton smzTooltip="Desarquivar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-inbox p-button-rounded p-button-text p-button-plain relative text-gray-500" (click)="moveToInbox([item])"></i>
+                  <i #inboxButton smzTooltip="Desarquivar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-inbox p-button-rounded p-button-text p-button-plain relative text-ui-notifications-action" (click)="moveToInbox([item])"></i>
                 }
                 @if (item.route != '') {
-                  <i #routeButton smzTooltip="Navegar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-share p-button-rounded p-button-text p-button-plain relative text-gray-500" (click)="navigate(item)"></i>
+                  <i #routeButton smzTooltip="Navegar" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-share p-button-rounded p-button-text p-button-plain relative text-ui-notifications-action" (click)="navigate(item)"></i>
                 }
                 @if (item.link != '') {
-                  <i #linkButton smzTooltip="Abrir Link" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-up-right-from-square p-button-rounded p-button-text p-button-plain relative text-gray-500" (click)="openLink(item)"></i>
+                  <i #linkButton smzTooltip="Abrir Link" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-up-right-from-square p-button-rounded p-button-text p-button-plain relative text-ui-notifications-action" (click)="openLink(item)"></i>
                 }
-                <i #trashButton smzTooltip="Excluir" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-trash p-button-rounded p-button-text p-button-plain relative text-gray-500" styleClass="relative" (click)="remove(item)"></i>
+                <i #trashButton smzTooltip="Excluir" appendTo="body" tooltipZIndex="9999" tooltipPosition="bottom" class="fa-solid fa-trash p-button-rounded p-button-text p-button-plain relative text-ui-notifications-action" styleClass="relative" (click)="remove(item)"></i>
               </div>
             }
           </div>

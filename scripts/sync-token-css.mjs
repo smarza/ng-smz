@@ -20,6 +20,8 @@ const byVar = new Map(catalog.SMZ_TOKENS.filter((item) => item.layer !== 'primit
 const known = new Set(catalog.SMZ_TOKENS.map((item) => item.$legacyChannels).filter(Boolean));
 /** Variaveis internas que um componente escreve em runtime para o proprio CSS (posicao calculada): nao sao tema. */
 ['--smz-tooltip-arrow', '--smz-tooltip-x', '--smz-tooltip-y'].forEach((name) => known.add(name));
+/** Variaveis que os servicos de dialogo e de formulario do core escrevem em runtime a partir do preset do app: nao sao tema. */
+['--smz-dialog-padding', '--smz-spacer'].forEach((name) => known.add(name));
 
 /** Onde tokens de componente sao lidos fora dos utilitarios Tailwind. As pastas depreciadas ficam de fora. */
 const ROOTS = [

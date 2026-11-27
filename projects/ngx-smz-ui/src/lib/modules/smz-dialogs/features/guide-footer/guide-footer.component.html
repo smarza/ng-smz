@@ -10,7 +10,7 @@
           @for (step of overlay.state.steps; track step; let index = $index) {
             <div
               class="rounded-full h-4 w-4 border-1 border-surface-border"
-              [ngClass]="{ 'bg-primary-color' : overlay.state.context.step === (index + 1), 'bg-surface-ground' : overlay.state.context.step !== (index + 1) }">
+              [ngClass]="{ 'bg-ui-dynamic-dialog-guide-step-active' : overlay.state.context.step === (index + 1), 'bg-ui-dynamic-dialog-guide-step' : overlay.state.context.step !== (index + 1) }">
             </div>
           }
         </div>

@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
 import { SmzSvgBuilder } from '../../../../../builders/smz-svgs/svg-builder';
 import { SmzSvgState } from '../../../../smz-svg/models/smz-svg';
 import { SmzSvgModule } from '../../../../smz-svg/smz-svg.module';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 const LARGURA = 480;
 const ALTURA = 280;
@@ -86,7 +87,7 @@ function planta(): SmzSvgState {
 /**
  * Galeria: `smz-svg` com os recursos estáticos do `SmzSvgBuilder` — desenho raiz, pinos posicionados em
  * relação à raiz e ao contêiner, cor por classe e por `setColor`, contorno, largura e escopos (um pino oculto).
- * Zoom, pan, tooltip e destaque dependem de interação e não aparecem aqui.
+ * Zoom, pan e destaque dependem de interação e não aparecem aqui. Cena `tooltip`: dica do primeiro pino aberta.
  *
  * O componente usa ids fixos no DOM (`smz-svg-container`, `smz-svg-map`): só cabe uma instância por página.
  */
@@ -103,8 +104,29 @@ function planta(): SmzSvgState {
         </div>
       </smz-gallery-case>
     </smz-gallery-section>
+
+    @if (scene() === 'tooltip') {
+      <button #gatilho type="button" class="sr-only" data-smz-auto-click (click)="apontarPino(gatilho)">Mostrar a dica do primeiro pino</button>
+    }
   `,
 })
 export class SmzSvgGalleryEntryComponent {
   protected readonly planta = planta();
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /** Cena `tooltip`: a dica abre por evento de ponteiro no elemento do desenho, que é montado depois da renderização. */
+  protected apontarPino(gatilho: HTMLElement): void {
+    const pino = this.element.nativeElement.querySelector<SVGElement>('#smz-svg-map .cursor-pointer');
+    if (pino == null) {
+      // Desenho ainda não montado: devolve o gatilho à fila de cliques da galeria, que tenta de novo na próxima volta.
+      gatilho.removeAttribute('data-smz-auto-clicked');
+
+      return;
+    }
+
+    const caixa = pino.getBoundingClientRect();
+    pino.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, clientX: caixa.left + (caixa.width / 2), clientY: caixa.top + (caixa.height / 2) }));
+  }
 }

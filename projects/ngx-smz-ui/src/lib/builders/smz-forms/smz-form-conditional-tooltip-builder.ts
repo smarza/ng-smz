@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { SmzFormsBaseControl } from '../../modules/smz-forms/models/controls';
 
 export class SmzFormConditionalTooltipBuilder<TInput, TResponse> {
-  private styleClass = 'fa-solid fa-exclamation-triangle text-red-500';
+  private styleClass = 'fa-solid fa-exclamation-triangle text-ui-form-label-warning';
   private position: 'top' | 'bottom' | 'left' | 'right' = 'top';
 
   constructor(

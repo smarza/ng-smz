@@ -71,24 +71,24 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
             },
           },
           viewer: {
-            container: 'bg-surface-a',
-            paper: 'bg-white text-black m-6 shadow-lg border border-solid border-white',
+            container: 'bg-ui-document-viewer',
+            paper: 'bg-ui-document-paper text-ui-document-paper m-6 shadow-ui-document-paper border border-solid border-ui-document-paper',
           },
           titles: {
-            container: 'bg-gray-200',
-            text: 'text-black smz-document-text-2xl font-bold',
+            container: 'bg-ui-document-title',
+            text: 'text-ui-document-title smz-document-text-2xl font-ui-document-title',
           },
           subTitles: {
             container: 'mt-2',
-            text: 'text-black smz-document-text-lg font-bold',
+            text: 'text-ui-document-sub-title smz-document-text-lg font-ui-document-sub-title',
           },
           dividers: {
             container: 'py-1'
           },
           fields: {
             container: 'p-1 px-2 smz-document-border',
-            label: 'text-black smz-document-text-xs my-1',
-            text: 'text-black smz-document-text-base',
+            label: 'text-ui-document-field-label smz-document-text-xs my-1',
+            text: 'text-ui-document-field-text smz-document-text-base',
           },
           fieldsGroup: {
             container: ''
@@ -98,10 +98,10 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
             styles: '',
           },
           tables: {
-            container: 'bg-white text-black smz-document-text-base text-left',
+            container: 'bg-ui-document-table text-ui-document-table smz-document-text-base text-left',
             header: {
               container: '',
-              columns: 'p-1 px-2 smz-document-border bg-gray-200'
+              columns: 'p-1 px-2 smz-document-border bg-ui-document-table-header'
             },
             content: 'p-1 px-2 smz-document-border'
           },
@@ -109,7 +109,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
             container: ''
           },
           components: {
-            container: 'bg-white text-black'
+            container: 'bg-ui-document-component text-ui-document-component'
           },
           contents: {
             container: ''

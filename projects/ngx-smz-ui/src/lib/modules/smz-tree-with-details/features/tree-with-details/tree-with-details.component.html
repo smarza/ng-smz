@@ -3,7 +3,7 @@
     <ng-container *ngClone="state.items$ | async as items">
       <!-- TREE -->
       <div class="h-full flex-1 basis-0 p-0">
-        <div smzUiBlock #treeContainer [component]="treeContainer" class="h-full w-full rounded p-2 bg-surface-a text-text-color border border-solid border-surface-d">
+        <div smzUiBlock #treeContainer [component]="treeContainer" class="h-full w-full rounded-ui-tree-with-details-panel p-2 bg-ui-tree-with-details-panel text-ui-tree-with-details-panel border border-solid border-ui-tree-with-details-panel">
           <div class="h-full">
             <ng-container *ngVar="items | treeItems : state as treeItems">
               <smz-ui-tree #treeComponent [items]="treeItems" [state]="state.tree.state" (selectionChange)="selectionChanged($event)" [styleClass]="state.tree.styleClass">
@@ -29,7 +29,7 @@
       </div>
       <!-- DETAILS -->
       <div class="h-full w-full flex-none" [ngClass]="state.layout.detailsStyleClass">
-        <div class="h-full items-stretch flex-col flex flex-wrap justify-start rounded w-full overflow-y-auto bg-surface-a text-text-color border border-solid border-surface-d">
+        <div class="h-full items-stretch flex-col flex flex-wrap justify-start rounded-ui-tree-with-details-panel w-full overflow-y-auto bg-ui-tree-with-details-panel text-ui-tree-with-details-panel border border-solid border-ui-tree-with-details-panel">
           <!-- CONTEÚDO -->
           @if (state.context.selectedNode != null) {
             @if (detailsTemplate != null) {
@@ -41,8 +41,8 @@
                 <ng-container *ngTemplateOutlet="emptySelectionTemplate; context: { $implicit: state.context.selectedNode, type: state.context.selectedNode?.type }"></ng-container>
               } @else {
                 <div class="flex flex-wrap items-center justify-center p-4 flex-col flex-grow mt-10">
-                  <i class="fas fa-info-circle text-5xl text-yellow-500 mb-4"></i>
-                  <div class="text-lg">Nenhum item selecionado.</div>
+                  <i class="fas fa-info-circle text-ui-tree-with-details-empty-icon-size leading-none text-ui-tree-with-details-empty-icon mb-4"></i>
+                  <div class="text-ui-tree-with-details-empty-size leading-7">Nenhum item selecionado.</div>
                 </div>
               }
             }

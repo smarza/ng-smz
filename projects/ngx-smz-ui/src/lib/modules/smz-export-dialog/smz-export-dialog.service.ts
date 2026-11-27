@@ -87,8 +87,8 @@ export class SmzExportDialogService {
 
     // TÍTULO
     .title(data.title)
-    .overrideContainerStyles('justify-around bg-slate-50 pt-2')
-    .overrideTextStyles('text-black text-xl font-bold')
+    .overrideContainerStyles('justify-around bg-ui-export-dialog-title pt-2')
+    .overrideTextStyles('text-ui-export-dialog-title text-xl font-ui-export-dialog-title')
     .row
 
     .content

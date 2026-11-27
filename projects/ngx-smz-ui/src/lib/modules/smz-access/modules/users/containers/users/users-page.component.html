@@ -27,7 +27,7 @@
             @if (item.avatar == null) {
               <img
                 [src]="uiConfig.rbkUtils.authorization.users.avatarPlaceholderPath"
-                class="w-14 align-middle"
+                class="w-ui-access-user-avatar align-middle"
                 />
             }
             <!-- USUÁRIO COM AVATAR INFORMADO PELO CONTROLE DE ACESSO -->
@@ -35,7 +35,7 @@
               <img
                 [src]="item.avatar"
                 (error)="handleMissingImage($event, item.name, item.avatar)"
-                class="w-14 align-middle"
+                class="w-ui-access-user-avatar align-middle"
                 />
             }
             <span>{{ item.displayName }}</span>

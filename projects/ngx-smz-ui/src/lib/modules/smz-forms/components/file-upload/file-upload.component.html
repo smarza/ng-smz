@@ -18,7 +18,7 @@
         <!-- INPUT DE UPLOAD MANUAL -->
         <input type="file" [name]="uploadControl" class="upload_manual_control" [attr.disabled]="input.isDisabled" [accept]="input.fileAccept" [id]="uploadControl" (change)="onInputFiles($event)" />
         <!-- BOTÃO PARA SELECIONAR ARQUIVO -->
-        <label [for]="uploadControl" [ngClass]="{ 'text-gray-500' : input.isDisabled,'clickable upload_manual_label hvr hvr-grow': !input.isDisabled }">{{ input.inputMessage }}</label>
+        <label [for]="uploadControl" [ngClass]="{ 'text-ui-form-upload-link-disabled' : input.isDisabled,'clickable upload_manual_label hvr hvr-grow': !input.isDisabled }">{{ input.inputMessage }}</label>
         <!-- MENSAGEM PARA ARRASTAR -->
         <span class="upload_field-drag-message">ou {{ input.dragMessage }}</span>
       </span>

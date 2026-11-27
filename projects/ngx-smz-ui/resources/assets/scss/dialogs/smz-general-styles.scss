@@ -120,30 +120,30 @@
 }
 
 .smz_form__wrapper {
-  font-size: var(--smz-form-global-scale);
+  font-size: var(--smz-form-global-scale, 1rem);
   padding-bottom: 1em;
 }
 
 .input__control__wrapper {
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
+  margin-top: var(--smz-form-field-margin, 0.5em);
+  margin-bottom: var(--smz-form-field-margin, 0.5em);
 }
 
 .smz__group_name {
-  font-size: 1.3em;
-  font-weight: 600;
-  margin-top: 0.6em;
-  margin-bottom: 0.2em;
+  font-size: var(--smz-form-group-title-font-size, 1.3em);
+  font-weight: var(--smz-form-group-title-font-weight, 600);
+  margin-top: var(--smz-form-group-title-margin, 0.6em);
+  margin-bottom: var(--smz-form-group-title-gap, 0.2em);
 }
 
 .smz__input_name {
-  font-size: 1em !important;
-  margin-bottom: 0.25em;
+  font-size: var(--smz-form-label-font-size, 1em);
+  margin-bottom: var(--smz-form-label-gap, 0.25em);
 }
 
 .smz__input_value {
   & {
-    font-size: 1em !important;
+    font-size: var(--smz-form-field-font-size, 1em) !important;
   }
 
   &.ui-inputtext {
@@ -157,14 +157,14 @@
 
   .p-inputtext {
     & {
-      font-size: var(--smz-form-global-scale) !important;
+      font-size: var(--smz-form-global-scale, 1rem) !important;
       // padding: 0.3em !important;
     }
   }
 
   .ui-dropdown {
     & {
-      font-size: var(--smz-form-global-scale) !important;
+      font-size: var(--smz-form-global-scale, 1rem) !important;
     }
 
     .ui-inputtext {
@@ -175,7 +175,7 @@
 
   .ui-multiselect {
     & {
-      font-size: var(--smz-form-global-scale) !important;
+      font-size: var(--smz-form-global-scale, 1rem) !important;
     }
 
     .ui-inputtext,
@@ -294,8 +294,8 @@
 
 .error-message {
   & {
-    font-size: 0.8em;
-    color: red;
+    font-size: var(--smz-form-error-font-size, 0.8em);
+    color: var(--smz-form-error-color, red);
     position: absolute;
     bottom: -2.4em;
     right: 0;
@@ -321,7 +321,7 @@
   pointer-events: none;
   user-select: none;
   cursor: default;
-  opacity: 0.5;
+  opacity: var(--smz-opacity-disabled);
 }
 
 .disable-ui-dialog-content {
@@ -360,16 +360,16 @@
 }
 
 .file_upload__drag-container {
-  border-radius: 5px;
+  border-radius: var(--smz-form-upload-radius, 5px);
   width: 100%;
-  background: rgb(var(--smz-color-surface-1));
-  border: 1px solid rgb(var(--smz-color-line-strong));
+  background: var(--smz-form-upload-background, var(--smz-input-background, var(--smz-surface-1)));
+  border: 1px solid var(--smz-form-upload-border-color, var(--smz-input-border-color, var(--smz-line-strong)));
 }
 
 .file_upload-container {
-  border-radius: 5px;
-  background: rgb(var(--smz-color-surface-1));
-  border: 1px solid rgb(var(--smz-color-line-strong));
+  border-radius: var(--smz-form-upload-radius, 5px);
+  background: var(--smz-form-upload-background, var(--smz-input-background, var(--smz-surface-1)));
+  border: 1px solid var(--smz-form-upload-border-color, var(--smz-input-border-color, var(--smz-line-strong)));
   width: 100%;
   padding: 10px;
 }
@@ -395,7 +395,7 @@
 }
 
 .upload_manual_label {
-  color: var(--primary-color);
+  color: var(--smz-form-upload-link-color, var(--smz-primary));
 }
 
 .upload_field-drag-message {

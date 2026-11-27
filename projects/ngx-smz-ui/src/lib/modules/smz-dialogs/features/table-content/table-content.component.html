@@ -1,7 +1,7 @@
 @if (onValidationError$ | async; as onValidationError) {
   <div class="flex flex-wrap items-center justify-end w-full">
     @if (onValidationError) {
-      <span style="color: red">* Precisa selecionar pelo menos um item</span>
+      <span class="text-ui-form-error">* Precisa selecionar pelo menos um item</span>
     }
   </div>
 }

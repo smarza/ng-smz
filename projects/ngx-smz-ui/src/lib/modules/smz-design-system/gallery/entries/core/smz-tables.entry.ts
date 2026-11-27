@@ -48,6 +48,12 @@ const COLABORADORES: Colaborador[] = [
 
 const POUCOS: Colaborador[] = COLABORADORES.slice(0, 4);
 
+/** Linhas marcadas como novas: a coluna de expansão mostra a etiqueta de item novo. */
+const NOVOS: (Colaborador & { _isNew: boolean })[] = POUCOS.map((item, index) => ({ ...item, _isNew: index < 2 }));
+
+/** Campo interno (sem gatilho na entrada) que recebe o evento de foco depois de renderizar: mostra o anel de foco da caixa de seleção. */
+const AUTO_FOCUS: AutoClickTarget = { scene: 'states', selector: '[data-gallery-table="foco"] p-tableCheckbox input', index: 0 };
+
 const AUTO_CLICKS: AutoClickTarget[] = [
   { scene: 'default', selector: '[data-gallery-table="multipla"] p-tableCheckbox .p-checkbox', index: 1 },
   { scene: 'default', selector: '[data-gallery-table="unica"] p-tableRadioButton .p-radiobutton', index: 2 },
@@ -144,6 +150,30 @@ function simples(titulo: string): SmzTableBuilder<Colaborador> {
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('states') {
+        <smz-gallery-section label="Estados do cabeçalho" [columns]="2">
+          <smz-gallery-case label="hover no cabeçalho ordenável" force="hover" target="th.p-sortable-column">
+            <div class="w-full"><smz-ui-table [state]="cabecalhoHover" [items]="poucos" /></div>
+          </smz-gallery-case>
+          <smz-gallery-case label="foco no cabeçalho ordenável" force="focus-visible" target="th.p-sortable-column">
+            <div class="w-full"><smz-ui-table [state]="cabecalhoFoco" [items]="poucos" /></div>
+          </smz-gallery-case>
+          <smz-gallery-case label="hover no botão de filtro de coluna" force="hover" target=".p-column-filter-menu-button">
+            <div class="w-full"><smz-ui-table [state]="filtroHover" [items]="poucos" /></div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+
+        <smz-gallery-section label="Seleção e expansão" [columns]="2">
+          <smz-gallery-case label="foco na caixa de seleção de linha">
+            <div class="w-full" data-gallery-table="foco">
+              <smz-ui-table [state]="selecaoFoco" [items]="poucos" />
+            </div>
+          </smz-gallery-case>
+          <smz-gallery-case label="expansão de linha · botão de expandir e etiqueta de item novo">
+            <div class="w-full"><smz-ui-table [state]="expansao" [items]="novos" /></div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Tabela completa" [columns]="1">
           <smz-gallery-case label="título, botão de caption, limpar filtros, colunas visíveis, filtro global, ordenação inicial, listrado, rodapé com subtotal e paginação">
@@ -234,6 +264,7 @@ export class SmzTablesGalleryEntryComponent {
   protected readonly colaboradores: Colaborador[] = COLABORADORES;
   protected readonly poucos: Colaborador[] = POUCOS;
   protected readonly vazio: Colaborador[] = [];
+  protected readonly novos: Colaborador[] = NOVOS;
   protected readonly severidades: Record<string, 'success' | 'warning' | 'danger' | 'secondary'> = {
     Efetivo: 'success',
     Experiência: 'warning',
@@ -293,6 +324,15 @@ export class SmzTablesGalleryEntryComponent {
 
   protected readonly filtroAberto: SmzTableState = simples('Filtro de coluna').build();
 
+  protected readonly cabecalhoHover: SmzTableState = simples('Cabeçalho com hover').build();
+  protected readonly cabecalhoFoco: SmzTableState = simples('Cabeçalho com foco').build();
+  protected readonly filtroHover: SmzTableState = simples('Filtro com hover').build();
+  protected readonly selecaoFoco: SmzTableState = simples('Seleção com foco').allowDefaultMultiSelection().build();
+  protected readonly expansao: SmzTableState = simples('Expansão de linha')
+    .allowDefaultRowExpansion()
+    .disableRowExpansionSincronization()
+    .build();
+
   protected readonly vaziaNaTabela: SmzTableState = simples('Sem registros')
     .setEmptyFeedbackMessage('Nenhum colaborador encontrado')
     .useTableEmptyMessage()
@@ -344,6 +384,16 @@ export class SmzTablesGalleryEntryComponent {
 
       if (element != null && !element.hasAttribute('data-smz-auto-click')) {
         element.setAttribute('data-smz-auto-click', '');
+      }
+    }
+
+    if (AUTO_FOCUS.scene === scene) {
+      const field = this.host.nativeElement.querySelectorAll<HTMLElement>(AUTO_FOCUS.selector).item(AUTO_FOCUS.index);
+
+      if (field != null && !field.hasAttribute('data-gallery-focused')) {
+        field.setAttribute('data-gallery-focused', '');
+        // O evento é disparado direto: o foco real depende de a janela estar ativa e não é determinístico na captura.
+        field.dispatchEvent(new FocusEvent('focus'));
       }
     }
   }

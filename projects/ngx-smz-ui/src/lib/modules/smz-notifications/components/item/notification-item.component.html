@@ -1,19 +1,19 @@
-<div class="flex flex-wrap flex-row items-center justify-between relative py-2 pl-2 min-h-[90px] -m-1"  [ngClass]="uiConfig.rbkUtils.notifications.showTypeIndicators ? typeClass[item.type] : ''">
+<div class="flex flex-wrap flex-row items-center justify-between relative py-2 pl-2 min-h-ui-notifications-item -m-1"  [ngClass]="uiConfig.rbkUtils.notifications.showTypeIndicators ? typeClass[item.type] : ''">
 
   <div class="flex flex-wrap flex-col items-stretch justify-start relative p-1 -m-1">
     <div class="flex flex-wrap items-center justify-start mb-1 p-1">
-      <div class="font-medium" [ngClass]="{ 'font-extrabold': item.status === status.NEW || item.status === status.NOTIFIED }">{{item.title}}</div>
+      <div [ngClass]="item.status === status.NEW || item.status === status.NOTIFIED ? 'font-ui-notifications-item-title-unread' : 'font-ui-notifications-item-title'">{{item.title}}</div>
       @if (item.status === status.NEW) {
-        <div class="rounded bg-blue-500 text-white px-1 py-0.5 ml-2 text-xs">NOVO</div>
+        <div class="rounded-ui-notifications-item-tag bg-ui-notifications-item-tag text-ui-notifications-item-tag px-ui-notifications-item-tag-x py-ui-notifications-item-tag-y ml-2 text-ui-notifications-item-tag-size leading-ui-notifications-item-tag">NOVO</div>
       }
     </div>
-    <div class="text-sm p-1" [ngClass]="{ 'font-bold': item.status === status.NEW || item.status === status.NOTIFIED }">{{ charactersLimit != null ? (item.body | shorten : charactersLimit : '...') : item.body}}</div>
+    <div class="text-ui-notifications-item-body-size leading-ui-notifications-item-body p-1" [ngClass]="{ 'font-ui-notifications-item-body-unread': item.status === status.NEW || item.status === status.NOTIFIED }">{{ charactersLimit != null ? (item.body | shorten : charactersLimit : '...') : item.body}}</div>
   </div>
 
   @if (showDate) {
     <div class="p-1">
       @if (uiConfig.rbkUtils.notifications.date; as date) {
-        <span class="text-xs text-right whitespace-nowrap">
+        <span class="text-ui-notifications-item-date-size leading-ui-notifications-item-date text-right whitespace-nowrap">
           {{ item.date | calendar : date.recentsMethod : date.recentsDaysCount : date.othersFormat }}
         </span>
       }

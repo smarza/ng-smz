@@ -4,7 +4,7 @@ smz-ui-notifications {
   }
 
   .badge-color {
-    color: var(--text-color-secondary);
+    color: var(--smz-notifications-bell-color, var(--smz-fg-muted));
   }
 
   .p-badge {
@@ -14,8 +14,8 @@ smz-ui-notifications {
 
   .regular-badge {
 
-    font-size: 1.6rem;
-    line-height: 1.6rem;
+    font-size: var(--smz-notifications-bell-font-size, 1.6rem);
+    line-height: var(--smz-notifications-bell-line-height, 1.6rem);
 
     .p-badge {
       font-size: 0.8rem;

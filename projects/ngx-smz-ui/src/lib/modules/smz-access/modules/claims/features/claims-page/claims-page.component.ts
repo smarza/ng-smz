@@ -46,11 +46,11 @@ export class ClaimsPageComponent implements OnInit {
         .item('Renomear')
           .setCallback((claim: ClaimDetails) => this.dialogs.open(UpdateClaimDialog(claim)))
           .menu
-        .item('Proteger', 'fa-solid fa-lock text-red-500')
+        .item('Proteger', 'fa-solid fa-lock text-ui-access-icon-danger')
           .setVisibilityRule((claim: ClaimDetails): boolean => (!claim.isProtected && canOverideClaimProtection))
           .setCallback((claim: ClaimDetails) => this.store.dispatch(new ClaimsActions.Protect({id: claim.id})))
           .menu
-        .item('Desproteger', 'fa-solid fa-lock-open text-green-500')
+        .item('Desproteger', 'fa-solid fa-lock-open text-ui-access-icon-success')
           .setVisibilityRule((claim: ClaimDetails): boolean => (claim.isProtected && canOverideClaimProtection))
           .setCallback((claim: ClaimDetails) => this.store.dispatch(new ClaimsActions.Unprotect({id: claim.id})))
           .menu
@@ -62,8 +62,8 @@ export class ClaimsPageComponent implements OnInit {
         .table
       .columns()
         .icon('isProtected', 'Proteção', '7em')
-          .addIconConfiguration('fa-solid fa-lock text-red-500 text-lg', true)
-          .addIconConfiguration('fa-solid fa-lock-open text-green-500 text-lg', false)
+          .addIconConfiguration('fa-solid fa-lock text-ui-access-icon-danger text-ui-access-icon-size leading-ui-access-icon', true)
+          .addIconConfiguration('fa-solid fa-lock-open text-ui-access-icon-success text-ui-access-icon-size leading-ui-access-icon', false)
           .columns
         .text('description', 'Nome')
           .columns
