@@ -79,10 +79,15 @@ export function smzPathInGroup(path: string, group: string): boolean {
   return path === group || path.startsWith(`${group}.`);
 }
 
-/** New draft without the overrides under a path prefix: a component (`button`) or any group (`color.primary`). */
-export function smzDraftResetGroup(draft: SmzThemeEditorDraft, group: string): SmzThemeEditorDraft {
+/**
+ * New draft without the overrides under a path prefix: a component (`button`) or any group (`color.primary`).
+ * With `layer`, only the tokens of that layer leave the draft.
+ */
+export function smzDraftResetGroup(draft: SmzThemeEditorDraft, group: string, layer?: SmzTokenLayer): SmzThemeEditorDraft {
   const next = smzCloneDraft(draft);
-  for (const path of Object.keys(next.overrides)) if (smzPathInGroup(path, group)) delete next.overrides[path];
+  for (const path of Object.keys(next.overrides)) {
+    if (smzPathInGroup(path, group) && (layer == null || smzFindToken(path)?.layer === layer)) delete next.overrides[path];
+  }
 
   return next;
 }

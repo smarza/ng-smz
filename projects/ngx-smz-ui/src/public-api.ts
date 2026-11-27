@@ -53,6 +53,7 @@ export * from './lib/modules/smz-multi-tables/public-api';
 export * from './lib/modules/smz-submit/public-api';
 export * from './lib/modules/smz-design-system/public-api';
 export * from './lib/modules/smz-theme-editor/public-api';
+export * from './lib/modules/smz-theme-editor/end-user/public-api';
 
 
 // Verificar se já resolveram o issue para publicar com esse módulo

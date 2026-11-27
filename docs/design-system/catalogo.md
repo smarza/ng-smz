@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1508 | 69 |
-| Total | 2150 | |
+| Componente | 1576 | 69 |
+| Total | 2218 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -85,7 +85,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`table`](#c-table) | 73 | `smz-tables` |
 | [`tabs`](#c-tabs) | 16 | `tabs` |
 | [`tag`](#c-tag) | 17 | `tag` |
-| [`themeEditor`](#c-theme-editor) | 31 | `smz-theme-editor` |
+| [`themeEditor`](#c-theme-editor) | 99 | `smz-theme-editor` |
 | [`timeline`](#c-timeline) | 9 | `timeline` |
 | [`toast`](#c-toast) | 70 | `toast` |
 | [`toggleSwitch`](#c-toggle-switch) | 14 | `toggle-switch` |
@@ -2681,7 +2681,7 @@ Galeria: `tag`. Tokens: 17.
 
 ### Componente `themeEditor`
 
-Galeria: `smz-theme-editor`. Tokens: 31.
+Galeria: `smz-theme-editor`. Tokens: 99.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -2716,6 +2716,74 @@ Galeria: `smz-theme-editor`. Tokens: 31.
 | `themeEditor.launcherBadge.fontWeight` | `--smz-theme-editor-launcher-badge-font-weight` | fontWeight | `700` | Peso da fonte do selo DEV do botão que abre o editor de tema. |
 | `themeEditor.launcherBadge.radius` | `--smz-theme-editor-launcher-badge-radius` | dimension | `{radius.pill}` | Raio do selo DEV do botão que abre o editor de tema. |
 | `themeEditor.launcherBadge.paddingX` | `--smz-theme-editor-launcher-badge-padding-x` | dimension | `0.25rem` | Espaço horizontal interno do selo DEV do botão que abre o editor de tema. |
+| `themeEditor.tree.layer.borderColor` | `--smz-theme-editor-tree-layer-border-color` | color | `{color.line.default}` | Borda do bloco de cada camada (primitivos, semânticos, componentes) na árvore de tokens do editor de tema. |
+| `themeEditor.tree.layer.radius` | `--smz-theme-editor-tree-layer-radius` | dimension | `{radius.control}` | Raio do bloco de cada camada na árvore de tokens do editor de tema. |
+| `themeEditor.tree.layer.fontWeight` | `--smz-theme-editor-tree-layer-font-weight` | fontWeight | `600` | Peso da fonte do nome da camada na árvore de tokens do editor de tema. |
+| `themeEditor.tree.node.radius` | `--smz-theme-editor-tree-node-radius` | dimension | `0.375rem` | Raio do cabeçalho de grupo e da linha de token na árvore do editor de tema. |
+| `themeEditor.tree.node.hover.background` | `--smz-theme-editor-tree-node-hover-background` | color | `{color.surface.3}` | Fundo do cabeçalho de grupo sob o ponteiro na árvore de tokens do editor de tema. |
+| `themeEditor.tree.branch.borderColor` | `--smz-theme-editor-tree-branch-border-color` | color | `{color.line.default}` | Linha-guia à esquerda dos filhos de um grupo aberto na árvore de tokens do editor de tema. |
+| `themeEditor.tree.count.background` | `--smz-theme-editor-tree-count-background` | color | `{color.surface.3}` | Fundo do contador de tokens de um grupo na árvore do editor de tema. |
+| `themeEditor.tree.count.color` | `--smz-theme-editor-tree-count-color` | color | `{color.fg.muted}` | Texto do contador de tokens de um grupo na árvore do editor de tema. |
+| `themeEditor.tree.count.radius` | `--smz-theme-editor-tree-count-radius` | dimension | `0.5rem` | Raio do contador de tokens de um grupo na árvore do editor de tema. |
+| `themeEditor.tree.changed.color` | `--smz-theme-editor-tree-changed-color` | color | `{color.warning.active}` | Texto do aviso "N alterados" de um grupo na árvore de tokens do editor de tema. |
+| `themeEditor.tree.changed.fontWeight` | `--smz-theme-editor-tree-changed-font-weight` | fontWeight | `600` | Peso da fonte do aviso "N alterados" de um grupo na árvore de tokens do editor de tema. |
+| `themeEditor.tree.row.hover.background` | `--smz-theme-editor-tree-row-hover-background` | color | `{color.surface.3}` | Fundo da linha de token sob o ponteiro na árvore do editor de tema. |
+| `themeEditor.tree.row.selected.background` | `--smz-theme-editor-tree-row-selected-background` | color | `color-mix(in srgb, {color.primary.default} 9%, transparent)` | Fundo da linha do token selecionado (controle aberto) na árvore do editor de tema. |
+| `themeEditor.tree.marker.size` | `--smz-theme-editor-tree-marker-size` | dimension | `0.5rem` | Diâmetro do marcador de token alterado na árvore do editor de tema. |
+| `themeEditor.tree.marker.radius` | `--smz-theme-editor-tree-marker-radius` | dimension | `{radius.pill}` | Raio do marcador de token alterado na árvore do editor de tema. |
+| `themeEditor.tree.marker.background` | `--smz-theme-editor-tree-marker-background` | color | `{color.warning.default}` | Cor do marcador de token alterado na árvore do editor de tema. |
+| `themeEditor.search.mark.background` | `--smz-theme-editor-search-mark-background` | color | `color-mix(in srgb, {color.warning.default} 45%, transparent)` | Realce do trecho que casou com a busca de tokens do editor de tema. |
+| `themeEditor.search.mark.radius` | `--smz-theme-editor-search-mark-radius` | dimension | `0.125rem` | Raio do realce do trecho que casou com a busca de tokens do editor de tema. |
+| `themeEditor.search.summary.fontWeight` | `--smz-theme-editor-search-summary-font-weight` | fontWeight | `600` | Peso da fonte do resumo dos resultados da busca de tokens do editor de tema. |
+| `themeEditor.control.background` | `--smz-theme-editor-control-background` | color | `{color.surface.0}` | Fundo do cartão de edição do token selecionado no editor de tema. |
+| `themeEditor.control.borderColor` | `--smz-theme-editor-control-border-color` | color | `{color.line.strong}` | Borda do cartão de edição do token selecionado no editor de tema. |
+| `themeEditor.control.radius` | `--smz-theme-editor-control-radius` | dimension | `{radius.control}` | Raio do cartão de edição do token selecionado no editor de tema. |
+| `themeEditor.control.padding` | `--smz-theme-editor-control-padding` | dimension | `0.75rem` | Espaço interno do cartão de edição do token selecionado no editor de tema. |
+| `themeEditor.control.gap` | `--smz-theme-editor-control-gap` | dimension | `0.625rem` | Espaço entre os blocos do cartão de edição do token selecionado no editor de tema. |
+| `themeEditor.control.path.fontWeight` | `--smz-theme-editor-control-path-font-weight` | fontWeight | `600` | Peso da fonte do caminho do token no cartão de edição do editor de tema. |
+| `themeEditor.control.preview.background` | `--smz-theme-editor-control-preview-background` | color | `{color.surface.1}` | Fundo da amostra (raio, borda, sombra, tipografia) nos controles do editor de tema. |
+| `themeEditor.control.preview.borderColor` | `--smz-theme-editor-control-preview-border-color` | color | `{color.line.default}` | Borda da amostra de sombra e de tipografia nos controles do editor de tema. |
+| `themeEditor.control.preview.radius` | `--smz-theme-editor-control-preview-radius` | dimension | `{radius.control}` | Raio da amostra de sombra e de tipografia nos controles do editor de tema. |
+| `themeEditor.control.preview.accent.borderColor` | `--smz-theme-editor-control-preview-accent-border-color` | color | `{color.primary.default}` | Borda da amostra de raio e de largura de borda nos controles do editor de tema. |
+| `themeEditor.control.track.background` | `--smz-theme-editor-control-track-background` | color | `{color.surface.3}` | Trilho da amostra de duração nos controles do editor de tema. |
+| `themeEditor.control.track.radius` | `--smz-theme-editor-control-track-radius` | dimension | `{radius.pill}` | Raio do trilho e do marcador da amostra de duração nos controles do editor de tema. |
+| `themeEditor.control.thumb.background` | `--smz-theme-editor-control-thumb-background` | color | `{color.primary.default}` | Marcador que percorre o trilho da amostra de duração nos controles do editor de tema. |
+| `themeEditor.swatch.size` | `--smz-theme-editor-swatch-size` | dimension | `1.125rem` | Lado da amostra de valor na linha de token do editor de tema. |
+| `themeEditor.swatch.radius` | `--smz-theme-editor-swatch-radius` | dimension | `0.25rem` | Raio da amostra de valor na linha de token do editor de tema. |
+| `themeEditor.swatch.borderColor` | `--smz-theme-editor-swatch-border-color` | color | `{color.line.strong}` | Borda da amostra de valor na linha de token e da amostra grande de cor do editor de tema. |
+| `themeEditor.swatch.large.height` | `--smz-theme-editor-swatch-large-height` | dimension | `2.75rem` | Altura da amostra grande de cor no controle de cor do editor de tema. |
+| `themeEditor.swatch.large.radius` | `--smz-theme-editor-swatch-large-radius` | dimension | `{radius.control}` | Raio da amostra grande de cor no controle de cor do editor de tema. |
+| `themeEditor.toolbar.background` | `--smz-theme-editor-toolbar-background` | color | `{color.surface.0}` | Fundo da barra de modo, densidade, escala e prévia do editor de tema. |
+| `themeEditor.toolbar.borderColor` | `--smz-theme-editor-toolbar-border-color` | color | `{color.line.default}` | Linha sob a barra de modo, densidade, escala e prévia do editor de tema. |
+| `themeEditor.toolbar.paddingX` | `--smz-theme-editor-toolbar-padding-x` | dimension | `0.875rem` | Espaço horizontal interno da barra do editor de tema. |
+| `themeEditor.toolbar.paddingY` | `--smz-theme-editor-toolbar-padding-y` | dimension | `0.5rem` | Espaço vertical interno da barra do editor de tema. |
+| `themeEditor.toolbar.gap` | `--smz-theme-editor-toolbar-gap` | dimension | `0.75rem` | Espaço entre os controles da barra do editor de tema. |
+| `themeEditor.inspector.row.paddingX` | `--smz-theme-editor-inspector-row-padding-x` | dimension | `0.5rem` | Espaço horizontal interno da linha de token no inspetor do editor de tema. |
+| `themeEditor.inspector.row.paddingY` | `--smz-theme-editor-inspector-row-padding-y` | dimension | `0.25rem` | Espaço vertical interno da linha de token no inspetor do editor de tema. |
+| `themeEditor.inspector.row.gap` | `--smz-theme-editor-inspector-row-gap` | dimension | `0.5rem` | Espaço entre a amostra, o nome e o valor da linha de token no inspetor. |
+| `themeEditor.inspector.row.radius` | `--smz-theme-editor-inspector-row-radius` | dimension | `{radius.control}` | Raio da linha de token no inspetor do editor de tema. |
+| `themeEditor.inspector.row.hover.background` | `--smz-theme-editor-inspector-row-hover-background` | color | `{color.surface.3}` | Fundo da linha de token do inspetor sob o ponteiro. |
+| `themeEditor.inspector.swatch.size` | `--smz-theme-editor-inspector-swatch-size` | dimension | `1rem` | Lado da amostra de cor da linha de token no inspetor. |
+| `themeEditor.inspector.swatch.radius` | `--smz-theme-editor-inspector-swatch-radius` | dimension | `0.25rem` | Raio da amostra de cor da linha de token no inspetor. |
+| `themeEditor.inspector.swatch.borderColor` | `--smz-theme-editor-inspector-swatch-border-color` | color | `{color.line.strong}` | Borda da amostra de cor da linha de token no inspetor. |
+| `themeEditor.inspector.highlight.borderColor` | `--smz-theme-editor-inspector-highlight-border-color` | color | `{color.focus}` | Contorno do elemento do app apontado ou selecionado pelo inspetor do editor de tema. |
+| `themeEditor.inspector.highlight.borderWidth` | `--smz-theme-editor-inspector-highlight-border-width` | dimension | `2px` | Espessura do contorno do elemento apontado ou selecionado pelo inspetor. |
+| `themeEditor.contrast.pair.padding` | `--smz-theme-editor-contrast-pair-padding` | dimension | `0.5rem` | Espaço interno do cartão de um par de texto e fundo no verificador de contraste. |
+| `themeEditor.contrast.pair.gap` | `--smz-theme-editor-contrast-pair-gap` | dimension | `0.625rem` | Espaço entre a amostra, os tokens e as razões de um par no verificador de contraste. |
+| `themeEditor.contrast.pair.radius` | `--smz-theme-editor-contrast-pair-radius` | dimension | `{radius.control}` | Raio do cartão de um par no verificador de contraste. |
+| `themeEditor.contrast.pair.borderColor` | `--smz-theme-editor-contrast-pair-border-color` | color | `{color.line.default}` | Borda do cartão de um par que passa em AA no verificador de contraste. |
+| `themeEditor.contrast.pair.fail.borderColor` | `--smz-theme-editor-contrast-pair-fail-border-color` | color | `{color.danger.default}` | Borda do cartão de um par abaixo de AA no modo em edição. |
+| `themeEditor.contrast.sample.width` | `--smz-theme-editor-contrast-sample-width` | dimension | `3.25rem` | Largura da amostra "Aa" de um par no verificador de contraste. |
+| `themeEditor.contrast.sample.height` | `--smz-theme-editor-contrast-sample-height` | dimension | `2.5rem` | Altura da amostra "Aa" de um par no verificador de contraste. |
+| `themeEditor.contrast.sample.radius` | `--smz-theme-editor-contrast-sample-radius` | dimension | `0.375rem` | Raio da amostra "Aa" de um par no verificador de contraste. |
+| `themeEditor.contrast.sample.borderColor` | `--smz-theme-editor-contrast-sample-border-color` | color | `{color.line.strong}` | Borda da amostra "Aa" de um par no verificador de contraste. |
+| `themeEditor.contrast.sample.fontWeight` | `--smz-theme-editor-contrast-sample-font-weight` | fontWeight | `600` | Peso da fonte da amostra "Aa" de um par no verificador de contraste. |
+| `themeEditor.palette.shades.radius` | `--smz-theme-editor-palette-shades-radius` | dimension | `{radius.control}` | Raio da faixa com os 11 tons no gerador de paleta. |
+| `themeEditor.palette.shades.borderColor` | `--smz-theme-editor-palette-shades-border-color` | color | `{color.line.strong}` | Borda da faixa com os 11 tons no gerador de paleta. |
+| `themeEditor.palette.shade.height` | `--smz-theme-editor-palette-shade-height` | dimension | `3.875rem` | Altura de cada tom da faixa no gerador de paleta. |
+| `themeEditor.palette.shade.fontSize` | `--smz-theme-editor-palette-shade-font-size` | dimension | `0.5625rem` | Tamanho da fonte do número e do contraste de cada tom no gerador de paleta. |
+| `themeEditor.palette.shade.label.fontSize` | `--smz-theme-editor-palette-shade-label-font-size` | dimension | `0.5rem` | Tamanho da fonte do papel (default, hover, active, base) marcado sobre um tom. |
+| `themeEditor.palette.shade.label.fontWeight` | `--smz-theme-editor-palette-shade-label-font-weight` | fontWeight | `700` | Peso da fonte do papel marcado sobre um tom no gerador de paleta. |
 
 <a id="c-timeline"></a>
 

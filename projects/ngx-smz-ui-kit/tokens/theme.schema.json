@@ -12501,6 +12501,494 @@
                   "description": "Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: 0.25rem."
                 }
               }
+            },
+            "tree": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "layer": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do bloco de cada camada (primitivos, semânticos, componentes) na árvore de tokens do editor de tema. Padrão: {color.line.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do bloco de cada camada na árvore de tokens do editor de tema. Padrão: {radius.control}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do nome da camada na árvore de tokens do editor de tema. Padrão: 600."
+                    }
+                  }
+                },
+                "node": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do cabeçalho de grupo e da linha de token na árvore do editor de tema. Padrão: 0.375rem."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do cabeçalho de grupo sob o ponteiro na árvore de tokens do editor de tema. Padrão: {color.surface.3}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "branch": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Linha-guia à esquerda dos filhos de um grupo aberto na árvore de tokens do editor de tema. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "count": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do contador de tokens de um grupo na árvore do editor de tema. Padrão: {color.surface.3}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do contador de tokens de um grupo na árvore do editor de tema. Padrão: {color.fg.muted}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do contador de tokens de um grupo na árvore do editor de tema. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "changed": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do aviso \"N alterados\" de um grupo na árvore de tokens do editor de tema. Padrão: {color.warning.active}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do aviso \"N alterados\" de um grupo na árvore de tokens do editor de tema. Padrão: 600."
+                    }
+                  }
+                },
+                "row": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da linha de token sob o ponteiro na árvore do editor de tema. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da linha do token selecionado (controle aberto) na árvore do editor de tema. Padrão: color-mix(in srgb, {color.primary.default} 9%, transparent)."
+                        }
+                      }
+                    }
+                  }
+                },
+                "marker": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Diâmetro do marcador de token alterado na árvore do editor de tema. Padrão: 0.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do marcador de token alterado na árvore do editor de tema. Padrão: {radius.pill}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Cor do marcador de token alterado na árvore do editor de tema. Padrão: {color.warning.default}."
+                    }
+                  }
+                }
+              }
+            },
+            "search": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mark": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Realce do trecho que casou com a busca de tokens do editor de tema. Padrão: color-mix(in srgb, {color.warning.default} 45%, transparent)."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do realce do trecho que casou com a busca de tokens do editor de tema. Padrão: 0.125rem."
+                    }
+                  }
+                },
+                "summary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do resumo dos resultados da busca de tokens do editor de tema. Padrão: 600."
+                    }
+                  }
+                }
+              }
+            },
+            "control": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cartão de edição do token selecionado no editor de tema. Padrão: {color.surface.0}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do cartão de edição do token selecionado no editor de tema. Padrão: {color.line.strong}."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do cartão de edição do token selecionado no editor de tema. Padrão: {radius.control}."
+                },
+                "padding": {
+                  "type": "string",
+                  "description": "Espaço interno do cartão de edição do token selecionado no editor de tema. Padrão: 0.75rem."
+                },
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os blocos do cartão de edição do token selecionado no editor de tema. Padrão: 0.625rem."
+                },
+                "path": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do caminho do token no cartão de edição do editor de tema. Padrão: 600."
+                    }
+                  }
+                },
+                "preview": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da amostra (raio, borda, sombra, tipografia) nos controles do editor de tema. Padrão: {color.surface.1}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: {color.line.default}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: {radius.control}."
+                    },
+                    "accent": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra de raio e de largura de borda nos controles do editor de tema. Padrão: {color.primary.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "track": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Trilho da amostra de duração nos controles do editor de tema. Padrão: {color.surface.3}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do trilho e do marcador da amostra de duração nos controles do editor de tema. Padrão: {radius.pill}."
+                    }
+                  }
+                },
+                "thumb": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Marcador que percorre o trilho da amostra de duração nos controles do editor de tema. Padrão: {color.primary.default}."
+                    }
+                  }
+                }
+              }
+            },
+            "swatch": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Lado da amostra de valor na linha de token do editor de tema. Padrão: 1.125rem."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio da amostra de valor na linha de token do editor de tema. Padrão: 0.25rem."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda da amostra de valor na linha de token e da amostra grande de cor do editor de tema. Padrão: {color.line.strong}."
+                },
+                "large": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da amostra grande de cor no controle de cor do editor de tema. Padrão: 2.75rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da amostra grande de cor no controle de cor do editor de tema. Padrão: {radius.control}."
+                    }
+                  }
+                }
+              }
+            },
+            "toolbar": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da barra de modo, densidade, escala e prévia do editor de tema. Padrão: {color.surface.0}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Linha sob a barra de modo, densidade, escala e prévia do editor de tema. Padrão: {color.line.default}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Espaço horizontal interno da barra do editor de tema. Padrão: 0.875rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Espaço vertical interno da barra do editor de tema. Padrão: 0.5rem."
+                },
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os controles da barra do editor de tema. Padrão: 0.75rem."
+                }
+              }
+            },
+            "inspector": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "row": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno da linha de token no inspetor do editor de tema. Padrão: 0.5rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno da linha de token no inspetor do editor de tema. Padrão: 0.25rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre a amostra, o nome e o valor da linha de token no inspetor. Padrão: 0.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da linha de token no inspetor do editor de tema. Padrão: {radius.control}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da linha de token do inspetor sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "swatch": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Lado da amostra de cor da linha de token no inspetor. Padrão: 1rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da amostra de cor da linha de token no inspetor. Padrão: 0.25rem."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da amostra de cor da linha de token no inspetor. Padrão: {color.line.strong}."
+                    }
+                  }
+                },
+                "highlight": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Contorno do elemento do app apontado ou selecionado pelo inspetor do editor de tema. Padrão: {color.focus}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura do contorno do elemento apontado ou selecionado pelo inspetor. Padrão: 2px."
+                    }
+                  }
+                }
+              }
+            },
+            "contrast": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "pair": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "padding": {
+                      "type": "string",
+                      "description": "Espaço interno do cartão de um par de texto e fundo no verificador de contraste. Padrão: 0.5rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre a amostra, os tokens e as razões de um par no verificador de contraste. Padrão: 0.625rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do cartão de um par no verificador de contraste. Padrão: {radius.control}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do cartão de um par que passa em AA no verificador de contraste. Padrão: {color.line.default}."
+                    },
+                    "fail": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do cartão de um par abaixo de AA no modo em edição. Padrão: {color.danger.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "sample": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura da amostra \"Aa\" de um par no verificador de contraste. Padrão: 3.25rem."
+                    },
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da amostra \"Aa\" de um par no verificador de contraste. Padrão: 2.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da amostra \"Aa\" de um par no verificador de contraste. Padrão: 0.375rem."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da amostra \"Aa\" de um par no verificador de contraste. Padrão: {color.line.strong}."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte da amostra \"Aa\" de um par no verificador de contraste. Padrão: 600."
+                    }
+                  }
+                }
+              }
+            },
+            "palette": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shades": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da faixa com os 11 tons no gerador de paleta. Padrão: {radius.control}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da faixa com os 11 tons no gerador de paleta. Padrão: {color.line.strong}."
+                    }
+                  }
+                },
+                "shade": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura de cada tom da faixa no gerador de paleta. Padrão: 3.875rem."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho da fonte do número e do contraste de cada tom no gerador de paleta. Padrão: 0.5625rem."
+                    },
+                    "label": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho da fonte do papel (default, hover, active, base) marcado sobre um tom. Padrão: 0.5rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do papel marcado sobre um tom no gerador de paleta. Padrão: 700."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         },
@@ -22903,6 +23391,494 @@
                     "paddingX": {
                       "type": "string",
                       "description": "Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: 0.25rem."
+                    }
+                  }
+                },
+                "tree": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layer": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do bloco de cada camada (primitivos, semânticos, componentes) na árvore de tokens do editor de tema. Padrão: {color.line.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do bloco de cada camada na árvore de tokens do editor de tema. Padrão: {radius.control}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do nome da camada na árvore de tokens do editor de tema. Padrão: 600."
+                        }
+                      }
+                    },
+                    "node": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do cabeçalho de grupo e da linha de token na árvore do editor de tema. Padrão: 0.375rem."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do cabeçalho de grupo sob o ponteiro na árvore de tokens do editor de tema. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "branch": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Linha-guia à esquerda dos filhos de um grupo aberto na árvore de tokens do editor de tema. Padrão: {color.line.default}."
+                        }
+                      }
+                    },
+                    "count": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do contador de tokens de um grupo na árvore do editor de tema. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do contador de tokens de um grupo na árvore do editor de tema. Padrão: {color.fg.muted}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do contador de tokens de um grupo na árvore do editor de tema. Padrão: 0.5rem."
+                        }
+                      }
+                    },
+                    "changed": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do aviso \"N alterados\" de um grupo na árvore de tokens do editor de tema. Padrão: {color.warning.active}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do aviso \"N alterados\" de um grupo na árvore de tokens do editor de tema. Padrão: 600."
+                        }
+                      }
+                    },
+                    "row": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo da linha de token sob o ponteiro na árvore do editor de tema. Padrão: {color.surface.3}."
+                            }
+                          }
+                        },
+                        "selected": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo da linha do token selecionado (controle aberto) na árvore do editor de tema. Padrão: color-mix(in srgb, {color.primary.default} 9%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "marker": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Diâmetro do marcador de token alterado na árvore do editor de tema. Padrão: 0.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do marcador de token alterado na árvore do editor de tema. Padrão: {radius.pill}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Cor do marcador de token alterado na árvore do editor de tema. Padrão: {color.warning.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "search": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mark": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Realce do trecho que casou com a busca de tokens do editor de tema. Padrão: color-mix(in srgb, {color.warning.default} 45%, transparent)."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do realce do trecho que casou com a busca de tokens do editor de tema. Padrão: 0.125rem."
+                        }
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do resumo dos resultados da busca de tokens do editor de tema. Padrão: 600."
+                        }
+                      }
+                    }
+                  }
+                },
+                "control": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cartão de edição do token selecionado no editor de tema. Padrão: {color.surface.0}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do cartão de edição do token selecionado no editor de tema. Padrão: {color.line.strong}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do cartão de edição do token selecionado no editor de tema. Padrão: {radius.control}."
+                    },
+                    "padding": {
+                      "type": "string",
+                      "description": "Espaço interno do cartão de edição do token selecionado no editor de tema. Padrão: 0.75rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os blocos do cartão de edição do token selecionado no editor de tema. Padrão: 0.625rem."
+                    },
+                    "path": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do caminho do token no cartão de edição do editor de tema. Padrão: 600."
+                        }
+                      }
+                    },
+                    "preview": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da amostra (raio, borda, sombra, tipografia) nos controles do editor de tema. Padrão: {color.surface.1}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: {color.line.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: {radius.control}."
+                        },
+                        "accent": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "borderColor": {
+                              "type": "string",
+                              "description": "Borda da amostra de raio e de largura de borda nos controles do editor de tema. Padrão: {color.primary.default}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "track": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Trilho da amostra de duração nos controles do editor de tema. Padrão: {color.surface.3}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do trilho e do marcador da amostra de duração nos controles do editor de tema. Padrão: {radius.pill}."
+                        }
+                      }
+                    },
+                    "thumb": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Marcador que percorre o trilho da amostra de duração nos controles do editor de tema. Padrão: {color.primary.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "swatch": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Lado da amostra de valor na linha de token do editor de tema. Padrão: 1.125rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da amostra de valor na linha de token do editor de tema. Padrão: 0.25rem."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da amostra de valor na linha de token e da amostra grande de cor do editor de tema. Padrão: {color.line.strong}."
+                    },
+                    "large": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura da amostra grande de cor no controle de cor do editor de tema. Padrão: 2.75rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra grande de cor no controle de cor do editor de tema. Padrão: {radius.control}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "toolbar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da barra de modo, densidade, escala e prévia do editor de tema. Padrão: {color.surface.0}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Linha sob a barra de modo, densidade, escala e prévia do editor de tema. Padrão: {color.line.default}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno da barra do editor de tema. Padrão: 0.875rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno da barra do editor de tema. Padrão: 0.5rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os controles da barra do editor de tema. Padrão: 0.75rem."
+                    }
+                  }
+                },
+                "inspector": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "row": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "paddingX": {
+                          "type": "string",
+                          "description": "Espaço horizontal interno da linha de token no inspetor do editor de tema. Padrão: 0.5rem."
+                        },
+                        "paddingY": {
+                          "type": "string",
+                          "description": "Espaço vertical interno da linha de token no inspetor do editor de tema. Padrão: 0.25rem."
+                        },
+                        "gap": {
+                          "type": "string",
+                          "description": "Espaço entre a amostra, o nome e o valor da linha de token no inspetor. Padrão: 0.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da linha de token no inspetor do editor de tema. Padrão: {radius.control}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo da linha de token do inspetor sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "swatch": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Lado da amostra de cor da linha de token no inspetor. Padrão: 1rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra de cor da linha de token no inspetor. Padrão: 0.25rem."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra de cor da linha de token no inspetor. Padrão: {color.line.strong}."
+                        }
+                      }
+                    },
+                    "highlight": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Contorno do elemento do app apontado ou selecionado pelo inspetor do editor de tema. Padrão: {color.focus}."
+                        },
+                        "borderWidth": {
+                          "type": "string",
+                          "description": "Espessura do contorno do elemento apontado ou selecionado pelo inspetor. Padrão: 2px."
+                        }
+                      }
+                    }
+                  }
+                },
+                "contrast": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "pair": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "padding": {
+                          "type": "string",
+                          "description": "Espaço interno do cartão de um par de texto e fundo no verificador de contraste. Padrão: 0.5rem."
+                        },
+                        "gap": {
+                          "type": "string",
+                          "description": "Espaço entre a amostra, os tokens e as razões de um par no verificador de contraste. Padrão: 0.625rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do cartão de um par no verificador de contraste. Padrão: {radius.control}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do cartão de um par que passa em AA no verificador de contraste. Padrão: {color.line.default}."
+                        },
+                        "fail": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "borderColor": {
+                              "type": "string",
+                              "description": "Borda do cartão de um par abaixo de AA no modo em edição. Padrão: {color.danger.default}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "sample": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura da amostra \"Aa\" de um par no verificador de contraste. Padrão: 3.25rem."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura da amostra \"Aa\" de um par no verificador de contraste. Padrão: 2.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra \"Aa\" de um par no verificador de contraste. Padrão: 0.375rem."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra \"Aa\" de um par no verificador de contraste. Padrão: {color.line.strong}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte da amostra \"Aa\" de um par no verificador de contraste. Padrão: 600."
+                        }
+                      }
+                    }
+                  }
+                },
+                "palette": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shades": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da faixa com os 11 tons no gerador de paleta. Padrão: {radius.control}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da faixa com os 11 tons no gerador de paleta. Padrão: {color.line.strong}."
+                        }
+                      }
+                    },
+                    "shade": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura de cada tom da faixa no gerador de paleta. Padrão: 3.875rem."
+                        },
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho da fonte do número e do contraste de cada tom no gerador de paleta. Padrão: 0.5625rem."
+                        },
+                        "label": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho da fonte do papel (default, hover, active, base) marcado sobre um tom. Padrão: 0.5rem."
+                            },
+                            "fontWeight": {
+                              "type": "string",
+                              "description": "Peso da fonte do papel marcado sobre um tom no gerador de paleta. Padrão: 700."
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -33309,6 +34285,494 @@
                     "paddingX": {
                       "type": "string",
                       "description": "Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: 0.25rem."
+                    }
+                  }
+                },
+                "tree": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layer": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do bloco de cada camada (primitivos, semânticos, componentes) na árvore de tokens do editor de tema. Padrão: {color.line.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do bloco de cada camada na árvore de tokens do editor de tema. Padrão: {radius.control}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do nome da camada na árvore de tokens do editor de tema. Padrão: 600."
+                        }
+                      }
+                    },
+                    "node": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do cabeçalho de grupo e da linha de token na árvore do editor de tema. Padrão: 0.375rem."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do cabeçalho de grupo sob o ponteiro na árvore de tokens do editor de tema. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "branch": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Linha-guia à esquerda dos filhos de um grupo aberto na árvore de tokens do editor de tema. Padrão: {color.line.default}."
+                        }
+                      }
+                    },
+                    "count": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do contador de tokens de um grupo na árvore do editor de tema. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do contador de tokens de um grupo na árvore do editor de tema. Padrão: {color.fg.muted}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do contador de tokens de um grupo na árvore do editor de tema. Padrão: 0.5rem."
+                        }
+                      }
+                    },
+                    "changed": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do aviso \"N alterados\" de um grupo na árvore de tokens do editor de tema. Padrão: {color.warning.active}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do aviso \"N alterados\" de um grupo na árvore de tokens do editor de tema. Padrão: 600."
+                        }
+                      }
+                    },
+                    "row": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo da linha de token sob o ponteiro na árvore do editor de tema. Padrão: {color.surface.3}."
+                            }
+                          }
+                        },
+                        "selected": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo da linha do token selecionado (controle aberto) na árvore do editor de tema. Padrão: color-mix(in srgb, {color.primary.default} 9%, transparent)."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "marker": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Diâmetro do marcador de token alterado na árvore do editor de tema. Padrão: 0.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do marcador de token alterado na árvore do editor de tema. Padrão: {radius.pill}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Cor do marcador de token alterado na árvore do editor de tema. Padrão: {color.warning.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "search": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "mark": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Realce do trecho que casou com a busca de tokens do editor de tema. Padrão: color-mix(in srgb, {color.warning.default} 45%, transparent)."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do realce do trecho que casou com a busca de tokens do editor de tema. Padrão: 0.125rem."
+                        }
+                      }
+                    },
+                    "summary": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do resumo dos resultados da busca de tokens do editor de tema. Padrão: 600."
+                        }
+                      }
+                    }
+                  }
+                },
+                "control": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cartão de edição do token selecionado no editor de tema. Padrão: {color.surface.0}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do cartão de edição do token selecionado no editor de tema. Padrão: {color.line.strong}."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do cartão de edição do token selecionado no editor de tema. Padrão: {radius.control}."
+                    },
+                    "padding": {
+                      "type": "string",
+                      "description": "Espaço interno do cartão de edição do token selecionado no editor de tema. Padrão: 0.75rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os blocos do cartão de edição do token selecionado no editor de tema. Padrão: 0.625rem."
+                    },
+                    "path": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do caminho do token no cartão de edição do editor de tema. Padrão: 600."
+                        }
+                      }
+                    },
+                    "preview": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da amostra (raio, borda, sombra, tipografia) nos controles do editor de tema. Padrão: {color.surface.1}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: {color.line.default}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: {radius.control}."
+                        },
+                        "accent": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "borderColor": {
+                              "type": "string",
+                              "description": "Borda da amostra de raio e de largura de borda nos controles do editor de tema. Padrão: {color.primary.default}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "track": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Trilho da amostra de duração nos controles do editor de tema. Padrão: {color.surface.3}."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do trilho e do marcador da amostra de duração nos controles do editor de tema. Padrão: {radius.pill}."
+                        }
+                      }
+                    },
+                    "thumb": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Marcador que percorre o trilho da amostra de duração nos controles do editor de tema. Padrão: {color.primary.default}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "swatch": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Lado da amostra de valor na linha de token do editor de tema. Padrão: 1.125rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da amostra de valor na linha de token do editor de tema. Padrão: 0.25rem."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da amostra de valor na linha de token e da amostra grande de cor do editor de tema. Padrão: {color.line.strong}."
+                    },
+                    "large": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura da amostra grande de cor no controle de cor do editor de tema. Padrão: 2.75rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra grande de cor no controle de cor do editor de tema. Padrão: {radius.control}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "toolbar": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da barra de modo, densidade, escala e prévia do editor de tema. Padrão: {color.surface.0}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Linha sob a barra de modo, densidade, escala e prévia do editor de tema. Padrão: {color.line.default}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaço horizontal interno da barra do editor de tema. Padrão: 0.875rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaço vertical interno da barra do editor de tema. Padrão: 0.5rem."
+                    },
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os controles da barra do editor de tema. Padrão: 0.75rem."
+                    }
+                  }
+                },
+                "inspector": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "row": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "paddingX": {
+                          "type": "string",
+                          "description": "Espaço horizontal interno da linha de token no inspetor do editor de tema. Padrão: 0.5rem."
+                        },
+                        "paddingY": {
+                          "type": "string",
+                          "description": "Espaço vertical interno da linha de token no inspetor do editor de tema. Padrão: 0.25rem."
+                        },
+                        "gap": {
+                          "type": "string",
+                          "description": "Espaço entre a amostra, o nome e o valor da linha de token no inspetor. Padrão: 0.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da linha de token no inspetor do editor de tema. Padrão: {radius.control}."
+                        },
+                        "hover": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo da linha de token do inspetor sob o ponteiro. Padrão: {color.surface.3}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "swatch": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "size": {
+                          "type": "string",
+                          "description": "Lado da amostra de cor da linha de token no inspetor. Padrão: 1rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra de cor da linha de token no inspetor. Padrão: 0.25rem."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra de cor da linha de token no inspetor. Padrão: {color.line.strong}."
+                        }
+                      }
+                    },
+                    "highlight": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Contorno do elemento do app apontado ou selecionado pelo inspetor do editor de tema. Padrão: {color.focus}."
+                        },
+                        "borderWidth": {
+                          "type": "string",
+                          "description": "Espessura do contorno do elemento apontado ou selecionado pelo inspetor. Padrão: 2px."
+                        }
+                      }
+                    }
+                  }
+                },
+                "contrast": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "pair": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "padding": {
+                          "type": "string",
+                          "description": "Espaço interno do cartão de um par de texto e fundo no verificador de contraste. Padrão: 0.5rem."
+                        },
+                        "gap": {
+                          "type": "string",
+                          "description": "Espaço entre a amostra, os tokens e as razões de um par no verificador de contraste. Padrão: 0.625rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio do cartão de um par no verificador de contraste. Padrão: {radius.control}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do cartão de um par que passa em AA no verificador de contraste. Padrão: {color.line.default}."
+                        },
+                        "fail": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "borderColor": {
+                              "type": "string",
+                              "description": "Borda do cartão de um par abaixo de AA no modo em edição. Padrão: {color.danger.default}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "sample": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "width": {
+                          "type": "string",
+                          "description": "Largura da amostra \"Aa\" de um par no verificador de contraste. Padrão: 3.25rem."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura da amostra \"Aa\" de um par no verificador de contraste. Padrão: 2.5rem."
+                        },
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da amostra \"Aa\" de um par no verificador de contraste. Padrão: 0.375rem."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da amostra \"Aa\" de um par no verificador de contraste. Padrão: {color.line.strong}."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte da amostra \"Aa\" de um par no verificador de contraste. Padrão: 600."
+                        }
+                      }
+                    }
+                  }
+                },
+                "palette": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shades": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio da faixa com os 11 tons no gerador de paleta. Padrão: {radius.control}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da faixa com os 11 tons no gerador de paleta. Padrão: {color.line.strong}."
+                        }
+                      }
+                    },
+                    "shade": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura de cada tom da faixa no gerador de paleta. Padrão: 3.875rem."
+                        },
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho da fonte do número e do contraste de cada tom no gerador de paleta. Padrão: 0.5625rem."
+                        },
+                        "label": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho da fonte do papel (default, hover, active, base) marcado sobre um tom. Padrão: 0.5rem."
+                            },
+                            "fontWeight": {
+                              "type": "string",
+                              "description": "Peso da fonte do papel marcado sobre um tom no gerador de paleta. Padrão: 700."
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }

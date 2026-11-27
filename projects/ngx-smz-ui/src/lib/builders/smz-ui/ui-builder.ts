@@ -6,6 +6,7 @@ import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.modu
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
 import { SmzThemeEditorOptions } from '../../modules/smz-theme-editor/theme-editor.models';
+import { SmzEndUserThemeOptions } from '../../modules/smz-theme-editor/end-user/end-user-theme.models';
 import { SmzTheme, SmzThemeDefinition, SmzTooltipDefaults, defineSmzTheme, smzSetComponentDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
@@ -335,6 +336,20 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
    */
   public enableThemeEditor(options: SmzThemeEditorOptions = {}): SmzUiBuilder {
     this._state.themeEditor = { ...options, enabled: true };
+    return this.that;
+  }
+
+  /**
+   * Lets the end user change part of the appearance of the app: the listed tokens and the settings `'mode'`,
+   * `'density'` and `'scale'`. Preferences are kept by user (`localStorage` by default, or the given `store`) and
+   * applied when the app starts. Place `<smz-end-user-theme-panel />` where the user reaches it.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme).enableEndUserTheme({ tokens: ['color.primary.default', 'mode', 'density'], claim: 'CHANGE_APPEARANCE' })
+   * ```
+   */
+  public enableEndUserTheme(options: SmzEndUserThemeOptions): SmzUiBuilder {
+    this._state.endUserTheme = { ...options, enabled: true };
     return this.that;
   }
 

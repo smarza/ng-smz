@@ -17,6 +17,12 @@ export const SMZ_THEME_EDITOR_TARGET = new InjectionToken<SmzThemeEditorTarget>(
   },
 });
 
+/** Clock of the history entries. Default: the current date. A fixed clock keeps a capture deterministic (gallery). */
+export const SMZ_THEME_EDITOR_CLOCK = new InjectionToken<() => Date>('SMZ_THEME_EDITOR_CLOCK', {
+  providedIn: 'root',
+  factory: (): (() => Date) => (): Date => new Date(),
+});
+
 /** Where the draft is kept between page loads. Default: `localStorage`. `null` keeps it in memory only. */
 export const SMZ_THEME_EDITOR_DRAFT_STORAGE = new InjectionToken<SmzThemeEditorDraftStorage | null>('SMZ_THEME_EDITOR_DRAFT_STORAGE', {
   providedIn: 'root',

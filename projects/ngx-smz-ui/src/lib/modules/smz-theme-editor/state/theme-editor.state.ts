@@ -1,5 +1,5 @@
 import { Signal, WritableSignal, computed, signal } from '@angular/core';
-import { SmzDensity, SmzTheme, SmzThemeMode, smzFindToken, smzLiteralTokenValue, smzRawTokenValue } from '@ngx-smz/ui-kit';
+import { SmzDensity, SmzTheme, SmzThemeMode, SmzTokenLayer, smzFindToken, smzLiteralTokenValue, smzRawTokenValue } from '@ngx-smz/ui-kit';
 import { SmzThemeEditorDraftStorage } from '../persistence/theme-editor-draft-storage';
 import {
   smzCloneDraft,
@@ -40,6 +40,8 @@ export interface SmzThemeEditorStateDeps {
   storage?: SmzThemeEditorDraftStorage | null;
   /** Maximum number of history entries kept. Default: 100. */
   historyLimit?: number;
+  /** Clock of the history entries. Default: the current date. */
+  now?: () => Date;
 }
 
 const START_LABEL = 'Ponto de partida';
@@ -58,6 +60,7 @@ export class SmzThemeEditorState {
   private readonly target: SmzThemeEditorTarget;
   private readonly storage: SmzThemeEditorDraftStorage | null;
   private readonly historyLimit: number;
+  private readonly now: () => Date;
   private nextHistoryId = 1;
   /** Theme this state last sent to the target: any other theme found there was applied by someone else. */
   private lastApplied: SmzTheme;
@@ -71,6 +74,7 @@ export class SmzThemeEditorState {
   private readonly tab = signal<SmzThemeEditorTabId>('tokens');
   private readonly restored = signal<string | null>(null);
   private readonly badges = signal<Partial<Record<SmzThemeEditorTabId, number>>>({});
+  private readonly requestedToken = signal<string | null>(null);
 
   /** Theme the draft is edited on top of: the app theme when the editor started, or the preset chosen since. */
   public readonly base: Signal<SmzTheme>;
@@ -99,11 +103,14 @@ export class SmzThemeEditorState {
   public readonly restoredAt: Signal<string | null> = this.restored.asReadonly();
   /** Counters shown next to tab titles (`setTabBadge`). The "Alterações" counter comes from `changeCount`. */
   public readonly tabBadges: Signal<Partial<Record<SmzThemeEditorTabId, number>>> = this.badges.asReadonly();
+  /** Path of the token the "Tokens" tab was asked to show (`goToToken`), until the tab takes it; `null` otherwise. */
+  public readonly tokenRequest: Signal<string | null> = this.requestedToken.asReadonly();
 
   constructor(deps: SmzThemeEditorStateDeps) {
     this.target = deps.target;
     this.storage = deps.storage ?? null;
     this.historyLimit = Math.max(2, deps.historyLimit ?? 100);
+    this.now = deps.now ?? ((): Date => new Date());
     this.lastApplied = this.target.theme();
     this.baseTheme = signal<SmzTheme>(this.lastApplied);
     this.base = this.baseTheme.asReadonly();
@@ -133,6 +140,16 @@ export class SmzThemeEditorState {
 
   public selectTab(tab: SmzThemeEditorTabId): void {
     this.tab.set(tab);
+  }
+
+  /** Opens the "Tokens" tab on a token: the tab reads `tokenRequest`, shows the token and calls `clearTokenRequest`. */
+  public goToToken(path: string): void {
+    this.requestedToken.set(path);
+    this.tab.set('tokens');
+  }
+
+  public clearTokenRequest(): void {
+    this.requestedToken.set(null);
   }
 
   /** Counter next to a tab title (failing contrast pairs, for instance). `null` or `0` removes it. */
@@ -227,9 +244,12 @@ export class SmzThemeEditorState {
     this.commit(`Restaurar ${path}`);
   }
 
-  /** Restores every token under a path prefix: a component (`button`) or a group (`color.primary`). */
-  public resetGroup(group: string): void {
-    this.replace(smzDraftResetGroup(this.currentDraft(), group));
+  /**
+   * Restores every token under a path prefix: a component (`button`) or a group (`color.primary`). With `layer`,
+   * only the tokens of that layer are restored (a component and a semantic group may share a name).
+   */
+  public resetGroup(group: string, layer?: SmzTokenLayer): void {
+    this.replace(smzDraftResetGroup(this.currentDraft(), group, layer));
     this.commit(`Restaurar ${group}`);
   }
 
@@ -364,7 +384,7 @@ export class SmzThemeEditorState {
     const id = this.nextHistoryId;
     this.nextHistoryId += 1;
 
-    return { id, label, draft: smzCloneDraft(draft) };
+    return { id, label, at: this.now().toISOString(), draft: smzCloneDraft(draft) };
   }
 
   /** Makes `next` the draft and applies it, when the engine accepts it. */

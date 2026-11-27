@@ -3,7 +3,7 @@ import { SMZ_THEME_EDITOR_DEFAULT_THEME_FILE } from '../persistence/theme-editor
 import { SmzThemeEditorConfig } from '../theme-editor.models';
 import { smzResolveThemeEditorConfig } from '../theme-editor.options';
 import { SmzThemeEditorState } from './theme-editor.state';
-import { SMZ_THEME_EDITOR_DRAFT_STORAGE, SMZ_THEME_EDITOR_TARGET } from './theme-editor.tokens';
+import { SMZ_THEME_EDITOR_CLOCK, SMZ_THEME_EDITOR_DRAFT_STORAGE, SMZ_THEME_EDITOR_TARGET } from './theme-editor.tokens';
 
 /**
  * State of the theme editor as an Angular service: `SmzThemeEditorState` wired to the theme of the app and to
@@ -20,7 +20,7 @@ export class SmzThemeEditorService extends SmzThemeEditorState {
   public readonly themeFile: string = this.config.themeFile ?? SMZ_THEME_EDITOR_DEFAULT_THEME_FILE;
 
   constructor() {
-    super({ target: inject(SMZ_THEME_EDITOR_TARGET), storage: inject(SMZ_THEME_EDITOR_DRAFT_STORAGE) });
+    super({ target: inject(SMZ_THEME_EDITOR_TARGET), storage: inject(SMZ_THEME_EDITOR_DRAFT_STORAGE), now: inject(SMZ_THEME_EDITOR_CLOCK) });
     const target = inject(SMZ_THEME_EDITOR_TARGET);
     effect(() => {
       const current = target.theme();

@@ -257,4 +257,34 @@ describe('SmzThemeEditorState', () => {
     state.setTabBadge('contrast', 0);
     expect(state.tabBadges()).toEqual({});
   });
+
+  it('asks the tokens tab for a token and forgets the request once taken', () => {
+    const { state } = harness();
+    state.selectTab('contrast');
+    state.goToToken('color.primary.contrast');
+    expect(state.activeTab()).toBe('tokens');
+    expect(state.tokenRequest()).toBe('color.primary.contrast');
+    state.clearTokenRequest();
+    expect(state.tokenRequest()).toBeNull();
+  });
+
+  it('stamps history entries with the given clock', () => {
+    let minute = 0;
+    const target: SmzThemeEditorTarget = { theme: () => SMZ_DEFAULT_THEME, setTheme: (): void => undefined };
+    const state = new SmzThemeEditorState({ target, now: (): Date => new Date(Date.UTC(2026, 2, 10, 12, (minute += 1))) });
+    state.setToken('radius.control', '1px');
+    expect(state.history().map((entry) => entry.at)).toEqual(['2026-03-10T12:01:00.000Z', '2026-03-10T12:02:00.000Z']);
+  });
+
+  it('resets a group in one layer only', () => {
+    const { state } = harness();
+    state.setToken('radius.control', '1px');
+    state.setToken('button.radius', '2px');
+    state.resetGroup('radius', 'component');
+    expect(Object.keys(state.draft().overrides).sort()).toEqual(['button.radius', 'radius.control']);
+    state.resetGroup('button', 'component');
+    expect(Object.keys(state.draft().overrides)).toEqual(['radius.control']);
+    state.resetGroup('radius', 'semantic');
+    expect(state.draft().overrides).toEqual({});
+  });
 });

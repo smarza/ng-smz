@@ -86,6 +86,8 @@ export interface SmzThemeEditorDiff {
 export interface SmzThemeEditorHistoryEntry {
   id: number;
   label: string;
+  /** ISO date of the moment the entry was recorded. */
+  at: string;
   draft: SmzThemeEditorDraft;
 }
 
