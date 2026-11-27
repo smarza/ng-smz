@@ -151,6 +151,764 @@ export interface SmzPrimitiveTheme {
     /** Amber 950 Padrão: `#451a03`. */
     '950'?: string;
   };
+  chart?: {
+    bright1?: {
+      /** Paleta de gráfico Bright1, cor 1 Padrão: `#01A5E4`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright1, cor 2 Padrão: `#8DD7BF`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright1, cor 3 Padrão: `#FF96C5`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright1, cor 4 Padrão: `#FF5768`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright1, cor 5 Padrão: `#FFBF65`. */
+      '5'?: string;
+    };
+    bright2?: {
+      /** Paleta de gráfico Bright2, cor 1 Padrão: `#FC6328`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright2, cor 2 Padrão: `#FFD872`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright2, cor 3 Padrão: `#F2D4CC`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright2, cor 4 Padrão: `#E77577`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright2, cor 5 Padrão: `#6C88C4`. */
+      '5'?: string;
+    };
+    bright3?: {
+      /** Paleta de gráfico Bright3, cor 1 Padrão: `#C05780`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright3, cor 2 Padrão: `#FF828B`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright3, cor 3 Padrão: `#E7C582`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright3, cor 4 Padrão: `#00B0BA`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright3, cor 5 Padrão: `#0065A2`. */
+      '5'?: string;
+    };
+    bright4?: {
+      /** Paleta de gráfico Bright4, cor 1 Padrão: `#00CDAC`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright4, cor 2 Padrão: `#FF6F68`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright4, cor 3 Padrão: `#FFDACC`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright4, cor 4 Padrão: `#FF60A8`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright4, cor 5 Padrão: `#CFF800`. */
+      '5'?: string;
+    };
+    bright5?: {
+      /** Paleta de gráfico Bright5, cor 1 Padrão: `#FF5C77`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright5, cor 2 Padrão: `#4DD091`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright5, cor 3 Padrão: `#FFEC59`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright5, cor 4 Padrão: `#FFA23A`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright5, cor 5 Padrão: `#74737A`. */
+      '5'?: string;
+    };
+    spring1?: {
+      /** Paleta de gráfico Spring1, cor 1 Padrão: `#AFDDD5`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring1, cor 2 Padrão: `#FFA700`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring1, cor 3 Padrão: `#FFCCDD`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring1, cor 4 Padrão: `#F56093`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring1, cor 5 Padrão: `#64864A`. */
+      '5'?: string;
+    };
+    spring2?: {
+      /** Paleta de gráfico Spring2, cor 1 Padrão: `#DFE6E6`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring2, cor 2 Padrão: `#EFDEC0`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring2, cor 3 Padrão: `#FF7E5A`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring2, cor 4 Padrão: `#FFBD00`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring2, cor 5 Padrão: `#7DB954`. */
+      '5'?: string;
+    };
+    spring3?: {
+      /** Paleta de gráfico Spring3, cor 1 Padrão: `#FEDDCB`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring3, cor 2 Padrão: `#FFC700`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring3, cor 3 Padrão: `#CEE8E5`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring3, cor 4 Padrão: `#C6C598`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring3, cor 5 Padrão: `#FEE100`. */
+      '5'?: string;
+    };
+    spring4?: {
+      /** Paleta de gráfico Spring4, cor 1 Padrão: `#FAC4C4`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring4, cor 2 Padrão: `#E9E7AD`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring4, cor 3 Padrão: `#FDBB9F`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring4, cor 4 Padrão: `#FFFFFF`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring4, cor 5 Padrão: `#EADCC3`. */
+      '5'?: string;
+    };
+    spring5?: {
+      /** Paleta de gráfico Spring5, cor 1 Padrão: `#EEF3B4`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring5, cor 2 Padrão: `#FFB27B`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring5, cor 3 Padrão: `#FF284B`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring5, cor 4 Padrão: `#7ABAA1`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring5, cor 5 Padrão: `#CFEAE4`. */
+      '5'?: string;
+    };
+    summer1?: {
+      /** Paleta de gráfico Summer1, cor 1 Padrão: `#53CFDA`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer1, cor 2 Padrão: `#EFF2E6`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer1, cor 3 Padrão: `#FF7994`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer1, cor 4 Padrão: `#FFC900`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer1, cor 5 Padrão: `#FFED00`. */
+      '5'?: string;
+    };
+    summer2?: {
+      /** Paleta de gráfico Summer2, cor 1 Padrão: `#FF8860`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer2, cor 2 Padrão: `#F7D635`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer2, cor 3 Padrão: `#D6E8D9`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer2, cor 4 Padrão: `#F1C9C2`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer2, cor 5 Padrão: `#1F3D51`. */
+      '5'?: string;
+    };
+    summer3?: {
+      /** Paleta de gráfico Summer3, cor 1 Padrão: `#FF3747`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer3, cor 2 Padrão: `#FF8B0F`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer3, cor 3 Padrão: `#FFD600`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer3, cor 4 Padrão: `#EAE45F`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer3, cor 5 Padrão: `#DDF5C2`. */
+      '5'?: string;
+    };
+    summer4?: {
+      /** Paleta de gráfico Summer4, cor 1 Padrão: `#FF458F`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer4, cor 2 Padrão: `#FF8352`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer4, cor 3 Padrão: `#DEE500`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer4, cor 4 Padrão: `#00E1DF`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer4, cor 5 Padrão: `#00C3AF`. */
+      '5'?: string;
+    };
+    summer5?: {
+      /** Paleta de gráfico Summer5, cor 1 Padrão: `#EDF7DD`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer5, cor 2 Padrão: `#4FCBBB`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer5, cor 3 Padrão: `#2494CC`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer5, cor 4 Padrão: `#EF39A7`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer5, cor 5 Padrão: `#FFAE90`. */
+      '5'?: string;
+    };
+    pastel1?: {
+      /** Paleta de gráfico Pastel1, cor 1 Padrão: `#ABDEE6`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel1, cor 2 Padrão: `#CBAACB`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel1, cor 3 Padrão: `#FFFFB5`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel1, cor 4 Padrão: `#FFCCB6`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel1, cor 5 Padrão: `#F3B0C3`. */
+      '5'?: string;
+    };
+    pastel2?: {
+      /** Paleta de gráfico Pastel2, cor 1 Padrão: `#FF968A`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel2, cor 2 Padrão: `#FFAEA5`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel2, cor 3 Padrão: `#FFC5BF`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel2, cor 4 Padrão: `#F6EAC2`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel2, cor 5 Padrão: `#ECD5E3`. */
+      '5'?: string;
+    };
+    pastel3?: {
+      /** Paleta de gráfico Pastel3, cor 1 Padrão: `#FF968A`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel3, cor 2 Padrão: `#FFAEA5`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel3, cor 3 Padrão: `#FFC5BF`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel3, cor 4 Padrão: `#FFD8BE`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel3, cor 5 Padrão: `#FFC8A2`. */
+      '5'?: string;
+    };
+    pastel4?: {
+      /** Paleta de gráfico Pastel4, cor 1 Padrão: `#D4F0F0`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel4, cor 2 Padrão: `#8FCACA`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel4, cor 3 Padrão: `#CCE2CB`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel4, cor 4 Padrão: `#B6CFB6`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel4, cor 5 Padrão: `#97C1A9`. */
+      '5'?: string;
+    };
+    pastel5?: {
+      /** Paleta de gráfico Pastel5, cor 1 Padrão: `#FCB9AA`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel5, cor 2 Padrão: `#FFDBCC`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel5, cor 3 Padrão: `#ECEAE4`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel5, cor 4 Padrão: `#A2E1DB`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel5, cor 5 Padrão: `#55CBCD`. */
+      '5'?: string;
+    };
+    winter1?: {
+      /** Paleta de gráfico Winter1, cor 1 Padrão: `#445A67`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter1, cor 2 Padrão: `#57838D`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter1, cor 3 Padrão: `#B4C9C7`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter1, cor 4 Padrão: `#F3BFB3`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter1, cor 5 Padrão: `#CCADB2`. */
+      '5'?: string;
+    };
+    winter2?: {
+      /** Paleta de gráfico Winter2, cor 1 Padrão: `#FFEFFF`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter2, cor 2 Padrão: `#F6F7FB`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter2, cor 3 Padrão: `#E0F8F5`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter2, cor 4 Padrão: `#BEEDE5`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter2, cor 5 Padrão: `#A7D9C9`. */
+      '5'?: string;
+    };
+    winter3?: {
+      /** Paleta de gráfico Winter3, cor 1 Padrão: `#50B4D8`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter3, cor 2 Padrão: `#9EDDEF`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter3, cor 3 Padrão: `#F7E5D7`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter3, cor 4 Padrão: `#D7E2EA`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter3, cor 5 Padrão: `#96B3C2`. */
+      '5'?: string;
+    };
+    winter4?: {
+      /** Paleta de gráfico Winter4, cor 1 Padrão: `#FFDAD1`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter4, cor 2 Padrão: `#FFEDDA`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter4, cor 3 Padrão: `#CAB3C1`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter4, cor 4 Padrão: `#6E7B8F`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter4, cor 5 Padrão: `#2E3332`. */
+      '5'?: string;
+    };
+    winter5?: {
+      /** Paleta de gráfico Winter5, cor 1 Padrão: `#C29BA3`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter5, cor 2 Padrão: `#E3BFB7`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter5, cor 3 Padrão: `#FFE4C9`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter5, cor 4 Padrão: `#B7EAF7`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter5, cor 5 Padrão: `#8A9BA7`. */
+      '5'?: string;
+    };
+    gemstone1?: {
+      /** Paleta de gráfico Gemstone1, cor 1 Padrão: `#53051D`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone1, cor 2 Padrão: `#9E1C5C`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone1, cor 3 Padrão: `#EF70AA`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone1, cor 4 Padrão: `#FF8C94`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone1, cor 5 Padrão: `#F12761`. */
+      '5'?: string;
+    };
+    gemstone2?: {
+      /** Paleta de gráfico Gemstone2, cor 1 Padrão: `#00C6C7`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone2, cor 2 Padrão: `#96D5E2`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone2, cor 3 Padrão: `#00ACA5`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone2, cor 4 Padrão: `#006F60`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone2, cor 5 Padrão: `#005245`. */
+      '5'?: string;
+    };
+    gemstone3?: {
+      /** Paleta de gráfico Gemstone3, cor 1 Padrão: `#EEAC4D`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone3, cor 2 Padrão: `#FFF2C3`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone3, cor 3 Padrão: `#EE84B3`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone3, cor 4 Padrão: `#740E4C`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone3, cor 5 Padrão: `#E2035D`. */
+      '5'?: string;
+    };
+    gemstone4?: {
+      /** Paleta de gráfico Gemstone4, cor 1 Padrão: `#B57E79`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone4, cor 2 Padrão: `#FF6F68`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone4, cor 3 Padrão: `#00E9E7`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone4, cor 4 Padrão: `#006072`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone4, cor 5 Padrão: `#5C2A2E`. */
+      '5'?: string;
+    };
+    gemstone5?: {
+      /** Paleta de gráfico Gemstone5, cor 1 Padrão: `#20503E`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone5, cor 2 Padrão: `#187B30`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone5, cor 3 Padrão: `#75E0B0`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone5, cor 4 Padrão: `#2D8498`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone5, cor 5 Padrão: `#4CB0A6`. */
+      '5'?: string;
+    };
+    autumn1?: {
+      /** Paleta de gráfico Autumn1, cor 1 Padrão: `#57291F`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn1, cor 2 Padrão: `#C0413B`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn1, cor 3 Padrão: `#D77B5F`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn1, cor 4 Padrão: `#FF9200`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn1, cor 5 Padrão: `#FFCD73`. */
+      '5'?: string;
+    };
+    autumn2?: {
+      /** Paleta de gráfico Autumn2, cor 1 Padrão: `#F7E5BF`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn2, cor 2 Padrão: `#C87505`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn2, cor 3 Padrão: `#F18E3F`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn2, cor 4 Padrão: `#E59579`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn2, cor 5 Padrão: `#C14C32`. */
+      '5'?: string;
+    };
+    autumn3?: {
+      /** Paleta de gráfico Autumn3, cor 1 Padrão: `#80003A`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn3, cor 2 Padrão: `#8CB5B5`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn3, cor 3 Padrão: `#6C3400`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn3, cor 4 Padrão: `#FFA400`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn3, cor 5 Padrão: `#EC410B`. */
+      '5'?: string;
+    };
+    autumn4?: {
+      /** Paleta de gráfico Autumn4, cor 1 Padrão: `#E63400`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn4, cor 2 Padrão: `#8CB5B5`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn4, cor 3 Padrão: `#6C3400`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn4, cor 4 Padrão: `#FFA400`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn4, cor 5 Padrão: `#41222A`. */
+      '5'?: string;
+    };
+    autumn5?: {
+      /** Paleta de gráfico Autumn5, cor 1 Padrão: `#FFF7C2`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn5, cor 2 Padrão: `#FFB27B`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn5, cor 3 Padrão: `#FF7B80`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn5, cor 4 Padrão: `#BC7576`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn5, cor 5 Padrão: `#696B7E`. */
+      '5'?: string;
+    };
+    vivid1?: {
+      /** Paleta de gráfico Vivid1, cor 1 Padrão: `#FF3784`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid1, cor 2 Padrão: `#36A2EB`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid1, cor 3 Padrão: `#4BC0C0`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid1, cor 4 Padrão: `#F77825`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid1, cor 5 Padrão: `#9966FF`. */
+      '5'?: string;
+    };
+    vivid2?: {
+      /** Paleta de gráfico Vivid2, cor 1 Padrão: `#0074D9`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid2, cor 2 Padrão: `#FF4136`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid2, cor 3 Padrão: `#2ECC40`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid2, cor 4 Padrão: `#FF851B`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid2, cor 5 Padrão: `#7FDBFF`. */
+      '5'?: string;
+    };
+    vivid3?: {
+      /** Paleta de gráfico Vivid3, cor 1 Padrão: `#2D95EC`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid3, cor 2 Padrão: `#F6BA2A`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid3, cor 3 Padrão: `#F64D2A`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid3, cor 4 Padrão: `#8ABB21`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid3, cor 5 Padrão: `#E2711D`. */
+      '5'?: string;
+    };
+    vivid4?: {
+      /** Paleta de gráfico Vivid4, cor 1 Padrão: `#EC1F24`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid4, cor 2 Padrão: `#69BC45`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid4, cor 3 Padrão: `#3651A2`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid4, cor 4 Padrão: `#F3EC1F`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid4, cor 5 Padrão: `#6CCCDE`. */
+      '5'?: string;
+    };
+    vivid5?: {
+      /** Paleta de gráfico Vivid5, cor 1 Padrão: `#EC0F7B`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid5, cor 2 Padrão: `#F6831B`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid5, cor 3 Padrão: `#97C93B`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid5, cor 4 Padrão: `#6CC175`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid5, cor 5 Padrão: `#6950A1`. */
+      '5'?: string;
+    };
+    vivid6?: {
+      /** Paleta de gráfico Vivid6, cor 1 Padrão: `#CD1724`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid6, cor 2 Padrão: `#07B8FF`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid6, cor 3 Padrão: `#34A300`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid6, cor 4 Padrão: `#8D4D00`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid6, cor 5 Padrão: `#FFE700`. */
+      '5'?: string;
+    };
+    general1?: {
+      /** Paleta de gráfico General1, cor 1 Padrão: `#4573A7`. */
+      '1'?: string;
+      /** Paleta de gráfico General1, cor 2 Padrão: `#AA4644`. */
+      '2'?: string;
+      /** Paleta de gráfico General1, cor 3 Padrão: `#89A54E`. */
+      '3'?: string;
+      /** Paleta de gráfico General1, cor 4 Padrão: `#71588F`. */
+      '4'?: string;
+      /** Paleta de gráfico General1, cor 5 Padrão: `#4298AF`. */
+      '5'?: string;
+    };
+    general2?: {
+      /** Paleta de gráfico General2, cor 1 Padrão: `#DB843D`. */
+      '1'?: string;
+      /** Paleta de gráfico General2, cor 2 Padrão: `#93A9D0`. */
+      '2'?: string;
+      /** Paleta de gráfico General2, cor 3 Padrão: `#D09392`. */
+      '3'?: string;
+      /** Paleta de gráfico General2, cor 4 Padrão: `#BACD96`. */
+      '4'?: string;
+      /** Paleta de gráfico General2, cor 5 Padrão: `#A99BBE`. */
+      '5'?: string;
+    };
+    general3?: {
+      /** Paleta de gráfico General3, cor 1 Padrão: `#68D4CD`. */
+      '1'?: string;
+      /** Paleta de gráfico General3, cor 2 Padrão: `#CFF67B`. */
+      '2'?: string;
+      /** Paleta de gráfico General3, cor 3 Padrão: `#94DAFB`. */
+      '3'?: string;
+      /** Paleta de gráfico General3, cor 4 Padrão: `#FD8080`. */
+      '4'?: string;
+      /** Paleta de gráfico General3, cor 5 Padrão: `#6C838D`. */
+      '5'?: string;
+    };
+    general4?: {
+      /** Paleta de gráfico General4, cor 1 Padrão: `#26A0FC`. */
+      '1'?: string;
+      /** Paleta de gráfico General4, cor 2 Padrão: `#26E7A6`. */
+      '2'?: string;
+      /** Paleta de gráfico General4, cor 3 Padrão: `#FEBC3B`. */
+      '3'?: string;
+      /** Paleta de gráfico General4, cor 4 Padrão: `#FAB1B2`. */
+      '4'?: string;
+      /** Paleta de gráfico General4, cor 5 Padrão: `#8B75D7`. */
+      '5'?: string;
+    };
+    general5?: {
+      /** Paleta de gráfico General5, cor 1 Padrão: `#E64345`. */
+      '1'?: string;
+      /** Paleta de gráfico General5, cor 2 Padrão: `#E48F1B`. */
+      '2'?: string;
+      /** Paleta de gráfico General5, cor 3 Padrão: `#F7D027`. */
+      '3'?: string;
+      /** Paleta de gráfico General5, cor 4 Padrão: `#6BA547`. */
+      '4'?: string;
+      /** Paleta de gráfico General5, cor 5 Padrão: `#619ED6`. */
+      '5'?: string;
+    };
+    general6?: {
+      /** Paleta de gráfico General6, cor 1 Padrão: `#60CEED`. */
+      '1'?: string;
+      /** Paleta de gráfico General6, cor 2 Padrão: `#9CF168`. */
+      '2'?: string;
+      /** Paleta de gráfico General6, cor 3 Padrão: `#F7EA4A`. */
+      '3'?: string;
+      /** Paleta de gráfico General6, cor 4 Padrão: `#FBC543`. */
+      '4'?: string;
+      /** Paleta de gráfico General6, cor 5 Padrão: `#FFC9ED`. */
+      '5'?: string;
+    };
+    general7?: {
+      /** Paleta de gráfico General7, cor 1 Padrão: `#64D0DA`. */
+      '1'?: string;
+      /** Paleta de gráfico General7, cor 2 Padrão: `#34B2E4`. */
+      '2'?: string;
+      /** Paleta de gráfico General7, cor 3 Padrão: `#065381`. */
+      '3'?: string;
+      /** Paleta de gráfico General7, cor 4 Padrão: `#8B103E`. */
+      '4'?: string;
+      /** Paleta de gráfico General7, cor 5 Padrão: `#E34856`. */
+      '5'?: string;
+    };
+    general8?: {
+      /** Paleta de gráfico General8, cor 1 Padrão: `#FE912A`. */
+      '1'?: string;
+      /** Paleta de gráfico General8, cor 2 Padrão: `#E6696E`. */
+      '2'?: string;
+      /** Paleta de gráfico General8, cor 3 Padrão: `#B64D8B`. */
+      '3'?: string;
+      /** Paleta de gráfico General8, cor 4 Padrão: `#554D89`. */
+      '4'?: string;
+      /** Paleta de gráfico General8, cor 5 Padrão: `#003E59`. */
+      '5'?: string;
+    };
+    red1?: {
+      /** Paleta de gráfico Red1, cor 1 Padrão: `#4F2623`. */
+      '1'?: string;
+      /** Paleta de gráfico Red1, cor 2 Padrão: `#632724`. */
+      '2'?: string;
+      /** Paleta de gráfico Red1, cor 3 Padrão: `#923734`. */
+      '3'?: string;
+      /** Paleta de gráfico Red1, cor 4 Padrão: `#A93F3B`. */
+      '4'?: string;
+      /** Paleta de gráfico Red1, cor 5 Padrão: `#BA5754`. */
+      '5'?: string;
+    };
+    red2?: {
+      /** Paleta de gráfico Red2, cor 1 Padrão: `#D13A2C`. */
+      '1'?: string;
+      /** Paleta de gráfico Red2, cor 2 Padrão: `#E14A3B`. */
+      '2'?: string;
+      /** Paleta de gráfico Red2, cor 3 Padrão: `#F0594B`. */
+      '3'?: string;
+      /** Paleta de gráfico Red2, cor 4 Padrão: `#F76959`. */
+      '4'?: string;
+      /** Paleta de gráfico Red2, cor 5 Padrão: `#F7C6B5`. */
+      '5'?: string;
+    };
+    blue1?: {
+      /** Paleta de gráfico Blue1, cor 1 Padrão: `#2244A1`. */
+      '1'?: string;
+      /** Paleta de gráfico Blue1, cor 2 Padrão: `#345DB3`. */
+      '2'?: string;
+      /** Paleta de gráfico Blue1, cor 3 Padrão: `#537BD2`. */
+      '3'?: string;
+      /** Paleta de gráfico Blue1, cor 4 Padrão: `#6A94DD`. */
+      '4'?: string;
+      /** Paleta de gráfico Blue1, cor 5 Padrão: `#9DC2F7`. */
+      '5'?: string;
+    };
+    blue2?: {
+      /** Paleta de gráfico Blue2, cor 1 Padrão: `#2082CA`. */
+      '1'?: string;
+      /** Paleta de gráfico Blue2, cor 2 Padrão: `#3797D8`. */
+      '2'?: string;
+      /** Paleta de gráfico Blue2, cor 3 Padrão: `#44ABE8`. */
+      '3'?: string;
+      /** Paleta de gráfico Blue2, cor 4 Padrão: `#58C5EF`. */
+      '4'?: string;
+      /** Paleta de gráfico Blue2, cor 5 Padrão: `#78D8F5`. */
+      '5'?: string;
+    };
+    green1?: {
+      /** Paleta de gráfico Green1, cor 1 Padrão: `#39590A`. */
+      '1'?: string;
+      /** Paleta de gráfico Green1, cor 2 Padrão: `#51761C`. */
+      '2'?: string;
+      /** Paleta de gráfico Green1, cor 3 Padrão: `#689E2C`. */
+      '3'?: string;
+      /** Paleta de gráfico Green1, cor 4 Padrão: `#91C637`. */
+      '4'?: string;
+      /** Paleta de gráfico Green1, cor 5 Padrão: `#A2D970`. */
+      '5'?: string;
+    };
+    green2?: {
+      /** Paleta de gráfico Green2, cor 1 Padrão: `#005F03`. */
+      '1'?: string;
+      /** Paleta de gráfico Green2, cor 2 Padrão: `#0F8D00`. */
+      '2'?: string;
+      /** Paleta de gráfico Green2, cor 3 Padrão: `#2EC500`. */
+      '3'?: string;
+      /** Paleta de gráfico Green2, cor 4 Padrão: `#48DE48`. */
+      '4'?: string;
+      /** Paleta de gráfico Green2, cor 5 Padrão: `#9FF3A1`. */
+      '5'?: string;
+    };
+    green3?: {
+      /** Paleta de gráfico Green3, cor 1 Padrão: `#CEC358`. */
+      '1'?: string;
+      /** Paleta de gráfico Green3, cor 2 Padrão: `#D7C819`. */
+      '2'?: string;
+      /** Paleta de gráfico Green3, cor 3 Padrão: `#E9DA1E`. */
+      '3'?: string;
+      /** Paleta de gráfico Green3, cor 4 Padrão: `#F0E785`. */
+      '4'?: string;
+      /** Paleta de gráfico Green3, cor 5 Padrão: `#F5F1B7`. */
+      '5'?: string;
+    };
+    green4?: {
+      /** Paleta de gráfico Green4, cor 1 Padrão: `#0D754E`. */
+      '1'?: string;
+      /** Paleta de gráfico Green4, cor 2 Padrão: `#10A86F`. */
+      '2'?: string;
+      /** Paleta de gráfico Green4, cor 3 Padrão: `#46B98C`. */
+      '3'?: string;
+      /** Paleta de gráfico Green4, cor 4 Padrão: `#76CBA8`. */
+      '4'?: string;
+      /** Paleta de gráfico Green4, cor 5 Padrão: `#BBE4D4`. */
+      '5'?: string;
+    };
+    yellow1?: {
+      /** Paleta de gráfico Yellow1, cor 1 Padrão: `#A07900`. */
+      '1'?: string;
+      /** Paleta de gráfico Yellow1, cor 2 Padrão: `#C69A12`. */
+      '2'?: string;
+      /** Paleta de gráfico Yellow1, cor 3 Padrão: `#E5B72B`. */
+      '3'?: string;
+      /** Paleta de gráfico Yellow1, cor 4 Padrão: `#F1C04C`. */
+      '4'?: string;
+      /** Paleta de gráfico Yellow1, cor 5 Padrão: `#F1D185`. */
+      '5'?: string;
+    };
+    pink1?: {
+      /** Paleta de gráfico Pink1, cor 1 Padrão: `#C75B73`. */
+      '1'?: string;
+      /** Paleta de gráfico Pink1, cor 2 Padrão: `#DA7B8E`. */
+      '2'?: string;
+      /** Paleta de gráfico Pink1, cor 3 Padrão: `#E79099`. */
+      '3'?: string;
+      /** Paleta de gráfico Pink1, cor 4 Padrão: `#E4A2A7`. */
+      '4'?: string;
+      /** Paleta de gráfico Pink1, cor 5 Padrão: `#ECBCBC`. */
+      '5'?: string;
+    };
+    pink2?: {
+      /** Paleta de gráfico Pink2, cor 1 Padrão: `#F73E3E`. */
+      '1'?: string;
+      /** Paleta de gráfico Pink2, cor 2 Padrão: `#F75D5D`. */
+      '2'?: string;
+      /** Paleta de gráfico Pink2, cor 3 Padrão: `#F77C7C`. */
+      '3'?: string;
+      /** Paleta de gráfico Pink2, cor 4 Padrão: `#F79B9B`. */
+      '4'?: string;
+      /** Paleta de gráfico Pink2, cor 5 Padrão: `#F7BABA`. */
+      '5'?: string;
+    };
+    soft1?: {
+      /** Paleta de gráfico Soft1, cor 1 Padrão: `#FFCDD2`. */
+      '1'?: string;
+      /** Paleta de gráfico Soft1, cor 2 Padrão: `#F8BBD0`. */
+      '2'?: string;
+      /** Paleta de gráfico Soft1, cor 3 Padrão: `#E1BEE7`. */
+      '3'?: string;
+      /** Paleta de gráfico Soft1, cor 4 Padrão: `#D1C4E9`. */
+      '4'?: string;
+      /** Paleta de gráfico Soft1, cor 5 Padrão: `#C5CAE9`. */
+      '5'?: string;
+    };
+    soft2?: {
+      /** Paleta de gráfico Soft2, cor 1 Padrão: `#BBDEFB`. */
+      '1'?: string;
+      /** Paleta de gráfico Soft2, cor 2 Padrão: `#B3E5FC`. */
+      '2'?: string;
+      /** Paleta de gráfico Soft2, cor 3 Padrão: `#B2EBF2`. */
+      '3'?: string;
+      /** Paleta de gráfico Soft2, cor 4 Padrão: `#B2DFDB`. */
+      '4'?: string;
+      /** Paleta de gráfico Soft2, cor 5 Padrão: `#C8E6C9`. */
+      '5'?: string;
+    };
+    soft3?: {
+      /** Paleta de gráfico Soft3, cor 1 Padrão: `#DCEDC8`. */
+      '1'?: string;
+      /** Paleta de gráfico Soft3, cor 2 Padrão: `#F0F4C3`. */
+      '2'?: string;
+      /** Paleta de gráfico Soft3, cor 3 Padrão: `#FFECB3`. */
+      '3'?: string;
+      /** Paleta de gráfico Soft3, cor 4 Padrão: `#FFE0B2`. */
+      '4'?: string;
+      /** Paleta de gráfico Soft3, cor 5 Padrão: `#FFCCBC`. */
+      '5'?: string;
+    };
+  };
 }
 
 /** Camada semântica do arquivo de tema: papéis. */
@@ -929,6 +1687,24 @@ export interface SmzComponentsTheme {
     flip?: {
       /** Duração da virada do cartão que vira (flip card). Padrão: `200ms`. Variável CSS: `--smz-card-list-flip-duration`. */
       duration?: string;
+    };
+  };
+  chart?: {
+    title?: {
+      /** Cor do título do gráfico. Padrão: `#666`. Variável CSS: `--smz-chart-title-color`. */
+      color?: string;
+    };
+    legend?: {
+      /** Cor do texto da legenda do gráfico. Padrão: `#666`. Variável CSS: `--smz-chart-legend-color`. */
+      color?: string;
+    };
+    axis?: {
+      /** Cor dos rótulos e dos títulos dos eixos do gráfico. Padrão: `#666`. Variável CSS: `--smz-chart-axis-color`. */
+      color?: string;
+    };
+    grid?: {
+      /** Cor das linhas de grade e da linha dos eixos do gráfico. Padrão: `rgba(0, 0, 0, 0.1)`. Variável CSS: `--smz-chart-grid-color`. */
+      color?: string;
     };
   };
   checkbox?: {
@@ -1864,6 +2640,14 @@ export interface SmzComponentsTheme {
         };
       };
     };
+    checkbox?: {
+      label?: {
+        /** Tamanho de fonte do rótulo ao lado de um checkbox do formulário (avulso ou de grupo). Padrão: `0.875rem`. Variável CSS: `--smz-form-checkbox-label-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do rótulo ao lado de um checkbox do formulário. Padrão: `1.25rem`. Variável CSS: `--smz-form-checkbox-label-line-height`. */
+        lineHeight?: string;
+      };
+    };
     contentMask?: {
       /** Texto do campo de conteúdo com variáveis (content mask). Padrão: `{input.color}`. Variável CSS: `--smz-form-content-mask-color`. */
       color?: string;
@@ -1883,6 +2667,32 @@ export interface SmzComponentsTheme {
         /** Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: `#22c55e`. Variável CSS: `--smz-form-content-mask-variable-color`. */
         color?: string;
       };
+    };
+  };
+  gauge?: {
+    title?: {
+      /** Tamanho de fonte do título do medidor (estilo padrão do `SmzGaugeBuilder`). Padrão: `1.5rem`. Variável CSS: `--smz-gauge-title-font-size`. */
+      fontSize?: string;
+      /** Altura de linha do título do medidor. Padrão: `2rem`. Variável CSS: `--smz-gauge-title-line-height`. */
+      lineHeight?: string;
+      /** Peso de fonte do título do medidor. Padrão: `700`. Variável CSS: `--smz-gauge-title-font-weight`. */
+      fontWeight?: string;
+    };
+    track?: {
+      /** Cor do trilho do medidor (o arco de fundo), quando o app não define a cor de fundo. Padrão: `#e6e6e6`. Variável CSS: `--smz-gauge-track-stroke`. */
+      stroke?: string;
+    };
+    arc?: {
+      /** Cor do arco de valor do medidor quando o app não define limites (`thresholds`). Padrão: `#000000`. Variável CSS: `--smz-gauge-arc-stroke`. */
+      stroke?: string;
+    };
+    value?: {
+      /** Cor do valor no centro do medidor. Padrão: `#333`. Variável CSS: `--smz-gauge-value-fill`. */
+      fill?: string;
+    };
+    minMax?: {
+      /** Cor dos valores mínimo e máximo nas pontas do medidor. Padrão: `#333`. Variável CSS: `--smz-gauge-min-max-fill`. */
+      fill?: string;
     };
   };
   iconField?: {
@@ -2181,6 +2991,16 @@ export interface SmzComponentsTheme {
     empty?: {
       /** Texto da mensagem de lista vazia da listbox. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-listbox-empty-color`. */
       color?: string;
+    };
+  };
+  login?: {
+    page?: {
+      /** Fundo da tela de login, atrás do cartão. Padrão: `{color.primary.default}`. Variável CSS: `--smz-login-page-background`. */
+      background?: string;
+    };
+    card?: {
+      /** Fundo do cartão de login (logo, formulário e botões). Padrão: `{color.surface.2}`. Variável CSS: `--smz-login-card-background`. */
+      background?: string;
     };
   };
   menu?: {

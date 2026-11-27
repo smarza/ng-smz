@@ -7,6 +7,7 @@ import { BLOCK_UI_TOKENS } from './block-ui';
 import { BUTTON_TOKENS } from './button';
 import { CARD_TOKENS } from './card';
 import { CARD_LIST_TOKENS } from './card-list';
+import { CHART_TOKENS } from './chart';
 import { CHECKBOX_TOKENS } from './checkbox';
 import { COLOR_PICKER_TOKENS } from './color-picker';
 import { DATA_VIEW_TOKENS } from './data-view';
@@ -24,12 +25,14 @@ import { FAQS_TOKENS } from './faqs';
 import { FILE_UPLOAD_TOKENS } from './file-upload';
 import { FLOAT_LABEL_TOKENS } from './float-label';
 import { FORM_TOKENS } from './form';
+import { GAUGE_TOKENS } from './gauge';
 import { ICON_FIELD_TOKENS } from './icon-field';
 import { INFO_DATE_TOKENS } from './info-date';
 import { INPUT_TOKENS } from './input';
 import { INPUT_MASK_TOKENS } from './input-mask';
 import { INPUT_NUMBER_TOKENS } from './input-number';
 import { LISTBOX_TOKENS } from './listbox';
+import { LOGIN_TOKENS } from './login';
 import { MENU_TOKENS } from './menu';
 import { MESSAGE_TOKENS } from './message';
 import { MESSAGES_TOKENS } from './messages';
@@ -75,6 +78,7 @@ export const SMZ_COMPONENT_TOKENS = {
   button: BUTTON_TOKENS,
   card: CARD_TOKENS,
   cardList: CARD_LIST_TOKENS,
+  chart: CHART_TOKENS,
   checkbox: CHECKBOX_TOKENS,
   colorPicker: COLOR_PICKER_TOKENS,
   dataView: DATA_VIEW_TOKENS,
@@ -92,12 +96,14 @@ export const SMZ_COMPONENT_TOKENS = {
   fileUpload: FILE_UPLOAD_TOKENS,
   floatLabel: FLOAT_LABEL_TOKENS,
   form: FORM_TOKENS,
+  gauge: GAUGE_TOKENS,
   iconField: ICON_FIELD_TOKENS,
   infoDate: INFO_DATE_TOKENS,
   input: INPUT_TOKENS,
   inputMask: INPUT_MASK_TOKENS,
   inputNumber: INPUT_NUMBER_TOKENS,
   listbox: LISTBOX_TOKENS,
+  login: LOGIN_TOKENS,
   menu: MENU_TOKENS,
   message: MESSAGE_TOKENS,
   messages: MESSAGES_TOKENS,

@@ -1,0 +1,17 @@
+/*
+ * O canvas não lê CSS: cada token do gráfico fica em uma propriedade real de um elemento do componente e o
+ * `SmzChartComponent` lê o estilo computado ao desenhar (ver `themeColors()`). Nenhum destes elementos tem texto
+ * ou borda próprios, então as declarações não mudam nada fora do canvas. O estado vazio fica de fora.
+ */
+smz-ui-chart:not(.smz-chart-empty) {
+  color: var(--smz-chart-axis-color, #666);
+}
+
+smz-ui-chart > [data-smz-part='plot'] {
+  color: var(--smz-chart-legend-color, #666);
+}
+
+smz-ui-chart > [data-smz-part='plot'] > canvas {
+  color: var(--smz-chart-title-color, #666);
+  border-color: var(--smz-chart-grid-color, rgba(0, 0, 0, 0.1));
+}

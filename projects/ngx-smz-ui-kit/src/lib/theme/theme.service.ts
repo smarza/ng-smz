@@ -104,6 +104,15 @@ export class SmzThemeService {
     this.inline.clear();
   }
 
+  /**
+   * Valor literal de um token no tema aplicado, com as referências resolvidas: `resolve('chart.vivid1.1')`.
+   * Serve para o que desenha fora do CSS (canvas) e para os primitivos, que não viram variável CSS.
+   * Lê os sinais do tema e do modo: dentro de um `effect` ou `computed`, refaz a leitura quando eles mudam.
+   */
+  public resolve(path: string, mode: SmzThemeMode = this.currentMode()): string {
+    return smzLiteralTokenValue(this.current(), path, mode);
+  }
+
   public isDark(): boolean {
     return this.root.classList.contains(LEGACY_DARK_CLASS) || this.root.classList.contains('dark') || this.root.getAttribute(MODE_ATTRIBUTE) === 'dark';
   }

@@ -53,7 +53,7 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
     debugMode: false,
     size: 200,
     title: '',
-    titleStyle: 'font-bold text-2xl',
+    titleStyle: 'font-ui-gauge-title text-ui-gauge-title-size leading-ui-gauge-title',
     showTitle: false,
     value$: null,
     valueThrottleTime: 300,
@@ -69,7 +69,8 @@ export class SmzGaugeBuilder extends SmzBuilderUtilities<SmzGaugeBuilder> {
     showMax: true,
     unit: '',
     showUnit: false,
-    backgroundColor: '#e6e6e6',
+    // Sem cor de fundo definida pelo app, o trilho usa o token gauge.track.stroke do tema.
+    backgroundColor: null,
     thresholds: []
   };
 

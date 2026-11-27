@@ -12,7 +12,7 @@ import { ThemeMode, seedThemeMode } from '../helpers/theme';
  * Gravar as novas: `npx playwright test e2e/design-system/gallery-visual.spec.ts --update-snapshots=missing`.
  */
 
-const SHOT = { animations: 'disabled' as const, caret: 'hide' as const, maxDiffPixels: 0, fullPage: true };
+const SHOT = { animations: 'disabled' as const, caret: 'hide' as const, maxDiffPixels: 0, threshold: 0.02, fullPage: true };
 
 /** A moldura do demos (cabeçalho, menu, índice) não faz parte da galeria; o espaço dela continua no layout. */
 const HIDE_CHROME_CSS = '.demos-header, .demos-sidebar, smz-faqs { visibility: hidden !important; }';

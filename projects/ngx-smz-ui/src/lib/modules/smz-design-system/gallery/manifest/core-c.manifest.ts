@@ -3,7 +3,7 @@ import { SmzGalleryManifestEntry } from './gallery-manifest.models';
 export const CORE_C_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'login', label: 'Login', group: 'core' },
   { id: 'smz-charts', label: 'Charts', group: 'core' },
-  { id: 'smz-gauge', label: 'Gauge', group: 'core' },
+  { id: 'smz-gauge', label: 'Gauge', group: 'core', scenes: ['no-thresholds'] },
   { id: 'easy-table', label: 'Easy Table', group: 'core', scenes: ['row-menu', 'states'] },
   { id: 'smz-menu', label: 'Menu (core)', group: 'core', scenes: ['open'] },
   { id: 'smz-submit', label: 'Submit', group: 'core' },

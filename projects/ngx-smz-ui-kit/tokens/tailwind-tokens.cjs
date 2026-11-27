@@ -724,6 +724,14 @@ module.exports = {
       "var(--smz-form-error-font-size, 0.8em)",
       "var(--smz-leading)"
     ],
+    "ui-form-checkbox-label-size": [
+      "var(--smz-form-checkbox-label-font-size, 0.875rem)",
+      "var(--smz-leading)"
+    ],
+    "ui-gauge-title-size": [
+      "var(--smz-gauge-title-font-size, 1.5rem)",
+      "var(--smz-leading)"
+    ],
     "ui-icon-field-addon-size": [
       "var(--smz-icon-field-addon-font-size, var(--smz-text-md))",
       "var(--smz-leading)"
@@ -982,6 +990,8 @@ module.exports = {
     "ui-document-text-lg": "var(--smz-document-text-lg-line-height, 1.75em)",
     "ui-document-text-2xl": "var(--smz-document-text-2xl-line-height, 2em)",
     "ui-event-timeline-title": "var(--smz-event-timeline-title-line-height, 1.75rem)",
+    "ui-form-checkbox-label": "var(--smz-form-checkbox-label-line-height, 1.25rem)",
+    "ui-gauge-title": "var(--smz-gauge-title-line-height, 2rem)",
     "ui-messages-block": "var(--smz-messages-block-line-height, 1.4285em)",
     "ui-notifications-bell": "var(--smz-notifications-bell-line-height, 1.6rem)",
     "ui-notifications-item-tag": "var(--smz-notifications-item-tag-line-height, 1rem)",
@@ -1032,6 +1042,10 @@ module.exports = {
     "ui-card-subtitle": "color-mix(in srgb, var(--smz-card-subtitle-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
     "ui-card-list-item-caption": "color-mix(in srgb, var(--smz-card-list-item-caption-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
     "ui-card-list-item-tag": "color-mix(in srgb, var(--smz-card-list-item-tag-color, #f8fafc) calc(<alpha-value> * 100%), transparent)",
+    "ui-chart-title": "color-mix(in srgb, var(--smz-chart-title-color, #666) calc(<alpha-value> * 100%), transparent)",
+    "ui-chart-legend": "color-mix(in srgb, var(--smz-chart-legend-color, #666) calc(<alpha-value> * 100%), transparent)",
+    "ui-chart-axis": "color-mix(in srgb, var(--smz-chart-axis-color, #666) calc(<alpha-value> * 100%), transparent)",
+    "ui-chart-grid": "color-mix(in srgb, var(--smz-chart-grid-color, rgba(0, 0, 0, 0.1)) calc(<alpha-value> * 100%), transparent)",
     "ui-checkbox": "color-mix(in srgb, var(--smz-checkbox-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-checkbox-box-checked": "color-mix(in srgb, var(--smz-checkbox-box-checked-color, var(--smz-on-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-data-view": "color-mix(in srgb, var(--smz-data-view-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
@@ -1297,6 +1311,7 @@ module.exports = {
     "ui-export-dialog-title": "var(--smz-export-dialog-title-font-weight, 700)",
     "ui-file-upload-button": "var(--smz-file-upload-button-font-weight, 500)",
     "ui-form-group-title": "var(--smz-form-group-title-font-weight, 600)",
+    "ui-gauge-title": "var(--smz-gauge-title-font-weight, 700)",
     "ui-menu-group": "var(--smz-menu-group-font-weight, 500)",
     "ui-messages-block-header": "var(--smz-messages-block-header-font-weight, 700)",
     "ui-notifications-item-title": "var(--smz-notifications-item-title-font-weight, 500)",
@@ -1422,6 +1437,8 @@ module.exports = {
     "ui-listbox-option-selected": "color-mix(in srgb, var(--smz-listbox-option-selected-background, color-mix(in srgb, var(--smz-primary) 10%, transparent)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-checkbox": "color-mix(in srgb, var(--smz-listbox-checkbox-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
     "ui-listbox-checkbox-checked": "color-mix(in srgb, var(--smz-listbox-checkbox-checked-background, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
+    "ui-login-page": "color-mix(in srgb, var(--smz-login-page-background, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
+    "ui-login-card": "color-mix(in srgb, var(--smz-login-card-background, var(--smz-surface-2)) calc(<alpha-value> * 100%), transparent)",
     "ui-menu": "color-mix(in srgb, var(--smz-menu-background, var(--smz-surface-2)) calc(<alpha-value> * 100%), transparent)",
     "ui-menu-item-hover": "color-mix(in srgb, var(--smz-menu-item-hover-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
     "ui-menu-badge": "color-mix(in srgb, var(--smz-menu-badge-background, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
@@ -1872,6 +1889,12 @@ module.exports = {
     "ui-tooltip-max": "var(--smz-tooltip-max-width, min(280px, calc(100vw - 16px)))"
   },
   "stroke": {
+    "ui-gauge-track": "color-mix(in srgb, var(--smz-gauge-track-stroke, #e6e6e6) calc(<alpha-value> * 100%), transparent)",
+    "ui-gauge-arc": "color-mix(in srgb, var(--smz-gauge-arc-stroke, #000000) calc(<alpha-value> * 100%), transparent)",
     "ui-tree-table-sort-icon-active": "color-mix(in srgb, var(--smz-tree-table-sort-icon-active-stroke, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)"
+  },
+  "fill": {
+    "ui-gauge-value": "color-mix(in srgb, var(--smz-gauge-value-fill, #333) calc(<alpha-value> * 100%), transparent)",
+    "ui-gauge-min-max": "color-mix(in srgb, var(--smz-gauge-min-max-fill, #333) calc(<alpha-value> * 100%), transparent)"
   }
 };

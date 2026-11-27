@@ -327,6 +327,1650 @@
               "description": "Amber 950 Padrão: #451a03."
             }
           }
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bright1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright1, cor 1 Padrão: #01A5E4."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright1, cor 2 Padrão: #8DD7BF."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright1, cor 3 Padrão: #FF96C5."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright1, cor 4 Padrão: #FF5768."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright1, cor 5 Padrão: #FFBF65."
+                }
+              }
+            },
+            "bright2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright2, cor 1 Padrão: #FC6328."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright2, cor 2 Padrão: #FFD872."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright2, cor 3 Padrão: #F2D4CC."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright2, cor 4 Padrão: #E77577."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright2, cor 5 Padrão: #6C88C4."
+                }
+              }
+            },
+            "bright3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright3, cor 1 Padrão: #C05780."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright3, cor 2 Padrão: #FF828B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright3, cor 3 Padrão: #E7C582."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright3, cor 4 Padrão: #00B0BA."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright3, cor 5 Padrão: #0065A2."
+                }
+              }
+            },
+            "bright4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright4, cor 1 Padrão: #00CDAC."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright4, cor 2 Padrão: #FF6F68."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright4, cor 3 Padrão: #FFDACC."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright4, cor 4 Padrão: #FF60A8."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright4, cor 5 Padrão: #CFF800."
+                }
+              }
+            },
+            "bright5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright5, cor 1 Padrão: #FF5C77."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright5, cor 2 Padrão: #4DD091."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright5, cor 3 Padrão: #FFEC59."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright5, cor 4 Padrão: #FFA23A."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Bright5, cor 5 Padrão: #74737A."
+                }
+              }
+            },
+            "spring1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring1, cor 1 Padrão: #AFDDD5."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring1, cor 2 Padrão: #FFA700."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring1, cor 3 Padrão: #FFCCDD."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring1, cor 4 Padrão: #F56093."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring1, cor 5 Padrão: #64864A."
+                }
+              }
+            },
+            "spring2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring2, cor 1 Padrão: #DFE6E6."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring2, cor 2 Padrão: #EFDEC0."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring2, cor 3 Padrão: #FF7E5A."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring2, cor 4 Padrão: #FFBD00."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring2, cor 5 Padrão: #7DB954."
+                }
+              }
+            },
+            "spring3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring3, cor 1 Padrão: #FEDDCB."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring3, cor 2 Padrão: #FFC700."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring3, cor 3 Padrão: #CEE8E5."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring3, cor 4 Padrão: #C6C598."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring3, cor 5 Padrão: #FEE100."
+                }
+              }
+            },
+            "spring4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring4, cor 1 Padrão: #FAC4C4."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring4, cor 2 Padrão: #E9E7AD."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring4, cor 3 Padrão: #FDBB9F."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring4, cor 4 Padrão: #FFFFFF."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring4, cor 5 Padrão: #EADCC3."
+                }
+              }
+            },
+            "spring5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring5, cor 1 Padrão: #EEF3B4."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring5, cor 2 Padrão: #FFB27B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring5, cor 3 Padrão: #FF284B."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring5, cor 4 Padrão: #7ABAA1."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Spring5, cor 5 Padrão: #CFEAE4."
+                }
+              }
+            },
+            "summer1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer1, cor 1 Padrão: #53CFDA."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer1, cor 2 Padrão: #EFF2E6."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer1, cor 3 Padrão: #FF7994."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer1, cor 4 Padrão: #FFC900."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer1, cor 5 Padrão: #FFED00."
+                }
+              }
+            },
+            "summer2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer2, cor 1 Padrão: #FF8860."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer2, cor 2 Padrão: #F7D635."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer2, cor 3 Padrão: #D6E8D9."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer2, cor 4 Padrão: #F1C9C2."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer2, cor 5 Padrão: #1F3D51."
+                }
+              }
+            },
+            "summer3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer3, cor 1 Padrão: #FF3747."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer3, cor 2 Padrão: #FF8B0F."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer3, cor 3 Padrão: #FFD600."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer3, cor 4 Padrão: #EAE45F."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer3, cor 5 Padrão: #DDF5C2."
+                }
+              }
+            },
+            "summer4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer4, cor 1 Padrão: #FF458F."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer4, cor 2 Padrão: #FF8352."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer4, cor 3 Padrão: #DEE500."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer4, cor 4 Padrão: #00E1DF."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer4, cor 5 Padrão: #00C3AF."
+                }
+              }
+            },
+            "summer5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer5, cor 1 Padrão: #EDF7DD."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer5, cor 2 Padrão: #4FCBBB."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer5, cor 3 Padrão: #2494CC."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer5, cor 4 Padrão: #EF39A7."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Summer5, cor 5 Padrão: #FFAE90."
+                }
+              }
+            },
+            "pastel1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel1, cor 1 Padrão: #ABDEE6."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel1, cor 2 Padrão: #CBAACB."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel1, cor 3 Padrão: #FFFFB5."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel1, cor 4 Padrão: #FFCCB6."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel1, cor 5 Padrão: #F3B0C3."
+                }
+              }
+            },
+            "pastel2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel2, cor 1 Padrão: #FF968A."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel2, cor 2 Padrão: #FFAEA5."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel2, cor 3 Padrão: #FFC5BF."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel2, cor 4 Padrão: #F6EAC2."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel2, cor 5 Padrão: #ECD5E3."
+                }
+              }
+            },
+            "pastel3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel3, cor 1 Padrão: #FF968A."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel3, cor 2 Padrão: #FFAEA5."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel3, cor 3 Padrão: #FFC5BF."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel3, cor 4 Padrão: #FFD8BE."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel3, cor 5 Padrão: #FFC8A2."
+                }
+              }
+            },
+            "pastel4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel4, cor 1 Padrão: #D4F0F0."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel4, cor 2 Padrão: #8FCACA."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel4, cor 3 Padrão: #CCE2CB."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel4, cor 4 Padrão: #B6CFB6."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel4, cor 5 Padrão: #97C1A9."
+                }
+              }
+            },
+            "pastel5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel5, cor 1 Padrão: #FCB9AA."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel5, cor 2 Padrão: #FFDBCC."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel5, cor 3 Padrão: #ECEAE4."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel5, cor 4 Padrão: #A2E1DB."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pastel5, cor 5 Padrão: #55CBCD."
+                }
+              }
+            },
+            "winter1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter1, cor 1 Padrão: #445A67."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter1, cor 2 Padrão: #57838D."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter1, cor 3 Padrão: #B4C9C7."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter1, cor 4 Padrão: #F3BFB3."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter1, cor 5 Padrão: #CCADB2."
+                }
+              }
+            },
+            "winter2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter2, cor 1 Padrão: #FFEFFF."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter2, cor 2 Padrão: #F6F7FB."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter2, cor 3 Padrão: #E0F8F5."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter2, cor 4 Padrão: #BEEDE5."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter2, cor 5 Padrão: #A7D9C9."
+                }
+              }
+            },
+            "winter3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter3, cor 1 Padrão: #50B4D8."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter3, cor 2 Padrão: #9EDDEF."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter3, cor 3 Padrão: #F7E5D7."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter3, cor 4 Padrão: #D7E2EA."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter3, cor 5 Padrão: #96B3C2."
+                }
+              }
+            },
+            "winter4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter4, cor 1 Padrão: #FFDAD1."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter4, cor 2 Padrão: #FFEDDA."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter4, cor 3 Padrão: #CAB3C1."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter4, cor 4 Padrão: #6E7B8F."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter4, cor 5 Padrão: #2E3332."
+                }
+              }
+            },
+            "winter5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter5, cor 1 Padrão: #C29BA3."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter5, cor 2 Padrão: #E3BFB7."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter5, cor 3 Padrão: #FFE4C9."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter5, cor 4 Padrão: #B7EAF7."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Winter5, cor 5 Padrão: #8A9BA7."
+                }
+              }
+            },
+            "gemstone1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone1, cor 1 Padrão: #53051D."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone1, cor 2 Padrão: #9E1C5C."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone1, cor 3 Padrão: #EF70AA."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone1, cor 4 Padrão: #FF8C94."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone1, cor 5 Padrão: #F12761."
+                }
+              }
+            },
+            "gemstone2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone2, cor 1 Padrão: #00C6C7."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone2, cor 2 Padrão: #96D5E2."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone2, cor 3 Padrão: #00ACA5."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone2, cor 4 Padrão: #006F60."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone2, cor 5 Padrão: #005245."
+                }
+              }
+            },
+            "gemstone3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone3, cor 1 Padrão: #EEAC4D."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone3, cor 2 Padrão: #FFF2C3."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone3, cor 3 Padrão: #EE84B3."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone3, cor 4 Padrão: #740E4C."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone3, cor 5 Padrão: #E2035D."
+                }
+              }
+            },
+            "gemstone4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone4, cor 1 Padrão: #B57E79."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone4, cor 2 Padrão: #FF6F68."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone4, cor 3 Padrão: #00E9E7."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone4, cor 4 Padrão: #006072."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone4, cor 5 Padrão: #5C2A2E."
+                }
+              }
+            },
+            "gemstone5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone5, cor 1 Padrão: #20503E."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone5, cor 2 Padrão: #187B30."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone5, cor 3 Padrão: #75E0B0."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone5, cor 4 Padrão: #2D8498."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Gemstone5, cor 5 Padrão: #4CB0A6."
+                }
+              }
+            },
+            "autumn1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn1, cor 1 Padrão: #57291F."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn1, cor 2 Padrão: #C0413B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn1, cor 3 Padrão: #D77B5F."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn1, cor 4 Padrão: #FF9200."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn1, cor 5 Padrão: #FFCD73."
+                }
+              }
+            },
+            "autumn2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn2, cor 1 Padrão: #F7E5BF."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn2, cor 2 Padrão: #C87505."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn2, cor 3 Padrão: #F18E3F."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn2, cor 4 Padrão: #E59579."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn2, cor 5 Padrão: #C14C32."
+                }
+              }
+            },
+            "autumn3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn3, cor 1 Padrão: #80003A."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn3, cor 2 Padrão: #8CB5B5."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn3, cor 3 Padrão: #6C3400."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn3, cor 4 Padrão: #FFA400."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn3, cor 5 Padrão: #EC410B."
+                }
+              }
+            },
+            "autumn4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn4, cor 1 Padrão: #E63400."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn4, cor 2 Padrão: #8CB5B5."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn4, cor 3 Padrão: #6C3400."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn4, cor 4 Padrão: #FFA400."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn4, cor 5 Padrão: #41222A."
+                }
+              }
+            },
+            "autumn5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn5, cor 1 Padrão: #FFF7C2."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn5, cor 2 Padrão: #FFB27B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn5, cor 3 Padrão: #FF7B80."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn5, cor 4 Padrão: #BC7576."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Autumn5, cor 5 Padrão: #696B7E."
+                }
+              }
+            },
+            "vivid1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid1, cor 1 Padrão: #FF3784."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid1, cor 2 Padrão: #36A2EB."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid1, cor 3 Padrão: #4BC0C0."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid1, cor 4 Padrão: #F77825."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid1, cor 5 Padrão: #9966FF."
+                }
+              }
+            },
+            "vivid2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid2, cor 1 Padrão: #0074D9."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid2, cor 2 Padrão: #FF4136."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid2, cor 3 Padrão: #2ECC40."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid2, cor 4 Padrão: #FF851B."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid2, cor 5 Padrão: #7FDBFF."
+                }
+              }
+            },
+            "vivid3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid3, cor 1 Padrão: #2D95EC."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid3, cor 2 Padrão: #F6BA2A."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid3, cor 3 Padrão: #F64D2A."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid3, cor 4 Padrão: #8ABB21."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid3, cor 5 Padrão: #E2711D."
+                }
+              }
+            },
+            "vivid4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid4, cor 1 Padrão: #EC1F24."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid4, cor 2 Padrão: #69BC45."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid4, cor 3 Padrão: #3651A2."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid4, cor 4 Padrão: #F3EC1F."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid4, cor 5 Padrão: #6CCCDE."
+                }
+              }
+            },
+            "vivid5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid5, cor 1 Padrão: #EC0F7B."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid5, cor 2 Padrão: #F6831B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid5, cor 3 Padrão: #97C93B."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid5, cor 4 Padrão: #6CC175."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid5, cor 5 Padrão: #6950A1."
+                }
+              }
+            },
+            "vivid6": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid6, cor 1 Padrão: #CD1724."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid6, cor 2 Padrão: #07B8FF."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid6, cor 3 Padrão: #34A300."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid6, cor 4 Padrão: #8D4D00."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Vivid6, cor 5 Padrão: #FFE700."
+                }
+              }
+            },
+            "general1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General1, cor 1 Padrão: #4573A7."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General1, cor 2 Padrão: #AA4644."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General1, cor 3 Padrão: #89A54E."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General1, cor 4 Padrão: #71588F."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General1, cor 5 Padrão: #4298AF."
+                }
+              }
+            },
+            "general2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General2, cor 1 Padrão: #DB843D."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General2, cor 2 Padrão: #93A9D0."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General2, cor 3 Padrão: #D09392."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General2, cor 4 Padrão: #BACD96."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General2, cor 5 Padrão: #A99BBE."
+                }
+              }
+            },
+            "general3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General3, cor 1 Padrão: #68D4CD."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General3, cor 2 Padrão: #CFF67B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General3, cor 3 Padrão: #94DAFB."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General3, cor 4 Padrão: #FD8080."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General3, cor 5 Padrão: #6C838D."
+                }
+              }
+            },
+            "general4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General4, cor 1 Padrão: #26A0FC."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General4, cor 2 Padrão: #26E7A6."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General4, cor 3 Padrão: #FEBC3B."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General4, cor 4 Padrão: #FAB1B2."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General4, cor 5 Padrão: #8B75D7."
+                }
+              }
+            },
+            "general5": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General5, cor 1 Padrão: #E64345."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General5, cor 2 Padrão: #E48F1B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General5, cor 3 Padrão: #F7D027."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General5, cor 4 Padrão: #6BA547."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General5, cor 5 Padrão: #619ED6."
+                }
+              }
+            },
+            "general6": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General6, cor 1 Padrão: #60CEED."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General6, cor 2 Padrão: #9CF168."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General6, cor 3 Padrão: #F7EA4A."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General6, cor 4 Padrão: #FBC543."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General6, cor 5 Padrão: #FFC9ED."
+                }
+              }
+            },
+            "general7": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General7, cor 1 Padrão: #64D0DA."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General7, cor 2 Padrão: #34B2E4."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General7, cor 3 Padrão: #065381."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General7, cor 4 Padrão: #8B103E."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General7, cor 5 Padrão: #E34856."
+                }
+              }
+            },
+            "general8": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General8, cor 1 Padrão: #FE912A."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General8, cor 2 Padrão: #E6696E."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General8, cor 3 Padrão: #B64D8B."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General8, cor 4 Padrão: #554D89."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico General8, cor 5 Padrão: #003E59."
+                }
+              }
+            },
+            "red1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red1, cor 1 Padrão: #4F2623."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red1, cor 2 Padrão: #632724."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red1, cor 3 Padrão: #923734."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red1, cor 4 Padrão: #A93F3B."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red1, cor 5 Padrão: #BA5754."
+                }
+              }
+            },
+            "red2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red2, cor 1 Padrão: #D13A2C."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red2, cor 2 Padrão: #E14A3B."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red2, cor 3 Padrão: #F0594B."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red2, cor 4 Padrão: #F76959."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Red2, cor 5 Padrão: #F7C6B5."
+                }
+              }
+            },
+            "blue1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue1, cor 1 Padrão: #2244A1."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue1, cor 2 Padrão: #345DB3."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue1, cor 3 Padrão: #537BD2."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue1, cor 4 Padrão: #6A94DD."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue1, cor 5 Padrão: #9DC2F7."
+                }
+              }
+            },
+            "blue2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue2, cor 1 Padrão: #2082CA."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue2, cor 2 Padrão: #3797D8."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue2, cor 3 Padrão: #44ABE8."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue2, cor 4 Padrão: #58C5EF."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Blue2, cor 5 Padrão: #78D8F5."
+                }
+              }
+            },
+            "green1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green1, cor 1 Padrão: #39590A."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green1, cor 2 Padrão: #51761C."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green1, cor 3 Padrão: #689E2C."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green1, cor 4 Padrão: #91C637."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green1, cor 5 Padrão: #A2D970."
+                }
+              }
+            },
+            "green2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green2, cor 1 Padrão: #005F03."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green2, cor 2 Padrão: #0F8D00."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green2, cor 3 Padrão: #2EC500."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green2, cor 4 Padrão: #48DE48."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green2, cor 5 Padrão: #9FF3A1."
+                }
+              }
+            },
+            "green3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green3, cor 1 Padrão: #CEC358."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green3, cor 2 Padrão: #D7C819."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green3, cor 3 Padrão: #E9DA1E."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green3, cor 4 Padrão: #F0E785."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green3, cor 5 Padrão: #F5F1B7."
+                }
+              }
+            },
+            "green4": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green4, cor 1 Padrão: #0D754E."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green4, cor 2 Padrão: #10A86F."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green4, cor 3 Padrão: #46B98C."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green4, cor 4 Padrão: #76CBA8."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Green4, cor 5 Padrão: #BBE4D4."
+                }
+              }
+            },
+            "yellow1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Yellow1, cor 1 Padrão: #A07900."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Yellow1, cor 2 Padrão: #C69A12."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Yellow1, cor 3 Padrão: #E5B72B."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Yellow1, cor 4 Padrão: #F1C04C."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Yellow1, cor 5 Padrão: #F1D185."
+                }
+              }
+            },
+            "pink1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink1, cor 1 Padrão: #C75B73."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink1, cor 2 Padrão: #DA7B8E."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink1, cor 3 Padrão: #E79099."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink1, cor 4 Padrão: #E4A2A7."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink1, cor 5 Padrão: #ECBCBC."
+                }
+              }
+            },
+            "pink2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink2, cor 1 Padrão: #F73E3E."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink2, cor 2 Padrão: #F75D5D."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink2, cor 3 Padrão: #F77C7C."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink2, cor 4 Padrão: #F79B9B."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Pink2, cor 5 Padrão: #F7BABA."
+                }
+              }
+            },
+            "soft1": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft1, cor 1 Padrão: #FFCDD2."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft1, cor 2 Padrão: #F8BBD0."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft1, cor 3 Padrão: #E1BEE7."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft1, cor 4 Padrão: #D1C4E9."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft1, cor 5 Padrão: #C5CAE9."
+                }
+              }
+            },
+            "soft2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft2, cor 1 Padrão: #BBDEFB."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft2, cor 2 Padrão: #B3E5FC."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft2, cor 3 Padrão: #B2EBF2."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft2, cor 4 Padrão: #B2DFDB."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft2, cor 5 Padrão: #C8E6C9."
+                }
+              }
+            },
+            "soft3": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "1": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft3, cor 1 Padrão: #DCEDC8."
+                },
+                "2": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft3, cor 2 Padrão: #F0F4C3."
+                },
+                "3": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft3, cor 3 Padrão: #FFECB3."
+                },
+                "4": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft3, cor 4 Padrão: #FFE0B2."
+                },
+                "5": {
+                  "type": "string",
+                  "description": "Paleta de gráfico Soft3, cor 5 Padrão: #FFCCBC."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2796,6 +4440,52 @@
             }
           }
         },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "description": "Cor do título do gráfico. Padrão: #666."
+                }
+              }
+            },
+            "legend": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "description": "Cor do texto da legenda do gráfico. Padrão: #666."
+                }
+              }
+            },
+            "axis": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "description": "Cor dos rótulos e dos títulos dos eixos do gráfico. Padrão: #666."
+                }
+              }
+            },
+            "grid": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "description": "Cor das linhas de grade e da linha dos eixos do gráfico. Padrão: rgba(0, 0, 0, 0.1)."
+                }
+              }
+            }
+          }
+        },
         "checkbox": {
           "type": "object",
           "additionalProperties": false,
@@ -4974,6 +6664,26 @@
                 }
               }
             },
+            "checkbox": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do rótulo ao lado de um checkbox do formulário (avulso ou de grupo). Padrão: 0.875rem."
+                    },
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha do rótulo ao lado de um checkbox do formulário. Padrão: 1.25rem."
+                    }
+                  }
+                }
+              }
+            },
             "contentMask": {
               "type": "object",
               "additionalProperties": false,
@@ -5017,6 +6727,70 @@
                       "description": "Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: #22c55e."
                     }
                   }
+                }
+              }
+            }
+          }
+        },
+        "gauge": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do título do medidor (estilo padrão do `SmzGaugeBuilder`). Padrão: 1.5rem."
+                },
+                "lineHeight": {
+                  "type": "string",
+                  "description": "Altura de linha do título do medidor. Padrão: 2rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte do título do medidor. Padrão: 700."
+                }
+              }
+            },
+            "track": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stroke": {
+                  "type": "string",
+                  "description": "Cor do trilho do medidor (o arco de fundo), quando o app não define a cor de fundo. Padrão: #e6e6e6."
+                }
+              }
+            },
+            "arc": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stroke": {
+                  "type": "string",
+                  "description": "Cor do arco de valor do medidor quando o app não define limites (`thresholds`). Padrão: #000000."
+                }
+              }
+            },
+            "value": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fill": {
+                  "type": "string",
+                  "description": "Cor do valor no centro do medidor. Padrão: #333."
+                }
+              }
+            },
+            "minMax": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fill": {
+                  "type": "string",
+                  "description": "Cor dos valores mínimo e máximo nas pontas do medidor. Padrão: #333."
                 }
               }
             }
@@ -5707,6 +7481,32 @@
                 "color": {
                   "type": "string",
                   "description": "Texto da mensagem de lista vazia da listbox. Padrão: {color.fg.muted}."
+                }
+              }
+            }
+          }
+        },
+        "login": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da tela de login, atrás do cartão. Padrão: {color.primary.default}."
+                }
+              }
+            },
+            "card": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cartão de login (logo, formulário e botões). Padrão: {color.surface.2}."
                 }
               }
             }
@@ -12040,6 +13840,52 @@
                 }
               }
             },
+            "chart": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor do título do gráfico. Padrão: #666."
+                    }
+                  }
+                },
+                "legend": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor do texto da legenda do gráfico. Padrão: #666."
+                    }
+                  }
+                },
+                "axis": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor dos rótulos e dos títulos dos eixos do gráfico. Padrão: #666."
+                    }
+                  }
+                },
+                "grid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor das linhas de grade e da linha dos eixos do gráfico. Padrão: rgba(0, 0, 0, 0.1)."
+                    }
+                  }
+                }
+              }
+            },
             "checkbox": {
               "type": "object",
               "additionalProperties": false,
@@ -14218,6 +16064,26 @@
                     }
                   }
                 },
+                "checkbox": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do rótulo ao lado de um checkbox do formulário (avulso ou de grupo). Padrão: 0.875rem."
+                        },
+                        "lineHeight": {
+                          "type": "string",
+                          "description": "Altura de linha do rótulo ao lado de um checkbox do formulário. Padrão: 1.25rem."
+                        }
+                      }
+                    }
+                  }
+                },
                 "contentMask": {
                   "type": "object",
                   "additionalProperties": false,
@@ -14261,6 +16127,70 @@
                           "description": "Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: #22c55e."
                         }
                       }
+                    }
+                  }
+                }
+              }
+            },
+            "gauge": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do medidor (estilo padrão do `SmzGaugeBuilder`). Padrão: 1.5rem."
+                    },
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha do título do medidor. Padrão: 2rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título do medidor. Padrão: 700."
+                    }
+                  }
+                },
+                "track": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "stroke": {
+                      "type": "string",
+                      "description": "Cor do trilho do medidor (o arco de fundo), quando o app não define a cor de fundo. Padrão: #e6e6e6."
+                    }
+                  }
+                },
+                "arc": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "stroke": {
+                      "type": "string",
+                      "description": "Cor do arco de valor do medidor quando o app não define limites (`thresholds`). Padrão: #000000."
+                    }
+                  }
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fill": {
+                      "type": "string",
+                      "description": "Cor do valor no centro do medidor. Padrão: #333."
+                    }
+                  }
+                },
+                "minMax": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fill": {
+                      "type": "string",
+                      "description": "Cor dos valores mínimo e máximo nas pontas do medidor. Padrão: #333."
                     }
                   }
                 }
@@ -14951,6 +16881,32 @@
                     "color": {
                       "type": "string",
                       "description": "Texto da mensagem de lista vazia da listbox. Padrão: {color.fg.muted}."
+                    }
+                  }
+                }
+              }
+            },
+            "login": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "page": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da tela de login, atrás do cartão. Padrão: {color.primary.default}."
+                    }
+                  }
+                },
+                "card": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cartão de login (logo, formulário e botões). Padrão: {color.surface.2}."
                     }
                   }
                 }
@@ -21286,6 +23242,52 @@
                 }
               }
             },
+            "chart": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor do título do gráfico. Padrão: #666."
+                    }
+                  }
+                },
+                "legend": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor do texto da legenda do gráfico. Padrão: #666."
+                    }
+                  }
+                },
+                "axis": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor dos rótulos e dos títulos dos eixos do gráfico. Padrão: #666."
+                    }
+                  }
+                },
+                "grid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "color": {
+                      "type": "string",
+                      "description": "Cor das linhas de grade e da linha dos eixos do gráfico. Padrão: rgba(0, 0, 0, 0.1)."
+                    }
+                  }
+                }
+              }
+            },
             "checkbox": {
               "type": "object",
               "additionalProperties": false,
@@ -23464,6 +25466,26 @@
                     }
                   }
                 },
+                "checkbox": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do rótulo ao lado de um checkbox do formulário (avulso ou de grupo). Padrão: 0.875rem."
+                        },
+                        "lineHeight": {
+                          "type": "string",
+                          "description": "Altura de linha do rótulo ao lado de um checkbox do formulário. Padrão: 1.25rem."
+                        }
+                      }
+                    }
+                  }
+                },
                 "contentMask": {
                   "type": "object",
                   "additionalProperties": false,
@@ -23507,6 +25529,70 @@
                           "description": "Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: #22c55e."
                         }
                       }
+                    }
+                  }
+                }
+              }
+            },
+            "gauge": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do medidor (estilo padrão do `SmzGaugeBuilder`). Padrão: 1.5rem."
+                    },
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha do título do medidor. Padrão: 2rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do título do medidor. Padrão: 700."
+                    }
+                  }
+                },
+                "track": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "stroke": {
+                      "type": "string",
+                      "description": "Cor do trilho do medidor (o arco de fundo), quando o app não define a cor de fundo. Padrão: #e6e6e6."
+                    }
+                  }
+                },
+                "arc": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "stroke": {
+                      "type": "string",
+                      "description": "Cor do arco de valor do medidor quando o app não define limites (`thresholds`). Padrão: #000000."
+                    }
+                  }
+                },
+                "value": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fill": {
+                      "type": "string",
+                      "description": "Cor do valor no centro do medidor. Padrão: #333."
+                    }
+                  }
+                },
+                "minMax": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fill": {
+                      "type": "string",
+                      "description": "Cor dos valores mínimo e máximo nas pontas do medidor. Padrão: #333."
                     }
                   }
                 }
@@ -24197,6 +26283,32 @@
                     "color": {
                       "type": "string",
                       "description": "Texto da mensagem de lista vazia da listbox. Padrão: {color.fg.muted}."
+                    }
+                  }
+                }
+              }
+            },
+            "login": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "page": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da tela de login, atrás do cartão. Padrão: {color.primary.default}."
+                    }
+                  }
+                },
+                "card": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cartão de login (logo, formulário e botões). Padrão: {color.surface.2}."
                     }
                   }
                 }

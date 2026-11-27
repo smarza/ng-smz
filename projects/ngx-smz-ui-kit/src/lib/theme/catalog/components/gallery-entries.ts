@@ -23,6 +23,8 @@ export const SMZ_TOKEN_GALLERY_ENTRIES: Record<string, string[]> = {
   'side-content': ['smz-side-content'],
   'svg': ['smz-svg'],
   'drag-drop': ['smz-drag-drop'],
+  'chart': ['smz-charts'],
+  'gauge': ['smz-gauge'],
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
   'access': [],

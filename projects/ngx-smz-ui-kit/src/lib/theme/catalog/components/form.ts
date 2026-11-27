@@ -44,6 +44,12 @@ export const FORM_TOKENS = {
       },
     },
   },
+  checkbox: {
+    label: {
+      fontSize: dimension('0.875rem', 'Tamanho de fonte do rótulo ao lado de um checkbox do formulário (avulso ou de grupo).'),
+      lineHeight: dimension('1.25rem', 'Altura de linha do rótulo ao lado de um checkbox do formulário.'),
+    },
+  },
   contentMask: {
     color: color('{input.color}', 'Texto do campo de conteúdo com variáveis (content mask).'),
     background: color('{input.background}', 'Fundo do campo de conteúdo com variáveis.'),
