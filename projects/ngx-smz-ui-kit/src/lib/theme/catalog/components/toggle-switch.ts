@@ -15,6 +15,9 @@ export const TOGGLE_SWITCH_TOKENS = {
   focus: {
     ringColor: color('{color.focus}', 'Cor do anel de foco do interruptor.'),
   },
+  invalid: {
+    borderColor: color('{color.danger.default}', 'Borda do trilho do interruptor quando o controle está inválido e sujo.'),
+  },
   disabled: {
     opacity: number('{opacity.disabled}', 'Opacidade do interruptor desabilitado.'),
   },

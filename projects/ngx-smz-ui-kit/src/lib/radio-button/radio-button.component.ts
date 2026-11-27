@@ -13,7 +13,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-radio-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzRadioButtonComponent), multi: true }],
-  host: { class: 'inline-flex', 'data-smz-part': 'root' },
+  host: { class: 'group/smz-field inline-flex','data-smz-part': 'root' },
   template: `
     <label
       data-smz-part="label"
@@ -33,7 +33,8 @@ import { SmzValueAccessor } from '../core/value-accessor';
       <span
         data-smz-part="box"
         class="inline-flex h-ui-radio-button-box-size w-ui-radio-button-box-size items-center justify-center rounded-ui-radio-button-box border transition-colors
-          duration-ui-radio-button-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-radio-button-focus"
+          duration-ui-radio-button-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-radio-button-focus
+          group-[.ng-invalid.ng-dirty]/smz-field:border-ui-radio-button-box-invalid"
         [class]="checked() ? 'border-ui-radio-button-box-checked' : 'border-ui-radio-button-box bg-ui-radio-button-box'"
         [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       >

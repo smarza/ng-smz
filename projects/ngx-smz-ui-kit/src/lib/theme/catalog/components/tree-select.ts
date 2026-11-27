@@ -17,6 +17,9 @@ export const TREE_SELECT_TOKENS = {
       borderColor: color('{input.focus.borderColor}', 'Borda do campo e do filtro do tree-select em foco.'),
       ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo e do filtro do tree-select.'),
     },
+    invalid: {
+      borderColor: color('{input.invalid.borderColor}', 'Borda do campo do tree-select quando o controle está inválido e sujo.'),
+    },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do tree-select desabilitado.'),
     },

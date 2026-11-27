@@ -11,7 +11,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-toggle-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzToggleSwitchComponent), multi: true }],
-  host: { class: 'inline-flex', 'data-smz-part': 'root' },
+  host: { class: 'group/smz-field inline-flex','data-smz-part': 'root' },
   template: `
     <button
       type="button"
@@ -19,7 +19,8 @@ import { SmzValueAccessor } from '../core/value-accessor';
       [attr.name]="name() || null"
       data-smz-part="track"
       class="relative inline-flex h-ui-toggle-switch w-ui-toggle-switch items-center rounded-ui-toggle-switch border border-ui-toggle-switch transition-colors duration-ui-toggle-switch
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-toggle-switch-focus disabled:cursor-not-allowed disabled:opacity-ui-toggle-switch-disabled"
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-toggle-switch-focus disabled:cursor-not-allowed disabled:opacity-ui-toggle-switch-disabled
+        group-[.ng-invalid.ng-dirty]/smz-field:border-ui-toggle-switch-invalid"
       [class]="current() ? 'bg-ui-toggle-switch-checked' : 'bg-ui-toggle-switch'"
       [attr.data-state]="current() ? 'checked' : 'unchecked'"
       [attr.aria-checked]="!!current()"

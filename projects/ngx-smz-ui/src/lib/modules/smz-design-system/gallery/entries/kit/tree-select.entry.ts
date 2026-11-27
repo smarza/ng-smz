@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SmzTreeSelectComponent, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
@@ -10,11 +10,17 @@ const CONTABILIDADE: SmzUiTreeNode = { key: 'contabilidade', label: 'Contabilida
 const SUPORTE: SmzUiTreeNode = { key: 'suporte', label: 'Suporte', leaf: true };
 const DESENVOLVIMENTO: SmzUiTreeNode = { key: 'desenvolvimento', label: 'Desenvolvimento', leaf: true };
 
+function dirtyInvalidControl(): FormControl<SmzUiTreeNode | null> {
+  const control = new FormControl<SmzUiTreeNode | null>(null, Validators.required);
+  control.markAsDirty();
+  return control;
+}
+
 /** Galeria: tree-select fechado em todos os estados e, na cena `open`, o painel com a árvore. */
 @Component({
   selector: 'smz-gallery-tree-select-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, SmzTreeSelectComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
+  imports: [FormsModule, ReactiveFormsModule, SmzTreeSelectComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
     @switch (scene()) {
@@ -45,6 +51,16 @@ const DESENVOLVIMENTO: SmzUiTreeNode = { key: 'desenvolvimento', label: 'Desenvo
         <smz-gallery-section label="Botão de limpar" [columns]="4">
           <smz-gallery-case label="limpar · hover" force="hover" target="[data-smz-part=clear]">
             <ui-tree-select class="w-full" [options]="setores" showClear [ngModel]="umSetor" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('invalid') {
+        <smz-gallery-section label="Controle inválido e sujo" [columns]="4">
+          <smz-gallery-case label="inválido">
+            <ui-tree-select class="w-full" [options]="setores" placeholder="Obrigatório" [formControl]="invalid" />
+          </smz-gallery-case>
+          <smz-gallery-case label="inválido · foco" force="focus">
+            <ui-tree-select class="w-full" [options]="setores" placeholder="Obrigatório" [formControl]="invalidFocus" />
           </smz-gallery-case>
         </smz-gallery-section>
       }
@@ -93,6 +109,8 @@ const DESENVOLVIMENTO: SmzUiTreeNode = { key: 'desenvolvimento', label: 'Desenvo
 })
 export class TreeSelectGalleryEntryComponent {
   protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  protected readonly invalid = dirtyInvalidControl();
+  protected readonly invalidFocus = dirtyInvalidControl();
 
   protected readonly setores: SmzUiTreeNode[] = [
     { key: 'administrativo', label: 'Administrativo', expanded: true, children: [FINANCEIRO, CONTABILIDADE] },

@@ -17,6 +17,9 @@ export const SELECT_TOKENS = {
       borderColor: color('{input.focus.borderColor}', 'Borda do campo do select em foco.'),
       ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo do select.'),
     },
+    invalid: {
+      borderColor: color('{input.invalid.borderColor}', 'Borda do campo do select quando o controle está inválido e sujo.'),
+    },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do select desabilitado.'),
     },

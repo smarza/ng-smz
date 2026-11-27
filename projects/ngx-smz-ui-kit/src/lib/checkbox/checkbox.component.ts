@@ -12,7 +12,7 @@ import { SmzValueAccessor } from '../core/value-accessor';
   selector: 'ui-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzCheckboxComponent), multi: true }],
-  host: { class: 'inline-flex', 'data-smz-part': 'root' },
+  host: { class: 'group/smz-field inline-flex','data-smz-part': 'root' },
   template: `
     <label
       data-smz-part="label"
@@ -33,7 +33,8 @@ import { SmzValueAccessor } from '../core/value-accessor';
       <span
         data-smz-part="box"
         class="inline-flex h-ui-checkbox-box-size w-ui-checkbox-box-size items-center justify-center rounded-ui-checkbox-box border transition-colors
-          duration-ui-checkbox-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-checkbox-focus"
+          duration-ui-checkbox-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-checkbox-focus
+          group-[.ng-invalid.ng-dirty]/smz-field:border-ui-checkbox-box-invalid"
         [class]="boxClasses()"
         [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       >

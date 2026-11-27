@@ -17,6 +17,9 @@ export const MULTI_SELECT_TOKENS = {
       borderColor: color('{input.focus.borderColor}', 'Borda do campo do multi-select em foco.'),
       ringColor: color('{input.focus.ringColor}', 'Anel de foco do campo do multi-select.'),
     },
+    invalid: {
+      borderColor: color('{input.invalid.borderColor}', 'Borda do campo do multi-select quando o controle está inválido e sujo.'),
+    },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do multi-select desabilitado.'),
     },

@@ -811,6 +811,10 @@ export interface SmzComponentsTheme {
         /** Cor do ícone de marcação do checkbox. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-checkbox-box-checked-color`. */
         color?: string;
       };
+      invalid?: {
+        /** Borda da caixa do checkbox quando o controle está inválido e sujo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-checkbox-box-invalid-border-color`. */
+        borderColor?: string;
+      };
     };
     icon?: {
       /** Largura e altura do ícone de marcação do checkbox. Padrão: `0.875rem`. Variável CSS: `--smz-checkbox-icon-size`. */
@@ -1745,6 +1749,10 @@ export interface SmzComponentsTheme {
         /** Anel de foco do campo do multi-select. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-multi-select-trigger-focus-ring-color`. */
         ringColor?: string;
       };
+      invalid?: {
+        /** Borda do campo do multi-select quando o controle está inválido e sujo. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-multi-select-trigger-invalid-border-color`. */
+        borderColor?: string;
+      };
       disabled?: {
         /** Opacidade do campo do multi-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-multi-select-trigger-disabled-opacity`. */
         opacity?: string;
@@ -2203,6 +2211,10 @@ export interface SmzComponentsTheme {
         /** Borda do círculo do radio selecionado. Padrão: `{color.primary.default}`. Variável CSS: `--smz-radio-button-box-checked-border-color`. */
         borderColor?: string;
       };
+      invalid?: {
+        /** Borda do círculo do radio quando o controle está inválido e sujo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-radio-button-box-invalid-border-color`. */
+        borderColor?: string;
+      };
     };
     dot?: {
       /** Largura e altura do ponto central do radio selecionado. Padrão: `0.625rem`. Variável CSS: `--smz-radio-button-dot-size`. */
@@ -2238,6 +2250,10 @@ export interface SmzComponentsTheme {
         borderColor?: string;
         /** Anel de foco do campo do select. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-select-trigger-focus-ring-color`. */
         ringColor?: string;
+      };
+      invalid?: {
+        /** Borda do campo do select quando o controle está inválido e sujo. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-select-trigger-invalid-border-color`. */
+        borderColor?: string;
       };
       disabled?: {
         /** Opacidade do campo do select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-select-trigger-disabled-opacity`. */
@@ -2754,6 +2770,10 @@ export interface SmzComponentsTheme {
       /** Cor do anel de foco do interruptor. Padrão: `{color.focus}`. Variável CSS: `--smz-toggle-switch-focus-ring-color`. */
       ringColor?: string;
     };
+    invalid?: {
+      /** Borda do trilho do interruptor quando o controle está inválido e sujo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-toggle-switch-invalid-border-color`. */
+      borderColor?: string;
+    };
     disabled?: {
       /** Opacidade do interruptor desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-toggle-switch-disabled-opacity`. */
       opacity?: string;
@@ -3052,6 +3072,10 @@ export interface SmzComponentsTheme {
         borderColor?: string;
         /** Anel de foco do campo e do filtro do tree-select. Padrão: `{input.focus.ringColor}`. Variável CSS: `--smz-tree-select-trigger-focus-ring-color`. */
         ringColor?: string;
+      };
+      invalid?: {
+        /** Borda do campo do tree-select quando o controle está inválido e sujo. Padrão: `{input.invalid.borderColor}`. Variável CSS: `--smz-tree-select-trigger-invalid-border-color`. */
+        borderColor?: string;
       };
       disabled?: {
         /** Opacidade do campo do tree-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-tree-select-trigger-disabled-opacity`. */

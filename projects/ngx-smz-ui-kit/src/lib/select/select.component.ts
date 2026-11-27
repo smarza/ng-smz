@@ -45,7 +45,7 @@ export interface SmzSelectChangeEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgTemplateOutlet, SmzInputTextDirective],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzSelectComponent), multi: true }],
-  host: { class: 'block min-w-0' },
+  host: { class: 'group/smz-field block min-w-0' },
   template: `
     <button
       #trigger
@@ -53,7 +53,7 @@ export interface SmzSelectChangeEvent {
       role="combobox"
       aria-haspopup="listbox"
       data-smz-part="trigger"
-      class="flex h-ui-select-trigger w-full cursor-pointer items-center gap-ui-select-trigger rounded-ui-select-trigger border border-ui-select-trigger bg-ui-select-trigger px-ui-select-trigger-x text-left font-ui text-ui-select-trigger-size text-ui-select-trigger transition-colors duration-ui-select-trigger focus:outline-none focus:border-ui-select-trigger-focus focus:ring-1 focus:ring-ui-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-select-trigger-disabled"
+      class="flex h-ui-select-trigger w-full cursor-pointer items-center gap-ui-select-trigger rounded-ui-select-trigger border border-ui-select-trigger bg-ui-select-trigger px-ui-select-trigger-x text-left font-ui text-ui-select-trigger-size text-ui-select-trigger transition-colors duration-ui-select-trigger focus:outline-none focus:border-ui-select-trigger-focus focus:ring-1 focus:ring-ui-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-select-trigger-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-select-trigger-invalid"
       [ngClass]="styleClass()"
       [id]="inputId() || null"
       [attr.aria-expanded]="open()"

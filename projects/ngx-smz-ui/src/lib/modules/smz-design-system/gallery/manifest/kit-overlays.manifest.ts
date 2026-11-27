@@ -1,10 +1,10 @@
 import { SmzGalleryManifestEntry } from './gallery-manifest.models';
 
 export const KIT_OVERLAYS_MANIFEST: SmzGalleryManifestEntry[] = [
-  { id: 'select', label: 'Select', group: 'kit', scenes: ['open', 'open-filter', 'open-active', 'open-empty', 'clear-hover'] },
-  { id: 'multi-select', label: 'Multi Select', group: 'kit', scenes: ['open', 'open-filter', 'open-empty', 'clear-hover'] },
+  { id: 'select', label: 'Select', group: 'kit', scenes: ['open', 'open-filter', 'open-active', 'open-empty', 'clear-hover', 'invalid'] },
+  { id: 'multi-select', label: 'Multi Select', group: 'kit', scenes: ['open', 'open-filter', 'open-empty', 'clear-hover', 'invalid'] },
   { id: 'auto-complete', label: 'Auto Complete', group: 'kit', scenes: ['open', 'open-empty'] },
-  { id: 'tree-select', label: 'Tree Select', group: 'kit', scenes: ['open', 'open-filter', 'clear-hover'] },
+  { id: 'tree-select', label: 'Tree Select', group: 'kit', scenes: ['open', 'open-filter', 'clear-hover', 'invalid'] },
   { id: 'date-picker', label: 'Date Picker', group: 'kit', scenes: ['open', 'open-range', 'open-time', 'open-hover', 'open-month'] },
   { id: 'listbox', label: 'Listbox', group: 'kit' },
   { id: 'pick-list', label: 'Pick List', group: 'kit' },

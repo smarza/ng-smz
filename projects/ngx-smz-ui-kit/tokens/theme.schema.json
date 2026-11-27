@@ -2505,6 +2505,16 @@
                       "description": "Cor do ícone de marcação do checkbox. Padrão: {color.primary.contrast}."
                     }
                   }
+                },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da caixa do checkbox quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                    }
+                  }
                 }
               }
             },
@@ -4652,6 +4662,16 @@
                     }
                   }
                 },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do multi-select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
+                    }
+                  }
+                },
                 "disabled": {
                   "type": "object",
                   "additionalProperties": false,
@@ -5709,6 +5729,16 @@
                       "description": "Borda do círculo do radio selecionado. Padrão: {color.primary.default}."
                     }
                   }
+                },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do círculo do radio quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                    }
+                  }
                 }
               }
             },
@@ -5787,6 +5817,16 @@
                     "ringColor": {
                       "type": "string",
                       "description": "Anel de foco do campo do select. Padrão: {input.focus.ringColor}."
+                    }
+                  }
+                },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -6990,6 +7030,16 @@
                 }
               }
             },
+            "invalid": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do trilho do interruptor quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                }
+              }
+            },
             "disabled": {
               "type": "object",
               "additionalProperties": false,
@@ -7673,6 +7723,16 @@
                     "ringColor": {
                       "type": "string",
                       "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {input.focus.ringColor}."
+                    }
+                  }
+                },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do tree-select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                     }
                   }
                 },
@@ -9317,6 +9377,16 @@
                         "color": {
                           "type": "string",
                           "description": "Cor do ícone de marcação do checkbox. Padrão: {color.primary.contrast}."
+                        }
+                      }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da caixa do checkbox quando o controle está inválido e sujo. Padrão: {color.danger.default}."
                         }
                       }
                     }
@@ -11466,6 +11536,16 @@
                         }
                       }
                     },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do multi-select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
+                        }
+                      }
+                    },
                     "disabled": {
                       "type": "object",
                       "additionalProperties": false,
@@ -12523,6 +12603,16 @@
                           "description": "Borda do círculo do radio selecionado. Padrão: {color.primary.default}."
                         }
                       }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do círculo do radio quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -12601,6 +12691,16 @@
                         "ringColor": {
                           "type": "string",
                           "description": "Anel de foco do campo do select. Padrão: {input.focus.ringColor}."
+                        }
+                      }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -13804,6 +13904,16 @@
                     }
                   }
                 },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do trilho do interruptor quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                    }
+                  }
+                },
                 "disabled": {
                   "type": "object",
                   "additionalProperties": false,
@@ -14487,6 +14597,16 @@
                         "ringColor": {
                           "type": "string",
                           "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {input.focus.ringColor}."
+                        }
+                      }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do tree-select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -16135,6 +16255,16 @@
                           "description": "Cor do ícone de marcação do checkbox. Padrão: {color.primary.contrast}."
                         }
                       }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda da caixa do checkbox quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -18282,6 +18412,16 @@
                         }
                       }
                     },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do multi-select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
+                        }
+                      }
+                    },
                     "disabled": {
                       "type": "object",
                       "additionalProperties": false,
@@ -19339,6 +19479,16 @@
                           "description": "Borda do círculo do radio selecionado. Padrão: {color.primary.default}."
                         }
                       }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do círculo do radio quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                        }
+                      }
                     }
                   }
                 },
@@ -19417,6 +19567,16 @@
                         "ringColor": {
                           "type": "string",
                           "description": "Anel de foco do campo do select. Padrão: {input.focus.ringColor}."
+                        }
+                      }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },
@@ -20620,6 +20780,16 @@
                     }
                   }
                 },
+                "invalid": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do trilho do interruptor quando o controle está inválido e sujo. Padrão: {color.danger.default}."
+                    }
+                  }
+                },
                 "disabled": {
                   "type": "object",
                   "additionalProperties": false,
@@ -21303,6 +21473,16 @@
                         "ringColor": {
                           "type": "string",
                           "description": "Anel de foco do campo e do filtro do tree-select. Padrão: {input.focus.ringColor}."
+                        }
+                      }
+                    },
+                    "invalid": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do tree-select quando o controle está inválido e sujo. Padrão: {input.invalid.borderColor}."
                         }
                       }
                     },

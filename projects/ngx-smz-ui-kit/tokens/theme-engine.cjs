@@ -326,6 +326,9 @@ var CHECKBOX_TOKENS = {
       background: color("{color.primary.default}", "Fundo da caixa do checkbox marcado."),
       borderColor: color("{color.primary.default}", "Borda da caixa do checkbox marcado."),
       color: color("{color.primary.contrast}", "Cor do ícone de marcação do checkbox.")
+    },
+    invalid: {
+      borderColor: color("{color.danger.default}", "Borda da caixa do checkbox quando o controle está inválido e sujo.")
     }
   },
   icon: {
@@ -952,6 +955,9 @@ var MULTI_SELECT_TOKENS = {
       borderColor: color("{input.focus.borderColor}", "Borda do campo do multi-select em foco."),
       ringColor: color("{input.focus.ringColor}", "Anel de foco do campo do multi-select.")
     },
+    invalid: {
+      borderColor: color("{input.invalid.borderColor}", "Borda do campo do multi-select quando o controle está inválido e sujo.")
+    },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado.")
     }
@@ -1267,6 +1273,9 @@ var RADIO_BUTTON_TOKENS = {
     duration: duration("{duration.default}", "Duração da transição de cor do círculo do radio."),
     checked: {
       borderColor: color("{color.primary.default}", "Borda do círculo do radio selecionado.")
+    },
+    invalid: {
+      borderColor: color("{color.danger.default}", "Borda do círculo do radio quando o controle está inválido e sujo.")
     }
   },
   dot: {
@@ -1291,6 +1300,9 @@ var SELECT_TOKENS = {
     focus: {
       borderColor: color("{input.focus.borderColor}", "Borda do campo do select em foco."),
       ringColor: color("{input.focus.ringColor}", "Anel de foco do campo do select.")
+    },
+    invalid: {
+      borderColor: color("{input.invalid.borderColor}", "Borda do campo do select quando o controle está inválido e sujo.")
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado.")
@@ -1628,6 +1640,9 @@ var TOGGLE_SWITCH_TOKENS = {
   focus: {
     ringColor: color("{color.focus}", "Cor do anel de foco do interruptor.")
   },
+  invalid: {
+    borderColor: color("{color.danger.default}", "Borda do trilho do interruptor quando o controle está inválido e sujo.")
+  },
   disabled: {
     opacity: number("{opacity.disabled}", "Opacidade do interruptor desabilitado.")
   },
@@ -1815,6 +1830,9 @@ var TREE_SELECT_TOKENS = {
     focus: {
       borderColor: color("{input.focus.borderColor}", "Borda do campo e do filtro do tree-select em foco."),
       ringColor: color("{input.focus.ringColor}", "Anel de foco do campo e do filtro do tree-select.")
+    },
+    invalid: {
+      borderColor: color("{input.invalid.borderColor}", "Borda do campo do tree-select quando o controle está inválido e sujo.")
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado.")

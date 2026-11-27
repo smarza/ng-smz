@@ -23,6 +23,9 @@ export const CHECKBOX_TOKENS = {
       borderColor: color('{color.primary.default}', 'Borda da caixa do checkbox marcado.'),
       color: color('{color.primary.contrast}', 'Cor do ícone de marcação do checkbox.'),
     },
+    invalid: {
+      borderColor: color('{color.danger.default}', 'Borda da caixa do checkbox quando o controle está inválido e sujo.'),
+    },
   },
   icon: {
     size: dimension('0.875rem', 'Largura e altura do ícone de marcação do checkbox.'),

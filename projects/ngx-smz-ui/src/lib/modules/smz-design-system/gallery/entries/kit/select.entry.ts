@@ -1,15 +1,21 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SmzSelectComponent, SmzSelectItem } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
+function dirtyInvalidControl(): FormControl<string | null> {
+  const control = new FormControl<string | null>(null, Validators.required);
+  control.markAsDirty();
+  return control;
+}
+
 /** Galeria: select fechado em todos os estados e, nas cenas, o painel aberto (com e sem filtro). */
 @Component({
   selector: 'smz-gallery-select-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, SmzSelectComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
+  imports: [FormsModule, ReactiveFormsModule, SmzSelectComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
     @switch (scene()) {
@@ -77,6 +83,16 @@ import { SMZ_GALLERY_SCENE } from '../../gallery.models';
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('invalid') {
+        <smz-gallery-section label="Controle inválido e sujo" [columns]="4">
+          <smz-gallery-case label="inválido">
+            <ui-select class="w-full" [options]="cidades" optionLabel="label" optionValue="value" placeholder="Obrigatório" [formControl]="invalid" />
+          </smz-gallery-case>
+          <smz-gallery-case label="inválido · foco" force="focus">
+            <ui-select class="w-full" [options]="cidades" optionLabel="label" optionValue="value" placeholder="Obrigatório" [formControl]="invalidFocus" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Estados" [columns]="4">
           <smz-gallery-case label="padrão (vazio)">
@@ -116,6 +132,8 @@ import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 })
 export class SelectGalleryEntryComponent {
   protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  protected readonly invalid = dirtyInvalidControl();
+  protected readonly invalidFocus = dirtyInvalidControl();
 
   protected readonly cidades: SmzSelectItem<string>[] = [
     { label: 'Belo Horizonte', value: 'bh' },

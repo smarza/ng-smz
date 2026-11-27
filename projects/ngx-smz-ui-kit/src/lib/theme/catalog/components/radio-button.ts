@@ -21,6 +21,9 @@ export const RADIO_BUTTON_TOKENS = {
     checked: {
       borderColor: color('{color.primary.default}', 'Borda do círculo do radio selecionado.'),
     },
+    invalid: {
+      borderColor: color('{color.danger.default}', 'Borda do círculo do radio quando o controle está inválido e sujo.'),
+    },
   },
   dot: {
     size: dimension('0.625rem', 'Largura e altura do ponto central do radio selecionado.'),
