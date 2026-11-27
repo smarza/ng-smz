@@ -1240,6 +1240,7 @@ module.exports = {
     "ui-input-number-clear": "color-mix(in srgb, var(--smz-input-number-clear-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
     "ui-input-number-stepper-button": "color-mix(in srgb, var(--smz-input-number-stepper-button-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-topbar-brand": "color-mix(in srgb, var(--smz-layout-topbar-brand-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-topbar-title": "color-mix(in srgb, var(--smz-layout-topbar-title-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-topbar-action": "color-mix(in srgb, var(--smz-layout-topbar-action-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-topbar-profile": "color-mix(in srgb, var(--smz-layout-topbar-profile-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-menu-group": "color-mix(in srgb, var(--smz-layout-menu-group-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",

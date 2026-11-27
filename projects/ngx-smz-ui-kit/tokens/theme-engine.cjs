@@ -73,8 +73,7 @@ var SMZ_TOKEN_GALLERY_ENTRIES = {
   "gauge": ["smz-gauge"],
   "layout": ["layout-shell", "layout-topbar", "layout-menu", "layout-footer"],
   "layout-errors": ["layout-errors"],
-  // Sem entrada na galeria por enquanto: o painel do configurador abre a partir da topbar do app.
-  "configurator": [],
+  "configurator": ["layout-configurator"],
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
   "access": []
@@ -1373,7 +1372,8 @@ var LAYOUT_TOKENS = {
     },
     title: {
       fontSize: dimension("1.25rem", "Tamanho de fonte do título da página na topbar."),
-      fontWeight: fontWeight("500", "Peso de fonte do título da página na topbar.")
+      fontWeight: fontWeight("500", "Peso de fonte do título da página na topbar."),
+      color: color("{color.fg.default}", "Texto do título da página na topbar.")
     },
     separator: {
       borderColor: color("{color.line.default}", "Cor do separador vertical entre a marca e a navegação da topbar.")

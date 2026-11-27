@@ -8,6 +8,7 @@ import { UiAthenaActions } from './state/ui-layout.actions';
 import { UiAthenaSelectors } from './state/ui-layout.selectors';
 import { AthenaLayout } from './layout.config';
 import { SmzNotification } from '../../core/models/notifications';
+import { warnSmzLegacyLayoutDeprecated } from '../../core/functions/legacy-layout-deprecation';
 import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 /** @deprecated Layout legado, fora do contrato de tema do Design System (ADR 0001). Use a casca do `@ngx-smz/layout` (`<app-layout>`). Sai na 22.0. */
@@ -29,6 +30,7 @@ export class AthenaLayoutComponent implements OnInit, AfterContentInit {
   public headerExtrasTemplate: TemplateRef<any>;
   public footerExtrasTemplate: TemplateRef<any>;
   constructor(public readonly layout: AthenaLayout, public readonly routerListener: RouterDataListenerService, private store: Store, public cdr: ChangeDetectorRef) {
+    warnSmzLegacyLayoutDeprecated('athena');
     this.store.dispatch(new LayoutUiActions.Initialize());
     this.store.dispatch(new UiAthenaActions.Initialize(layout));
   }

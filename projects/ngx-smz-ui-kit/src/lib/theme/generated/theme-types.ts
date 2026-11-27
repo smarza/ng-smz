@@ -3432,6 +3432,8 @@ export interface SmzComponentsTheme {
         fontSize?: string;
         /** Peso de fonte do título da página na topbar. Padrão: `500`. Variável CSS: `--smz-layout-topbar-title-font-weight`. */
         fontWeight?: string;
+        /** Texto do título da página na topbar. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-topbar-title-color`. */
+        color?: string;
       };
       separator?: {
         /** Cor do separador vertical entre a marca e a navegação da topbar. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-topbar-separator-border-color`. */

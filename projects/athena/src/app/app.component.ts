@@ -1,23 +1,32 @@
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule } from '@ngx-smz/core';
+import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule, SmzTenantSwitchComponent } from '@ngx-smz/core';
 import { MenuCreation, MenuHelperService, ThemeManagerService } from '@ngx-smz/core';
-import { RouterOutlet } from '@angular/router';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
-import { SmzUILayout } from '@ngx-smz/layout';
-import { SmzFilterMatchMode, SmzLocaleService, SmzToastContainerComponent } from '@ngx-smz/ui-kit';
+import { AppLayout, SmzUILayout } from '@ngx-smz/layout';
+import { SmzFilterMatchMode, SmzLocaleService, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
+    AppLayout,
+    SmzTemplateDirective,
+    SmzTenantSwitchComponent,
     ProteusModule,
-    SmzToastContainerComponent,
     RbkAccessControlModule,
     NgxSmzFaqsModule
   ],
   template: `
-    <router-outlet></router-outlet>
+    <!--
+      Casca do @ngx-smz/layout em volta de todas as rotas (ela tem o próprio router-outlet). Login e páginas de erro
+      usam data.layout.mode 'none'. Loader e toast são montados pela casca (app.config.ts).
+    -->
+    <app-layout>
+      <!-- Troca de tenant na topbar, como no layout antigo. -->
+      <ng-template smzTemplate="headerExtras">
+        <smz-tenant-switch></smz-tenant-switch>
+      </ng-template>
+    </app-layout>
     <smz-faqs></smz-faqs>
 `
 })
@@ -32,7 +41,6 @@ export class AppComponent {
   constructor() {
 
     this.boilerplateService.init(() => {
-      this.themeManager.createCss('assets/styles/custom-prime-menu.css');
       this.themeManager.createCss('assets/styles/custom-forms.css');
       this.themeManager.createCss('assets/styles/custom-layout.css');
       this.themeManager.createCss('assets/styles/custom-tables.css');

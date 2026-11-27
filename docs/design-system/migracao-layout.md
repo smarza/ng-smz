@@ -1,0 +1,624 @@
+# Migração dos layouts do core para `@ngx-smz/layout`
+
+Guia para apps que usam os layouts legados de `@ngx-smz/core` (`athena`, `new-athena`, `hephaestus`) e precisam passar para a casca de `@ngx-smz/layout` (`<app-layout>`). Complementa [`paridade-layouts.md`](./paridade-layouts.md) e a decisão 9 do [ADR 0001](./adr-0001-contrato-de-tema.md).
+
+Escrito a partir do código do branch `feat/89-ds-4-layout` (issue #99). Os nomes abaixo são os do código; onde o código não tem o que o roteiro previa, o texto diz.
+
+## Por que migrar, o que muda e o que não muda
+
+Os três layouts do core ficaram fora do contrato de tema do Design System: continuam lendo as variáveis antigas (`--surface-a`, `--text-color`…) por alias e não respondem ao arquivo de tema. A casca de `@ngx-smz/layout` lê os tokens `layout.*` do tema, então cor, largura e tipografia da casca passam a ser definidas no mesmo arquivo que o resto do app. Na migração mudam o componente da casca (`<smz-ui-*-layout>` vira `<app-layout>`), a configuração (`SmzLayoutsConfig` e `NewAthenaLayout`/`AthenaLayout`/`HephaestusLayout` viram signals entregues a `configureSmzUILayout()`), o estado (NGXS vira signals em `LayoutService`), as folhas de estilo e a forma de tematizar. Não mudam as rotas do app, a chave `data.layout` das rotas, os nomes dos slots `smzTemplate`, o modelo do menu (`SmzUiMenuItem[]`) nem os demais módulos do core (formulários, tabelas, diálogos, autenticação).
+
+### Calendário de remoção
+
+| Quando | O que acontece |
+|---|---|
+| Agora (21.10) | `NewAthenaLayoutComponent`, `AthenaLayoutComponent`, `HephaestusLayoutComponent`, seus módulos, `SmzContentTheme`, `SmzContentThemes`, `ColorSchemaDefinition`, `SmzColorSchemas` e o gerenciador de tema antigo estão marcados com `@deprecated` no código. Continuam funcionando, congelados. |
+| 22.0 | Os três layouts, `legacy-layout.scss`, as variáveis legadas, os 13 `smz-theme-<cor>.scss` e a opção `important: true` do preset Tailwind do core são removidos. |
+
+Os três layouts estão marcados com `@deprecated` (JSDoc) e, em modo de desenvolvimento, escrevem um aviso no console na primeira vez em que são criados. Em produção não há aviso.
+
+## Passo a passo
+
+### 1. Instalar e conferir versões
+
+```bash
+npm install @ngx-smz/ui-kit @ngx-smz/core @ngx-smz/layout
+```
+
+`@ngx-smz/layout` exige `@ngx-smz/ui-kit` e `@ngx-smz/core` em `>=21.10.0-0`.
+
+### 2. Criar os signals de configuração
+
+A casca recebe cinco signals graváveis. Crie um arquivo para cada um (os apps de vitrine usam `src/app/layout/`):
+
+```ts
+// layout/app.sidebar.ts
+import { signal } from '@angular/core';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
+
+export const appSidebar = signal<SmzUiMenuItem[]>([]);
+```
+
+```ts
+// layout/app.topbar.ts
+import { signal } from '@angular/core';
+import { Topbar } from '@ngx-smz/layout';
+
+export const appTopbar = signal<Topbar>({
+  showMenuToggle: true,
+  showBackButton: false,
+  appName: 'Meu app',
+  logoPath: { light: 'assets/layout/app/horizontal-light.svg', dark: 'assets/layout/app/horizontal-dark.svg' },
+});
+```
+
+```ts
+// layout/app.footer.ts
+import { signal } from '@angular/core';
+import { Footer } from '@ngx-smz/layout';
+
+export const appFooter = signal<Footer>({
+  leftSideText: '(v1.2.3) Minha empresa',
+  rightSideImages: ['assets/layout/company/marca.svg'],
+});
+```
+
+```ts
+// layout/app.layout.ts e layout/app.state.ts
+import { signal } from '@angular/core';
+import { LayoutConfig, LayoutState } from '@ngx-smz/layout';
+
+export const appLayout = signal<LayoutConfig>({ darkTheme: false, menuMode: 'static' });
+
+export const appLayoutState = signal<LayoutState>({
+  staticMenuDesktopInactive: false,
+  overlayMenuActive: false,
+  configSidebarVisible: false,
+  staticMenuMobileActive: false,
+  menuHoverActive: false,
+});
+```
+
+### 3. Trocar o módulo do layout pelo builder
+
+Antes, em `app.config.ts`:
+
+```ts
+importProvidersFrom([
+  NgxSmzUiModule.forRoot(UiBuilder),
+  // ...
+  NewAthenaProviderModule.forRoot(smzAthenaConfig),   // ou HephaestusProviderModule.forRoot(...), AthenaLayoutModule.forRoot(...)
+]),
+```
+
+Depois:
+
+```ts
+import { configureSmzUILayout } from '@ngx-smz/layout';
+
+providers: [
+  importProvidersFrom([NgxSmzUiModule.forRoot(UiBuilder) /* ... sem o módulo do layout */]),
+  configureSmzUILayout()
+    .withSidebar(appSidebar)
+    .withFooter(appFooter)
+    .withTopbar(appTopbar)
+    .withLayout(appLayout)
+    .withLayoutState(appLayoutState)
+    .withMenu({ menuMode: 'horizontal', sidebarWidth: '16rem', sidebarSlimWidth: '6rem' })
+    .withLoader({ type: 'cube', title: 'Carregando...', message: 'Aguarde por favor' })
+    .withToast({ position: 'bottom-right' })
+    .withMenuAuthorization(() => {
+      const access = inject(AccessControlService);
+      return (claims: string[]): boolean => access.hasClaim(claims);
+    })
+    .build(),
+]
+```
+
+Métodos do builder (`SmzUILayoutProvisionBuilder`):
+
+| Método | Obrigatório | Recebe |
+|---|---|---|
+| `withSidebar(sidebar)` | sim | `WritableSignal<SmzUiMenuItem[]>` |
+| `withFooter(footer)` | sim | `WritableSignal<Footer>` |
+| `withTopbar(topbar)` | sim | `WritableSignal<Topbar>` |
+| `withLayout(layout)` | sim | `WritableSignal<LayoutConfig>` |
+| `withLayoutState(state)` | sim | `WritableSignal<LayoutState>` |
+| `withMenu(options)` | não | `{ menuMode?, sidebarWidth?, sidebarSlimWidth? }`, gravado no signal de `withLayout` |
+| `withLoader(loader?)` | não | `LayoutLoader` ou signal; sem a chamada a casca não monta loader |
+| `withToast(toast?)` | não | `LayoutToast` ou signal; sem a chamada a casca não monta `<ui-toast>` |
+| `withAssistance(assistance?)` | não | `LayoutAssistance` ou signal; sem a chamada não há assistência |
+| `withMenuAuthorization(factory)` | não | fábrica executada no bootstrap (pode usar `inject()`), devolve `(claims: string[]) => boolean` |
+| `withFeatures(factory)` | não | alternativa aos `with…` granulares: devolve `SmzUILayoutConfigType[]` já montado. Não combina com eles (o builder lança erro) |
+| `build()` | sim | devolve `EnvironmentProviders`; lança erro se faltar um dos cinco signals |
+
+`provideSmzUILayout(initializers, resolveHasClaim?)` é a forma antiga e equivale a `withFeatures` + `withMenuAuthorization`.
+
+A chamada `.layouts(smzLayoutsConfig)` do `SmzUiBuilder` continua existindo: outras partes do core ainda leem `GlobalInjector.config.layouts` (por exemplo `LayoutUiActions.Initialize`). Nesta etapa sai só o módulo do layout; os campos de `SmzLayoutsConfig` que a casca usava passam para os signals conforme a tabela da próxima seção.
+
+### 4. Trocar o componente
+
+Antes, no componente raiz:
+
+```html
+<smz-ui-new-athena-layout [menu]="menu" [profile]="profile" [notifications]="notifications">
+  <ng-template smzTemplate="headerExtras"><smz-tenant-switch /></ng-template>
+  <router-outlet></router-outlet>
+</smz-ui-new-athena-layout>
+```
+
+Depois:
+
+```ts
+import { AppLayout } from '@ngx-smz/layout';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
+
+@Component({
+  selector: 'app-root',
+  imports: [AppLayout, SmzTemplateDirective, SmzTenantSwitchComponent],
+  template: `
+    <app-layout>
+      <ng-template smzTemplate="headerExtras"><smz-tenant-switch /></ng-template>
+    </app-layout>
+  `,
+})
+export class AppComponent {}
+```
+
+`<app-layout>` não tem inputs e já contém o `<router-outlet>`: remova o `<router-outlet>` que ficava dentro do layout antigo e os imports `NewAthenaLayoutModule`, `AthenaLayoutModule` ou `HephaestusLayoutModule`.
+
+### 5. Mover menu, perfil e notificações
+
+- Menu: grave os itens em `appSidebar` (`appSidebar.set(items)`). Se o app usa o menu de navegação do core, `inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar)` mantém o signal atualizado.
+- Perfil: os itens do antigo `[profile]` vão para `topbar.features[].menuItems`. Exemplo, em um `provideAppInitializer`:
+
+```ts
+const config = inject(SMZ_UI_LAYOUT_CONFIG);
+const store = inject(Store);
+
+config.topbar.update((state) => ({
+  ...state,
+  features: [{
+    icon: signal('fa-solid fa-user'),
+    placeholder: 'avatar-placeholder.png',
+    profileMessage: 'Olá, ',
+    username: store.select(AuthenticationSelectors.username),
+    menuItems: [{ label: 'Sair', icon: 'fa-solid fa-right-from-bracket', command: () => store.dispatch(new AuthenticationActions.Logout(null)) }],
+  }],
+}));
+```
+
+- Notificações: `showNotifications: true` em `Topbar` mostra o sino do core (`smz-ui-notifications`). O sino lê `rbkUtils.notifications` e o estado `ui.notifications`; sem essa configuração do core ele não é criado.
+
+### 6. Trocar os estilos
+
+Veja a seção [Estilos](#estilos).
+
+### 7. Aplicar o arquivo de tema
+
+Veja a seção [Tema](#tema).
+
+### 8. Conferir
+
+Veja [Conferência por comparação de telas](#conferência-por-comparação-de-telas) e a [lista final](#lista-de-conferência).
+
+## Configuração, campo a campo
+
+### `SmzLayoutsConfig`
+
+| Campo legado | Em `@ngx-smz/layout` | Observação |
+|---|---|---|
+| `debugMode` | sem equivalente | Os logs da casca são configurados por `provideSmzLayoutLogging(...)`. |
+| `useDock` | sem equivalente | O campo é declarado mas nenhum código do core o lê. O dock em si (`<smz-ui-dock>`) era montado pelo `smz-ui-outlet`; se o app usa, monte o componente do core no componente raiz. Pendente de confirmação de uso. |
+| `appLogo.horizontal.light` / `.dark` | `Topbar.logoPath.light` / `.dark` | Um formato só. Para o rodapé, `Footer.leftLogoPath`. |
+| `appLogo.vertical`, `appLogo.typo`, `appLogo.icon` | sem equivalente | A casca usa um único logotipo por modo. Escolha o arquivo que serve à topbar. |
+| `appName` | `Topbar.appName` | Some abaixo de 992px. |
+| `footer.leftSideText` | `Footer.leftSideText` | Mesmo nome. |
+| `footer.rightSideText` | `Footer.rightSideText` | Mesmo nome. |
+| `footer.rightSideImages` | `Footer.rightSideImages` | Mesmo nome. |
+| `footer.rightSideImageStyleClass` | `Footer.rightSideImageStyleClass` | Padrão `max-w-24`. |
+| `footer.showLogo` | `Footer.leftLogoPath` (`light`/`dark`) | O logotipo aparece quando o caminho é informado. |
+| `footer.showAppName` | sem equivalente | Escreva o nome em `Footer.leftSideText`. |
+| (novo) | `Footer.version`, `Footer.copyright`, `Footer.rightLogoPath` | Campos que só existem na casca nova. |
+| `usernameProperty` | `Topbar.features[].username` | A casca não lê o estado de autenticação: o app entrega o valor (texto, `Signal` ou `Observable`, tipo `TopbarValue<string>`). |
+| `useAvatar`, `avatarProperty` | `Topbar.features[].avatar` (`Signal<string>`) e `placeholder` | Sem valor em `avatar`, a topbar mostra `icon`. |
+| `profileMessage` | `Topbar.features[].profileMessage` | |
+| `themes.content` | arquivo de tema (`defineSmzTheme`) e `LayoutConfig.darkTheme` | Ver [Tema](#tema). |
+| `themes.schema` | tokens do arquivo de tema | Ver [Tema](#tema). |
+| `themes.custom` | tokens do arquivo de tema | As variáveis do `ColorSchema` viram tokens (tabela em [Tema](#tema)). |
+| `themes.forceDimmer` | sem equivalente | Não há modo "dimmed". Ajuste as superfícies do tema. |
+| `themes.system` (`enabled`, `light`, `dark`) | sem equivalente pronto | O app lê `matchMedia('(prefers-color-scheme: dark)')` e grava `darkTheme` no signal de `withLayout`. |
+| `toast.position` | `.withToast({ position })` | Tipo `SmzToastPosition`. Padrão `bottom-right`. |
+| `loader.type` | `.withLoader({ type })` | `'cube'` ou `'square'` (`LayoutLoaderType`); não usa mais o enum `SmzLoader`. |
+| `loader.title` | `.withLoader({ title })` | Padrão `Carregando...`. |
+| `loader.message` | `.withLoader({ message })` | Padrão `Aguarde por favor`. |
+| `loader.globalLoaderPendingTimeout` | `.withLoader({ timeout })` | Não é o mesmo conceito: `timeout` é o prazo (ms) para o loader inicial se esconder sozinho. Confira o uso antes de copiar o valor. |
+| `pages.notFoundTitle` | `ErrorPagesConfigService.updateConfig({ notfound: { title } })` | Ver exemplo abaixo. |
+| `pages.notFoundMessage` | `notfound.message` | |
+| `pages.notFoundImagePath` | `notfound.backgroundPath` | |
+| `dialogs.closeAllAfterNavigate` | sem equivalente na casca | Era executado pelo `RouterDataListenerService`, que só os layouts legados instanciam. O app passa a chamar `SmzDialogsService.closeAll()` em `NavigationEnd`. |
+| `assistance.isEnabled` | `.withAssistance({ isEnabled })` | A assistência só existe quando `withAssistance` é chamado. |
+| `assistance.isVisible` | `LayoutAssistance.isVisible` | |
+| `assistance.buttonPosition` | `LayoutAssistance.buttonPosition` | Mesmos seis valores (`left-top`… `right-bottom`). |
+| `assistance.sidebarData.position` | `LayoutAssistance.position` | Só `'left'` ou `'right'`. |
+| (novo) | `LayoutAssistance.icon`, `title`, `showLayoutOptions`, `component` | |
+| `applicationActions.registerLogs` | sem equivalente na casca | `ApplicationActions.SetLogExtraData` e `SetLogApplicatinArea` eram disparadas pelo `RouterDataListenerService`. Se o app depende delas, dispare em `NavigationEnd`. |
+| `monitoreMouseEvents` | sem equivalente | Era lido pelo `smz-ui-outlet`. |
+| `_internal` | sem equivalente | Uso interno do layout `hephaestus`. |
+
+Páginas de erro:
+
+```ts
+import { ErrorPagesConfigService, ErrorsRoutes } from '@ngx-smz/layout';
+
+const pages = inject(ErrorPagesConfigService);
+pages.updateConfig({
+  notfound: { ...pages.config().notfound, title: 'Página não encontrada', message: '...', backgroundPath: 'assets/images/pages/bg-404.jpg' },
+});
+```
+
+`ErrorsRoutes` traz as rotas `access`, `error` e `notfound`, já com `data.layout.mode: 'none'`.
+
+### `NewAthenaLayout`, `AthenaLayout` e `HephaestusLayout`
+
+| Campo legado | Layouts | Em `@ngx-smz/layout` | Observação |
+|---|---|---|---|
+| `menu` (`MenuType.STATIC`, `OVERLAY`, `SLIM`, `HORIZONTAL`) | os três (`HORIZONTAL` não existe no `hephaestus`) | `.withMenu({ menuMode })` ou `LayoutConfig.menuMode` | Os valores são as mesmas strings: `'static'`, `'overlay'`, `'slim'`, `'horizontal'`. |
+| `sidebarState` (`SidebarState.ACTIVE` / `INACTIVE`) | os três | `LayoutState.staticMenuDesktopInactive` (menu `static`) ou `LayoutState.overlayMenuActive` (menu `overlay`) | `INACTIVE` equivale a `staticMenuDesktopInactive: true`. |
+| `mobileSidebarState` | os três | `LayoutState.staticMenuMobileActive` | `ACTIVE` equivale a `true`. |
+| `sidebarWidth` | os três | `.withMenu({ sidebarWidth })`, `LayoutConfig.sidebarWidth` ou o token `layout.sidebar.width` | O padrão mudou: `16rem` no legado, `20rem` no token. |
+| `sidebarSlimWidth` | os três | `.withMenu({ sidebarSlimWidth })`, `LayoutConfig.sidebarSlimWidth` ou o token `layout.sidebar.slim.width` | Padrão `6rem` nos dois. |
+| `enlargeTopbarLogo` | `athena`, `new-athena` | sem equivalente | O logotipo da topbar tem altura fixa. Use um arquivo de imagem adequado. |
+| `hideResponsiveMenuButton` | `athena`, `new-athena` | `Topbar.showMenuToggle: false` | Esconde o botão em todas as larguras. Nos menus `slim` e `horizontal` o botão já some acima de 992px. |
+| `topbarMenuIcon` (`toOpen`, `toClose`) | `hephaestus` | sem equivalente | O ícone do botão é fixo (`fa-solid fa-bars`). |
+| `enableNavigationBack` | `hephaestus` | `Topbar.showBackButton` | Usa `NavigationService` da casca. |
+| `hideSidebarAfterNavigationEnd` | `hephaestus` | sem opção | Passou a ser o comportamento fixo: `<app-layout>` fecha a gaveta e o overlay em todo `NavigationEnd`. |
+
+Campos que só existem na casca nova: `LayoutConfig.showSidebar`, `LayoutConfig.darkTheme`, `LayoutConfig.preset`, `LayoutConfig.primary`, `LayoutConfig.surface` (os três últimos são usados pelo configurador), `Topbar.showConfigurator`, `Topbar.showDarkModeToggle`, `Topbar.showProfileMenu`, `Topbar.menuItems`.
+
+### Estado e ações
+
+O estado saiu do NGXS. Não há ações: o app lê e grava os signals.
+
+| Legado (NGXS) | Casca nova |
+|---|---|
+| `UiAthenaActions.ToggleSidebar`, `ToggleMobileSidebar`, `UiHephaestusActions.*` equivalentes | `LayoutService.onMenuToggle()` |
+| `UiAthenaActions.ShowSidebar`, `HideSidebar` | `LayoutService.layoutState.update(...)` nos campos de `LayoutState` |
+| `UiAthenaActions.SetMenu`, `SetSidebarWidth`, `SetSidebarSlimWidth` | `LayoutService.layoutConfig.update((c) => ({ ...c, menuMode, sidebarWidth, sidebarSlimWidth }))` |
+| `LayoutUiActions.SetTopbarTitle` (a partir de `data.title`) | `PageTitleService` lê `data.title` da rota mais interna; não é preciso disparar nada |
+| `LayoutUiActions.NavigateBack` | `NavigationService.goBack()` |
+| `LayoutUiActions.ShowConfigAssistance`, `HideConfigAssistance` | campo `isVisible` do signal entregue a `withAssistance` |
+| `LayoutUiActions.SetToastPosition` | campo `position` do signal entregue a `withToast` |
+| mostrar e esconder o loader global | `LayoutLoaderService.show(timeout?)` e `hide()` |
+| `LayoutUiActions.SetContentTheme`, `SetColorSchema` | `SmzThemeService.setTheme(...)` e `LayoutConfig.darkTheme` |
+
+## Inputs e slots
+
+| `<smz-ui-*-layout>` | `<app-layout>` | Observação |
+|---|---|---|
+| `[menu]` (`SmzUiMenuItem[]`; `SmzMenuItem[]` no `hephaestus`) | `.withSidebar(signal)` | A visibilidade por permissão sai de `.withMenuAuthorization()`. |
+| `[profile]` (`SmzUiMenuItem[]`) | `Topbar.features[].menuItems` | Com `icon`, `avatar`, `username`, `profileMessage`, `tooltip`, `label`. |
+| `[notifications]` (`SmzNotification[]`) | `Topbar.showNotifications: true` | A lista passada por input não tem equivalente: o sino lê o estado `ui.notifications` do core. |
+| conteúdo projetado (`<router-outlet>` dentro do layout) | nenhum | `<app-layout>` tem `<router-outlet>` próprio. |
+| `smzTemplate="headerExtras"` | `smzTemplate="headerExtras"` | Mesmo nome, dentro de `<app-layout>`. |
+| `smzTemplate="headerExtrasLandscape"` (só `new-athena`) | `smzTemplate="headerExtrasLandscape"` | Tem precedência sobre `headerExtras` com a tela em paisagem. |
+| `smzTemplate="headerExtrasPortrait"` (só `new-athena`) | `smzTemplate="headerExtrasPortrait"` | Tem precedência sobre `headerExtras` com a tela em retrato. |
+| `smzTemplate="footerExtras"` | `smzTemplate="footerExtras"` | Aparece depois de `rightSideText`. |
+| (novo) | `Topbar.menuItems[]` | Botões (`icon`, `label`, `tooltip`, `routerLink`, `callback`) ou um componente injetado (`component`). |
+
+A diretiva é `SmzTemplateDirective`, de `@ngx-smz/ui-kit`. Os nomes `layout` e `content` que aparecem nos templates dos layouts legados são internos e não fazem parte da API.
+
+Componente na topbar sem template:
+
+```ts
+export const appTopbar = signal<Topbar>({
+  showMenuToggle: true,
+  menuItems: [{ component: { component: SmzTenantSwitchComponent, inputs: [], outputs: [] } }],
+});
+```
+
+## Dados de rota
+
+A chave continua sendo `data.layout`. O tipo passa de `RouteLayoutData` (core) para `LayoutRouteData` (`@ngx-smz/layout`), com as mesmas propriedades:
+
+| Propriedade | Tipo | Legado | Casca nova |
+|---|---|---|---|
+| `mode` | `LayoutRouteMode` | `'full'`, `'menu-only'`, `'topbar-only'`, `'none'`, `'custom'` | `'full'`, `'menu-only'`, `'topbar-only'`, `'none'`. Qualquer outro valor, inclusive `'custom'`, vale como `'full'`. |
+| `hideFooter` | `boolean` | padrão `false` | padrão `false`. O rodapé só aparece em `mode: 'full'`, como antes. |
+| `contentPadding` | `string` | padrão `'2em'` | sem valor, vale o espaçamento da casca; com valor, o espaçamento da casca sai e o valor entra em `.layout-main`. |
+| `contentStyleClass` | `string` | classes em `.layout-content-container` (ou `.layout-content` no `hephaestus`) | classes em `.layout-main`. |
+
+```ts
+import { LayoutRouteData } from '@ngx-smz/layout';
+
+{ path: 'mapa', component: MapaPage, data: { title: 'Mapa', layout: { mode: 'topbar-only', contentPadding: '0' } satisfies LayoutRouteData } }
+```
+
+O `data.layout` das rotas pai vale para as filhas, e a filha sobrescreve campo a campo. `data.title` é lido por `PageTitleService` e aparece na topbar. Para trocar a casca sem navegar, `RouteLayoutService.set(layout)` impõe um layout e `set(null)` devolve o controle à rota.
+
+## Estilos
+
+### Arquivos
+
+| Antes | Depois | Observação |
+|---|---|---|
+| `@ngx-smz/layout/resources/layout/legacy-layout.scss` | `@ngx-smz/layout/resources/layout/layout.scss` | `legacy-layout.scss` só define variáveis legadas (`_legacy-common`, `_light`, `_dark`). `layout.scss` traz o CSS da casca e um subconjunto dessas variáveis (`_common`). |
+| `layouts/<layout>/layout.component.scss`, `styles.scss` e os SCSS dos componentes de cada layout (em `smz-layouts`) | nada | Eram carregados pelos próprios componentes (`styleUrls`, `ViewEncapsulation.None`). Saem junto com o componente; não há import a trocar. |
+| `@ngx-smz/core/resources/assets/scss/layouts/smz-theme-<cor>.scss` (13 arquivos) | arquivo de tema | Congelados, saem na 22.0. |
+| `@ngx-smz/core/resources/assets/scss/styles.scss` | continua | Estilos dos módulos do core (tabelas, diálogos, formulários). Não é do layout. |
+| folhas carregadas por `ThemeManagerService.createCss(...)` | `styles.scss` do app ou tokens do tema | O serviço está depreciado. |
+
+```scss
+/* antes */
+@use '@ngx-smz/layout/resources/layout/legacy-layout.scss';
+@use '@ngx-smz/core/resources/assets/scss/styles.scss';
+
+/* depois */
+@use '@ngx-smz/layout/resources/layout/layout.scss';
+@use '@ngx-smz/core/resources/assets/scss/styles.scss';
+```
+
+Os dois arquivos podem conviver durante a migração: enquanto o CSS do app ainda ler variáveis que só `legacy-layout.scss` define, mantenha os dois imports e remova o legado quando a busca por essas variáveis zerar.
+
+### Variáveis legadas e tokens
+
+Mapa de `variables/_legacy-common.scss`. As variáveis de cor `--smz-color-*` guardam canais RGB, por isso o uso é `rgb(var(--smz-color-…))`.
+
+| Variável legada | Valor em token | `layout.scss` ainda define? |
+|---|---|---|
+| `--primary-color` | `rgb(var(--smz-color-primary))` | sim |
+| `--primary-contrast-color`, `--primary-color-text` | `rgb(var(--smz-color-on-primary))` | `--primary-contrast-color` sim; `--primary-color-text` não |
+| `--text-color` | `rgb(var(--smz-color-fg))` | sim |
+| `--text-color-secondary` | `rgb(var(--smz-color-fg-muted))` | sim |
+| `--surface-border`, `--surface-d` | `rgb(var(--smz-color-line))` | `--surface-border` sim; `--surface-d` não |
+| `--surface-card`, `--surface-a`, `--surface-section` | `rgb(var(--smz-color-surface-1))` | `--surface-card` sim; as outras não |
+| `--surface-ground`, `--surface-b` | `rgb(var(--smz-color-surface-0))` | `--surface-ground` sim; `--surface-b` não |
+| `--surface-hover`, `--surface-c` | `rgb(var(--smz-color-surface-3))` | `--surface-hover` sim; `--surface-c` não |
+| `--surface-overlay`, `--surface-e`, `--surface-f` | `rgb(var(--smz-color-surface-2))` | `--surface-overlay` sim; as outras não |
+| `--transition-duration`, `--element-transition-duration` | `var(--smz-duration)` | sim |
+| `--content-border-radius` | `var(--smz-radius-card)` | sim |
+| `--focus-ring-color` | `rgb(var(--smz-color-focus))` | sim (aponta para `--smz-layout-focus-outline-color`) |
+| `--focus-ring-width`, `--focus-ring-shadow` | `2px`, `none` | sim (apontam para `--smz-layout-focus-ring-width` e `--smz-layout-focus-shadow`) |
+| `--focus-ring-style`, `--focus-ring-offset` | `solid`, `2px` (fixos) | sim |
+| `--focus-ring` | `0 0 0 var(--focus-ring-width) var(--focus-ring-color)` | não |
+| `--maskbg` | `rgb(0 0 0 / 0.4)` | sim (aponta para `--smz-layout-mask-background`) |
+| `--layout-section-transition-duration` | `0.2s` | sim (aponta para `--smz-layout-duration`) |
+| `--surface-0` a `--surface-900`, `--gray-50` a `--gray-900` | escala fixa (não segue o tema) | não. Use os utilitários `surface-50`… do preset Tailwind do kit ou os semânticos. |
+| `--content-padding`, `--inline-spacing`, `--border-radius` | `1.25rem`, `0.5rem`, `6px` (fixos) | não. Para raio, `var(--smz-radius-control)` ou `var(--smz-radius-card)`. |
+
+Duas consequências:
+
+- A casca nova não lê mais essas variáveis. Redefinir `--surface-card` ou `--text-color` no CSS do app não muda a topbar nem a sidebar; a mudança vai no arquivo de tema.
+- As classes Tailwind do vocabulário antigo (`bg-surface-a`, `text-text-color`, `bg-primary-color`…), do preset do core, apontam para as variáveis legadas. Sem `legacy-layout.scss`, as que dependem de variáveis marcadas com "não" ficam sem valor. Troque-as pelos utilitários do tema do kit (`bg-ui-*`, `text-ui-*`) antes de remover o import.
+
+### Seletores
+
+Os seletores internos mudaram. CSS do app que sobrescrevia os antigos deixa de casar:
+
+| Legado | Casca nova |
+|---|---|
+| `.layout-wrapper .topbar` | `.layout-topbar` |
+| `.layout-menu-container` (`athena`, `new-athena`), `.layout-sidebar` (`hephaestus`) | `.layout-sidebar` |
+| `.layout-content`, `.layout-content-container` | `.layout-main-container`, `.layout-main` |
+
+A recomendação é não reescrever essas regras com os seletores novos, e sim passá-las para tokens `layout.*` (próxima seção).
+
+## Tema
+
+### De `themes.content` e `schema` para o arquivo de tema
+
+`SmzContentTheme.*` apontava para uma folha de estilo de tema do PrimeNG e `schema` (`ColorSchemaDefinition` ou `themes.custom`) aplicava um conjunto de variáveis `--primary-color-*`. Os dois são substituídos por um arquivo de tema, criado com `defineSmzTheme` e aplicado na inicialização.
+
+Presets disponíveis em `@ngx-smz/ui-kit` (também em `SMZ_THEME_PRESETS`, pelo nome):
+
+| Preset | Nome | Uso |
+|---|---|---|
+| `smzDefaultPreset` | `default` | Visual padrão das libs: azul sobre superfícies cinza-azuladas, claro e escuro. |
+| `smzLegacyPrimePreset` | `legacyPrime` | Aproxima o tema Lara azul do PrimeNG (primária mais clara, texto cinza, cantos de 6px, fundo azulado). Ponto de partida para quem quer manter a aparência antiga. Não é cópia pixel a pixel. |
+| `smzAthenaPreset` | `athena` | Tema do app de vitrine Athena: primária vinho (`#970c10`). |
+| `smzHephaestusPreset` | `hephaestus` | Tema do app de vitrine Hephaestus: primária âmbar com texto escuro. |
+
+Não existe um preset por valor de `SmzContentTheme`. A equivalência é por família:
+
+| `themes.content` | Arquivo de tema |
+|---|---|
+| temas claros (`tone: 'light'` em `SmzContentThemes`: `LARA_LIGHT_*`, `SAGA_*`, `NOVA*`, `MD_LIGHT_*`, `BOOTSTRAP4_LIGHT_*`, `FLUENT_LIGHT`, `TAILWIND_LIGHT`, `RHEA`…) | `extends: smzLegacyPrimePreset`, com a cor primária do tema antigo; `LayoutConfig.darkTheme: false` |
+| temas escuros (`tone: 'dark'`: `LARA_DARK_*`, `ARYA_*`, `VELA_*`, `LUNA_*`, `MD_DARK_*`, `BOOTSTRAP4_DARK_*`…) | o mesmo arquivo de tema, com `LayoutConfig.darkTheme: true` |
+| `CUSTOM_LIGHT`, `CUSTOM_DARK` | o tema próprio do app; os apps de vitrine usam `smzAthenaPreset` e `smzHephaestusPreset` |
+| `CUSTOM_LIGHT_DIMMED`, `CUSTOM_DARK_DIMMED` | sem equivalente; ajuste `color.surface.*` no tema |
+
+Variáveis de um `ColorSchema` (`themes.schema`, `themes.custom`):
+
+| Variável do schema | Token |
+|---|---|
+| `--primary-color` | `color.primary.default` (semântico) |
+| `--primary-color-text` | `color.primary.contrast` (semântico) |
+| `--primary-color-menu-bg` | `layout.sidebar.background` |
+| `--primary-color-menu-bg-hover` | `layout.menu.item.hover.background` |
+| `--primary-color-menu-text` | `layout.menu.item.color` e `layout.menu.group.color` |
+| `--primary-color-menu-text-hover` | sem equivalente (o item não muda de cor de texto sob o ponteiro) |
+| `--primary-color-menu-active` | `layout.menu.item.active.color` |
+| `--primary-color-loading` | `layout.preloader.spinner.color` |
+| `--primary-color-loading-bg` | `layout.preloader.spinner.background` |
+
+Antes:
+
+```ts
+import { SmzLayoutsConfig, SmzContentTheme, ColorSchemaDefinition } from '@ngx-smz/core';
+
+export const smzLayoutsConfig: SmzLayoutsConfig = {
+  // ...
+  themes: {
+    content: SmzContentTheme.LARA_LIGHT_BLUE,
+    schema: ColorSchemaDefinition.E_LIBRA,
+  },
+};
+```
+
+Depois:
+
+```ts
+// app.theme.ts
+import { defineSmzTheme, smzLegacyPrimePreset } from '@ngx-smz/ui-kit';
+
+export const appTheme = defineSmzTheme({
+  name: 'meu-app',
+  extends: smzLegacyPrimePreset,
+  semantic: {
+    light: {
+      color: {
+        primary: { default: '#1976D2', hover: '#1565C0', active: '#0D47A1', contrast: '#ffffff' },
+        focus: '#1976D2',
+      },
+    },
+  },
+  components: {
+    layout: {
+      sidebar: { background: '{color.primary.default}' },
+      menu: {
+        group: { color: '{color.primary.contrast}' },
+        item: { color: '{color.primary.contrast}', active: { color: '#ffffff' } },
+      },
+    },
+  },
+});
+```
+
+```ts
+// smz-ui-config-builder.ts (apps com @ngx-smz/core)
+new SmzUiBuilder().setTheme(appTheme) // ...
+```
+
+Apps que usam só o kit aplicam com `provideSmzTheme(appTheme)`. Em runtime, `SmzThemeService.setTheme(...)` troca o tema e `SmzThemeService.setMode('light' | 'dark')` troca o modo. `defineSmzTheme` valida caminhos e referências contra o catálogo e lança erro se um token não existir.
+
+O modo escuro da casca vem de `LayoutConfig.darkTheme`: `LayoutService` põe a classe `app-dark` no `<html>`, que o CSS do tema reconhece junto com `data-smz-mode='dark'`.
+
+### De CSS sobre seletores internos para tokens `layout.*`
+
+Os tokens da casca estão em `projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/layout.ts` (grupos `topbar`, `sidebar`, `menu`, `footer`, `heading`, `card`, `preloader`, `assistance`, `mask`, `focus`, `floating`, além de `fontFamily` e `duration`). Cada token vira uma variável `--smz-layout-…` lida por `layout.scss`.
+
+Exemplo 1: fundo e texto da topbar.
+
+```scss
+/* antes: CSS do app sobre seletores do layout legado */
+.layout-wrapper .topbar {
+  background-color: #970c10;
+  color: #ffffff;
+}
+```
+
+```ts
+// depois: arquivo de tema
+defineSmzTheme({
+  extends: smzLegacyPrimePreset,
+  components: {
+    layout: {
+      topbar: {
+        background: '#970c10',
+        brand: { color: '#ffffff' },     // logotipo e nome do app
+        action: { color: '#ffffff', hover: { background: '#860b0f' } },  // ícones das ações
+        profile: { color: '#ffffff' },   // mensagem e nome do usuário
+        title: { color: '#ffffff' },     // título da página
+        separator: { borderColor: '#b23a3d' },
+      },
+    },
+  },
+});
+```
+
+Não há um token único de "cor do texto da topbar": o texto está dividido em `topbar.brand.color`, `topbar.action.color` e `topbar.profile.color`. O título da página (`.layout-topbar-page-title`) tem os seus: `topbar.title.color`, `topbar.title.fontSize` e `topbar.title.fontWeight`. Os apps de vitrine `projects/athena` e `projects/hephaestus` já estão migrados e servem de exemplo completo (`src/app/app.theme.ts`, `app.config.ts`, `app.component.ts`).
+
+Exemplo 2: largura da sidebar.
+
+```scss
+/* antes */
+.layout-wrapper .layout-menu-container { width: 18rem; }
+/* ou, no hephaestus */
+:root { --sidebar-width: 18rem; }
+```
+
+```ts
+// depois, no tema
+defineSmzTheme({
+  components: { layout: { sidebar: { width: '18rem', slim: { width: '5rem' } } } },
+});
+
+// ou, na configuração (sobrescreve o token)
+configureSmzUILayout().withLayout(appLayout).withMenu({ sidebarWidth: '18rem', sidebarSlimWidth: '5rem' })
+```
+
+## O que muda de propósito
+
+Diferenças de comportamento conferidas no código. Não são regressões; avalie cada uma antes de comparar telas.
+
+| Tema | Legado | Casca nova |
+|---|---|---|
+| Menu `slim` | No `hephaestus`, o rótulo ficava embaixo do ícone. No `athena` e no `new-athena`, só o ícone, com o rótulo em um tooltip. Submenu ao lado. | Só o ícone na barra estreita; o rótulo e o submenu aparecem ao lado do item. |
+| Menu `horizontal` | Componente próprio (`smz-ui-*-horizontal-menu`). | O mesmo painel da sidebar vira uma barra logo abaixo da topbar (altura no token `layout.sidebar.horizontal.height`); os grupos da raiz abrem em painel. Abaixo de 992px vira a gaveta. |
+| Ponto de quebra do menu | 1024px no `athena`/`new-athena`; 991px no `hephaestus`. | 992px, literal no SCSS (`_responsive.scss`, `_topbar.scss`) e em `LayoutService.isDesktop()`. Não é configurável. |
+| Botão do menu | Sempre visível, salvo `hideResponsiveMenuButton`. | Some acima de 992px nos menus `slim` e `horizontal`, que ficam sempre à vista. |
+| Largura padrão da sidebar | `16rem`. | `20rem` (token). Informe `16rem` para manter. |
+| Fechar o menu ao navegar | Opcional no `hephaestus` (`hideSidebarAfterNavigationEnd`). | Sempre: gaveta e overlay fecham em `NavigationEnd`. |
+| Assistência | Painel com tipo de menu, larguras da sidebar e `smz-ui-global-assistance`. | Versão reduzida: modo do menu (só `static` e `overlay`), tema escuro e um componente do app (`LayoutAssistance.component`). |
+| `contentPadding` sem valor | `'2em'`. | Mantém o espaçamento da casca (`2rem` nas laterais e abaixo da topbar). |
+| `mode: 'custom'` | Renderizava o template do layout sem topbar, menu nem rodapé. | Vale como `'full'`. Use `'none'` se a rota desenhava a própria casca. |
+| Texto do perfil (`profileMessage` + nome) | Lido do estado de autenticação pelo layout. | O app entrega o valor; o texto some abaixo de 992px, junto com `appName`, o título da página e o separador. |
+| Loader e toast | Montados sempre pelo `smz-ui-outlet` (toast fixo em `bottom-right`). | Só com `.withLoader()` e `.withToast()`. Não chame `withToast` se o app já tem um `<ui-toast>` próprio: cada mensagem apareceria duas vezes. |
+| Outras peças do `smz-ui-outlet` | Montava também `<smz-ui-dock>`, `<smz-ui-block>`, `<smz-export-dialog>` e `<smz-ui-theme-manager>`. | A casca não monta nenhuma. Se o app usa bloqueio de tela ou o diálogo de exportação do core, coloque `<smz-ui-block>` e `<smz-export-dialog>` no componente raiz. |
+| Efeitos do `RouterDataListenerService` | Fechava diálogos, registrava logs e gravava o título em cada navegação. | Só o título tem substituto (`PageTitleService`). O resto passa para o app. |
+| `[notifications]` | Lista passada por input. | Sino do core, ligado por `showNotifications`. |
+| Dock | `useDock` (sem leitura no código) e `<smz-ui-dock>` no outlet. | Sem equivalente por enquanto; pendente de confirmação de uso. |
+| Título da página em maiúsculas | O `hephaestus` escrevia o título da topbar em maiúsculas. | Não há token de caixa do texto: o título sai como foi escrito. |
+| Loader durante requisições | O loader global também aparecia enquanto havia requisição HTTP pendente. | O loader da casca cobre a carga inicial (até a primeira navegação ou o `timeout`). Para outros momentos, o app chama `LayoutLoaderService.show()` e `hide()`. |
+| Formatos de logotipo | Quatro (`horizontal`, `vertical`, `typo`, `icon`). | Um por modo (`logoPath.light`, `logoPath.dark`). |
+| `important: true` do preset Tailwind do core | Ligado. | Continua ligado até a 22.0. A migração do layout não muda isso; utilitários seguem saindo com `!important`. |
+
+## Conferência por comparação de telas
+
+1. Antes de migrar, escolha um conjunto fixo de rotas: uma com `mode: 'full'`, uma de cada `mode` que o app usa, uma com `contentPadding`, uma com `hideFooter`, a página de erro e uma rota com conteúdo longo.
+2. Capture a casca em cada rota nas larguras 1440, 1024, 991 e 375px (1024 e 991 pegam os dois pontos de quebra, antigo e novo), nos modos claro e escuro se o app usa os dois, com o menu fechado e aberto.
+3. Migre e repita as capturas nas mesmas rotas, larguras e estados.
+4. Compare par a par. Diferenças listadas em [O que muda de propósito](#o-que-muda-de-propósito) são esperadas; as demais viram ajuste de token no arquivo de tema, não CSS sobre seletor interno.
+
+Referência do visual esperado: a galeria do Design System. Monte as rotas no app e registre as entradas do layout:
+
+```ts
+// rotas
+{ path: 'design-system/gallery', loadChildren: () => import('@ngx-smz/core').then((m) => m.SMZ_DESIGN_SYSTEM_GALLERY_ROUTES) }
+
+// providers
+import { SMZ_GALLERY_ENTRIES } from '@ngx-smz/core';
+import { SMZ_LAYOUT_GALLERY_ENTRIES } from '@ngx-smz/layout';
+
+{ provide: SMZ_GALLERY_ENTRIES, multi: true, useValue: SMZ_LAYOUT_GALLERY_ENTRIES }
+```
+
+Entradas `layout-*` (`LAYOUT_GALLERY_MANIFEST`), abertas em `design-system/gallery/<id>`:
+
+| Entrada | Cenas |
+|---|---|
+| `layout-shell` | `static-inactive`, `overlay`, `overlay-active`, `no-sidebar`, `menu-horizontal`, `menu-slim`, `sidebar-width`, `content`, `preloader`, `loader`, `loader-square`, `route-full`, `route-topbar-only`, `route-menu-only`, `assistance` |
+| `layout-topbar` | `slots`, `profile`, `notifications` |
+| `layout-menu` | `horizontal`, `horizontal-open`, `slim`, `slim-hover`, `widths` |
+| `layout-footer` | `texts-and-images`, `slot` |
+| `layout-errors` | `error-buttons`, `access`, `notfound`, `notfound-links` |
+
+A galeria renderiza com o tema aplicado no app, então serve para ver o efeito de cada token `layout.*` sem navegar pelo app inteiro. O que depende da largura da viewport (menu móvel da topbar, gaveta) não aparece na galeria e precisa das capturas do app.
+
+## Lista de conferência
+
+- [ ] `@ngx-smz/ui-kit`, `@ngx-smz/core` e `@ngx-smz/layout` em `>=21.10.0-0`.
+- [ ] `NewAthenaProviderModule`, `AthenaLayoutModule`, `HephaestusProviderModule` e os `*LayoutModule` removidos dos providers e dos imports.
+- [ ] `configureSmzUILayout()` com os cinco signals obrigatórios e `.build()`.
+- [ ] `<smz-ui-*-layout>` trocado por `<app-layout>`, sem `<router-outlet>` dentro.
+- [ ] Menu em `withSidebar`; perfil em `Topbar.features`; notificações em `Topbar.showNotifications`.
+- [ ] Slots `headerExtras`, `headerExtrasLandscape`, `headerExtrasPortrait` e `footerExtras` movidos para dentro de `<app-layout>`.
+- [ ] Todos os campos de `SmzLayoutsConfig` e do layout específico revistos pela tabela; os "sem equivalente" tratados.
+- [ ] `withLoader()` e `withToast()` chamados se o app dependia do loader e do toast do `smz-ui-outlet`; `<smz-ui-block>` e `<smz-export-dialog>` no componente raiz, se usados.
+- [ ] Fechamento de diálogos e registro de logs em `NavigationEnd` reimplementados, se o app dependia deles.
+- [ ] `data.layout` das rotas sem `mode: 'custom'`; rotas que contavam com o padrão `'2em'` de `contentPadding` conferidas.
+- [ ] `layout.scss` importado; `legacy-layout.scss` removido depois que a busca por variáveis legadas zerar.
+- [ ] Arquivo de tema criado (`defineSmzTheme`, com `extends` de um preset) e aplicado (`SmzUiBuilder.setTheme` ou `provideSmzTheme`).
+- [ ] CSS do app sobre seletores do layout legado convertido em tokens `layout.*`.
+- [ ] `SmzContentTheme`, `ColorSchemaDefinition`, `ThemeManagerService.createCss` e ações `UiAthenaActions`/`UiHephaestusActions` sem uso no app.
+- [ ] Capturas antes e depois comparadas nas mesmas rotas e larguras; diferenças restantes explicadas pela seção "O que muda de propósito".

@@ -17,8 +17,8 @@ function noop(): void {}
 /**
  * Galeria: topbar isolada (`app-topbar`), um caso por combinação do contrato `Topbar`. O título da página e
  * o botão voltar dependem de `PageTitleService` e `NavigationService`; o palco os fixa por `pageTitle` e
- * `canGoBack`. Os menus de perfil (popup) ficam fechados. `showConfigurator` fica de fora: o `AppConfigurator`
- * chama `SmzThemeService.reset()` ao nascer e apagaria as sobrescritas de tema feitas pela galeria.
+ * `canGoBack`. Os menus de perfil (popup) ficam fechados. `showConfigurator` fica na entrada
+ * `layout-configurator`, que abre o painel.
  *
  * Cenas: `slots` (conteúdo extra por template: `headerExtras` e a variante por orientação; o palco entrega os
  * templates direto à topbar, como `<app-layout>` faz com os que recebe por projeção), `profile` (mensagem e nome do

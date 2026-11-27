@@ -7,6 +7,7 @@ import { AccessPageComponent } from '../errors/access';
 import { ErrorPageComponent } from '../errors/error';
 import { ErrorPagesConfig, ErrorPagesConfigService } from '../errors/errors-pages-service';
 import { NotfoundPageComponent } from '../errors/notfound';
+import { AppConfigurator } from '../layout/component/app.configurator';
 import { AppFooter, Footer } from '../layout/component/app.footer';
 import { AppLayout } from '../layout/component/app.layout';
 import { AppSidebar } from '../layout/component/app.sidebar';
@@ -20,7 +21,7 @@ import type { LayoutLoader } from '../layout/component/app.loader';
 import { LayoutLoaderService } from '../layout/service/layout-loader.service';
 import { LayoutRouteData, RouteLayoutService } from '../layout/service/route-layout.service';
 
-export type SmzLayoutGalleryPiece = 'layout' | 'topbar' | 'sidebar' | 'footer' | 'error' | 'access' | 'notfound';
+export type SmzLayoutGalleryPiece = 'layout' | 'topbar' | 'sidebar' | 'footer' | 'configurator' | 'error' | 'access' | 'notfound';
 
 /** Configuração de um palco: os mesmos dados que o app entrega em `configureSmzUILayout()`, como valores simples. */
 export interface SmzLayoutGalleryStageConfig {
@@ -50,6 +51,7 @@ const PIECES: Record<SmzLayoutGalleryPiece, Type<unknown>> = {
   topbar: AppTopbar,
   sidebar: AppSidebar,
   footer: AppFooter,
+  configurator: AppConfigurator,
   error: ErrorPageComponent,
   access: AccessPageComponent,
   notfound: NotfoundPageComponent,

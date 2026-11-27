@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { SmzPalette, SmzThemeService } from '@ngx-smz/ui-kit';
+import { DEMOS_DEFAULT_PRESET, DemosThemePresetService } from './theme-preset.service';
 
 interface PrimaryOption { name: string; palette: SmzPalette; }
 type Radius = 'sharp' | 'default' | 'round';
@@ -34,7 +35,8 @@ const DENSITIES: Record<Density, Record<string, string>> = {
 };
 
 /**
- * Seletor de tema do demo: modo claro/escuro, cor primaria, raio e densidade.
+ * Seletor de tema do demo: preset de base, modo claro/escuro, cor primaria, raio e densidade.
+ * O preset fica dentro do painel (fechado por padrão): o cabeçalho não ganha nenhum elemento visível.
  * Serve para percorrer todas as paginas do demo e conferir os componentes em cada combinacao.
  */
 @Component({
@@ -51,6 +53,14 @@ const DENSITIES: Record<Density, Record<string, string>> = {
 
     @if (open()) {
       <div class="absolute right-0 top-10 z-50 w-72 rounded-overlay border border-ui-line bg-ui-surface-2 p-4 text-ui-fg shadow-overlay" data-testid="theme-panel">
+        <p class="mb-2 text-ui-sm font-semibold text-ui-fg-muted">Preset</p>
+        <div class="mb-4 flex flex-wrap gap-1" data-testid="theme-preset-selector">
+          @for (name of presets.names; track name) {
+            <button type="button" class="flex-1 rounded-control border px-2 py-1 text-ui-sm" [attr.data-testid]="'theme-preset-' + name" [attr.aria-pressed]="presets.selected() === name"
+              [class]="presets.selected() === name ? 'border-ui-primary bg-ui-primary text-ui-on-primary' : 'border-ui-line-strong'" (click)="presets.select(name)">{{ name }}</button>
+          }
+        </div>
+
         <p class="mb-2 text-ui-sm font-semibold text-ui-fg-muted">Cor primária</p>
         <div class="mb-4 flex flex-wrap gap-2">
           <button type="button" class="h-6 w-6 rounded-full border border-ui-line-strong text-ui-xs"
@@ -87,6 +97,8 @@ const DENSITIES: Record<Density, Record<string, string>> = {
 })
 export class ThemeSwitcherComponent {
   private readonly theme = inject(SmzThemeService);
+  /** Preset de base do tema. O serviço aplica o preset guardado ao nascer, com o painel fechado. */
+  protected readonly presets = inject(DemosThemePresetService);
 
   protected readonly primaries = PRIMARIES;
   protected readonly radii: Radius[] = ['sharp', 'default', 'round'];
@@ -102,7 +114,10 @@ export class ThemeSwitcherComponent {
   protected setPrimary(primary: string): void { this.update({ primary }); }
   protected setRadius(radius: Radius): void { this.update({ radius }); }
   protected setDensity(density: Density): void { this.update({ density }); }
-  protected resetAll(): void { this.update({ ...DEFAULT_STATE }); }
+  protected resetAll(): void {
+    this.presets.select(DEMOS_DEFAULT_PRESET);
+    this.update({ ...DEFAULT_STATE });
+  }
 
   private update(patch: Partial<ThemeState>): void {
     this.state.update((current) => ({ ...current, ...patch }));

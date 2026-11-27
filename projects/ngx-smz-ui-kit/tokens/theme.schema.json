@@ -8397,6 +8397,10 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso de fonte do título da página na topbar. Padrão: 500."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do título da página na topbar. Padrão: {color.fg.default}."
                     }
                   }
                 },
@@ -18613,6 +18617,10 @@
                         "fontWeight": {
                           "type": "string",
                           "description": "Peso de fonte do título da página na topbar. Padrão: 500."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do título da página na topbar. Padrão: {color.fg.default}."
                         }
                       }
                     },
@@ -28831,6 +28839,10 @@
                         "fontWeight": {
                           "type": "string",
                           "description": "Peso de fonte do título da página na topbar. Padrão: 500."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do título da página na topbar. Padrão: {color.fg.default}."
                         }
                       }
                     },

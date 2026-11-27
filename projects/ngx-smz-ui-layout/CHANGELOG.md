@@ -6,6 +6,38 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.29 — casca no contrato de tema e paridade com os layouts do core (smarza/ng-smz#99)
+
+### Adicionado
+
+- **Tokens `layout.*` e `layoutErrors.*`**: topbar (altura, fundo, marca, título, ações, perfil, separador), sidebar (largura, fundo, sombra), menu lateral, rodapé, máscara, tipografia do conteúdo, pré-carregamento e páginas de erro. O padrão de cada token reproduz o valor que estava fixo.
+- **Modos de menu** `horizontal` (barra abaixo da topbar; vira a gaveta abaixo de 992px) e `slim` (só ícones, com rótulo e submenu ao lado), e **largura da sidebar pela configuração**: `.withMenu({ menuMode, sidebarWidth, sidebarSlimWidth })`.
+- **Slots por template** em `<app-layout>`: `headerExtras` (com as variantes `headerExtrasLandscape` e `headerExtrasPortrait`) e `footerExtras`, por `ng-template smzTemplate`.
+- **Rodapé** com texto livre dos dois lados (`leftSideText`, `rightSideText`) e lista de imagens de marca (`rightSideImages`, `rightSideImageStyleClass`).
+- **Perfil** com nome do usuário e mensagem (`features[].username`, `profileMessage`: valor fixo, Signal ou Observable) e **sino de notificações** do core na topbar (`showNotifications`).
+- **Loader inicial, toast e assistência montados pela casca**, só quando pedidos: `.withLoader()`, `.withToast()`, `.withAssistance()`. `LayoutLoaderService` mostra e esconde o loader por código.
+- **Layout por rota**: `data.layout` com `mode` (`full`, `menu-only`, `topbar-only`, `none`), `hideFooter`, `contentPadding` e `contentStyleClass`.
+- Páginas da casca na galeria de referência para tudo isso.
+
+### Alterado
+
+- **Sem mudança visual para quem não mexe na configuração**: todo recurso novo nasce desligado e as capturas existentes da galeria não mudaram.
+- **Configurador** (`app-configurator`): as paletas vêm dos primitivos do tema e a escolha é aplicada pelo motor de tema. Ele deixa de apagar as variáveis `--smz-*` que outra parte do app tenha definido. O fundo do painel passa a seguir o modo do app, e não a preferência do sistema.
+- **Variáveis do vocabulário antigo** (`--surface-a`…`--surface-f`, `--surface-ground`, `--surface-section`, em `legacy-layout.scss`) seguem o tema e o modo escuro, em vez de um hexadecimal fixo. No modo claro, `--surface-ground` passa de `#f1f5f9` para a superfície 0 do tema (`#f8fafc` no preset padrão).
+- A casca não lê mais as variáveis legadas; `html` usa o tamanho de texto do tema (continua 14px no preset padrão).
+
+### Removido
+
+- Classes de transição do Vue em `_menu.scss`, as variáveis `--code-background` e `--code-color` (ninguém as lia) e a regra `.landing-wrapper`, que era do app de origem do template.
+- Constante interna `PRIMARY_PALETTES` (não fazia parte da API pública).
+
+### Diferente dos layouts antigos, de propósito
+
+- O menu `slim` mostra só o ícone, com rótulo e submenu ao lado; o `hephaestus` mostrava o rótulo embaixo do ícone.
+- O painel de assistência é mais simples (modo do menu, tema escuro e um componente do app).
+- O texto do perfil some abaixo de 992px.
+- Ficam sem equivalente por enquanto: o dock (pendente de confirmação de uso), o ícone configurável do botão de menu, o título da página em maiúsculas e o loader automático durante requisições. O guia de migração lista cada caso e o que fazer.
+
 ### 21.10.0-next.28
 
 - Versão alinhada aos outros pacotes. Sem mudança funcional; a migração da casca para tokens `layout.*` vem na próxima versão (smarza/ng-smz#99).

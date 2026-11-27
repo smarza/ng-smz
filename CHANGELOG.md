@@ -16,6 +16,23 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.29 — Design System: casca do layout em tokens, paridade com os layouts antigos e presets (ng-smz#99, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.29`. O detalhe da casca está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md) e o guia para quem usa os layouts antigos em [`docs/design-system/migracao-layout.md`](docs/design-system/migracao-layout.md).
+
+`@ngx-smz/ui-kit`:
+
+- **Presets do arquivo de tema**: `smzDefaultPreset`, `smzLegacyPrimePreset` (aproxima o tema Lara azul do PrimeNG usado com `ngx-smz-ui@17`), `smzAthenaPreset`, `smzHephaestusPreset` e o mapa `SMZ_THEME_PRESETS`. Um app usa um preset direto ou parte dele com `defineSmzTheme({ extends: … })`. Os pares de texto e fundo declarados no catálogo são testados em AA nos quatro, em claro e escuro. Ficam abaixo de AA, listados no teste: o verde de sucesso com texto branco (3,30:1, herdado do visual atual, decisão pendente) e o azul do `legacyPrime` com texto branco no modo claro (3,68:1, como no tema original do PrimeNG).
+- **Catálogo**: 1477 tokens de componente (grupos novos `layout`, `layoutErrors` e `configurator`) e 592 primitivos (209 tons novos das paletas que o configurador oferece).
+
+Demos, apps de vitrine e testes:
+
+- **Seletor de preset no demos**, dentro do painel de tema do cabeçalho. Sem escolha gravada o demos renderiza como antes.
+- **Apps `athena` e `hephaestus` migrados** para `<app-layout>` e para arquivo de tema; saem `theme.css`, `legacy-layout.scss` e as folhas `_custom-*.scss` que sobrescreviam seletores internos.
+- **Galeria**: 22 cenas novas da casca (modos de menu, slots, perfil, notificações, rodapé, loader, layout por rota, assistência, conteúdo, configurador) e capturas de três presets em cinco cenas (`e2e/design-system/preset-visual.spec.ts`). Nenhuma captura existente mudou.
+- **Gate de valores de estilo fixos em zero nas três bibliotecas.**
+- O job que regrava as referências visuais no CI passa a ter 60 minutos; a galeria espera um pouco mais antes de se declarar pronta para a captura.
+
 ### 21.10.0-next.28 — Design System: módulos do core em tokens de componente (ng-smz#98, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.28`. Os módulos com interface do `@ngx-smz/core` passam a ler tokens do arquivo de tema; o detalhe por módulo está no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).

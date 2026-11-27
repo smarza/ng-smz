@@ -7,5 +7,6 @@ export const LAYOUT_GALLERY_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'layout-topbar', label: 'Layout: topbar', group: 'layout', scenes: ['slots', 'profile', 'notifications'] },
   { id: 'layout-menu', label: 'Layout: menu lateral', group: 'layout', scenes: ['horizontal', 'horizontal-open', 'slim', 'slim-hover', 'widths'] },
   { id: 'layout-footer', label: 'Layout: rodapé', group: 'layout', scenes: ['texts-and-images', 'slot'] },
+  { id: 'layout-configurator', label: 'Layout: configurador', group: 'layout' },
   { id: 'layout-errors', label: 'Layout: páginas de erro', group: 'layout', scenes: ['error-buttons', 'access', 'notfound', 'notfound-links'] },
 ];

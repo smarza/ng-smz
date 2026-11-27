@@ -89,6 +89,7 @@
     .layout-topbar-page-title {
         font-size: var(--smz-layout-topbar-title-font-size, 1.25rem);
         font-weight: var(--smz-layout-topbar-title-font-weight, 500);
+        color: var(--smz-layout-topbar-title-color, var(--smz-fg));
         margin-left: 0.5rem;
     }
 

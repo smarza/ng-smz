@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.29 (smarza/ng-smz#99)
+
+### Depreciado
+
+- **Aviso em desenvolvimento nos layouts `athena`, `new-athena` e `hephaestus`**: na primeira vez em que um deles é criado em modo de desenvolvimento, o console avisa que o layout sai na 22.0 e aponta para `<app-layout>` do `@ngx-smz/layout` e para o guia `docs/design-system/migracao-layout.md`. Nada muda em produção.
+
 ### 21.10.0-next.28 — módulos do core em tokens de componente (smarza/ng-smz#98)
 
 ### Adicionado

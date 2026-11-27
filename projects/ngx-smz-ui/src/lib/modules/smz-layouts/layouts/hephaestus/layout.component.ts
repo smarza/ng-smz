@@ -8,6 +8,7 @@ import { UiHephaestusActions } from './state/ui-layout.actions';
 import { UiHephaestusSelectors } from './state/ui-layout.selectors';
 import { HephaestusLayout } from './layout.config';
 import { SmzNotification } from '../../core/models/notifications';
+import { warnSmzLegacyLayoutDeprecated } from '../../core/functions/legacy-layout-deprecation';
 import { SidebarState } from '../../core/models/sidebar-states';
 import { MenuType } from '../../core/models/menu-types';
 import { GlobalInjector } from '../../../../common/services/global-injector';
@@ -37,6 +38,7 @@ export class HephaestusLayoutComponent implements OnInit, AfterContentInit {
   public sideBarStateActive = SidebarState.ACTIVE;
 
   constructor(public readonly layout: HephaestusLayout, public readonly routerListener: RouterDataListenerService, private store: Store, public cdr: ChangeDetectorRef) {
+    warnSmzLegacyLayoutDeprecated('hephaestus');
     this.store.dispatch(new LayoutUiActions.Initialize());
     this.store.dispatch(new UiHephaestusActions.Initialize(layout));
 

@@ -28,8 +28,7 @@ export const SMZ_TOKEN_GALLERY_ENTRIES: Record<string, string[]> = {
   'gauge': ['smz-gauge'],
   'layout': ['layout-shell', 'layout-topbar', 'layout-menu', 'layout-footer'],
   'layout-errors': ['layout-errors'],
-  // Sem entrada na galeria por enquanto: o painel do configurador abre a partir da topbar do app.
-  'configurator': [],
+  'configurator': ['layout-configurator'],
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
   'access': [],

@@ -43,6 +43,7 @@ export const LAYOUT_TOKENS = {
     title: {
       fontSize: dimension('1.25rem', 'Tamanho de fonte do título da página na topbar.'),
       fontWeight: fontWeight('500', 'Peso de fonte do título da página na topbar.'),
+      color: color('{color.fg.default}', 'Texto do título da página na topbar.'),
     },
     separator: {
       borderColor: color('{color.line.default}', 'Cor do separador vertical entre a marca e a navegação da topbar.'),
