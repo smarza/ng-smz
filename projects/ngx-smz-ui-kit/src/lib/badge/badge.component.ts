@@ -1,6 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { SMZ_SOLID_TONE, SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } from '../core/severity';
+import { SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } from '../core/severity';
 import { smzCx } from '../core/variants';
+
+/** Fundo e texto do badge por severidade. Strings literais para o Tailwind encontrar no scan. */
+const BADGE_TONE: Record<SmzSeverity, string> = {
+  primary: 'bg-ui-badge-primary text-ui-badge-primary',
+  secondary: 'bg-ui-badge-secondary text-ui-badge-secondary',
+  success: 'bg-ui-badge-success text-ui-badge-success',
+  warning: 'bg-ui-badge-warning text-ui-badge-warning',
+  danger: 'bg-ui-badge-danger text-ui-badge-danger',
+};
 
 /** Contador/etiqueta pequena. Substitui o `p-badge` do PrimeNG. */
 @Component({
@@ -15,8 +24,8 @@ export class SmzBadgeComponent {
 
   protected readonly classes = computed(() =>
     smzCx(
-      'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-ui text-ui-xs font-medium',
-      SMZ_SOLID_TONE[smzNormalizeSeverity(this.severity())],
+      'inline-flex h-ui-badge min-w-ui-badge-min items-center justify-center rounded-ui-badge px-ui-badge-x font-ui text-ui-badge-size font-ui-badge',
+      BADGE_TONE[smzNormalizeSeverity(this.severity())],
     ),
   );
 }

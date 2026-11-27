@@ -21,7 +21,7 @@ export class SmzSkeletonComponent {
 
   protected readonly classes = computed(() =>
     this.shape() === 'circle'
-      ? 'block animate-pulse rounded-full bg-ui-surface-3'
-      : 'block animate-pulse rounded-control bg-ui-surface-3',
+      ? 'block animate-pulse rounded-ui-skeleton-circle bg-ui-skeleton'
+      : 'block animate-pulse rounded-ui-skeleton bg-ui-skeleton',
   );
 }

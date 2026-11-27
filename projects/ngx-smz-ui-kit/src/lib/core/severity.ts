@@ -17,7 +17,11 @@ export function smzNormalizeSeverity(value: string | null | undefined, fallback:
   return (value in SMZ_SOLID_TONE ? value : fallback) as SmzSeverity;
 }
 
-/** Fundo solido por severidade (badge, tag). Strings literais para o Tailwind encontrar no scan. */
+/**
+ * Fundo solido por severidade. Strings literais para o Tailwind encontrar no scan.
+ *
+ * @deprecated Badge e tag usam os tokens de componente proprios (`badge.<severidade>.*`, `tag.<severidade>.*`). Mantido para apps que importam o mapa.
+ */
 export const SMZ_SOLID_TONE: Record<SmzSeverity, string> = {
   primary: 'bg-ui-primary text-ui-on-primary',
   secondary: 'bg-ui-surface-3 text-ui-fg',
@@ -26,7 +30,11 @@ export const SMZ_SOLID_TONE: Record<SmzSeverity, string> = {
   danger: 'bg-ui-danger text-ui-on-danger',
 };
 
-/** Fundo suave com borda por severidade (message). */
+/**
+ * Fundo suave com borda por severidade.
+ *
+ * @deprecated A mensagem usa os tokens de componente proprios (`message.<severidade>.*`). Mantido para apps que importam o mapa.
+ */
 export const SMZ_SOFT_TONE: Record<SmzSeverity, string> = {
   primary: 'border-ui-primary/30 bg-ui-primary/10 text-ui-primary',
   secondary: 'border-ui-line bg-ui-surface-3 text-ui-fg',

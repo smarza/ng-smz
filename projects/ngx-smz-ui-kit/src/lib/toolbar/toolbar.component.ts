@@ -6,7 +6,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'toolbar',
-    class: 'flex flex-wrap items-center justify-between gap-2 rounded-control border border-ui-line bg-ui-surface-1 p-3 font-ui text-ui-fg',
+    'data-smz-part': 'root',
+    class: 'flex flex-wrap items-center justify-between gap-ui-toolbar rounded-ui-toolbar border border-ui-toolbar bg-ui-toolbar p-ui-toolbar font-ui text-ui-toolbar',
   },
   template: '<ng-content />',
 })

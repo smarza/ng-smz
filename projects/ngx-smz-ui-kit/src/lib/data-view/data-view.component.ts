@@ -30,11 +30,11 @@ export type SmzDataViewLayout = 'list' | 'grid';
   selector: 'ui-data-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgTemplateOutlet, SmzPaginatorComponent],
-  host: { class: 'block font-ui text-ui-fg' },
+  host: { class: 'block font-ui text-ui-data-view' },
   template: `
-    <div [ngClass]="styleClass()">
+    <div data-smz-part="root" [ngClass]="styleClass()">
       @if (headerTemplate(); as headerTpl) {
-        <div class="mb-3"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
+        <div data-smz-part="header" class="mb-ui-data-view-header"><ng-container [ngTemplateOutlet]="headerTpl" /></div>
       }
       @if (pageItems().length > 0) {
         @if (layout() === 'grid' && gridTemplate()) {
@@ -51,7 +51,7 @@ export type SmzDataViewLayout = 'list' | 'grid';
         <ui-paginator [first]="first()" [rows]="rows()" [totalRecords]="filtered().length" [alwaysShow]="false" (pageChanged)="onPage($event.first)" />
       }
       @if (footerTemplate(); as footerTpl) {
-        <div class="mt-3"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
+        <div data-smz-part="footer" class="mt-ui-data-view-footer"><ng-container [ngTemplateOutlet]="footerTpl" /></div>
       }
     </div>
   `,

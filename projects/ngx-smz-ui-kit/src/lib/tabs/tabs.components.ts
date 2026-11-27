@@ -18,7 +18,7 @@ export type SmzTabValue = string | number;
 @Component({
   selector: 'ui-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block font-ui text-ui-fg' },
+  host: { 'data-smz-part': 'root', class: 'block font-ui text-ui-tabs' },
   template: '<ng-content />',
 })
 export class SmzTabsComponent {
@@ -35,7 +35,7 @@ export class SmzTabsComponent {
 @Component({
   selector: 'ui-tab-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { role: 'tablist', class: 'flex flex-wrap border-b border-ui-line' },
+  host: { role: 'tablist', 'data-smz-part': 'list', class: 'flex flex-wrap border-b border-ui-tabs-list' },
   template: '<ng-content />',
 })
 export class SmzTabListComponent {
@@ -46,6 +46,8 @@ export class SmzTabListComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'tab',
+    'data-smz-part': 'tab',
+    '[attr.data-state]': 'active() ? "active" : "inactive"',
     '[attr.aria-selected]': 'active()',
     '[attr.aria-disabled]': 'disabled() || null',
     '[attr.tabindex]': 'disabled() ? -1 : 0',
@@ -64,9 +66,10 @@ export class SmzTabComponent {
   protected readonly active = computed(() => this.tabs.value() === this.value());
   protected readonly classes = computed(
     () =>
-      'inline-flex -mb-px items-center gap-2 border-b-2 px-4 py-3 text-ui-md font-medium transition-colors duration-ui focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-focus ' +
-      (this.disabled() ? 'cursor-not-allowed opacity-50 ' : 'cursor-pointer ') +
-      (this.active() ? 'border-ui-primary text-ui-primary' : 'border-transparent text-ui-fg-muted hover:text-ui-fg'),
+      'inline-flex -mb-px items-center gap-ui-tabs-tab border-b-2 px-ui-tabs-tab-x py-ui-tabs-tab-y text-ui-tabs-tab-size font-ui-tabs-tab transition-colors duration-ui-tabs-tab ' +
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-tabs-tab-focus ' +
+      (this.disabled() ? 'cursor-not-allowed opacity-ui-tabs-tab-disabled ' : 'cursor-pointer ') +
+      (this.active() ? 'border-ui-tabs-tab-active text-ui-tabs-tab-active' : 'border-ui-tabs-tab text-ui-tabs-tab hover:text-ui-tabs-tab-hover'),
   );
 
   protected activate(event?: Event): void {
@@ -78,7 +81,7 @@ export class SmzTabComponent {
 @Component({
   selector: 'ui-tab-panels',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block pt-4' },
+  host: { 'data-smz-part': 'panels', class: 'block pt-ui-tabs-panels' },
   template: '<ng-content />',
 })
 export class SmzTabPanelsComponent {

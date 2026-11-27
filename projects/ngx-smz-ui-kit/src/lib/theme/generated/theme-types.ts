@@ -297,6 +297,52 @@ export interface SmzSemanticTheme {
 
 /** Camada de componente do arquivo de tema: partes e estados de cada componente. */
 export interface SmzComponentsTheme {
+  accordion?: {
+    /** Raio do acordeão. Padrão: `{radius.control}`. Variável CSS: `--smz-accordion-radius`. */
+    radius?: string;
+    /** Texto do acordeão. Padrão: `{color.fg.default}`. Variável CSS: `--smz-accordion-color`. */
+    color?: string;
+    /** Borda do acordeão. Padrão: `{color.line.default}`. Variável CSS: `--smz-accordion-border-color`. */
+    borderColor?: string;
+    panel?: {
+      /** Divisor entre os painéis do acordeão. Padrão: `{color.line.default}`. Variável CSS: `--smz-accordion-panel-border-color`. */
+      borderColor?: string;
+    };
+    header?: {
+      /** Espaço entre o título e a seta do cabeçalho do acordeão. Padrão: `0.5rem`. Variável CSS: `--smz-accordion-header-gap`. */
+      gap?: string;
+      /** Padding horizontal do cabeçalho do acordeão. Padrão: `1rem`. Variável CSS: `--smz-accordion-header-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do cabeçalho do acordeão. Padrão: `0.75rem`. Variável CSS: `--smz-accordion-header-padding-y`. */
+      paddingY?: string;
+      /** Tamanho de fonte do cabeçalho do acordeão. Padrão: `{text.md}`. Variável CSS: `--smz-accordion-header-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do cabeçalho do acordeão. Padrão: `500`. Variável CSS: `--smz-accordion-header-font-weight`. */
+      fontWeight?: string;
+      /** Fundo do cabeçalho do acordeão. Padrão: `{color.surface.1}`. Variável CSS: `--smz-accordion-header-background`. */
+      background?: string;
+      /** Duração da transição de cor do cabeçalho e do giro da seta do acordeão. Padrão: `{duration.default}`. Variável CSS: `--smz-accordion-header-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo do cabeçalho do acordeão sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-accordion-header-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do cabeçalho do acordeão. Padrão: `{color.focus}`. Variável CSS: `--smz-accordion-header-focus-ring-color`. */
+        ringColor?: string;
+      };
+      icon?: {
+        /** Seta do cabeçalho do acordeão. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-accordion-header-icon-color`. */
+        color?: string;
+      };
+    };
+    content?: {
+      /** Padding horizontal do conteúdo do painel do acordeão. Padrão: `1rem`. Variável CSS: `--smz-accordion-content-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do conteúdo do painel do acordeão. Padrão: `0.75rem`. Variável CSS: `--smz-accordion-content-padding-y`. */
+      paddingY?: string;
+    };
+  };
   autoComplete?: {
     field?: {
       /** Altura do campo do auto-complete. Padrão: `{input.md.height}`. Variável CSS: `--smz-auto-complete-field-height`. */
@@ -395,6 +441,68 @@ export interface SmzComponentsTheme {
     empty?: {
       /** Texto da mensagem de lista vazia do auto-complete. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-auto-complete-empty-color`. */
       color?: string;
+    };
+  };
+  badge?: {
+    /** Altura do badge. Padrão: `1.25rem`. Variável CSS: `--smz-badge-height`. */
+    height?: string;
+    /** Largura mínima do badge. Padrão: `1.25rem`. Variável CSS: `--smz-badge-min-width`. */
+    minWidth?: string;
+    /** Padding horizontal do badge. Padrão: `0.375rem`. Variável CSS: `--smz-badge-padding-x`. */
+    paddingX?: string;
+    /** Raio do badge. Padrão: `{radius.pill}`. Variável CSS: `--smz-badge-radius`. */
+    radius?: string;
+    /** Tamanho de fonte do badge. Padrão: `{text.xs}`. Variável CSS: `--smz-badge-font-size`. */
+    fontSize?: string;
+    /** Peso da fonte do badge. Padrão: `500`. Variável CSS: `--smz-badge-font-weight`. */
+    fontWeight?: string;
+    overlay?: {
+      /** Altura do badge sobreposto a um elemento (`smzBadge`). Padrão: `1rem`. Variável CSS: `--smz-badge-overlay-height`. */
+      height?: string;
+      /** Largura mínima do badge sobreposto a um elemento (`smzBadge`). Padrão: `1rem`. Variável CSS: `--smz-badge-overlay-min-width`. */
+      minWidth?: string;
+      /** Padding horizontal do badge sobreposto a um elemento (`smzBadge`). Padrão: `0.25rem`. Variável CSS: `--smz-badge-overlay-padding-x`. */
+      paddingX?: string;
+    };
+    primary?: {
+      /** Fundo do badge primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-badge-primary-background`. */
+      background?: string;
+      /** Texto do badge primário. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-badge-primary-color`. */
+      color?: string;
+    };
+    secondary?: {
+      /** Fundo do badge secundário. Padrão: `{color.surface.3}`. Variável CSS: `--smz-badge-secondary-background`. */
+      background?: string;
+      /** Texto do badge secundário. Padrão: `{color.fg.default}`. Variável CSS: `--smz-badge-secondary-color`. */
+      color?: string;
+    };
+    danger?: {
+      /** Fundo do badge de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-badge-danger-background`. */
+      background?: string;
+      /** Texto do badge de perigo. Padrão: `{color.danger.contrast}`. Variável CSS: `--smz-badge-danger-color`. */
+      color?: string;
+    };
+    success?: {
+      /** Fundo do badge de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-badge-success-background`. */
+      background?: string;
+      /** Texto do badge de sucesso. Padrão: `{color.success.contrast}`. Variável CSS: `--smz-badge-success-color`. */
+      color?: string;
+    };
+    warning?: {
+      /** Fundo do badge de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-badge-warning-background`. */
+      background?: string;
+      /** Texto do badge de alerta. Padrão: `{color.warning.contrast}`. Variável CSS: `--smz-badge-warning-color`. */
+      color?: string;
+    };
+  };
+  blockUi?: {
+    mask?: {
+      /** Fundo da máscara de bloqueio. Padrão: `color-mix(in srgb, {color.fg.default} 30%, transparent)`. Variável CSS: `--smz-block-ui-mask-background`. */
+      background?: string;
+      /** Texto e ícone do conteúdo sobre a máscara de bloqueio. Padrão: `{color.surface.1}`. Variável CSS: `--smz-block-ui-mask-color`. */
+      color?: string;
+      /** Ordem de empilhamento da máscara de bloqueio dentro do elemento bloqueado. Padrão: `1000`. Variável CSS: `--smz-block-ui-mask-z-index`. */
+      zIndex?: string;
     };
   };
   button?: {
@@ -641,6 +749,34 @@ export interface SmzComponentsTheme {
       };
     };
   };
+  card?: {
+    /** Raio do cartão. Padrão: `{radius.card}`. Variável CSS: `--smz-card-radius`. */
+    radius?: string;
+    /** Tamanho de fonte do cartão. Padrão: `{text.md}`. Variável CSS: `--smz-card-font-size`. */
+    fontSize?: string;
+    /** Fundo do cartão. Padrão: `{color.surface.1}`. Variável CSS: `--smz-card-background`. */
+    background?: string;
+    /** Texto do cartão. Padrão: `{color.fg.default}`. Variável CSS: `--smz-card-color`. */
+    color?: string;
+    /** Sombra do cartão. Padrão: `{shadow.card}`. Variável CSS: `--smz-card-shadow`. */
+    shadow?: string;
+    body?: {
+      /** Espaço entre o título, o subtítulo, o conteúdo e o rodapé do cartão. Padrão: `0.5rem`. Variável CSS: `--smz-card-body-gap`. */
+      gap?: string;
+      /** Padding do corpo do cartão. Padrão: `1.25rem`. Variável CSS: `--smz-card-body-padding`. */
+      padding?: string;
+    };
+    title?: {
+      /** Tamanho de fonte do título do cartão. Padrão: `{text.xl}`. Variável CSS: `--smz-card-title-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do título do cartão. Padrão: `600`. Variável CSS: `--smz-card-title-font-weight`. */
+      fontWeight?: string;
+    };
+    subtitle?: {
+      /** Texto do subtítulo do cartão. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-card-subtitle-color`. */
+      color?: string;
+    };
+  };
   checkbox?: {
     /** Espaço entre a caixa do checkbox e o rótulo. Padrão: `0.5rem`. Variável CSS: `--smz-checkbox-gap`. */
     gap?: string;
@@ -701,6 +837,18 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do seletor de cor desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-color-picker-disabled-opacity`. */
       opacity?: string;
+    };
+  };
+  dataView?: {
+    /** Texto do data-view. Padrão: `{color.fg.default}`. Variável CSS: `--smz-data-view-color`. */
+    color?: string;
+    header?: {
+      /** Espaço abaixo do cabeçalho do data-view. Padrão: `0.75rem`. Variável CSS: `--smz-data-view-header-margin`. */
+      margin?: string;
+    };
+    footer?: {
+      /** Espaço acima do rodapé do data-view. Padrão: `0.75rem`. Variável CSS: `--smz-data-view-footer-margin`. */
+      margin?: string;
     };
   };
   datePicker?: {
@@ -993,6 +1141,20 @@ export interface SmzComponentsTheme {
         /** Espaço entre os botões de rejeitar e aceitar da confirmação. Padrão: `0.5rem`. Variável CSS: `--smz-dialog-confirm-actions-gap`. */
         gap?: string;
       };
+    };
+  };
+  divider?: {
+    /** Cor da linha do divisor. Padrão: `{color.line.default}`. Variável CSS: `--smz-divider-background`. */
+    background?: string;
+    /** Espessura da linha do divisor. Padrão: `1px`. Variável CSS: `--smz-divider-size`. */
+    size?: string;
+    horizontal?: {
+      /** Margem acima e abaixo do divisor horizontal. Padrão: `1rem`. Variável CSS: `--smz-divider-horizontal-margin`. */
+      margin?: string;
+    };
+    vertical?: {
+      /** Margem à esquerda e à direita do divisor vertical. Padrão: `0.75rem`. Variável CSS: `--smz-divider-vertical-margin`. */
+      margin?: string;
     };
   };
   drawer?: {
@@ -1503,6 +1665,60 @@ export interface SmzComponentsTheme {
       background?: string;
     };
   };
+  message?: {
+    /** Espaço entre o ícone e o texto da mensagem. Padrão: `0.5rem`. Variável CSS: `--smz-message-gap`. */
+    gap?: string;
+    /** Raio da mensagem. Padrão: `{radius.control}`. Variável CSS: `--smz-message-radius`. */
+    radius?: string;
+    /** Espessura da borda da mensagem. Padrão: `1px`. Variável CSS: `--smz-message-border-width`. */
+    borderWidth?: string;
+    /** Padding horizontal da mensagem. Padrão: `0.75rem`. Variável CSS: `--smz-message-padding-x`. */
+    paddingX?: string;
+    /** Padding vertical da mensagem. Padrão: `0.5rem`. Variável CSS: `--smz-message-padding-y`. */
+    paddingY?: string;
+    /** Tamanho de fonte da mensagem. Padrão: `{text.md}`. Variável CSS: `--smz-message-font-size`. */
+    fontSize?: string;
+    primary?: {
+      /** Borda da mensagem primário. Padrão: `color-mix(in srgb, {color.primary.default} 30%, transparent)`. Variável CSS: `--smz-message-primary-border-color`. */
+      borderColor?: string;
+      /** Fundo da mensagem primário. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-message-primary-background`. */
+      background?: string;
+      /** Texto e ícone da mensagem primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-message-primary-color`. */
+      color?: string;
+    };
+    secondary?: {
+      /** Borda da mensagem secundário. Padrão: `{color.line.default}`. Variável CSS: `--smz-message-secondary-border-color`. */
+      borderColor?: string;
+      /** Fundo da mensagem secundário. Padrão: `{color.surface.3}`. Variável CSS: `--smz-message-secondary-background`. */
+      background?: string;
+      /** Texto e ícone da mensagem secundário. Padrão: `{color.fg.default}`. Variável CSS: `--smz-message-secondary-color`. */
+      color?: string;
+    };
+    danger?: {
+      /** Borda da mensagem de perigo. Padrão: `color-mix(in srgb, {color.danger.default} 30%, transparent)`. Variável CSS: `--smz-message-danger-border-color`. */
+      borderColor?: string;
+      /** Fundo da mensagem de perigo. Padrão: `color-mix(in srgb, {color.danger.default} 10%, transparent)`. Variável CSS: `--smz-message-danger-background`. */
+      background?: string;
+      /** Texto e ícone da mensagem de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-message-danger-color`. */
+      color?: string;
+    };
+    success?: {
+      /** Borda da mensagem de sucesso. Padrão: `color-mix(in srgb, {color.success.default} 30%, transparent)`. Variável CSS: `--smz-message-success-border-color`. */
+      borderColor?: string;
+      /** Fundo da mensagem de sucesso. Padrão: `color-mix(in srgb, {color.success.default} 10%, transparent)`. Variável CSS: `--smz-message-success-background`. */
+      background?: string;
+      /** Texto e ícone da mensagem de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-message-success-color`. */
+      color?: string;
+    };
+    warning?: {
+      /** Borda da mensagem de alerta. Padrão: `color-mix(in srgb, {color.warning.default} 40%, transparent)`. Variável CSS: `--smz-message-warning-border-color`. */
+      borderColor?: string;
+      /** Fundo da mensagem de alerta. Padrão: `color-mix(in srgb, {color.warning.default} 10%, transparent)`. Variável CSS: `--smz-message-warning-background`. */
+      background?: string;
+      /** Texto e ícone da mensagem de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-message-warning-color`. */
+      color?: string;
+    };
+  };
   multiSelect?: {
     trigger?: {
       /** Altura do campo do multi-select. Padrão: `{input.md.height}`. Variável CSS: `--smz-multi-select-trigger-height`. */
@@ -1623,6 +1839,124 @@ export interface SmzComponentsTheme {
     empty?: {
       /** Texto da mensagem de lista vazia do multi-select. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-multi-select-empty-color`. */
       color?: string;
+    };
+  };
+  paginator?: {
+    /** Espaço entre os botões do paginador. Padrão: `0.25rem`. Variável CSS: `--smz-paginator-gap`. */
+    gap?: string;
+    /** Padding vertical do paginador. Padrão: `0.5rem`. Variável CSS: `--smz-paginator-padding-y`. */
+    paddingY?: string;
+    /** Tamanho de fonte do paginador. Padrão: `{text.sm}`. Variável CSS: `--smz-paginator-font-size`. */
+    fontSize?: string;
+    /** Texto do paginador. Padrão: `{color.fg.default}`. Variável CSS: `--smz-paginator-color`. */
+    color?: string;
+    report?: {
+      /** Texto do relatório de página do paginador. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-paginator-report-color`. */
+      color?: string;
+    };
+    button?: {
+      /** Altura dos botões de página e de navegação do paginador. Padrão: `{control.height.lg}`. Variável CSS: `--smz-paginator-button-height`. */
+      height?: string;
+      /** Raio dos botões do paginador. Padrão: `{radius.pill}`. Variável CSS: `--smz-paginator-button-radius`. */
+      radius?: string;
+      /** Padding horizontal dos botões do paginador. Padrão: `0.5rem`. Variável CSS: `--smz-paginator-button-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte dos botões do paginador. Padrão: `{text.sm}`. Variável CSS: `--smz-paginator-button-font-size`. */
+      fontSize?: string;
+      /** Texto e ícone dos botões do paginador. Padrão: `{color.fg.default}`. Variável CSS: `--smz-paginator-button-color`. */
+      color?: string;
+      /** Duração da transição de cor dos botões do paginador. Padrão: `{duration.default}`. Variável CSS: `--smz-paginator-button-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo do botão do paginador sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-paginator-button-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do botão do paginador. Padrão: `{color.focus}`. Variável CSS: `--smz-paginator-button-focus-ring-color`. */
+        ringColor?: string;
+      };
+      disabled?: {
+        /** Opacidade do botão de navegação desabilitado do paginador. Padrão: `0.4`. Variável CSS: `--smz-paginator-button-disabled-opacity`. */
+        opacity?: string;
+      };
+    };
+    page?: {
+      current?: {
+        /** Fundo do botão da página atual do paginador. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-paginator-page-current-background`. */
+        background?: string;
+        /** Texto do botão da página atual do paginador. Padrão: `{color.primary.default}`. Variável CSS: `--smz-paginator-page-current-color`. */
+        color?: string;
+        /** Peso da fonte do botão da página atual do paginador. Padrão: `500`. Variável CSS: `--smz-paginator-page-current-font-weight`. */
+        fontWeight?: string;
+      };
+    };
+  };
+  panel?: {
+    /** Raio do painel. Padrão: `{radius.card}`. Variável CSS: `--smz-panel-radius`. */
+    radius?: string;
+    /** Tamanho de fonte do painel. Padrão: `{text.md}`. Variável CSS: `--smz-panel-font-size`. */
+    fontSize?: string;
+    /** Fundo do painel. Padrão: `{color.surface.1}`. Variável CSS: `--smz-panel-background`. */
+    background?: string;
+    /** Texto do painel. Padrão: `{color.fg.default}`. Variável CSS: `--smz-panel-color`. */
+    color?: string;
+    /** Borda do painel. Padrão: `{color.line.default}`. Variável CSS: `--smz-panel-border-color`. */
+    borderColor?: string;
+    header?: {
+      /** Espaço entre o título e os ícones do cabeçalho do painel. Padrão: `0.5rem`. Variável CSS: `--smz-panel-header-gap`. */
+      gap?: string;
+      /** Padding horizontal do cabeçalho do painel. Padrão: `1rem`. Variável CSS: `--smz-panel-header-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do cabeçalho do painel. Padrão: `0.75rem`. Variável CSS: `--smz-panel-header-padding-y`. */
+      paddingY?: string;
+      /** Fundo do cabeçalho do painel. Padrão: `{color.surface.1}`. Variável CSS: `--smz-panel-header-background`. */
+      background?: string;
+      /** Divisor abaixo do cabeçalho do painel. Padrão: `{color.line.default}`. Variável CSS: `--smz-panel-header-border-color`. */
+      borderColor?: string;
+      hover?: {
+        /** Fundo do cabeçalho do painel sob o ponteiro, quando o cabeçalho inteiro recolhe o painel. Padrão: `{color.surface.3}`. Variável CSS: `--smz-panel-header-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do cabeçalho do painel, quando o cabeçalho inteiro recolhe o painel. Padrão: `{color.focus}`. Variável CSS: `--smz-panel-header-focus-ring-color`. */
+        ringColor?: string;
+      };
+    };
+    title?: {
+      /** Peso da fonte do título do painel. Padrão: `600`. Variável CSS: `--smz-panel-title-font-weight`. */
+      fontWeight?: string;
+    };
+    icons?: {
+      /** Espaço entre os ícones do cabeçalho do painel. Padrão: `0.25rem`. Variável CSS: `--smz-panel-icons-gap`. */
+      gap?: string;
+    };
+    toggler?: {
+      /** Raio do botão de recolher do painel. Padrão: `{radius.pill}`. Variável CSS: `--smz-panel-toggler-radius`. */
+      radius?: string;
+      /** Seta do botão de recolher do painel. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-panel-toggler-color`. */
+      color?: string;
+      /** Duração da transição de cor e do giro da seta do botão de recolher do painel. Padrão: `{duration.default}`. Variável CSS: `--smz-panel-toggler-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo do botão de recolher do painel sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-panel-toggler-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do botão de recolher do painel. Padrão: `{color.focus}`. Variável CSS: `--smz-panel-toggler-focus-ring-color`. */
+        ringColor?: string;
+      };
+    };
+    content?: {
+      /** Padding do conteúdo do painel. Padrão: `1rem`. Variável CSS: `--smz-panel-content-padding`. */
+      padding?: string;
+    };
+    footer?: {
+      /** Padding horizontal do rodapé do painel. Padrão: `1rem`. Variável CSS: `--smz-panel-footer-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do rodapé do painel. Padrão: `0.75rem`. Variável CSS: `--smz-panel-footer-padding-y`. */
+      paddingY?: string;
+      /** Divisor acima do rodapé do painel. Padrão: `{color.line.default}`. Variável CSS: `--smz-panel-footer-border-color`. */
+      borderColor?: string;
     };
   };
   password?: {
@@ -1812,6 +2146,32 @@ export interface SmzComponentsTheme {
     borderColor?: string;
     /** Sombra do painel do popover. Padrão: `{shadow.overlay}`. Variável CSS: `--smz-popover-shadow`. */
     shadow?: string;
+  };
+  progressBar?: {
+    /** Altura da barra de progresso. Padrão: `1.25rem`. Variável CSS: `--smz-progress-bar-height`. */
+    height?: string;
+    track?: {
+      /** Raio do trilho da barra de progresso. Padrão: `{radius.pill}`. Variável CSS: `--smz-progress-bar-track-radius`. */
+      radius?: string;
+      /** Fundo do trilho da barra de progresso. Padrão: `{color.surface.3}`. Variável CSS: `--smz-progress-bar-track-background`. */
+      background?: string;
+    };
+    value?: {
+      /** Raio da parte preenchida da barra de progresso. Padrão: `{radius.pill}`. Variável CSS: `--smz-progress-bar-value-radius`. */
+      radius?: string;
+      /** Fundo da parte preenchida da barra de progresso. Padrão: `{color.primary.default}`. Variável CSS: `--smz-progress-bar-value-background`. */
+      background?: string;
+      /** Texto do percentual sobre a parte preenchida da barra de progresso. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-progress-bar-value-color`. */
+      color?: string;
+      /** Tamanho de fonte do percentual da barra de progresso. Padrão: `{text.xs}`. Variável CSS: `--smz-progress-bar-value-font-size`. */
+      fontSize?: string;
+      /** Duração da transição de largura da parte preenchida da barra de progresso. Padrão: `{duration.default}`. Variável CSS: `--smz-progress-bar-value-duration`. */
+      duration?: string;
+    };
+  };
+  progressSpinner?: {
+    /** Cor do traço do indicador de carregamento circular. Padrão: `{color.primary.default}`. Variável CSS: `--smz-progress-spinner-color`. */
+    color?: string;
   };
   radioButton?: {
     /** Espaço entre o círculo do radio e o rótulo. Padrão: `0.5rem`. Variável CSS: `--smz-radio-button-gap`. */
@@ -2014,6 +2374,170 @@ export interface SmzComponentsTheme {
       lg?: {
         /** Altura da opção do grupo de botões de seleção grande. Padrão: `calc({control.height.lg} - 0.5rem)`. Variável CSS: `--smz-select-button-option-lg-height`. */
         height?: string;
+      };
+    };
+  };
+  skeleton?: {
+    /** Fundo do skeleton. Padrão: `{color.surface.3}`. Variável CSS: `--smz-skeleton-background`. */
+    background?: string;
+    /** Raio do skeleton retangular. Padrão: `{radius.control}`. Variável CSS: `--smz-skeleton-radius`. */
+    radius?: string;
+    circle?: {
+      /** Raio do skeleton circular (`shape="circle"`). Padrão: `{radius.pill}`. Variável CSS: `--smz-skeleton-circle-radius`. */
+      radius?: string;
+    };
+  };
+  splitter?: {
+    /** Raio do divisor redimensionável. Padrão: `{radius.control}`. Variável CSS: `--smz-splitter-radius`. */
+    radius?: string;
+    /** Tamanho de fonte do divisor redimensionável. Padrão: `{text.md}`. Variável CSS: `--smz-splitter-font-size`. */
+    fontSize?: string;
+    /** Fundo dos painéis do divisor redimensionável. Padrão: `{color.surface.1}`. Variável CSS: `--smz-splitter-background`. */
+    background?: string;
+    /** Texto do divisor redimensionável. Padrão: `{color.fg.default}`. Variável CSS: `--smz-splitter-color`. */
+    color?: string;
+    /** Borda do divisor redimensionável. Padrão: `{color.line.default}`. Variável CSS: `--smz-splitter-border-color`. */
+    borderColor?: string;
+    gutter?: {
+      /** Espessura da barra de arrasto entre os painéis do divisor. Padrão: `0.25rem`. Variável CSS: `--smz-splitter-gutter-size`. */
+      size?: string;
+      /** Cor da barra de arrasto do divisor. Padrão: `{color.line.default}`. Variável CSS: `--smz-splitter-gutter-background`. */
+      background?: string;
+      /** Duração da transição de cor da barra de arrasto do divisor. Padrão: `{duration.default}`. Variável CSS: `--smz-splitter-gutter-duration`. */
+      duration?: string;
+      hover?: {
+        /** Cor da barra de arrasto do divisor sob o ponteiro. Padrão: `{color.primary.default}`. Variável CSS: `--smz-splitter-gutter-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Cor da barra de arrasto do divisor em foco. Padrão: `{color.primary.default}`. Variável CSS: `--smz-splitter-gutter-focus-background`. */
+        background?: string;
+      };
+    };
+  };
+  tabs?: {
+    /** Texto das abas e dos seus painéis. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tabs-color`. */
+    color?: string;
+    list?: {
+      /** Linha abaixo da lista de abas. Padrão: `{color.line.default}`. Variável CSS: `--smz-tabs-list-border-color`. */
+      borderColor?: string;
+    };
+    tab?: {
+      /** Espaço entre o ícone e o rótulo da aba. Padrão: `0.5rem`. Variável CSS: `--smz-tabs-tab-gap`. */
+      gap?: string;
+      /** Padding horizontal da aba. Padrão: `1rem`. Variável CSS: `--smz-tabs-tab-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da aba. Padrão: `0.75rem`. Variável CSS: `--smz-tabs-tab-padding-y`. */
+      paddingY?: string;
+      /** Tamanho de fonte da aba. Padrão: `{text.md}`. Variável CSS: `--smz-tabs-tab-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte da aba. Padrão: `500`. Variável CSS: `--smz-tabs-tab-font-weight`. */
+      fontWeight?: string;
+      /** Texto da aba inativa. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tabs-tab-color`. */
+      color?: string;
+      /** Linha sob a aba inativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-border-color`. */
+      borderColor?: string;
+      /** Duração da transição de cor da aba. Padrão: `{duration.default}`. Variável CSS: `--smz-tabs-tab-duration`. */
+      duration?: string;
+      hover?: {
+        /** Texto da aba inativa sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tabs-tab-hover-color`. */
+        color?: string;
+      };
+      active?: {
+        /** Texto da aba ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tabs-tab-active-color`. */
+        color?: string;
+        /** Linha sob a aba ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tabs-tab-active-border-color`. */
+        borderColor?: string;
+      };
+      focus?: {
+        /** Anel de foco da aba. Padrão: `{color.focus}`. Variável CSS: `--smz-tabs-tab-focus-ring-color`. */
+        ringColor?: string;
+      };
+      disabled?: {
+        /** Opacidade da aba desabilitada. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-tabs-tab-disabled-opacity`. */
+        opacity?: string;
+      };
+    };
+    panels?: {
+      /** Espaço entre a lista de abas e o conteúdo do painel. Padrão: `1rem`. Variável CSS: `--smz-tabs-panels-padding`. */
+      padding?: string;
+    };
+  };
+  tag?: {
+    /** Espaço entre o ícone e o texto da tag. Padrão: `0.25rem`. Variável CSS: `--smz-tag-gap`. */
+    gap?: string;
+    /** Padding horizontal da tag. Padrão: `0.5rem`. Variável CSS: `--smz-tag-padding-x`. */
+    paddingX?: string;
+    /** Padding vertical da tag. Padrão: `0.125rem`. Variável CSS: `--smz-tag-padding-y`. */
+    paddingY?: string;
+    /** Raio da tag. Padrão: `{radius.control}`. Variável CSS: `--smz-tag-radius`. */
+    radius?: string;
+    rounded?: {
+      /** Raio da tag arredondada (`rounded`). Padrão: `{radius.pill}`. Variável CSS: `--smz-tag-rounded-radius`. */
+      radius?: string;
+    };
+    /** Tamanho de fonte da tag. Padrão: `{text.xs}`. Variável CSS: `--smz-tag-font-size`. */
+    fontSize?: string;
+    /** Peso da fonte da tag. Padrão: `500`. Variável CSS: `--smz-tag-font-weight`. */
+    fontWeight?: string;
+    primary?: {
+      /** Fundo da tag primário. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tag-primary-background`. */
+      background?: string;
+      /** Texto e ícone da tag primário. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-tag-primary-color`. */
+      color?: string;
+    };
+    secondary?: {
+      /** Fundo da tag secundário. Padrão: `{color.surface.3}`. Variável CSS: `--smz-tag-secondary-background`. */
+      background?: string;
+      /** Texto e ícone da tag secundário. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tag-secondary-color`. */
+      color?: string;
+    };
+    danger?: {
+      /** Fundo da tag de perigo. Padrão: `{color.danger.default}`. Variável CSS: `--smz-tag-danger-background`. */
+      background?: string;
+      /** Texto e ícone da tag de perigo. Padrão: `{color.danger.contrast}`. Variável CSS: `--smz-tag-danger-color`. */
+      color?: string;
+    };
+    success?: {
+      /** Fundo da tag de sucesso. Padrão: `{color.success.default}`. Variável CSS: `--smz-tag-success-background`. */
+      background?: string;
+      /** Texto e ícone da tag de sucesso. Padrão: `{color.success.contrast}`. Variável CSS: `--smz-tag-success-color`. */
+      color?: string;
+    };
+    warning?: {
+      /** Fundo da tag de alerta. Padrão: `{color.warning.default}`. Variável CSS: `--smz-tag-warning-background`. */
+      background?: string;
+      /** Texto e ícone da tag de alerta. Padrão: `{color.warning.contrast}`. Variável CSS: `--smz-tag-warning-color`. */
+      color?: string;
+    };
+  };
+  timeline?: {
+    /** Texto da linha do tempo. Padrão: `{color.fg.default}`. Variável CSS: `--smz-timeline-color`. */
+    color?: string;
+    marker?: {
+      /** Raio do marcador padrão da linha do tempo. Padrão: `{radius.pill}`. Variável CSS: `--smz-timeline-marker-radius`. */
+      radius?: string;
+      /** Fundo do marcador padrão da linha do tempo. Padrão: `{color.surface.1}`. Variável CSS: `--smz-timeline-marker-background`. */
+      background?: string;
+      /** Borda do marcador padrão da linha do tempo. Padrão: `{color.primary.default}`. Variável CSS: `--smz-timeline-marker-border-color`. */
+      borderColor?: string;
+    };
+    connector?: {
+      /** Linha que liga os marcadores da linha do tempo. Padrão: `{color.line.default}`. Variável CSS: `--smz-timeline-connector-background`. */
+      background?: string;
+    };
+    content?: {
+      /** Espaço entre a linha e o conteúdo (ou o lado oposto) na linha do tempo vertical. Padrão: `1rem`. Variável CSS: `--smz-timeline-content-padding-x`. */
+      paddingX?: string;
+      /** Espaço abaixo do conteúdo de cada evento na linha do tempo vertical. Padrão: `1rem`. Variável CSS: `--smz-timeline-content-padding-y`. */
+      paddingY?: string;
+    };
+    horizontal?: {
+      content?: {
+        /** Padding horizontal do conteúdo de cada evento na linha do tempo horizontal. Padrão: `0.5rem`. Variável CSS: `--smz-timeline-horizontal-content-padding-x`. */
+        paddingX?: string;
+        /** Espaço entre a linha e o conteúdo (ou o lado oposto) na linha do tempo horizontal. Padrão: `0.5rem`. Variável CSS: `--smz-timeline-horizontal-content-padding-y`. */
+        paddingY?: string;
       };
     };
   };
@@ -2245,6 +2769,20 @@ export interface SmzComponentsTheme {
       shadow?: string;
     };
   };
+  toolbar?: {
+    /** Espaço entre os itens da barra de ferramentas. Padrão: `0.5rem`. Variável CSS: `--smz-toolbar-gap`. */
+    gap?: string;
+    /** Raio da barra de ferramentas. Padrão: `{radius.control}`. Variável CSS: `--smz-toolbar-radius`. */
+    radius?: string;
+    /** Padding da barra de ferramentas. Padrão: `0.75rem`. Variável CSS: `--smz-toolbar-padding`. */
+    padding?: string;
+    /** Fundo da barra de ferramentas. Padrão: `{color.surface.1}`. Variável CSS: `--smz-toolbar-background`. */
+    background?: string;
+    /** Texto da barra de ferramentas. Padrão: `{color.fg.default}`. Variável CSS: `--smz-toolbar-color`. */
+    color?: string;
+    /** Borda da barra de ferramentas. Padrão: `{color.line.default}`. Variável CSS: `--smz-toolbar-border-color`. */
+    borderColor?: string;
+  };
   tooltip?: {
     /** Largura máxima do tooltip. Padrão: `min(280px, calc(100vw - 16px))`. Variável CSS: `--smz-tooltip-max-width`. */
     maxWidth?: string;
@@ -2363,6 +2901,132 @@ export interface SmzComponentsTheme {
       borderColor?: string;
     };
   };
+  tree?: {
+    /** Raio da árvore. Padrão: `{radius.control}`. Variável CSS: `--smz-tree-radius`. */
+    radius?: string;
+    /** Padding da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-padding`. */
+    padding?: string;
+    /** Tamanho de fonte da árvore. Padrão: `{text.md}`. Variável CSS: `--smz-tree-font-size`. */
+    fontSize?: string;
+    /** Fundo da árvore. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-background`. */
+    background?: string;
+    /** Texto da árvore. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-color`. */
+    color?: string;
+    /** Borda da árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-border-color`. */
+    borderColor?: string;
+    loading?: {
+      /** Véu sobre a árvore em carregamento. Padrão: `color-mix(in srgb, {color.surface.1} 70%, transparent)`. Variável CSS: `--smz-tree-loading-background`. */
+      background?: string;
+      icon?: {
+        /** Tamanho do ícone de carregamento da árvore. Padrão: `{text.xl}`. Variável CSS: `--smz-tree-loading-icon-font-size`. */
+        fontSize?: string;
+      };
+    };
+    header?: {
+      /** Espaço abaixo do cabeçalho da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-header-margin`. */
+      margin?: string;
+    };
+    footer?: {
+      /** Espaço acima do rodapé da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-footer-margin`. */
+      margin?: string;
+    };
+    filter?: {
+      /** Espaço abaixo do filtro da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-filter-margin`. */
+      margin?: string;
+      field?: {
+        /** Altura do campo de filtro da árvore. Padrão: `{control.height.sm}`. Variável CSS: `--smz-tree-filter-field-height`. */
+        height?: string;
+        /** Raio do campo de filtro da árvore. Padrão: `{radius.control}`. Variável CSS: `--smz-tree-filter-field-radius`. */
+        radius?: string;
+        /** Padding horizontal do campo de filtro da árvore. Padrão: `{control.paddingX.sm}`. Variável CSS: `--smz-tree-filter-field-padding-x`. */
+        paddingX?: string;
+        /** Tamanho de fonte do campo de filtro da árvore. Padrão: `{text.sm}`. Variável CSS: `--smz-tree-filter-field-font-size`. */
+        fontSize?: string;
+        /** Fundo do campo de filtro da árvore. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-filter-field-background`. */
+        background?: string;
+        /** Borda do campo de filtro da árvore. Padrão: `{color.line.strong}`. Variável CSS: `--smz-tree-filter-field-border-color`. */
+        borderColor?: string;
+        focus?: {
+          /** Anel de foco do campo de filtro da árvore. Padrão: `{color.focus}`. Variável CSS: `--smz-tree-filter-field-focus-ring-color`. */
+          ringColor?: string;
+        };
+      };
+    };
+    node?: {
+      /** Espaço entre o botão de expandir, a caixa de marcação, o ícone e o rótulo do nó da árvore. Padrão: `0.25rem`. Variável CSS: `--smz-tree-node-gap`. */
+      gap?: string;
+      /** Raio do nó da árvore. Padrão: `{radius.control}`. Variável CSS: `--smz-tree-node-radius`. */
+      radius?: string;
+      /** Padding à direita do nó da árvore (e horizontal da mensagem de árvore vazia). Padrão: `0.5rem`. Variável CSS: `--smz-tree-node-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do nó da árvore. Padrão: `0.25rem`. Variável CSS: `--smz-tree-node-padding-y`. */
+      paddingY?: string;
+      /** Duração da transição de cor do nó da árvore. Padrão: `{duration.default}`. Variável CSS: `--smz-tree-node-duration`. */
+      duration?: string;
+      focus?: {
+        /** Anel de foco do nó da árvore. Padrão: `{color.focus}`. Variável CSS: `--smz-tree-node-focus-ring-color`. */
+        ringColor?: string;
+      };
+      hover?: {
+        /** Fundo do nó da árvore sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-tree-node-hover-background`. */
+        background?: string;
+      };
+      selected?: {
+        /** Fundo do nó selecionado da árvore. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-tree-node-selected-background`. */
+        background?: string;
+        /** Texto do nó selecionado da árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-node-selected-color`. */
+        color?: string;
+      };
+      drop?: {
+        /** Anel do nó da árvore que vai receber o nó arrastado como filho. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-node-drop-ring-color`. */
+        ringColor?: string;
+      };
+    };
+    dropIndicator?: {
+      /** Linha que mostra onde o nó arrastado será solto, acima ou abaixo de um nó da árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-drop-indicator-background`. */
+      background?: string;
+    };
+    toggler?: {
+      /** Raio do botão de expandir da árvore. Padrão: `{radius.pill}`. Variável CSS: `--smz-tree-toggler-radius`. */
+      radius?: string;
+      /** Seta do botão de expandir da árvore. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tree-toggler-color`. */
+      color?: string;
+      /** Duração do giro da seta do botão de expandir da árvore. Padrão: `{duration.default}`. Variável CSS: `--smz-tree-toggler-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo do botão de expandir da árvore sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-tree-toggler-hover-background`. */
+        background?: string;
+      };
+    };
+    checkbox?: {
+      /** Raio da caixa de marcação da árvore. Padrão: `0.25rem`. Variável CSS: `--smz-tree-checkbox-radius`. */
+      radius?: string;
+      /** Fundo da caixa de marcação desmarcada da árvore. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-checkbox-background`. */
+      background?: string;
+      /** Borda da caixa de marcação desmarcada da árvore. Padrão: `{color.line.strong}`. Variável CSS: `--smz-tree-checkbox-border-color`. */
+      borderColor?: string;
+      checked?: {
+        /** Fundo da caixa de marcação marcada da árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-checkbox-checked-background`. */
+        background?: string;
+        /** Ícone da caixa de marcação marcada da árvore. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-tree-checkbox-checked-color`. */
+        color?: string;
+        /** Borda da caixa de marcação marcada da árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-checkbox-checked-border-color`. */
+        borderColor?: string;
+      };
+      partial?: {
+        /** Fundo da caixa de marcação parcialmente marcada da árvore. Padrão: `color-mix(in srgb, {color.primary.default} 20%, transparent)`. Variável CSS: `--smz-tree-checkbox-partial-background`. */
+        background?: string;
+        /** Ícone da caixa de marcação parcialmente marcada da árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-checkbox-partial-color`. */
+        color?: string;
+        /** Borda da caixa de marcação parcialmente marcada da árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-checkbox-partial-border-color`. */
+        borderColor?: string;
+      };
+    };
+    empty?: {
+      /** Texto da mensagem de árvore vazia. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tree-empty-color`. */
+      color?: string;
+    };
+  };
   treeSelect?: {
     trigger?: {
       /** Altura do campo do tree-select. Padrão: `{input.md.height}`. Variável CSS: `--smz-tree-select-trigger-height`. */
@@ -2449,6 +3113,130 @@ export interface SmzComponentsTheme {
         /** Borda do campo de filtro do tree-select. Padrão: `{color.line.strong}`. Variável CSS: `--smz-tree-select-filter-field-border-color`. */
         borderColor?: string;
       };
+    };
+  };
+  treeTable?: {
+    /** Raio da tabela em árvore. Padrão: `{radius.control}`. Variável CSS: `--smz-tree-table-radius`. */
+    radius?: string;
+    /** Tamanho de fonte da tabela em árvore. Padrão: `{text.md}`. Variável CSS: `--smz-tree-table-font-size`. */
+    fontSize?: string;
+    /** Fundo da tabela em árvore. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-table-background`. */
+    background?: string;
+    /** Texto da tabela em árvore. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-table-color`. */
+    color?: string;
+    /** Borda da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-border-color`. */
+    borderColor?: string;
+    caption?: {
+      /** Padding horizontal do título (caption) da tabela em árvore. Padrão: `1rem`. Variável CSS: `--smz-tree-table-caption-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do título (caption) da tabela em árvore. Padrão: `0.75rem`. Variável CSS: `--smz-tree-table-caption-padding-y`. */
+      paddingY?: string;
+      /** Divisor abaixo do título (caption) da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-caption-border-color`. */
+      borderColor?: string;
+    };
+    header?: {
+      /** Padding horizontal da célula de cabeçalho da tabela em árvore. Padrão: `1rem`. Variável CSS: `--smz-tree-table-header-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da célula de cabeçalho da tabela em árvore. Padrão: `0.75rem`. Variável CSS: `--smz-tree-table-header-padding-y`. */
+      paddingY?: string;
+      /** Peso da fonte do cabeçalho da tabela em árvore. Padrão: `600`. Variável CSS: `--smz-tree-table-header-font-weight`. */
+      fontWeight?: string;
+      /** Fundo do cabeçalho da tabela em árvore. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-table-header-background`. */
+      background?: string;
+      /** Divisor abaixo do cabeçalho da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-header-border-color`. */
+      borderColor?: string;
+      sorted?: {
+        /** Texto do cabeçalho da coluna ordenada da tabela em árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-table-header-sorted-color`. */
+        color?: string;
+      };
+    };
+    sortIcon?: {
+      /** Setas do ícone de ordenação da tabela em árvore. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tree-table-sort-icon-color`. */
+      color?: string;
+      active?: {
+        /** Seta do sentido de ordenação em uso na tabela em árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-table-sort-icon-active-stroke`. */
+        stroke?: string;
+      };
+    };
+    cell?: {
+      /** Padding horizontal da célula da tabela em árvore. Padrão: `1rem`. Variável CSS: `--smz-tree-table-cell-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da célula da tabela em árvore. Padrão: `0.75rem`. Variável CSS: `--smz-tree-table-cell-padding-y`. */
+      paddingY?: string;
+      /** Divisor abaixo de cada linha da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-cell-border-color`. */
+      borderColor?: string;
+    };
+    row?: {
+      /** Duração da transição de cor da linha da tabela em árvore. Padrão: `{duration.default}`. Variável CSS: `--smz-tree-table-row-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo da linha da tabela em árvore sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-tree-table-row-hover-background`. */
+        background?: string;
+      };
+      selected?: {
+        /** Fundo da linha selecionada da tabela em árvore. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-tree-table-row-selected-background`. */
+        background?: string;
+      };
+    };
+    toggler?: {
+      /** Raio do botão de expandir da tabela em árvore. Padrão: `{radius.pill}`. Variável CSS: `--smz-tree-table-toggler-radius`. */
+      radius?: string;
+      /** Seta do botão de expandir da tabela em árvore. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tree-table-toggler-color`. */
+      color?: string;
+      /** Duração da transição de cor e do giro da seta do botão de expandir da tabela em árvore. Padrão: `{duration.default}`. Variável CSS: `--smz-tree-table-toggler-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo do botão de expandir da tabela em árvore sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-tree-table-toggler-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do botão de expandir da tabela em árvore. Padrão: `{color.focus}`. Variável CSS: `--smz-tree-table-toggler-focus-ring-color`. */
+        ringColor?: string;
+      };
+    };
+    checkbox?: {
+      /** Raio da caixa de marcação da tabela em árvore. Padrão: `0.25rem`. Variável CSS: `--smz-tree-table-checkbox-radius`. */
+      radius?: string;
+      /** Duração da transição de cor da caixa de marcação da tabela em árvore. Padrão: `{duration.default}`. Variável CSS: `--smz-tree-table-checkbox-duration`. */
+      duration?: string;
+      /** Fundo da caixa de marcação desmarcada da tabela em árvore. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-table-checkbox-background`. */
+      background?: string;
+      /** Borda da caixa de marcação desmarcada da tabela em árvore. Padrão: `{color.line.strong}`. Variável CSS: `--smz-tree-table-checkbox-border-color`. */
+      borderColor?: string;
+      focus?: {
+        /** Anel de foco da caixa de marcação da tabela em árvore. Padrão: `{color.focus}`. Variável CSS: `--smz-tree-table-checkbox-focus-ring-color`. */
+        ringColor?: string;
+      };
+      checked?: {
+        /** Fundo da caixa de marcação marcada ou parcial da tabela em árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-table-checkbox-checked-background`. */
+        background?: string;
+        /** Ícone da caixa de marcação marcada ou parcial da tabela em árvore. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-tree-table-checkbox-checked-color`. */
+        color?: string;
+        /** Borda da caixa de marcação marcada ou parcial da tabela em árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-table-checkbox-checked-border-color`. */
+        borderColor?: string;
+      };
+    };
+    empty?: {
+      /** Texto da mensagem de tabela em árvore vazia. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tree-table-empty-color`. */
+      color?: string;
+    };
+    loading?: {
+      /** Véu sobre a tabela em árvore em carregamento. Padrão: `color-mix(in srgb, {color.surface.1} 60%, transparent)`. Variável CSS: `--smz-tree-table-loading-background`. */
+      background?: string;
+      /** Indicador de carregamento da tabela em árvore. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tree-table-loading-color`. */
+      color?: string;
+    };
+    paginator?: {
+      /** Divisor acima do paginador da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-paginator-border-color`. */
+      borderColor?: string;
+    };
+    summary?: {
+      /** Padding horizontal do resumo da tabela em árvore. Padrão: `1rem`. Variável CSS: `--smz-tree-table-summary-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do resumo da tabela em árvore. Padrão: `0.75rem`. Variável CSS: `--smz-tree-table-summary-padding-y`. */
+      paddingY?: string;
+      /** Divisor acima do resumo da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-summary-border-color`. */
+      borderColor?: string;
     };
   };
 }

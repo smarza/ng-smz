@@ -26,19 +26,20 @@ export class SmzSplitterPanelComponent {
   selector: 'ui-splitter',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet],
-  host: { class: 'block h-full w-full overflow-hidden rounded-control border border-ui-line bg-ui-surface-1 font-ui text-ui-md text-ui-fg' },
+  host: { 'data-smz-part': 'root', class: 'block h-full w-full overflow-hidden rounded-ui-splitter border border-ui-splitter bg-ui-splitter font-ui text-ui-splitter-size text-ui-splitter' },
   template: `
     <div #root class="flex h-full w-full" [class.flex-col]="layout() === 'vertical'">
       @for (panel of panels(); track $index; let i = $index) {
-        <div class="min-h-0 min-w-0 overflow-auto" [style.flex]="'0 0 ' + sizes()[i] + '%'" [style.width]="layout() === 'horizontal' ? sizes()[i] + '%' : null" [style.height]="layout() === 'vertical' ? sizes()[i] + '%' : null">
+        <div data-smz-part="panel" class="min-h-0 min-w-0 overflow-auto" [style.flex]="'0 0 ' + sizes()[i] + '%'" [style.width]="layout() === 'horizontal' ? sizes()[i] + '%' : null" [style.height]="layout() === 'vertical' ? sizes()[i] + '%' : null">
           <ng-container [ngTemplateOutlet]="panel.content()" />
         </div>
         @if (i < panels().length - 1) {
           <div
             role="separator"
             tabindex="0"
-            class="shrink-0 bg-ui-line transition-colors duration-ui hover:bg-ui-primary focus-visible:bg-ui-primary focus-visible:outline-none"
-            [class]="layout() === 'horizontal' ? 'w-1 cursor-col-resize' : 'h-1 cursor-row-resize'"
+            data-smz-part="gutter"
+            class="shrink-0 bg-ui-splitter-gutter transition-colors duration-ui-splitter-gutter hover:bg-ui-splitter-gutter-hover focus-visible:bg-ui-splitter-gutter-focus focus-visible:outline-none"
+            [class]="layout() === 'horizontal' ? 'w-ui-splitter-gutter-size cursor-col-resize' : 'h-ui-splitter-gutter-size cursor-row-resize'"
             [attr.aria-orientation]="layout() === 'horizontal' ? 'vertical' : 'horizontal'"
             (pointerdown)="startDrag($event, i)"
             (keydown)="onKey($event, i)"

@@ -76,6 +76,38 @@ function bySeverity(build2) {
   return Object.fromEntries(SEVERITY_NAMES.map((name) => [name, build2(name, SEVERITY_LABELS[name])]));
 }
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/accordion.ts
+var ACCORDION_TOKENS = {
+  radius: dimension("{radius.control}", "Raio do acordeão."),
+  color: color("{color.fg.default}", "Texto do acordeão."),
+  borderColor: color("{color.line.default}", "Borda do acordeão."),
+  panel: {
+    borderColor: color("{color.line.default}", "Divisor entre os painéis do acordeão.")
+  },
+  header: {
+    gap: dimension("0.5rem", "Espaço entre o título e a seta do cabeçalho do acordeão."),
+    paddingX: dimension("1rem", "Padding horizontal do cabeçalho do acordeão."),
+    paddingY: dimension("0.75rem", "Padding vertical do cabeçalho do acordeão."),
+    fontSize: dimension("{text.md}", "Tamanho de fonte do cabeçalho do acordeão."),
+    fontWeight: fontWeight("500", "Peso da fonte do cabeçalho do acordeão."),
+    background: color("{color.surface.1}", "Fundo do cabeçalho do acordeão."),
+    duration: duration("{duration.default}", "Duração da transição de cor do cabeçalho e do giro da seta do acordeão."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do cabeçalho do acordeão sob o ponteiro.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do cabeçalho do acordeão.")
+    },
+    icon: {
+      color: color("{color.fg.muted}", "Seta do cabeçalho do acordeão.")
+    }
+  },
+  content: {
+    paddingX: dimension("1rem", "Padding horizontal do conteúdo do painel do acordeão."),
+    paddingY: dimension("0.75rem", "Padding vertical do conteúdo do painel do acordeão.")
+  }
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/auto-complete.ts
 var AUTO_COMPLETE_TOKENS = {
   field: {
@@ -141,6 +173,41 @@ var AUTO_COMPLETE_TOKENS = {
   },
   empty: {
     color: color("{color.fg.muted}", "Texto da mensagem de lista vazia do auto-complete.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/badge.ts
+var TONE = {
+  primary: { background: "{color.primary.default}", color: "{color.primary.contrast}" },
+  secondary: { background: "{color.surface.3}", color: "{color.fg.default}" },
+  danger: { background: "{color.danger.default}", color: "{color.danger.contrast}" },
+  success: { background: "{color.success.default}", color: "{color.success.contrast}" },
+  warning: { background: "{color.warning.default}", color: "{color.warning.contrast}" }
+};
+var BADGE_TOKENS = {
+  height: dimension("1.25rem", "Altura do badge."),
+  minWidth: dimension("1.25rem", "Largura mínima do badge."),
+  paddingX: dimension("0.375rem", "Padding horizontal do badge."),
+  radius: dimension("{radius.pill}", "Raio do badge."),
+  fontSize: dimension("{text.xs}", "Tamanho de fonte do badge."),
+  fontWeight: fontWeight("500", "Peso da fonte do badge."),
+  overlay: {
+    height: dimension("1rem", "Altura do badge sobreposto a um elemento (`smzBadge`)."),
+    minWidth: dimension("1rem", "Largura mínima do badge sobreposto a um elemento (`smzBadge`)."),
+    paddingX: dimension("0.25rem", "Padding horizontal do badge sobreposto a um elemento (`smzBadge`).")
+  },
+  ...bySeverity((name, label) => ({
+    background: color(TONE[name].background, `Fundo do badge ${label}.`),
+    color: color(TONE[name].color, `Texto do badge ${label}.`)
+  }))
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/block-ui.ts
+var BLOCK_UI_TOKENS = {
+  mask: {
+    background: color(alpha("{color.fg.default}", 30), "Fundo da máscara de bloqueio."),
+    color: color("{color.surface.1}", "Texto e ícone do conteúdo sobre a máscara de bloqueio."),
+    zIndex: number("1000", "Ordem de empilhamento da máscara de bloqueio dentro do elemento bloqueado.")
   }
 };
 
@@ -218,6 +285,26 @@ var BUTTON_TOKENS = {
   }))
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/card.ts
+var CARD_TOKENS = {
+  radius: dimension("{radius.card}", "Raio do cartão."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte do cartão."),
+  background: color("{color.surface.1}", "Fundo do cartão."),
+  color: color("{color.fg.default}", "Texto do cartão."),
+  shadow: shadow("{shadow.card}", "Sombra do cartão."),
+  body: {
+    gap: dimension("0.5rem", "Espaço entre o título, o subtítulo, o conteúdo e o rodapé do cartão."),
+    padding: dimension("1.25rem", "Padding do corpo do cartão.")
+  },
+  title: {
+    fontSize: dimension("{text.xl}", "Tamanho de fonte do título do cartão."),
+    fontWeight: fontWeight("600", "Peso da fonte do título do cartão.")
+  },
+  subtitle: {
+    color: color("{color.fg.muted}", "Texto do subtítulo do cartão.")
+  }
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/checkbox.ts
 var CHECKBOX_TOKENS = {
   gap: dimension("0.5rem", "Espaço entre a caixa do checkbox e o rótulo."),
@@ -259,6 +346,17 @@ var COLOR_PICKER_TOKENS = {
   },
   disabled: {
     opacity: number("{opacity.disabled}", "Opacidade do seletor de cor desabilitado.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/data-view.ts
+var DATA_VIEW_TOKENS = {
+  color: color("{color.fg.default}", "Texto do data-view."),
+  header: {
+    margin: dimension("0.75rem", "Espaço abaixo do cabeçalho do data-view.")
+  },
+  footer: {
+    margin: dimension("0.75rem", "Espaço acima do rodapé do data-view.")
   }
 };
 
@@ -454,6 +552,18 @@ var DIALOG_TOKENS = {
     actions: {
       gap: dimension("0.5rem", "Espaço entre os botões de rejeitar e aceitar da confirmação.")
     }
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/divider.ts
+var DIVIDER_TOKENS = {
+  background: color("{color.line.default}", "Cor da linha do divisor."),
+  size: dimension("1px", "Espessura da linha do divisor."),
+  horizontal: {
+    margin: dimension("1rem", "Margem acima e abaixo do divisor horizontal.")
+  },
+  vertical: {
+    margin: dimension("0.75rem", "Margem à esquerda e à direita do divisor vertical.")
   }
 };
 
@@ -804,6 +914,28 @@ var MENU_TOKENS = {
   }
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/message.ts
+var TONE2 = {
+  primary: { borderColor: alpha("{color.primary.default}", 30), background: alpha("{color.primary.default}", 10), color: "{color.primary.default}" },
+  secondary: { borderColor: "{color.line.default}", background: "{color.surface.3}", color: "{color.fg.default}" },
+  danger: { borderColor: alpha("{color.danger.default}", 30), background: alpha("{color.danger.default}", 10), color: "{color.danger.default}" },
+  success: { borderColor: alpha("{color.success.default}", 30), background: alpha("{color.success.default}", 10), color: "{color.success.default}" },
+  warning: { borderColor: alpha("{color.warning.default}", 40), background: alpha("{color.warning.default}", 10), color: "{color.warning.default}" }
+};
+var MESSAGE_TOKENS = {
+  gap: dimension("0.5rem", "Espaço entre o ícone e o texto da mensagem."),
+  radius: dimension("{radius.control}", "Raio da mensagem."),
+  borderWidth: dimension("1px", "Espessura da borda da mensagem."),
+  paddingX: dimension("0.75rem", "Padding horizontal da mensagem."),
+  paddingY: dimension("0.5rem", "Padding vertical da mensagem."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte da mensagem."),
+  ...bySeverity((name, label) => ({
+    borderColor: color(TONE2[name].borderColor, `Borda da mensagem ${label}.`),
+    background: color(TONE2[name].background, `Fundo da mensagem ${label}.`),
+    color: color(TONE2[name].color, `Texto e ícone da mensagem ${label}.`)
+  }))
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/multi-select.ts
 var MULTI_SELECT_TOKENS = {
   trigger: {
@@ -882,6 +1014,88 @@ var MULTI_SELECT_TOKENS = {
   },
   empty: {
     color: color("{color.fg.muted}", "Texto da mensagem de lista vazia do multi-select.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/paginator.ts
+var PAGINATOR_TOKENS = {
+  gap: dimension("0.25rem", "Espaço entre os botões do paginador."),
+  paddingY: dimension("0.5rem", "Padding vertical do paginador."),
+  fontSize: dimension("{text.sm}", "Tamanho de fonte do paginador."),
+  color: color("{color.fg.default}", "Texto do paginador."),
+  report: {
+    color: color("{color.fg.muted}", "Texto do relatório de página do paginador.")
+  },
+  button: {
+    height: dimension("{control.height.lg}", "Altura dos botões de página e de navegação do paginador."),
+    radius: dimension("{radius.pill}", "Raio dos botões do paginador."),
+    paddingX: dimension("0.5rem", "Padding horizontal dos botões do paginador."),
+    fontSize: dimension("{text.sm}", "Tamanho de fonte dos botões do paginador."),
+    color: color("{color.fg.default}", "Texto e ícone dos botões do paginador."),
+    duration: duration("{duration.default}", "Duração da transição de cor dos botões do paginador."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do botão do paginador sob o ponteiro.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do botão do paginador.")
+    },
+    disabled: {
+      opacity: number("0.4", "Opacidade do botão de navegação desabilitado do paginador.")
+    }
+  },
+  page: {
+    current: {
+      background: color(alpha("{color.primary.default}", 10), "Fundo do botão da página atual do paginador."),
+      color: color("{color.primary.default}", "Texto do botão da página atual do paginador."),
+      fontWeight: fontWeight("500", "Peso da fonte do botão da página atual do paginador.")
+    }
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/panel.ts
+var PANEL_TOKENS = {
+  radius: dimension("{radius.card}", "Raio do painel."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte do painel."),
+  background: color("{color.surface.1}", "Fundo do painel."),
+  color: color("{color.fg.default}", "Texto do painel."),
+  borderColor: color("{color.line.default}", "Borda do painel."),
+  header: {
+    gap: dimension("0.5rem", "Espaço entre o título e os ícones do cabeçalho do painel."),
+    paddingX: dimension("1rem", "Padding horizontal do cabeçalho do painel."),
+    paddingY: dimension("0.75rem", "Padding vertical do cabeçalho do painel."),
+    background: color("{color.surface.1}", "Fundo do cabeçalho do painel."),
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do painel."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do cabeçalho do painel sob o ponteiro, quando o cabeçalho inteiro recolhe o painel.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do cabeçalho do painel, quando o cabeçalho inteiro recolhe o painel.")
+    }
+  },
+  title: {
+    fontWeight: fontWeight("600", "Peso da fonte do título do painel.")
+  },
+  icons: {
+    gap: dimension("0.25rem", "Espaço entre os ícones do cabeçalho do painel.")
+  },
+  toggler: {
+    radius: dimension("{radius.pill}", "Raio do botão de recolher do painel."),
+    color: color("{color.fg.muted}", "Seta do botão de recolher do painel."),
+    duration: duration("{duration.default}", "Duração da transição de cor e do giro da seta do botão de recolher do painel."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do botão de recolher do painel sob o ponteiro.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do botão de recolher do painel.")
+    }
+  },
+  content: {
+    padding: dimension("1rem", "Padding do conteúdo do painel.")
+  },
+  footer: {
+    paddingX: dimension("1rem", "Padding horizontal do rodapé do painel."),
+    paddingY: dimension("0.75rem", "Padding vertical do rodapé do painel."),
+    borderColor: color("{color.line.default}", "Divisor acima do rodapé do painel.")
   }
 };
 
@@ -1011,6 +1225,27 @@ var POPOVER_TOKENS = {
   color: color("{color.fg.default}", "Texto do painel do popover."),
   borderColor: color("{color.line.default}", "Borda do painel do popover."),
   shadow: shadow("{shadow.overlay}", "Sombra do painel do popover.")
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/progress-bar.ts
+var PROGRESS_BAR_TOKENS = {
+  height: dimension("1.25rem", "Altura da barra de progresso."),
+  track: {
+    radius: dimension("{radius.pill}", "Raio do trilho da barra de progresso."),
+    background: color("{color.surface.3}", "Fundo do trilho da barra de progresso.")
+  },
+  value: {
+    radius: dimension("{radius.pill}", "Raio da parte preenchida da barra de progresso."),
+    background: color("{color.primary.default}", "Fundo da parte preenchida da barra de progresso."),
+    color: color("{color.primary.contrast}", "Texto do percentual sobre a parte preenchida da barra de progresso."),
+    fontSize: dimension("{text.xs}", "Tamanho de fonte do percentual da barra de progresso."),
+    duration: duration("{duration.default}", "Duração da transição de largura da parte preenchida da barra de progresso.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/progress-spinner.ts
+var PROGRESS_SPINNER_TOKENS = {
+  color: color("{color.primary.default}", "Cor do traço do indicador de carregamento circular.")
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/radio-button.ts
@@ -1153,8 +1388,118 @@ var SELECT_BUTTON_TOKENS = {
   }
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/skeleton.ts
+var SKELETON_TOKENS = {
+  background: color("{color.surface.3}", "Fundo do skeleton."),
+  radius: dimension("{radius.control}", "Raio do skeleton retangular."),
+  circle: {
+    radius: dimension("{radius.pill}", 'Raio do skeleton circular (`shape="circle"`).')
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/splitter.ts
+var SPLITTER_TOKENS = {
+  radius: dimension("{radius.control}", "Raio do divisor redimensionável."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte do divisor redimensionável."),
+  background: color("{color.surface.1}", "Fundo dos painéis do divisor redimensionável."),
+  color: color("{color.fg.default}", "Texto do divisor redimensionável."),
+  borderColor: color("{color.line.default}", "Borda do divisor redimensionável."),
+  gutter: {
+    size: dimension("0.25rem", "Espessura da barra de arrasto entre os painéis do divisor."),
+    background: color("{color.line.default}", "Cor da barra de arrasto do divisor."),
+    duration: duration("{duration.default}", "Duração da transição de cor da barra de arrasto do divisor."),
+    hover: {
+      background: color("{color.primary.default}", "Cor da barra de arrasto do divisor sob o ponteiro.")
+    },
+    focus: {
+      background: color("{color.primary.default}", "Cor da barra de arrasto do divisor em foco.")
+    }
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tabs.ts
+var TABS_TOKENS = {
+  color: color("{color.fg.default}", "Texto das abas e dos seus painéis."),
+  list: {
+    borderColor: color("{color.line.default}", "Linha abaixo da lista de abas.")
+  },
+  tab: {
+    gap: dimension("0.5rem", "Espaço entre o ícone e o rótulo da aba."),
+    paddingX: dimension("1rem", "Padding horizontal da aba."),
+    paddingY: dimension("0.75rem", "Padding vertical da aba."),
+    fontSize: dimension("{text.md}", "Tamanho de fonte da aba."),
+    fontWeight: fontWeight("500", "Peso da fonte da aba."),
+    color: color("{color.fg.muted}", "Texto da aba inativa."),
+    borderColor: color("transparent", "Linha sob a aba inativa."),
+    duration: duration("{duration.default}", "Duração da transição de cor da aba."),
+    hover: {
+      color: color("{color.fg.default}", "Texto da aba inativa sob o ponteiro.")
+    },
+    active: {
+      color: color("{color.primary.default}", "Texto da aba ativa."),
+      borderColor: color("{color.primary.default}", "Linha sob a aba ativa.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco da aba.")
+    },
+    disabled: {
+      opacity: number("{opacity.disabled}", "Opacidade da aba desabilitada.")
+    }
+  },
+  panels: {
+    padding: dimension("1rem", "Espaço entre a lista de abas e o conteúdo do painel.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tag.ts
+var TONE3 = {
+  primary: { background: "{color.primary.default}", color: "{color.primary.contrast}" },
+  secondary: { background: "{color.surface.3}", color: "{color.fg.default}" },
+  danger: { background: "{color.danger.default}", color: "{color.danger.contrast}" },
+  success: { background: "{color.success.default}", color: "{color.success.contrast}" },
+  warning: { background: "{color.warning.default}", color: "{color.warning.contrast}" }
+};
+var TAG_TOKENS = {
+  gap: dimension("0.25rem", "Espaço entre o ícone e o texto da tag."),
+  paddingX: dimension("0.5rem", "Padding horizontal da tag."),
+  paddingY: dimension("0.125rem", "Padding vertical da tag."),
+  radius: dimension("{radius.control}", "Raio da tag."),
+  rounded: {
+    radius: dimension("{radius.pill}", "Raio da tag arredondada (`rounded`).")
+  },
+  fontSize: dimension("{text.xs}", "Tamanho de fonte da tag."),
+  fontWeight: fontWeight("500", "Peso da fonte da tag."),
+  ...bySeverity((name, label) => ({
+    background: color(TONE3[name].background, `Fundo da tag ${label}.`),
+    color: color(TONE3[name].color, `Texto e ícone da tag ${label}.`)
+  }))
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/timeline.ts
+var TIMELINE_TOKENS = {
+  color: color("{color.fg.default}", "Texto da linha do tempo."),
+  marker: {
+    radius: dimension("{radius.pill}", "Raio do marcador padrão da linha do tempo."),
+    background: color("{color.surface.1}", "Fundo do marcador padrão da linha do tempo."),
+    borderColor: color("{color.primary.default}", "Borda do marcador padrão da linha do tempo.")
+  },
+  connector: {
+    background: color("{color.line.default}", "Linha que liga os marcadores da linha do tempo.")
+  },
+  content: {
+    paddingX: dimension("1rem", "Espaço entre a linha e o conteúdo (ou o lado oposto) na linha do tempo vertical."),
+    paddingY: dimension("1rem", "Espaço abaixo do conteúdo de cada evento na linha do tempo vertical.")
+  },
+  horizontal: {
+    content: {
+      paddingX: dimension("0.5rem", "Padding horizontal do conteúdo de cada evento na linha do tempo horizontal."),
+      paddingY: dimension("0.5rem", "Espaço entre a linha e o conteúdo (ou o lado oposto) na linha do tempo horizontal.")
+    }
+  }
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/toast.ts
-var TONE = {
+var TONE4 = {
   primary: {
     borderColor: alpha("{color.primary.default}", 40),
     background: "{color.primary.default}",
@@ -1255,15 +1600,15 @@ var TOAST_TOKENS = {
     }
   },
   ...bySeverity((name, label) => ({
-    borderColor: color(TONE[name].borderColor, `Borda do toast ${label}.`),
+    borderColor: color(TONE4[name].borderColor, `Borda do toast ${label}.`),
     solid: {
-      background: color(TONE[name].background, `Fundo do círculo do ícone, do contador e da barra de progresso do toast ${label}.`),
-      color: color(TONE[name].color, `Ícone e texto do contador do toast ${label}.`)
+      background: color(TONE4[name].background, `Fundo do círculo do ícone, do contador e da barra de progresso do toast ${label}.`),
+      color: color(TONE4[name].color, `Ícone e texto do contador do toast ${label}.`)
     },
     action: {
-      borderColor: color(TONE[name].actionBorderColor, `Borda do botão de ação do toast ${label}.`),
+      borderColor: color(TONE4[name].actionBorderColor, `Borda do botão de ação do toast ${label}.`),
       hover: {
-        background: color(TONE[name].actionHover, `Fundo do botão de ação do toast ${label} sob o ponteiro.`)
+        background: color(TONE4[name].actionHover, `Fundo do botão de ação do toast ${label} sob o ponteiro.`)
       }
     }
   }))
@@ -1292,6 +1637,16 @@ var TOGGLE_SWITCH_TOKENS = {
     background: color("{color.surface.1}", "Fundo do pino do interruptor."),
     shadow: shadow("{shadow.card}", "Sombra do pino do interruptor.")
   }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/toolbar.ts
+var TOOLBAR_TOKENS = {
+  gap: dimension("0.5rem", "Espaço entre os itens da barra de ferramentas."),
+  radius: dimension("{radius.control}", "Raio da barra de ferramentas."),
+  padding: dimension("0.75rem", "Padding da barra de ferramentas."),
+  background: color("{color.surface.1}", "Fundo da barra de ferramentas."),
+  color: color("{color.fg.default}", "Texto da barra de ferramentas."),
+  borderColor: color("{color.line.default}", "Borda da barra de ferramentas.")
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tooltip.ts
@@ -1360,6 +1715,91 @@ var TOOLTIP_TOKENS = {
   }))
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tree.ts
+var TREE_TOKENS = {
+  radius: dimension("{radius.control}", "Raio da árvore."),
+  padding: dimension("0.5rem", "Padding da árvore."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte da árvore."),
+  background: color("{color.surface.1}", "Fundo da árvore."),
+  color: color("{color.fg.default}", "Texto da árvore."),
+  borderColor: color("{color.line.default}", "Borda da árvore."),
+  loading: {
+    background: color(alpha("{color.surface.1}", 70), "Véu sobre a árvore em carregamento."),
+    icon: {
+      fontSize: dimension("{text.xl}", "Tamanho do ícone de carregamento da árvore.")
+    }
+  },
+  header: {
+    margin: dimension("0.5rem", "Espaço abaixo do cabeçalho da árvore.")
+  },
+  footer: {
+    margin: dimension("0.5rem", "Espaço acima do rodapé da árvore.")
+  },
+  filter: {
+    margin: dimension("0.5rem", "Espaço abaixo do filtro da árvore."),
+    field: {
+      height: dimension("{control.height.sm}", "Altura do campo de filtro da árvore."),
+      radius: dimension("{radius.control}", "Raio do campo de filtro da árvore."),
+      paddingX: dimension("{control.paddingX.sm}", "Padding horizontal do campo de filtro da árvore."),
+      fontSize: dimension("{text.sm}", "Tamanho de fonte do campo de filtro da árvore."),
+      background: color("{color.surface.1}", "Fundo do campo de filtro da árvore."),
+      borderColor: color("{color.line.strong}", "Borda do campo de filtro da árvore."),
+      focus: {
+        ringColor: color("{color.focus}", "Anel de foco do campo de filtro da árvore.")
+      }
+    }
+  },
+  node: {
+    gap: dimension("0.25rem", "Espaço entre o botão de expandir, a caixa de marcação, o ícone e o rótulo do nó da árvore."),
+    radius: dimension("{radius.control}", "Raio do nó da árvore."),
+    paddingX: dimension("0.5rem", "Padding à direita do nó da árvore (e horizontal da mensagem de árvore vazia)."),
+    paddingY: dimension("0.25rem", "Padding vertical do nó da árvore."),
+    duration: duration("{duration.default}", "Duração da transição de cor do nó da árvore."),
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do nó da árvore.")
+    },
+    hover: {
+      background: color("{color.surface.3}", "Fundo do nó da árvore sob o ponteiro.")
+    },
+    selected: {
+      background: color(alpha("{color.primary.default}", 10), "Fundo do nó selecionado da árvore."),
+      color: color("{color.primary.default}", "Texto do nó selecionado da árvore.")
+    },
+    drop: {
+      ringColor: color("{color.primary.default}", "Anel do nó da árvore que vai receber o nó arrastado como filho.")
+    }
+  },
+  dropIndicator: {
+    background: color("{color.primary.default}", "Linha que mostra onde o nó arrastado será solto, acima ou abaixo de um nó da árvore.")
+  },
+  toggler: {
+    radius: dimension("{radius.pill}", "Raio do botão de expandir da árvore."),
+    color: color("{color.fg.muted}", "Seta do botão de expandir da árvore."),
+    duration: duration("{duration.default}", "Duração do giro da seta do botão de expandir da árvore."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do botão de expandir da árvore sob o ponteiro.")
+    }
+  },
+  checkbox: {
+    radius: dimension("0.25rem", "Raio da caixa de marcação da árvore."),
+    background: color("{color.surface.1}", "Fundo da caixa de marcação desmarcada da árvore."),
+    borderColor: color("{color.line.strong}", "Borda da caixa de marcação desmarcada da árvore."),
+    checked: {
+      background: color("{color.primary.default}", "Fundo da caixa de marcação marcada da árvore."),
+      color: color("{color.primary.contrast}", "Ícone da caixa de marcação marcada da árvore."),
+      borderColor: color("{color.primary.default}", "Borda da caixa de marcação marcada da árvore.")
+    },
+    partial: {
+      background: color(alpha("{color.primary.default}", 20), "Fundo da caixa de marcação parcialmente marcada da árvore."),
+      color: color("{color.primary.default}", "Ícone da caixa de marcação parcialmente marcada da árvore."),
+      borderColor: color("{color.primary.default}", "Borda da caixa de marcação parcialmente marcada da árvore.")
+    }
+  },
+  empty: {
+    color: color("{color.fg.muted}", "Texto da mensagem de árvore vazia.")
+  }
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tree-select.ts
 var TREE_SELECT_TOKENS = {
   trigger: {
@@ -1417,14 +1857,104 @@ var TREE_SELECT_TOKENS = {
   }
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tree-table.ts
+var TREE_TABLE_TOKENS = {
+  radius: dimension("{radius.control}", "Raio da tabela em árvore."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte da tabela em árvore."),
+  background: color("{color.surface.1}", "Fundo da tabela em árvore."),
+  color: color("{color.fg.default}", "Texto da tabela em árvore."),
+  borderColor: color("{color.line.default}", "Borda da tabela em árvore."),
+  caption: {
+    paddingX: dimension("1rem", "Padding horizontal do título (caption) da tabela em árvore."),
+    paddingY: dimension("0.75rem", "Padding vertical do título (caption) da tabela em árvore."),
+    borderColor: color("{color.line.default}", "Divisor abaixo do título (caption) da tabela em árvore.")
+  },
+  header: {
+    paddingX: dimension("1rem", "Padding horizontal da célula de cabeçalho da tabela em árvore."),
+    paddingY: dimension("0.75rem", "Padding vertical da célula de cabeçalho da tabela em árvore."),
+    fontWeight: fontWeight("600", "Peso da fonte do cabeçalho da tabela em árvore."),
+    background: color("{color.surface.1}", "Fundo do cabeçalho da tabela em árvore."),
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho da tabela em árvore."),
+    sorted: {
+      color: color("{color.primary.default}", "Texto do cabeçalho da coluna ordenada da tabela em árvore.")
+    }
+  },
+  sortIcon: {
+    color: color("{color.fg.muted}", "Setas do ícone de ordenação da tabela em árvore."),
+    active: {
+      stroke: color("{color.primary.default}", "Seta do sentido de ordenação em uso na tabela em árvore.")
+    }
+  },
+  cell: {
+    paddingX: dimension("1rem", "Padding horizontal da célula da tabela em árvore."),
+    paddingY: dimension("0.75rem", "Padding vertical da célula da tabela em árvore."),
+    borderColor: color("{color.line.default}", "Divisor abaixo de cada linha da tabela em árvore.")
+  },
+  row: {
+    duration: duration("{duration.default}", "Duração da transição de cor da linha da tabela em árvore."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo da linha da tabela em árvore sob o ponteiro.")
+    },
+    selected: {
+      background: color(alpha("{color.primary.default}", 10), "Fundo da linha selecionada da tabela em árvore.")
+    }
+  },
+  toggler: {
+    radius: dimension("{radius.pill}", "Raio do botão de expandir da tabela em árvore."),
+    color: color("{color.fg.muted}", "Seta do botão de expandir da tabela em árvore."),
+    duration: duration("{duration.default}", "Duração da transição de cor e do giro da seta do botão de expandir da tabela em árvore."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do botão de expandir da tabela em árvore sob o ponteiro.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do botão de expandir da tabela em árvore.")
+    }
+  },
+  checkbox: {
+    radius: dimension("0.25rem", "Raio da caixa de marcação da tabela em árvore."),
+    duration: duration("{duration.default}", "Duração da transição de cor da caixa de marcação da tabela em árvore."),
+    background: color("{color.surface.1}", "Fundo da caixa de marcação desmarcada da tabela em árvore."),
+    borderColor: color("{color.line.strong}", "Borda da caixa de marcação desmarcada da tabela em árvore."),
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco da caixa de marcação da tabela em árvore.")
+    },
+    checked: {
+      background: color("{color.primary.default}", "Fundo da caixa de marcação marcada ou parcial da tabela em árvore."),
+      color: color("{color.primary.contrast}", "Ícone da caixa de marcação marcada ou parcial da tabela em árvore."),
+      borderColor: color("{color.primary.default}", "Borda da caixa de marcação marcada ou parcial da tabela em árvore.")
+    }
+  },
+  empty: {
+    color: color("{color.fg.muted}", "Texto da mensagem de tabela em árvore vazia.")
+  },
+  loading: {
+    background: color(alpha("{color.surface.1}", 60), "Véu sobre a tabela em árvore em carregamento."),
+    color: color("{color.primary.default}", "Indicador de carregamento da tabela em árvore.")
+  },
+  paginator: {
+    borderColor: color("{color.line.default}", "Divisor acima do paginador da tabela em árvore.")
+  },
+  summary: {
+    paddingX: dimension("1rem", "Padding horizontal do resumo da tabela em árvore."),
+    paddingY: dimension("0.75rem", "Padding vertical do resumo da tabela em árvore."),
+    borderColor: color("{color.line.default}", "Divisor acima do resumo da tabela em árvore.")
+  }
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/index.ts
 var SMZ_COMPONENT_TOKENS = {
+  accordion: ACCORDION_TOKENS,
   autoComplete: AUTO_COMPLETE_TOKENS,
+  badge: BADGE_TOKENS,
+  blockUi: BLOCK_UI_TOKENS,
   button: BUTTON_TOKENS,
+  card: CARD_TOKENS,
   checkbox: CHECKBOX_TOKENS,
   colorPicker: COLOR_PICKER_TOKENS,
+  dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,
+  divider: DIVIDER_TOKENS,
   drawer: DRAWER_TOKENS,
   fileUpload: FILE_UPLOAD_TOKENS,
   floatLabel: FLOAT_LABEL_TOKENS,
@@ -1434,17 +1964,30 @@ var SMZ_COMPONENT_TOKENS = {
   inputNumber: INPUT_NUMBER_TOKENS,
   listbox: LISTBOX_TOKENS,
   menu: MENU_TOKENS,
+  message: MESSAGE_TOKENS,
   multiSelect: MULTI_SELECT_TOKENS,
+  paginator: PAGINATOR_TOKENS,
+  panel: PANEL_TOKENS,
   password: PASSWORD_TOKENS,
   pickList: PICK_LIST_TOKENS,
   popover: POPOVER_TOKENS,
+  progressBar: PROGRESS_BAR_TOKENS,
+  progressSpinner: PROGRESS_SPINNER_TOKENS,
   radioButton: RADIO_BUTTON_TOKENS,
   select: SELECT_TOKENS,
   selectButton: SELECT_BUTTON_TOKENS,
+  skeleton: SKELETON_TOKENS,
+  splitter: SPLITTER_TOKENS,
+  tabs: TABS_TOKENS,
+  tag: TAG_TOKENS,
+  timeline: TIMELINE_TOKENS,
   toast: TOAST_TOKENS,
   toggleSwitch: TOGGLE_SWITCH_TOKENS,
+  toolbar: TOOLBAR_TOKENS,
   tooltip: TOOLTIP_TOKENS,
-  treeSelect: TREE_SELECT_TOKENS
+  tree: TREE_TOKENS,
+  treeSelect: TREE_SELECT_TOKENS,
+  treeTable: TREE_TABLE_TOKENS
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/primitive.ts

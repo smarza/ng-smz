@@ -25,22 +25,22 @@ export interface SmzPageEvent {
   host: { class: 'block' },
   template: `
     @if (visible()) {
-      <nav class="smz-paginator flex flex-wrap items-center justify-center gap-1 py-2 font-ui text-ui-sm text-ui-fg" aria-label="Paginacao" [ngClass]="styleClass()">
+      <nav data-smz-part="root" class="smz-paginator flex flex-wrap items-center justify-center gap-ui-paginator py-ui-paginator-y font-ui text-ui-paginator-size text-ui-paginator" aria-label="Paginacao" [ngClass]="styleClass()">
         @if (showCurrentPageReport()) {
-          <span class="mr-2 text-ui-fg-muted">{{ report() }}</span>
+          <span data-smz-part="report" class="mr-2 text-ui-paginator-report">{{ report() }}</span>
         }
-        <button type="button" class="inline-flex h-control-lg min-w-control-lg cursor-pointer items-center justify-center rounded-full px-2 font-ui text-ui-sm text-ui-fg transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent" aria-label="Primeira pagina" [disabled]="isFirst()" (click)="goTo(0)">
+        <button type="button" data-smz-part="button" class="inline-flex h-ui-paginator-button min-w-control-lg cursor-pointer items-center justify-center rounded-ui-paginator-button px-ui-paginator-button-x font-ui text-ui-paginator-button-size text-ui-paginator-button transition-colors duration-ui-paginator-button hover:bg-ui-paginator-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-paginator-button-focus disabled:cursor-not-allowed disabled:opacity-ui-paginator-button-disabled disabled:hover:bg-transparent" aria-label="Primeira pagina" [disabled]="isFirst()" (click)="goTo(0)">
           <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M8 4L4 8l4 4M12 4L8 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-        <button type="button" class="inline-flex h-control-lg min-w-control-lg cursor-pointer items-center justify-center rounded-full px-2 font-ui text-ui-sm text-ui-fg transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent" aria-label="Pagina anterior" [disabled]="isFirst()" (click)="goTo(page() - 1)">
+        <button type="button" data-smz-part="button" class="inline-flex h-ui-paginator-button min-w-control-lg cursor-pointer items-center justify-center rounded-ui-paginator-button px-ui-paginator-button-x font-ui text-ui-paginator-button-size text-ui-paginator-button transition-colors duration-ui-paginator-button hover:bg-ui-paginator-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-paginator-button-focus disabled:cursor-not-allowed disabled:opacity-ui-paginator-button-disabled disabled:hover:bg-transparent" aria-label="Pagina anterior" [disabled]="isFirst()" (click)="goTo(page() - 1)">
           <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
         @if (showPageLinks() && totalRecords() > 0) {
           @for (link of links(); track link) {
             <button
               type="button"
-              class="inline-flex h-control-lg min-w-control-lg cursor-pointer items-center justify-center rounded-full px-2 font-ui text-ui-sm text-ui-fg transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-              [class]="link === page() + 1 ? 'smz-paginator-page-selected bg-ui-primary/10 font-medium text-ui-primary' : ''"
+              data-smz-part="button" class="inline-flex h-ui-paginator-button min-w-control-lg cursor-pointer items-center justify-center rounded-ui-paginator-button px-ui-paginator-button-x font-ui text-ui-paginator-button-size text-ui-paginator-button transition-colors duration-ui-paginator-button hover:bg-ui-paginator-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-paginator-button-focus disabled:cursor-not-allowed disabled:opacity-ui-paginator-button-disabled disabled:hover:bg-transparent"
+              [class]="link === page() + 1 ? 'smz-paginator-page-selected bg-ui-paginator-page-current font-ui-paginator-page-current text-ui-paginator-page-current' : ''"
               [attr.aria-current]="link === page() + 1 ? 'page' : null"
               (click)="goTo(link - 1)"
             >
@@ -48,10 +48,10 @@ export interface SmzPageEvent {
             </button>
           }
         }
-        <button type="button" class="inline-flex h-control-lg min-w-control-lg cursor-pointer items-center justify-center rounded-full px-2 font-ui text-ui-sm text-ui-fg transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent" aria-label="Proxima pagina" [disabled]="isLast()" (click)="goTo(page() + 1)">
+        <button type="button" data-smz-part="button" class="inline-flex h-ui-paginator-button min-w-control-lg cursor-pointer items-center justify-center rounded-ui-paginator-button px-ui-paginator-button-x font-ui text-ui-paginator-button-size text-ui-paginator-button transition-colors duration-ui-paginator-button hover:bg-ui-paginator-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-paginator-button-focus disabled:cursor-not-allowed disabled:opacity-ui-paginator-button-disabled disabled:hover:bg-transparent" aria-label="Proxima pagina" [disabled]="isLast()" (click)="goTo(page() + 1)">
           <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-        <button type="button" class="inline-flex h-control-lg min-w-control-lg cursor-pointer items-center justify-center rounded-full px-2 font-ui text-ui-sm text-ui-fg transition-colors duration-ui hover:bg-ui-surface-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-focus disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent" aria-label="Ultima pagina" [disabled]="isLast()" (click)="goTo(pageCount() - 1)">
+        <button type="button" data-smz-part="button" class="inline-flex h-ui-paginator-button min-w-control-lg cursor-pointer items-center justify-center rounded-ui-paginator-button px-ui-paginator-button-x font-ui text-ui-paginator-button-size text-ui-paginator-button transition-colors duration-ui-paginator-button hover:bg-ui-paginator-button-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-paginator-button-focus disabled:cursor-not-allowed disabled:opacity-ui-paginator-button-disabled disabled:hover:bg-transparent" aria-label="Ultima pagina" [disabled]="isLast()" (click)="goTo(pageCount() - 1)">
           <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 4l4 4-4 4M8 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
         @if (rowsPerPageOptions() && rowsPerPageOptions()!.length > 0) {
