@@ -27,6 +27,7 @@ __export(stdin_exports, {
   SMZ_DEFAULT_THEME: () => SMZ_DEFAULT_THEME,
   SMZ_TOKENS: () => SMZ_TOKENS,
   SMZ_TOKEN_CATALOG: () => SMZ_TOKEN_CATALOG,
+  SMZ_TOKEN_GALLERY_ENTRIES: () => SMZ_TOKEN_GALLERY_ENTRIES,
   defineSmzTheme: () => defineSmzTheme,
   smzCatalogSummary: () => smzCatalogSummary,
   smzComposite: () => smzComposite,
@@ -42,11 +43,15 @@ __export(stdin_exports, {
   smzThemeToCss: () => smzThemeToCss,
   smzToChannels: () => smzToChannels,
   smzTokenCssVar: () => smzTokenCssVar,
+  smzTokenGalleryEntries: () => smzTokenGalleryEntries,
   smzTokenReferences: () => smzTokenReferences,
   smzTokenVarExpression: () => smzTokenVarExpression,
   token: () => token
 });
 module.exports = __toCommonJS(stdin_exports);
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/gallery-entries.ts
+var SMZ_TOKEN_GALLERY_ENTRIES = {};
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/token.models.ts
 function smzIsTokenDefinition(node) {
@@ -2259,7 +2264,10 @@ var BY_PATH = new Map(SMZ_TOKENS.map((item) => [item.path, item]));
 function smzFindToken(path) {
   return BY_PATH.get(path);
 }
-var REFERENCE = /{([^{}]+)}/g;
+function smzTokenGalleryEntries(component) {
+  return SMZ_TOKEN_GALLERY_ENTRIES[component] ?? [component];
+}
+var REFERENCE = /\{([^{}]+)\}/g;
 function smzTokenVarExpression(item, depth = 0) {
   if (item.layer !== "component") return `var(${item.cssVar})`;
   if (typeof item.$value !== "string") throw new Error(`Design tokens: "${item.path}" é de componente e não pode ter valor por modo; aponte para um semântico.`);
@@ -2543,6 +2551,7 @@ function smzThemeToCss(theme, options = {}) {
   SMZ_DEFAULT_THEME,
   SMZ_TOKENS,
   SMZ_TOKEN_CATALOG,
+  SMZ_TOKEN_GALLERY_ENTRIES,
   defineSmzTheme,
   smzCatalogSummary,
   smzComposite,
@@ -2558,6 +2567,7 @@ function smzThemeToCss(theme, options = {}) {
   smzThemeToCss,
   smzToChannels,
   smzTokenCssVar,
+  smzTokenGalleryEntries,
   smzTokenReferences,
   smzTokenVarExpression,
   token

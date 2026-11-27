@@ -83,6 +83,16 @@ const TOKEN_SOURCES = [/[\\/]src[\\/]lib[\\/]theme[\\/](?:catalog|generated)[\\/
  * Tambem fora da contagem: as entradas da galeria de referencia. Sao dados de exemplo (cor de um grafico, valor de um
  * color-picker, largura de uma caixa de demonstracao), nao estilo de componente.
  */
+/**
+ * Fora do contrato de tema (ADR 0001): os tres layouts legados do core e as folhas de estilo que so eles usam.
+ * Estao congelados e marcados como depreciados; saem na 22.0. Continuam no relatorio (`--all`), nao no gate.
+ */
+const FROZEN = [
+  /[\\/]smz-layouts[\\/]/,
+  /[\\/]resources[\\/]assets[\\/]scss[\\/](?:extras|layouts)[\\/]/,
+];
+const includeFrozen = process.argv.includes('--all');
+
 const GALLERY_FIXTURES = [
   /[\\/]smz-design-system[\\/]gallery[\\/]entries[\\/]/,
   /[\\/]ngx-smz-ui-layout[\\/]src[\\/]lib[\\/]gallery[\\/]/,
@@ -94,7 +104,7 @@ const walk = (dir, out = []) => {
     if (name === 'node_modules' || name === 'dist') continue;
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && ![...TOKEN_SOURCES, ...GALLERY_FIXTURES].some((pattern) => pattern.test(full))) out.push(full);
+    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && ![...TOKEN_SOURCES, ...GALLERY_FIXTURES, ...(includeFrozen ? [] : FROZEN)].some((pattern) => pattern.test(full))) out.push(full);
   }
   return out;
 };
@@ -160,9 +170,13 @@ const report = libs.map((lib) => {
 });
 
 /** Soma do que precisa migrar: tudo, menos o que ja e token (`uiToken`, `smzVar`) e a contagem de arquivos. */
-const NOT_DEBT = ['uiToken', 'smzVar', 'twSpacing', 'scssColorVar'];
-/** No kit, `p-*` nunca e seletor de estilo: e vocabulario antigo que os componentes interpretam ou gancho sem estilo. */
-const NOT_DEBT_BY_LIB = { 'ui-kit': ['primeClass'] };
+/**
+ * `primeClass` (classes `p-*`) fica no relatorio e fora da divida: nas tres libs essas classes sao gancho mantido por
+ * compatibilidade ou vocabulario antigo que os componentes interpretam. O estilo associado a elas, quando existe, esta
+ * em folha de estilo e e contado por `hex`, `colorFn`, `fixedDecl` e `important`.
+ */
+const NOT_DEBT = ['uiToken', 'smzVar', 'twSpacing', 'scssColorVar', 'primeClass'];
+const NOT_DEBT_BY_LIB = {};
 const debt = (r, lib) => metricNames.filter((m) => !NOT_DEBT.includes(m) && !(NOT_DEBT_BY_LIB[lib] ?? []).includes(m)).reduce((sum, m) => sum + r[m], 0);
 
 const columns = [

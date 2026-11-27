@@ -117,7 +117,7 @@ function tokensJson() {
     ...(item.$deprecated ? { deprecated: item.$deprecated } : {}),
   }));
 
-  return JSON.stringify({ $schemaVersion: 1, summary: theme.smzCatalogSummary(), tokens: items }, null, 2) + '\n';
+  return JSON.stringify({ $schemaVersion: 1, summary: theme.smzCatalogSummary(), galleryEntries: theme.SMZ_TOKEN_GALLERY_ENTRIES, tokens: items }, null, 2) + '\n';
 }
 
 // ---------------------------------------------------------------------------------------------- tailwind

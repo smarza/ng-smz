@@ -21,7 +21,7 @@ interface CatalogToken {
   components?: string[];
 }
 
-const CATALOG = JSON.parse(readFileSync(join(__dirname, '../../projects/ngx-smz-ui-kit/tokens/tokens.json'), 'utf8')) as { tokens: CatalogToken[] };
+const CATALOG = JSON.parse(readFileSync(join(__dirname, '../../projects/ngx-smz-ui-kit/tokens/tokens.json'), 'utf8')) as { tokens: CatalogToken[]; galleryEntries?: Record<string, string[]> };
 const TOKENS = CATALOG.tokens.filter((item) => item.layer === 'semantic' && item.cssVar != null);
 const COMPONENT_TOKENS = CATALOG.tokens.filter((item) => item.layer === 'component');
 
@@ -111,7 +111,8 @@ test('todo token do catálogo altera a renderização de alguma cena da galeria'
 
 /**
  * Tokens de componente: cada um precisa mudar a renderização de alguma cena da entrada do próprio componente
- * (o primeiro segmento do caminho é o id da entrada na galeria: `selectButton.*` -> `select-button`).
+ * (o primeiro segmento do caminho é o id da entrada na galeria: `selectButton.*` -> `select-button`; os grupos do
+ * core e do layout declaram as suas entradas em `components/gallery-entries.ts`).
  */
 const BY_COMPONENT = new Map<string, CatalogToken[]>();
 for (const item of COMPONENT_TOKENS) {
@@ -122,7 +123,8 @@ for (const item of COMPONENT_TOKENS) {
 for (const [component, tokens] of BY_COMPONENT) {
   test(`todo token de ${component} altera a renderização da entrada na galeria`, async ({ page }) => {
     test.setTimeout(180_000);
-    const scenes = listGalleryScenes().filter((candidate) => candidate.entry.id === component);
+    const entries = CATALOG.galleryEntries?.[component] ?? [component];
+    const scenes = listGalleryScenes().filter((candidate) => entries.includes(candidate.entry.id));
     expect(scenes.length, `o componente "${component}" não tem entrada na galeria`).toBeGreaterThan(0);
     let pending = [...tokens];
     for (const scene of scenes) {

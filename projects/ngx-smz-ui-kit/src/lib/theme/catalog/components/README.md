@@ -48,3 +48,30 @@ O preset padrão **não declara** variável de componente: o utilitário é gera
 4. Troque as classes no componente.
 5. `npx ng build ngx-smz-ui-kit --configuration development`, espere o `ng serve` recompilar e rode os dois testes do item 7 e 8.
 6. `npm run check:design-tokens` (a contagem do componente só pode descer; `-- --update` grava a nova).
+
+## Tokens do `@ngx-smz/core` e do `@ngx-smz/layout`
+
+O catálogo é um só para as três libs (ADR 0001). Os grupos do core e do layout ficam neste mesmo diretório, com nome próprio que não repete um grupo do kit:
+
+| Módulo | Arquivo / grupo | Entradas da galeria |
+|---|---|---|
+| `smz-tables` | `table.ts` / `table.*` | `smz-tables` |
+| `standalones/easy-table` | `easy-table.ts` / `easyTable.*` | `easy-table` |
+| `smz-dialogs` | `dynamic-dialog.ts` / `dynamicDialog.*` | `smz-dialogs` |
+| `smz-forms` | `form.ts` / `form.*` | `smz-forms` |
+| `smz-messages` | `messages.ts` / `messages.*` | `smz-messages` |
+| `smz-trees` | `tree-view.ts` / `treeView.*` | `smz-trees` |
+| demais módulos | nome do módulo sem `smz-`, no singular quando não colide com o kit (`card-list`, `event-timeline`, `action-menu` para `smz-cards`, `smz-timeline`, `smz-menu`) | a entrada do módulo |
+
+Como o id da entrada na galeria difere do nome do grupo, o grupo é ligado às suas entradas em [`gallery-entries.ts`](./gallery-entries.ts) (`'table': ['smz-tables']`); o teste de efeito por token usa esse mapa.
+
+Dois jeitos de ler o token, conforme onde está o estilo hoje:
+
+- **Classe em template ou builder**: o mesmo utilitário Tailwind dos componentes do kit (`bg-ui-table-header`).
+- **CSS ou SCSS** (folha do componente ou `resources/`): escreva `var(--smz-table-header-background)`, só o nome. `npm run build:design-tokens` reescreve cada uso com o padrão do catálogo como fallback (`var(--smz-table-header-background, var(--smz-surface-1))`) e o gate confere que está em dia. Nunca escreva o fallback à mão.
+
+O que muda em relação ao kit:
+
+- Cor fixa (`#e0e0e0`, `rgba(0,0,0,.1)`) vira token cujo padrão é o semântico **que reproduz o valor atual em claro**; se nenhum semântico reproduz, o padrão é o literal atual. A captura da galeria em claro não pode mudar; em escuro pode mudar quando o valor fixo simplesmente ignorava o modo (registre no relatório quais cenas mudaram).
+- `!important` sai junto com a migração do seletor, desde que a captura não mude.
+- Seletores `p-*`, `ui-*` e classes de gancho continuam: só os valores passam a ler tokens.
