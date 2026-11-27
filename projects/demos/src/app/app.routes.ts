@@ -55,6 +55,11 @@ export const routes: Routes = [
           import('./pages/demos/tooltip/tooltip-demo.component').then((m) => m.TooltipDemoComponent),
       },
       {
+        path: 'appearance',
+        loadComponent: () =>
+          import('./pages/demos/appearance/appearance-demo.component').then((m) => m.AppearanceDemoComponent),
+      },
+      {
         path: 'timeline',
         loadComponent: () =>
           import('./pages/demos/timeline/timeline-demo.component').then((m) => m.TimelineDemoComponent),

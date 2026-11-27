@@ -20,7 +20,8 @@ const SCALE_MAX = 1.3;
 const SCALE_STEP = 0.05;
 
 /**
- * Bar between the header and the tabs of the theme editor: mode, density, base scale, preset and preview target.
+ * Bar between the header and the tabs of the theme editor: mode, preset, density, base scale and preview target,
+ * each label on the same line as its control (three rows in the docked panel).
  * Mode goes to `SmzThemeService`; density and scale go through the editor service, so they are part of the draft.
  * The "Galeria" preview is a separate component, loaded on demand and placed under `<body>`, outside the panel.
  */
@@ -30,32 +31,30 @@ const SCALE_STEP = 0.05;
   imports: [FormsModule, SmzButtonComponent, SmzSelectButtonComponent, SmzTooltipDirective],
   host: { class: 'contents' },
   template: `
-    <div data-smz-part="toolbar" role="toolbar" aria-label="Modo, densidade, escala e prévia" class="flex flex-none flex-wrap items-end gap-ui-theme-editor-toolbar border-b border-ui-theme-editor-toolbar bg-ui-theme-editor-toolbar px-ui-theme-editor-toolbar-x py-ui-theme-editor-toolbar-y">
-      <div role="group" aria-label="Modo" data-smz-part="toolbar-mode" class="flex flex-col gap-1">
-        <span aria-hidden="true" class="text-ui-xs uppercase tracking-wide text-ui-fg-muted">Modo</span>
+    <div data-smz-part="toolbar" role="toolbar" aria-label="Modo, densidade, escala e prévia" class="flex flex-none flex-wrap items-center gap-ui-theme-editor-toolbar border-b border-ui-theme-editor-toolbar bg-ui-theme-editor-toolbar px-ui-theme-editor-toolbar-x py-ui-theme-editor-toolbar-y">
+      <div role="group" aria-label="Modo" data-smz-part="toolbar-mode" class="flex flex-none items-center gap-2">
+        <span aria-hidden="true" class="flex-none whitespace-nowrap text-ui-xs uppercase tracking-wide text-ui-fg-muted">Modo</span>
         <ui-select-button size="sm" optionLabel="label" optionValue="value" [allowEmpty]="false" [options]="modes" [ngModel]="mode()" (ngModelChange)="setMode($event)" />
       </div>
 
-      <div role="group" aria-label="Densidade" data-smz-part="toolbar-density" class="flex flex-col gap-1">
-        <span aria-hidden="true" class="text-ui-xs uppercase tracking-wide text-ui-fg-muted">Densidade</span>
-        <ui-select-button size="sm" optionLabel="label" optionValue="value" [allowEmpty]="false" [options]="densities" [ngModel]="density()" (ngModelChange)="setDensity($event)" />
-      </div>
-
-      <label data-smz-part="toolbar-scale" class="flex flex-col gap-1">
-        <span class="text-ui-xs uppercase tracking-wide text-ui-fg-muted">Escala base</span>
-        <span class="flex h-control items-center gap-2">
-          <input type="range" class="w-28 accent-ui-primary" aria-label="Escala base" [min]="scaleMin" [max]="scaleMax" [step]="scaleStep" [value]="scale()" (input)="previewScale($event)" (change)="commitScale($event)" />
-          <output class="min-w-8 font-ui-mono text-ui-xs text-ui-fg">{{ scaleText() }}</output>
-        </span>
-      </label>
-
-      <div data-smz-part="toolbar-preset" class="flex flex-col gap-1">
-        <span aria-hidden="true" class="text-ui-xs uppercase tracking-wide text-ui-fg-muted">Preset</span>
+      <div data-smz-part="toolbar-preset" class="flex min-w-0 flex-none items-center gap-2">
+        <span aria-hidden="true" class="flex-none whitespace-nowrap text-ui-xs uppercase tracking-wide text-ui-fg-muted">Preset</span>
         <button smzButton type="button" outlined size="sm" severity="secondary" smzTooltip="Trocar de preset" [attr.aria-label]="'Preset ' + preset() + ': trocar de preset'" [label]="preset()" (click)="editor.selectTab('presets')"></button>
       </div>
 
-      <div role="group" aria-label="Prévia" data-smz-part="toolbar-preview" class="flex flex-col gap-1">
-        <span aria-hidden="true" class="text-ui-xs uppercase tracking-wide text-ui-fg-muted">Prévia</span>
+      <div role="group" aria-label="Densidade" data-smz-part="toolbar-density" class="flex flex-none items-center gap-2">
+        <span aria-hidden="true" class="flex-none whitespace-nowrap text-ui-xs uppercase tracking-wide text-ui-fg-muted">Densidade</span>
+        <ui-select-button size="sm" optionLabel="label" optionValue="value" [allowEmpty]="false" [options]="densities" [ngModel]="density()" (ngModelChange)="setDensity($event)" />
+      </div>
+
+      <label data-smz-part="toolbar-scale" class="flex h-control-sm min-w-44 max-w-72 flex-1 items-center gap-2">
+        <span class="flex-none whitespace-nowrap text-ui-xs uppercase tracking-wide text-ui-fg-muted">Escala base</span>
+        <input type="range" class="min-w-0 flex-1 accent-ui-primary" aria-label="Escala base" [min]="scaleMin" [max]="scaleMax" [step]="scaleStep" [value]="scale()" (input)="previewScale($event)" (change)="commitScale($event)" />
+        <output class="min-w-8 flex-none font-ui-mono text-ui-xs text-ui-fg">{{ scaleText() }}</output>
+      </label>
+
+      <div role="group" aria-label="Prévia" data-smz-part="toolbar-preview" class="flex flex-none items-center gap-2">
+        <span aria-hidden="true" class="flex-none whitespace-nowrap text-ui-xs uppercase tracking-wide text-ui-fg-muted">Prévia</span>
         <ui-select-button size="sm" optionLabel="label" optionValue="value" [allowEmpty]="false" [options]="previews" [ngModel]="preview()" (ngModelChange)="setPreview($event)" />
       </div>
     </div>

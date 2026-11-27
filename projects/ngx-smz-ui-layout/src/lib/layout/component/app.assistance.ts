@@ -1,6 +1,7 @@
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Type, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { SmzThemeEditorLauncher } from '@ngx-smz/core';
 import { SmzDrawerComponent, SmzSelectButtonComponent, SmzToggleSwitchComponent } from '@ngx-smz/ui-kit';
 import { SMZ_UI_LAYOUT_CONFIG } from '../../config/provide';
 import { LayoutService } from '../service/layout.service';
@@ -44,6 +45,7 @@ export interface LayoutAssistance {
         class="layout-assistance-button"
         data-smz-part="assistance-button"
         [attr.data-position]="buttonPosition()"
+        [style.margin-inline-end.px]="dockedMargin()"
         [attr.aria-label]="title()"
         [attr.aria-expanded]="visible()"
         (click)="setVisible(true)"
@@ -90,6 +92,15 @@ export class AppAssistance {
   protected readonly visible = computed(() => this.config?.().isVisible ?? this.opened());
 
   protected readonly buttonPosition = computed<LayoutAssistanceButtonPosition>(() => this.config?.().buttonPosition ?? 'right-bottom');
+
+  private readonly themeEditor = inject(SmzThemeEditorLauncher);
+
+  /** With the theme editor docked to the side, a button on the right moves out from under the panel. */
+  protected readonly dockedMargin = computed(() => {
+    const inset = this.themeEditor.dockedInset();
+
+    return inset > 0 && this.buttonPosition().startsWith('right') ? inset : null;
+  });
 
   protected readonly position = computed<'left' | 'right'>(() => (this.config?.().position === 'left' ? 'left' : 'right'));
 

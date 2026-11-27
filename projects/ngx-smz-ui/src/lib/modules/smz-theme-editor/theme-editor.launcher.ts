@@ -17,6 +17,7 @@ export class SmzThemeEditorLauncher {
   private readonly document = inject(DOCUMENT);
   private readonly config = smzResolveThemeEditorConfig();
   private readonly service = signal<SmzThemeEditorService | null>(null);
+  private readonly inset = signal(0);
   private loading: Promise<SmzThemeEditorService> | null = null;
   private mounted = false;
 
@@ -24,6 +25,12 @@ export class SmzThemeEditorLauncher {
   public readonly enabled: boolean = smzThemeEditorEnabled(this.config);
   /** `true` while the panel is open. */
   public readonly isOpen: Signal<boolean> = computed(() => this.service()?.isOpen() ?? false);
+  /**
+   * Width, in pixels, the panel docked to the side takes from the end edge of the viewport; `0` while it is closed
+   * or shown as a bottom sheet. The panel already gives `<body>` a margin of this size, which elements with
+   * `position: fixed` do not follow: a fixed header reads this to stay beside the panel (`@ngx-smz/layout` does).
+   */
+  public readonly dockedInset: Signal<number> = this.inset.asReadonly();
 
   constructor() {
     if (this.enabled && this.config.restoreDraft !== false && smzHasStoredThemeDraft(smzThemeEditorDraftKey(smzThemeEditorStorageSuffix(this.config)))) {
@@ -69,6 +76,7 @@ export class SmzThemeEditorLauncher {
     const { SmzThemeEditorPanelComponent } = await import('./theme-editor.lazy');
     const panel = createComponent(SmzThemeEditorPanelComponent, { environmentInjector: this.injector });
     panel.setInput('docked', true);
+    panel.instance.dockedInsetChange.subscribe((width) => this.inset.set(width));
     this.appRef.attachView(panel.hostView);
     this.document.body.appendChild(panel.location.nativeElement);
   }

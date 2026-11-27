@@ -90,11 +90,11 @@ const decimal = (value: number, digits: number): string => value.toFixed(digits)
     </div>
     <p class="m-0 flex-none text-ui-sm text-ui-fg-muted">O número sob cada tom é o contraste com <code class="font-ui-mono">color.primary.contrast</code> no modo {{ modeLabel() }} (mínimo AA: 4,5).</p>
 
-    <div data-smz-part="palette-roles" class="grid flex-none grid-cols-3 gap-2">
+    <div data-smz-part="palette-roles" class="flex flex-none flex-col gap-2">
       @for (role of roleNames; track role) {
-        <label class="flex min-w-0 flex-col gap-1">
-          <span class="truncate font-ui-mono text-ui-xs text-ui-fg-muted">primary.{{ role }}</span>
-          <ui-select class="w-full" optionLabel="label" optionValue="step" [ariaLabel]="'Tom de color.primary.' + role" [options]="stepOptions()" [ngModel]="roles()[role]" (ngModelChange)="setRole(role, $event)" />
+        <label class="flex min-w-0 items-center gap-2">
+          <span class="w-28 flex-none truncate font-ui-mono text-ui-xs text-ui-fg-muted">primary.{{ role }}</span>
+          <ui-select class="min-w-0 flex-1" optionLabel="label" optionValue="step" [ariaLabel]="'Tom de color.primary.' + role" [options]="stepOptions()" [ngModel]="roles()[role]" (ngModelChange)="setRole(role, $event)" />
         </label>
       }
     </div>

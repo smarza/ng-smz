@@ -14,7 +14,7 @@ import { PageTitleService } from '../service/page-title.service';
 import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTooltipDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 import { AppTopbarNotifications, smzTopbarNotificationsAvailable } from './app.topbar-notifications';
 import { AppTopbarProfileText, TopbarValue } from './app.topbar-profile';
-import { SmzThemeEditorButtonComponent } from '@ngx-smz/core';
+import { SmzThemeEditorButtonComponent, SmzThemeEditorLauncher } from '@ngx-smz/core';
 
 export type { TopbarValue } from './app.topbar-profile';
 
@@ -24,7 +24,7 @@ export type { TopbarValue } from './app.topbar-profile';
   imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent, AppTopbarProfileText, SmzThemeEditorButtonComponent],
   template: `
   @if (data(); as topbar) {
-    <div class="layout-topbar">
+    <div class="layout-topbar" [style.width]="dockedWidth()">
       <div class="layout-topbar-logo-container">
         @if (topbar.showMenuToggle) {
           <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
@@ -132,6 +132,17 @@ export class AppTopbar {
   public layoutService: LayoutService = inject(LayoutService);
   public navigationService: NavigationService = inject(NavigationService);
   public pageTitleService: PageTitleService = inject(PageTitleService);
+
+  private readonly themeEditor = inject(SmzThemeEditorLauncher);
+  /**
+   * Width of the fixed topbar while the theme editor is docked to the side: the viewport minus the panel, so the
+   * actions on the right stay reachable. `null` (the width of the style sheet) when the editor is closed.
+   */
+  protected readonly dockedWidth = computed(() => {
+    const inset = this.themeEditor.dockedInset();
+
+    return inset > 0 ? `calc(100% - ${inset}px)` : null;
+  });
 
   /** Conteúdo extra da topbar (`<ng-template smzTemplate="headerExtras">` em `<app-layout>`), nas duas orientações. */
   public readonly headerExtras = input<TemplateRef<unknown> | undefined>(undefined);

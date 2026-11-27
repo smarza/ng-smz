@@ -70,16 +70,16 @@ const badge = (prefix: string, ratio: number | null): ContrastBadge => ({ text: 
 
     @for (row of rows(); track row.text) {
       <div data-smz-part="contrast-pair" [attr.data-state]="row.fails ? 'fail' : 'pass'"
-        class="flex flex-none items-center gap-ui-theme-editor-contrast-pair rounded-ui-theme-editor-contrast-pair border p-ui-theme-editor-contrast-pair"
+        class="flex flex-none flex-wrap items-center gap-ui-theme-editor-contrast-pair rounded-ui-theme-editor-contrast-pair border p-ui-theme-editor-contrast-pair"
         [class]="row.fails ? 'border-ui-theme-editor-contrast-pair-fail' : 'border-ui-theme-editor-contrast-pair'">
         <span aria-hidden="true" data-smz-part="contrast-sample"
           class="box-border flex flex-none items-center justify-center h-ui-theme-editor-contrast-sample w-ui-theme-editor-contrast-sample rounded-ui-theme-editor-contrast-sample border border-ui-theme-editor-contrast-sample font-ui-theme-editor-contrast-sample"
           [style.background]="row.sampleBackground" [style.color]="row.sampleColor">Aa</span>
-        <span class="flex min-w-0 flex-1 flex-col items-start gap-1 text-ui-xs">
-          <button type="button" [attr.title]="'Ir para o token ' + row.text" class="cursor-pointer break-all border-0 bg-transparent p-0 text-left font-ui-mono text-ui-xs text-ui-fg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ui-focus" (click)="goTo(row.text)">{{ row.text }}</button>
-          <span class="break-all text-ui-fg-muted">sobre <span class="font-ui-mono">{{ row.background }}</span></span>
+        <span class="flex min-w-0 flex-1 basis-48 flex-col items-start gap-1 text-ui-xs">
+          <button type="button" [attr.title]="'Ir para o token ' + row.text" class="cursor-pointer break-words border-0 bg-transparent p-0 text-left font-ui-mono text-ui-xs text-ui-fg hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ui-focus" (click)="goTo(row.text)">{{ row.text }}</button>
+          <span class="break-words text-ui-fg-muted">sobre <span class="font-ui-mono">{{ row.background }}</span></span>
         </span>
-        <span class="flex flex-none flex-col items-end gap-1">
+        <span class="ml-auto flex flex-none flex-col items-end gap-1">
           <ui-tag [severity]="row.light.severity" [value]="row.light.text" />
           <ui-tag [severity]="row.dark.severity" [value]="row.dark.text" />
         </span>

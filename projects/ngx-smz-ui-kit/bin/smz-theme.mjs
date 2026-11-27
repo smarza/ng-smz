@@ -65,7 +65,9 @@ function usage() {
     '',
     'apply <tema.json> <app.theme.ts>',
     '  --out <arquivo>     grava em outro arquivo (padrão: reescreve o arquivo de tema)',
-    '  JSON: { "name"?: string, "overrides": { "<caminho do token>": string | { "light"?: string, "dark"?: string } } }.',
+    '  JSON: { "name"?: string, "overrides": { "<caminho do token>": string | { "light"?: string, "dark"?: string } },',
+    '          "density"?: "compact" | "normal" | "comfortable", "base"?: { "scale": number } }.',
+    '  "density" e "base.scale" são escritos em density e base.scale do arquivo de tema.',
     '  Todo caminho é conferido contra o catálogo de tokens. Limites: o arquivo não é executado, é lido; precisa ter uma',
     '  única chamada defineSmzTheme({ … }) com objeto literal de textos, números, booleanos e objetos. Valores podem citar',
     '  constantes literais de topo (const COR = "#970c10") e "extends" pode citar um identificador. Spread, chamadas,',
@@ -237,7 +239,7 @@ function apply(options) {
   }
   const target = options.out ?? themeInput;
   writeFileSync(resolve(process.cwd(), target), result.source);
-  console.error(`smz-theme: ${result.applied.length} token(s) aplicados em ${target}${patch.name != null ? `; nome do tema: ${patch.name}` : ''}.`);
+  console.error(`smz-theme: ${result.applied.length} token(s) aplicados em ${target}${patch.name != null ? `; nome do tema: ${patch.name}` : ''}${patch.density != null ? `; densidade: ${patch.density}` : ''}${patch.base?.scale != null ? `; escala: ${patch.base.scale}` : ''}.`);
 }
 
 const [command, ...rest] = process.argv.slice(2);

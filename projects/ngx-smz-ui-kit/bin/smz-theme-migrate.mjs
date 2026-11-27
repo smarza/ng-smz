@@ -249,6 +249,7 @@ export function createContext(engine, map) {
 
 const LAYER_KEYS = { primitive: 'primitive', semantic: 'semantic', component: 'components' };
 const MODES = ['light', 'dark'];
+const DENSITIES = ['compact', 'normal', 'comfortable'];
 
 const objectNode = () => ({ type: 'object', entries: [] });
 const literalNode = (value) => ({ type: 'literal', value });
@@ -712,10 +713,16 @@ function resolveIdentifiers(node) {
  */
 export function applyThemePatch(source, patch, { engine }) {
   if (patch == null || typeof patch !== 'object' || patch.overrides == null || typeof patch.overrides !== 'object' || Array.isArray(patch.overrides)) {
-    throw new Error('o JSON precisa ter a forma { "name"?: string, "overrides": { "<caminho do token>": string | { "light"?: string, "dark"?: string } } }.');
+    throw new Error('o JSON precisa ter a forma { "name"?: string, "overrides": { "<caminho do token>": string | { "light"?: string, "dark"?: string } }, "density"?: "compact" | "normal" | "comfortable", "base"?: { "scale": number } }.');
   }
   if (patch.name != null && typeof patch.name !== 'string') throw new Error('"name" precisa ser texto.');
   const problems = [];
+  if (patch.density != null && !DENSITIES.includes(patch.density)) problems.push(`"density" precisa ser ${DENSITIES.map((density) => `"${density}"`).join(', ')}`);
+  if (patch.base != null && (typeof patch.base !== 'object' || Array.isArray(patch.base) || Object.keys(patch.base).some((key) => key !== 'scale'))) {
+    problems.push('"base" aceita só { "scale": número }');
+  }
+  const scale = patch.base != null && typeof patch.base === 'object' ? patch.base.scale : undefined;
+  if (scale != null && (typeof scale !== 'number' || !Number.isFinite(scale) || scale <= 0)) problems.push('"base.scale" precisa ser um número maior que zero');
   const changes = [];
   for (const [path, raw] of Object.entries(patch.overrides)) {
     const item = engine.smzFindToken(path);
@@ -748,6 +755,9 @@ export function applyThemePatch(source, patch, { engine }) {
       if (change.modes.light != null && change.modes.dark != null) deletePath(root, [layer, ...segments]);
     }
   }
+  // Densidade e escala não são tokens: ficam em `density` e `base.scale` do arquivo de tema.
+  if (patch.density != null) setPath(root, ['density'], literalNode(patch.density));
+  if (scale != null) setPath(root, ['base', 'scale'], literalNode(scale));
   if (patch.name != null) {
     if (child(root, 'name') != null) setPath(root, ['name'], literalNode(patch.name));
     else root.entries.unshift({ key: 'name', value: literalNode(patch.name) });

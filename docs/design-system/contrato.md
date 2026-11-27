@@ -274,7 +274,7 @@ Cada componente fica em `design-system/gallery/<id>`. O id de cada grupo de toke
 
 Previsto no ADR e ainda ausente do código: o editor de tema (`enableThemeEditor`, `SmzThemeStore`) e a importação e exportação em formato DTCG.
 
-Já existem, para quem migra: o codemod `smz-theme migrate <theme.css>` (gera o arquivo de tema a partir das variáveis `--smz-*` antigas), `smz-theme migrate --overrides <folha>` (sugere o token para cada seletor interno que o app sobrescrevia, a partir de `tokens/migration-map.json`), `smz-theme apply <tema.json> <app.theme.ts>` e, em modo de desenvolvimento, um aviso único no console listando as variáveis legadas que o app ainda define ou lê e os seletores internos das libs que as folhas do app sobrescrevem.
+Já existem, para quem migra: o codemod `smz-theme migrate <theme.css>` (gera o arquivo de tema a partir das variáveis `--smz-*` antigas), `smz-theme migrate --overrides <folha>` (sugere o token para cada seletor interno que o app sobrescrevia, a partir de `tokens/migration-map.json`), `smz-theme apply <tema.json> <app.theme.ts>` (aplica ao arquivo de tema o JSON exportado pelo editor de tema: `overrides`, `name`, `density` e `base.scale`) e, em modo de desenvolvimento, um aviso único no console listando as variáveis legadas que o app ainda define ou lê e os seletores internos das libs que as folhas do app sobrescrevem.
 
 ## Contraste
 

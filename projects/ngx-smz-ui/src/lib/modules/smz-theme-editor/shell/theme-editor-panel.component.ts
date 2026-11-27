@@ -1,7 +1,7 @@
 /* eslint-disable max-len -- Tailwind classes in the template */
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { DOCUMENT, NgComponentOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Type, afterRenderEffect, booleanAttribute, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Type, afterRenderEffect, booleanAttribute, computed, effect, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   SMZ_DEFAULT_THEME,
@@ -96,6 +96,8 @@ export class SmzThemeEditorPanelComponent {
   /** Fixed to the edge of the viewport and hidden while the editor is closed. Without it the panel flows where it is placed (gallery). */
   public readonly docked = input(false, { transform: booleanAttribute });
   public readonly layout = input<SmzThemeEditorPanelLayout>('auto');
+  /** Width in pixels the docked panel takes beside the app (`0` when closed or as a bottom sheet), for elements with `position: fixed`. */
+  public readonly dockedInsetChange = output<number>();
 
   protected readonly editor = inject(SmzThemeEditorService);
   protected readonly tabs = SMZ_THEME_EDITOR_TABS;
@@ -105,6 +107,7 @@ export class SmzThemeEditorPanelComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly narrow = toSignal(inject(BreakpointObserver).observe(SHEET_QUERY).pipe(map((state) => state.matches)), { initialValue: false });
   private readonly style: HTMLStyleElement = this.document.createElement('style');
+  private dockedInset = 0;
 
   protected readonly resolvedLayout = computed<'side' | 'sheet'>(() => {
     const layout = this.layout();
@@ -158,12 +161,22 @@ export class SmzThemeEditorPanelComponent {
     // Docked to the side, the panel takes its width from the page so the app stays usable beside it.
     afterRenderEffect(() => {
       const beside = this.docked() && this.editor.isOpen() && this.resolvedLayout() === 'side';
-      this.document.body.style.marginInlineEnd = beside ? `${this.host.nativeElement.offsetWidth}px` : '';
+      const width = beside ? this.host.nativeElement.offsetWidth : 0;
+      this.document.body.style.marginInlineEnd = width > 0 ? `${width}px` : '';
+      this.announceInset(width);
     });
     inject(DestroyRef).onDestroy(() => {
       this.style.remove();
-      if (this.docked()) this.document.body.style.marginInlineEnd = '';
+      if (!this.docked()) return;
+      this.document.body.style.marginInlineEnd = '';
+      this.announceInset(0);
     });
+  }
+
+  private announceInset(width: number): void {
+    if (width === this.dockedInset) return;
+    this.dockedInset = width;
+    this.dockedInsetChange.emit(width);
   }
 
   protected selectTab(value: SmzTabValue | null): void {

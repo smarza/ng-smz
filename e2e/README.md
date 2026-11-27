@@ -43,8 +43,9 @@ pnpm run lint:e2e
 | `toast/` | `ui-toast` na página `/toast`: severidades, role e contraste, barra de progresso e pausa, ação, carregamento, repetidas, limite da pilha, posições e API do core |
 | `tooltip/` | `smzTooltip` do ui-kit na página `/tooltip`: hover, foco por teclado, seta e inversão de lado, aquecimento, overflow, conteúdo rico, toque longo e contraste |
 | `layout/` | rede de proteção do grid: geometria (`grid-geometry.spec.ts`) e visual (`grid-visual.spec.ts`) |
+| `theme-editor/` | editor de tema do core aberto pelo demos (`theme-editor.spec.ts`: criar tema, desfazer e refazer, exportar e importar, rascunho no `localStorage`, importação recusada, aba Salvar sem File System Access API) e tema do usuário final na página `/appearance` (`end-user-theme.spec.ts`) |
 
-Helpers de navegação em `e2e/helpers/` (`demos-forms-navigation.ts`, `demos-dialog-navigation.ts`, `demos-table-navigation.ts`, `geometry.ts`).
+Helpers de navegação em `e2e/helpers/` (`demos-forms-navigation.ts`, `demos-dialog-navigation.ts`, `demos-table-navigation.ts`, `geometry.ts`, `theme-editor.ts`).
 
 ## Como estender
 

@@ -13,6 +13,8 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .setApplicationName('ATHENA')
   .setLocale('pt-BR')
   .setTheme(athenaTheme)
+  // Visual theme editor (development builds only), opened by the topbar button (`Topbar.showThemeEditor`).
+  .enableThemeEditor({ themeFile: 'projects/athena/src/app/app.theme.ts', themeExport: 'athenaTheme' })
   .setDialogsConfigManually(smzDialogsConfig)
   .layouts(smzLayoutsConfig)
     .setLoader(SmzLoader.SQUARE)

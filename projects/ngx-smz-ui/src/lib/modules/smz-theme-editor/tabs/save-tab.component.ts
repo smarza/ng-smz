@@ -133,9 +133,6 @@ type SaveView = 'idle' | 'written' | 'denied' | 'refused' | 'failed' | 'unsuppor
         <button smzButton type="button" size="sm" icon="fa-solid fa-download" data-smz-part="save-download" [label]="'Baixar ' + fallback().jsonFileName" [disabled]="editor.changeCount() === 0" (click)="downloadJson()"></button>
         <button smzButton type="button" outlined size="sm" severity="secondary" icon="fa-regular fa-copy" data-smz-part="save-copy" [label]="copied() ? 'Comando copiado' : 'Copiar comando'" (click)="copyCommand()"></button>
       </div>
-      @if (editor.diff().density || editor.diff().scale) {
-        <p [class]="hintClass">O comando aplica só os tokens: a densidade e a escala do rascunho precisam ser escritas à mão no arquivo de tema (<code [class]="codeClass">density</code>, <code [class]="codeClass">base.scale</code>).</p>
-      }
     </ng-template>
   `,
 })

@@ -206,6 +206,30 @@ export const outraCoisa = 1;
     expect(applyThemePatch(once, patch, { engine }).source).toBe(once);
   });
 
+  it('aplica density e base.scale do JSON exportado pelo editor', () => {
+    const { source, applied } = applyThemePatch(FILE, { overrides: { 'button.radius': '2px' }, density: 'comfortable', base: { scale: 1.1 } }, { engine });
+    expect(applied).toEqual(['button.radius']);
+    // O arquivo já tinha `density`: o valor é trocado no lugar. `base` não existia: é criado.
+    expect(source).toContain('density: \'comfortable\',');
+    expect(source).not.toContain('density: \'compact\'');
+    expect(source).toMatch(/base: \{\s+scale: 1\.1,\s+\}/);
+    expect(applyThemePatch(source, { overrides: {}, density: 'comfortable', base: { scale: 1.1 } }, { engine }).source).toBe(source);
+
+    // Sem as chaves no JSON, o que o arquivo tem fica como está.
+    expect(applyThemePatch(FILE, { overrides: { 'button.radius': '2px' } }, { engine }).source).toContain('density: \'compact\',');
+
+    const bare = applyThemePatch('export const t = defineSmzTheme({ name: \'x\' });\n', { overrides: {}, density: 'compact', base: { scale: 0.9 } }, { engine }).source;
+    expect(bare).toContain('density: \'compact\',');
+    expect(bare).toContain('scale: 0.9,');
+  });
+
+  it('recusa density e base.scale inválidos sem mexer no arquivo', () => {
+    expect(() => applyThemePatch(FILE, { overrides: {}, density: 'apertada' }, { engine })).toThrow('"density" precisa ser');
+    expect(() => applyThemePatch(FILE, { overrides: {}, base: { scale: '1.1' } }, { engine })).toThrow('"base.scale" precisa ser um número maior que zero');
+    expect(() => applyThemePatch(FILE, { overrides: {}, base: { scale: 0 } }, { engine })).toThrow('"base.scale" precisa ser um número maior que zero');
+    expect(() => applyThemePatch(FILE, { overrides: {}, base: { rootFontSize: 10 } }, { engine })).toThrow('"base" aceita só');
+  });
+
   it('valida caminhos, valores e referências antes de mexer no arquivo', () => {
     expect(() => applyThemePatch(FILE, { overrides: { 'nao.existe': '1' } }, { engine })).toThrow('token desconhecido: "nao.existe"');
     expect(() => applyThemePatch(FILE, { overrides: { 'button.radius': { claro: '1px' } } }, { engine })).toThrow('valor inválido em "button.radius"');
