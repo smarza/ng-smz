@@ -6,6 +6,38 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.28 — módulos do core em tokens de componente (smarza/ng-smz#98)
+
+### Adicionado
+
+- **Tokens de componente dos módulos do core**: tabelas (`table.*`, incluindo linha ímpar, par, sob o ponteiro e selecionada, cabeçalho, caption, paginador e página atual), easy-table, árvore com detalhes, diálogos dinâmicos e painel ancorado, formulários, export dialog, dock, mensagens, notificações, faqs, cards, documentos, comentários, timeline, info-date, svg, access, gráficos, gauge e login. O padrão de cada token reproduz o valor que estava fixo.
+- **Gráficos**: eixo, grade e legenda leem tokens `chart.*`; as paletas do `ColorPallete` são primitivos do tema.
+- Página do `smz-comments` na galeria de referência com a conversa de exemplo.
+
+### Alterado
+
+- **Sem mudança visual nas telas conferidas pela galeria**, fora o que está em "Corrigido" e nesta lista.
+- **Cores que passam a seguir o tema** (antes fixas na paleta do Tailwind, em estados que a galeria não captura): mensagens de validação da lista editável e da célula editável da tabela (`form.error.color`), ícone de excluir do campo de arquivo (`danger`), aviso de limite da lista (`primary`), ícones de ligado e desligado das colunas booleanas geradas a partir de um formulário (`success` e texto sutil), título de grupo do seletor de autocomplete (`primary`, peso `form.groupTitle.fontWeight`), fundo da caixa de arquivo ao arrastar e do ícone de arquivo genérico (`surface.3`) e nó de árvore não selecionável (`opacity.disabled`, 0,5 no lugar de 0,6).
+- **Entradas `valueFontColor` e `minMaxFontColor` do gauge** deixam de ter `#000000` como padrão. Elas nunca tiveram efeito: a cor do texto vem dos tokens `gauge.value.fill` e `gauge.minMax.fill`.
+- **Preset Tailwind do core**: sai a escala `surface-50`…`surface-900`, que colidia com a do preset do kit (com os dois presets, a do kit já era a que valia). O vocabulário herdado (`bg-surface-a`, `text-text-color`, `bg-primary-color`…) e a opção `important: true` continuam e ficam marcados para sair na 22.0. A remoção do `important` foi testada e muda quase todas as telas, por isso não entra antes.
+
+### Removido
+
+- **Regras de estilo que não alcançavam mais nenhum elemento** desde a saída do PrimeNG: `dock.scss` e `smz-trees.scss` (os arquivos continuam publicados, vazios), regras `.p-dock*`, `.p-picklist*`, `.p-timeline*`, `.p-treenode*`, `.p-listbox*`, `.ui-*` e `p-fileupload` de `smz-general-styles.scss`, `smz-tables.scss` e das folhas dos componentes, e a maior parte da folha do Semantic UI usada pelo `smz-icon-message` (ficam só as regras do bloco com ícone). Também saem `.smz-button-success` e o bloco de empilhamento por `@media` de `smz-tables.scss`, que não casavam com a marcação atual.
+- `dynamicdialog/dialog.scss`, que nenhum componente referenciava.
+- Conteúdo de exemplo fixo do modo mobile do easy-table (o modo nunca foi ligado pelo builder).
+
+### Corrigido
+
+- **Linha selecionada da tabela não recebia destaque**: a classe de seleção nunca era aplicada à linha do `smz-ui-table`. Agora a linha marcada por checkbox ou radio recebe `p-datatable-row-selected` e os tokens `table.row.selected.*`.
+- **Tabela `extra-small` renderizava como `small`**: as regras miravam as classes de tamanho no elemento errado.
+- **Comentários não renderizavam o conteúdo dos nós** (`smz-comments`): faltava a diretiva de template do kit no módulo.
+- Marcador de passo do guia e placeholder do arrastar usavam `border-1`, classe que não existe no Tailwind.
+
+### Depreciado
+
+- Layouts `athena`, `new-athena` e `hephaestus`, `theme-manager`, `SmzContentTheme`/`SmzContentThemes`, `ColorSchemaDefinition`/`SmzColorSchemas` e as folhas `layouts/smz-theme-*.scss`, `extras/colors.scss`, `extras/dividers.scss`, `pages/app-exceptions.scss`, `smz-ui.scss`, `smz-contents.scss` e `dialogs/responsive.scss`: ficam fora do contrato de tema (ADR 0001), marcados com `@deprecated`, e saem na 22.0. Ainda sem aviso em tempo de execução.
+
 ### Adicionado
 
 - **Design System / galeria do core (smarza/ng-smz#97)**: a galeria de referência (`SMZ_DESIGN_SYSTEM_GALLERY_ROUTES`) ganhou uma página para cada módulo com interface do core: tabelas, diálogos, formulários, mensagens, árvores, cards, faqs, notificações, documentos, comentários, timeline, gráficos, gauge, login e os demais. Outras libs e o próprio app registram as suas páginas pelo token `SMZ_GALLERY_ENTRIES` (multi). Cenas que abrem um overlay dentro de tabela ou árvore esperam o alvo aparecer antes de clicar.

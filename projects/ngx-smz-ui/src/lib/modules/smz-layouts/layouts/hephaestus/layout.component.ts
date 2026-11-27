@@ -14,6 +14,7 @@ import { GlobalInjector } from '../../../../common/services/global-injector';
 import { SmzMenuItem } from '../../../smz-menu/models/smz-menu-item';
 import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
+/** @deprecated Layout legado, fora do contrato de tema do Design System (ADR 0001). Use a casca do `@ngx-smz/layout` (`<app-layout>`). Sai na 22.0. */
 @Component({
   selector: 'smz-ui-hephaestus-layout',
   templateUrl: './layout.component.html',

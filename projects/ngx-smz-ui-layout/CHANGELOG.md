@@ -6,6 +6,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.28
+
+- Versão alinhada aos outros pacotes. Sem mudança funcional; a migração da casca para tokens `layout.*` vem na próxima versão (smarza/ng-smz#99).
+
 ### Adicionado
 
 - **Design System / galeria da casca (smarza/ng-smz#97)**: `SMZ_LAYOUT_GALLERY_ENTRIES` registra na galeria de referência do `@ngx-smz/core` as peças da casca (shell nos modos de menu, topbar, menu lateral, rodapé e páginas de erro): `{ provide: SMZ_GALLERY_ENTRIES, multi: true, useValue: SMZ_LAYOUT_GALLERY_ENTRIES }`. App que mostra a galeria sem usar `<app-layout>` como casca importa `resources/layout/gallery-stage.scss`, que aplica os estilos da casca só dentro do palco da galeria.

@@ -1,3 +1,4 @@
+/** @deprecated Troca de tema por folha de estilo do PrimeNG, fora do contrato de tema do Design System (ADR 0001). Use o arquivo de tema (`defineSmzTheme`, `SmzThemeService`). Sai na 22.0. */
 export enum SmzContentTheme {
     ARYA_BLUE = 'arya-blue/theme.css',
     ARYA_GREEN = 'arya-green/theme.css',
@@ -48,6 +49,7 @@ export enum SmzContentTheme {
 
 }
 
+/** @deprecated Troca de tema por folha de estilo do PrimeNG, fora do contrato de tema do Design System (ADR 0001). Use o arquivo de tema (`defineSmzTheme`, `SmzThemeService`). Sai na 22.0. */
 export const SmzContentThemes: ContentTheme[] = [
   { id: SmzContentTheme.ARYA_BLUE, name: 'Arya Blue', tone: 'dark', isDimmed: false },
   { id: SmzContentTheme.ARYA_GREEN, name: 'Arya Green', tone: 'dark', isDimmed: false },

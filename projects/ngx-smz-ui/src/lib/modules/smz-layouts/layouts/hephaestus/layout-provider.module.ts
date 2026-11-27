@@ -7,6 +7,7 @@ import { defaultHephaestusConfig } from './default.config';
 import { mergeClone } from '../../../../common/utils/deep-merge';
 export const ngxsModuleForFeatureUiHephaestusLayoutState = NgxsModule.forFeature([UiHephaestusState]);
 
+/** @deprecated Layout legado, fora do contrato de tema do Design System (ADR 0001). Use a casca do `@ngx-smz/layout` (`<app-layout>`). Sai na 22.0. */
 @NgModule({
   imports: [
     CommonModule,

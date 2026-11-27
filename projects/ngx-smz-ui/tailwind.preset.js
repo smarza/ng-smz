@@ -1,3 +1,12 @@
+/**
+ * Preset Tailwind do `@ngx-smz/core`. Use junto com o preset do `@ngx-smz/ui-kit`, que traz os utilitários do tema
+ * (`bg-ui-*`, `text-ui-*`, `rounded-control`...) e a escala `surface-50`...`surface-900`.
+ *
+ * - `important: true`: todos os utilitários saem com `!important`. Os componentes das libs foram escritos e conferidos
+ *   assim; a opção sai na 22.0, junto com o vocabulário abaixo (ver o guia de migração).
+ * - `colors`: vocabulário herdado do PrimeNG (`bg-surface-a`, `text-text-color`, `bg-primary-color`...), que aponta para
+ *   as variáveis legadas (`--surface-a`, `--text-color`...). @deprecated: use os utilitários do tema do kit. Sai na 22.0.
+ */
 module.exports = {
   prefix: '',
   important: true,
@@ -23,16 +32,6 @@ module.exports = {
         "surface-overlay": "var(--surface-overlay)",
         "surface-border": "var(--surface-border)",
         "surface-hover": "var(--surface-hover)",
-        "surface-50": "var(--surface-50)",
-        "surface-100": "var(--surface-100)",
-        "surface-200": "var(--surface-200)",
-        "surface-300": "var(--surface-300)",
-        "surface-400": "var(--surface-400)",
-        "surface-500": "var(--surface-500)",
-        "surface-600": "var(--surface-600)",
-        "surface-700": "var(--surface-700)",
-        "surface-800": "var(--surface-800)",
-        "surface-900": "var(--surface-900)",
       },
       backgroundImage: {
         'gradient-radial-to-tr': 'radial-gradient(115% 90% at 0% 100%, var(--tw-gradient-stops))',
