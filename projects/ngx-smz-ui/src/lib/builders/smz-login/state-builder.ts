@@ -6,6 +6,9 @@ import { SmzLoginState } from '../../modules/smz-layouts/features/login/login-st
 import { GlobalInjector } from '../../common/services/global-injector';
 import { SmzGenericMenuBuilder } from '../smz-menu/generic-menu-builder';
 
+/** Classes padrão da tela de login: fundo da página e do cartão, lidos dos tokens `login.*` do tema. */
+export const SMZ_LOGIN_DEFAULT_STYLE_CLASS: Readonly<{ background: string; card: string }> = { background: 'bg-ui-login-page', card: 'bg-ui-login-card' };
+
 export class SmzLoginBuilder<TResponse, TPayload> {
   public loginState: SmzLoginState<TResponse, TPayload> = {
     isDebug: false,
@@ -60,10 +63,7 @@ export class SmzLoginBuilder<TResponse, TPayload> {
       logout: AuthenticationActions.Logout,
       login: AuthenticationActions.RemoteLogin
     },
-    styleClass: {
-      background: 'bg-primary-color',
-      card: 'bg-surface-overlay'
-    },
+    styleClass: { ...SMZ_LOGIN_DEFAULT_STYLE_CLASS },
     customButtons: []
   };
 

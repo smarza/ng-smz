@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { of } from 'rxjs';
 import { SmzGaugeBuilder } from '../../../../../builders/smz-gauge/gauge-builder';
 import { SmzGaugeComponent } from '../../../../smz-gauge/smz-gauge.component';
 import { SmzGaugeState } from '../../../../smz-gauge/smz-gauge.types';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 interface Caso {
   rotulo: string;
@@ -36,6 +37,10 @@ function ocupacao(valor: number): SmzGaugeBuilder {
     .withUnit('%'));
 }
 
+function semLimites(builder: SmzGaugeBuilder): SmzGaugeState {
+  return { ...builder.build(), thresholds: [] };
+}
+
 /**
  * Galeria: `smz-ui-gauge` montado pelo `SmzGaugeBuilder`, com valores fixos (`of(valor)`) abaixo, dentro e
  * acima dos limites, e as opções de título, unidade, casas decimais, faixa, tamanho e cores.
@@ -46,6 +51,15 @@ function ocupacao(valor: number): SmzGaugeBuilder {
   imports: [SmzGaugeComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'no-thresholds') {
+      <smz-gallery-section label="Sem limites: arco e trilho com as cores do tema" [columns]="3">
+        @for (caso of semLimites; track caso.rotulo) {
+          <smz-gallery-case [label]="caso.rotulo">
+            <smz-ui-gauge [state]="caso.estado"></smz-ui-gauge>
+          </smz-gallery-case>
+        }
+      </smz-gallery-section>
+    } @else {
     <smz-gallery-section label="Valor em relação aos limites (30 · 70 · 100)" [columns]="4">
       @for (caso of limites; track caso.rotulo) {
         <smz-gallery-case [label]="caso.rotulo">
@@ -75,9 +89,19 @@ function ocupacao(valor: number): SmzGaugeBuilder {
         <smz-ui-gauge [state]="null"></smz-ui-gauge>
       </smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class SmzGaugeGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+
+  /** O builder exige ao menos um limite; um estado montado à mão pode vir sem nenhum, e o arco usa a cor do tema. */
+  protected readonly semLimites: Caso[] = [
+    { rotulo: 'sem limites (45)', estado: semLimites(ocupacao(45)) },
+    { rotulo: 'sem limites · com título', estado: semLimites(ocupacao(80).withTitle('Ocupação do servidor')) },
+    { rotulo: 'sem limites · cor de fundo do app', estado: semLimites(ocupacao(20).withBackgroundColor('#cfd8dc')) },
+  ];
+
   protected readonly limites: Caso[] = [
     { rotulo: 'abaixo do mínimo (-20) · arco vazio', estado: ocupacao(-20).build() },
     { rotulo: 'no mínimo (0)', estado: ocupacao(0).build() },

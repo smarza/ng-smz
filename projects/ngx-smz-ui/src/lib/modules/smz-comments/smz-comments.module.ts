@@ -8,7 +8,7 @@ import { SmzCommentsComponent } from './features/smz-comments/smz-comments.compo
 import { SmzCommentsSectionComponent } from './features/smz-comments-section/smz-comments-section.component';
 import { SmzMessagesModule } from '../smz-messages/smz-messages.module';
 import { MentionableTextareaComponent } from './features/smz-comments/mentionable-textarea.component';
-import { SmzButtonComponent, SmzUiTreeComponent } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, SmzTemplateDirective, SmzUiTreeComponent } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
@@ -18,6 +18,7 @@ import { SmzButtonComponent, SmzUiTreeComponent } from '@ngx-smz/ui-kit';
     RbkPipesModule,
     NgxSmzFormsModule,
     SmzUiTreeComponent,
+    SmzTemplateDirective,
     NgxSmzDataPipesModule,
     SmzMessagesModule,
     MentionableTextareaComponent

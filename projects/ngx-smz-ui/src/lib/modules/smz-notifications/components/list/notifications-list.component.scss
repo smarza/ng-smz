@@ -1,6 +1,6 @@
 smz-notifications-list {
   .database-title {
-    font-size: 1.2rem;
+    font-size: var(--smz-notifications-title-font-size, 1.2rem);
   }
 
   // .p-component.p-paginator.p-paginator-bottom {

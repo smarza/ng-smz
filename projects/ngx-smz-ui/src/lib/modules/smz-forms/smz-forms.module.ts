@@ -134,7 +134,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
       maxFileSize: null,
       thumbnailSize: '90px',
       allowZoom: true,
-      dragIconClass: 'fa-solid fa-upload text-primary-color',
+      dragIconClass: 'fa-solid fa-upload text-ui-form-upload-icon',
       inputMessage: 'Escolha o arquivo',
       dragMessage: 'Arraste aqui',
       showFileSize: true,
@@ -152,7 +152,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
       strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).'
     },
     [SmzControlType.CONTENT_MASK]: {
-      tagClass: 'text-green-500 font-bold',
+      tagClass: 'text-ui-form-content-mask-variable font-ui-form-content-mask-variable',
       variableBegin: '{{',
       variableEnd: '}}',
       exportHtmlNewLine: false,

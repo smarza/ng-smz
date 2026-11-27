@@ -28,8 +28,10 @@ const NOTIFICACOES: NotificationData[] = [
  * dados fixos e sem rede, a entrada troca esse trecho do estado enquanto está na tela e devolve o anterior ao sair;
  * o sino do cabeçalho do app hospedeiro mostra os mesmos dados nesse intervalo.
  *
- * Cenas: `default` (sino fechado com 2 novas), `open` (lista aberta: novas, notificada, vistas, uma de cada tipo)
- * e `empty` (lista aberta sem notificações). Em tela estreita a lista abre em diálogo, não em popover.
+ * Cenas: `default` (sino fechado com 2 novas), `open` (lista aberta: novas, notificada, vistas, uma de cada tipo),
+ * `empty` (lista aberta sem notificações), `list` (lista aberta, lendo o estado onde o app o guarda: `ui.notifications`)
+ * e `list-actions` (a mesma lista com o ponteiro sobre a primeira notificação,
+ * que mostra os ícones de ação). Em tela estreita a lista abre em diálogo, não em popover.
  */
 @Component({
   selector: 'smz-gallery-smz-notifications-entry',
@@ -55,9 +57,10 @@ export class SmzNotificationsGalleryEntryComponent {
   private readonly store = inject(Store);
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private marcado = false;
+  private apontado = false;
 
   constructor() {
-    const anterior = this.store.selectSnapshot((state: Record<string, unknown>) => state[NOTIFICATIONS_STATE_NAME]);
+    const anterior = this.ler();
     this.disponivel = anterior != null;
     if (!this.disponivel) {
       return;
@@ -80,16 +83,55 @@ export class SmzNotificationsGalleryEntryComponent {
       return 'lista aberta · caixa de entrada com novas, notificada e vistas';
     case 'empty':
       return 'lista aberta · sem notificações';
+    case 'list':
+      return 'lista aberta com as notificações do estado do app · novas, notificada e vistas, uma de cada tipo';
+    case 'list-actions':
+      return 'lista aberta · ponteiro sobre a primeira notificação (ícones de ação)';
     default:
       return 'fechado · contador com 2 novas';
     }
   }
 
+  /** Cena `list-actions`: a lista mostra os ícones de ação por evento de ponteiro, não por `:hover`. A lista abre no `body`. */
+  private apontarPrimeiraNotificacao(): void {
+    if (this.apontado || this.scene() !== 'list-actions') {
+      return;
+    }
+
+    const linha = this.element.nativeElement.ownerDocument.querySelector<HTMLElement>('smz-notifications-list [data-smz-part="notification-row"]');
+    if (linha != null) {
+      this.apontado = true;
+      linha.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+    }
+  }
+
+  /**
+   * As cenas `list` e `list-actions` leem e gravam o estado onde o app o guarda (`ui.notifications`, filho do estado
+   * `ui`). As cenas anteriores procuram na raiz, não acham e mostram o aviso de indisponível: ficam como foram capturadas.
+   */
+  private aninhado(): boolean {
+    return this.scene() === 'list' || this.scene() === 'list-actions';
+  }
+
+  private ler(): unknown {
+    const snapshot = this.store.snapshot() as Record<string, Record<string, unknown> | undefined>;
+
+    return this.aninhado() ? snapshot['ui']?.[NOTIFICATIONS_STATE_NAME] : snapshot[NOTIFICATIONS_STATE_NAME];
+  }
+
   private gravar(notifications: NotificationsUiStateModel | unknown): void {
-    this.store.reset({ ...this.store.snapshot(), [NOTIFICATIONS_STATE_NAME]: notifications });
+    const snapshot = this.store.snapshot() as Record<string, Record<string, unknown> | undefined>;
+    if (this.aninhado()) {
+      this.store.reset({ ...snapshot, ui: { ...snapshot['ui'], [NOTIFICATIONS_STATE_NAME]: notifications } });
+
+      return;
+    }
+
+    this.store.reset({ ...snapshot, [NOTIFICATIONS_STATE_NAME]: notifications });
   }
 
   private marcarSino(): void {
+    this.apontarPrimeiraNotificacao();
     if (this.marcado || this.scene() === 'default') {
       return;
     }

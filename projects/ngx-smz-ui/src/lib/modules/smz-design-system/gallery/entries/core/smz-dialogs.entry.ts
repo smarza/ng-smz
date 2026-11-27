@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { afterEveryRender, ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 import { SmzDialogBuilder } from '../../../../../builders/smz-dialogs/dialog-builder';
 import { SmzDialogsService } from '../../../../smz-dialogs/services/smz-dialogs.service';
@@ -58,6 +59,13 @@ function noop(): void {
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('css-padding-hover') {
+        <smz-gallery-section label="Diálogo sem padding do builder, botão do cabeçalho sob o ponteiro" [columns]="2">
+          <smz-gallery-case label="padding('') · cabeçalho, conteúdo e rodapé com o padding da folha de estilo · maximizar em hover">
+            <button smzButton type="button" label="Abrir aviso" data-smz-auto-click (click)="abrirSemPadding()"></button>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Diálogos fechados (gatilhos)" [columns]="4">
           <smz-gallery-case label="mensagem">
@@ -82,8 +90,40 @@ export class SmzDialogsGalleryEntryComponent {
 
   private readonly dialogs = inject(SmzDialogsService);
 
+  private readonly document = inject(DOCUMENT);
+
   constructor() {
     inject(DestroyRef).onDestroy(() => this.dialogs.closeAll());
+    afterEveryRender(() => this.forcarHoverDoCabecalho());
+  }
+
+  /**
+   * Cena `css-padding-hover`: o diálogo abre fora da entrada, onde `<smz-gallery-case force>` não alcança.
+   * O grupo de botões do cabeçalho recebe os atributos que a captura usa para forçar `:hover` no primeiro botão.
+   */
+  private forcarHoverDoCabecalho(): void {
+    if (this.scene() !== 'css-padding-hover') return;
+    const holder = this.document.querySelector<HTMLElement>('.p-dialog .p-dialog-header-icons');
+    if (holder == null || holder.hasAttribute('data-smz-force')) return;
+    holder.setAttribute('data-smz-force', 'hover');
+    holder.setAttribute('data-smz-force-target', '.p-dialog-header-icon');
+  }
+
+  protected abrirSemPadding(): void {
+    this.dialogs.open(
+      new SmzDialogBuilder<void>()
+        .setTitle('Backup concluído')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('LARGE', 4)
+        .padding('')
+        .allowMaximize()
+        .message(['O backup de 16/03/2026 foi concluído sem erros.'])
+        .buttons()
+          .ok('Entendi')
+            .buttons
+          .dialog
+        .build()
+    );
   }
 
   protected abrirMensagem(): void {

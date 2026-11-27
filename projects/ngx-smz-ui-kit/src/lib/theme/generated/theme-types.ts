@@ -151,6 +151,764 @@ export interface SmzPrimitiveTheme {
     /** Amber 950 Padrão: `#451a03`. */
     '950'?: string;
   };
+  chart?: {
+    bright1?: {
+      /** Paleta de gráfico Bright1, cor 1 Padrão: `#01A5E4`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright1, cor 2 Padrão: `#8DD7BF`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright1, cor 3 Padrão: `#FF96C5`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright1, cor 4 Padrão: `#FF5768`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright1, cor 5 Padrão: `#FFBF65`. */
+      '5'?: string;
+    };
+    bright2?: {
+      /** Paleta de gráfico Bright2, cor 1 Padrão: `#FC6328`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright2, cor 2 Padrão: `#FFD872`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright2, cor 3 Padrão: `#F2D4CC`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright2, cor 4 Padrão: `#E77577`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright2, cor 5 Padrão: `#6C88C4`. */
+      '5'?: string;
+    };
+    bright3?: {
+      /** Paleta de gráfico Bright3, cor 1 Padrão: `#C05780`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright3, cor 2 Padrão: `#FF828B`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright3, cor 3 Padrão: `#E7C582`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright3, cor 4 Padrão: `#00B0BA`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright3, cor 5 Padrão: `#0065A2`. */
+      '5'?: string;
+    };
+    bright4?: {
+      /** Paleta de gráfico Bright4, cor 1 Padrão: `#00CDAC`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright4, cor 2 Padrão: `#FF6F68`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright4, cor 3 Padrão: `#FFDACC`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright4, cor 4 Padrão: `#FF60A8`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright4, cor 5 Padrão: `#CFF800`. */
+      '5'?: string;
+    };
+    bright5?: {
+      /** Paleta de gráfico Bright5, cor 1 Padrão: `#FF5C77`. */
+      '1'?: string;
+      /** Paleta de gráfico Bright5, cor 2 Padrão: `#4DD091`. */
+      '2'?: string;
+      /** Paleta de gráfico Bright5, cor 3 Padrão: `#FFEC59`. */
+      '3'?: string;
+      /** Paleta de gráfico Bright5, cor 4 Padrão: `#FFA23A`. */
+      '4'?: string;
+      /** Paleta de gráfico Bright5, cor 5 Padrão: `#74737A`. */
+      '5'?: string;
+    };
+    spring1?: {
+      /** Paleta de gráfico Spring1, cor 1 Padrão: `#AFDDD5`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring1, cor 2 Padrão: `#FFA700`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring1, cor 3 Padrão: `#FFCCDD`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring1, cor 4 Padrão: `#F56093`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring1, cor 5 Padrão: `#64864A`. */
+      '5'?: string;
+    };
+    spring2?: {
+      /** Paleta de gráfico Spring2, cor 1 Padrão: `#DFE6E6`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring2, cor 2 Padrão: `#EFDEC0`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring2, cor 3 Padrão: `#FF7E5A`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring2, cor 4 Padrão: `#FFBD00`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring2, cor 5 Padrão: `#7DB954`. */
+      '5'?: string;
+    };
+    spring3?: {
+      /** Paleta de gráfico Spring3, cor 1 Padrão: `#FEDDCB`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring3, cor 2 Padrão: `#FFC700`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring3, cor 3 Padrão: `#CEE8E5`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring3, cor 4 Padrão: `#C6C598`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring3, cor 5 Padrão: `#FEE100`. */
+      '5'?: string;
+    };
+    spring4?: {
+      /** Paleta de gráfico Spring4, cor 1 Padrão: `#FAC4C4`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring4, cor 2 Padrão: `#E9E7AD`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring4, cor 3 Padrão: `#FDBB9F`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring4, cor 4 Padrão: `#FFFFFF`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring4, cor 5 Padrão: `#EADCC3`. */
+      '5'?: string;
+    };
+    spring5?: {
+      /** Paleta de gráfico Spring5, cor 1 Padrão: `#EEF3B4`. */
+      '1'?: string;
+      /** Paleta de gráfico Spring5, cor 2 Padrão: `#FFB27B`. */
+      '2'?: string;
+      /** Paleta de gráfico Spring5, cor 3 Padrão: `#FF284B`. */
+      '3'?: string;
+      /** Paleta de gráfico Spring5, cor 4 Padrão: `#7ABAA1`. */
+      '4'?: string;
+      /** Paleta de gráfico Spring5, cor 5 Padrão: `#CFEAE4`. */
+      '5'?: string;
+    };
+    summer1?: {
+      /** Paleta de gráfico Summer1, cor 1 Padrão: `#53CFDA`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer1, cor 2 Padrão: `#EFF2E6`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer1, cor 3 Padrão: `#FF7994`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer1, cor 4 Padrão: `#FFC900`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer1, cor 5 Padrão: `#FFED00`. */
+      '5'?: string;
+    };
+    summer2?: {
+      /** Paleta de gráfico Summer2, cor 1 Padrão: `#FF8860`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer2, cor 2 Padrão: `#F7D635`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer2, cor 3 Padrão: `#D6E8D9`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer2, cor 4 Padrão: `#F1C9C2`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer2, cor 5 Padrão: `#1F3D51`. */
+      '5'?: string;
+    };
+    summer3?: {
+      /** Paleta de gráfico Summer3, cor 1 Padrão: `#FF3747`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer3, cor 2 Padrão: `#FF8B0F`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer3, cor 3 Padrão: `#FFD600`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer3, cor 4 Padrão: `#EAE45F`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer3, cor 5 Padrão: `#DDF5C2`. */
+      '5'?: string;
+    };
+    summer4?: {
+      /** Paleta de gráfico Summer4, cor 1 Padrão: `#FF458F`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer4, cor 2 Padrão: `#FF8352`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer4, cor 3 Padrão: `#DEE500`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer4, cor 4 Padrão: `#00E1DF`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer4, cor 5 Padrão: `#00C3AF`. */
+      '5'?: string;
+    };
+    summer5?: {
+      /** Paleta de gráfico Summer5, cor 1 Padrão: `#EDF7DD`. */
+      '1'?: string;
+      /** Paleta de gráfico Summer5, cor 2 Padrão: `#4FCBBB`. */
+      '2'?: string;
+      /** Paleta de gráfico Summer5, cor 3 Padrão: `#2494CC`. */
+      '3'?: string;
+      /** Paleta de gráfico Summer5, cor 4 Padrão: `#EF39A7`. */
+      '4'?: string;
+      /** Paleta de gráfico Summer5, cor 5 Padrão: `#FFAE90`. */
+      '5'?: string;
+    };
+    pastel1?: {
+      /** Paleta de gráfico Pastel1, cor 1 Padrão: `#ABDEE6`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel1, cor 2 Padrão: `#CBAACB`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel1, cor 3 Padrão: `#FFFFB5`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel1, cor 4 Padrão: `#FFCCB6`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel1, cor 5 Padrão: `#F3B0C3`. */
+      '5'?: string;
+    };
+    pastel2?: {
+      /** Paleta de gráfico Pastel2, cor 1 Padrão: `#FF968A`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel2, cor 2 Padrão: `#FFAEA5`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel2, cor 3 Padrão: `#FFC5BF`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel2, cor 4 Padrão: `#F6EAC2`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel2, cor 5 Padrão: `#ECD5E3`. */
+      '5'?: string;
+    };
+    pastel3?: {
+      /** Paleta de gráfico Pastel3, cor 1 Padrão: `#FF968A`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel3, cor 2 Padrão: `#FFAEA5`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel3, cor 3 Padrão: `#FFC5BF`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel3, cor 4 Padrão: `#FFD8BE`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel3, cor 5 Padrão: `#FFC8A2`. */
+      '5'?: string;
+    };
+    pastel4?: {
+      /** Paleta de gráfico Pastel4, cor 1 Padrão: `#D4F0F0`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel4, cor 2 Padrão: `#8FCACA`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel4, cor 3 Padrão: `#CCE2CB`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel4, cor 4 Padrão: `#B6CFB6`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel4, cor 5 Padrão: `#97C1A9`. */
+      '5'?: string;
+    };
+    pastel5?: {
+      /** Paleta de gráfico Pastel5, cor 1 Padrão: `#FCB9AA`. */
+      '1'?: string;
+      /** Paleta de gráfico Pastel5, cor 2 Padrão: `#FFDBCC`. */
+      '2'?: string;
+      /** Paleta de gráfico Pastel5, cor 3 Padrão: `#ECEAE4`. */
+      '3'?: string;
+      /** Paleta de gráfico Pastel5, cor 4 Padrão: `#A2E1DB`. */
+      '4'?: string;
+      /** Paleta de gráfico Pastel5, cor 5 Padrão: `#55CBCD`. */
+      '5'?: string;
+    };
+    winter1?: {
+      /** Paleta de gráfico Winter1, cor 1 Padrão: `#445A67`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter1, cor 2 Padrão: `#57838D`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter1, cor 3 Padrão: `#B4C9C7`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter1, cor 4 Padrão: `#F3BFB3`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter1, cor 5 Padrão: `#CCADB2`. */
+      '5'?: string;
+    };
+    winter2?: {
+      /** Paleta de gráfico Winter2, cor 1 Padrão: `#FFEFFF`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter2, cor 2 Padrão: `#F6F7FB`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter2, cor 3 Padrão: `#E0F8F5`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter2, cor 4 Padrão: `#BEEDE5`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter2, cor 5 Padrão: `#A7D9C9`. */
+      '5'?: string;
+    };
+    winter3?: {
+      /** Paleta de gráfico Winter3, cor 1 Padrão: `#50B4D8`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter3, cor 2 Padrão: `#9EDDEF`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter3, cor 3 Padrão: `#F7E5D7`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter3, cor 4 Padrão: `#D7E2EA`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter3, cor 5 Padrão: `#96B3C2`. */
+      '5'?: string;
+    };
+    winter4?: {
+      /** Paleta de gráfico Winter4, cor 1 Padrão: `#FFDAD1`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter4, cor 2 Padrão: `#FFEDDA`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter4, cor 3 Padrão: `#CAB3C1`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter4, cor 4 Padrão: `#6E7B8F`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter4, cor 5 Padrão: `#2E3332`. */
+      '5'?: string;
+    };
+    winter5?: {
+      /** Paleta de gráfico Winter5, cor 1 Padrão: `#C29BA3`. */
+      '1'?: string;
+      /** Paleta de gráfico Winter5, cor 2 Padrão: `#E3BFB7`. */
+      '2'?: string;
+      /** Paleta de gráfico Winter5, cor 3 Padrão: `#FFE4C9`. */
+      '3'?: string;
+      /** Paleta de gráfico Winter5, cor 4 Padrão: `#B7EAF7`. */
+      '4'?: string;
+      /** Paleta de gráfico Winter5, cor 5 Padrão: `#8A9BA7`. */
+      '5'?: string;
+    };
+    gemstone1?: {
+      /** Paleta de gráfico Gemstone1, cor 1 Padrão: `#53051D`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone1, cor 2 Padrão: `#9E1C5C`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone1, cor 3 Padrão: `#EF70AA`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone1, cor 4 Padrão: `#FF8C94`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone1, cor 5 Padrão: `#F12761`. */
+      '5'?: string;
+    };
+    gemstone2?: {
+      /** Paleta de gráfico Gemstone2, cor 1 Padrão: `#00C6C7`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone2, cor 2 Padrão: `#96D5E2`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone2, cor 3 Padrão: `#00ACA5`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone2, cor 4 Padrão: `#006F60`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone2, cor 5 Padrão: `#005245`. */
+      '5'?: string;
+    };
+    gemstone3?: {
+      /** Paleta de gráfico Gemstone3, cor 1 Padrão: `#EEAC4D`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone3, cor 2 Padrão: `#FFF2C3`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone3, cor 3 Padrão: `#EE84B3`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone3, cor 4 Padrão: `#740E4C`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone3, cor 5 Padrão: `#E2035D`. */
+      '5'?: string;
+    };
+    gemstone4?: {
+      /** Paleta de gráfico Gemstone4, cor 1 Padrão: `#B57E79`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone4, cor 2 Padrão: `#FF6F68`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone4, cor 3 Padrão: `#00E9E7`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone4, cor 4 Padrão: `#006072`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone4, cor 5 Padrão: `#5C2A2E`. */
+      '5'?: string;
+    };
+    gemstone5?: {
+      /** Paleta de gráfico Gemstone5, cor 1 Padrão: `#20503E`. */
+      '1'?: string;
+      /** Paleta de gráfico Gemstone5, cor 2 Padrão: `#187B30`. */
+      '2'?: string;
+      /** Paleta de gráfico Gemstone5, cor 3 Padrão: `#75E0B0`. */
+      '3'?: string;
+      /** Paleta de gráfico Gemstone5, cor 4 Padrão: `#2D8498`. */
+      '4'?: string;
+      /** Paleta de gráfico Gemstone5, cor 5 Padrão: `#4CB0A6`. */
+      '5'?: string;
+    };
+    autumn1?: {
+      /** Paleta de gráfico Autumn1, cor 1 Padrão: `#57291F`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn1, cor 2 Padrão: `#C0413B`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn1, cor 3 Padrão: `#D77B5F`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn1, cor 4 Padrão: `#FF9200`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn1, cor 5 Padrão: `#FFCD73`. */
+      '5'?: string;
+    };
+    autumn2?: {
+      /** Paleta de gráfico Autumn2, cor 1 Padrão: `#F7E5BF`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn2, cor 2 Padrão: `#C87505`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn2, cor 3 Padrão: `#F18E3F`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn2, cor 4 Padrão: `#E59579`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn2, cor 5 Padrão: `#C14C32`. */
+      '5'?: string;
+    };
+    autumn3?: {
+      /** Paleta de gráfico Autumn3, cor 1 Padrão: `#80003A`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn3, cor 2 Padrão: `#8CB5B5`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn3, cor 3 Padrão: `#6C3400`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn3, cor 4 Padrão: `#FFA400`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn3, cor 5 Padrão: `#EC410B`. */
+      '5'?: string;
+    };
+    autumn4?: {
+      /** Paleta de gráfico Autumn4, cor 1 Padrão: `#E63400`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn4, cor 2 Padrão: `#8CB5B5`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn4, cor 3 Padrão: `#6C3400`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn4, cor 4 Padrão: `#FFA400`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn4, cor 5 Padrão: `#41222A`. */
+      '5'?: string;
+    };
+    autumn5?: {
+      /** Paleta de gráfico Autumn5, cor 1 Padrão: `#FFF7C2`. */
+      '1'?: string;
+      /** Paleta de gráfico Autumn5, cor 2 Padrão: `#FFB27B`. */
+      '2'?: string;
+      /** Paleta de gráfico Autumn5, cor 3 Padrão: `#FF7B80`. */
+      '3'?: string;
+      /** Paleta de gráfico Autumn5, cor 4 Padrão: `#BC7576`. */
+      '4'?: string;
+      /** Paleta de gráfico Autumn5, cor 5 Padrão: `#696B7E`. */
+      '5'?: string;
+    };
+    vivid1?: {
+      /** Paleta de gráfico Vivid1, cor 1 Padrão: `#FF3784`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid1, cor 2 Padrão: `#36A2EB`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid1, cor 3 Padrão: `#4BC0C0`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid1, cor 4 Padrão: `#F77825`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid1, cor 5 Padrão: `#9966FF`. */
+      '5'?: string;
+    };
+    vivid2?: {
+      /** Paleta de gráfico Vivid2, cor 1 Padrão: `#0074D9`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid2, cor 2 Padrão: `#FF4136`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid2, cor 3 Padrão: `#2ECC40`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid2, cor 4 Padrão: `#FF851B`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid2, cor 5 Padrão: `#7FDBFF`. */
+      '5'?: string;
+    };
+    vivid3?: {
+      /** Paleta de gráfico Vivid3, cor 1 Padrão: `#2D95EC`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid3, cor 2 Padrão: `#F6BA2A`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid3, cor 3 Padrão: `#F64D2A`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid3, cor 4 Padrão: `#8ABB21`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid3, cor 5 Padrão: `#E2711D`. */
+      '5'?: string;
+    };
+    vivid4?: {
+      /** Paleta de gráfico Vivid4, cor 1 Padrão: `#EC1F24`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid4, cor 2 Padrão: `#69BC45`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid4, cor 3 Padrão: `#3651A2`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid4, cor 4 Padrão: `#F3EC1F`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid4, cor 5 Padrão: `#6CCCDE`. */
+      '5'?: string;
+    };
+    vivid5?: {
+      /** Paleta de gráfico Vivid5, cor 1 Padrão: `#EC0F7B`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid5, cor 2 Padrão: `#F6831B`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid5, cor 3 Padrão: `#97C93B`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid5, cor 4 Padrão: `#6CC175`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid5, cor 5 Padrão: `#6950A1`. */
+      '5'?: string;
+    };
+    vivid6?: {
+      /** Paleta de gráfico Vivid6, cor 1 Padrão: `#CD1724`. */
+      '1'?: string;
+      /** Paleta de gráfico Vivid6, cor 2 Padrão: `#07B8FF`. */
+      '2'?: string;
+      /** Paleta de gráfico Vivid6, cor 3 Padrão: `#34A300`. */
+      '3'?: string;
+      /** Paleta de gráfico Vivid6, cor 4 Padrão: `#8D4D00`. */
+      '4'?: string;
+      /** Paleta de gráfico Vivid6, cor 5 Padrão: `#FFE700`. */
+      '5'?: string;
+    };
+    general1?: {
+      /** Paleta de gráfico General1, cor 1 Padrão: `#4573A7`. */
+      '1'?: string;
+      /** Paleta de gráfico General1, cor 2 Padrão: `#AA4644`. */
+      '2'?: string;
+      /** Paleta de gráfico General1, cor 3 Padrão: `#89A54E`. */
+      '3'?: string;
+      /** Paleta de gráfico General1, cor 4 Padrão: `#71588F`. */
+      '4'?: string;
+      /** Paleta de gráfico General1, cor 5 Padrão: `#4298AF`. */
+      '5'?: string;
+    };
+    general2?: {
+      /** Paleta de gráfico General2, cor 1 Padrão: `#DB843D`. */
+      '1'?: string;
+      /** Paleta de gráfico General2, cor 2 Padrão: `#93A9D0`. */
+      '2'?: string;
+      /** Paleta de gráfico General2, cor 3 Padrão: `#D09392`. */
+      '3'?: string;
+      /** Paleta de gráfico General2, cor 4 Padrão: `#BACD96`. */
+      '4'?: string;
+      /** Paleta de gráfico General2, cor 5 Padrão: `#A99BBE`. */
+      '5'?: string;
+    };
+    general3?: {
+      /** Paleta de gráfico General3, cor 1 Padrão: `#68D4CD`. */
+      '1'?: string;
+      /** Paleta de gráfico General3, cor 2 Padrão: `#CFF67B`. */
+      '2'?: string;
+      /** Paleta de gráfico General3, cor 3 Padrão: `#94DAFB`. */
+      '3'?: string;
+      /** Paleta de gráfico General3, cor 4 Padrão: `#FD8080`. */
+      '4'?: string;
+      /** Paleta de gráfico General3, cor 5 Padrão: `#6C838D`. */
+      '5'?: string;
+    };
+    general4?: {
+      /** Paleta de gráfico General4, cor 1 Padrão: `#26A0FC`. */
+      '1'?: string;
+      /** Paleta de gráfico General4, cor 2 Padrão: `#26E7A6`. */
+      '2'?: string;
+      /** Paleta de gráfico General4, cor 3 Padrão: `#FEBC3B`. */
+      '3'?: string;
+      /** Paleta de gráfico General4, cor 4 Padrão: `#FAB1B2`. */
+      '4'?: string;
+      /** Paleta de gráfico General4, cor 5 Padrão: `#8B75D7`. */
+      '5'?: string;
+    };
+    general5?: {
+      /** Paleta de gráfico General5, cor 1 Padrão: `#E64345`. */
+      '1'?: string;
+      /** Paleta de gráfico General5, cor 2 Padrão: `#E48F1B`. */
+      '2'?: string;
+      /** Paleta de gráfico General5, cor 3 Padrão: `#F7D027`. */
+      '3'?: string;
+      /** Paleta de gráfico General5, cor 4 Padrão: `#6BA547`. */
+      '4'?: string;
+      /** Paleta de gráfico General5, cor 5 Padrão: `#619ED6`. */
+      '5'?: string;
+    };
+    general6?: {
+      /** Paleta de gráfico General6, cor 1 Padrão: `#60CEED`. */
+      '1'?: string;
+      /** Paleta de gráfico General6, cor 2 Padrão: `#9CF168`. */
+      '2'?: string;
+      /** Paleta de gráfico General6, cor 3 Padrão: `#F7EA4A`. */
+      '3'?: string;
+      /** Paleta de gráfico General6, cor 4 Padrão: `#FBC543`. */
+      '4'?: string;
+      /** Paleta de gráfico General6, cor 5 Padrão: `#FFC9ED`. */
+      '5'?: string;
+    };
+    general7?: {
+      /** Paleta de gráfico General7, cor 1 Padrão: `#64D0DA`. */
+      '1'?: string;
+      /** Paleta de gráfico General7, cor 2 Padrão: `#34B2E4`. */
+      '2'?: string;
+      /** Paleta de gráfico General7, cor 3 Padrão: `#065381`. */
+      '3'?: string;
+      /** Paleta de gráfico General7, cor 4 Padrão: `#8B103E`. */
+      '4'?: string;
+      /** Paleta de gráfico General7, cor 5 Padrão: `#E34856`. */
+      '5'?: string;
+    };
+    general8?: {
+      /** Paleta de gráfico General8, cor 1 Padrão: `#FE912A`. */
+      '1'?: string;
+      /** Paleta de gráfico General8, cor 2 Padrão: `#E6696E`. */
+      '2'?: string;
+      /** Paleta de gráfico General8, cor 3 Padrão: `#B64D8B`. */
+      '3'?: string;
+      /** Paleta de gráfico General8, cor 4 Padrão: `#554D89`. */
+      '4'?: string;
+      /** Paleta de gráfico General8, cor 5 Padrão: `#003E59`. */
+      '5'?: string;
+    };
+    red1?: {
+      /** Paleta de gráfico Red1, cor 1 Padrão: `#4F2623`. */
+      '1'?: string;
+      /** Paleta de gráfico Red1, cor 2 Padrão: `#632724`. */
+      '2'?: string;
+      /** Paleta de gráfico Red1, cor 3 Padrão: `#923734`. */
+      '3'?: string;
+      /** Paleta de gráfico Red1, cor 4 Padrão: `#A93F3B`. */
+      '4'?: string;
+      /** Paleta de gráfico Red1, cor 5 Padrão: `#BA5754`. */
+      '5'?: string;
+    };
+    red2?: {
+      /** Paleta de gráfico Red2, cor 1 Padrão: `#D13A2C`. */
+      '1'?: string;
+      /** Paleta de gráfico Red2, cor 2 Padrão: `#E14A3B`. */
+      '2'?: string;
+      /** Paleta de gráfico Red2, cor 3 Padrão: `#F0594B`. */
+      '3'?: string;
+      /** Paleta de gráfico Red2, cor 4 Padrão: `#F76959`. */
+      '4'?: string;
+      /** Paleta de gráfico Red2, cor 5 Padrão: `#F7C6B5`. */
+      '5'?: string;
+    };
+    blue1?: {
+      /** Paleta de gráfico Blue1, cor 1 Padrão: `#2244A1`. */
+      '1'?: string;
+      /** Paleta de gráfico Blue1, cor 2 Padrão: `#345DB3`. */
+      '2'?: string;
+      /** Paleta de gráfico Blue1, cor 3 Padrão: `#537BD2`. */
+      '3'?: string;
+      /** Paleta de gráfico Blue1, cor 4 Padrão: `#6A94DD`. */
+      '4'?: string;
+      /** Paleta de gráfico Blue1, cor 5 Padrão: `#9DC2F7`. */
+      '5'?: string;
+    };
+    blue2?: {
+      /** Paleta de gráfico Blue2, cor 1 Padrão: `#2082CA`. */
+      '1'?: string;
+      /** Paleta de gráfico Blue2, cor 2 Padrão: `#3797D8`. */
+      '2'?: string;
+      /** Paleta de gráfico Blue2, cor 3 Padrão: `#44ABE8`. */
+      '3'?: string;
+      /** Paleta de gráfico Blue2, cor 4 Padrão: `#58C5EF`. */
+      '4'?: string;
+      /** Paleta de gráfico Blue2, cor 5 Padrão: `#78D8F5`. */
+      '5'?: string;
+    };
+    green1?: {
+      /** Paleta de gráfico Green1, cor 1 Padrão: `#39590A`. */
+      '1'?: string;
+      /** Paleta de gráfico Green1, cor 2 Padrão: `#51761C`. */
+      '2'?: string;
+      /** Paleta de gráfico Green1, cor 3 Padrão: `#689E2C`. */
+      '3'?: string;
+      /** Paleta de gráfico Green1, cor 4 Padrão: `#91C637`. */
+      '4'?: string;
+      /** Paleta de gráfico Green1, cor 5 Padrão: `#A2D970`. */
+      '5'?: string;
+    };
+    green2?: {
+      /** Paleta de gráfico Green2, cor 1 Padrão: `#005F03`. */
+      '1'?: string;
+      /** Paleta de gráfico Green2, cor 2 Padrão: `#0F8D00`. */
+      '2'?: string;
+      /** Paleta de gráfico Green2, cor 3 Padrão: `#2EC500`. */
+      '3'?: string;
+      /** Paleta de gráfico Green2, cor 4 Padrão: `#48DE48`. */
+      '4'?: string;
+      /** Paleta de gráfico Green2, cor 5 Padrão: `#9FF3A1`. */
+      '5'?: string;
+    };
+    green3?: {
+      /** Paleta de gráfico Green3, cor 1 Padrão: `#CEC358`. */
+      '1'?: string;
+      /** Paleta de gráfico Green3, cor 2 Padrão: `#D7C819`. */
+      '2'?: string;
+      /** Paleta de gráfico Green3, cor 3 Padrão: `#E9DA1E`. */
+      '3'?: string;
+      /** Paleta de gráfico Green3, cor 4 Padrão: `#F0E785`. */
+      '4'?: string;
+      /** Paleta de gráfico Green3, cor 5 Padrão: `#F5F1B7`. */
+      '5'?: string;
+    };
+    green4?: {
+      /** Paleta de gráfico Green4, cor 1 Padrão: `#0D754E`. */
+      '1'?: string;
+      /** Paleta de gráfico Green4, cor 2 Padrão: `#10A86F`. */
+      '2'?: string;
+      /** Paleta de gráfico Green4, cor 3 Padrão: `#46B98C`. */
+      '3'?: string;
+      /** Paleta de gráfico Green4, cor 4 Padrão: `#76CBA8`. */
+      '4'?: string;
+      /** Paleta de gráfico Green4, cor 5 Padrão: `#BBE4D4`. */
+      '5'?: string;
+    };
+    yellow1?: {
+      /** Paleta de gráfico Yellow1, cor 1 Padrão: `#A07900`. */
+      '1'?: string;
+      /** Paleta de gráfico Yellow1, cor 2 Padrão: `#C69A12`. */
+      '2'?: string;
+      /** Paleta de gráfico Yellow1, cor 3 Padrão: `#E5B72B`. */
+      '3'?: string;
+      /** Paleta de gráfico Yellow1, cor 4 Padrão: `#F1C04C`. */
+      '4'?: string;
+      /** Paleta de gráfico Yellow1, cor 5 Padrão: `#F1D185`. */
+      '5'?: string;
+    };
+    pink1?: {
+      /** Paleta de gráfico Pink1, cor 1 Padrão: `#C75B73`. */
+      '1'?: string;
+      /** Paleta de gráfico Pink1, cor 2 Padrão: `#DA7B8E`. */
+      '2'?: string;
+      /** Paleta de gráfico Pink1, cor 3 Padrão: `#E79099`. */
+      '3'?: string;
+      /** Paleta de gráfico Pink1, cor 4 Padrão: `#E4A2A7`. */
+      '4'?: string;
+      /** Paleta de gráfico Pink1, cor 5 Padrão: `#ECBCBC`. */
+      '5'?: string;
+    };
+    pink2?: {
+      /** Paleta de gráfico Pink2, cor 1 Padrão: `#F73E3E`. */
+      '1'?: string;
+      /** Paleta de gráfico Pink2, cor 2 Padrão: `#F75D5D`. */
+      '2'?: string;
+      /** Paleta de gráfico Pink2, cor 3 Padrão: `#F77C7C`. */
+      '3'?: string;
+      /** Paleta de gráfico Pink2, cor 4 Padrão: `#F79B9B`. */
+      '4'?: string;
+      /** Paleta de gráfico Pink2, cor 5 Padrão: `#F7BABA`. */
+      '5'?: string;
+    };
+    soft1?: {
+      /** Paleta de gráfico Soft1, cor 1 Padrão: `#FFCDD2`. */
+      '1'?: string;
+      /** Paleta de gráfico Soft1, cor 2 Padrão: `#F8BBD0`. */
+      '2'?: string;
+      /** Paleta de gráfico Soft1, cor 3 Padrão: `#E1BEE7`. */
+      '3'?: string;
+      /** Paleta de gráfico Soft1, cor 4 Padrão: `#D1C4E9`. */
+      '4'?: string;
+      /** Paleta de gráfico Soft1, cor 5 Padrão: `#C5CAE9`. */
+      '5'?: string;
+    };
+    soft2?: {
+      /** Paleta de gráfico Soft2, cor 1 Padrão: `#BBDEFB`. */
+      '1'?: string;
+      /** Paleta de gráfico Soft2, cor 2 Padrão: `#B3E5FC`. */
+      '2'?: string;
+      /** Paleta de gráfico Soft2, cor 3 Padrão: `#B2EBF2`. */
+      '3'?: string;
+      /** Paleta de gráfico Soft2, cor 4 Padrão: `#B2DFDB`. */
+      '4'?: string;
+      /** Paleta de gráfico Soft2, cor 5 Padrão: `#C8E6C9`. */
+      '5'?: string;
+    };
+    soft3?: {
+      /** Paleta de gráfico Soft3, cor 1 Padrão: `#DCEDC8`. */
+      '1'?: string;
+      /** Paleta de gráfico Soft3, cor 2 Padrão: `#F0F4C3`. */
+      '2'?: string;
+      /** Paleta de gráfico Soft3, cor 3 Padrão: `#FFECB3`. */
+      '3'?: string;
+      /** Paleta de gráfico Soft3, cor 4 Padrão: `#FFE0B2`. */
+      '4'?: string;
+      /** Paleta de gráfico Soft3, cor 5 Padrão: `#FFCCBC`. */
+      '5'?: string;
+    };
+  };
 }
 
 /** Camada semântica do arquivo de tema: papéis. */
@@ -297,6 +1055,76 @@ export interface SmzSemanticTheme {
 
 /** Camada de componente do arquivo de tema: partes e estados de cada componente. */
 export interface SmzComponentsTheme {
+  access?: {
+    icon?: {
+      /** Tamanho dos ícones de situação nas colunas das tabelas de acesso. Padrão: `{text.xl}`. Variável CSS: `--smz-access-icon-font-size`. */
+      fontSize?: string;
+      /** Altura de linha dos ícones de situação nas colunas das tabelas de acesso. Padrão: `1.75rem`. Variável CSS: `--smz-access-icon-line-height`. */
+      lineHeight?: string;
+      success?: {
+        /** Ícone de situação positiva: usuário confirmado, claim desprotegido. Padrão: `#22c55e`. Variável CSS: `--smz-access-icon-success-color`. */
+        color?: string;
+      };
+      danger?: {
+        /** Ícone de situação restritiva: claim protegido. Padrão: `#ef4444`. Variável CSS: `--smz-access-icon-danger-color`. */
+        color?: string;
+      };
+      warning?: {
+        /** Ícone de situação pendente: usuário não confirmado. Padrão: `#f59e0b`. Variável CSS: `--smz-access-icon-warning-color`. */
+        color?: string;
+      };
+    };
+    user?: {
+      avatar?: {
+        /** Largura da foto do usuário na tabela de usuários. Padrão: `3.5rem`. Variável CSS: `--smz-access-user-avatar-width`. */
+        width?: string;
+      };
+    };
+    role?: {
+      name?: {
+        /** Peso da fonte do nome do perfil na tabela de perfis. Padrão: `700`. Variável CSS: `--smz-access-role-name-font-weight`. */
+        fontWeight?: string;
+      };
+      more?: {
+        /** Raio do botão "Ver mais" dos claims de um perfil. Padrão: `0.375rem`. Variável CSS: `--smz-access-role-more-radius`. */
+        radius?: string;
+        /** Padding horizontal do botão "Ver mais" dos claims de um perfil. Padrão: `0.625rem`. Variável CSS: `--smz-access-role-more-padding-x`. */
+        paddingX?: string;
+        /** Padding vertical do botão "Ver mais" dos claims de um perfil. Padrão: `0.375rem`. Variável CSS: `--smz-access-role-more-padding-y`. */
+        paddingY?: string;
+        /** Tamanho de fonte do botão "Ver mais" dos claims de um perfil. Padrão: `{text.md}`. Variável CSS: `--smz-access-role-more-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do botão "Ver mais" dos claims de um perfil. Padrão: `1.25rem`. Variável CSS: `--smz-access-role-more-line-height`. */
+        lineHeight?: string;
+        /** Peso da fonte do botão "Ver mais" dos claims de um perfil. Padrão: `600`. Variável CSS: `--smz-access-role-more-font-weight`. */
+        fontWeight?: string;
+        /** Fundo do botão "Ver mais" dos claims de um perfil. Padrão: `#fbbf24`. Variável CSS: `--smz-access-role-more-background`. */
+        background?: string;
+        /** Texto do botão "Ver mais" dos claims de um perfil. Padrão: `#000000`. Variável CSS: `--smz-access-role-more-color`. */
+        color?: string;
+        /** Sombra do botão "Ver mais" dos claims de um perfil. Padrão: `0 1px 2px 0 rgb(0 0 0 / 0.05)`. Variável CSS: `--smz-access-role-more-shadow`. */
+        shadow?: string;
+        hover?: {
+          /** Fundo do botão "Ver mais" dos claims de um perfil sob o ponteiro. Padrão: `#fcd34d`. Variável CSS: `--smz-access-role-more-hover-background`. */
+          background?: string;
+        };
+        focus?: {
+          /** Contorno de foco do botão "Ver mais" dos claims de um perfil. Padrão: `#f59e0b`. Variável CSS: `--smz-access-role-more-focus-outline-color`. */
+          outlineColor?: string;
+        };
+      };
+    };
+    claim?: {
+      allow?: {
+        /** Ícone do claim liberado na lista de claims do usuário. Padrão: `#1a9c2a`. Variável CSS: `--smz-access-claim-allow-color`. */
+        color?: string;
+      };
+      block?: {
+        /** Ícone do claim bloqueado na lista de claims do usuário. Padrão: `#9c1a1a`. Variável CSS: `--smz-access-claim-block-color`. */
+        color?: string;
+      };
+    };
+  };
   accordion?: {
     /** Raio do acordeão. Padrão: `{radius.control}`. Variável CSS: `--smz-accordion-radius`. */
     radius?: string;
@@ -777,6 +1605,108 @@ export interface SmzComponentsTheme {
       color?: string;
     };
   };
+  cardList?: {
+    header?: {
+      title?: {
+        /** Tamanho de fonte do título da lista de cartões. Padrão: `{text.xl}`. Variável CSS: `--smz-card-list-header-title-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do título da lista de cartões. Padrão: `1.75rem`. Variável CSS: `--smz-card-list-header-title-line-height`. */
+        lineHeight?: string;
+      };
+    };
+    divider?: {
+      /** Divisor entre os itens da lista de cartões na visão em lista. Padrão: `{color.surface.3}`. Variável CSS: `--smz-card-list-divider-border-color`. */
+      borderColor?: string;
+    };
+    item?: {
+      title?: {
+        /** Peso da fonte do título do cartão. Padrão: `700`. Variável CSS: `--smz-card-list-item-title-font-weight`. */
+        fontWeight?: string;
+      };
+      subtitle?: {
+        /** Tamanho de fonte do subtítulo do cartão. Padrão: `{text.md}`. Variável CSS: `--smz-card-list-item-subtitle-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do subtítulo do cartão. Padrão: `1.25rem`. Variável CSS: `--smz-card-list-item-subtitle-line-height`. */
+        lineHeight?: string;
+      };
+      text?: {
+        /** Tamanho de fonte dos textos e das informações do cartão. Padrão: `{text.md}`. Variável CSS: `--smz-card-list-item-text-font-size`. */
+        fontSize?: string;
+        /** Altura de linha dos textos e das informações do cartão. Padrão: `1.25rem`. Variável CSS: `--smz-card-list-item-text-line-height`. */
+        lineHeight?: string;
+      };
+      caption?: {
+        /** Tamanho de fonte da legenda do título e das informações do cartão. Padrão: `{text.xs}`. Variável CSS: `--smz-card-list-item-caption-font-size`. */
+        fontSize?: string;
+        /** Altura de linha da legenda do título e das informações do cartão. Padrão: `1rem`. Variável CSS: `--smz-card-list-item-caption-line-height`. */
+        lineHeight?: string;
+        /** Texto da legenda do título e das informações do cartão. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-card-list-item-caption-color`. */
+        color?: string;
+      };
+      tag?: {
+        /** Padding horizontal da etiqueta do cartão. Padrão: `0.5rem`. Variável CSS: `--smz-card-list-item-tag-padding-x`. */
+        paddingX?: string;
+        /** Padding vertical da etiqueta do cartão. Padrão: `0.25rem`. Variável CSS: `--smz-card-list-item-tag-padding-y`. */
+        paddingY?: string;
+        /** Raio da etiqueta do cartão. Padrão: `0.25rem`. Variável CSS: `--smz-card-list-item-tag-radius`. */
+        radius?: string;
+        /** Tamanho de fonte da etiqueta do cartão. Padrão: `{text.md}`. Variável CSS: `--smz-card-list-item-tag-font-size`. */
+        fontSize?: string;
+        /** Altura de linha da etiqueta do cartão. Padrão: `1.25rem`. Variável CSS: `--smz-card-list-item-tag-line-height`. */
+        lineHeight?: string;
+        /** Fundo da etiqueta do cartão. Padrão: `#e5e7eb`. Variável CSS: `--smz-card-list-item-tag-background`. */
+        background?: string;
+        /** Texto da etiqueta do cartão. Padrão: `#f8fafc`. Variável CSS: `--smz-card-list-item-tag-color`. */
+        color?: string;
+      };
+      bullet?: {
+        /** Largura e altura do marcador de cada informação do cartão. Padrão: `1rem`. Variável CSS: `--smz-card-list-item-bullet-size`. */
+        size?: string;
+        /** Raio do marcador de cada informação do cartão. Padrão: `1rem`. Variável CSS: `--smz-card-list-item-bullet-radius`. */
+        radius?: string;
+        /** Fundo do marcador de cada informação do cartão. Padrão: `#e5e7eb`. Variável CSS: `--smz-card-list-item-bullet-background`. */
+        background?: string;
+      };
+      image?: {
+        /** Altura da imagem do cartão de imagem com detalhes. Padrão: `15rem`. Variável CSS: `--smz-card-list-item-image-height`. */
+        height?: string;
+        /** Raio da imagem do cartão de imagem com detalhes. Padrão: `{radius.control}`. Variável CSS: `--smz-card-list-item-image-radius`. */
+        radius?: string;
+      };
+    };
+    info?: {
+      /** Raio do cartão de informações (modelo info A). Padrão: `{radius.control}`. Variável CSS: `--smz-card-list-info-radius`. */
+      radius?: string;
+      /** Padding do cartão de informações (modelo info A). Padrão: `0.75rem`. Variável CSS: `--smz-card-list-info-padding`. */
+      padding?: string;
+      bar?: {
+        /** Largura da barra lateral do cartão de informações (modelo info A). Padrão: `8px`. Variável CSS: `--smz-card-list-info-bar-border-width`. */
+        borderWidth?: string;
+      };
+    };
+    flip?: {
+      /** Duração da virada do cartão que vira (flip card). Padrão: `200ms`. Variável CSS: `--smz-card-list-flip-duration`. */
+      duration?: string;
+    };
+  };
+  chart?: {
+    title?: {
+      /** Cor do título do gráfico. Padrão: `#666`. Variável CSS: `--smz-chart-title-color`. */
+      color?: string;
+    };
+    legend?: {
+      /** Cor do texto da legenda do gráfico. Padrão: `#666`. Variável CSS: `--smz-chart-legend-color`. */
+      color?: string;
+    };
+    axis?: {
+      /** Cor dos rótulos e dos títulos dos eixos do gráfico. Padrão: `#666`. Variável CSS: `--smz-chart-axis-color`. */
+      color?: string;
+    };
+    grid?: {
+      /** Cor das linhas de grade e da linha dos eixos do gráfico. Padrão: `rgba(0, 0, 0, 0.1)`. Variável CSS: `--smz-chart-grid-color`. */
+      color?: string;
+    };
+  };
   checkbox?: {
     /** Espaço entre a caixa do checkbox e o rótulo. Padrão: `0.5rem`. Variável CSS: `--smz-checkbox-gap`. */
     gap?: string;
@@ -841,6 +1771,12 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do seletor de cor desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-color-picker-disabled-opacity`. */
       opacity?: string;
+    };
+  };
+  comments?: {
+    author?: {
+      /** Peso da fonte do nome de quem escreveu o comentário. Padrão: `700`. Variável CSS: `--smz-comments-author-font-weight`. */
+      fontWeight?: string;
     };
   };
   dataView?: {
@@ -1165,6 +2101,116 @@ export interface SmzComponentsTheme {
       margin?: string;
     };
   };
+  dock?: {
+    /** Camada (z-index) da barra de diálogos minimizados. Padrão: `50`. Variável CSS: `--smz-dock-z-index`. */
+    zIndex?: string;
+    item?: {
+      /** Largura de cada item (ícone da janela minimizada) do dock. Padrão: `4rem`. Variável CSS: `--smz-dock-item-width`. */
+      width?: string;
+    };
+    label?: {
+      /** Texto do rótulo sobre o ícone do item do dock. Padrão: `#000`. Variável CSS: `--smz-dock-label-color`. */
+      color?: string;
+      /** Peso da fonte do rótulo do item do dock. Padrão: `500`. Variável CSS: `--smz-dock-label-font-weight`. */
+      fontWeight?: string;
+    };
+  };
+  document?: {
+    viewer?: {
+      /** Fundo da área do visualizador, em volta da folha do documento. Padrão: `{color.surface.1}`. Variável CSS: `--smz-document-viewer-background`. */
+      background?: string;
+    };
+    paper?: {
+      /** Fundo da folha do documento. Padrão: `#ffffff`. Variável CSS: `--smz-document-paper-background`. */
+      background?: string;
+      /** Texto da folha do documento. Padrão: `#000000`. Variável CSS: `--smz-document-paper-color`. */
+      color?: string;
+      /** Borda da folha do documento. Padrão: `#ffffff`. Variável CSS: `--smz-document-paper-border-color`. */
+      borderColor?: string;
+      /** Sombra da folha do documento. Padrão: `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`. Variável CSS: `--smz-document-paper-shadow`. */
+      shadow?: string;
+    };
+    text?: {
+      base?: {
+        /** Tamanho de fonte do texto padrão do documento (`smz-document-text-base`). Padrão: `1em`. Variável CSS: `--smz-document-text-base-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do texto padrão do documento (`smz-document-text-base`). Padrão: `1.5em`. Variável CSS: `--smz-document-text-base-line-height`. */
+        lineHeight?: string;
+      };
+      xs?: {
+        /** Tamanho de fonte do texto extra pequeno do documento (`smz-document-text-xs`). Padrão: `0.75em`. Variável CSS: `--smz-document-text-xs-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do texto extra pequeno do documento (`smz-document-text-xs`). Padrão: `1em`. Variável CSS: `--smz-document-text-xs-line-height`. */
+        lineHeight?: string;
+      };
+      lg?: {
+        /** Tamanho de fonte do texto grande do documento (`smz-document-text-lg`). Padrão: `1.125em`. Variável CSS: `--smz-document-text-lg-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do texto grande do documento (`smz-document-text-lg`). Padrão: `1.75em`. Variável CSS: `--smz-document-text-lg-line-height`. */
+        lineHeight?: string;
+      };
+      '2xl'?: {
+        /** Tamanho de fonte do texto de título do documento (`smz-document-text-2xl`). Padrão: `1.5em`. Variável CSS: `--smz-document-text-2xl-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do texto de título do documento (`smz-document-text-2xl`). Padrão: `2em`. Variável CSS: `--smz-document-text-2xl-line-height`. */
+        lineHeight?: string;
+      };
+    };
+    cell?: {
+      /** Borda das células do documento (`smz-document-border` e variações por lado). Padrão: `#424242`. Variável CSS: `--smz-document-cell-border-color`. */
+      borderColor?: string;
+      /** Espessura da borda das células do documento. Padrão: `1px`. Variável CSS: `--smz-document-cell-border-width`. */
+      borderWidth?: string;
+    };
+    content?: {
+      /** Fundo de cada bloco de conteúdo do documento. Padrão: `#ffffff`. Variável CSS: `--smz-document-content-background`. */
+      background?: string;
+    };
+    title?: {
+      /** Fundo do título do documento. Padrão: `#e5e7eb`. Variável CSS: `--smz-document-title-background`. */
+      background?: string;
+      /** Texto do título do documento. Padrão: `#000000`. Variável CSS: `--smz-document-title-color`. */
+      color?: string;
+      /** Peso da fonte do título do documento. Padrão: `700`. Variável CSS: `--smz-document-title-font-weight`. */
+      fontWeight?: string;
+    };
+    subTitle?: {
+      /** Texto do subtítulo do documento. Padrão: `#000000`. Variável CSS: `--smz-document-sub-title-color`. */
+      color?: string;
+      /** Peso da fonte do subtítulo do documento. Padrão: `700`. Variável CSS: `--smz-document-sub-title-font-weight`. */
+      fontWeight?: string;
+    };
+    field?: {
+      label?: {
+        /** Texto do rótulo do campo do documento. Padrão: `#000000`. Variável CSS: `--smz-document-field-label-color`. */
+        color?: string;
+      };
+      text?: {
+        /** Texto do valor do campo do documento. Padrão: `#000000`. Variável CSS: `--smz-document-field-text-color`. */
+        color?: string;
+      };
+      alert?: {
+        /** Texto do valor do campo do documento em alerta (`useAlert`). Padrão: `red`. Variável CSS: `--smz-document-field-alert-color`. */
+        color?: string;
+      };
+    };
+    table?: {
+      /** Fundo da tabela do documento. Padrão: `#ffffff`. Variável CSS: `--smz-document-table-background`. */
+      background?: string;
+      /** Texto da tabela do documento. Padrão: `#000000`. Variável CSS: `--smz-document-table-color`. */
+      color?: string;
+      header?: {
+        /** Fundo do cabeçalho das colunas da tabela do documento. Padrão: `#e5e7eb`. Variável CSS: `--smz-document-table-header-background`. */
+        background?: string;
+      };
+    };
+    component?: {
+      /** Fundo da célula de componente injetado do documento. Padrão: `#ffffff`. Variável CSS: `--smz-document-component-background`. */
+      background?: string;
+      /** Texto da célula de componente injetado do documento. Padrão: `#000000`. Variável CSS: `--smz-document-component-color`. */
+      color?: string;
+    };
+  };
   drawer?: {
     /** Largura do drawer aberto à esquerda ou à direita. Padrão: `20rem`. Variável CSS: `--smz-drawer-width`. */
     width?: string;
@@ -1217,6 +2263,224 @@ export interface SmzComponentsTheme {
       paddingY?: string;
       /** Divisor acima do rodapé do drawer. Padrão: `{color.line.default}`. Variável CSS: `--smz-drawer-footer-border-color`. */
       borderColor?: string;
+    };
+  };
+  dynamicDialog?: {
+    /** Fundo do diálogo do core. Padrão: `{dialog.background}`. Variável CSS: `--smz-dynamic-dialog-background`. */
+    background?: string;
+    /** Texto do diálogo do core. Padrão: `{dialog.color}`. Variável CSS: `--smz-dynamic-dialog-color`. */
+    color?: string;
+    /** Borda do diálogo do core. Padrão: `{dialog.borderColor}`. Variável CSS: `--smz-dynamic-dialog-border-color`. */
+    borderColor?: string;
+    /** Raio do diálogo do core. Padrão: `{dialog.radius}`. Variável CSS: `--smz-dynamic-dialog-radius`. */
+    radius?: string;
+    /** Sombra do diálogo do core. Padrão: `{dialog.shadow}`. Variável CSS: `--smz-dynamic-dialog-shadow`. */
+    shadow?: string;
+    /** Tamanho de fonte base do diálogo do core. Padrão: `{text.md}`. Variável CSS: `--smz-dynamic-dialog-font-size`. */
+    fontSize?: string;
+    mask?: {
+      /** Fundo da máscara atrás do diálogo modal do core. Padrão: `rgb(0 0 0 / 0.4)`. Variável CSS: `--smz-dynamic-dialog-mask-background`. */
+      background?: string;
+    };
+    header?: {
+      /** Padding do cabeçalho do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-header-padding`. */
+      padding?: string;
+      /** Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: `0.5rem`. Variável CSS: `--smz-dynamic-dialog-header-gap`. */
+      gap?: string;
+    };
+    title?: {
+      /** Tamanho de fonte do título do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-title-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do título do diálogo do core. Padrão: `600`. Variável CSS: `--smz-dynamic-dialog-title-font-weight`. */
+      fontWeight?: string;
+    };
+    action?: {
+      /** Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar). Padrão: `2rem`. Variável CSS: `--smz-dynamic-dialog-action-size`. */
+      size?: string;
+      /** Raio dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.radius}`. Variável CSS: `--smz-dynamic-dialog-action-radius`. */
+      radius?: string;
+      /** Ícone dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.color}`. Variável CSS: `--smz-dynamic-dialog-action-color`. */
+      color?: string;
+      /** Duração da transição de cor dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.duration}`. Variável CSS: `--smz-dynamic-dialog-action-duration`. */
+      duration?: string;
+      hover?: {
+        /** Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{dialog.action.hover.background}`. Variável CSS: `--smz-dynamic-dialog-action-hover-background`. */
+        background?: string;
+        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
+        color?: string;
+      };
+      focus?: {
+        /** Contorno de foco dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.focus.ringColor}`. Variável CSS: `--smz-dynamic-dialog-action-focus-outline-color`. */
+        outlineColor?: string;
+      };
+    };
+    content?: {
+      /** Padding lateral e inferior da área de conteúdo do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-content-padding`. */
+      padding?: string;
+    };
+    footer?: {
+      /** Padding lateral e inferior do rodapé do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-footer-padding`. */
+      padding?: string;
+      /** Espaço entre os botões do rodapé do diálogo do core. Padrão: `{dialog.footer.gap}`. Variável CSS: `--smz-dynamic-dialog-footer-gap`. */
+      gap?: string;
+    };
+    overlayPanel?: {
+      /** Sombra do painel ancorado. Padrão: `0 1px 3px rgb(0 0 0 / 30%)`. Variável CSS: `--smz-dynamic-dialog-overlay-panel-shadow`. */
+      shadow?: string;
+      /** Distância entre o painel ancorado e o elemento alvo. Padrão: `10px`. Variável CSS: `--smz-dynamic-dialog-overlay-panel-offset`. */
+      offset?: string;
+    };
+    guide?: {
+      step?: {
+        /** Fundo do marcador de passo do rodapé de guia. Padrão: `{color.surface.0}`. Variável CSS: `--smz-dynamic-dialog-guide-step-background`. */
+        background?: string;
+        active?: {
+          /** Fundo do marcador do passo atual do rodapé de guia. Padrão: `{color.primary.default}`. Variável CSS: `--smz-dynamic-dialog-guide-step-active-background`. */
+          background?: string;
+        };
+      };
+    };
+    formScale?: {
+      /** Tamanho de fonte base dos formulários do core. O preset do app (`globalStyleScale`, em rem) sobrescreve em runtime. Padrão: `1rem`. Variável CSS: `--smz-form-global-scale`. */
+      fontSize?: string;
+    };
+  };
+  easyTable?: {
+    /** Raio do contêiner da easy table. Padrão: `{radius.control}`. Variável CSS: `--smz-easy-table-radius`. */
+    radius?: string;
+    /** Sombra do contêiner da easy table. Padrão: `0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)`. Variável CSS: `--smz-easy-table-shadow`. */
+    shadow?: string;
+    title?: {
+      /** Tamanho de fonte do título da easy table. Padrão: `1.25rem`. Variável CSS: `--smz-easy-table-title-font-size`. */
+      fontSize?: string;
+    };
+    header?: {
+      /** Fundo do cabeçalho da easy table. Padrão: `#f9fafb`. Variável CSS: `--smz-easy-table-header-background`. */
+      background?: string;
+      /** Divisor abaixo do cabeçalho da easy table. Padrão: `#e5e7eb`. Variável CSS: `--smz-easy-table-header-border-color`. */
+      borderColor?: string;
+    };
+    row?: {
+      /** Divisor entre as linhas da easy table. Padrão: `#f3f4f6`. Variável CSS: `--smz-easy-table-row-border-color`. */
+      borderColor?: string;
+      odd?: {
+        /** Fundo da linha ímpar (primeira, terceira…) e da linha de tabela vazia da easy table. Padrão: `#ffffff`. Variável CSS: `--smz-easy-table-row-odd-background`. */
+        background?: string;
+      };
+      even?: {
+        /** Fundo da linha par (segunda, quarta…) da easy table. Padrão: `#f9fafb`. Variável CSS: `--smz-easy-table-row-even-background`. */
+        background?: string;
+      };
+    };
+    paginator?: {
+      /** Raio do grupo de botões do paginador da easy table. Padrão: `0.375rem`. Variável CSS: `--smz-easy-table-paginator-radius`. */
+      radius?: string;
+      /** Sombra do grupo de botões do paginador da easy table. Padrão: `0 1px 2px 0 rgb(0 0 0 / 0.05)`. Variável CSS: `--smz-easy-table-paginator-shadow`. */
+      shadow?: string;
+      /** Tamanho de fonte do paginador da easy table. Padrão: `{text.md}`. Variável CSS: `--smz-easy-table-paginator-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte dos números e dos botões do paginador da easy table. Padrão: `500`. Variável CSS: `--smz-easy-table-paginator-font-weight`. */
+      fontWeight?: string;
+      /** Fundo da faixa do paginador da easy table. Padrão: `#ffffff`. Variável CSS: `--smz-easy-table-paginator-background`. */
+      background?: string;
+      /** Texto do resumo e das reticências do paginador da easy table. Padrão: `#374151`. Variável CSS: `--smz-easy-table-paginator-color`. */
+      color?: string;
+      /** Divisor acima do paginador da easy table. Padrão: `#e5e7eb`. Variável CSS: `--smz-easy-table-paginator-border-color`. */
+      borderColor?: string;
+      button?: {
+        /** Fundo dos botões do paginador da easy table. Padrão: `#ffffff`. Variável CSS: `--smz-easy-table-paginator-button-background`. */
+        background?: string;
+        /** Texto e ícone dos botões de página e de navegação do paginador da easy table. Padrão: `#6b7280`. Variável CSS: `--smz-easy-table-paginator-button-color`. */
+        color?: string;
+        /** Borda dos botões do paginador da easy table. Padrão: `#d1d5db`. Variável CSS: `--smz-easy-table-paginator-button-border-color`. */
+        borderColor?: string;
+        hover?: {
+          /** Fundo do botão do paginador da easy table sob o ponteiro. Padrão: `#f9fafb`. Variável CSS: `--smz-easy-table-paginator-button-hover-background`. */
+          background?: string;
+        };
+      };
+      page?: {
+        current?: {
+          /** Fundo do botão da página atual no paginador da easy table. Padrão: `#eef2ff`. Variável CSS: `--smz-easy-table-paginator-page-current-background`. */
+          background?: string;
+          /** Texto do botão da página atual no paginador da easy table. Padrão: `#4f46e5`. Variável CSS: `--smz-easy-table-paginator-page-current-color`. */
+          color?: string;
+          /** Borda do botão da página atual no paginador da easy table. Padrão: `#6366f1`. Variável CSS: `--smz-easy-table-paginator-page-current-border-color`. */
+          borderColor?: string;
+        };
+      };
+    };
+  };
+  eventTimeline?: {
+    title?: {
+      /** Tamanho de fonte do título da linha do tempo de eventos. Padrão: `{text.xl}`. Variável CSS: `--smz-event-timeline-title-font-size`. */
+      fontSize?: string;
+      /** Altura de linha do título da linha do tempo de eventos. Padrão: `1.75rem`. Variável CSS: `--smz-event-timeline-title-line-height`. */
+      lineHeight?: string;
+    };
+  };
+  exportDialog?: {
+    title?: {
+      /** Fundo da faixa de título do documento de exportação. Padrão: `#f8fafc`. Variável CSS: `--smz-export-dialog-title-background`. */
+      background?: string;
+      /** Texto do título do documento de exportação. Padrão: `#000`. Variável CSS: `--smz-export-dialog-title-color`. */
+      color?: string;
+      /** Peso da fonte do título do documento de exportação. Padrão: `700`. Variável CSS: `--smz-export-dialog-title-font-weight`. */
+      fontWeight?: string;
+      /** Tamanho de fonte do título do documento de exportação. Padrão: `1.25rem`. Variável CSS: `--smz-export-dialog-title-font-size`. */
+      fontSize?: string;
+    };
+  };
+  faqs?: {
+    /** Tamanho de fonte do painel de perguntas frequentes. Padrão: `{text.md}`. Variável CSS: `--smz-faqs-font-size`. */
+    fontSize?: string;
+    dimmer?: {
+      /** Fundo escurecido atrás do painel de perguntas frequentes. Padrão: `rgba(0, 0, 0, 0.35)`. Variável CSS: `--smz-faqs-dimmer-background`. */
+      background?: string;
+    };
+    panel?: {
+      /** Largura do painel de perguntas frequentes. Padrão: `550px`. Variável CSS: `--smz-faqs-panel-width`. */
+      width?: string;
+      /** Fundo do painel de perguntas frequentes. Padrão: `{color.surface.1}`. Variável CSS: `--smz-faqs-panel-background`. */
+      background?: string;
+      /** Texto do painel de perguntas frequentes. Padrão: `{color.fg.default}`. Variável CSS: `--smz-faqs-panel-color`. */
+      color?: string;
+      /** Sombra do painel de perguntas frequentes. Padrão: `0 2px 10px 0 rgba(0, 0, 0, 0.24)`. Variável CSS: `--smz-faqs-panel-shadow`. */
+      shadow?: string;
+      /** Duração do deslize de abrir e fechar o painel de perguntas frequentes. Padrão: `0.4s`. Variável CSS: `--smz-faqs-panel-duration`. */
+      duration?: string;
+      /** Padding lateral e inferior do conteúdo do painel de perguntas frequentes. Padrão: `2rem`. Variável CSS: `--smz-faqs-panel-padding`. */
+      padding?: string;
+    };
+    button?: {
+      /** Largura e altura do botão flutuante de ajuda. Padrão: `52px`. Variável CSS: `--smz-faqs-button-size`. */
+      size?: string;
+      /** Fundo do botão flutuante de ajuda. Padrão: `{color.primary.default}`. Variável CSS: `--smz-faqs-button-background`. */
+      background?: string;
+      /** Ícone do botão flutuante de ajuda. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-faqs-button-color`. */
+      color?: string;
+      /** Raio do botão flutuante de ajuda. Padrão: `3px`. Variável CSS: `--smz-faqs-button-radius`. */
+      radius?: string;
+      /** Sombra do botão flutuante de ajuda. Padrão: `0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12)`. Variável CSS: `--smz-faqs-button-shadow`. */
+      shadow?: string;
+      icon?: {
+        /** Tamanho do ícone do botão flutuante de ajuda. Padrão: `26px`. Variável CSS: `--smz-faqs-button-icon-font-size`. */
+        fontSize?: string;
+      };
+    };
+    close?: {
+      /** Largura e altura do botão de fechar do painel de perguntas frequentes. Padrão: `25px`. Variável CSS: `--smz-faqs-close-size`. */
+      size?: string;
+      /** Fundo do botão de fechar do painel de perguntas frequentes. Padrão: `{color.primary.default}`. Variável CSS: `--smz-faqs-close-background`. */
+      background?: string;
+      /** Ícone do botão de fechar do painel de perguntas frequentes. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-faqs-close-color`. */
+      color?: string;
+      /** Raio do botão de fechar do painel de perguntas frequentes. Padrão: `50%`. Variável CSS: `--smz-faqs-close-radius`. */
+      radius?: string;
+      icon?: {
+        /** Tamanho do ícone do botão de fechar do painel de perguntas frequentes. Padrão: `14px`. Variável CSS: `--smz-faqs-close-icon-font-size`. */
+        fontSize?: string;
+      };
     };
   };
   fileUpload?: {
@@ -1331,6 +2595,120 @@ export interface SmzComponentsTheme {
       };
     };
   };
+  form?: {
+    field?: {
+      /** Margem acima e abaixo de cada campo do formulário (espaço entre campos). Padrão: `0.5em`. Variável CSS: `--smz-form-field-margin`. */
+      margin?: string;
+      /** Tamanho de fonte do valor dos campos dentro do formulário, relativo à escala do formulário. Padrão: `1em`. Variável CSS: `--smz-form-field-font-size`. */
+      fontSize?: string;
+    };
+    groupTitle?: {
+      /** Tamanho de fonte do título de grupo do formulário. Padrão: `1.3em`. Variável CSS: `--smz-form-group-title-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do título de grupo do formulário. Padrão: `600`. Variável CSS: `--smz-form-group-title-font-weight`. */
+      fontWeight?: string;
+      /** Margem acima do título de grupo do formulário. Padrão: `0.6em`. Variável CSS: `--smz-form-group-title-margin`. */
+      margin?: string;
+      /** Espaço entre o título de grupo e os campos do grupo. Padrão: `0.2em`. Variável CSS: `--smz-form-group-title-gap`. */
+      gap?: string;
+    };
+    label?: {
+      /** Tamanho de fonte do rótulo de campo, relativo à escala do formulário. Padrão: `1em`. Variável CSS: `--smz-form-label-font-size`. */
+      fontSize?: string;
+      /** Espaço entre o rótulo e o campo. Padrão: `0.25em`. Variável CSS: `--smz-form-label-gap`. */
+      gap?: string;
+      help?: {
+        /** Cor padrão do ícone de ajuda ao lado do rótulo (`withHelp`). Padrão: `#3b82f6`. Variável CSS: `--smz-form-label-help-color`. */
+        color?: string;
+      };
+      warning?: {
+        /** Cor padrão do ícone de aviso ao lado do rótulo (`withConditionalTooltip`). Padrão: `#ef4444`. Variável CSS: `--smz-form-label-warning-color`. */
+        color?: string;
+      };
+    };
+    error?: {
+      /** Tamanho de fonte da mensagem de validação do campo. Padrão: `0.8em`. Variável CSS: `--smz-form-error-font-size`. */
+      fontSize?: string;
+      /** Cor da mensagem de validação do campo e da tabela obrigatória em diálogo. Padrão: `red`. Variável CSS: `--smz-form-error-color`. */
+      color?: string;
+    };
+    upload?: {
+      /** Raio da caixa do campo de arquivo. Padrão: `5px`. Variável CSS: `--smz-form-upload-radius`. */
+      radius?: string;
+      /** Fundo da caixa do campo de arquivo. Padrão: `{input.background}`. Variável CSS: `--smz-form-upload-background`. */
+      background?: string;
+      /** Borda da caixa do campo de arquivo. Padrão: `{input.borderColor}`. Variável CSS: `--smz-form-upload-border-color`. */
+      borderColor?: string;
+      icon?: {
+        /** Cor padrão do ícone de envio do campo de arquivo. Padrão: `{color.primary.default}`. Variável CSS: `--smz-form-upload-icon-color`. */
+        color?: string;
+      };
+      link?: {
+        /** Cor do texto clicável "escolha o arquivo" do campo de arquivo. Padrão: `{color.primary.default}`. Variável CSS: `--smz-form-upload-link-color`. */
+        color?: string;
+        disabled?: {
+          /** Cor do texto "escolha o arquivo" com o campo de arquivo desabilitado. Padrão: `#6b7280`. Variável CSS: `--smz-form-upload-link-disabled-color`. */
+          color?: string;
+        };
+      };
+    };
+    checkbox?: {
+      label?: {
+        /** Tamanho de fonte do rótulo ao lado de um checkbox do formulário (avulso ou de grupo). Padrão: `0.875rem`. Variável CSS: `--smz-form-checkbox-label-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do rótulo ao lado de um checkbox do formulário. Padrão: `1.25rem`. Variável CSS: `--smz-form-checkbox-label-line-height`. */
+        lineHeight?: string;
+      };
+    };
+    contentMask?: {
+      /** Texto do campo de conteúdo com variáveis (content mask). Padrão: `{input.color}`. Variável CSS: `--smz-form-content-mask-color`. */
+      color?: string;
+      /** Fundo do campo de conteúdo com variáveis. Padrão: `{input.background}`. Variável CSS: `--smz-form-content-mask-background`. */
+      background?: string;
+      /** Borda do campo de conteúdo com variáveis. Padrão: `{color.line.default}`. Variável CSS: `--smz-form-content-mask-border-color`. */
+      borderColor?: string;
+      /** Raio do campo de conteúdo com variáveis. Padrão: `2px`. Variável CSS: `--smz-form-content-mask-radius`. */
+      radius?: string;
+      /** Padding do campo de conteúdo com variáveis. Padrão: `0.5em`. Variável CSS: `--smz-form-content-mask-padding`. */
+      padding?: string;
+      disabled?: {
+        /** Texto do campo de conteúdo com variáveis desabilitado. Padrão: `{color.surface.3}`. Variável CSS: `--smz-form-content-mask-disabled-color`. */
+        color?: string;
+      };
+      variable?: {
+        /** Cor padrão das variáveis dentro do campo de conteúdo com variáveis. Padrão: `#22c55e`. Variável CSS: `--smz-form-content-mask-variable-color`. */
+        color?: string;
+        /** Peso da fonte das variáveis dentro do campo de conteúdo com variáveis. Padrão: `700`. Variável CSS: `--smz-form-content-mask-variable-font-weight`. */
+        fontWeight?: string;
+      };
+    };
+  };
+  gauge?: {
+    title?: {
+      /** Tamanho de fonte do título do medidor (estilo padrão do `SmzGaugeBuilder`). Padrão: `1.5rem`. Variável CSS: `--smz-gauge-title-font-size`. */
+      fontSize?: string;
+      /** Altura de linha do título do medidor. Padrão: `2rem`. Variável CSS: `--smz-gauge-title-line-height`. */
+      lineHeight?: string;
+      /** Peso de fonte do título do medidor. Padrão: `700`. Variável CSS: `--smz-gauge-title-font-weight`. */
+      fontWeight?: string;
+    };
+    track?: {
+      /** Cor do trilho do medidor (o arco de fundo), quando o app não define a cor de fundo. Padrão: `#e6e6e6`. Variável CSS: `--smz-gauge-track-stroke`. */
+      stroke?: string;
+    };
+    arc?: {
+      /** Cor do arco de valor do medidor quando o app não define limites (`thresholds`). Padrão: `#000000`. Variável CSS: `--smz-gauge-arc-stroke`. */
+      stroke?: string;
+    };
+    value?: {
+      /** Cor do valor no centro do medidor. Padrão: `#333`. Variável CSS: `--smz-gauge-value-fill`. */
+      fill?: string;
+    };
+    minMax?: {
+      /** Cor dos valores mínimo e máximo nas pontas do medidor. Padrão: `#333`. Variável CSS: `--smz-gauge-min-max-fill`. */
+      fill?: string;
+    };
+  };
   iconField?: {
     icon?: {
       /** Cor do ícone sobreposto ao campo. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-icon-field-icon-color`. */
@@ -1361,6 +2739,30 @@ export interface SmzComponentsTheme {
       paddingX?: string;
       /** Tamanho de fonte do complemento do grupo de input. Padrão: `{text.md}`. Variável CSS: `--smz-icon-field-addon-font-size`. */
       fontSize?: string;
+    };
+  };
+  infoDate?: {
+    alert?: {
+      /** Padding horizontal da etiqueta ao lado da data. Padrão: `10px`. Variável CSS: `--smz-info-date-alert-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da etiqueta ao lado da data. Padrão: `2px`. Variável CSS: `--smz-info-date-alert-padding-y`. */
+      paddingY?: string;
+      /** Raio da etiqueta ao lado da data. Padrão: `2px`. Variável CSS: `--smz-info-date-alert-radius`. */
+      radius?: string;
+      /** Tamanho de fonte da etiqueta ao lado da data. Padrão: `11px`. Variável CSS: `--smz-info-date-alert-font-size`. */
+      fontSize?: string;
+      due?: {
+        /** Fundo da etiqueta "ATRASADO" ao lado da data. Padrão: `red`. Variável CSS: `--smz-info-date-alert-due-background`. */
+        background?: string;
+        /** Texto da etiqueta "ATRASADO" ao lado da data. Padrão: `#fff`. Variável CSS: `--smz-info-date-alert-due-color`. */
+        color?: string;
+      };
+      new?: {
+        /** Fundo da etiqueta "NOVO" ao lado da data. Padrão: `#03a9f4`. Variável CSS: `--smz-info-date-alert-new-background`. */
+        background?: string;
+        /** Texto da etiqueta "NOVO" ao lado da data. Padrão: `#fff`. Variável CSS: `--smz-info-date-alert-new-color`. */
+        color?: string;
+      };
     };
   };
   input?: {
@@ -1605,6 +3007,16 @@ export interface SmzComponentsTheme {
       color?: string;
     };
   };
+  login?: {
+    page?: {
+      /** Fundo da tela de login, atrás do cartão. Padrão: `{color.primary.default}`. Variável CSS: `--smz-login-page-background`. */
+      background?: string;
+    };
+    card?: {
+      /** Fundo do cartão de login (logo, formulário e botões). Padrão: `{color.surface.2}`. Variável CSS: `--smz-login-card-background`. */
+      background?: string;
+    };
+  };
   menu?: {
     /** Largura mínima do menu. Padrão: `12rem`. Variável CSS: `--smz-menu-min-width`. */
     minWidth?: string;
@@ -1735,6 +3147,88 @@ export interface SmzComponentsTheme {
       color?: string;
     };
   };
+  messages?: {
+    tag?: {
+      /** Espaço entre o ícone e o texto da mensagem em linha. Padrão: `{message.gap}`. Variável CSS: `--smz-messages-tag-gap`. */
+      gap?: string;
+      /** Padding horizontal da mensagem em linha. Padrão: `{message.paddingX}`. Variável CSS: `--smz-messages-tag-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da mensagem em linha. Padrão: `{message.paddingY}`. Variável CSS: `--smz-messages-tag-padding-y`. */
+      paddingY?: string;
+      /** Raio da mensagem em linha. Padrão: `{message.radius}`. Variável CSS: `--smz-messages-tag-radius`. */
+      radius?: string;
+      /** Tamanho de fonte da mensagem em linha. Padrão: `{message.fontSize}`. Variável CSS: `--smz-messages-tag-font-size`. */
+      fontSize?: string;
+      primary?: {
+        /** Fundo da mensagem em linha primário. Padrão: `color-mix(in srgb, {color.primary.default} 12%, transparent)`. Variável CSS: `--smz-messages-tag-primary-background`. */
+        background?: string;
+        /** Texto e ícone da mensagem em linha primário. Padrão: `{message.primary.color}`. Variável CSS: `--smz-messages-tag-primary-color`. */
+        color?: string;
+      };
+      secondary?: {
+        /** Fundo da mensagem em linha secundário. Padrão: `{message.secondary.background}`. Variável CSS: `--smz-messages-tag-secondary-background`. */
+        background?: string;
+        /** Texto e ícone da mensagem em linha secundário. Padrão: `{message.secondary.color}`. Variável CSS: `--smz-messages-tag-secondary-color`. */
+        color?: string;
+      };
+      danger?: {
+        /** Fundo da mensagem em linha de perigo. Padrão: `color-mix(in srgb, {color.danger.default} 12%, transparent)`. Variável CSS: `--smz-messages-tag-danger-background`. */
+        background?: string;
+        /** Texto e ícone da mensagem em linha de perigo. Padrão: `{color.danger.active}`. Variável CSS: `--smz-messages-tag-danger-color`. */
+        color?: string;
+      };
+      success?: {
+        /** Fundo da mensagem em linha de sucesso. Padrão: `color-mix(in srgb, {color.success.default} 12%, transparent)`. Variável CSS: `--smz-messages-tag-success-background`. */
+        background?: string;
+        /** Texto e ícone da mensagem em linha de sucesso. Padrão: `{color.success.active}`. Variável CSS: `--smz-messages-tag-success-color`. */
+        color?: string;
+      };
+      warning?: {
+        /** Fundo da mensagem em linha de alerta. Padrão: `color-mix(in srgb, {color.warning.default} 16%, transparent)`. Variável CSS: `--smz-messages-tag-warning-background`. */
+        background?: string;
+        /** Texto e ícone da mensagem em linha de alerta. Padrão: `{color.warning.active}`. Variável CSS: `--smz-messages-tag-warning-color`. */
+        color?: string;
+      };
+    };
+    block?: {
+      /** Fundo do bloco de mensagem com ícone. Padrão: `#F8F8F9`. Variável CSS: `--smz-messages-block-background`. */
+      background?: string;
+      /** Texto e ícone do bloco de mensagem com ícone. Padrão: `rgba(0, 0, 0, 0.87)`. Variável CSS: `--smz-messages-block-color`. */
+      color?: string;
+      /** Contorno do bloco de mensagem com ícone. Padrão: `rgba(34, 36, 38, 0.22)`. Variável CSS: `--smz-messages-block-border-color`. */
+      borderColor?: string;
+      /** Raio do bloco de mensagem com ícone. Padrão: `0.28571429rem`. Variável CSS: `--smz-messages-block-radius`. */
+      radius?: string;
+      /** Padding horizontal do bloco de mensagem com ícone. Padrão: `1.5em`. Variável CSS: `--smz-messages-block-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do bloco de mensagem com ícone. Padrão: `1em`. Variável CSS: `--smz-messages-block-padding-y`. */
+      paddingY?: string;
+      /** Tamanho de fonte do bloco de mensagem com ícone. Padrão: `1em`. Variável CSS: `--smz-messages-block-font-size`. */
+      fontSize?: string;
+      /** Altura de linha do bloco de mensagem com ícone. Padrão: `1.4285em`. Variável CSS: `--smz-messages-block-line-height`. */
+      lineHeight?: string;
+      header?: {
+        /** Tamanho de fonte do título do bloco de mensagem com ícone. Padrão: `1.14285714em`. Variável CSS: `--smz-messages-block-header-font-size`. */
+        fontSize?: string;
+        /** Peso da fonte do título do bloco de mensagem com ícone. Padrão: `700`. Variável CSS: `--smz-messages-block-header-font-weight`. */
+        fontWeight?: string;
+        /** Família de fonte do título do bloco de mensagem com ícone. Padrão: `'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif`. Variável CSS: `--smz-messages-block-header-font-family`. */
+        fontFamily?: string;
+      };
+      text?: {
+        /** Opacidade do comentário do bloco de mensagem com ícone. Padrão: `0.85`. Variável CSS: `--smz-messages-block-text-opacity`. */
+        opacity?: string;
+      };
+      icon?: {
+        /** Tamanho do ícone do bloco de mensagem com ícone. Padrão: `3em`. Variável CSS: `--smz-messages-block-icon-font-size`. */
+        fontSize?: string;
+        /** Opacidade do ícone do bloco de mensagem com ícone. Padrão: `0.8`. Variável CSS: `--smz-messages-block-icon-opacity`. */
+        opacity?: string;
+        /** Espaço entre o ícone e o conteúdo do bloco de mensagem com ícone. Padrão: `0.6em`. Variável CSS: `--smz-messages-block-icon-margin`. */
+        margin?: string;
+      };
+    };
+  };
   multiSelect?: {
     trigger?: {
       /** Altura do campo do multi-select. Padrão: `{input.md.height}`. Variável CSS: `--smz-multi-select-trigger-height`. */
@@ -1859,6 +3353,92 @@ export interface SmzComponentsTheme {
     empty?: {
       /** Texto da mensagem de lista vazia do multi-select. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-multi-select-empty-color`. */
       color?: string;
+    };
+  };
+  notifications?: {
+    bell?: {
+      /** Cor do sino de notificações. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-notifications-bell-color`. */
+      color?: string;
+      /** Tamanho do sino de notificações. Padrão: `1.6rem`. Variável CSS: `--smz-notifications-bell-font-size`. */
+      fontSize?: string;
+      /** Altura de linha do sino de notificações. Padrão: `1.6rem`. Variável CSS: `--smz-notifications-bell-line-height`. */
+      lineHeight?: string;
+    };
+    title?: {
+      /** Tamanho de fonte do título da lista de notificações. Padrão: `1.2rem`. Variável CSS: `--smz-notifications-title-font-size`. */
+      fontSize?: string;
+    };
+    action?: {
+      /** Cor dos ícones de ação (arquivar, navegar, excluir) de uma notificação sob o ponteiro. Padrão: `#6b7280`. Variável CSS: `--smz-notifications-action-color`. */
+      color?: string;
+    };
+    item?: {
+      /** Altura mínima de uma notificação. Padrão: `90px`. Variável CSS: `--smz-notifications-item-height`. */
+      height?: string;
+      title?: {
+        /** Peso da fonte do título de uma notificação já vista. Padrão: `500`. Variável CSS: `--smz-notifications-item-title-font-weight`. */
+        fontWeight?: string;
+        unread?: {
+          /** Peso da fonte do título de uma notificação nova ou apenas notificada. Padrão: `800`. Variável CSS: `--smz-notifications-item-title-unread-font-weight`. */
+          fontWeight?: string;
+        };
+      };
+      tag?: {
+        /** Raio da etiqueta "NOVO" da notificação. Padrão: `0.25rem`. Variável CSS: `--smz-notifications-item-tag-radius`. */
+        radius?: string;
+        /** Fundo da etiqueta "NOVO" da notificação. Padrão: `#3b82f6`. Variável CSS: `--smz-notifications-item-tag-background`. */
+        background?: string;
+        /** Texto da etiqueta "NOVO" da notificação. Padrão: `#ffffff`. Variável CSS: `--smz-notifications-item-tag-color`. */
+        color?: string;
+        /** Padding horizontal da etiqueta "NOVO" da notificação. Padrão: `0.25rem`. Variável CSS: `--smz-notifications-item-tag-padding-x`. */
+        paddingX?: string;
+        /** Padding vertical da etiqueta "NOVO" da notificação. Padrão: `0.125rem`. Variável CSS: `--smz-notifications-item-tag-padding-y`. */
+        paddingY?: string;
+        /** Tamanho de fonte da etiqueta "NOVO" da notificação. Padrão: `{text.xs}`. Variável CSS: `--smz-notifications-item-tag-font-size`. */
+        fontSize?: string;
+        /** Altura de linha da etiqueta "NOVO" da notificação. Padrão: `1rem`. Variável CSS: `--smz-notifications-item-tag-line-height`. */
+        lineHeight?: string;
+      };
+      body?: {
+        /** Tamanho de fonte do corpo da notificação. Padrão: `{text.md}`. Variável CSS: `--smz-notifications-item-body-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do corpo da notificação. Padrão: `1.25rem`. Variável CSS: `--smz-notifications-item-body-line-height`. */
+        lineHeight?: string;
+        unread?: {
+          /** Peso da fonte do corpo de uma notificação nova ou apenas notificada. Padrão: `700`. Variável CSS: `--smz-notifications-item-body-unread-font-weight`. */
+          fontWeight?: string;
+        };
+      };
+      date?: {
+        /** Tamanho de fonte da data da notificação. Padrão: `{text.xs}`. Variável CSS: `--smz-notifications-item-date-font-size`. */
+        fontSize?: string;
+        /** Altura de linha da data da notificação. Padrão: `1rem`. Variável CSS: `--smz-notifications-item-date-line-height`. */
+        lineHeight?: string;
+      };
+      indicator?: {
+        /** Largura da faixa lateral que marca o tipo da notificação. Padrão: `5px`. Variável CSS: `--smz-notifications-item-indicator-width`. */
+        width?: string;
+        success?: {
+          /** Faixa lateral da notificação de sucesso. Padrão: `#689F38`. Variável CSS: `--smz-notifications-item-indicator-success-color`. */
+          color?: string;
+        };
+        info?: {
+          /** Faixa lateral da notificação informativa. Padrão: `#2196F3`. Variável CSS: `--smz-notifications-item-indicator-info-color`. */
+          color?: string;
+        };
+        warning?: {
+          /** Faixa lateral da notificação de alerta. Padrão: `#FBC02D`. Variável CSS: `--smz-notifications-item-indicator-warning-color`. */
+          color?: string;
+        };
+        danger?: {
+          /** Faixa lateral da notificação de perigo. Padrão: `#D32F2F`. Variável CSS: `--smz-notifications-item-indicator-danger-color`. */
+          color?: string;
+        };
+        help?: {
+          /** Faixa lateral da notificação de ajuda. Padrão: `#9C27B0`. Variável CSS: `--smz-notifications-item-indicator-help-color`. */
+          color?: string;
+        };
+      };
     };
   };
   paginator?: {
@@ -2447,6 +4027,230 @@ export interface SmzComponentsTheme {
         /** Cor da barra de arrasto do divisor em foco. Padrão: `{color.primary.default}`. Variável CSS: `--smz-splitter-gutter-focus-background`. */
         background?: string;
       };
+    };
+  };
+  svg?: {
+    tooltip?: {
+      icon?: {
+        /** Cor do ícone da dica de um elemento do desenho. Padrão: `#bfdbfe`. Variável CSS: `--smz-svg-tooltip-icon-color`. */
+        color?: string;
+        /** Tamanho do ícone da dica de um elemento do desenho. Padrão: `1.5rem`. Variável CSS: `--smz-svg-tooltip-icon-font-size`. */
+        fontSize?: string;
+        /** Altura de linha do ícone da dica de um elemento do desenho. Padrão: `2rem`. Variável CSS: `--smz-svg-tooltip-icon-line-height`. */
+        lineHeight?: string;
+      };
+    };
+  };
+  table?: {
+    /** Fundo da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-background`. */
+    background?: string;
+    /** Texto da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-color`. */
+    color?: string;
+    /** Tamanho de fonte da tabela. Padrão: `{text.md}`. Variável CSS: `--smz-table-font-size`. */
+    fontSize?: string;
+    caption?: {
+      /** Padding horizontal do caption (faixa do título e das ações) e do rodapé de resumo da tabela. Padrão: `1rem`. Variável CSS: `--smz-table-caption-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do caption e do rodapé de resumo da tabela. Padrão: `0.75rem`. Variável CSS: `--smz-table-caption-padding-y`. */
+      paddingY?: string;
+      /** Tamanho de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: `{table.fontSize}`. Variável CSS: `--smz-table-caption-font-size`. */
+      fontSize?: string;
+      /** Fundo do caption e do rodapé de resumo da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-caption-background`. */
+      background?: string;
+      /** Texto do caption (título) e do rodapé de resumo da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-caption-color`. */
+      color?: string;
+      /** Divisor entre o caption (ou o rodapé de resumo) e a tabela. Padrão: `{color.line.default}`. Variável CSS: `--smz-table-caption-border-color`. */
+      borderColor?: string;
+    };
+    header?: {
+      /** Padding horizontal da célula de cabeçalho e da célula de rodapé da tabela. Padrão: `1rem`. Variável CSS: `--smz-table-header-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da célula de cabeçalho e da célula de rodapé da tabela. Padrão: `0.75rem`. Variável CSS: `--smz-table-header-padding-y`. */
+      paddingY?: string;
+      /** Peso da fonte da célula de cabeçalho e da célula de rodapé da tabela. Padrão: `600`. Variável CSS: `--smz-table-header-font-weight`. */
+      fontWeight?: string;
+      /** Fundo do cabeçalho da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-header-background`. */
+      background?: string;
+      /** Texto do cabeçalho da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-header-color`. */
+      color?: string;
+      /** Divisor abaixo do cabeçalho da tabela. Padrão: `{color.line.default}`. Variável CSS: `--smz-table-header-border-color`. */
+      borderColor?: string;
+      hover?: {
+        /** Fundo do cabeçalho de coluna ordenável sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-table-header-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Contorno de foco do cabeçalho de coluna ordenável. Padrão: `{color.focus}`. Variável CSS: `--smz-table-header-focus-outline-color`. */
+        outlineColor?: string;
+      };
+      sorted?: {
+        /** Fundo do cabeçalho da coluna que ordena a tabela. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-table-header-sorted-background`. */
+        background?: string;
+        /** Texto do cabeçalho da coluna que ordena a tabela. Padrão: `{color.primary.default}`. Variável CSS: `--smz-table-header-sorted-color`. */
+        color?: string;
+      };
+    };
+    row?: {
+      /** Fundo da linha da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-row-background`. */
+      background?: string;
+      /** Texto da linha da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-row-color`. */
+      color?: string;
+      odd?: {
+        /** Fundo da linha ímpar da tabela listrada. Padrão: `{table.row.background}`. Variável CSS: `--smz-table-row-odd-background`. */
+        background?: string;
+      };
+      even?: {
+        /** Fundo da linha par da tabela listrada. Padrão: `color-mix(in srgb, {color.surface.3} 50%, transparent)`. Variável CSS: `--smz-table-row-even-background`. */
+        background?: string;
+      };
+      hover?: {
+        /** Fundo da linha da tabela sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-table-row-hover-background`. */
+        background?: string;
+      };
+      selected?: {
+        /** Fundo da linha selecionada da tabela. Padrão: `color-mix(in srgb, {color.primary.default} 12%, transparent)`. Variável CSS: `--smz-table-row-selected-background`. */
+        background?: string;
+        /** Texto da linha selecionada da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-row-selected-color`. */
+        color?: string;
+      };
+    };
+    cell?: {
+      /** Padding horizontal da célula da tabela. Padrão: `1rem`. Variável CSS: `--smz-table-cell-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical da célula da tabela. Padrão: `0.75rem`. Variável CSS: `--smz-table-cell-padding-y`. */
+      paddingY?: string;
+      /** Divisor abaixo de cada linha da tabela. Padrão: `{color.line.default}`. Variável CSS: `--smz-table-cell-border-color`. */
+      borderColor?: string;
+    };
+    footer?: {
+      /** Peso da fonte do valor da célula de rodapé (subtotal) da tabela. Padrão: `700`. Variável CSS: `--smz-table-footer-font-weight`. */
+      fontWeight?: string;
+      /** Fundo do rodapé de colunas da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-footer-background`. */
+      background?: string;
+      /** Texto do rodapé de colunas da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-footer-color`. */
+      color?: string;
+      /** Divisor acima do rodapé de colunas da tabela. Padrão: `{color.line.default}`. Variável CSS: `--smz-table-footer-border-color`. */
+      borderColor?: string;
+    };
+    gridlines?: {
+      /** Linhas de grade da tabela (estilo com grade). Padrão: `{color.line.default}`. Variável CSS: `--smz-table-gridlines-border-color`. */
+      borderColor?: string;
+    };
+    sm?: {
+      /** Padding das células (cabeçalho, corpo e rodapé) da tabela pequena e extra pequena. Padrão: `0.5rem`. Variável CSS: `--smz-table-sm-padding`. */
+      padding?: string;
+    };
+    xs?: {
+      /** Tamanho de fonte do caption, do cabeçalho, das células e dos rodapés da tabela extra pequena. Padrão: `0.8rem`. Variável CSS: `--smz-table-xs-font-size`. */
+      fontSize?: string;
+    };
+    lg?: {
+      /** Padding horizontal das células (cabeçalho, corpo e rodapé) da tabela grande. Padrão: `1.25rem`. Variável CSS: `--smz-table-lg-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical das células (cabeçalho, corpo e rodapé) da tabela grande. Padrão: `1.1rem`. Variável CSS: `--smz-table-lg-padding-y`. */
+      paddingY?: string;
+    };
+    loading?: {
+      /** Véu sobre a tabela em carregamento. Padrão: `color-mix(in srgb, {color.surface.1} 60%, transparent)`. Variável CSS: `--smz-table-loading-background`. */
+      background?: string;
+      /** Ícone de carregamento da tabela. Padrão: `{color.primary.default}`. Variável CSS: `--smz-table-loading-color`. */
+      color?: string;
+    };
+    checkbox?: {
+      /** Lado da caixa de seleção de linha (checkbox e radio) da tabela. Padrão: `1.25rem`. Variável CSS: `--smz-table-checkbox-size`. */
+      size?: string;
+      /** Raio do checkbox de seleção de linha da tabela. Padrão: `0.3rem`. Variável CSS: `--smz-table-checkbox-radius`. */
+      radius?: string;
+      /** Fundo da caixa de seleção de linha desmarcada da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-checkbox-background`. */
+      background?: string;
+      /** Borda da caixa de seleção de linha desmarcada da tabela. Padrão: `{color.line.strong}`. Variável CSS: `--smz-table-checkbox-border-color`. */
+      borderColor?: string;
+      icon?: {
+        /** Tamanho do ícone do checkbox de seleção de linha da tabela. Padrão: `0.7rem`. Variável CSS: `--smz-table-checkbox-icon-font-size`. */
+        fontSize?: string;
+      };
+      checked?: {
+        /** Fundo da caixa de seleção de linha marcada da tabela. Padrão: `{color.primary.default}`. Variável CSS: `--smz-table-checkbox-checked-background`. */
+        background?: string;
+        /** Borda da caixa de seleção de linha marcada da tabela. Padrão: `{color.primary.default}`. Variável CSS: `--smz-table-checkbox-checked-border-color`. */
+        borderColor?: string;
+        /** Ícone do checkbox e ponto do radio de seleção de linha marcados. Padrão: `{color.primary.contrast}`. Variável CSS: `--smz-table-checkbox-checked-color`. */
+        color?: string;
+      };
+      focus?: {
+        /** Anel de foco da caixa de seleção de linha da tabela. Padrão: `color-mix(in srgb, {color.focus} 45%, transparent)`. Variável CSS: `--smz-table-checkbox-focus-ring-color`. */
+        ringColor?: string;
+      };
+      disabled?: {
+        /** Opacidade da caixa de seleção de linha não selecionável. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-table-checkbox-disabled-opacity`. */
+        opacity?: string;
+      };
+    };
+    radio?: {
+      /** Raio do radio de seleção de linha da tabela. Padrão: `{radius.pill}`. Variável CSS: `--smz-table-radio-radius`. */
+      radius?: string;
+      icon?: {
+        /** Diâmetro do ponto do radio de seleção de linha marcado. Padrão: `0.5rem`. Variável CSS: `--smz-table-radio-icon-size`. */
+        size?: string;
+      };
+    };
+    filter?: {
+      button?: {
+        /** Lado dos botões de filtro de coluna (abrir e limpar) da tabela. Padrão: `2rem`. Variável CSS: `--smz-table-filter-button-size`. */
+        size?: string;
+        /** Raio dos botões de filtro de coluna da tabela. Padrão: `{radius.pill}`. Variável CSS: `--smz-table-filter-button-radius`. */
+        radius?: string;
+        /** Ícone dos botões de filtro de coluna da tabela. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-table-filter-button-color`. */
+        color?: string;
+        hover?: {
+          /** Fundo do botão de filtro de coluna sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-table-filter-button-hover-background`. */
+          background?: string;
+          /** Ícone do botão de filtro de coluna sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-filter-button-hover-color`. */
+          color?: string;
+        };
+      };
+      panel?: {
+        /** Largura mínima do painel de filtro de coluna da tabela. Padrão: `14rem`. Variável CSS: `--smz-table-filter-panel-min-width`. */
+        minWidth?: string;
+        /** Padding do painel de filtro de coluna da tabela. Padrão: `0.5rem`. Variável CSS: `--smz-table-filter-panel-padding`. */
+        padding?: string;
+        /** Raio do painel de filtro de coluna da tabela. Padrão: `{radius.overlay}`. Variável CSS: `--smz-table-filter-panel-radius`. */
+        radius?: string;
+        /** Tamanho de fonte do painel de filtro de coluna da tabela. Padrão: `{text.md}`. Variável CSS: `--smz-table-filter-panel-font-size`. */
+        fontSize?: string;
+        /** Fundo do painel de filtro de coluna da tabela. Padrão: `{color.surface.2}`. Variável CSS: `--smz-table-filter-panel-background`. */
+        background?: string;
+        /** Texto do painel de filtro de coluna da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-filter-panel-color`. */
+        color?: string;
+        /** Borda do painel de filtro de coluna e divisor acima dos seus botões. Padrão: `{color.line.default}`. Variável CSS: `--smz-table-filter-panel-border-color`. */
+        borderColor?: string;
+        /** Sombra do painel de filtro de coluna da tabela. Padrão: `{shadow.overlay}`. Variável CSS: `--smz-table-filter-panel-shadow`. */
+        shadow?: string;
+      };
+    };
+    paginator?: {
+      /** Padding vertical do paginador da tabela. Padrão: `0.5rem`. Variável CSS: `--smz-table-paginator-padding-y`. */
+      paddingY?: string;
+      /** Texto do paginador da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-paginator-color`. */
+      color?: string;
+      page?: {
+        current?: {
+          /** Fundo do botão da página atual no paginador da tabela. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-table-paginator-page-current-background`. */
+          background?: string;
+          /** Texto do botão da página atual no paginador da tabela. Padrão: `{color.primary.default}`. Variável CSS: `--smz-table-paginator-page-current-color`. */
+          color?: string;
+          /** Peso da fonte do botão da página atual no paginador da tabela. Padrão: `500`. Variável CSS: `--smz-table-paginator-page-current-font-weight`. */
+          fontWeight?: string;
+        };
+      };
+    };
+    newTag?: {
+      /** Raio da etiqueta de item novo na coluna de expansão da tabela. Padrão: `0.25rem`. Variável CSS: `--smz-table-new-tag-radius`. */
+      radius?: string;
+      /** Fundo da etiqueta de item novo na coluna de expansão da tabela. Padrão: `#22d3ee`. Variável CSS: `--smz-table-new-tag-background`. */
+      background?: string;
+      /** Texto da etiqueta de item novo na coluna de expansão da tabela. Padrão: `#ffffff`. Variável CSS: `--smz-table-new-tag-color`. */
+      color?: string;
     };
   };
   tabs?: {
@@ -3293,6 +5097,28 @@ export interface SmzComponentsTheme {
       paddingY?: string;
       /** Divisor acima do resumo da tabela em árvore. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-table-summary-border-color`. */
       borderColor?: string;
+    };
+  };
+  treeWithDetails?: {
+    panel?: {
+      /** Raio do painel da árvore e do painel de detalhes. Padrão: `0.25rem`. Variável CSS: `--smz-tree-with-details-panel-radius`. */
+      radius?: string;
+      /** Fundo do painel da árvore e do painel de detalhes. Padrão: `{color.surface.1}`. Variável CSS: `--smz-tree-with-details-panel-background`. */
+      background?: string;
+      /** Texto do painel da árvore e do painel de detalhes. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-with-details-panel-color`. */
+      color?: string;
+      /** Borda do painel da árvore e do painel de detalhes (hoje a cor do texto). Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-with-details-panel-border-color`. */
+      borderColor?: string;
+    };
+    empty?: {
+      /** Tamanho de fonte da mensagem de nenhum item selecionado no painel de detalhes. Padrão: `{text.xl}`. Variável CSS: `--smz-tree-with-details-empty-font-size`. */
+      fontSize?: string;
+      icon?: {
+        /** Tamanho do ícone da mensagem de nenhum item selecionado no painel de detalhes. Padrão: `3rem`. Variável CSS: `--smz-tree-with-details-empty-icon-font-size`. */
+        fontSize?: string;
+        /** Cor do ícone da mensagem de nenhum item selecionado no painel de detalhes. Padrão: `#eab308`. Variável CSS: `--smz-tree-with-details-empty-icon-color`. */
+        color?: string;
+      };
     };
   };
 }

@@ -25,7 +25,7 @@ import { SmzAutoCompleteCompleteEvent, SmzAutoCompleteComponent, SmzButtonCompon
 
         <ng-template smzTemplate="header">
           @if (option.dataSourceDisplayName != null) {
-            <div class="text-blue-500 font-bold text-lg mx-5 mt-4 mb-0">{{ option.dataSourceDisplayName }}</div>
+            <div class="text-ui-primary font-ui-form-group-title text-ui-xl leading-7 mx-5 mt-4 mb-0">{{ option.dataSourceDisplayName }}</div>
           }
         </ng-template>
 

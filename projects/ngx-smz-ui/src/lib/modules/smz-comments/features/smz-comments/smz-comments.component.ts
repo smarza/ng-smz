@@ -25,15 +25,15 @@ import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
             <!-- NAME AND DATE -->
             <div class="flex flex-wrap items-center justify-start gap-2">
               <!-- DISPLAY NAME -->
-              <div class="font-bold leading-4">{{ node.data.displayName }}</div>
+              <div class="font-ui-comments-author leading-4">{{ node.data.displayName }}</div>
               <!-- DATE: lastUpdated → timestamp → date -->
-              <div class="text-xs pt-px">{{ resolveCommentDate(node.data) | simpleCalendar : 'fromNow' }}</div>
+              <div class="text-ui-xs leading-4 pt-px">{{ resolveCommentDate(node.data) | simpleCalendar : 'fromNow' }}</div>
             </div>
             <!-- MESSAGE -->
             <div [innerHTML]="node.label | safeHtml"></div>
             <!-- ACTIONS -->
             @if (state.response.enabled) {
-              <a class="cursor-pointer text-sm" (click)="showCreateDialog(node)">{{ state.locale.answser }}</a>
+              <a class="cursor-pointer text-ui-md leading-5" (click)="showCreateDialog(node)">{{ state.locale.answser }}</a>
             }
           </div>
         </div>
@@ -44,7 +44,6 @@ import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
   }
 
   `,
-  styleUrls: ['./smz-comments.component.scss'],
   changeDetection: ChangeDetectionStrategy.Default,
   encapsulation: ViewEncapsulation.None,
   standalone: false

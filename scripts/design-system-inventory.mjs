@@ -28,8 +28,9 @@ const classMetrics = {
   coreLegacyUtility: /\b(?:bg|text|border)-(?:surface-[a-f]|surface-(?:ground|section|card|overlay|hover)|text-color(?:-secondary)?|primary-color(?:-text)?|secondary-color(?:-text)?)\b/g,
   twPalette: new RegExp(`\\b${TW_COLOR_PREFIX}-(?:${TW_PALETTE}-\\d{2,3}|white|black)\\b`, 'g'),
   twArbitrary: /(?<=[\s"'`:])!?-?[a-z][a-z0-9-]*-\[[^\]\s]+\](?!:|\/[\w-]+:)/g,
-  twRadius: /(?<=[\s"'`:])rounded(?:-[trblse]{1,2})?(?:-(?:none|sm|md|lg|xl|2xl|3xl|full))?(?=[\s"'`])/g,
-  twShadow: /(?<=[\s"'`:])(?:shadow(?:-(?:sm|md|lg|xl|2xl|inner|none))?|drop-shadow(?:-(?:sm|md|lg|xl|2xl|none))?)(?=[\s"'`])/g,
+  // `rounded-none` e `shadow-none` zeram a propriedade: nao carregam valor de tema e ficam fora da contagem.
+  twRadius: /(?<=[\s"'`:])rounded(?:-[trblse]{1,2})?(?:-(?:sm|md|lg|xl|2xl|3xl|full))?(?=[\s"'`])/g,
+  twShadow: /(?<=[\s"'`:])(?:shadow(?:-(?:sm|md|lg|xl|2xl|inner))?|drop-shadow(?:-(?:sm|md|lg|xl|2xl))?)(?=[\s"'`])/g,
   twOpacity: /(?<=[\s"'`:])(?:opacity|bg-opacity|text-opacity|border-opacity)-\d{1,3}(?=[\s"'`])/g,
   twFontSize: /(?<=[\s"'`:])text-(?:xs|sm|base|lg|xl|[2-9]xl)(?=[\s"'`])/g,
   twFontWeight: /(?<=[\s"'`:])font-(?:thin|extralight|light|normal|medium|semibold|bold|extrabold|black)(?=[\s"'`])/g,
@@ -51,7 +52,11 @@ const valueMetrics = {
 const styleMetrics = {
   important: /!important/g,
   scssColorVar: /\$[a-zA-Z][\w-]*/g,
-  fixedDecl: /(?:^|[;{\s])(?:font-size|font-weight|line-height|border-radius|box-shadow|opacity|transition(?:-duration)?|animation(?:-duration)?|padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|gap|height|width|min-height|min-width|max-width|border(?:-[a-z]+)?)\s*:\s*(?![^;]*(?:var\(|\$|inherit|initial|unset|auto\s*;|none\s*;|100%|\b0\s*;))[^;{}]*\d[^;{}]*;/g,
+  // Aparencia escrita direto na folha de estilo: fonte, raio, sombra, opacidade, movimento e borda.
+  fixedDecl: /(?:^|[;{\s])(?:font-size|font-weight|line-height|border-radius|box-shadow|opacity|transition(?:-duration)?|animation(?:-duration)?|border(?:-[a-z]+)?)\s*:\s*(?![^;]*(?:var\(|\$|inherit|initial|unset|auto\s*;|none\s*;|100%|\b0\s*;))[^;{}]*\d[^;{}]*;/g,
+  // Espacamento e tamanho escritos direto na folha de estilo. Equivalem aos utilitarios de espacamento do Tailwind
+  // (`twSpacing`): ficam no relatorio e fora da divida, porque sao estrutura do componente, nao aparencia de tema.
+  fixedSize: /(?:^|[;{\s])(?:padding(?:-[a-z]+)?|margin(?:-[a-z]+)?|gap|height|width|min-height|min-width|max-width)\s*:\s*(?![^;]*(?:var\(|\$|inherit|initial|unset|auto\s*;|none\s*;|100%|\b0\s*;))[^;{}]*\d[^;{}]*;/g,
 };
 
 const metricNames = [...Object.keys(valueMetrics), ...Object.keys(styleMetrics), ...Object.keys(classMetrics)];
@@ -83,6 +88,23 @@ const TOKEN_SOURCES = [/[\\/]src[\\/]lib[\\/]theme[\\/](?:catalog|generated)[\\/
  * Tambem fora da contagem: as entradas da galeria de referencia. Sao dados de exemplo (cor de um grafico, valor de um
  * color-picker, largura de uma caixa de demonstracao), nao estilo de componente.
  */
+/**
+ * Fora do contrato de tema (ADR 0001): os tres layouts legados do core e as folhas de estilo que so eles usam.
+ * Estao congelados e marcados como depreciados; saem na 22.0. Continuam no relatorio (`--all`), nao no gate.
+ */
+const FROZEN = [
+  /[\\/]smz-layouts[\\/]/,
+  /[\\/]resources[\\/]assets[\\/]scss[\\/](?:extras|layouts|pages)[\\/]/,
+  // Agregador antigo, tipografia dos layouts legados e grade dos dialogos de antes do Tailwind.
+  /[\\/]resources[\\/]assets[\\/]scss[\\/](?:smz-ui|smz-contents)\.scss$/,
+  /[\\/]resources[\\/]assets[\\/]scss[\\/]dialogs[\\/]responsive\.scss$/,
+  // Troca de tema por folha de estilo do PrimeNG (substituida pelo arquivo de tema).
+  /[\\/]theme-manager[\\/]/,
+  /[\\/]core[\\/]models[\\/]themes\.ts$/,
+  /[\\/]color-schemas\.ts$/,
+];
+const includeFrozen = process.argv.includes('--all');
+
 const GALLERY_FIXTURES = [
   /[\\/]smz-design-system[\\/]gallery[\\/]entries[\\/]/,
   /[\\/]ngx-smz-ui-layout[\\/]src[\\/]lib[\\/]gallery[\\/]/,
@@ -94,15 +116,17 @@ const walk = (dir, out = []) => {
     if (name === 'node_modules' || name === 'dist') continue;
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && ![...TOKEN_SOURCES, ...GALLERY_FIXTURES].some((pattern) => pattern.test(full))) out.push(full);
+    else if (/\.(ts|html|scss|css)$/.test(name) && !/\.spec\.ts$/.test(name) && ![...TOKEN_SOURCES, ...GALLERY_FIXTURES, ...(includeFrozen ? [] : FROZEN)].some((pattern) => pattern.test(full))) out.push(full);
   }
   return out;
 };
 
 const count = (text, regex) => (text.match(regex) ?? []).length;
-const stripComments = (text, isStyle) => {
+const stripComments = (text, isStyle, isScript) => {
   const withoutBlocks = text.replace(/\/\*[\s\S]*?\*\//g, '');
-  return isStyle ? withoutBlocks.replace(/(^|[^:])\/\/.*$/gm, '$1') : withoutBlocks;
+  // Comentario de linha (folha de estilo e TypeScript) e comentario HTML (template em arquivo ou embutido no componente).
+  const withoutLines = isStyle || isScript ? withoutBlocks.replace(/(^|[^:])\/\/.*$/gm, '$1') : withoutBlocks;
+  return isStyle ? withoutLines : withoutLines.replace(/<!--[\s\S]*?-->/g, '');
 };
 
 /**
@@ -110,6 +134,40 @@ const stripComments = (text, isStyle) => {
  * igual ao de um utilitario do Tailwind (`rounded`, `shadow`). Chave: caminho do arquivo dentro da lib.
  */
 const FALSE_POSITIVES = {
+  // No core entram tambem os `!important` funcionais: regras de estado ou de utilitario que precisam vencer estilo
+  // inline e os utilitarios do Tailwind (o preset do core gera todos com `!important`). Nenhum carrega valor de tema.
+  core: {
+    // Dialogo maximizado (ocupa a tela por cima das medidas inline), mascara livre e toolbar do rodape sem moldura;
+    // `font-size: 0.1px` esconde o texto da alca de redimensionar.
+    'src/lib/modules/smz-dialogs/dynamicdialog/dialog.css': { important: 8, fixedDecl: 1 },
+    // Coluna congelada e linha arrastada (posicao e transformacao por cima do inline); borda transparente que reserva o
+    // espaco do foco e a largura por lado das linhas de grade (`0 0 1px 1px`), que e estrutura da grade.
+    'src/lib/modules/smz-tables/ui-table/ui-table.css': { important: 2, fixedDecl: 2 },
+    // Dialogo minimizado (some), utilitarios `smz-group-right` e `no-padding` e escala do formulario sobre o campo.
+    'resources/assets/scss/dialogs/smz-general-styles.scss': { important: 5 },
+    // Variavel do campo de conteudo sem selecao de texto e no de arvore nao selecionavel por cima do estilo do no.
+    'resources/assets/scss/forms/forms.scss': { important: 3 },
+    // `--overlayArrowLeft` e a posicao da seta, calculada em tempo de execucao pelo painel: nao e variavel de tema.
+    // O painel tambem e um `.p-dialog`: a sombra propria precisa vencer a do dialogo.
+    'resources/assets/scss/overlay-panel/overlay-panel.scss': { legacyVar: 1, important: 1 },
+    // Altura minima do dialogo em porcentagem da tela (`min-h-[50vh]` ... `min-h-[90vh]`): a medida e o proprio argumento
+    // do builder, nao valor de tema.
+    'src/lib/builders/smz-dialogs/dialog-builder.ts': { twArbitrary: 8 },
+    // Opcoes `darker()` e `grayscale()` do guia: efeitos de composicao sobre a pagina (escurecer, dessaturar por
+    // `mix-blend-saturation`), pedidos explicitamente pelo app.
+    'src/lib/builders/smz-ui-guides/base-styles-builder.ts': { twPalette: 2 },
+    // Contornos de depuracao, so com `isDebug` ligado (documentos, cards, SVG e colunas de tabela).
+    'src/lib/builders/smz-documents/document-content.ts': { twPalette: 1 },
+    'src/lib/builders/smz-tables/state-builder.ts': { twPalette: 1 },
+    'src/lib/modules/smz-cards/components/types/flip-card/flip-card-type.component.html': { twPalette: 1 },
+    'src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html': { twPalette: 2 },
+    'src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html': { twPalette: 2 },
+    'src/lib/modules/smz-documents/components/content/content.component.html': { twPalette: 3, twOpacity: 1 },
+    'src/lib/modules/smz-svg/smz-svg.component.html': { twPalette: 1 },
+    'src/lib/modules/smz-svg/smz-svg.component.ts': { twPalette: 2 },
+    // Input `[rounded]` do botao do kit e o prefixo `rounded` do tipo de botao da toolbar (`startsWith('rounded')`).
+    'src/lib/modules/smz-trees/features/tree/tree.component.html': { twRadius: 7 },
+  },
   'ui-kit': {
     // Input `rounded` e o token `p-button-rounded` do vocabulario antigo.
     'src/lib/button/button.component.ts': { twRadius: 2 },
@@ -128,16 +186,46 @@ const FALSE_POSITIVES = {
   },
 };
 
+/**
+ * Tira o valor de reserva de `var(--smz-x, reserva)`. Numa folha de estilo a reserva de um token e a copia do padrao do
+ * catalogo, escrita por `scripts/sync-token-css.mjs` (e conferida por `check:design-tokens-generated`): o literal mora
+ * no catalogo, nao na folha.
+ */
+const stripTokenFallbacks = (text) => {
+  let out = '';
+  let index = 0;
+  for (;;) {
+    const start = text.indexOf('var(--smz-', index);
+    if (start < 0) return out + text.slice(index);
+    let depth = 0;
+    let comma = -1;
+    let end = start + 3;
+    for (; end < text.length; end += 1) {
+      const char = text[end];
+      if (char === '(') depth += 1;
+      else if (char === ')') { depth -= 1; if (depth === 0) break; }
+      else if (char === ',' && depth === 1 && comma < 0) comma = end;
+    }
+    out += text.slice(index, comma < 0 ? end + 1 : comma) + (comma < 0 ? '' : ')');
+    index = end + 1;
+  }
+};
+
+/** Declaracoes que zeram ou neutralizam uma propriedade (`border: 0`, `opacity: 1`, `line-height: 1`): nao carregam valor de tema. */
+const NEUTRAL_DECLARATION = /:\s*(?:0(?:px|em|rem|%)?(?:\s+0(?:px|em|rem|%)?)*|1)\s*(?:!important\s*)?;$/;
+
 const empty = () => Object.fromEntries([['files', 0], ...metricNames.map((m) => [m, 0])]);
 const add = (target, source) => { for (const k of Object.keys(source)) target[k] = (target[k] ?? 0) + source[k]; };
 
 const measure = (file) => {
   const isStyle = /\.(scss|css)$/.test(file);
-  const text = stripComments(readFileSync(file, 'utf8'), isStyle);
+  const source = stripTokenFallbacks(stripComments(readFileSync(file, 'utf8'), isStyle, /\.ts$/.test(file)));
+  // `@font-face` declara a fonte (o `font-weight` ali e um descritor do arquivo), nao estiliza componente.
+  const text = isStyle ? source.replace(/@font-face\s*\{[^}]*\}/g, '') : source;
   const result = empty();
   result.files = 1;
   for (const [name, regex] of Object.entries(valueMetrics)) result[name] = count(text, regex);
-  if (isStyle) for (const [name, regex] of Object.entries(styleMetrics)) result[name] = count(text, regex);
+  if (isStyle) for (const [name, regex] of Object.entries(styleMetrics)) result[name] = (text.match(regex) ?? []).filter((match) => !NEUTRAL_DECLARATION.test(match)).length;
   else for (const [name, regex] of Object.entries(classMetrics)) result[name] = count(text, regex);
   return result;
 };
@@ -160,14 +248,18 @@ const report = libs.map((lib) => {
 });
 
 /** Soma do que precisa migrar: tudo, menos o que ja e token (`uiToken`, `smzVar`) e a contagem de arquivos. */
-const NOT_DEBT = ['uiToken', 'smzVar', 'twSpacing', 'scssColorVar'];
-/** No kit, `p-*` nunca e seletor de estilo: e vocabulario antigo que os componentes interpretam ou gancho sem estilo. */
-const NOT_DEBT_BY_LIB = { 'ui-kit': ['primeClass'] };
+/**
+ * `primeClass` (classes `p-*`) fica no relatorio e fora da divida: nas tres libs essas classes sao gancho mantido por
+ * compatibilidade ou vocabulario antigo que os componentes interpretam. O estilo associado a elas, quando existe, esta
+ * em folha de estilo e e contado por `hex`, `colorFn`, `fixedDecl` e `important`.
+ */
+const NOT_DEBT = ['uiToken', 'smzVar', 'twSpacing', 'fixedSize', 'scssColorVar', 'primeClass'];
+const NOT_DEBT_BY_LIB = {};
 const debt = (r, lib) => metricNames.filter((m) => !NOT_DEBT.includes(m) && !(NOT_DEBT_BY_LIB[lib] ?? []).includes(m)).reduce((sum, m) => sum + r[m], 0);
 
 const columns = [
   ['files', 'arq.'], ['uiToken', 'ui-*'], ['smzVar', '--smz'], ['hex', 'hex'], ['colorFn', 'rgb()'], ['legacyVar', 'var legada'],
-  ['important', '!imp'], ['fixedDecl', 'decl. fixa'], ['twPalette', 'tw cor'], ['twArbitrary', 'tw [x]'], ['twRadius', 'tw raio'],
+  ['important', '!imp'], ['fixedDecl', 'decl. fixa'], ['fixedSize', 'tam. fixo'], ['twPalette', 'tw cor'], ['twArbitrary', 'tw [x]'], ['twRadius', 'tw raio'],
   ['twShadow', 'tw sombra'], ['twOpacity', 'tw opac.'], ['twFontSize', 'tw fonte'], ['twFontWeight', 'tw peso'], ['twDuration', 'tw dur.'],
   ['legacyUtility', 'util. legado'], ['coreLegacyUtility', 'util. core'], ['primeClass', 'p-*'], ['twSpacing', 'tw espac.'],
 ];

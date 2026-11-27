@@ -1,6 +1,7 @@
 import { SimpleNamedEntity } from '../../../../common/models/simple-named-entity';
 import { ThemeToneType } from './layout';
 
+/** @deprecated Troca de tema por folha de estilo do PrimeNG, fora do contrato de tema do Design System (ADR 0001). Use o arquivo de tema (`defineSmzTheme`, `SmzThemeService`). Sai na 22.0. */
 export enum ColorSchemaDefinition {
   CONVERSOR = 'conversor',
   E_LIBRA = 'e-libra',
@@ -18,6 +19,7 @@ export interface ColorSchema {
   constrast: string;
 }
 
+/** @deprecated Troca de tema por folha de estilo do PrimeNG, fora do contrato de tema do Design System (ADR 0001). Use o arquivo de tema (`defineSmzTheme`, `SmzThemeService`). Sai na 22.0. */
 export const SmzColorSchemas: ColorSchema[] = [
   {
     id: ColorSchemaDefinition.BASE,

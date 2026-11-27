@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SmzDocumentBuilder } from '../../../../../builders/smz-documents/document-builder';
 import { SmzDocumentState } from '../../../../smz-documents/models/smz-document';
 import { NgxSmzDocumentsModule } from '../../../../smz-documents/ngx-smz-documents.module';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 interface ItemPedido {
   codigo: string;
@@ -18,12 +19,22 @@ const ITENS: ItemPedido[] = [
   { codigo: 'C-0075', descricao: 'Gaveteiro volante 3 gavetas', quantidade: 6, valor: 'R$ 2.094,00' },
 ];
 
+/** Componente próprio injetado em uma célula do documento (cena `component`). */
+@Component({
+  selector: 'smz-gallery-smz-documents-note',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block p-2' },
+  template: 'Observação do setor de compras: entrega em duas remessas, conferência no recebimento.',
+})
+export class SmzDocumentsNoteGalleryComponent {}
+
 /**
  * Galeria: `smz-ui-document` montado pelo `SmzDocumentBuilder`: barra do visualizador (zoom, abrir, imprimir,
  * exportar), cabeçalho e as células de conteúdo (título, subtítulo, divisor, campo, grupo de campos, tabela,
  * espaçador, quebras) em retrato, em paisagem e no modo de depuração.
  *
  * A célula de imagem fica de fora porque busca o arquivo por requisição; a de gráfico é coberta na entrada de gráficos.
+ * Cena `component`: acrescenta um documento com a célula de componente injetado.
  */
 @Component({
   selector: 'smz-gallery-smz-documents-entry',
@@ -57,6 +68,14 @@ const ITENS: ItemPedido[] = [
         <smz-ui-document class="w-full" [state]="depuracao"></smz-ui-document>
       </smz-gallery-case>
     </smz-gallery-section>
+
+    @if (scene() === 'component') {
+      <smz-gallery-section label="Célula de componente" [columns]="1">
+        <smz-gallery-case label="componente próprio injetado em uma célula · estilos padrão do contêiner">
+          <smz-ui-document class="w-full" [state]="componente"></smz-ui-document>
+        </smz-gallery-case>
+      </smz-gallery-section>
+    }
   `,
 })
 export class SmzDocumentsGalleryEntryComponent {
@@ -65,6 +84,8 @@ export class SmzDocumentsGalleryEntryComponent {
   protected readonly tabelas = this.buildTabelas();
   protected readonly quebras = this.buildQuebras();
   protected readonly depuracao = this.buildDepuracao();
+  protected readonly componente = this.buildComponente();
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
 
   private buildCompleto(): SmzDocumentState {
     return new SmzDocumentBuilder()
@@ -367,6 +388,31 @@ export class SmzDocumentsGalleryEntryComponent {
         .row()
           .field('São Paulo, 05 de março de 2026.', 'Local e data')
             .setWidth('col-12')
+            .row
+          .content
+        .document
+      .build();
+  }
+
+  private buildComponente(): SmzDocumentState {
+    return new SmzDocumentBuilder()
+      .setUnit('cm')
+      .setMargins(1, 1, 1, 1)
+      .setFilename('observacao')
+      .setPage('a4', 'portrait')
+      .viewer()
+        .disableZoomControls()
+        .document
+      .header()
+        .row()
+          .field('OBSERVAÇÕES', 'Documento')
+            .useBold()
+            .row
+          .content
+        .document
+      .content()
+        .row()
+          .component(SmzDocumentsNoteGalleryComponent)
             .row
           .content
         .document

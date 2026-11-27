@@ -92,7 +92,7 @@ export class SmzCellFieldBuilder extends SmzDocumentBaseCellBuilder<SmzCellField
       throw new Error(`You can't use alert on field: ${this.cellData.text.value}, because it will override your previous text color choice (setTextColor).`);
     }
 
-    this.cellData.text.color = 'red !important';
+    this.cellData.text.color = 'var(--smz-document-field-alert-color, red) !important';
     return this.that;
   }
 

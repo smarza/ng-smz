@@ -13,6 +13,7 @@ import { NewAthenaLayout } from './layout.config';
 import { SmzNotification } from '../../core/models/notifications';
 import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
+/** @deprecated Layout legado, fora do contrato de tema do Design System (ADR 0001). Use a casca do `@ngx-smz/layout` (`<app-layout>`). Sai na 22.0. */
 @Component({
   selector: 'smz-ui-new-athena-layout',
   templateUrl: './layout.component.html',

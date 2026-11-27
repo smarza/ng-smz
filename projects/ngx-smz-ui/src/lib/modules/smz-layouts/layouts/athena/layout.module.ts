@@ -15,6 +15,7 @@ import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 export const ngxsModuleForFeatureUiAthenaLayoutState = NgxsModule.forFeature([UiAthenaState]);
 
+/** @deprecated Layout legado, fora do contrato de tema do Design System (ADR 0001). Use a casca do `@ngx-smz/layout` (`<app-layout>`). Sai na 22.0. */
 @NgModule({
   declarations: [AthenaLayoutComponent],
   imports: [

@@ -9,8 +9,12 @@ import {
   Input,
   OnDestroy,
   Output,
-  ViewEncapsulation
+  ViewEncapsulation,
+  effect,
+  inject,
+  untracked
 } from '@angular/core';
+import { SmzThemeService } from '@ngx-smz/ui-kit';
 import Chart from 'chart.js/auto';
 import { getRelativePosition } from 'chart.js/helpers';
 import { SmzDialogsConfig } from '../../../smz-dialogs/smz-dialogs.config';
@@ -23,6 +27,8 @@ import { GlobalInjector } from '../../../../common/services/global-injector';
   templateUrl: './chart.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./chart.component.css'],
+  host: { '[class.smz-chart-empty]': 'type === \'empty\'' },
   standalone: false
 })
 export class SmzChartComponent implements AfterViewInit, OnDestroy {
@@ -49,7 +55,19 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
   public chart: any;
   public uiConfig = GlobalInjector.config;
 
-  constructor(public el: ElementRef) {}
+  private readonly themeService = inject(SmzThemeService);
+  /** Cores do tema com que o gráfico foi desenhado; mudou, redesenha. */
+  private themeSignature = '';
+  private themeObserver: MutationObserver | null = null;
+
+  constructor(public el: ElementRef) {
+    // Tema ou modo trocados pelo serviço de tema: as variáveis já estão no documento quando o efeito roda.
+    effect(() => {
+      this.themeService.theme();
+      this.themeService.mode();
+      untracked(() => this.syncThemeColors());
+    });
+  }
 
   @Input() public get data(): any {
     return this._data;
@@ -124,6 +142,82 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
 
   public ngAfterViewInit(): void {
     this.initChart();
+    // Modo ou variável trocados direto no `<html>` (classe `app-dark`, `data-smz-mode`, `setVariable`), fora dos sinais do serviço.
+    if (typeof MutationObserver !== 'undefined') {
+      this.themeObserver = new MutationObserver(() => this.syncThemeColors());
+      this.themeObserver.observe((this.el.nativeElement as HTMLElement).ownerDocument.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-smz-mode'] });
+    }
+  }
+
+  /**
+   * Cores do tema para o canvas, lidas do estilo computado dos elementos que carregam os tokens `chart.*`
+   * (ver `chart.component.css`): eixos no host, legenda no contêiner, título e grade no canvas.
+   */
+  private themeColors(): { axis: string; legend: string; title: string; grid: string } {
+    const host = this.el.nativeElement as HTMLElement;
+    const plot = host.children[0];
+    const canvas = plot.children[0];
+    const canvasStyle = getComputedStyle(canvas);
+
+    return { axis: getComputedStyle(host).color, legend: getComputedStyle(plot).color, title: canvasStyle.color, grid: canvasStyle.borderTopColor };
+  }
+
+  /** Opções do gráfico com as cores do tema onde o app não definiu a sua. As opções recebidas não são alteradas. */
+  private themedOptions(): any {
+    const options = this.options ?? {};
+    const colors = this.themeColors();
+    this.themeSignature = Object.values(colors).join('|');
+    const plugins = options.plugins ?? {};
+    // Os padrões de escala do Chart.js apontam para os padrões globais, não para `color`/`borderColor` do gráfico:
+    // as cores entram em cada escala que o tipo do gráfico cria (`x` e `y`, ou `r`) e nas que o app declarou.
+    const scales: Record<string, any> = { ...(options.scales ?? {}) };
+    const axisOf = (id: string, scale: any): string => {
+      if (id === 'x' || id === 'y' || id === 'r') return id;
+      if (scale?.axis != null) return scale.axis;
+      if (scale?.position === 'top' || scale?.position === 'bottom') return 'x';
+      if (scale?.position === 'left' || scale?.position === 'right') return 'y';
+
+      return id.charAt(0).toLowerCase();
+    };
+    const declaredAxes = new Set(Object.keys(scales).map((id) => axisOf(id, scales[id])));
+    // `_index_` e `_value_` são os nomes internos do Chart.js para os eixos `x` e `y` dos gráficos de barras e linhas.
+    // A escala padrão de um eixo só entra se o app não declarou outra para ele (senão o gráfico ganharia um eixo a mais).
+    const defaultIds = Object.keys((Chart as any).overrides?.[this.type]?.scales ?? {})
+      .map((id) => (id === '_index_' ? 'x' : id === '_value_' ? 'y' : id))
+      .filter((id) => !declaredAxes.has(id));
+    const scaleIds = new Set<string>([...defaultIds, ...Object.keys(scales)]);
+    for (const id of scaleIds) {
+      const scale = scales[id] ?? {};
+      scales[id] = {
+        ...scale,
+        ticks: { ...scale.ticks, color: scale.ticks?.color ?? colors.axis },
+        title: { ...scale.title, color: scale.title?.color ?? colors.axis },
+        grid: { ...scale.grid, color: scale.grid?.color ?? colors.grid, borderColor: scale.grid?.borderColor ?? colors.grid },
+        ...(id === 'r' ? {
+          angleLines: { ...scale.angleLines, color: scale.angleLines?.color ?? colors.grid },
+          pointLabels: { ...scale.pointLabels, color: scale.pointLabels?.color ?? colors.axis },
+        } : {}),
+      };
+    }
+
+    return {
+      ...options,
+      ...(scaleIds.size > 0 ? { scales } : {}),
+      color: options.color ?? colors.axis,
+      plugins: {
+        ...plugins,
+        title: { ...plugins.title, color: plugins.title?.color ?? colors.title },
+        legend: { ...plugins.legend, labels: { ...plugins.legend?.labels, color: plugins.legend?.labels?.color ?? colors.legend } },
+      },
+    };
+  }
+
+  /** Redesenha, sem animação, quando as cores do tema mudaram desde o último desenho. */
+  private syncThemeColors(): void {
+    if (!this.chart) return;
+    if (Object.values(this.themeColors()).join('|') === this.themeSignature) return;
+    this.chart.options = this.themedOptions();
+    this.chart.update('none');
   }
 
   public initChart(): void {
@@ -140,7 +234,7 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
     this.chart = new Chart(this.el.nativeElement.children[0].children[0], {
       type: this.type,
       data: this.data,
-      options: this.options,
+      options: this.themedOptions(),
       plugins: this.plugins
     });
   }
@@ -173,6 +267,8 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
+    this.themeObserver?.disconnect();
+    this.themeObserver = null;
     if (this.chart) {
       this.chart.destroy();
       this.chart = null;

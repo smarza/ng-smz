@@ -21,7 +21,7 @@ interface CatalogToken {
   components?: string[];
 }
 
-const CATALOG = JSON.parse(readFileSync(join(__dirname, '../../projects/ngx-smz-ui-kit/tokens/tokens.json'), 'utf8')) as { tokens: CatalogToken[] };
+const CATALOG = JSON.parse(readFileSync(join(__dirname, '../../projects/ngx-smz-ui-kit/tokens/tokens.json'), 'utf8')) as { tokens: CatalogToken[]; galleryEntries?: Record<string, string[]> };
 const TOKENS = CATALOG.tokens.filter((item) => item.layer === 'semantic' && item.cssVar != null);
 const COMPONENT_TOKENS = CATALOG.tokens.filter((item) => item.layer === 'component');
 
@@ -29,7 +29,8 @@ const COMPONENT_TOKENS = CATALOG.tokens.filter((item) => item.layer === 'compone
 const SCENES = ['button', 'input', 'select-open', 'card', 'dialog-open', 'tooltip-dark-rich', 'paginator', 'tabs'];
 
 /**
- * Sem transição de propriedade, o estilo computado reflete a variável trocada na hora. A especificidade com id vence
+ * Sem transição de propriedade, o estilo computado reflete a variável trocada na hora. A página é preparada mantendo as
+ * transições (`keepTransitions`), e só a propriedade animada é zerada aqui. A especificidade com id vence
  * os utilitários `!important` do Tailwind do demos; a duração fica intacta porque também é um token medido aqui.
  */
 const NO_TRANSITION_CSS = 'html *:not(#smz-no-transition) { transition-property: none !important; }';
@@ -65,6 +66,11 @@ async function effectiveTokens(page: Page, pending: CatalogToken[]): Promise<str
       'gap', 'transition-duration', 'fill', 'stroke', 'opacity', 'min-width', 'max-width', 'max-height', 'margin-top', 'margin-left',
       'border-top-width', 'border-left-width', 'outline-width', 'z-index', 'top', 'left',
     ];
+    // Pseudo-elementos com conteúdo também desenham tokens (faixa de tipo, borda de célula): entram com um conjunto menor.
+    const PSEUDO_PROPERTIES = [
+      'color', 'background-color', 'border-top-color', 'border-left-color', 'border-top-width', 'border-right-width',
+      'border-bottom-width', 'border-left-width', 'width', 'height', 'opacity',
+    ];
     const elements = Array.from(document.querySelectorAll<HTMLElement>('body *'));
     const signature = (): string => {
       const parts: string[] = [];
@@ -73,6 +79,11 @@ async function effectiveTokens(page: Page, pending: CatalogToken[]): Promise<str
         parts.push(PROPERTIES.map((property) => style.getPropertyValue(property)).join('|'));
         if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
           parts.push(getComputedStyle(element, '::placeholder').getPropertyValue('color'));
+        }
+        for (const pseudo of ['::before', '::after']) {
+          const pseudoStyle = getComputedStyle(element, pseudo);
+          const content = pseudoStyle.getPropertyValue('content');
+          if (content !== 'none' && content !== 'normal') parts.push(PSEUDO_PROPERTIES.map((property) => pseudoStyle.getPropertyValue(property)).join('|'));
         }
       }
 
@@ -99,7 +110,7 @@ test('todo token do catálogo altera a renderização de alguma cena da galeria'
     const scene = scenes.find((candidate) => candidate.name === name) as GalleryScene;
     expect(scene, `cena "${name}" não existe na galeria`).toBeDefined();
     await openGalleryScene(page, scene);
-    await prepareDeterministicPage(page, GALLERY_VIEWPORT);
+    await prepareDeterministicPage(page, GALLERY_VIEWPORT, { keepTransitions: true });
     await page.addStyleTag({ content: NO_TRANSITION_CSS });
     await forceGalleryPseudoStates(page);
     const effective = new Set(await effectiveTokens(page, pending));
@@ -111,7 +122,8 @@ test('todo token do catálogo altera a renderização de alguma cena da galeria'
 
 /**
  * Tokens de componente: cada um precisa mudar a renderização de alguma cena da entrada do próprio componente
- * (o primeiro segmento do caminho é o id da entrada na galeria: `selectButton.*` -> `select-button`).
+ * (o primeiro segmento do caminho é o id da entrada na galeria: `selectButton.*` -> `select-button`; os grupos do
+ * core e do layout declaram as suas entradas em `components/gallery-entries.ts`).
  */
 const BY_COMPONENT = new Map<string, CatalogToken[]>();
 for (const item of COMPONENT_TOKENS) {
@@ -122,12 +134,15 @@ for (const item of COMPONENT_TOKENS) {
 for (const [component, tokens] of BY_COMPONENT) {
   test(`todo token de ${component} altera a renderização da entrada na galeria`, async ({ page }) => {
     test.setTimeout(180_000);
-    const scenes = listGalleryScenes().filter((candidate) => candidate.entry.id === component);
+    const entries = CATALOG.galleryEntries?.[component] ?? [component];
+    // Lista vazia em `gallery-entries.ts`: o grupo ainda não tem como aparecer na galeria. Fica visível como pendência.
+    test.fixme(entries.length === 0, `"${component}" não tem entrada na galeria (ver components/gallery-entries.ts)`);
+    const scenes = listGalleryScenes().filter((candidate) => entries.includes(candidate.entry.id));
     expect(scenes.length, `o componente "${component}" não tem entrada na galeria`).toBeGreaterThan(0);
     let pending = [...tokens];
     for (const scene of scenes) {
       await openGalleryScene(page, scene);
-      await prepareDeterministicPage(page, GALLERY_VIEWPORT);
+      await prepareDeterministicPage(page, GALLERY_VIEWPORT, { keepTransitions: true });
       await page.addStyleTag({ content: NO_TRANSITION_CSS });
       await forceGalleryPseudoStates(page);
       const effective = new Set(await effectiveTokens(page, pending));

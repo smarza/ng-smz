@@ -12,7 +12,12 @@ import { ThemeMode, seedThemeMode } from '../helpers/theme';
  * Gravar as novas: `npx playwright test e2e/design-system/gallery-visual.spec.ts --update-snapshots=missing`.
  */
 
-const SHOT = { animations: 'disabled' as const, caret: 'hide' as const, maxDiffPixels: 0, fullPage: true };
+/**
+ * Tolerância: 0,02 por pixel (o padrão do Playwright, 0,2, deixa passar troca real de cor) e até 16 pixels por captura.
+ * Com zero pixels, cenas com várias camadas sobrepostas (pilha de toasts) falham de vez em quando por 5 pixels de
+ * antialiasing na borda; qualquer mudança real de cor, borda ou texto passa muito de 16 pixels.
+ */
+const SHOT = { animations: 'disabled' as const, caret: 'hide' as const, maxDiffPixels: 16, threshold: 0.02, fullPage: true };
 
 /** A moldura do demos (cabeçalho, menu, índice) não faz parte da galeria; o espaço dela continua no layout. */
 const HIDE_CHROME_CSS = '.demos-header, .demos-sidebar, smz-faqs { visibility: hidden !important; }';

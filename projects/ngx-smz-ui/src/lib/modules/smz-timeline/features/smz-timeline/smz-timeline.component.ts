@@ -21,7 +21,6 @@ import { SmzSelectComponent, SmzTemplateDirective, SmzUiTimelineComponent } from
     NgxSmzCardsModule,
   ],
   templateUrl: './smz-timeline.component.html',
-  styleUrls: ['./smz-timeline.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })

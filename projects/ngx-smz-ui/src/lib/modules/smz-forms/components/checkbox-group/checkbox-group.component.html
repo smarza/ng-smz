@@ -12,7 +12,7 @@
     @for (option of input.options; track option) {
       <ui-checkbox class="smz__input_value p-1" [name]="input.propertyName" [id]="input.propertyName" [value]="option.id" [formControl]="control">
       </ui-checkbox>
-      <label [for]="input.propertyName" class="text-sm p-1">{{option.name}}</label>
+      <label [for]="input.propertyName" class="text-ui-form-checkbox-label-size leading-ui-form-checkbox-label p-1">{{option.name}}</label>
     }
   </div>
   <smz-validation-messages class="p-1" [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>

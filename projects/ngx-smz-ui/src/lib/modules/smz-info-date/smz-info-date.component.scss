@@ -1,3 +1,4 @@
+
 .date_alert_container {
     display: flex;
     flex-direction: row;
@@ -11,18 +12,18 @@
 }
 
 .date_alert {
-    padding: 2px 10px;
-    border-radius: 2px;
-    font-size: 11px;
+    padding: var(--smz-info-date-alert-padding-y, 2px) var(--smz-info-date-alert-padding-x, 10px);
+    border-radius: var(--smz-info-date-alert-radius, 2px);
+    font-size: var(--smz-info-date-alert-font-size, 11px);
     margin-top: 2px;
 
     &.due {
-        background: red;
-        color: #fff;
+        background: var(--smz-info-date-alert-due-background, red);
+        color: var(--smz-info-date-alert-due-color, #fff);
     }
 
     &.new {
-        background: #03a9f4;
-        color: #fff;
+        background: var(--smz-info-date-alert-new-background, #03a9f4);
+        color: var(--smz-info-date-alert-new-color, #fff);
     }
 }

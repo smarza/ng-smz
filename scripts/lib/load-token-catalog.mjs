@@ -18,7 +18,7 @@ const constant = (id) => `${id.toUpperCase().replace(/-/g, '_')}_TOKENS`;
 
 /** Ids dos arquivos de token de componente presentes no diretorio (sem `index` e `helpers`). */
 export const componentTokenFiles = () => readdirSync(componentsDir)
-  .filter((name) => name.endsWith('.ts') && !['index.ts', 'helpers.ts'].includes(name))
+  .filter((name) => name.endsWith('.ts') && !['index.ts', 'helpers.ts', 'gallery-entries.ts'].includes(name))
   .map((name) => name.slice(0, -3));
 
 /**

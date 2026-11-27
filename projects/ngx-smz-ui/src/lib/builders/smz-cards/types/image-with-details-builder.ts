@@ -27,7 +27,7 @@ export class SmzCardsImageWithDetailsBuilder<TData, TBuilder> extends SmzCardsBa
 
   public image(dataPath: string): SmzCardsImageBuilder<TData, TBuilder, SmzCardsImageWithDetailsBuilder<TData, TBuilder>> {
     this.templateData.image = {} as SmzCardsImageContent<TData>;
-    const baseImageStyles = ' h-60 w-full object-cover rounded-lg border-0';
+    const baseImageStyles = ' h-ui-card-list-item-image w-full object-cover rounded-ui-card-list-item-image border-0';
     return new SmzCardsImageBuilder<TData, TBuilder, SmzCardsImageWithDetailsBuilder<TData, TBuilder>>(this.builderRef, this, this.templateData.image, dataPath, baseImageStyles, dataPath);
   }
 

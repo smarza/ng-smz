@@ -1,3 +1,4 @@
+import { SMZ_TOKEN_GALLERY_ENTRIES } from './components/gallery-entries';
 import { SMZ_COMPONENT_TOKENS } from './components/index';
 import { SMZ_PRIMITIVE_TOKENS } from './primitive';
 import { SMZ_SEMANTIC_TOKENS } from './semantic';
@@ -108,7 +109,14 @@ export function smzFindToken(path: string): SmzCatalogToken | undefined {
   return BY_PATH.get(path);
 }
 
-const REFERENCE = /{([^{}]+)}/g;
+/** Ids das entradas da galeria de referência que mostram um grupo de tokens de componente (`table` -> `smz-tables`, `easy-table`). */
+export function smzTokenGalleryEntries(component: string): string[] {
+  return SMZ_TOKEN_GALLERY_ENTRIES[component] ?? [component];
+}
+
+export { SMZ_TOKEN_GALLERY_ENTRIES };
+
+const REFERENCE = /\{([^{}]+)\}/g;
 
 /**
  * Expressão CSS que lê um token semântico ou de componente.

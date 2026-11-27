@@ -5,6 +5,7 @@ import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { LoginResponse } from '../../modules/rbk-utils/auth/models';
 import { buildAuthenticationEndpointsRoutes } from '../../modules/rbk-utils/auth/authentication-endpoints.routes';
 import { SmzGenericMenuBuilder } from '../smz-menu/generic-menu-builder';
+import { SMZ_LOGIN_DEFAULT_STYLE_CLASS } from '../smz-login/state-builder';
 
 export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAuthenticationLoginBuilder> {
   protected override that = this;
@@ -125,7 +126,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public setBackground(styleClass: string): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.styleClass == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { background: 'bg-primary-color', card: 'bg-surface-overlay' };
+      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { ...SMZ_LOGIN_DEFAULT_STYLE_CLASS };
     }
 
     this._state.rbkUtils.authentication.login.page.overrideState.styleClass.background = styleClass;
@@ -135,7 +136,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public setCard(styleClass: string): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.styleClass == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { background: 'bg-primary-color', card: 'bg-surface-overlay' };
+      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { ...SMZ_LOGIN_DEFAULT_STYLE_CLASS };
     }
 
     this._state.rbkUtils.authentication.login.page.overrideState.styleClass.card = styleClass;

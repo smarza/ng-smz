@@ -1,4 +1,4 @@
-import { afterEveryRender, ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
+import { afterEveryRender, ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
 import { SmzFormBuilder } from '../../../../../builders/smz-forms/form-builder';
 import { SimpleEntity } from '../../../../../common/models/simple-named-entity';
 import { FormGroupComponent } from '../../../../smz-forms/features/form-group/form-group.component';
@@ -6,6 +6,7 @@ import { SmzForm } from '../../../../smz-forms/models/smz-forms';
 import { NgxSmzFormsModule } from '../../../../smz-forms/smz-forms.module';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 type Resposta = Record<string, unknown>;
 
@@ -261,6 +262,39 @@ function colunas(): SmzForm<Resposta> {
     .build());
 }
 
+/** Cena `extras`: ícones de ajuda e de aviso no rótulo (o aviso é calculado depois de o formulário ler os valores). */
+function rotulos(): SmzForm<Resposta> {
+  return semFoco(new SmzFormBuilder<Resposta>()
+    .group('Rótulo com ajuda e aviso')
+      .setLayout('EXTRA_SMALL', 12)
+      .text('centroCusto', 'Centro de custo', 'CC-2041')
+        .withHelp('Código do centro de custo informado pela Contabilidade.').input
+        .group
+      .text('ramal', 'Ramal', '12')
+        .withConditionalTooltip(() => 'O ramal informado tem menos de 4 dígitos.').input
+        .group
+      .form
+    .build());
+}
+
+/** Cena `extras`: conteúdo com variáveis e campo de arquivo desabilitado. */
+function extras(): SmzForm<Resposta> {
+  return semFoco(new SmzFormBuilder<Resposta>()
+    .group('Conteúdo com variáveis e arquivo desabilitado')
+      .setLayout('EXTRA_SMALL', 12)
+      .contentMask('saudacao', 'Saudação (conteúdo com variáveis)', 'Olá, {{nome}}. Seu cadastro no setor {{setor}} foi aprovado.')
+        .group
+      .contentMask('assinatura', 'Assinatura (desabilitado)', 'Atenciosamente, {{responsavel}}.')
+        .disable()
+        .group
+      .file('contrato', 'Contrato (arquivo desabilitado)')
+        .acceptPdf()
+        .disable()
+        .group
+      .form
+    .build());
+}
+
 /**
  * Galeria: `smz-form-group` montado pelo `SmzFormBuilder`, um formulário por família de controle.
  *
@@ -273,6 +307,14 @@ function colunas(): SmzForm<Resposta> {
   imports: [NgxSmzFormsModule, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'extras') {
+      <smz-gallery-section label="Rótulo com ícones, conteúdo com variáveis e arquivo desabilitado" [columns]="1">
+        <smz-gallery-case label="ajuda e aviso no rótulo · content mask habilitado e desabilitado · arquivo desabilitado">
+          <smz-form-group class="w-full" [config]="rotulos" />
+          <smz-form-group class="w-full" [config]="extras" />
+        </smz-gallery-case>
+      </smz-gallery-section>
+    } @else {
     <smz-gallery-section label="Famílias de controle" [columns]="2">
       <smz-gallery-case label="texto, máscara, senha e área de texto">
         <smz-form-group class="w-full" [config]="texto" />
@@ -308,6 +350,7 @@ function colunas(): SmzForm<Resposta> {
         <smz-form-group class="w-full" [config]="colunas" />
       </smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class SmzFormsGalleryEntryComponent {
@@ -320,6 +363,9 @@ export class SmzFormsGalleryEntryComponent {
   protected readonly invalido: SmzForm<Resposta> = invalido();
   protected readonly desabilitado: SmzForm<Resposta> = desabilitado();
   protected readonly colunas: SmzForm<Resposta> = colunas();
+  protected readonly rotulos: SmzForm<Resposta> = rotulos();
+  protected readonly extras: SmzForm<Resposta> = extras();
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
 
   private readonly formularioInvalido = viewChild<FormGroupComponent>('formInvalido');
   private tocado = false;

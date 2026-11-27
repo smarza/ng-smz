@@ -51,28 +51,28 @@ const hideAnimation = animation([
           <div class="p-dialog-header-icons flex gap-3" [ngClass]="{ 'disable-a': dialogConfig.data._context.isGlobalDisabled }">
             @for (topbarButton of dialogConfig.data.topbarButtons; track $index) {
               @if (topbarButton.visible) {
-                <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildTopbarButtonTestId(topbarButton, $index)" (click)="topbarButton.onClick()" [smzTooltip]="topbarButton.tooltip">
+                <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildTopbarButtonTestId(topbarButton, $index)" (click)="topbarButton.onClick()" [smzTooltip]="topbarButton.tooltip">
                   <span [ngClass]="topbarButton.class"></span>
                 </button>
               }
             }
             @if (config.minimizable !== false) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('minimize')" (click)="minimize()" (keydown.enter)="minimize()">
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('minimize')" (click)="minimize()" (keydown.enter)="minimize()">
                 <span class="p-dialog-header-close-icon fa-solid fa-minus"></span>
               </button>
             }
             @if (config.maximizable !== false && !maximized) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('maximize')" (click)="maximize()" (keydown.enter)="maximize()">
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('maximize')" (click)="maximize()" (keydown.enter)="maximize()">
                 <span class="p-dialog-header-close-icon" [ngClass]="maximizeIcon"></span>
               </button>
             }
             @if (maximized && !config.blockRestoreButton) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('restore')" (click)="maximize()" (keydown.enter)="maximize()">
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('restore')" (click)="maximize()" (keydown.enter)="maximize()">
                 <span class="p-dialog-header-close-icon" [ngClass]="minimizeIcon"></span>
               </button>
             }
             @if (config.closable !== false) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('close')" (click)="hide()" (keydown.enter)="hide()">
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('close')" (click)="hide()" (keydown.enter)="hide()">
                 <span class="p-dialog-header-close-icon fa-solid fa-xmark"></span>
               </button>
             }

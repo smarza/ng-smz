@@ -5,7 +5,7 @@ import { SmzEasyTableState } from '../../../models/smz-easy-table-state';
 @Component({
   selector: 'et-title',
   template: `
-  <h1 class="text-xl mb-2">{{ state.title.getText() }}</h1>
+  <h1 class="text-ui-easy-table-title-size leading-7 mb-2">{{ state.title.getText() }}</h1>
 `,
   changeDetection: ChangeDetectionStrategy.Default,
   standalone: false

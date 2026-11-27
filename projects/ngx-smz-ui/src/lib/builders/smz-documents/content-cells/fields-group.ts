@@ -142,7 +142,7 @@ export class SmzCellFieldGroupBuilder {
       throw new Error('You can\'t use alert on the group field, because it will override your previous text color choice (setTextColor).');
     }
 
-    this.fieldGroupData.text.color = 'red !important';
+    this.fieldGroupData.text.color = 'var(--smz-document-field-alert-color, red) !important';
     return this;
   }
 

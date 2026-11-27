@@ -46,9 +46,12 @@ const PIXEL_TOLERANCE = 1;
 /** CSS injetado para capturas deterministicas: sem animacoes/transicoes nem cursor piscando. */
 const FREEZE_CSS = '*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; scroll-behavior: auto !important; }';
 
-export async function prepareDeterministicPage(page: Page, viewport: number): Promise<void> {
+/** O mesmo, sem zerar as transições: para quem mede a duração delas (teste de efeito por token). */
+const FREEZE_KEEPING_TRANSITIONS_CSS = '*, *::before, *::after { animation: none !important; caret-color: transparent !important; scroll-behavior: auto !important; }';
+
+export async function prepareDeterministicPage(page: Page, viewport: number, options: { keepTransitions?: boolean } = {}): Promise<void> {
   await page.setViewportSize({ width: viewport, height: VIEWPORT_HEIGHT });
-  await page.addStyleTag({ content: FREEZE_CSS });
+  await page.addStyleTag({ content: options.keepTransitions ? FREEZE_KEEPING_TRANSITIONS_CSS : FREEZE_CSS });
   await page.evaluate(() => (document as Document & { fonts: FontFaceSet }).fonts.ready);
   await page.waitForLoadState('networkidle');
 }

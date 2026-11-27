@@ -16,6 +16,35 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.28 — Design System: módulos do core em tokens de componente (ng-smz#98, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.28`. Os módulos com interface do `@ngx-smz/core` passam a ler tokens do arquivo de tema; o detalhe por módulo está no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
+
+`@ngx-smz/ui-kit`:
+
+- **Catálogo**: 1369 tokens de componente (eram 1027), com os grupos do core: `table`, `easyTable`, `treeWithDetails`, `dynamicDialog`, `form`, `exportDialog`, `dock`, `messages`, `notifications`, `faqs`, `cardList`, `document`, `eventTimeline`, `infoDate`, `svg`, `access`, `comments`, `chart`, `gauge` e `login`.
+- **Paletas de gráfico** viram primitivos `chart.<paleta>.<n>` (63 paletas), lidas em tempo de execução por `SmzThemeService.resolve(caminho)`.
+- **Tokens lidos em folha de estilo**: o CSS do core usa `var(--smz-<token>, <padrão>)`; o padrão é copiado do catálogo por `scripts/sync-token-css.mjs` e conferido por `check:design-tokens-generated`.
+
+Demos:
+
+- O arquivo de tema do demos (`app.theme.ts`) ganha a primeira sobrescrita de token de componente: `notifications.bell.color`. O sino lia `--text-color-secondary`, que o demos nunca definiu, e por isso herdava a cor do texto; o padrão do token é a cor atenuada, como nos apps que usam a casca do layout.
+
+Tooling e testes:
+
+- **Gate de valores de estilo fixos** (`check:design-tokens`): o core chega a zero, como o kit. Ficam fora da contagem os layouts legados e as folhas que só eles usam (congelados e depreciados), a reserva de um token dentro de `var(--smz-…, reserva)`, código comentado, `@font-face` e declarações que só zeram uma propriedade. Espaçamento e tamanho escritos em CSS (`padding`, `margin`, `width`…) passam a seguir a mesma regra dos utilitários de espaçamento do Tailwind: aparecem no relatório e não contam como dívida. As exceções restantes (`!important` funcional, contorno de depuração) estão listadas com o motivo em `scripts/design-system-inventory.mjs`.
+- `check:component-tokens` confere as três libs e aceita token lido por `var()`.
+- **Efeito por token**: o teste passa a ler pseudo-elementos (`::before`, `::after`) e duração de transição definida em CSS.
+- **Tolerância da regressão visual da galeria**: a comparação usava o padrão do Playwright (0,2 por pixel), que deixa passar troca real de cor. Agora usa 0,02 por pixel e até 16 pixels por captura (com zero, a pilha de toasts falha de vez em quando por 5 pixels de antialiasing). Medido com a tolerância antiga zerada, o que já estava publicado na `next.27` não era idêntico pixel a pixel: a tinta de severidade do toast difere em até 3 níveis de cor por canal (em 255) e o filtro aberto do select e do multi-select em até 2. São diferenças de arredondamento, invisíveis a olho.
+
+Capturas da galeria regravadas de propósito nesta versão (o resto continua sem diferença):
+
+- `smz-tables` (claro e escuro): a linha selecionada agora aparece destacada e a tabela `extra-small` fica de fato menor (ver "Corrigido" no core).
+- `smz-comments` (claro e escuro): a página mostrava "indisponível" porque lia o estado no lugar errado; agora mostra a conversa.
+- Página `/comments` do demos (captura e geometria, nas cinco larguras): os comentários passam a aparecer (ver "Corrigido" no core).
+- `smz-cards` e `smz-timeline` (escuro): legenda e divisor ignoravam o modo escuro.
+- `login` e `smz-ui-guides` (claro e escuro): o cartão do login e os marcadores de passo do guia eram transparentes em apps que não definem as variáveis legadas `--surface-overlay` e `--surface-ground`; agora leem as superfícies do tema.
+
 ### 21.10.0-next.27 — Design System: todos os componentes do ui-kit em tokens de componente (ng-smz#97, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.27`. Cada parte e estado de cada componente do kit passa a ter token próprio no arquivo de tema. **Sem mudança visual**, fora as correções listadas em "Corrigido": as capturas de tela existentes da galeria continuam idênticas, pixel a pixel.

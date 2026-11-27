@@ -254,6 +254,7 @@
                 [expandRowOnClick]="context.state.actions.rowBehavior.expandRowOnClick"
                 [item]="item"
                 class="p-selectable-row"
+                [class.p-datatable-row-selected]="context.state.caption.rowSelection.isEnabled && dt.isSelected(item)"
                 [attr.data-testid]="buildRowTestId(item, rowIndex)"
                 [ngClass]="{ 'highlight-row': item?.id === state.actions.rowBehavior.highlights, 'preserve-in-small': state.actions.rowBehavior.preserveLayoutInSmallDevices }"
                 >
@@ -261,7 +262,7 @@
                   <td
                     clickStopPropagation
                     class="{{ state.actions.rowBehavior.cellStyleClass }}"
-                    [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }"
+                    [ngClass]="{ 'opacity-ui-disabled pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }"
                     [ngStyle]="context.state.caption.rowSelection.ngStyle"
                     >
                     @if (context.state.caption.rowSelection.mode === 'single') {
@@ -275,12 +276,12 @@
                   <td
                     clickStopPropagation
                     class="{{ state.actions.rowBehavior.cellStyleClass }}"
-                    [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'flex flex-wrap justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
+                    [ngClass]="{ 'opacity-ui-disabled pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'flex flex-wrap justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
                     [ngStyle]="context.state.rowExpansion.ngStyle"
                     >
                     <button smzButton type="button" class="smz-table-row-expansion-toggle" [icon]="item._isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'" (click)="item._isExpanded = !item._isExpanded; item._isNew = false" variant="text" [rounded]="true" size="sm"></button>
                     @if (context.state.rowExpansion.highlightNewItems && item._isNew) {
-                      <div class="rounded bg-cyan-400 text-sm text-white px-2 py-0 smz-table-new-tag" (click)="item._isNew = false">{{ context.state.rowExpansion.highlightLabel }}</div>
+                      <div class="rounded-ui-table-new-tag bg-ui-table-new-tag text-ui-md leading-5 text-ui-table-new-tag px-2 py-0 smz-table-new-tag" (click)="item._isNew = false">{{ context.state.rowExpansion.highlightLabel }}</div>
                     }
                   </td>
                 }
@@ -288,7 +289,7 @@
                   @if (clonedData.showSkeleton) {
                     <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngStyle]="col.content.ngStyle"><ui-skeleton width="100%" height="1rem"></ui-skeleton></td>
                   } @else {
-                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [attr.data-testid]="buildCellTestId(item, rowIndex, col.field)" [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }" [ngStyle]="col.content.ngStyle">
+                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [attr.data-testid]="buildCellTestId(item, rowIndex, col.field)" [ngClass]="{ 'opacity-ui-disabled pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }" [ngStyle]="col.content.ngStyle">
                       <span class="p-column-title">{{ col.header }}</span>
                       <p-cellEditor>
                         <!-- CELULAR COM EDITOR -->
@@ -484,7 +485,7 @@
                   }
                   @for (col of columns; track col.field) {
                     <td [attr.data-testid]="buildTableTestId('footer-' + col.field)" [ngStyle]="col.content.ngStyle">
-                      <div class="font-bold" [ngClass]="col.footer?.styleClass">{{ col.footer?.isEnabled ? (col | tableFooter : (dt.filteredValue ?? clonedData.items)) : col.footer?.label }}</div>
+                      <div class="font-ui-table-footer" [ngClass]="col.footer?.styleClass">{{ col.footer?.isEnabled ? (col | tableFooter : (dt.filteredValue ?? clonedData.items)) : col.footer?.label }}</div>
                     </td>
                   }
                   @if (context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) {

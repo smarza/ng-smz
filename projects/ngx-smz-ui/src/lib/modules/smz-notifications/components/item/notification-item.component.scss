@@ -1,32 +1,39 @@
 smz-notification-item {
 
+  // A faixa é a borda esquerda de uma caixa sem largura: a cor vem do elemento (que não tem borda própria)
+  // e o ::before a herda, de modo que o token é lido por um elemento real.
   @mixin notification-type() {
     content: "";
     position: absolute;
     top: 5px;
-    left: -5px;
-    width: 5px;
+    left: calc(var(--smz-notifications-item-indicator-width, 5px) * -1);
+    width: 0;
     bottom: 5px;
+    border-left: var(--smz-notifications-item-indicator-width, 5px) solid;
+    border-color: inherit;
 }
 
-  .success-type::before {
-    @include notification-type();
-    background-color: var(--color-success);
+  .success-type {
+    border-color: var(--smz-notifications-item-indicator-success-color, #689F38);
   }
-  .info-type::before {
-    @include notification-type();
-    background-color: var(--color-info);
+  .info-type {
+    border-color: var(--smz-notifications-item-indicator-info-color, #2196F3);
   }
-  .warning-type::before {
-    @include notification-type();
-    background-color: var(--color-warning);
+  .warning-type {
+    border-color: var(--smz-notifications-item-indicator-warning-color, #FBC02D);
   }
-  .danger-type::before {
-    @include notification-type();
-    background-color: var(--color-danger);
+  .danger-type {
+    border-color: var(--smz-notifications-item-indicator-danger-color, #D32F2F);
   }
+  .help-type {
+    border-color: var(--smz-notifications-item-indicator-help-color, #9C27B0);
+  }
+
+  .success-type::before,
+  .info-type::before,
+  .warning-type::before,
+  .danger-type::before,
   .help-type::before {
     @include notification-type();
-    background-color: var(--color-help);
   }
 }

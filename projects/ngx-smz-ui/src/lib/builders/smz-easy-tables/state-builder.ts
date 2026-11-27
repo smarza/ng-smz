@@ -25,22 +25,22 @@ export class SmzEasyTableBuilder {
     },
     desktop: {
       enabled: true,
-      containerStyleClass: 'overflow-auto rounded-lg shadow hidden md:block',
+      containerStyleClass: 'overflow-auto rounded-ui-easy-table shadow-ui-easy-table hidden md:block',
       tableStyleClass: 'w-full',
       layout: 'auto',
       head: {
-        styleClass: 'bg-gray-50 border-b-2 border-gray-200',
+        styleClass: 'bg-ui-easy-table-header border-b-2 border-ui-easy-table-header',
         sortMode: 'multiple',
         headers: [],
         visibleCount: 0
       },
       body: {
-        styleClass: 'divide-y divide-gray-100',
+        styleClass: 'divide-y divide-ui-easy-table-row',
         evenRow: {
-          styleClass: 'bg-white'
+          styleClass: 'bg-ui-easy-table-row-odd'
         },
         oddRow: {
-          styleClass: 'bg-gray-50'
+          styleClass: 'bg-ui-easy-table-row-even'
         },
         columns: []
       }
