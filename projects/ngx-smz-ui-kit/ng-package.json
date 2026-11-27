@@ -3,6 +3,8 @@
   "dest": "../../dist/ngx-smz-ui-kit",
   "assets": [
     "./tailwind.preset.js",
+    "./AI.md",
+    "./llms.txt",
     "./tailwind.content.js",
     "./themes/*.css",
     "./tokens/*",

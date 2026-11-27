@@ -25,16 +25,21 @@ __export(stdin_exports, {
   SMZ_CONTRAST_AA: () => SMZ_CONTRAST_AA,
   SMZ_DARK_ROOT_SELECTORS: () => SMZ_DARK_ROOT_SELECTORS,
   SMZ_DEFAULT_THEME: () => SMZ_DEFAULT_THEME,
+  SMZ_THEME_PRESETS: () => SMZ_THEME_PRESETS,
   SMZ_TOKENS: () => SMZ_TOKENS,
   SMZ_TOKEN_CATALOG: () => SMZ_TOKEN_CATALOG,
   SMZ_TOKEN_GALLERY_ENTRIES: () => SMZ_TOKEN_GALLERY_ENTRIES,
   defineSmzTheme: () => defineSmzTheme,
+  smzAthenaPreset: () => smzAthenaPreset,
   smzCatalogSummary: () => smzCatalogSummary,
   smzComposite: () => smzComposite,
   smzContrastRatio: () => smzContrastRatio,
+  smzDefaultPreset: () => smzDefaultPreset,
   smzDimensionFactor: () => smzDimensionFactor,
   smzFindToken: () => smzFindToken,
+  smzHephaestusPreset: () => smzHephaestusPreset,
   smzIsTokenDefinition: () => smzIsTokenDefinition,
+  smzLegacyPrimePreset: () => smzLegacyPrimePreset,
   smzLiteralTokenValue: () => smzLiteralTokenValue,
   smzLuminance: () => smzLuminance,
   smzParseColor: () => smzParseColor,
@@ -3664,22 +3669,101 @@ function smzThemeToCss(theme, options = {}) {
     ...Object.entries(blocks.density).map(([level, declarations]) => block(density(level), declarations ?? {}))
   ].filter(Boolean).join("\n");
 }
+
+// projects/ngx-smz-ui-kit/src/lib/theme/presets/index.ts
+var smzDefaultPreset = SMZ_DEFAULT_THEME;
+var SHOWCASE_LIGHT = {
+  surface: { 0: "#f1f2f7", 3: "#e2e4ec" },
+  fg: { default: "#2a2b30", muted: "#565861", subtle: "#878b97" },
+  line: { default: "#e2e4ec", strong: "#cfd2dc" }
+};
+var smzAthenaPreset = defineSmzTheme({
+  name: "athena",
+  semantic: {
+    light: {
+      color: {
+        ...SHOWCASE_LIGHT,
+        primary: { default: "#970c10", hover: "#860b0f", active: "#6f090c" },
+        focus: "#970c10"
+      }
+    },
+    dark: {
+      color: {
+        primary: { default: "#e56f74", hover: "#f2a8ab", active: "#f9cfd1", contrast: "#2a0304" },
+        focus: "#e56f74"
+      }
+    }
+  }
+});
+var smzHephaestusPreset = defineSmzTheme({
+  name: "hephaestus",
+  semantic: {
+    light: {
+      color: {
+        ...SHOWCASE_LIGHT,
+        primary: { default: "{amber.400}", hover: "{amber.500}", active: "{amber.600}", contrast: "{gray.800}" },
+        focus: "{amber.500}"
+      }
+    },
+    dark: {
+      color: {
+        primary: { default: "{amber.400}", hover: "{amber.300}", active: "{amber.200}", contrast: "{gray.800}" },
+        focus: "{amber.400}"
+      }
+    }
+  }
+});
+var smzLegacyPrimePreset = defineSmzTheme({
+  name: "legacyPrime",
+  semantic: {
+    radius: { control: "6px", card: "6px", overlay: "6px" },
+    light: {
+      color: {
+        primary: { default: "{blue.500}", hover: "{blue.600}", active: "{blue.700}", contrast: "{white}" },
+        focus: "{blue.500}",
+        surface: { 0: "#eff3f8", 1: "{white}", 2: "{white}", 3: "{gray.100}" },
+        fg: { default: "{gray.600}", muted: "{gray.500}", subtle: "{gray.400}" },
+        line: { default: "#dfe7ef", strong: "{gray.300}" }
+      }
+    },
+    dark: {
+      color: {
+        primary: { default: "{blue.400}", hover: "{blue.300}", active: "{blue.200}", contrast: "{gray.950}" },
+        focus: "{blue.400}",
+        surface: { 0: "{gray.900}", 1: "{gray.800}", 2: "{gray.800}", 3: "{gray.700}" },
+        fg: { default: "{gray.100}", muted: "{gray.300}", subtle: "{gray.400}" },
+        line: { default: "{gray.700}", strong: "{gray.600}" }
+      }
+    }
+  }
+});
+var SMZ_THEME_PRESETS = Object.freeze({
+  default: smzDefaultPreset,
+  legacyPrime: smzLegacyPrimePreset,
+  athena: smzAthenaPreset,
+  hephaestus: smzHephaestusPreset
+});
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   SMZ_COMPONENT_PROPERTIES,
   SMZ_CONTRAST_AA,
   SMZ_DARK_ROOT_SELECTORS,
   SMZ_DEFAULT_THEME,
+  SMZ_THEME_PRESETS,
   SMZ_TOKENS,
   SMZ_TOKEN_CATALOG,
   SMZ_TOKEN_GALLERY_ENTRIES,
   defineSmzTheme,
+  smzAthenaPreset,
   smzCatalogSummary,
   smzComposite,
   smzContrastRatio,
+  smzDefaultPreset,
   smzDimensionFactor,
   smzFindToken,
+  smzHephaestusPreset,
   smzIsTokenDefinition,
+  smzLegacyPrimePreset,
   smzLiteralTokenValue,
   smzLuminance,
   smzParseColor,
