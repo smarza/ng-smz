@@ -6,6 +6,9 @@ export const DIALOG_TOKENS = {
   maxWidth: dimension('95vw', 'Largura máxima do dialog (fora do modo maximizado).'),
   maxHeight: dimension('90vh', 'Altura máxima do dialog (fora do modo maximizado).'),
   radius: dimension('{radius.overlay}', 'Raio do dialog.'),
+  maximized: {
+    radius: dimension('0', 'Raio do dialog maximizado, que ocupa a tela toda.'),
+  },
   background: color('{color.surface.2}', 'Fundo do dialog.'),
   color: color('{color.fg.default}', 'Texto do dialog.'),
   borderColor: color('{color.line.default}', 'Borda do dialog.'),

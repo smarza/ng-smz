@@ -52,7 +52,7 @@ const SEVERITY_TONE: Record<string, SmzSeverity> = {
 };
 
 interface ToastTone {
-  /** Card: fundo opaco (surface-2) com tinta leve da severidade por cima (gradiente de uma cor so) e borda na cor. */
+  /** Card: fundo opaco (a superficie com uma tinta leve da severidade) e borda na cor. */
   card: string;
   /** Circulo do icone e contador: cor cheia da severidade. */
   solid: string;
@@ -67,35 +67,35 @@ interface ToastTone {
  */
 const TOAST_TONE: Record<SmzSeverity, ToastTone> = {
   primary: {
-    card: 'border-ui-toast-primary bg-[linear-gradient(rgb(var(--smz-color-primary)/0.07),rgb(var(--smz-color-primary)/0.07))]',
+    card: 'border-ui-toast-primary bg-ui-toast-primary',
     solid: 'bg-ui-toast-primary-solid text-ui-toast-primary-solid',
     track: 'bg-ui-primary/20',
     fill: 'bg-ui-toast-primary-solid',
     action: 'border-ui-toast-primary-action hover:bg-ui-toast-primary-action-hover',
   },
   secondary: {
-    card: 'border-ui-toast-secondary bg-[linear-gradient(rgb(var(--smz-color-fg-muted)/0.07),rgb(var(--smz-color-fg-muted)/0.07))]',
+    card: 'border-ui-toast-secondary bg-ui-toast-secondary',
     solid: 'bg-ui-toast-secondary-solid text-ui-toast-secondary-solid',
     track: 'bg-ui-fg-muted/20',
     fill: 'bg-ui-toast-secondary-solid',
     action: 'border-ui-toast-secondary-action hover:bg-ui-toast-secondary-action-hover',
   },
   success: {
-    card: 'border-ui-toast-success bg-[linear-gradient(rgb(var(--smz-color-success)/0.07),rgb(var(--smz-color-success)/0.07))]',
+    card: 'border-ui-toast-success bg-ui-toast-success',
     solid: 'bg-ui-toast-success-solid text-ui-toast-success-solid',
     track: 'bg-ui-success/20',
     fill: 'bg-ui-toast-success-solid',
     action: 'border-ui-toast-success-action hover:bg-ui-toast-success-action-hover',
   },
   warning: {
-    card: 'border-ui-toast-warning bg-[linear-gradient(rgb(var(--smz-color-warning)/0.09),rgb(var(--smz-color-warning)/0.09))]',
+    card: 'border-ui-toast-warning bg-ui-toast-warning',
     solid: 'bg-ui-toast-warning-solid text-ui-toast-warning-solid',
     track: 'bg-ui-warning/25',
     fill: 'bg-ui-toast-warning-solid',
     action: 'border-ui-toast-warning-action hover:bg-ui-toast-warning-action-hover',
   },
   danger: {
-    card: 'border-ui-toast-danger bg-[linear-gradient(rgb(var(--smz-color-danger)/0.07),rgb(var(--smz-color-danger)/0.07))]',
+    card: 'border-ui-toast-danger bg-ui-toast-danger',
     solid: 'bg-ui-toast-danger-solid text-ui-toast-danger-solid',
     track: 'bg-ui-danger/20',
     fill: 'bg-ui-toast-danger-solid',
@@ -256,7 +256,7 @@ export class SmzToastEnterDirective {
         <div class="pointer-events-auto w-full pb-ui-toast-slot" data-part="slot" [attr.data-toast-id]="message.id">
           <div
             data-smz-part="card"
-            class="relative flex touch-pan-y items-start gap-ui-toast-card overflow-hidden rounded-ui-toast-card border bg-ui-toast-card
+            class="relative flex touch-pan-y items-start gap-ui-toast-card overflow-hidden rounded-ui-toast-card border
               py-ui-toast-card-y pl-ui-toast-card-start-x pr-ui-toast-card-x font-ui text-ui-toast-card shadow-ui-toast-card"
             [class]="tone(message).card"
             [ngClass]="message.styleClass"
@@ -274,15 +274,15 @@ export class SmzToastEnterDirective {
             (pointercancel)="onPointerUp($event, message)"
           >
             @if (message.loading) {
-              <span class="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center text-ui-toast-spinner" data-part="icon">
-                <svg viewBox="0 0 24 24" class="h-[22px] w-[22px] animate-spin" fill="none" aria-hidden="true">
+              <span class="inline-flex size-ui-toast-icon-size shrink-0 items-center justify-center text-ui-toast-spinner" data-part="icon">
+                <svg viewBox="0 0 24 24" class="size-ui-toast-spinner-size animate-spin" fill="none" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" />
                   <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
                 </svg>
               </span>
             }
             @else {
-              <span class="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-ui-toast-icon" data-part="icon" [class]="tone(message).solid">
+              <span class="inline-flex size-ui-toast-icon-size shrink-0 items-center justify-center rounded-ui-toast-icon" data-part="icon" [class]="tone(message).solid">
                 @if (message.icon) {
                   <i class="text-ui-toast-icon-size leading-none" [class]="message.icon" aria-hidden="true"></i>
                 }
@@ -343,7 +343,7 @@ export class SmzToastEnterDirective {
               <button
                 type="button"
                 data-smz-part="close"
-                class="inline-flex h-[26px] w-[26px] shrink-0 cursor-pointer items-center justify-center rounded-ui-toast-close text-ui-toast-close transition-colors duration-ui-toast-close
+                class="inline-flex size-ui-toast-close-size shrink-0 cursor-pointer items-center justify-center rounded-ui-toast-close text-ui-toast-close transition-colors duration-ui-toast-close
                   hover:bg-ui-toast-close-hover hover:text-ui-toast-close-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-toast-focus"
                 aria-label="Fechar"
                 (click)="close(message)"

@@ -8,6 +8,7 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 ### Adicionado
 
+- **Design System / galeria do core (smarza/ng-smz#97)**: a galeria de referência (`SMZ_DESIGN_SYSTEM_GALLERY_ROUTES`) ganhou uma página para cada módulo com interface do core: tabelas, diálogos, formulários, mensagens, árvores, cards, faqs, notificações, documentos, comentários, timeline, gráficos, gauge, login e os demais. Outras libs e o próprio app registram as suas páginas pelo token `SMZ_GALLERY_ENTRIES` (multi). Cenas que abrem um overlay dentro de tabela ou árvore esperam o alvo aparecer antes de clicar.
 - **Design System / arquivo de tema (smarza/ng-smz#96)**: `SmzUiBuilder.setTheme(tema)` recebe o arquivo de tema do app (`defineSmzTheme` do ui-kit) e o `NgxSmzUiModule.forRoot` o aplica na inicialização. Sem `setTheme` nada muda. Detalhes do contrato no `CHANGELOG.md` da raiz (`21.10.0-next.26`).
 - **Design System / galeria de referência (smarza/ng-smz#96)**: `SMZ_DESIGN_SYSTEM_GALLERY_ROUTES` monta em qualquer rota do app uma página por componente com variantes e estados, para conferir o tema do app. `SMZ_GALLERY_ENTRIES` permite ao app registrar entradas próprias; `SmzGalleryCaseComponent` e `SmzGallerySectionComponent` são os blocos de montagem.
 

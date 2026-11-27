@@ -40,10 +40,10 @@ const TONE: Record<SeverityName, { borderColor: string; background: string; colo
   },
 };
 
-/**
- * Tokens de `ui-toast`. Ficam fora daqui a tinta de fundo por severidade (gradiente em `background-image`) e a
- * trilha da barra de progresso, que continuam nos utilitários semânticos.
- */
+/** Fundo opaco do toast: a superfície elevada com `percent`% da cor da severidade por cima (contraste AA do texto em qualquer tema). */
+const tinted = (reference: string, percent: number): string => `color-mix(in srgb, ${reference} ${percent}%, {color.surface.2})`;
+
+/** Tokens de `ui-toast`. Fica fora daqui a trilha da barra de progresso, que continua nos utilitários semânticos. */
 export const TOAST_TOKENS = {
   width: dimension('24rem', 'Largura da pilha de toasts.'),
   maxWidth: dimension('95vw', 'Largura máxima da pilha de toasts.'),
@@ -59,7 +59,6 @@ export const TOAST_TOKENS = {
     radius: dimension('{radius.overlay}', 'Raio do toast.'),
     paddingX: dimension('0.75rem', 'Padding do toast no lado do botão fechar.'),
     paddingY: dimension('0.75rem', 'Padding vertical do toast.'),
-    background: color('{color.surface.2}', 'Fundo do toast, sob a tinta da severidade.'),
     color: color('{color.fg.default}', 'Texto do título do toast e do detalhe sem título.'),
     shadow: shadow('0 12px 32px -8px rgb(0 0 0 / 0.28), 0 2px 8px rgb(0 0 0 / 0.08)', 'Sombra do toast.'),
     start: {
@@ -67,10 +66,12 @@ export const TOAST_TOKENS = {
     },
   },
   icon: {
+    size: dimension('30px', 'Largura e altura do círculo do ícone e da área do indicador de carregamento do toast.'),
     radius: dimension('{radius.pill}', 'Raio do círculo do ícone do toast.'),
     fontSize: dimension('14px', 'Tamanho do ícone próprio (`icon`) do toast.'),
   },
   spinner: {
+    size: dimension('22px', 'Largura e altura do indicador de carregamento do toast.'),
     color: color('{color.fg.muted}', 'Cor do indicador de carregamento do toast.'),
   },
   summary: {
@@ -99,6 +100,7 @@ export const TOAST_TOKENS = {
     duration: duration('{duration.default}', 'Duração da transição de cor do botão de ação do toast.'),
   },
   close: {
+    size: dimension('26px', 'Largura e altura do botão fechar do toast.'),
     radius: dimension('{radius.pill}', 'Raio do botão fechar do toast.'),
     color: color('{color.fg.muted}', 'Ícone do botão fechar do toast.'),
     duration: duration('{duration.default}', 'Duração da transição de cor do botão fechar do toast.'),
@@ -108,6 +110,7 @@ export const TOAST_TOKENS = {
     },
   },
   ...bySeverity((name, label) => ({
+    background: color(tinted(TONE[name].background, name === 'warning' ? 9 : 7), `Fundo do toast ${label}: a superfície com uma tinta leve da severidade.`),
     borderColor: color(TONE[name].borderColor, `Borda do toast ${label}.`),
     solid: {
       background: color(TONE[name].background, `Fundo do círculo do ícone, do contador e da barra de progresso do toast ${label}.`),

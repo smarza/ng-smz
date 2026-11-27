@@ -29,7 +29,7 @@ export class SmzInputIconComponent {
   selector: 'ui-input-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'flex items-stretch [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:-ml-px',
+    class: 'flex items-stretch [&>*:not(:first-child)]:rounded-l-ui-icon-field-group-joined [&>*:not(:last-child)]:rounded-r-ui-icon-field-group-joined [&>*:not(:first-child)]:-ml-px',
     'data-smz-part': 'group',
   },
   template: '<ng-content />',

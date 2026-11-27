@@ -7,21 +7,18 @@ const BASE =
   'relative block [&_label]:pointer-events-none [&_label]:absolute [&_label]:left-3 [&_label]:z-10 [&_label]:text-ui-float-label-label ' +
   '[&_label]:transition-all [&_label]:duration-ui-float-label-label';
 const RESTING = '[&_label]:top-1/2 [&_label]:-translate-y-1/2 [&_label]:text-ui-float-label-label-size';
-/*
- * `[&_label]:text-ui-fg-muted` fica como estava: a cor do rótulo flutuado sempre perdeu para a cor base (mesma
- * especificidade, regra emitida antes), então não há token de cor para o estado flutuado.
- */
+/** O rótulo flutuado mantém a cor base (`floatLabel.label.color`): não há cor própria para o estado flutuado. */
 const FLOATED: Record<SmzFloatLabelVariant, string> = {
-  over: '[&_label]:-top-5 [&_label]:left-0 [&_label]:translate-y-0 [&_label]:text-ui-float-label-label-floated-size [&_label]:text-ui-fg-muted',
+  over: '[&_label]:-top-5 [&_label]:left-0 [&_label]:translate-y-0 [&_label]:text-ui-float-label-label-floated-size',
   on: '[&_label]:top-0 [&_label]:left-2 [&_label]:-translate-y-1/2 [&_label]:bg-ui-float-label-on-label [&_label]:px-ui-float-label-on-label-x ' +
-    '[&_label]:text-ui-float-label-label-floated-size [&_label]:text-ui-fg-muted',
-  in: '[&_label]:top-1.5 [&_label]:translate-y-0 [&_label]:text-ui-float-label-label-floated-size [&_label]:text-ui-fg-muted',
+    '[&_label]:text-ui-float-label-label-floated-size',
+  in: '[&_label]:top-1.5 [&_label]:translate-y-0 [&_label]:text-ui-float-label-label-floated-size',
 };
 /**
- * Classe que os selects do kit põem no texto quando mostram o placeholder (sem valor). Era `text-ui-fg-subtle`; com os
- * tokens de componente cada select passou a usar a sua, e o rótulo precisa reconhecer todas para não flutuar à toa.
+ * Atributo que os selects do kit (`ui-select`, `ui-multi-select`, `ui-tree-select`) põem no texto enquanto mostram o
+ * placeholder (sem valor): com ele presente o rótulo não flutua. Um controle próprio com `role="combobox"` usa o mesmo atributo.
  */
-const PLACEHOLDER_SELECTOR = '.text-ui-fg-subtle, .text-ui-select-placeholder, .text-ui-multi-select-placeholder, .text-ui-tree-select-placeholder';
+const PLACEHOLDER_SELECTOR = '[data-placeholder]';
 const IN_PADDING ='[&_input]:pt-4 [&_textarea]:pt-5 [&_[role=combobox]]:pt-4';
 
 /**

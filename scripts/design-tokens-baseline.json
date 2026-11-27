@@ -1,16 +1,5 @@
 {
-  "ui-kit": {
-    "color-picker": 1,
-    "core": 1,
-    "dialog": 1,
-    "icon-field": 2,
-    "progress-bar": 1,
-    "ripple": 1,
-    "tag": 1,
-    "theme": 5,
-    "timeline": 1,
-    "toast": 14
-  },
+  "ui-kit": {},
   "core": {
     "builders": 398,
     "common": 4,

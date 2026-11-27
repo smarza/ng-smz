@@ -5,6 +5,39 @@ import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forward
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { optionDisabled, optionLabel, optionValue, sameValue, SmzOptionConfig } from '../core/option-utils';
 import { SmzValueAccessor } from '../core/value-accessor';
+import { smzVariants } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
+
+/** `small` e `large` são o vocabulário antigo (PrimeNG) de `sm` e `lg`. */
+export type SmzSelectButtonSize = 'sm' | 'md' | 'lg' | 'small' | 'large';
+
+export function smzNormalizeSelectButtonSize(size: SmzSelectButtonSize | null | undefined): 'sm' | 'md' | 'lg' {
+  if (size === 'sm' || size === 'small') return 'sm';
+  if (size === 'lg' || size === 'large') return 'lg';
+
+  return 'md';
+}
+
+/** Classes da opção. Altura, padding horizontal e tamanho de fonte vêm de uma classe só por tamanho (`selectButton.sm|md|lg.*`). */
+const optionClasses = smzVariants({
+  base:
+    'inline-flex cursor-pointer items-center justify-center gap-ui-select-button-option whitespace-nowrap rounded-ui-select-button-option ' +
+    'font-ui font-ui-select-button-option transition-colors duration-ui-select-button-option ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-select-button-option-focus ' +
+    'disabled:cursor-not-allowed disabled:opacity-ui-select-button-option-disabled',
+  variants: {
+    size: {
+      sm: 'h-ui-select-button-sm px-ui-select-button-sm-x text-ui-select-button-sm-size',
+      md: 'h-ui-select-button-md px-ui-select-button-md-x text-ui-select-button-md-size',
+      lg: 'h-ui-select-button-lg px-ui-select-button-lg-x text-ui-select-button-lg-size',
+    },
+    selected: {
+      true: 'bg-ui-select-button-option-selected text-ui-select-button-option-selected shadow-ui-select-button-option-selected',
+      false: 'text-ui-select-button-option hover:text-ui-select-button-option-hover',
+    },
+  },
+  defaults: { size: 'md', selected: 'false' },
+});
 
 export interface SmzSelectButtonChangeEvent {
   originalEvent?: Event;
@@ -28,7 +61,6 @@ export interface SmzSelectButtonChangeEvent {
         <button
           type="button"
           data-smz-part="option"
-          class="inline-flex cursor-pointer items-center justify-center gap-ui-select-button-option whitespace-nowrap rounded-ui-select-button-option px-ui-select-button-option-x font-ui font-ui-select-button-option transition-colors duration-ui-select-button-option focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-select-button-option-focus disabled:cursor-not-allowed disabled:opacity-ui-select-button-option-disabled"
           [class]="buttonClasses(option)"
           [attr.data-state]="isSelected(option) ? 'selected' : 'unselected'"
           [attr.aria-pressed]="isSelected(option)"
@@ -53,12 +85,16 @@ export class SmzSelectButtonComponent extends SmzValueAccessor<any> {
   public readonly dataKey = input<string | null | undefined>(null);
   public readonly multiple = input(false, { transform: booleanAttribute });
   public readonly allowEmpty = input(true, { transform: booleanAttribute });
-  public readonly size = input<'small' | 'large' | null | undefined>(null);
+  public readonly size = input<SmzSelectButtonSize | null | undefined>(undefined);
   public readonly styleClass = input<string | null | undefined>('');
   /** Aceito por compatibilidade com o `p-selectbutton`; sem efeito. */
   public readonly appendTo = input<unknown>(undefined);
 
   public readonly changed = output<SmzSelectButtonChangeEvent>();
+
+  private readonly defaults = smzComponentDefaults<{ size: SmzSelectButtonSize }>('selectButton', { size: 'md' });
+  /** Tamanho aplicado: o input, senão o padrão do tema. */
+  protected readonly resolvedSize = computed(() => smzNormalizeSelectButtonSize(this.size() ?? this.defaults.size));
 
   /** Sem `optionLabel`/`optionValue`, opcoes-objeto com `label`/`value` sao lidas automaticamente (como no PrimeNG). */
   private readonly sample = computed<any>(() => (this.options() ?? [])[0]);
@@ -90,17 +126,7 @@ export class SmzSelectButtonComponent extends SmzValueAccessor<any> {
   }
 
   protected buttonClasses(option: any): string {
-    // O tamanho de fonte vem de uma classe só por tamanho. No grande, `text-ui-lg` fica como estava: sempre perdeu para o
-    // tamanho padrão (mesma especificidade, regra emitida antes), então não há token de fonte para o tamanho grande.
-    const size = this.size() === 'small'
-      ? 'h-ui-select-button-option-sm text-ui-select-button-option-sm-size'
-      : this.size() === 'large'
-        ? 'h-ui-select-button-option-lg text-ui-lg text-ui-select-button-option-size'
-        : 'h-ui-select-button-option-md text-ui-select-button-option-size';
-    const tone = this.isSelected(option)
-      ? 'bg-ui-select-button-option-selected text-ui-select-button-option-selected shadow-ui-select-button-option-selected'
-      : 'text-ui-select-button-option hover:text-ui-select-button-option-hover';
-    return `${size} ${tone}`;
+    return optionClasses({ size: this.resolvedSize(), selected: String(this.isSelected(option)) as 'true' | 'false' });
   }
 
   protected toggle(option: any, event: Event): void {

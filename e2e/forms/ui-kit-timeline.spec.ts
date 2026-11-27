@@ -34,7 +34,7 @@ test('ui-tree-table: sortField/sortOrder iniciais refletem no cabecalho e no ico
 
   await expect(nameHeader).toHaveAttribute('aria-sort', 'descending');
   await expect(nameHeader).toHaveClass(/p-highlight/);
-  await expect(nameHeader).toHaveClass(/text-ui-primary/);
+  await expect(nameHeader).toHaveAttribute('data-state', 'sorted');
   await expect(nameHeader.locator('ui-tree-table-sort-icon')).toHaveAttribute('data-sort-dir', '-1');
 
   // Colunas sem ordenacao ficam neutras.

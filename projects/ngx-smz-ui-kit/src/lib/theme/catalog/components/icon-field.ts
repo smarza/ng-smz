@@ -10,6 +10,11 @@ export const ICON_FIELD_TOKENS = {
   input: {
     padding: dimension('2.25rem', 'Padding esquerdo do campo que tem ícone sobreposto.'),
   },
+  group: {
+    joined: {
+      radius: dimension('0', 'Raio dos cantos em que um item do grupo de input encosta no vizinho.'),
+    },
+  },
   addon: {
     background: color('{color.surface.3}', 'Fundo do complemento do grupo de input.'),
     color: color('{color.fg.muted}', 'Texto e ícone do complemento do grupo de input.'),

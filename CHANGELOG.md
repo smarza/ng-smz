@@ -16,6 +16,40 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.27 — Design System: todos os componentes do ui-kit em tokens de componente (ng-smz#97, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.27`. Cada parte e estado de cada componente do kit passa a ter token próprio no arquivo de tema. **Sem mudança visual**, fora as correções listadas em "Corrigido": as capturas de tela existentes da galeria continuam idênticas, pixel a pixel.
+
+`@ngx-smz/ui-kit`:
+
+- **Tokens de componente**: mais de mil tokens em 45 componentes (`button.solid.primary.hover.background`, `select.option.selected.background`, `dialog.header.paddingX`…), com descrição, no catálogo, nos tipos do arquivo de tema e no `tokens/tokens.json`. No tema: `components: { button: { radius: '9999px' }, select: { option: { selected: { background: '{color.success.default}' } } } }`.
+- **O preset não declara variável de componente**: o utilitário lê `var(--smz-button-radius, var(--smz-radius-control))`. O CSS do tema só leva o que o app sobrescreve, e um semântico trocado em um escopo (`[smzTheme]`) continua valendo para os componentes dentro dele.
+- **Campos herdam do `input`**: input-mask, input-number, password, auto-complete, date-picker e os gatilhos de select, multi-select e tree-select têm tokens próprios cujo padrão é o token correspondente do `input`. `input.background` ou `input.borderColor` no tema mudam todos os campos de texto; cada componente ainda pode divergir.
+- **Semânticos novos**: `radius.pill` (`--smz-radius-pill`, utilitário `rounded-pill`) e `opacity.disabled` (`--smz-opacity-disabled`, utilitário `opacity-ui-disabled`).
+- **Estado inválido** em select, multi-select, tree-select, checkbox, radio-button e toggle-switch: controle obrigatório, sujo e inválido mostra a borda de erro, com token próprio (`<componente>.…invalid.borderColor`).
+- **Props padrão pelo tema**: button, input, select-button, tag, badge, message e o diálogo de confirmação leem `defaults` do tema (`defaults: { button: { variant: 'outlined' } }`); o input explícito continua vencendo.
+- **`select-button`**: `size` aceita `sm` e `lg` além de `small` e `large`.
+- **Ganchos estáveis**: as partes dos componentes levam `data-smz-part`. As classes `p-*` e `smz-*` usadas como gancho continuam.
+- **Distância entre gatilho e painel** dos overlays ancorados (select, menu, popover…) virou token e é aplicada como margem no painel.
+- `SMZ_SOLID_TONE` e `SMZ_SOFT_TONE` continuam exportados e estão depreciados: badge, tag e message têm os próprios tokens por severidade.
+
+Corrigido (`@ngx-smz/ui-kit`):
+
+- **input-mask, password, auto-complete e date-picker não mostravam a borda de inválido**: o controle do formulário é o componente, então `ng-invalid`/`ng-dirty` ficam no host e o `<input>` interno nunca casava.
+- **Botão grande só com ícone** ficava com 50px de largura em apps com `important` no Tailwind: o padding só entra no botão com rótulo.
+- **Input grande** (`size="lg"`) ficava sem padding horizontal (a classe usada não existia) e o **select-button grande** renderizava no tamanho médio.
+
+Atenção ao atualizar:
+
+- Um utilitário de token (`h-ui-progress-bar`) vem depois da escala padrão do Tailwind na folha de estilo. Em componente que não mescla classes (`progress-bar`), uma classe `h-2` passada pelo app no mesmo elemento deixa de vencer: use o token (`components.progressBar.height`) ou `!h-2`.
+
+Workspace:
+
+- **Galeria**: entradas para os módulos do `@ngx-smz/core` e para a casca do `@ngx-smz/layout`, gravadas antes de qualquer migração desses componentes.
+- **Teste de efeito por componente**: cada token precisa alterar a renderização da entrada do próprio componente na galeria.
+- **Gate `check:component-tokens`** (CI): toda classe de token usada no kit existe no catálogo e todo token tem classe em uso.
+- **Gate `check:design-tokens`**: o kit fica sem valores de estilo fixos.
+
 ### 21.10.0-next.26 — Design System: arquivo de tema, catálogo de tokens e galeria de referência (ng-smz#96, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.26`. Primeira entrega da épica do Design System: a fundação. **Sem mudança visual**: o preset padrão reproduz a aparência atual, conferida por captura de tela de cada componente em claro e escuro.

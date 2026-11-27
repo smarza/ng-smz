@@ -1,5 +1,6 @@
 import { Directive, ElementRef, OnDestroy, Renderer2, effect, inject, input } from '@angular/core';
 import { SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } from '../core/severity';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 /** Fundo e texto do badge por severidade. Strings literais para o Tailwind encontrar no scan. */
 const BADGE_TONE: Record<SmzSeverity, string> = {
@@ -21,7 +22,9 @@ const BADGE_TONE: Record<SmzSeverity, string> = {
 })
 export class SmzBadgeDirective implements OnDestroy {
   public readonly value = input<string | number | null | undefined>('');
-  public readonly severity = input<SmzSeverity | SmzLegacySeverity | null | undefined>('primary');
+  public readonly severity = input<SmzSeverity | SmzLegacySeverity | null | undefined>(undefined);
+
+  private readonly defaults = smzComponentDefaults<{ severity: SmzSeverity | SmzLegacySeverity }>('badge', { severity: 'primary' });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
@@ -43,7 +46,7 @@ export class SmzBadgeDirective implements OnDestroy {
       this.badge.className =
         'absolute -right-2 -top-2 inline-flex h-ui-badge-overlay min-w-ui-badge-overlay-min items-center justify-center ' +
         'rounded-ui-badge px-ui-badge-overlay-x font-ui text-ui-badge-size font-ui-badge ' +
-        BADGE_TONE[smzNormalizeSeverity(this.severity())];
+        BADGE_TONE[smzNormalizeSeverity(this.severity() ?? this.defaults.severity)];
       this.badge.textContent = String(value);
     });
   }

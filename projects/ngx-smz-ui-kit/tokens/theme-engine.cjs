@@ -507,6 +507,9 @@ var DIALOG_TOKENS = {
   maxWidth: dimension("95vw", "Largura máxima do dialog (fora do modo maximizado)."),
   maxHeight: dimension("90vh", "Altura máxima do dialog (fora do modo maximizado)."),
   radius: dimension("{radius.overlay}", "Raio do dialog."),
+  maximized: {
+    radius: dimension("0", "Raio do dialog maximizado, que ocupa a tela toda.")
+  },
   background: color("{color.surface.2}", "Fundo do dialog."),
   color: color("{color.fg.default}", "Texto do dialog."),
   borderColor: color("{color.line.default}", "Borda do dialog."),
@@ -693,6 +696,11 @@ var ICON_FIELD_TOKENS = {
   input: {
     padding: dimension("2.25rem", "Padding esquerdo do campo que tem ícone sobreposto.")
   },
+  group: {
+    joined: {
+      radius: dimension("0", "Raio dos cantos em que um item do grupo de input encosta no vizinho.")
+    }
+  },
   addon: {
     background: color("{color.surface.3}", "Fundo do complemento do grupo de input."),
     color: color("{color.fg.muted}", "Texto e ícone do complemento do grupo de input."),
@@ -735,6 +743,7 @@ var INPUT_TOKENS = {
   },
   lg: {
     height: dimension("{control.height.lg}", "Altura do campo de texto grande."),
+    paddingX: dimension("{control.paddingX.lg}", "Padding horizontal do campo de texto grande."),
     fontSize: dimension("{text.lg}", "Tamanho de fonte do campo de texto grande.")
   },
   textarea: {
@@ -1359,18 +1368,23 @@ var SELECT_TOKENS = {
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/select-button.ts
-var optionHeight = (control, label) => dimension(`calc({control.height.${control}} - 0.5rem)`, `Altura da opção do grupo de botões de seleção ${label}.`);
+var size2 = (control, label, text) => ({
+  height: dimension(`calc({control.height.${control}} - 0.5rem)`, `Altura da opção do grupo de botões de seleção ${label}.`),
+  paddingX: dimension("{control.paddingX.md}", `Padding horizontal da opção do grupo de botões de seleção ${label}.`),
+  fontSize: dimension(`{text.${text}}`, `Tamanho de fonte da opção do grupo de botões de seleção ${label}.`)
+});
 var SELECT_BUTTON_TOKENS = {
   background: color("{color.surface.3}", "Fundo do grupo de botões de seleção."),
   radius: dimension("{radius.control}", "Raio do grupo de botões de seleção."),
   padding: dimension("0.25rem", "Padding do grupo de botões de seleção, em volta das opções."),
   gap: dimension("0.25rem", "Espaço entre as opções do grupo de botões de seleção."),
+  sm: size2("sm", "pequeno", "sm"),
+  md: size2("md", "padrão", "md"),
+  lg: size2("lg", "grande", "lg"),
   option: {
     color: color("{color.fg.muted}", "Texto e ícone da opção não selecionada."),
     radius: dimension("{radius.control}", "Raio da opção do grupo de botões de seleção."),
-    paddingX: dimension("{control.paddingX.md}", "Padding horizontal da opção do grupo de botões de seleção."),
     gap: dimension("0.5rem", "Espaço entre o ícone e o rótulo da opção."),
-    fontSize: dimension("{text.md}", "Tamanho de fonte da opção nos tamanhos padrão e grande."),
     fontWeight: fontWeight("500", "Peso da fonte da opção do grupo de botões de seleção."),
     duration: duration("{duration.default}", "Duração da transição de cor da opção."),
     hover: {
@@ -1386,16 +1400,6 @@ var SELECT_BUTTON_TOKENS = {
     },
     disabled: {
       opacity: number("{opacity.disabled}", "Opacidade da opção desabilitada.")
-    },
-    sm: {
-      height: optionHeight("sm", "pequeno"),
-      fontSize: dimension("{text.sm}", "Tamanho de fonte da opção no tamanho pequeno.")
-    },
-    md: {
-      height: optionHeight("md", "padrão")
-    },
-    lg: {
-      height: optionHeight("lg", "grande")
     }
   }
 };
@@ -1548,6 +1552,7 @@ var TONE4 = {
     actionHover: alpha("{color.warning.default}", 15)
   }
 };
+var tinted = (reference, percent) => `color-mix(in srgb, ${reference} ${percent}%, {color.surface.2})`;
 var TOAST_TOKENS = {
   width: dimension("24rem", "Largura da pilha de toasts."),
   maxWidth: dimension("95vw", "Largura máxima da pilha de toasts."),
@@ -1563,7 +1568,6 @@ var TOAST_TOKENS = {
     radius: dimension("{radius.overlay}", "Raio do toast."),
     paddingX: dimension("0.75rem", "Padding do toast no lado do botão fechar."),
     paddingY: dimension("0.75rem", "Padding vertical do toast."),
-    background: color("{color.surface.2}", "Fundo do toast, sob a tinta da severidade."),
     color: color("{color.fg.default}", "Texto do título do toast e do detalhe sem título."),
     shadow: shadow("0 12px 32px -8px rgb(0 0 0 / 0.28), 0 2px 8px rgb(0 0 0 / 0.08)", "Sombra do toast."),
     start: {
@@ -1571,10 +1575,12 @@ var TOAST_TOKENS = {
     }
   },
   icon: {
+    size: dimension("30px", "Largura e altura do círculo do ícone e da área do indicador de carregamento do toast."),
     radius: dimension("{radius.pill}", "Raio do círculo do ícone do toast."),
     fontSize: dimension("14px", "Tamanho do ícone próprio (`icon`) do toast.")
   },
   spinner: {
+    size: dimension("22px", "Largura e altura do indicador de carregamento do toast."),
     color: color("{color.fg.muted}", "Cor do indicador de carregamento do toast.")
   },
   summary: {
@@ -1603,6 +1609,7 @@ var TOAST_TOKENS = {
     duration: duration("{duration.default}", "Duração da transição de cor do botão de ação do toast.")
   },
   close: {
+    size: dimension("26px", "Largura e altura do botão fechar do toast."),
     radius: dimension("{radius.pill}", "Raio do botão fechar do toast."),
     color: color("{color.fg.muted}", "Ícone do botão fechar do toast."),
     duration: duration("{duration.default}", "Duração da transição de cor do botão fechar do toast."),
@@ -1612,6 +1619,7 @@ var TOAST_TOKENS = {
     }
   },
   ...bySeverity((name, label) => ({
+    background: color(tinted(TONE4[name].background, name === "warning" ? 9 : 7), `Fundo do toast ${label}: a superfície com uma tinta leve da severidade.`),
     borderColor: color(TONE4[name].borderColor, `Borda do toast ${label}.`),
     solid: {
       background: color(TONE4[name].background, `Fundo do círculo do ícone, do contador e da barra de progresso do toast ${label}.`),

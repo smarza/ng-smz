@@ -4,7 +4,7 @@ import { SmzDensity, SmzThemeMode } from './catalog/token.models';
 import { smzParseColor, smzToChannels } from './engine/color';
 import { SMZ_DEFAULT_THEME, defineSmzTheme } from './engine/define';
 import { SmzTheme, SmzThemeDefinition } from './engine/theme.models';
-import { smzThemeCssBlocks, smzThemeToCss } from './engine/to-css';
+import { smzLiteralTokenValue, smzThemeCssBlocks, smzThemeToCss } from './engine/to-css';
 
 /** Paleta no formato Tailwind (`500`, `600`...) em hexadecimal. */
 export type SmzPalette = Partial<Record<0 | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950, string>>;
@@ -81,13 +81,15 @@ export class SmzThemeService {
 
   /** Define a cor primaria a partir de uma paleta; escolhe os tons por modo claro/escuro. */
   public setPrimaryPalette(palette: SmzPalette, dark: boolean = this.isDark()): void {
-    const pick = (light: keyof SmzPalette, night: keyof SmzPalette): string => (dark ? palette[night] : palette[light]) ?? palette[500] ?? '#2563eb';
+    // O que a paleta não traz vem do catálogo: a cor primária padrão (modo claro) e o texto sobre ela no modo pedido.
+    const fallback = smzLiteralTokenValue(SMZ_DEFAULT_THEME, 'color.primary.default', 'light');
+    const pick = (light: keyof SmzPalette, night: keyof SmzPalette): string => (dark ? palette[night] : palette[light]) ?? palette[500] ?? fallback;
     this.setColors({
       primary: pick(500, 400),
       'primary-hover': pick(600, 300),
       'primary-active': pick(700, 200),
       focus: pick(500, 400),
-      'on-primary': dark ? '#0f172a' : '#ffffff',
+      'on-primary': smzLiteralTokenValue(SMZ_DEFAULT_THEME, 'color.primary.contrast', dark ? 'dark' : 'light'),
     });
   }
 

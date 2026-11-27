@@ -1070,6 +1070,10 @@ export interface SmzComponentsTheme {
     maxHeight?: string;
     /** Raio do dialog. Padrão: `{radius.overlay}`. Variável CSS: `--smz-dialog-radius`. */
     radius?: string;
+    maximized?: {
+      /** Raio do dialog maximizado, que ocupa a tela toda. Padrão: `0`. Variável CSS: `--smz-dialog-maximized-radius`. */
+      radius?: string;
+    };
     /** Fundo do dialog. Padrão: `{color.surface.2}`. Variável CSS: `--smz-dialog-background`. */
     background?: string;
     /** Texto do dialog. Padrão: `{color.fg.default}`. Variável CSS: `--smz-dialog-color`. */
@@ -1338,6 +1342,12 @@ export interface SmzComponentsTheme {
       /** Padding esquerdo do campo que tem ícone sobreposto. Padrão: `2.25rem`. Variável CSS: `--smz-icon-field-input-padding`. */
       padding?: string;
     };
+    group?: {
+      joined?: {
+        /** Raio dos cantos em que um item do grupo de input encosta no vizinho. Padrão: `0`. Variável CSS: `--smz-icon-field-group-joined-radius`. */
+        radius?: string;
+      };
+    };
     addon?: {
       /** Fundo do complemento do grupo de input. Padrão: `{color.surface.3}`. Variável CSS: `--smz-icon-field-addon-background`. */
       background?: string;
@@ -1401,6 +1411,8 @@ export interface SmzComponentsTheme {
     lg?: {
       /** Altura do campo de texto grande. Padrão: `{control.height.lg}`. Variável CSS: `--smz-input-lg-height`. */
       height?: string;
+      /** Padding horizontal do campo de texto grande. Padrão: `{control.paddingX.lg}`. Variável CSS: `--smz-input-lg-padding-x`. */
+      paddingX?: string;
       /** Tamanho de fonte do campo de texto grande. Padrão: `{text.lg}`. Variável CSS: `--smz-input-lg-font-size`. */
       fontSize?: string;
     };
@@ -2342,17 +2354,37 @@ export interface SmzComponentsTheme {
     padding?: string;
     /** Espaço entre as opções do grupo de botões de seleção. Padrão: `0.25rem`. Variável CSS: `--smz-select-button-gap`. */
     gap?: string;
+    sm?: {
+      /** Altura da opção do grupo de botões de seleção pequeno. Padrão: `calc({control.height.sm} - 0.5rem)`. Variável CSS: `--smz-select-button-sm-height`. */
+      height?: string;
+      /** Padding horizontal da opção do grupo de botões de seleção pequeno. Padrão: `{control.paddingX.md}`. Variável CSS: `--smz-select-button-sm-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte da opção do grupo de botões de seleção pequeno. Padrão: `{text.sm}`. Variável CSS: `--smz-select-button-sm-font-size`. */
+      fontSize?: string;
+    };
+    md?: {
+      /** Altura da opção do grupo de botões de seleção padrão. Padrão: `calc({control.height.md} - 0.5rem)`. Variável CSS: `--smz-select-button-md-height`. */
+      height?: string;
+      /** Padding horizontal da opção do grupo de botões de seleção padrão. Padrão: `{control.paddingX.md}`. Variável CSS: `--smz-select-button-md-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte da opção do grupo de botões de seleção padrão. Padrão: `{text.md}`. Variável CSS: `--smz-select-button-md-font-size`. */
+      fontSize?: string;
+    };
+    lg?: {
+      /** Altura da opção do grupo de botões de seleção grande. Padrão: `calc({control.height.lg} - 0.5rem)`. Variável CSS: `--smz-select-button-lg-height`. */
+      height?: string;
+      /** Padding horizontal da opção do grupo de botões de seleção grande. Padrão: `{control.paddingX.md}`. Variável CSS: `--smz-select-button-lg-padding-x`. */
+      paddingX?: string;
+      /** Tamanho de fonte da opção do grupo de botões de seleção grande. Padrão: `{text.lg}`. Variável CSS: `--smz-select-button-lg-font-size`. */
+      fontSize?: string;
+    };
     option?: {
       /** Texto e ícone da opção não selecionada. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-select-button-option-color`. */
       color?: string;
       /** Raio da opção do grupo de botões de seleção. Padrão: `{radius.control}`. Variável CSS: `--smz-select-button-option-radius`. */
       radius?: string;
-      /** Padding horizontal da opção do grupo de botões de seleção. Padrão: `{control.paddingX.md}`. Variável CSS: `--smz-select-button-option-padding-x`. */
-      paddingX?: string;
       /** Espaço entre o ícone e o rótulo da opção. Padrão: `0.5rem`. Variável CSS: `--smz-select-button-option-gap`. */
       gap?: string;
-      /** Tamanho de fonte da opção nos tamanhos padrão e grande. Padrão: `{text.md}`. Variável CSS: `--smz-select-button-option-font-size`. */
-      fontSize?: string;
       /** Peso da fonte da opção do grupo de botões de seleção. Padrão: `500`. Variável CSS: `--smz-select-button-option-font-weight`. */
       fontWeight?: string;
       /** Duração da transição de cor da opção. Padrão: `{duration.default}`. Variável CSS: `--smz-select-button-option-duration`. */
@@ -2376,20 +2408,6 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade da opção desabilitada. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-select-button-option-disabled-opacity`. */
         opacity?: string;
-      };
-      sm?: {
-        /** Altura da opção do grupo de botões de seleção pequeno. Padrão: `calc({control.height.sm} - 0.5rem)`. Variável CSS: `--smz-select-button-option-sm-height`. */
-        height?: string;
-        /** Tamanho de fonte da opção no tamanho pequeno. Padrão: `{text.sm}`. Variável CSS: `--smz-select-button-option-sm-font-size`. */
-        fontSize?: string;
-      };
-      md?: {
-        /** Altura da opção do grupo de botões de seleção padrão. Padrão: `calc({control.height.md} - 0.5rem)`. Variável CSS: `--smz-select-button-option-md-height`. */
-        height?: string;
-      };
-      lg?: {
-        /** Altura da opção do grupo de botões de seleção grande. Padrão: `calc({control.height.lg} - 0.5rem)`. Variável CSS: `--smz-select-button-option-lg-height`. */
-        height?: string;
       };
     };
   };
@@ -2581,8 +2599,6 @@ export interface SmzComponentsTheme {
       paddingX?: string;
       /** Padding vertical do toast. Padrão: `0.75rem`. Variável CSS: `--smz-toast-card-padding-y`. */
       paddingY?: string;
-      /** Fundo do toast, sob a tinta da severidade. Padrão: `{color.surface.2}`. Variável CSS: `--smz-toast-card-background`. */
-      background?: string;
       /** Texto do título do toast e do detalhe sem título. Padrão: `{color.fg.default}`. Variável CSS: `--smz-toast-card-color`. */
       color?: string;
       /** Sombra do toast. Padrão: `0 12px 32px -8px rgb(0 0 0 / 0.28), 0 2px 8px rgb(0 0 0 / 0.08)`. Variável CSS: `--smz-toast-card-shadow`. */
@@ -2593,12 +2609,16 @@ export interface SmzComponentsTheme {
       };
     };
     icon?: {
+      /** Largura e altura do círculo do ícone e da área do indicador de carregamento do toast. Padrão: `30px`. Variável CSS: `--smz-toast-icon-size`. */
+      size?: string;
       /** Raio do círculo do ícone do toast. Padrão: `{radius.pill}`. Variável CSS: `--smz-toast-icon-radius`. */
       radius?: string;
       /** Tamanho do ícone próprio (`icon`) do toast. Padrão: `14px`. Variável CSS: `--smz-toast-icon-font-size`. */
       fontSize?: string;
     };
     spinner?: {
+      /** Largura e altura do indicador de carregamento do toast. Padrão: `22px`. Variável CSS: `--smz-toast-spinner-size`. */
+      size?: string;
       /** Cor do indicador de carregamento do toast. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-toast-spinner-color`. */
       color?: string;
     };
@@ -2645,6 +2665,8 @@ export interface SmzComponentsTheme {
       duration?: string;
     };
     close?: {
+      /** Largura e altura do botão fechar do toast. Padrão: `26px`. Variável CSS: `--smz-toast-close-size`. */
+      size?: string;
       /** Raio do botão fechar do toast. Padrão: `{radius.pill}`. Variável CSS: `--smz-toast-close-radius`. */
       radius?: string;
       /** Ícone do botão fechar do toast. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-toast-close-color`. */
@@ -2659,6 +2681,8 @@ export interface SmzComponentsTheme {
       };
     };
     primary?: {
+      /** Fundo do toast primário: a superfície com uma tinta leve da severidade. Padrão: `color-mix(in srgb, {color.primary.default} 7%, {color.surface.2})`. Variável CSS: `--smz-toast-primary-background`. */
+      background?: string;
       /** Borda do toast primário. Padrão: `color-mix(in srgb, {color.primary.default} 40%, transparent)`. Variável CSS: `--smz-toast-primary-border-color`. */
       borderColor?: string;
       solid?: {
@@ -2677,6 +2701,8 @@ export interface SmzComponentsTheme {
       };
     };
     secondary?: {
+      /** Fundo do toast secundário: a superfície com uma tinta leve da severidade. Padrão: `color-mix(in srgb, {color.fg.muted} 7%, {color.surface.2})`. Variável CSS: `--smz-toast-secondary-background`. */
+      background?: string;
       /** Borda do toast secundário. Padrão: `{color.line.strong}`. Variável CSS: `--smz-toast-secondary-border-color`. */
       borderColor?: string;
       solid?: {
@@ -2695,6 +2721,8 @@ export interface SmzComponentsTheme {
       };
     };
     danger?: {
+      /** Fundo do toast de perigo: a superfície com uma tinta leve da severidade. Padrão: `color-mix(in srgb, {color.danger.default} 7%, {color.surface.2})`. Variável CSS: `--smz-toast-danger-background`. */
+      background?: string;
       /** Borda do toast de perigo. Padrão: `color-mix(in srgb, {color.danger.default} 40%, transparent)`. Variável CSS: `--smz-toast-danger-border-color`. */
       borderColor?: string;
       solid?: {
@@ -2713,6 +2741,8 @@ export interface SmzComponentsTheme {
       };
     };
     success?: {
+      /** Fundo do toast de sucesso: a superfície com uma tinta leve da severidade. Padrão: `color-mix(in srgb, {color.success.default} 7%, {color.surface.2})`. Variável CSS: `--smz-toast-success-background`. */
+      background?: string;
       /** Borda do toast de sucesso. Padrão: `color-mix(in srgb, {color.success.default} 40%, transparent)`. Variável CSS: `--smz-toast-success-border-color`. */
       borderColor?: string;
       solid?: {
@@ -2731,6 +2761,8 @@ export interface SmzComponentsTheme {
       };
     };
     warning?: {
+      /** Fundo do toast de alerta: a superfície com uma tinta leve da severidade. Padrão: `color-mix(in srgb, {color.warning.default} 9%, {color.surface.2})`. Variável CSS: `--smz-toast-warning-background`. */
+      background?: string;
       /** Borda do toast de alerta. Padrão: `color-mix(in srgb, {color.warning.default} 50%, transparent)`. Variável CSS: `--smz-toast-warning-border-color`. */
       borderColor?: string;
       solid?: {

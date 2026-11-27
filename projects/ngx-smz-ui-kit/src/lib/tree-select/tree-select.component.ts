@@ -51,7 +51,7 @@ import { SmzUiTreeNode } from '../types/tree-node';
       (keydown.escape)="close()"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-tree-select-placeholder]="selectedNodes().length === 0">{{ label() }}</span>
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-tree-select-placeholder]="selectedNodes().length === 0" [attr.data-placeholder]="selectedNodes().length === 0 ? '' : null">{{ label() }}</span>
       @if (showClear() && selectedNodes().length > 0 && !isDisabled()) {
         <span
           role="button"

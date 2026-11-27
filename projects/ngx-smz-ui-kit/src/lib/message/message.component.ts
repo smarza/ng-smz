@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { SmzSeverity } from '../core/severity';
 import { smzCx } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 export type SmzMessageSeverity = 'info' | 'success' | 'warn' | 'error' | 'secondary';
 
@@ -34,14 +35,23 @@ const MESSAGE_TONE: Record<SmzSeverity, string> = {
   `,
 })
 export class SmzMessageComponent {
-  public readonly severity = input<SmzMessageSeverity | string | null | undefined>('info');
+  public readonly severity = input<SmzMessageSeverity | string | null | undefined>(undefined);
   public readonly text = input<string | null | undefined>('');
   public readonly icon = input<string | null | undefined>('');
+
+  private readonly defaults = smzComponentDefaults<{ severity: SmzMessageSeverity }>('message', { severity: 'info' });
+
+  /** Severidade aplicada: o input, senão o padrão do tema; valor desconhecido cai em `info`. */
+  private readonly tone = computed<SmzMessageSeverity>(() => {
+    const severity = (this.severity() ?? this.defaults.severity) as SmzMessageSeverity;
+
+    return severity in SEVERITY_TONE ? severity : 'info';
+  });
 
   protected readonly classes = computed(() =>
     smzCx(
       'flex items-start gap-ui-message rounded-ui-message border-ui-message-width px-ui-message-x py-ui-message-y font-ui text-ui-message-size',
-      MESSAGE_TONE[SEVERITY_TONE[(this.severity() as SmzMessageSeverity) in SEVERITY_TONE ? (this.severity() as SmzMessageSeverity) : 'info']],
+      MESSAGE_TONE[SEVERITY_TONE[this.tone()]],
     ),
   );
 }

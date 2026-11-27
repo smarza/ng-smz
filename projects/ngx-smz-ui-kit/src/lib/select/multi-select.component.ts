@@ -62,7 +62,7 @@ export interface SmzMultiSelectChangeEvent {
       (keydown)="onKeydown($event)"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-multi-select-placeholder]="selectedOptions().length === 0">
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-multi-select-placeholder]="selectedOptions().length === 0" [attr.data-placeholder]="selectedOptions().length === 0 ? '' : null">
         @if (selectedOptions().length > 0 && selectedItemsTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: selectedValues(), options: selectedOptions() }" />
         } @else {

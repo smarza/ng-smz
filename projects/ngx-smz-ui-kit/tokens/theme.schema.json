@@ -3108,6 +3108,16 @@
               "type": "string",
               "description": "Raio do dialog. Padrão: {radius.overlay}."
             },
+            "maximized": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do dialog maximizado, que ocupa a tela toda. Padrão: 0."
+                }
+              }
+            },
             "background": {
               "type": "string",
               "description": "Fundo do dialog. Padrão: {color.surface.2}."
@@ -3728,6 +3738,22 @@
                 }
               }
             },
+            "group": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "joined": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio dos cantos em que um item do grupo de input encosta no vizinho. Padrão: 0."
+                    }
+                  }
+                }
+              }
+            },
             "addon": {
               "type": "object",
               "additionalProperties": false,
@@ -3871,6 +3897,10 @@
                 "height": {
                   "type": "string",
                   "description": "Altura do campo de texto grande. Padrão: {control.height.lg}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do campo de texto grande. Padrão: {control.paddingX.lg}."
                 },
                 "fontSize": {
                   "type": "string",
@@ -6032,6 +6062,60 @@
               "type": "string",
               "description": "Espaço entre as opções do grupo de botões de seleção. Padrão: 0.25rem."
             },
+            "sm": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura da opção do grupo de botões de seleção pequeno. Padrão: calc({control.height.sm} - 0.5rem)."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal da opção do grupo de botões de seleção pequeno. Padrão: {control.paddingX.md}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da opção do grupo de botões de seleção pequeno. Padrão: {text.sm}."
+                }
+              }
+            },
+            "md": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura da opção do grupo de botões de seleção padrão. Padrão: calc({control.height.md} - 0.5rem)."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal da opção do grupo de botões de seleção padrão. Padrão: {control.paddingX.md}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da opção do grupo de botões de seleção padrão. Padrão: {text.md}."
+                }
+              }
+            },
+            "lg": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura da opção do grupo de botões de seleção grande. Padrão: calc({control.height.lg} - 0.5rem)."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal da opção do grupo de botões de seleção grande. Padrão: {control.paddingX.md}."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da opção do grupo de botões de seleção grande. Padrão: {text.lg}."
+                }
+              }
+            },
             "option": {
               "type": "object",
               "additionalProperties": false,
@@ -6044,17 +6128,9 @@
                   "type": "string",
                   "description": "Raio da opção do grupo de botões de seleção. Padrão: {radius.control}."
                 },
-                "paddingX": {
-                  "type": "string",
-                  "description": "Padding horizontal da opção do grupo de botões de seleção. Padrão: {control.paddingX.md}."
-                },
                 "gap": {
                   "type": "string",
                   "description": "Espaço entre o ícone e o rótulo da opção. Padrão: 0.5rem."
-                },
-                "fontSize": {
-                  "type": "string",
-                  "description": "Tamanho de fonte da opção nos tamanhos padrão e grande. Padrão: {text.md}."
                 },
                 "fontWeight": {
                   "type": "string",
@@ -6109,40 +6185,6 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade da opção desabilitada. Padrão: {opacity.disabled}."
-                    }
-                  }
-                },
-                "sm": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "height": {
-                      "type": "string",
-                      "description": "Altura da opção do grupo de botões de seleção pequeno. Padrão: calc({control.height.sm} - 0.5rem)."
-                    },
-                    "fontSize": {
-                      "type": "string",
-                      "description": "Tamanho de fonte da opção no tamanho pequeno. Padrão: {text.sm}."
-                    }
-                  }
-                },
-                "md": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "height": {
-                      "type": "string",
-                      "description": "Altura da opção do grupo de botões de seleção padrão. Padrão: calc({control.height.md} - 0.5rem)."
-                    }
-                  }
-                },
-                "lg": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "height": {
-                      "type": "string",
-                      "description": "Altura da opção do grupo de botões de seleção grande. Padrão: calc({control.height.lg} - 0.5rem)."
                     }
                   }
                 }
@@ -6588,10 +6630,6 @@
                   "type": "string",
                   "description": "Padding vertical do toast. Padrão: 0.75rem."
                 },
-                "background": {
-                  "type": "string",
-                  "description": "Fundo do toast, sob a tinta da severidade. Padrão: {color.surface.2}."
-                },
                 "color": {
                   "type": "string",
                   "description": "Texto do título do toast e do detalhe sem título. Padrão: {color.fg.default}."
@@ -6616,6 +6654,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Largura e altura do círculo do ícone e da área do indicador de carregamento do toast. Padrão: 30px."
+                },
                 "radius": {
                   "type": "string",
                   "description": "Raio do círculo do ícone do toast. Padrão: {radius.pill}."
@@ -6630,6 +6672,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Largura e altura do indicador de carregamento do toast. Padrão: 22px."
+                },
                 "color": {
                   "type": "string",
                   "description": "Cor do indicador de carregamento do toast. Padrão: {color.fg.muted}."
@@ -6732,6 +6778,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Largura e altura do botão fechar do toast. Padrão: 26px."
+                },
                 "radius": {
                   "type": "string",
                   "description": "Raio do botão fechar do toast. Padrão: {radius.pill}."
@@ -6764,6 +6814,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do toast primário: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.primary.default} 7%, {color.surface.2})."
+                },
                 "borderColor": {
                   "type": "string",
                   "description": "Borda do toast primário. Padrão: color-mix(in srgb, {color.primary.default} 40%, transparent)."
@@ -6808,6 +6862,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do toast secundário: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.fg.muted} 7%, {color.surface.2})."
+                },
                 "borderColor": {
                   "type": "string",
                   "description": "Borda do toast secundário. Padrão: {color.line.strong}."
@@ -6852,6 +6910,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do toast de perigo: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.danger.default} 7%, {color.surface.2})."
+                },
                 "borderColor": {
                   "type": "string",
                   "description": "Borda do toast de perigo. Padrão: color-mix(in srgb, {color.danger.default} 40%, transparent)."
@@ -6896,6 +6958,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do toast de sucesso: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.success.default} 7%, {color.surface.2})."
+                },
                 "borderColor": {
                   "type": "string",
                   "description": "Borda do toast de sucesso. Padrão: color-mix(in srgb, {color.success.default} 40%, transparent)."
@@ -6940,6 +7006,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do toast de alerta: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.warning.default} 9%, {color.surface.2})."
+                },
                 "borderColor": {
                   "type": "string",
                   "description": "Borda do toast de alerta. Padrão: color-mix(in srgb, {color.warning.default} 50%, transparent)."
@@ -9982,6 +10052,16 @@
                   "type": "string",
                   "description": "Raio do dialog. Padrão: {radius.overlay}."
                 },
+                "maximized": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do dialog maximizado, que ocupa a tela toda. Padrão: 0."
+                    }
+                  }
+                },
                 "background": {
                   "type": "string",
                   "description": "Fundo do dialog. Padrão: {color.surface.2}."
@@ -10602,6 +10682,22 @@
                     }
                   }
                 },
+                "group": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "joined": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio dos cantos em que um item do grupo de input encosta no vizinho. Padrão: 0."
+                        }
+                      }
+                    }
+                  }
+                },
                 "addon": {
                   "type": "object",
                   "additionalProperties": false,
@@ -10745,6 +10841,10 @@
                     "height": {
                       "type": "string",
                       "description": "Altura do campo de texto grande. Padrão: {control.height.lg}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do campo de texto grande. Padrão: {control.paddingX.lg}."
                     },
                     "fontSize": {
                       "type": "string",
@@ -12906,6 +13006,60 @@
                   "type": "string",
                   "description": "Espaço entre as opções do grupo de botões de seleção. Padrão: 0.25rem."
                 },
+                "sm": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da opção do grupo de botões de seleção pequeno. Padrão: calc({control.height.sm} - 0.5rem)."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal da opção do grupo de botões de seleção pequeno. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da opção do grupo de botões de seleção pequeno. Padrão: {text.sm}."
+                    }
+                  }
+                },
+                "md": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da opção do grupo de botões de seleção padrão. Padrão: calc({control.height.md} - 0.5rem)."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal da opção do grupo de botões de seleção padrão. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da opção do grupo de botões de seleção padrão. Padrão: {text.md}."
+                    }
+                  }
+                },
+                "lg": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da opção do grupo de botões de seleção grande. Padrão: calc({control.height.lg} - 0.5rem)."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal da opção do grupo de botões de seleção grande. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da opção do grupo de botões de seleção grande. Padrão: {text.lg}."
+                    }
+                  }
+                },
                 "option": {
                   "type": "object",
                   "additionalProperties": false,
@@ -12918,17 +13072,9 @@
                       "type": "string",
                       "description": "Raio da opção do grupo de botões de seleção. Padrão: {radius.control}."
                     },
-                    "paddingX": {
-                      "type": "string",
-                      "description": "Padding horizontal da opção do grupo de botões de seleção. Padrão: {control.paddingX.md}."
-                    },
                     "gap": {
                       "type": "string",
                       "description": "Espaço entre o ícone e o rótulo da opção. Padrão: 0.5rem."
-                    },
-                    "fontSize": {
-                      "type": "string",
-                      "description": "Tamanho de fonte da opção nos tamanhos padrão e grande. Padrão: {text.md}."
                     },
                     "fontWeight": {
                       "type": "string",
@@ -12983,40 +13129,6 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade da opção desabilitada. Padrão: {opacity.disabled}."
-                        }
-                      }
-                    },
-                    "sm": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "height": {
-                          "type": "string",
-                          "description": "Altura da opção do grupo de botões de seleção pequeno. Padrão: calc({control.height.sm} - 0.5rem)."
-                        },
-                        "fontSize": {
-                          "type": "string",
-                          "description": "Tamanho de fonte da opção no tamanho pequeno. Padrão: {text.sm}."
-                        }
-                      }
-                    },
-                    "md": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "height": {
-                          "type": "string",
-                          "description": "Altura da opção do grupo de botões de seleção padrão. Padrão: calc({control.height.md} - 0.5rem)."
-                        }
-                      }
-                    },
-                    "lg": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "height": {
-                          "type": "string",
-                          "description": "Altura da opção do grupo de botões de seleção grande. Padrão: calc({control.height.lg} - 0.5rem)."
                         }
                       }
                     }
@@ -13462,10 +13574,6 @@
                       "type": "string",
                       "description": "Padding vertical do toast. Padrão: 0.75rem."
                     },
-                    "background": {
-                      "type": "string",
-                      "description": "Fundo do toast, sob a tinta da severidade. Padrão: {color.surface.2}."
-                    },
                     "color": {
                       "type": "string",
                       "description": "Texto do título do toast e do detalhe sem título. Padrão: {color.fg.default}."
@@ -13490,6 +13598,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do círculo do ícone e da área do indicador de carregamento do toast. Padrão: 30px."
+                    },
                     "radius": {
                       "type": "string",
                       "description": "Raio do círculo do ícone do toast. Padrão: {radius.pill}."
@@ -13504,6 +13616,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do indicador de carregamento do toast. Padrão: 22px."
+                    },
                     "color": {
                       "type": "string",
                       "description": "Cor do indicador de carregamento do toast. Padrão: {color.fg.muted}."
@@ -13606,6 +13722,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do botão fechar do toast. Padrão: 26px."
+                    },
                     "radius": {
                       "type": "string",
                       "description": "Raio do botão fechar do toast. Padrão: {radius.pill}."
@@ -13638,6 +13758,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast primário: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.primary.default} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast primário. Padrão: color-mix(in srgb, {color.primary.default} 40%, transparent)."
@@ -13682,6 +13806,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast secundário: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.fg.muted} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast secundário. Padrão: {color.line.strong}."
@@ -13726,6 +13854,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast de perigo: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.danger.default} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast de perigo. Padrão: color-mix(in srgb, {color.danger.default} 40%, transparent)."
@@ -13770,6 +13902,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast de sucesso: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.success.default} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast de sucesso. Padrão: color-mix(in srgb, {color.success.default} 40%, transparent)."
@@ -13814,6 +13950,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast de alerta: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.warning.default} 9%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast de alerta. Padrão: color-mix(in srgb, {color.warning.default} 50%, transparent)."
@@ -16858,6 +16998,16 @@
                   "type": "string",
                   "description": "Raio do dialog. Padrão: {radius.overlay}."
                 },
+                "maximized": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do dialog maximizado, que ocupa a tela toda. Padrão: 0."
+                    }
+                  }
+                },
                 "background": {
                   "type": "string",
                   "description": "Fundo do dialog. Padrão: {color.surface.2}."
@@ -17478,6 +17628,22 @@
                     }
                   }
                 },
+                "group": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "joined": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "radius": {
+                          "type": "string",
+                          "description": "Raio dos cantos em que um item do grupo de input encosta no vizinho. Padrão: 0."
+                        }
+                      }
+                    }
+                  }
+                },
                 "addon": {
                   "type": "object",
                   "additionalProperties": false,
@@ -17621,6 +17787,10 @@
                     "height": {
                       "type": "string",
                       "description": "Altura do campo de texto grande. Padrão: {control.height.lg}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do campo de texto grande. Padrão: {control.paddingX.lg}."
                     },
                     "fontSize": {
                       "type": "string",
@@ -19782,6 +19952,60 @@
                   "type": "string",
                   "description": "Espaço entre as opções do grupo de botões de seleção. Padrão: 0.25rem."
                 },
+                "sm": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da opção do grupo de botões de seleção pequeno. Padrão: calc({control.height.sm} - 0.5rem)."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal da opção do grupo de botões de seleção pequeno. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da opção do grupo de botões de seleção pequeno. Padrão: {text.sm}."
+                    }
+                  }
+                },
+                "md": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da opção do grupo de botões de seleção padrão. Padrão: calc({control.height.md} - 0.5rem)."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal da opção do grupo de botões de seleção padrão. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da opção do grupo de botões de seleção padrão. Padrão: {text.md}."
+                    }
+                  }
+                },
+                "lg": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura da opção do grupo de botões de seleção grande. Padrão: calc({control.height.lg} - 0.5rem)."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal da opção do grupo de botões de seleção grande. Padrão: {control.paddingX.md}."
+                    },
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da opção do grupo de botões de seleção grande. Padrão: {text.lg}."
+                    }
+                  }
+                },
                 "option": {
                   "type": "object",
                   "additionalProperties": false,
@@ -19794,17 +20018,9 @@
                       "type": "string",
                       "description": "Raio da opção do grupo de botões de seleção. Padrão: {radius.control}."
                     },
-                    "paddingX": {
-                      "type": "string",
-                      "description": "Padding horizontal da opção do grupo de botões de seleção. Padrão: {control.paddingX.md}."
-                    },
                     "gap": {
                       "type": "string",
                       "description": "Espaço entre o ícone e o rótulo da opção. Padrão: 0.5rem."
-                    },
-                    "fontSize": {
-                      "type": "string",
-                      "description": "Tamanho de fonte da opção nos tamanhos padrão e grande. Padrão: {text.md}."
                     },
                     "fontWeight": {
                       "type": "string",
@@ -19859,40 +20075,6 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade da opção desabilitada. Padrão: {opacity.disabled}."
-                        }
-                      }
-                    },
-                    "sm": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "height": {
-                          "type": "string",
-                          "description": "Altura da opção do grupo de botões de seleção pequeno. Padrão: calc({control.height.sm} - 0.5rem)."
-                        },
-                        "fontSize": {
-                          "type": "string",
-                          "description": "Tamanho de fonte da opção no tamanho pequeno. Padrão: {text.sm}."
-                        }
-                      }
-                    },
-                    "md": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "height": {
-                          "type": "string",
-                          "description": "Altura da opção do grupo de botões de seleção padrão. Padrão: calc({control.height.md} - 0.5rem)."
-                        }
-                      }
-                    },
-                    "lg": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "height": {
-                          "type": "string",
-                          "description": "Altura da opção do grupo de botões de seleção grande. Padrão: calc({control.height.lg} - 0.5rem)."
                         }
                       }
                     }
@@ -20338,10 +20520,6 @@
                       "type": "string",
                       "description": "Padding vertical do toast. Padrão: 0.75rem."
                     },
-                    "background": {
-                      "type": "string",
-                      "description": "Fundo do toast, sob a tinta da severidade. Padrão: {color.surface.2}."
-                    },
                     "color": {
                       "type": "string",
                       "description": "Texto do título do toast e do detalhe sem título. Padrão: {color.fg.default}."
@@ -20366,6 +20544,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do círculo do ícone e da área do indicador de carregamento do toast. Padrão: 30px."
+                    },
                     "radius": {
                       "type": "string",
                       "description": "Raio do círculo do ícone do toast. Padrão: {radius.pill}."
@@ -20380,6 +20562,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do indicador de carregamento do toast. Padrão: 22px."
+                    },
                     "color": {
                       "type": "string",
                       "description": "Cor do indicador de carregamento do toast. Padrão: {color.fg.muted}."
@@ -20482,6 +20668,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do botão fechar do toast. Padrão: 26px."
+                    },
                     "radius": {
                       "type": "string",
                       "description": "Raio do botão fechar do toast. Padrão: {radius.pill}."
@@ -20514,6 +20704,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast primário: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.primary.default} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast primário. Padrão: color-mix(in srgb, {color.primary.default} 40%, transparent)."
@@ -20558,6 +20752,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast secundário: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.fg.muted} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast secundário. Padrão: {color.line.strong}."
@@ -20602,6 +20800,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast de perigo: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.danger.default} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast de perigo. Padrão: color-mix(in srgb, {color.danger.default} 40%, transparent)."
@@ -20646,6 +20848,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast de sucesso: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.success.default} 7%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast de sucesso. Padrão: color-mix(in srgb, {color.success.default} 40%, transparent)."
@@ -20690,6 +20896,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do toast de alerta: a superfície com uma tinta leve da severidade. Padrão: color-mix(in srgb, {color.warning.default} 9%, {color.surface.2})."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do toast de alerta. Padrão: color-mix(in srgb, {color.warning.default} 50%, transparent)."

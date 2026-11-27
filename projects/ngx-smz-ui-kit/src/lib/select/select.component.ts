@@ -65,7 +65,7 @@ export interface SmzSelectChangeEvent {
       (keydown)="onKeydown($event)"
       (blur)="onBlur()"
     >
-      <span class="min-w-0 flex-1 truncate" [class.text-ui-select-placeholder]="!hasValue()">
+      <span class="min-w-0 flex-1 truncate" [class.text-ui-select-placeholder]="!hasValue()" [attr.data-placeholder]="hasValue() ? null : ''">
         @if (hasValue() && selectedItemTemplate(); as tpl) {
           <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: selectedOption() }" />
         } @else {

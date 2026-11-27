@@ -113,8 +113,9 @@ export class SmzUiTimelineComponent {
 
   protected oppositeClass(index: number): string {
     // Em `left`/`right` o lado oposto fica sem largura, como no PrimeNG, a menos que haja template de oposto.
+    // As três propriedades separadas vencem o `flex-1` da base (o Tailwind emite o atalho `flex` antes delas).
     const align = this.align();
-    if ((align === 'left' || align === 'right') && !this.oppositeTemplate()) return 'flex-[0_0_0px] p-0';
+    if ((align === 'left' || align === 'right') && !this.oppositeTemplate()) return 'shrink-0 grow-0 basis-0 p-0';
     return this.rowReverse(index) ? 'pl-ui-timeline-content-x text-left' : 'pr-ui-timeline-content-x text-right';
   }
 

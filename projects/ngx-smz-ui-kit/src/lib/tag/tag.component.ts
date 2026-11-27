@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { SmzLegacySeverity, SmzSeverity, smzNormalizeSeverity } from '../core/severity';
 import { smzCx } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 /** Fundo e texto da tag por severidade. Strings literais para o Tailwind encontrar no scan. */
 const TAG_TONE: Record<SmzSeverity, string> = {
@@ -25,15 +26,17 @@ const TAG_TONE: Record<SmzSeverity, string> = {
 })
 export class SmzTagComponent {
   public readonly value = input<string | number | null | undefined>('');
-  public readonly severity = input<SmzSeverity | SmzLegacySeverity | null | undefined>('primary');
+  public readonly severity = input<SmzSeverity | SmzLegacySeverity | null | undefined>(undefined);
   public readonly icon = input<string | null | undefined>('');
-  public readonly rounded = input(false);
+  public readonly rounded = input<boolean | null | undefined>(undefined);
+
+  private readonly defaults = smzComponentDefaults<{ severity: SmzSeverity | SmzLegacySeverity; rounded: boolean }>('tag', { severity: 'primary', rounded: false });
 
   protected readonly classes = computed(() =>
     smzCx(
       'inline-flex items-center gap-ui-tag px-ui-tag-x py-ui-tag-y font-ui text-ui-tag-size font-ui-tag',
-      this.rounded() ? 'rounded-ui-tag-rounded' : 'rounded-ui-tag',
-      TAG_TONE[smzNormalizeSeverity(this.severity())],
+      (this.rounded() ?? this.defaults.rounded) ? 'rounded-ui-tag-rounded' : 'rounded-ui-tag',
+      TAG_TONE[smzNormalizeSeverity(this.severity() ?? this.defaults.severity)],
     ),
   );
 }

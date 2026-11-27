@@ -493,6 +493,7 @@ export class SmzTreeTableHeaderCheckboxComponent {
     '[class.p-highlight]': 'sorted()',
     '(click)': 'table.sortBy(field())',
     '[attr.aria-sort]': 'ariaSort()',
+    '[attr.data-state]': 'sorted() ? \'sorted\' : null',
   },
 })
 export class SmzTreeTableSortableColumnDirective {

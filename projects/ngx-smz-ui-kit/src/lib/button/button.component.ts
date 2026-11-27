@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
 import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 export type SmzButtonSeverity = 'primary' | 'secondary' | 'danger' | 'success' | 'warning';
 export type SmzButtonVariant = 'solid' | 'outlined' | 'text';
@@ -70,6 +71,71 @@ export function smzParseButtonStyleClass(styleClass: SmzStyleClass): ParsedStyle
 
   parsed.extra = extra.join(' ');
   return parsed;
+}
+
+/** Props que o tema pode definir como padrão do botão (`defaults.button` do arquivo de tema). */
+export interface SmzButtonDefaults {
+  severity: SmzButtonSeverity | SmzButtonLegacySeverity;
+  variant: SmzButtonVariant;
+  size: SmzButtonSize;
+  rounded: boolean;
+}
+
+export const SMZ_BUTTON_DEFAULTS: SmzButtonDefaults = { severity: 'primary', variant: 'solid', size: 'md', rounded: false };
+
+/** O que o botão recebeu: inputs não informados chegam como `undefined` (ou `null`). */
+export interface SmzButtonInputs {
+  severity?: SmzButtonSeverity | SmzButtonLegacySeverity | null;
+  variant?: SmzButtonVariant | null;
+  size?: SmzButtonSize | null;
+  text?: boolean;
+  outlined?: boolean;
+  rounded?: boolean | null;
+  styleClass?: SmzStyleClass;
+}
+
+export interface SmzResolvedButtonProps {
+  severity: SmzButtonSeverity;
+  variant: SmzButtonVariant;
+  size: SmzButtonSize;
+  rounded: boolean;
+  /** Classes livres de `styleClass` (o que não é `p-button-*`). */
+  extra: string;
+}
+
+function normalizeSeverity(value: string | null | undefined): { severity?: SmzButtonSeverity; variant?: SmzButtonVariant } {
+  if (!value) return {};
+  return value in LEGACY_SEVERITY ? LEGACY_SEVERITY[value as SmzButtonLegacySeverity] : { severity: value as SmzButtonSeverity };
+}
+
+/**
+ * Resolve as props do botão. Precedência: input explícito, atalhos `text`/`outlined`, vocabulário antigo em
+ * `styleClass`, padrão do tema (`defaults`), padrão do componente.
+ */
+export function smzResolveButtonProps(inputs: SmzButtonInputs, defaults: Partial<SmzButtonDefaults> = SMZ_BUTTON_DEFAULTS): SmzResolvedButtonProps {
+  const parsed = smzParseButtonStyleClass(inputs.styleClass);
+  const own = normalizeSeverity(inputs.severity);
+  const fallback = normalizeSeverity(defaults.severity);
+
+  return {
+    severity: own.severity ?? parsed.severity ?? fallback.severity ?? SMZ_BUTTON_DEFAULTS.severity as SmzButtonSeverity,
+    variant:
+      inputs.variant ??
+      (inputs.text ? 'text' : inputs.outlined ? 'outlined' : undefined) ??
+      parsed.variant ??
+      own.variant ??
+      defaults.variant ??
+      SMZ_BUTTON_DEFAULTS.variant,
+    size: inputs.size ?? parsed.size ?? defaults.size ?? SMZ_BUTTON_DEFAULTS.size,
+    // `p-button-rounded` em `styleClass` sempre arredonda, como antes; fora isso vale o input e, sem ele, o padrão.
+    rounded: inputs.rounded || !!parsed.rounded || ((inputs.rounded ?? defaults.rounded ?? SMZ_BUTTON_DEFAULTS.rounded) === true),
+    extra: parsed.extra,
+  };
+}
+
+/** `booleanAttribute` que preserva "não informado", para o padrão do tema valer só nesse caso. */
+function optionalBoolean(value: unknown): boolean | undefined {
+  return value === undefined || value === null ? undefined : booleanAttribute(value);
 }
 
 const buttonClasses = smzVariants({
@@ -182,35 +248,37 @@ export class SmzButtonComponent {
   /** Atalhos do vocabulario antigo: equivalem a `variant="text"` e `variant="outlined"`. */
   public readonly text = input(false, { transform: booleanAttribute });
   public readonly outlined = input(false, { transform: booleanAttribute });
-  public readonly rounded = input(false, { transform: booleanAttribute });
+  public readonly rounded = input<boolean | undefined, unknown>(undefined, { transform: optionalBoolean });
   public readonly loading = input(false, { transform: booleanAttribute });
   public readonly styleClass = input<SmzStyleClass>('');
 
   private readonly staticClass = smzStaticHostClass();
 
-  protected readonly classes = computed(() => {
-    const parsed = smzParseButtonStyleClass(this.styleClass());
+  private readonly defaults = smzComponentDefaults<SmzButtonDefaults>('button', SMZ_BUTTON_DEFAULTS);
 
-    const legacy = this.severity() && this.severity() in LEGACY_SEVERITY
-      ? LEGACY_SEVERITY[this.severity() as SmzButtonLegacySeverity]
-      : undefined;
-    const severity = (legacy?.severity ?? (this.severity() as SmzButtonSeverity | undefined)) ?? parsed.severity ?? 'primary';
-    const variant =
-      this.variant() ??
-      (this.text() ? 'text' : this.outlined() ? 'outlined' : undefined) ??
-      parsed.variant ??
-      legacy?.variant ??
-      'solid';
+  protected readonly classes = computed(() => {
+    const props = smzResolveButtonProps(
+      {
+        severity: this.severity(),
+        variant: this.variant(),
+        size: this.size(),
+        text: this.text(),
+        outlined: this.outlined(),
+        rounded: this.rounded(),
+        styleClass: this.styleClass(),
+      },
+      this.defaults,
+    );
 
     const base = buttonClasses({
-      severity,
-      variant,
-      size: this.size() ?? parsed.size ?? 'md',
-      rounded: String(this.rounded() || !!parsed.rounded) as 'true' | 'false',
+      severity: props.severity,
+      variant: props.variant,
+      size: props.size,
+      rounded: String(props.rounded) as 'true' | 'false',
       loading: String(this.loading()) as 'true' | 'false',
       iconOnly: String(!this.label() && !!this.icon()) as 'true' | 'false',
     });
 
-    return smzMergeClasses(base, `${parsed.extra} ${this.staticClass}`);
+    return smzMergeClasses(base, `${props.extra} ${this.staticClass}`);
   });
 }

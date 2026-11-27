@@ -113,6 +113,18 @@ const FALSE_POSITIVES = {
   'ui-kit': {
     // Input `rounded` e o token `p-button-rounded` do vocabulario antigo.
     'src/lib/button/button.component.ts': { twRadius: 2 },
+    // Input `rounded` (a classe aplicada e `rounded-ui-tag-rounded`, de token).
+    'src/lib/tag/tag.component.ts': { twRadius: 1 },
+    // Nome do grupo de conflito `rounded` no mini "tailwind-merge": e dado do algoritmo, nao classe aplicada.
+    'src/lib/core/merge.ts': { twRadius: 1 },
+    // `#000000` e o valor (dado) devolvido ao `<input type="color">` quando o modelo nao tem uma cor valida, nao estilo do componente.
+    'src/lib/color-picker/color-picker.component.ts': { hex: 1 },
+    // Tabela de nomes de cor do parser (`white`, `black` -> hexadecimal): dado que o motor de tema le, nao estilo.
+    'src/lib/theme/engine/color.ts': { hex: 2 },
+    // `transition-[width]` / `transition-[height]` dizem qual propriedade CSS anima (o Tailwind nao tem utilitario para largura
+    // nem altura); nao carregam valor de estilo. A duracao vem de token (`duration-ui-progress-bar-value`, `duration-ui`).
+    'src/lib/progress-bar/progress-bar.component.ts': { twArbitrary: 1 },
+    'src/lib/toast/toast.component.ts': { twArbitrary: 1 },
   },
 };
 

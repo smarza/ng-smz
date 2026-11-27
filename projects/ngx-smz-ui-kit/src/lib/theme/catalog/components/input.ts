@@ -33,6 +33,7 @@ export const INPUT_TOKENS = {
   },
   lg: {
     height: dimension('{control.height.lg}', 'Altura do campo de texto grande.'),
+    paddingX: dimension('{control.paddingX.lg}', 'Padding horizontal do campo de texto grande.'),
     fontSize: dimension('{text.lg}', 'Tamanho de fonte do campo de texto grande.'),
   },
   textarea: {

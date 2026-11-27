@@ -1,6 +1,7 @@
 import { Directive, ElementRef, afterEveryRender, booleanAttribute, computed, inject, input } from '@angular/core';
 import { smzMergeClasses, smzStaticHostClass } from '../core/merge';
 import { smzVariants } from '../core/variants';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 export type SmzInputSize = 'sm' | 'md' | 'lg';
 
@@ -17,8 +18,7 @@ const inputClasses = smzVariants({
     size: {
       sm: 'h-ui-input-sm px-ui-input-sm-x text-ui-input-sm-size',
       md: 'h-ui-input-md px-ui-input-md-x text-ui-input-md-size',
-      // `px-input-x-lg` não existe no preset (não há `input.paddingX.lg`): o campo grande fica sem padding horizontal, como antes dos tokens.
-      lg: 'h-ui-input-lg px-input-x-lg text-ui-input-lg-size',
+      lg: 'h-ui-input-lg px-ui-input-lg-x text-ui-input-lg-size',
     },
     invalid: invalidVariant,
   },
@@ -37,14 +37,15 @@ const textareaClasses = smzVariants({
   host: { '[class]': 'classes()', '[attr.aria-invalid]': 'invalid() || null', 'data-smz-part': 'input' },
 })
 export class SmzInputTextDirective {
-  public readonly size = input<SmzInputSize>('md');
+  public readonly size = input<SmzInputSize | null | undefined>(undefined);
   public readonly invalid = input(false, { transform: booleanAttribute });
 
   private readonly staticClass = smzStaticHostClass();
+  private readonly defaults = smzComponentDefaults<{ size: SmzInputSize }>('input', { size: 'md' });
 
   protected readonly classes = computed(() =>
     smzMergeClasses(
-      inputClasses({ size: this.size(), invalid: String(this.invalid()) as 'true' | 'false' }),
+      inputClasses({ size: this.size() ?? this.defaults.size, invalid: String(this.invalid()) as 'true' | 'false' }),
       this.staticClass,
     ),
   );
