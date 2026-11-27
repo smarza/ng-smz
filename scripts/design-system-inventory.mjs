@@ -102,6 +102,8 @@ const FROZEN = [
   /[\\/]theme-manager[\\/]/,
   /[\\/]core[\\/]models[\\/]themes\.ts$/,
   /[\\/]color-schemas\.ts$/,
+  // Variaveis do vocabulario antigo e folha de compatibilidade dos layouts legados, no `@ngx-smz/layout`.
+  /[\\/]resources[\\/]layout[\\/](?:variables[\\/]_legacy-common|legacy-layout)\.scss$/,
 ];
 const includeFrozen = process.argv.includes('--all');
 
@@ -167,6 +169,12 @@ const FALSE_POSITIVES = {
     'src/lib/modules/smz-svg/smz-svg.component.ts': { twPalette: 2 },
     // Input `[rounded]` do botao do kit e o prefixo `rounded` do tipo de botao da toolbar (`startsWith('rounded')`).
     'src/lib/modules/smz-trees/features/tree/tree.component.html': { twRadius: 7 },
+  },
+  layout: {
+    // `line-height` base do `body` (a altura de linha de cada peca da casca tem token proprio).
+    'resources/layout/_core.scss': { fixedDecl: 1 },
+    // Ritmo da animacao do preloader (keyframes): nao e valor de tema.
+    'resources/layout/_preloading.scss': { fixedDecl: 1 },
   },
   'ui-kit': {
     // Input `rounded` e o token `p-button-rounded` do vocabulario antigo.
