@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1600 | 70 |
-| Total | 2242 | |
+| Componente | 1605 | 71 |
+| Total | 2247 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -31,7 +31,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`autoComplete`](#c-auto-complete) | 34 | `auto-complete` |
 | [`badge`](#c-badge) | 19 | `badge` |
 | [`blockUi`](#c-block-ui) | 3 | `block-ui` |
-| [`button`](#c-button) | 74 | `button` |
+| [`button`](#c-button) | 77 | `button` |
 | [`card`](#c-card) | 10 | `card` |
 | [`cardList`](#c-card-list) | 27 | `smz-cards` |
 | [`chart`](#c-chart) | 4 | `smz-charts` |
@@ -39,6 +39,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`colorPicker`](#c-color-picker) | 8 | `color-picker` |
 | [`comments`](#c-comments) | 1 | `smz-comments` |
 | [`configurator`](#c-configurator) | 3 | `layout-configurator` |
+| [`dataInfo`](#c-data-info) | 2 | `smz-data-info` |
 | [`dataView`](#c-data-view) | 3 | `data-view` |
 | [`datePicker`](#c-date-picker) | 71 | `date-picker` |
 | [`dialog`](#c-dialog) | 31 | `dialog` |
@@ -1077,7 +1078,7 @@ Galeria: `block-ui`. Tokens: 3.
 
 ### Componente `button`
 
-Galeria: `button`. Tokens: 74.
+Galeria: `button`. Tokens: 77.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1094,17 +1095,20 @@ Galeria: `button`. Tokens: 74.
 | `button.sm.paddingX` | `--smz-button-sm-padding-x` | dimension | `{control.paddingX.sm}` | Padding horizontal do botão pequeno. |
 | `button.sm.fontSize` | `--smz-button-sm-font-size` | dimension | `{text.sm}` | Tamanho de fonte do botão pequeno. |
 | `button.sm.iconOnly.width` | `--smz-button-sm-icon-only-width` | dimension | `{control.height.sm}` | Largura do botão pequeno que só tem ícone. |
-| `button.sm.iconOnly.height` | `--smz-button-sm-icon-only-height` | dimension | `{button.sm.height}` | Altura do botão pequeno que só tem ícone (também o arredondado). |
+| `button.sm.iconOnly.height` | `--smz-button-sm-icon-only-height` | dimension | `{button.sm.height}` | Altura do botão pequeno que só tem ícone (quadrado). |
+| `button.sm.iconOnly.rounded.height` | `--smz-button-sm-icon-only-rounded-height` | dimension | `{button.sm.iconOnly.height}` | Altura do botão pequeno arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. |
 | `button.md.height` | `--smz-button-md-height` | dimension | `{control.height.md}` | Altura do botão padrão. |
 | `button.md.paddingX` | `--smz-button-md-padding-x` | dimension | `{control.paddingX.md}` | Padding horizontal do botão padrão. |
 | `button.md.fontSize` | `--smz-button-md-font-size` | dimension | `{text.md}` | Tamanho de fonte do botão padrão. |
 | `button.md.iconOnly.width` | `--smz-button-md-icon-only-width` | dimension | `{control.height.md}` | Largura do botão padrão que só tem ícone. |
-| `button.md.iconOnly.height` | `--smz-button-md-icon-only-height` | dimension | `{button.md.height}` | Altura do botão padrão que só tem ícone (também o arredondado). |
+| `button.md.iconOnly.height` | `--smz-button-md-icon-only-height` | dimension | `{button.md.height}` | Altura do botão padrão que só tem ícone (quadrado). |
+| `button.md.iconOnly.rounded.height` | `--smz-button-md-icon-only-rounded-height` | dimension | `{button.md.iconOnly.height}` | Altura do botão padrão arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. |
 | `button.lg.height` | `--smz-button-lg-height` | dimension | `{control.height.lg}` | Altura do botão grande. |
 | `button.lg.paddingX` | `--smz-button-lg-padding-x` | dimension | `{control.paddingX.lg}` | Padding horizontal do botão grande. |
 | `button.lg.fontSize` | `--smz-button-lg-font-size` | dimension | `{text.lg}` | Tamanho de fonte do botão grande. |
 | `button.lg.iconOnly.width` | `--smz-button-lg-icon-only-width` | dimension | `{control.height.lg}` | Largura do botão grande que só tem ícone. |
-| `button.lg.iconOnly.height` | `--smz-button-lg-icon-only-height` | dimension | `{button.lg.height}` | Altura do botão grande que só tem ícone (também o arredondado). |
+| `button.lg.iconOnly.height` | `--smz-button-lg-icon-only-height` | dimension | `{button.lg.height}` | Altura do botão grande que só tem ícone (quadrado). |
+| `button.lg.iconOnly.rounded.height` | `--smz-button-lg-icon-only-rounded-height` | dimension | `{button.lg.iconOnly.height}` | Altura do botão grande arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. |
 | `button.solid.primary.background` | `--smz-button-solid-primary-background` | color | `{color.primary.default}` | Fundo do botão sólido primário. |
 | `button.solid.primary.color` | `--smz-button-solid-primary-color` | color | `{color.primary.contrast}` | Texto e ícone do botão sólido primário. |
 | `button.solid.primary.borderColor` | `--smz-button-solid-primary-border-color` | color | `transparent` | Borda do botão sólido primário. |
@@ -1287,6 +1291,17 @@ Galeria: `layout-configurator`. Tokens: 3.
 | `configurator.offset` | `--smz-configurator-offset` | dimension | `3.25rem` | Distância do painel do configurador ao topo do botão que o abre. |
 | `configurator.shadow` | `--smz-configurator-shadow` | shadow | `0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)` | Sombra do painel do configurador. |
 | `configurator.label.fontWeight` | `--smz-configurator-label-font-weight` | fontWeight | `600` | Peso da fonte dos rótulos das seções do configurador. |
+
+<a id="c-data-info"></a>
+
+### Componente `dataInfo`
+
+Galeria: `smz-data-info`. Tokens: 2.
+
+| Caminho | Variável CSS | Tipo | Padrão | Descrição |
+|---|---|---|---|---|
+| `dataInfo.image.maxWidth` | `--smz-data-info-image-max-width` | dimension | `250px` | Largura máxima da imagem do aviso de lista vazia. |
+| `dataInfo.title.fontSize` | `--smz-data-info-title-font-size` | dimension | `{layout.heading.h3.fontSize}` | Tamanho de fonte do título (mensagem) do aviso de lista vazia. Padrão: o do título h3 da casca. |
 
 <a id="c-data-view"></a>
 

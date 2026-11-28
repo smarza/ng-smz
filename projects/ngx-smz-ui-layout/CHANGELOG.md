@@ -6,6 +6,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.34 — alinhamento de versão (smarza/ng-smz#101)
+
+Sem mudança no layout: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/core` (f13, checkbox do formulário com o nome ao lado da caixa e `defaults.form.checkbox.labelPosition`; f14, tokens `dataInfo.*` e `button.<tamanho>.iconOnly.rounded.height`). O token novo `dataInfo.title.fontSize` tem como padrão `{layout.heading.h3.fontSize}`, o tamanho de `h3` da casca. As capturas `forms-6-*` e a geometria `page-forms-*` de `e2e/layout` foram regravadas de propósito pelo novo padrão do checkbox.
+
 ### 21.10.0-next.33 — casca comparada com as telas do `new-athena` no app consumidor (smarza/ng-smz#101)
 
 Diferenças vistas na comparação de capturas do app migrado do `new-athena` (menu horizontal). Nenhuma captura existente da galeria muda; as regras novas valem abaixo de 992px ou com um popup aberto, estados que as capturas não tinham.

@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 import { NgxSmzDataInfoModule } from '../../../../smz-data-info/smz-data-info.module';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 interface Acao {
   label: string;
@@ -25,6 +26,7 @@ function noop(): void {
 /**
  * Galeria: `smz-data-info` (aviso centralizado para listas vazias e estados sem dado), com imagem, mensagem,
  * texto de apoio em HTML, botão de retorno (`callbackLabel`), lista de ações e template de ações.
+ * Cena `title`: o título fora da regra de `h3` do demos, com o tamanho de `dataInfo.title.fontSize` (o `h3` da casca).
  */
 @Component({
   selector: 'smz-gallery-smz-data-info-entry',
@@ -32,6 +34,15 @@ function noop(): void {
   imports: [NgxSmzDataInfoModule, SmzButtonComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'title') {
+      <smz-gallery-section label="Título com o tamanho da lib (dataInfo.title.fontSize)" [columns]="2">
+        <smz-gallery-case label="imagem e título, sem a regra de h3 do app de demonstração">
+          <div class="w-full" data-smz-gallery-native-headings>
+            <smz-data-info [image]="ilustracao" message="Nenhum pedido encontrado"></smz-data-info>
+          </div>
+        </smz-gallery-case>
+      </smz-gallery-section>
+    } @else {
     <smz-gallery-section label="Mensagem e texto de apoio" [columns]="3">
       <smz-gallery-case label="só mensagem">
         <div class="w-full">
@@ -84,10 +95,12 @@ function noop(): void {
         </div>
       </smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class SmzDataInfoGalleryEntryComponent {
   protected readonly ilustracao = ILUSTRACAO;
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
   protected readonly apoio = 'Ajuste os filtros ou cadastre um <b>novo pedido</b> para começar.';
   protected readonly acoes: Acao[] = [
     { label: 'Tentar novamente', icon: 'fa-solid fa-rotate-right', callback: noop },

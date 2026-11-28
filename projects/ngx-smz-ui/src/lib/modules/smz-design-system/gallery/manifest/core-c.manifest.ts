@@ -9,7 +9,7 @@ export const CORE_C_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'smz-submit', label: 'Submit', group: 'core' },
   { id: 'smz-svg', label: 'SVG', group: 'core', scenes: ['tooltip'] },
   { id: 'smz-drag-drop', label: 'Drag and Drop', group: 'core' },
-  { id: 'smz-data-info', label: 'Data Info', group: 'core' },
+  { id: 'smz-data-info', label: 'Data Info', group: 'core', scenes: ['title'] },
   { id: 'smz-html-viewer', label: 'HTML Viewer', group: 'core' },
   { id: 'smz-export-dialog', label: 'Export Dialog', group: 'core', scenes: ['open'] },
   { id: 'smz-dock', label: 'Dock', group: 'core' },

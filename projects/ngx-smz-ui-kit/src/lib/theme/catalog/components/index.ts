@@ -12,6 +12,7 @@ import { CHECKBOX_TOKENS } from './checkbox';
 import { COLOR_PICKER_TOKENS } from './color-picker';
 import { COMMENTS_TOKENS } from './comments';
 import { CONFIGURATOR_TOKENS } from './configurator';
+import { DATA_INFO_TOKENS } from './data-info';
 import { DATA_VIEW_TOKENS } from './data-view';
 import { DATE_PICKER_TOKENS } from './date-picker';
 import { DIALOG_TOKENS } from './dialog';
@@ -89,6 +90,7 @@ export const SMZ_COMPONENT_TOKENS = {
   colorPicker: COLOR_PICKER_TOKENS,
   comments: COMMENTS_TOKENS,
   configurator: CONFIGURATOR_TOKENS,
+  dataInfo: DATA_INFO_TOKENS,
   dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,

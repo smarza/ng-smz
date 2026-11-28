@@ -11,6 +11,7 @@ export const SMZ_TOKEN_GALLERY_ENTRIES: Record<string, string[]> = {
   'tree-with-details': ['smz-tree-with-details'],
   'dynamic-dialog': ['smz-dialogs', 'smz-ui-guides', 'smz-export-dialog'],
   'form': ['smz-forms'],
+  'data-info': ['smz-data-info'],
   'export-dialog': ['smz-export-dialog'],
   'dock': ['smz-dock'],
   'messages': ['smz-messages'],

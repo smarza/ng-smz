@@ -7,7 +7,7 @@ import { SmzGallerySectionComponent } from '../../gallery-section.component';
 type Severity = 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
 type Variant = 'solid' | 'outlined' | 'text';
 
-/** Galeria: botão em todas as variantes, severidades, tamanhos e estados. */
+/** Galeria: botão em todas as variantes, severidades, tamanhos e estados. Cenas `icon-only` e `icon-only-rounded`: só ícone, quadrado e arredondado. */
 @Component({
   selector: 'smz-gallery-button-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +19,13 @@ type Variant = 'solid' | 'outlined' | 'text';
         <smz-gallery-case label="sm"><button smzButton type="button" icon="fa-solid fa-plus" size="sm" aria-label="Adicionar"></button></smz-gallery-case>
         <smz-gallery-case label="md"><button smzButton type="button" icon="fa-solid fa-plus" size="md" aria-label="Adicionar"></button></smz-gallery-case>
         <smz-gallery-case label="lg"><button smzButton type="button" icon="fa-solid fa-plus" size="lg" aria-label="Adicionar"></button></smz-gallery-case>
+      </smz-gallery-section>
+    }
+    @else if (scene() === 'icon-only-rounded') {
+      <smz-gallery-section label="Só ícone, arredondado, por tamanho" [columns]="3">
+        <smz-gallery-case label="sm"><button smzButton type="button" icon="fa-solid fa-plus" size="sm" rounded aria-label="Adicionar"></button></smz-gallery-case>
+        <smz-gallery-case label="md"><button smzButton type="button" icon="fa-solid fa-plus" size="md" rounded aria-label="Adicionar"></button></smz-gallery-case>
+        <smz-gallery-case label="lg"><button smzButton type="button" icon="fa-solid fa-plus" size="lg" rounded aria-label="Adicionar"></button></smz-gallery-case>
       </smz-gallery-section>
     }
     @else {

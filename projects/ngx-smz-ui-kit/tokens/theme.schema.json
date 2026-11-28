@@ -4640,7 +4640,17 @@
                     },
                     "height": {
                       "type": "string",
-                      "description": "Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: {button.sm.height}."
+                      "description": "Altura do botão pequeno que só tem ícone (quadrado). Padrão: {button.sm.height}."
+                    },
+                    "rounded": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão pequeno arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.sm.iconOnly.height}."
+                        }
+                      }
                     }
                   }
                 }
@@ -4672,7 +4682,17 @@
                     },
                     "height": {
                       "type": "string",
-                      "description": "Altura do botão padrão que só tem ícone (também o arredondado). Padrão: {button.md.height}."
+                      "description": "Altura do botão padrão que só tem ícone (quadrado). Padrão: {button.md.height}."
+                    },
+                    "rounded": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão padrão arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.md.iconOnly.height}."
+                        }
+                      }
                     }
                   }
                 }
@@ -4704,7 +4724,17 @@
                     },
                     "height": {
                       "type": "string",
-                      "description": "Altura do botão grande que só tem ícone (também o arredondado). Padrão: {button.lg.height}."
+                      "description": "Altura do botão grande que só tem ícone (quadrado). Padrão: {button.lg.height}."
+                    },
+                    "rounded": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão grande arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.lg.iconOnly.height}."
+                        }
+                      }
                     }
                   }
                 }
@@ -5639,6 +5669,32 @@
                 "fontWeight": {
                   "type": "string",
                   "description": "Peso da fonte dos rótulos das seções do configurador. Padrão: 600."
+                }
+              }
+            }
+          }
+        },
+        "dataInfo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "image": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "maxWidth": {
+                  "type": "string",
+                  "description": "Largura máxima da imagem do aviso de lista vazia. Padrão: 250px."
+                }
+              }
+            },
+            "title": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do título (mensagem) do aviso de lista vazia. Padrão: o do título h3 da casca. Padrão: {layout.heading.h3.fontSize}."
                 }
               }
             }
@@ -15652,7 +15708,17 @@
                         },
                         "height": {
                           "type": "string",
-                          "description": "Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: {button.sm.height}."
+                          "description": "Altura do botão pequeno que só tem ícone (quadrado). Padrão: {button.sm.height}."
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "height": {
+                              "type": "string",
+                              "description": "Altura do botão pequeno arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.sm.iconOnly.height}."
+                            }
+                          }
                         }
                       }
                     }
@@ -15684,7 +15750,17 @@
                         },
                         "height": {
                           "type": "string",
-                          "description": "Altura do botão padrão que só tem ícone (também o arredondado). Padrão: {button.md.height}."
+                          "description": "Altura do botão padrão que só tem ícone (quadrado). Padrão: {button.md.height}."
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "height": {
+                              "type": "string",
+                              "description": "Altura do botão padrão arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.md.iconOnly.height}."
+                            }
+                          }
                         }
                       }
                     }
@@ -15716,7 +15792,17 @@
                         },
                         "height": {
                           "type": "string",
-                          "description": "Altura do botão grande que só tem ícone (também o arredondado). Padrão: {button.lg.height}."
+                          "description": "Altura do botão grande que só tem ícone (quadrado). Padrão: {button.lg.height}."
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "height": {
+                              "type": "string",
+                              "description": "Altura do botão grande arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.lg.iconOnly.height}."
+                            }
+                          }
                         }
                       }
                     }
@@ -16651,6 +16737,32 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso da fonte dos rótulos das seções do configurador. Padrão: 600."
+                    }
+                  }
+                }
+              }
+            },
+            "dataInfo": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxWidth": {
+                      "type": "string",
+                      "description": "Largura máxima da imagem do aviso de lista vazia. Padrão: 250px."
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título (mensagem) do aviso de lista vazia. Padrão: o do título h3 da casca. Padrão: {layout.heading.h3.fontSize}."
                     }
                   }
                 }
@@ -26666,7 +26778,17 @@
                         },
                         "height": {
                           "type": "string",
-                          "description": "Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: {button.sm.height}."
+                          "description": "Altura do botão pequeno que só tem ícone (quadrado). Padrão: {button.sm.height}."
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "height": {
+                              "type": "string",
+                              "description": "Altura do botão pequeno arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.sm.iconOnly.height}."
+                            }
+                          }
                         }
                       }
                     }
@@ -26698,7 +26820,17 @@
                         },
                         "height": {
                           "type": "string",
-                          "description": "Altura do botão padrão que só tem ícone (também o arredondado). Padrão: {button.md.height}."
+                          "description": "Altura do botão padrão que só tem ícone (quadrado). Padrão: {button.md.height}."
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "height": {
+                              "type": "string",
+                              "description": "Altura do botão padrão arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.md.iconOnly.height}."
+                            }
+                          }
                         }
                       }
                     }
@@ -26730,7 +26862,17 @@
                         },
                         "height": {
                           "type": "string",
-                          "description": "Altura do botão grande que só tem ícone (também o arredondado). Padrão: {button.lg.height}."
+                          "description": "Altura do botão grande que só tem ícone (quadrado). Padrão: {button.lg.height}."
+                        },
+                        "rounded": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "height": {
+                              "type": "string",
+                              "description": "Altura do botão grande arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: {button.lg.iconOnly.height}."
+                            }
+                          }
                         }
                       }
                     }
@@ -27665,6 +27807,32 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso da fonte dos rótulos das seções do configurador. Padrão: 600."
+                    }
+                  }
+                }
+              }
+            },
+            "dataInfo": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxWidth": {
+                      "type": "string",
+                      "description": "Largura máxima da imagem do aviso de lista vazia. Padrão: 250px."
+                    }
+                  }
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título (mensagem) do aviso de lista vazia. Padrão: o do título h3 da casca. Padrão: {layout.heading.h3.fontSize}."
                     }
                   }
                 }

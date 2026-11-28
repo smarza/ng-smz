@@ -1830,8 +1830,12 @@ export interface SmzComponentsTheme {
       iconOnly?: {
         /** Largura do botão pequeno que só tem ícone. Padrão: `{control.height.sm}`. Variável CSS: `--smz-button-sm-icon-only-width`. */
         width?: string;
-        /** Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: `{button.sm.height}`. Variável CSS: `--smz-button-sm-icon-only-height`. */
+        /** Altura do botão pequeno que só tem ícone (quadrado). Padrão: `{button.sm.height}`. Variável CSS: `--smz-button-sm-icon-only-height`. */
         height?: string;
+        rounded?: {
+          /** Altura do botão pequeno arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: `{button.sm.iconOnly.height}`. Variável CSS: `--smz-button-sm-icon-only-rounded-height`. */
+          height?: string;
+        };
       };
     };
     md?: {
@@ -1844,8 +1848,12 @@ export interface SmzComponentsTheme {
       iconOnly?: {
         /** Largura do botão padrão que só tem ícone. Padrão: `{control.height.md}`. Variável CSS: `--smz-button-md-icon-only-width`. */
         width?: string;
-        /** Altura do botão padrão que só tem ícone (também o arredondado). Padrão: `{button.md.height}`. Variável CSS: `--smz-button-md-icon-only-height`. */
+        /** Altura do botão padrão que só tem ícone (quadrado). Padrão: `{button.md.height}`. Variável CSS: `--smz-button-md-icon-only-height`. */
         height?: string;
+        rounded?: {
+          /** Altura do botão padrão arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: `{button.md.iconOnly.height}`. Variável CSS: `--smz-button-md-icon-only-rounded-height`. */
+          height?: string;
+        };
       };
     };
     lg?: {
@@ -1858,8 +1866,12 @@ export interface SmzComponentsTheme {
       iconOnly?: {
         /** Largura do botão grande que só tem ícone. Padrão: `{control.height.lg}`. Variável CSS: `--smz-button-lg-icon-only-width`. */
         width?: string;
-        /** Altura do botão grande que só tem ícone (também o arredondado). Padrão: `{button.lg.height}`. Variável CSS: `--smz-button-lg-icon-only-height`. */
+        /** Altura do botão grande que só tem ícone (quadrado). Padrão: `{button.lg.height}`. Variável CSS: `--smz-button-lg-icon-only-height`. */
         height?: string;
+        rounded?: {
+          /** Altura do botão grande arredondado (`rounded`) que só tem ícone. Padrão: a do quadrado. Padrão: `{button.lg.iconOnly.height}`. Variável CSS: `--smz-button-lg-icon-only-rounded-height`. */
+          height?: string;
+        };
       };
     };
     solid?: {
@@ -2251,6 +2263,16 @@ export interface SmzComponentsTheme {
     label?: {
       /** Peso da fonte dos rótulos das seções do configurador. Padrão: `600`. Variável CSS: `--smz-configurator-label-font-weight`. */
       fontWeight?: string;
+    };
+  };
+  dataInfo?: {
+    image?: {
+      /** Largura máxima da imagem do aviso de lista vazia. Padrão: `250px`. Variável CSS: `--smz-data-info-image-max-width`. */
+      maxWidth?: string;
+    };
+    title?: {
+      /** Tamanho de fonte do título (mensagem) do aviso de lista vazia. Padrão: o do título h3 da casca. Padrão: `{layout.heading.h3.fontSize}`. Variável CSS: `--smz-data-info-title-font-size`. */
+      fontSize?: string;
     };
   };
   dataView?: {

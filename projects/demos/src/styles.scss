@@ -64,7 +64,8 @@ body {
   padding-bottom: 0.25rem;
 }
 
-.demos-main h3:not(:where([data-smz-gallery-layout-stage] *)) {
+/* `data-smz-gallery-native-headings`: cena da galeria que mostra o tamanho de título da própria lib (sem este h3 do demos). */
+.demos-main h3:not(:where([data-smz-gallery-layout-stage] *, [data-smz-gallery-native-headings] *)) {
   font-size: 1.0625rem;
   font-weight: 600;
   margin: 1.5rem 0 0.5rem;

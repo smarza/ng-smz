@@ -1,17 +1,28 @@
 <div class="flex flex-wrap w-full flex-none input_inner__wrapper -m-1">
-    <smz-label
-        class="smz__input_name p-1"
-        [text]="input.name"
-        [propertyName]="input.propertyName"
-        [showLabel]="input.showLabel || input.hideLabel != true"
-        [warning]="input.warning?.()"
-        [help]="input.tooltip?.()"
-    [popover]="input.popover?.()">
-    </smz-label>
+    @let rotulo = labelLayout(input);
+    @if (rotulo.nameAbove) {
+        <smz-label
+            class="smz__input_name p-1"
+            [text]="input.name"
+            [propertyName]="input.propertyName"
+            [warning]="input.warning?.()"
+            [help]="input.tooltip?.()"
+            [popover]="input.popover?.()">
+        </smz-label>
+    }
     <div class="w-full flex-none flex justify-start items-center p-1 gap-1 -m-1">
         <ui-checkbox class="smz__input_value p-1" [name]="input.propertyName" [id]="input.propertyName" [formControl]="control" (changed)="emitChange(input, formId, $event)" [binary]="true">
         </ui-checkbox>
-        @if (sideLabel(input); as text) {
+        @if (!rotulo.nameAbove) {
+            <smz-label
+                class="text-ui-form-checkbox-label-size leading-ui-form-checkbox-label p-1"
+                [text]="input.name"
+                [propertyName]="input.propertyName"
+                [warning]="input.warning?.()"
+                [help]="input.tooltip?.()"
+                [popover]="input.popover?.()">
+            </smz-label>
+        } @else if (rotulo.sideText; as text) {
             <label [for]="input.propertyName" class="text-ui-form-checkbox-label-size leading-ui-form-checkbox-label p-1">{{text}}</label>
         }
     </div>

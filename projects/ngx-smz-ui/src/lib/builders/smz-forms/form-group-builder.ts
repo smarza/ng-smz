@@ -1,7 +1,7 @@
 import { SmzColumns, SmzTemplate } from '../../common/models/templates';
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import {
-  SmzCalendarControl, SmzCheckBoxControl, SmzCheckBoxGroupControl, SmzColorPickerControl,
+  SmzCalendarControl, SmzCheckBoxControl, SmzCheckBoxLabelPosition, SmzCheckBoxGroupControl, SmzColorPickerControl,
   SmzContentMaskControl, SmzControlType, SmzCurrencyControl, SmzDropDownControl, SmzFileControl,
   SmzLinkedDropDownControl, SmzLinkedMultiSelectControl, SmzListControl, SmzMaskControl,
   SmzMultiSelectControl, SmzNumberControl, SmzPasswordControl, SmzRadioControl, SmzSwitchControl,
@@ -838,6 +838,10 @@ export class SmzFormInputBuilder<TInput, TResponse> {
     return this.that;
   }
 
+  /**
+   * Esconde o rótulo de cima do campo. No checkbox avulso o nome vai para o lado da caixa, qualquer que seja
+   * `defaults.form.checkbox.labelPosition` do tema.
+   */
   public hideLabel(): TInput {
     this.inputRef.hideLabel = true;
     return this.that;
@@ -992,9 +996,22 @@ export class SmzFormCheckboxBuilder<TResponse> extends SmzFormInputBuilder<SmzFo
     super(groupBuilderRef, _checkboxInput);
   }
 
+  /**
+   * Texto próprio ao lado da caixa. O nome do campo fica em cima (com `*`, ajuda e aviso), qualquer que seja a
+   * posição do tema ou de `setLabelPosition`. Num campo obrigatório o `*` passa do nome para este texto.
+   */
   public useLabel(label: string): SmzFormCheckboxBuilder<TResponse> {
     this._checkboxInput.showLabel = true;
     this._checkboxInput.label = label;
+    return this;
+  }
+
+  /**
+   * Posição do nome deste checkbox: `'inline'` (ao lado da caixa) ou `'above'` (em cima). Vence
+   * `defaults.form.checkbox.labelPosition` do tema; `hideLabel()` e `useLabel()` vencem esta opção.
+   */
+  public setLabelPosition(position: SmzCheckBoxLabelPosition): SmzFormCheckboxBuilder<TResponse> {
+    this._checkboxInput.labelPosition = position;
     return this;
   }
 

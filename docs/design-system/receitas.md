@@ -44,6 +44,9 @@ Convenções:
 | 29 | Ligar o editor de tema em desenvolvimento | `SmzUiBuilder.enableThemeEditor()` |
 | 30 | Deixar o usuário final mudar cor primária, modo, densidade e escala | `SmzUiBuilder.enableEndUserTheme()` |
 | 31 | Aplicar um JSON exportado pelo editor | `npx smz-theme apply` |
+| 32 | Nome do checkbox do formulário em cima ou ao lado da caixa | `defaults.form.checkbox.labelPosition` |
+| 33 | Imagem e título do aviso de lista vazia | `components.dataInfo.*` |
+| 34 | Altura do botão arredondado só com ícone | `components.button.<tamanho>.iconOnly.rounded.height` |
 
 ## 1. Cor primária
 
@@ -647,6 +650,61 @@ npx smz-theme apply tema.json src/app/app.theme.ts
 ```
 
 O comando reescreve só o objeto de `defineSmzTheme({ … })` do arquivo de tema (`--out <arquivo>` grava em outro arquivo). Os comentários de dentro do objeto se perdem. Ele recusa, sem gravar, um caminho que não está no catálogo e um arquivo de tema com spread, chamadas, arrays ou templates com `${…}` dentro do objeto.
+
+## 32. Nome do checkbox do formulário em cima ou ao lado da caixa
+
+O checkbox avulso do formulário do core mostra o nome do campo uma vez só, ao lado da caixa (`[x] Usar autenticação do windows *`), como no app legado. Para todos os formulários do app, inclusive os que vêm de definições de UI do servidor, sem builder por campo:
+
+```ts
+export const appTheme = defineSmzTheme({
+  defaults: {
+    form: { checkbox: { labelPosition: 'above' } },
+  },
+});
+```
+
+- `'inline'` (padrão): nome ao lado da caixa. `'above'`: nome em cima, como os demais campos, e nada ao lado da caixa.
+- O `*` de obrigatório e os ícones de ajuda (`withHelp`) e de aviso acompanham o nome nas duas posições; a mensagem de validação fica embaixo.
+- Por campo, o builder vence o tema: `.hideLabel()` (nome ao lado da caixa), `.useLabel('Quero receber por e-mail')` (nome em cima e o texto próprio ao lado), `.setLabelPosition('above')` ou `'inline'`. Numa definição de UI, a propriedade `labelPosition` do controle faz o mesmo que `setLabelPosition`.
+- Não vale para o grupo de checkbox (`checkboxGroup`), que já tem o nome em cima e um rótulo por opção.
+
+Cena na galeria: `/design-system/gallery/smz-forms?scene=checkbox-label`.
+
+## 33. Imagem e título do aviso de lista vazia
+
+O `smz-data-info` (avulso, no estado vazio do `smz-ui-table` com `emptyFeedback` e na árvore) lê `dataInfo.*`:
+
+```ts
+export const appTheme = defineSmzTheme({
+  components: {
+    dataInfo: {
+      image: { maxWidth: '130px' },
+      title: { fontSize: '1.7rem' },
+    },
+  },
+});
+```
+
+- `image.maxWidth`: padrão `250px`. A imagem continua com 60% da largura do aviso até esse limite.
+- `title.fontSize`: padrão `{layout.heading.h3.fontSize}`, o tamanho do `h3` da casca. A regra (`smz-data-info h3`) tem especificidade baixa: vence a regra `h3` da casca, mas uma regra do app com classe sobre o `h3` ainda vence o token. O peso e a cor seguem os títulos da casca (`layout.heading.*`).
+
+Cenas na galeria: `/design-system/gallery/smz-data-info` e `?scene=title` (o título fora da regra de `h3` do app de demonstração).
+
+## 34. Altura do botão arredondado só com ícone
+
+`button.<tamanho>.iconOnly.height` vale para o botão só com ícone quadrado. O arredondado (`rounded`) lê `button.<tamanho>.iconOnly.rounded.height`, cujo padrão é a altura do quadrado. A largura dos dois continua em `button.<tamanho>.iconOnly.width`.
+
+```ts
+export const appTheme = defineSmzTheme({
+  components: {
+    button: {
+      md: { iconOnly: { rounded: { height: '2rem' } } },
+    },
+  },
+});
+```
+
+Cena na galeria: `/design-system/gallery/button?scene=icon-only-rounded`.
 
 ## Quando não há token
 

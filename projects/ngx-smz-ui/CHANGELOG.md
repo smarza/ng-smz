@@ -6,6 +6,19 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.34 — checkbox com o nome ao lado da caixa e aviso de lista vazia no tema (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor.
+
+### Alterado
+
+- [f13] **Checkbox do formulário: o nome volta para o lado da caixa.** O padrão de `next.32` e `next.33` (nome só em cima da caixa, f6c) é revertido: um checkbox avulso sem opção mostra o nome uma vez, ao lado da caixa (`[x] Usar autenticação do windows *`), como no app legado e nas definições de UI vindas do servidor, que não têm builder por campo. O `*` de obrigatório e os ícones de ajuda e aviso acompanham o nome; a mensagem de validação fica embaixo. Capturas `smz-forms` e `smz-forms-checkbox-label` (claro e escuro) regravadas de propósito.
+
+### Adicionado
+
+- [f13] **`defaults.form.checkbox.labelPosition`** no arquivo de tema: `'inline'` (padrão, nome ao lado da caixa) ou `'above'` (nome em cima, o visual de `next.32`). Precedência: `useLabel(texto)` (nome em cima e o texto próprio ao lado), `hideLabel()` (nome ao lado da caixa), a opção nova do campo `setLabelPosition('inline' | 'above')` (propriedade `labelPosition` de `SmzCheckBoxControl`), o tema e, por fim, `'inline'`. `smzResolveCheckboxLabel` e os tipos `SmzCheckBoxLabelPosition`, `SmzFormDefaults` saem na API pública. A cena `checkbox-label` mostra as duas posições (padrão do componente e tema `'above'`), com campo obrigatório, ajuda e erro.
+- [f14] **Aviso de lista vazia (`smz-data-info`, também no estado vazio do `smz-ui-table` e da árvore)**: grupo novo `dataInfo` com `dataInfo.image.maxWidth` (`250px`, o valor fixo de antes, agora `max-w-ui-data-info-image-max`) e `dataInfo.title.fontSize` (`{layout.heading.h3.fontSize}`, o tamanho que o título já tinha num app com `@ngx-smz/layout`). O título lê o token numa regra de especificidade baixa (`smz-data-info h3`): vence a regra `h3` da casca e perde para regras do app com classe, como antes; por isso nenhuma captura existente muda (na galeria o `h3` do app de demonstração continua valendo). Cena nova `title` na entrada `smz-data-info`, fora da regra de `h3` do demos (marcador `data-smz-gallery-native-headings`). As partes ganham `data-smz-part="image"` e `"title"`.
+
 ### 21.10.0-next.33 — alinhamento de versão (smarza/ng-smz#101)
 
 Sem mudança no core: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/layout` (correções da casca no CHANGELOG do layout).
