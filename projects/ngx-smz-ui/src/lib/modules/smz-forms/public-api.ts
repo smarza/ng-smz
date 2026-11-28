@@ -4,6 +4,7 @@ export * from './smz-forms.config';
 export * from './models/advanced';
 export * from './models/behaviors';
 export * from './models/control-types';
+export * from './models/checkbox-label';
 export * from './models/text-patterns';
 export * from './models/controls';
 export * from './models/smz-forms';

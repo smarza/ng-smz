@@ -16,6 +16,19 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.34 — checkbox do formulário e tokens que o app consumidor ainda pedia (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.34`. Os ids entre colchetes são os do relato do consumidor. O checkbox do formulário (f13) e o aviso de lista vazia (f14) estão no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md): o padrão do checkbox de `next.32` e `next.33` (nome em cima) volta a ser o nome ao lado da caixa, com `defaults.form.checkbox.labelPosition` no tema.
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (padrão = o valor de hoje):
+
+- [f14] `button.sm|md|lg.iconOnly.rounded.height` (padrão `{button.<tamanho>.iconOnly.height}`): a altura do botão arredondado só com ícone, separada da do quadrado (o botão redondo do legado era mais baixo). `iconOnly.height` passa a valer só para o quadrado; a largura dos dois continua em `iconOnly.width`. Cena nova `icon-only-rounded` na entrada `button`.
+- [f13] `defaults.form.checkbox.labelPosition` entra na tabela de `defaults` do `AI.md`, de `docs/design-system/contrato.md` e nas receitas 32 a 34 de `docs/design-system/receitas.md`.
+
+Cenas novas: `button-icon-only-rounded`, `smz-data-info-title`. Capturas regravadas de propósito (win32 regravadas; linux apagadas, a regravar pelo workflow "E2E Demos (Playwright)" com `update_baselines`): `smz-forms` e `smz-forms-checkbox-label` (padrão do checkbox, f13); `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` (contagem do catálogo: 1600 para 1605 tokens de componente); `e2e/layout` `forms-6-*` e a geometria `page-forms-*` (checkbox da página `/forms`). Nenhuma outra captura muda; `dataInfo.*` e `iconOnly.rounded.height` reproduzem o visual de hoje.
+
 ### 21.10.0-next.33 — casca comparada com as telas do `new-athena` no app consumidor (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.33`. As correções da casca (grupo ativo do menu horizontal, gaveta abaixo da topbar, botão "⋮" sem itens, popup do perfil abaixo da topbar) estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); o core só acompanha a versão.

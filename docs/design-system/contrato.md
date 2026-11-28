@@ -120,6 +120,7 @@ Os dois se combinam (`16 / rootFontSize * scale`) e valem para tokens do tipo `d
 | `selectButton` | `size` | `'md'` |
 | `confirmDialog` | `rejectSeverity`, `rejectVariant`, `acceptSeverity` | `'secondary'`, `'outlined'`, `'primary'` |
 | `dialog` | `closeButtonVariant`, `cancelButtonVariant`, `cancelButtonSeverity` | `'text'`, `'outlined'`, sem padrão (vale a severidade padrão do botão) |
+| `form.checkbox` | `labelPosition`: onde fica o nome de um checkbox avulso do formulário do `@ngx-smz/core` (`SmzFormBuilder`, definições de UI do servidor) | `'inline'` (ao lado da caixa); `'above'` põe o nome em cima |
 
 `defaults` não é validado contra o catálogo: uma chave que nenhum componente lê é ignorada sem erro. A tabela acima é a lista do que o código lê hoje.
 
@@ -127,6 +128,11 @@ Em `dialog`:
 
 - `closeButtonVariant` (`'text'` ou `'outlined'`) vale para o botão fechar do `ui-dialog` e da moldura do `SmzDialogService` (usada também pelo `SmzConfirmationService`). A borda da variante `outlined` lê o token `dialog.header.borderColor`, o mesmo do divisor do cabeçalho.
 - `cancelButtonVariant` (`'solid'`, `'outlined'` ou `'text'`) e `cancelButtonSeverity` valem para o botão Cancelar dos diálogos do `@ngx-smz/core` (`SmzDialogBuilder`). Um `builtInButtons.cancelClass` definido no builder de botões (`.cancel().setClass(...)`), em um preset ou em `SmzUiBuilder.setDialogsConfigManually` decide a aparência sozinho, e o tema não é consultado.
+
+Em `form.checkbox`:
+
+- `labelPosition` vale para todos os checkboxes avulsos do formulário (não para o grupo de checkbox). O nome aparece uma vez só, com o `*` de obrigatório e os ícones de ajuda e aviso; a mensagem de validação fica embaixo nas duas posições. Um valor desconhecido é ignorado.
+- O campo vence o tema: `hideLabel()` põe o nome ao lado da caixa; `useLabel(texto)` põe o nome em cima e o texto próprio ao lado; `setLabelPosition('inline' | 'above')` (propriedade `labelPosition` do controle) escolhe a posição só daquele campo. Precedência: `useLabel`, `hideLabel`, `labelPosition` do campo, tema, `'inline'`.
 
 Ordem de precedência, da maior para a menor: input explícito, `SMZ_COMPONENT_DEFAULTS` (fornecido por `provideSmzTheme`), `smzSetComponentDefaults` (chamado pelo builder do core), constante do componente.
 

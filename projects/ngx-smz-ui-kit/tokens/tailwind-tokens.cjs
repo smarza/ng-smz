@@ -44,10 +44,13 @@ module.exports = {
     "ui-badge-overlay": "var(--smz-badge-overlay-height, 1rem)",
     "ui-button-sm": "var(--smz-button-sm-height, var(--smz-control-h-sm))",
     "ui-button-sm-icon-only": "var(--smz-button-sm-icon-only-height, var(--smz-button-sm-height, var(--smz-control-h-sm)))",
+    "ui-button-sm-icon-only-rounded": "var(--smz-button-sm-icon-only-rounded-height, var(--smz-button-sm-icon-only-height, var(--smz-button-sm-height, var(--smz-control-h-sm))))",
     "ui-button-md": "var(--smz-button-md-height, var(--smz-control-h))",
     "ui-button-md-icon-only": "var(--smz-button-md-icon-only-height, var(--smz-button-md-height, var(--smz-control-h)))",
+    "ui-button-md-icon-only-rounded": "var(--smz-button-md-icon-only-rounded-height, var(--smz-button-md-icon-only-height, var(--smz-button-md-height, var(--smz-control-h))))",
     "ui-button-lg": "var(--smz-button-lg-height, var(--smz-control-h-lg))",
     "ui-button-lg-icon-only": "var(--smz-button-lg-icon-only-height, var(--smz-button-lg-height, var(--smz-control-h-lg)))",
+    "ui-button-lg-icon-only-rounded": "var(--smz-button-lg-icon-only-rounded-height, var(--smz-button-lg-icon-only-height, var(--smz-button-lg-height, var(--smz-control-h-lg))))",
     "ui-card-list-item-bullet-size": "var(--smz-card-list-item-bullet-size, 1rem)",
     "ui-card-list-item-image": "var(--smz-card-list-item-image-height, 15rem)",
     "ui-checkbox-box-size": "var(--smz-checkbox-box-size, 1.25rem)",
@@ -116,10 +119,13 @@ module.exports = {
     "ui-badge-overlay": "var(--smz-badge-overlay-height, 1rem)",
     "ui-button-sm": "var(--smz-button-sm-height, var(--smz-control-h-sm))",
     "ui-button-sm-icon-only": "var(--smz-button-sm-icon-only-height, var(--smz-button-sm-height, var(--smz-control-h-sm)))",
+    "ui-button-sm-icon-only-rounded": "var(--smz-button-sm-icon-only-rounded-height, var(--smz-button-sm-icon-only-height, var(--smz-button-sm-height, var(--smz-control-h-sm))))",
     "ui-button-md": "var(--smz-button-md-height, var(--smz-control-h))",
     "ui-button-md-icon-only": "var(--smz-button-md-icon-only-height, var(--smz-button-md-height, var(--smz-control-h)))",
+    "ui-button-md-icon-only-rounded": "var(--smz-button-md-icon-only-rounded-height, var(--smz-button-md-icon-only-height, var(--smz-button-md-height, var(--smz-control-h))))",
     "ui-button-lg": "var(--smz-button-lg-height, var(--smz-control-h-lg))",
     "ui-button-lg-icon-only": "var(--smz-button-lg-icon-only-height, var(--smz-button-lg-height, var(--smz-control-h-lg)))",
+    "ui-button-lg-icon-only-rounded": "var(--smz-button-lg-icon-only-rounded-height, var(--smz-button-lg-icon-only-height, var(--smz-button-lg-height, var(--smz-control-h-lg))))",
     "ui-card-list-item-image": "var(--smz-card-list-item-image-height, 15rem)",
     "ui-color-picker": "var(--smz-color-picker-height, var(--smz-control-h))",
     "ui-date-picker-field": "var(--smz-date-picker-field-height, var(--smz-input-md-height, var(--smz-control-h)))",
@@ -670,6 +676,10 @@ module.exports = {
     ],
     "ui-checkbox-size": [
       "var(--smz-checkbox-font-size, var(--smz-text-md))",
+      "var(--smz-leading)"
+    ],
+    "ui-data-info-title-size": [
+      "var(--smz-data-info-title-font-size, var(--smz-layout-heading-h3-font-size, 1.75rem))",
       "var(--smz-leading)"
     ],
     "ui-date-picker-field-size": [
@@ -2242,6 +2252,7 @@ module.exports = {
     "ui-theme-editor-inspector-highlight-width": "var(--smz-theme-editor-inspector-highlight-border-width, 2px)"
   },
   "maxWidth": {
+    "ui-data-info-image-max": "var(--smz-data-info-image-max-width, 250px)",
     "ui-dialog-max": "var(--smz-dialog-max-width, 95vw)",
     "ui-login-card-max": "var(--smz-login-card-max-width, 28rem)",
     "ui-toast-max": "var(--smz-toast-max-width, 95vw)",

@@ -159,13 +159,20 @@ const buttonClasses = smzVariants({
   defaults: { size: 'md', variant: 'solid', severity: 'primary', rounded: 'false', loading: 'false', iconOnly: 'false' },
   compound: [
     // O padding horizontal só entra no botão com rótulo: no botão só com ícone a largura vem do token próprio.
-    // A altura também: o botão só com ícone (inclusive o arredondado) tem token próprio, que por padrão é a do tamanho.
+    // A altura também: o botão só com ícone tem token próprio, que por padrão é a do tamanho; o arredondado só com
+    // ícone tem outro (`iconOnly.rounded.height`), que por padrão é a do quadrado.
     { when: { iconOnly: 'false', size: 'sm' }, class: 'h-ui-button-sm px-ui-button-sm-x' },
     { when: { iconOnly: 'false', size: 'md' }, class: 'h-ui-button-md px-ui-button-md-x' },
     { when: { iconOnly: 'false', size: 'lg' }, class: 'h-ui-button-lg px-ui-button-lg-x' },
-    { when: { iconOnly: 'true', size: 'sm' }, class: 'h-ui-button-sm-icon-only w-ui-button-sm-icon-only' },
-    { when: { iconOnly: 'true', size: 'md' }, class: 'h-ui-button-md-icon-only w-ui-button-md-icon-only' },
-    { when: { iconOnly: 'true', size: 'lg' }, class: 'h-ui-button-lg-icon-only w-ui-button-lg-icon-only' },
+    { when: { iconOnly: 'true', size: 'sm' }, class: 'w-ui-button-sm-icon-only' },
+    { when: { iconOnly: 'true', size: 'md' }, class: 'w-ui-button-md-icon-only' },
+    { when: { iconOnly: 'true', size: 'lg' }, class: 'w-ui-button-lg-icon-only' },
+    { when: { iconOnly: 'true', rounded: 'false', size: 'sm' }, class: 'h-ui-button-sm-icon-only' },
+    { when: { iconOnly: 'true', rounded: 'false', size: 'md' }, class: 'h-ui-button-md-icon-only' },
+    { when: { iconOnly: 'true', rounded: 'false', size: 'lg' }, class: 'h-ui-button-lg-icon-only' },
+    { when: { iconOnly: 'true', rounded: 'true', size: 'sm' }, class: 'h-ui-button-sm-icon-only-rounded' },
+    { when: { iconOnly: 'true', rounded: 'true', size: 'md' }, class: 'h-ui-button-md-icon-only-rounded' },
+    { when: { iconOnly: 'true', rounded: 'true', size: 'lg' }, class: 'h-ui-button-lg-icon-only-rounded' },
     {
       when: { variant: 'solid', severity: 'primary' },
       class: 'border-ui-button-solid-primary bg-ui-button-solid-primary text-ui-button-solid-primary ' +

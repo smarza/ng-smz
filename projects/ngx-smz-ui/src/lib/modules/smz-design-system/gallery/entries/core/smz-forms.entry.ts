@@ -1,4 +1,6 @@
 import { afterEveryRender, ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
+import { Validators } from '@angular/forms';
+import { SMZ_COMPONENT_DEFAULTS, SmzComponentDefaults } from '@ngx-smz/ui-kit';
 import { SmzFormBuilder } from '../../../../../builders/smz-forms/form-builder';
 import { SimpleEntity } from '../../../../../common/models/simple-named-entity';
 import { FormGroupComponent } from '../../../../smz-forms/features/form-group/form-group.component';
@@ -92,22 +94,84 @@ function selecao(): SmzForm<Resposta> {
     .build());
 }
 
-/** Rótulo do checkbox: o nome aparece uma vez; `useLabel` acrescenta um texto ao lado da caixa e `hideLabel` o leva para lá. */
+/**
+ * Cena `checkbox-label`: o nome do checkbox aparece uma vez. Sem opção, fica ao lado da caixa (ou em cima, com o tema
+ * `defaults.form.checkbox.labelPosition: 'above'`); `setLabelPosition` decide por campo; `hideLabel` o leva para o lado
+ * da caixa e `useLabel` põe um texto próprio ao lado, com o nome em cima. O campo obrigatório mostra `*`, ajuda e erro.
+ */
 function rotuloCheckbox(): SmzForm<Resposta> {
   return semFoco(new SmzFormBuilder<Resposta>()
     .group('Rótulo do checkbox')
       .setLayout('EXTRA_SMALL', 12)
-      .checkbox('aceite', 'Termo de uso (padrão: só o rótulo de cima)', true)
+      .checkbox('aceite', 'Termo de uso (sem opção)', true)
+        .group
+      .checkbox('windows', 'Usar autenticação do windows')
+        .validators().required().custom(Validators.requiredTrue).input
+        .withHelp('Entra com o usuário do domínio, sem pedir senha.').input
         .group
       .checkbox('newsletter', 'Informativos (useLabel: texto ao lado da caixa)', false)
         .useLabel('Quero receber por e-mail')
         .group
-      .checkbox('remoto', 'Trabalho remoto (hideLabel: o nome vai para o lado da caixa)', false)
+      .checkbox('remoto', 'Trabalho remoto (hideLabel: nome ao lado da caixa)', false)
         .hideLabel()
+        .group
+      .checkbox('ferias', 'Férias coletivas (setLabelPosition: above)', false)
+        .setLabelPosition('above')
         .group
       .form
     .build());
 }
+
+/** Monta um formulário da cena `checkbox-label` e marca (uma vez) os controles como tocados, para o erro aparecer. */
+@Component({
+  selector: 'smz-gallery-forms-checkbox-label-form',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NgxSmzFormsModule],
+  host: { class: 'flex w-full' },
+  template: '<smz-form-group #grupo class="w-full" [config]="config" />',
+})
+export class SmzFormsCheckboxLabelFormComponent {
+  protected readonly config: SmzForm<Resposta> = rotuloCheckbox();
+  private readonly grupo = viewChild<FormGroupComponent>('grupo');
+  private tocado = false;
+
+  constructor() {
+    afterEveryRender(() => {
+      const form = this.grupo()?.viewdata?.form;
+
+      if (this.tocado || form == null) return;
+
+      this.tocado = true;
+
+      for (const control of Object.values(form.controls)) {
+        control.markAsTouched();
+        control.updateValueAndValidity();
+      }
+    });
+  }
+}
+
+/** O mesmo formulário com o padrão de tema `defaults.form.checkbox.labelPosition: 'above'`, só neste trecho da árvore. */
+@Component({
+  selector: 'smz-gallery-forms-checkbox-label-above',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SmzFormsCheckboxLabelFormComponent],
+  host: { class: 'flex w-full' },
+  providers: [
+    {
+      provide: SMZ_COMPONENT_DEFAULTS,
+      useFactory: (): SmzComponentDefaults => {
+        const parent = inject(SMZ_COMPONENT_DEFAULTS, { optional: true, skipSelf: true }) ?? {};
+        const form = parent['form'] ?? {};
+        const checkbox = (form['checkbox'] ?? {}) as Record<string, unknown>;
+
+        return { ...parent, form: { ...form, checkbox: { ...checkbox, labelPosition: 'above' } } };
+      },
+    },
+  ],
+  template: '<smz-gallery-forms-checkbox-label-form />',
+})
+export class SmzFormsCheckboxLabelAboveComponent {}
 
 function marcacao(): SmzForm<Resposta> {
   return semFoco(new SmzFormBuilder<Resposta>()
@@ -321,13 +385,16 @@ function extras(): SmzForm<Resposta> {
 @Component({
   selector: 'smz-gallery-smz-forms-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgxSmzFormsModule, SmzGalleryCaseComponent, SmzGallerySectionComponent],
+  imports: [NgxSmzFormsModule, SmzGalleryCaseComponent, SmzGallerySectionComponent, SmzFormsCheckboxLabelFormComponent, SmzFormsCheckboxLabelAboveComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
     @if (scene() === 'checkbox-label') {
-      <smz-gallery-section label="Rótulo do checkbox" [columns]="1">
-        <smz-gallery-case label="padrão, useLabel e hideLabel">
-          <smz-form-group class="w-full" [config]="rotuloCheckbox" />
+      <smz-gallery-section label="Rótulo do checkbox" [columns]="2">
+        <smz-gallery-case label="padrão do componente (inline): sem opção, obrigatório, useLabel, hideLabel, setLabelPosition">
+          <smz-gallery-forms-checkbox-label-form />
+        </smz-gallery-case>
+        <smz-gallery-case label="tema: defaults.form.checkbox.labelPosition 'above'">
+          <smz-gallery-forms-checkbox-label-above />
         </smz-gallery-case>
       </smz-gallery-section>
     } @else if (scene() === 'extras') {
@@ -381,7 +448,6 @@ export class SmzFormsGalleryEntryComponent {
   protected readonly numeros: SmzForm<Resposta> = numeros();
   protected readonly selecao: SmzForm<Resposta> = selecao();
   protected readonly marcacao: SmzForm<Resposta> = marcacao();
-  protected readonly rotuloCheckbox: SmzForm<Resposta> = rotuloCheckbox();
   protected readonly dataCorArquivo: SmzForm<Resposta> = dataCorArquivo();
   protected readonly obrigatorioIntocado: SmzForm<Resposta> = obrigatorioIntocado();
   protected readonly invalido: SmzForm<Resposta> = invalido();

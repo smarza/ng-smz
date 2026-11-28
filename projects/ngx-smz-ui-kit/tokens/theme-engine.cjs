@@ -61,6 +61,7 @@ var SMZ_TOKEN_GALLERY_ENTRIES = {
   "tree-with-details": ["smz-tree-with-details"],
   "dynamic-dialog": ["smz-dialogs", "smz-ui-guides", "smz-export-dialog"],
   "form": ["smz-forms"],
+  "data-info": ["smz-data-info"],
   "export-dialog": ["smz-export-dialog"],
   "dock": ["smz-dock"],
   "messages": ["smz-messages"],
@@ -324,7 +325,10 @@ var size = (name, label, text) => ({
   fontSize: dimension(`{text.${text}}`, `Tamanho de fonte do botão ${label}.`),
   iconOnly: {
     width: dimension(`{control.height.${name}}`, `Largura do botão ${label} que só tem ícone.`),
-    height: dimension(`{button.${name}.height}`, `Altura do botão ${label} que só tem ícone (também o arredondado).`)
+    height: dimension(`{button.${name}.height}`, `Altura do botão ${label} que só tem ícone (quadrado).`),
+    rounded: {
+      height: dimension(`{button.${name}.iconOnly.height}`, `Altura do botão ${label} arredondado (\`rounded\`) que só tem ícone. Padrão: a do quadrado.`)
+    }
   }
 });
 var BUTTON_TOKENS = {
@@ -534,6 +538,16 @@ var CONFIGURATOR_TOKENS = {
   shadow: shadow("0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08)", "Sombra do painel do configurador."),
   label: {
     fontWeight: fontWeight("600", "Peso da fonte dos rótulos das seções do configurador.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/data-info.ts
+var DATA_INFO_TOKENS = {
+  image: {
+    maxWidth: dimension("250px", "Largura máxima da imagem do aviso de lista vazia.")
+  },
+  title: {
+    fontSize: dimension("{layout.heading.h3.fontSize}", "Tamanho de fonte do título (mensagem) do aviso de lista vazia. Padrão: o do título h3 da casca.")
   }
 };
 
@@ -3230,6 +3244,7 @@ var SMZ_COMPONENT_TOKENS = {
   colorPicker: COLOR_PICKER_TOKENS,
   comments: COMMENTS_TOKENS,
   configurator: CONFIGURATOR_TOKENS,
+  dataInfo: DATA_INFO_TOKENS,
   dataView: DATA_VIEW_TOKENS,
   datePicker: DATE_PICKER_TOKENS,
   dialog: DIALOG_TOKENS,

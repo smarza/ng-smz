@@ -268,10 +268,22 @@ export interface SmzRadioControl<T> extends SmzFormsBaseControl
 
 }
 
+/**
+ * Onde fica o nome de um checkbox avulso do formulário: `'inline'` ao lado da caixa (padrão, como no app legado)
+ * ou `'above'` em cima da caixa, como nos demais campos.
+ */
+export type SmzCheckBoxLabelPosition = 'inline' | 'above';
+
 export interface SmzCheckBoxControl extends SmzFormsBaseControl
 {
+    /** Com `label`: texto próprio ao lado da caixa; o nome do campo fica em cima (`useLabel(texto)` do builder). */
     showLabel?: boolean;
     label?: string;
+    /**
+     * Posição do nome deste campo. Sem valor, vale `defaults.form.checkbox.labelPosition` do tema e, sem ele, `'inline'`.
+     * `hideLabel` (nome ao lado da caixa) e `showLabel` (texto próprio ao lado, nome em cima) vencem esta opção.
+     */
+    labelPosition?: SmzCheckBoxLabelPosition;
     defaultValue?: boolean;
 
 }
