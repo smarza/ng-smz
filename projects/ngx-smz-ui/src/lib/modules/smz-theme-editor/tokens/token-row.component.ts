@@ -38,7 +38,7 @@ const TYPE_GLYPH: Record<SmzTokenType, string> = {
         [attr.aria-expanded]="selected()"
         (click)="store.select(token().path)"
       >
-        <span data-smz-part="token-swatch" aria-hidden="true" class="relative grid flex-none place-items-center overflow-hidden border font-ui-mono text-ui-xs text-ui-fg-muted size-ui-theme-editor-swatch-size rounded-ui-theme-editor-swatch border-ui-theme-editor-swatch">
+        <span data-smz-part="token-swatch" aria-hidden="true" class="relative inline-grid flex-none place-items-center overflow-hidden border font-ui-mono text-ui-xs text-ui-fg-muted size-ui-theme-editor-swatch-size rounded-ui-theme-editor-swatch border-ui-theme-editor-swatch">
           @if (token().$type === 'color') {
             <span class="absolute inset-0" [style.background]="swatch()"></span>
           }
