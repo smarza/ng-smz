@@ -215,7 +215,7 @@
 .p-dialog .p-dialog-header-icon {
   width: var(--smz-dynamic-dialog-action-size, 2rem);
   height: var(--smz-dynamic-dialog-action-size, 2rem);
-  border: 0;
+  border: var(--smz-dynamic-dialog-action-border-width, 0) solid var(--smz-dynamic-dialog-action-border-color, var(--smz-line));
   border-radius: var(--smz-dynamic-dialog-action-radius, var(--smz-dialog-action-radius, var(--smz-radius-pill)));
   background: transparent;
   color: var(--smz-dynamic-dialog-action-color, var(--smz-dialog-action-color, var(--smz-fg-muted)));

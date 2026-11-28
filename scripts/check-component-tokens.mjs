@@ -40,11 +40,16 @@ const ROOTS = [
   'projects/ngx-smz-ui-layout/resources/layout',
 ];
 const SKIP = [/[\\/]theme[\\/]/, /[\\/]smz-layouts[\\/]/, /[\\/]scss[\\/](?:extras|layouts)[\\/]/, /\.spec\.ts$/];
+/**
+ * Pecas de `smz-layouts` que continuam vivas fora dos layouts legados: a tela de login (`pages/login` e a casca nova a
+ * usam) e a troca de tenant (componente de `Topbar.menuItems`). Entram na conferencia.
+ */
+const LIVE = [/[\\/]smz-layouts(?:[\\/]features(?:[\\/](?:login|tenant-switch)(?:[\\/].*)?)?)?$/];
 
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
-    if (SKIP.some((pattern) => pattern.test(full))) continue;
+    if (SKIP.some((pattern) => pattern.test(full)) && !LIVE.some((pattern) => pattern.test(full))) continue;
     if (statSync(full).isDirectory()) walk(full, out);
     else if (/\.(ts|html|css|scss)$/.test(name)) out.push(full);
   }

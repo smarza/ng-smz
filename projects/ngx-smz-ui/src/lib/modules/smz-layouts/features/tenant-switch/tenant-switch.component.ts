@@ -15,7 +15,7 @@ import { SmzSelectChangeEvent, SmzSelectComponent, SmzTemplateDirective } from '
 @Component({
   selector: 'smz-tenant-switch',
   imports: [CommonModule, SmzSelectComponent, FormsModule, SmzTemplateDirective],
-  host: { class: 'h-full relative' },
+  host: { class: 'h-full relative min-w-ui-tenant-switch-min' },
   styles: [
     '.smz-tenant-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
   ],

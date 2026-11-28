@@ -390,7 +390,13 @@ O `data.layout` das rotas pai vale para as filhas, e a filha sobrescreve campo a
 @use '@ngx-smz/core/resources/assets/scss/styles.scss';
 ```
 
-Os dois arquivos podem conviver durante a migração: enquanto o CSS do app ainda ler variáveis que só `legacy-layout.scss` define, mantenha os dois imports e remova o legado quando a busca por essas variáveis zerar.
+Os dois arquivos podem conviver durante a migração. Remova `legacy-layout.scss` quando as três condições valerem:
+
+1. **Core em 21.10.0-next.32 ou mais novo.** Até a next.31, o `styles.scss` do core carregava três folhas que liam variáveis legadas: o estilo de preenchimento automático dos campos (`extras/browser.scss`: `--surface-d`, `--text-color`, `--surface-f`), o realce de JSON dos diálogos (`extras/pretty-json.scss`: `--primary-color`, `--surface-400`, `--surface-900`) e `pages/app-exceptions.scss` (`--text-color-secondary`, `--primary-color`). Sem o arquivo legado, os campos preenchidos pelo navegador perdiam borda, fundo e cor do texto. A partir da next.32 as três leem os tokens `--smz-*`; nenhum outro código vivo do core lê variável legada.
+2. **Nenhum layout legado do core em uso** (`smz-ui-athena-layout`, `smz-ui-new-athena-layout`, `smz-ui-hephaestus-layout` e as peças de `smz-layouts`, como o loader global). São eles que leem `--surface-d`, `--primary-color-text`, `--surface-a` e as demais centenas de vezes: os estilos estão embutidos no JavaScript do core, mas só entram na página quando o componente é criado. Contar `var(--surface-d)` no pacote compilado não diz se o app precisa do arquivo.
+3. **O app não lê o vocabulário antigo**: nenhum `var(--…)` da tabela abaixo marcado com "não" no CSS do app, nenhuma classe do preset Tailwind do core que aponta para ele (`bg-surface-a`, `border-surface-d`, `text-text-color`, `bg-primary-color`, `text-primary-color-text`…) nos templates do app e nenhuma regra do app que dependa de `--content-padding`, `--inline-spacing` ou `--border-radius`. Busca sugerida no `src` do app: `var\(--(surface-[a-f0-9]|primary-color-text|surface-section|surface-ground|text-color|content-padding|inline-spacing|border-radius|gray-)` e `-(surface-[a-f]|text-color|primary-color|surface-section)\b`.
+
+As variáveis que `layout.scss` ainda define (coluna "sim") continuam valendo sem o arquivo legado.
 
 ### Variáveis legadas e tokens
 
@@ -600,6 +606,7 @@ Diferenças de comportamento conferidas no código. Não são regressões; avali
 | Efeitos do `RouterDataListenerService` | Fechava diálogos, registrava logs e gravava o título em cada navegação. | Só o título tem substituto (`PageTitleService`). O resto passa para o app. |
 | `[notifications]` | Lista passada por input. | Sino do core, ligado por `showNotifications`. |
 | Dock | `useDock` (sem leitura no código) e `<smz-ui-dock>` no outlet. | Sem equivalente por enquanto; pendente de confirmação de uso. |
+| Título da página e separador na topbar | O `new-athena` não mostrava o título da rota nem o separador depois do logotipo. | Mostra `data.title` da rota e um separador vertical antes do botão voltar e do título. `Topbar.showPageTitle: false` esconde o título e `Topbar.showSeparator: false` esconde o separador; os dois valem `true` por padrão (21.10.0-next.32, ng-smz#101). |
 | Título da página em maiúsculas | O `hephaestus` escrevia o título da topbar em maiúsculas. | Não há token de caixa do texto: o título sai como foi escrito. |
 | Antes da primeira navegação | Os layouts só montavam a topbar depois de ler a rota. | Igual: até a primeira navegação terminar (`NavigationEnd`, ou um `NavigationCancel`/`NavigationError` sem nova navegação), a casca monta só o `router-outlet` e o loader (e o `<ui-toast>`, se configurado); topbar, menu, rodapé, assistência e os slots (`headerExtras*`, `footerExtras`) ainda não existem. Uma rota com `data.layout.mode: 'none'` (login) nunca instancia os slots. `RouteLayoutService.set(...)` encerra a espera. Com `withEnabledBlockingInitialNavigation()` a navegação inicial termina junto com o bootstrap e a tela é a mesma de antes. |
 | Loader durante requisições | O loader global também aparecia enquanto havia requisição HTTP pendente. | O loader da casca cobre a carga inicial (até a primeira navegação ou o `timeout`). Para outros momentos, o app chama `LayoutLoaderService.show()` e `hide()`. |
@@ -650,7 +657,7 @@ A galeria renderiza com o tema aplicado no app, então serve para ver o efeito d
 - [ ] `withLoader()` e `withToast()` chamados se o app dependia do loader e do toast do `smz-ui-outlet`; `<smz-ui-block>` e `<smz-export-dialog>` no componente raiz, se usados.
 - [ ] Fechamento de diálogos e registro de logs em `NavigationEnd` reimplementados, se o app dependia deles.
 - [ ] `data.layout` das rotas sem `mode: 'custom'`; rotas que contavam com o padrão `'2em'` de `contentPadding` conferidas.
-- [ ] `layout.scss` importado; `legacy-layout.scss` removido depois que a busca por variáveis legadas zerar.
+- [ ] `layout.scss` importado; `legacy-layout.scss` removido com core 21.10.0-next.32 ou mais novo, sem layout legado do core em uso e com a busca por variáveis e classes legadas zerada no app (seção [Arquivos](#arquivos)).
 - [ ] Arquivo de tema criado (`defineSmzTheme`, com `extends` de um preset) e aplicado (`SmzUiBuilder.setTheme` ou `provideSmzTheme`).
 - [ ] CSS do app sobre seletores do layout legado convertido em tokens `layout.*`.
 - [ ] `SmzContentTheme`, `ColorSchemaDefinition`, `ThemeManagerService.createCss` e ações `UiAthenaActions`/`UiHephaestusActions` sem uso no app.

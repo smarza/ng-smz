@@ -92,6 +92,23 @@ function selecao(): SmzForm<Resposta> {
     .build());
 }
 
+/** Rótulo do checkbox: o nome aparece uma vez; `useLabel` acrescenta um texto ao lado da caixa e `hideLabel` o leva para lá. */
+function rotuloCheckbox(): SmzForm<Resposta> {
+  return semFoco(new SmzFormBuilder<Resposta>()
+    .group('Rótulo do checkbox')
+      .setLayout('EXTRA_SMALL', 12)
+      .checkbox('aceite', 'Termo de uso (padrão: só o rótulo de cima)', true)
+        .group
+      .checkbox('newsletter', 'Informativos (useLabel: texto ao lado da caixa)', false)
+        .useLabel('Quero receber por e-mail')
+        .group
+      .checkbox('remoto', 'Trabalho remoto (hideLabel: o nome vai para o lado da caixa)', false)
+        .hideLabel()
+        .group
+      .form
+    .build());
+}
+
 function marcacao(): SmzForm<Resposta> {
   return semFoco(new SmzFormBuilder<Resposta>()
     .group('Marcação')
@@ -307,7 +324,13 @@ function extras(): SmzForm<Resposta> {
   imports: [NgxSmzFormsModule, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
-    @if (scene() === 'extras') {
+    @if (scene() === 'checkbox-label') {
+      <smz-gallery-section label="Rótulo do checkbox" [columns]="1">
+        <smz-gallery-case label="padrão, useLabel e hideLabel">
+          <smz-form-group class="w-full" [config]="rotuloCheckbox" />
+        </smz-gallery-case>
+      </smz-gallery-section>
+    } @else if (scene() === 'extras') {
       <smz-gallery-section label="Rótulo com ícones, conteúdo com variáveis e arquivo desabilitado" [columns]="1">
         <smz-gallery-case label="ajuda e aviso no rótulo · content mask habilitado e desabilitado · arquivo desabilitado">
           <smz-form-group class="w-full" [config]="rotulos" />
@@ -358,6 +381,7 @@ export class SmzFormsGalleryEntryComponent {
   protected readonly numeros: SmzForm<Resposta> = numeros();
   protected readonly selecao: SmzForm<Resposta> = selecao();
   protected readonly marcacao: SmzForm<Resposta> = marcacao();
+  protected readonly rotuloCheckbox: SmzForm<Resposta> = rotuloCheckbox();
   protected readonly dataCorArquivo: SmzForm<Resposta> = dataCorArquivo();
   protected readonly obrigatorioIntocado: SmzForm<Resposta> = obrigatorioIntocado();
   protected readonly invalido: SmzForm<Resposta> = invalido();

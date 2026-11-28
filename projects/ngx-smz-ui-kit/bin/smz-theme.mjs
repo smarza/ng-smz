@@ -206,6 +206,7 @@ function migrate(options) {
   const { report } = result;
   console.error(`smz-theme: ${report.converted.light} valor(es) do modo claro e ${report.converted.dark} do escuro convertidos.`);
   for (const item of report.legacy) console.error(`smz-theme: aviso: ${item.name} é uma variável legada; virou ${item.token}.`);
+  for (const item of report.ignoredLegacy) console.error(`smz-theme: aviso: ${item.name} ignorada (${item.mode === 'light' ? 'claro' : 'escuro'}): ${item.winner} define o mesmo token (${item.token}) e vale no lugar dela.`);
   for (const note of report.notes) console.error(`smz-theme: aviso: ${note}`);
   for (const item of report.unknown) console.error(`smz-theme: não convertida: ${item.name}: ${item.value} (em "${item.selector}"; ${item.reason}).`);
   for (const block of report.ignoredBlocks) console.error(`smz-theme: bloco ignorado: "${block.selector}" (${block.variables.join(', ')}). Para um contêiner, use a diretiva [smzTheme].`);

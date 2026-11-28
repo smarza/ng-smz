@@ -23,7 +23,8 @@ interface ShellScene {
  *
  * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
  * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
- * caixa com o mesmo atributo do palco.
+ * caixa com o mesmo atributo do palco. A cena `content-body` acrescenta o que `body` recebe em um app com a casca
+ * (`layout.lineHeight`); nas demais o palco herda a altura de linha da página da galeria.
  */
 @Component({
   selector: 'smz-gallery-layout-shell-entry',
@@ -47,6 +48,25 @@ interface ShellScene {
                 <blockquote>Citação em bloco, com a barra lateral.</blockquote>
                 <hr />
                 <p>Último parágrafo do cartão.</p>
+              </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('content-body') {
+        <smz-gallery-section label="Conteúdo com a altura de linha de body" [columns]="1">
+          <smz-gallery-case label="texto solto e lista com layout.lineHeight, que body recebe em um app com a casca (p e títulos têm altura própria)">
+            <div class="relative max-w-full overflow-hidden border border-ui-line p-8" data-smz-gallery-layout-stage data-smz-gallery-layout-body>
+              <div class="card">
+                <div>
+                  Texto solto do conteúdo, longo o bastante para quebrar em mais de uma linha dentro do cartão e mostrar o espaço
+                  entre as linhas que a casca aplica ao texto que não define altura de linha própria, como células, rótulos e itens de lista.
+                </div>
+                <ul>
+                  <li>Item de lista com a altura de linha herdada</li>
+                  <li>Outro item de lista</li>
+                </ul>
+                <div>Último texto solto do cartão.</div>
               </div>
             </div>
           </smz-gallery-case>

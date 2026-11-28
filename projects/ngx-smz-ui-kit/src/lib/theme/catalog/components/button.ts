@@ -25,6 +25,7 @@ const size = (name: 'sm' | 'md' | 'lg', label: string, text: string): SmzTokenGr
   fontSize: dimension(`{text.${text}}`, `Tamanho de fonte do botão ${label}.`),
   iconOnly: {
     width: dimension(`{control.height.${name}}`, `Largura do botão ${label} que só tem ícone.`),
+    height: dimension(`{button.${name}.height}`, `Altura do botão ${label} que só tem ícone (também o arredondado).`),
   },
 });
 

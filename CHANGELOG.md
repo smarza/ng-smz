@@ -16,6 +16,33 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.32`. Os ids entre colchetes são os do relato do consumidor. O que é da casca está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); tabela, diálogo, árvore, login, formulário e as folhas do core, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (padrão de cada token = o valor de hoje, nenhuma captura existente muda):
+
+- [f10] `checkbox.box.borderWidth` e `radioButton.box.borderWidth` (`1px`), `radioButton.box.checked.background` (`transparent`, fundo do círculo marcado atrás do ponto), `tree.toggler.size` (`1.5rem`) e `button.sm|md|lg.iconOnly.height` (padrão `{button.<tamanho>.height}`): a altura do botão só com ícone, inclusive o arredondado, passa a ter token próprio.
+- [f12] **`smz-theme migrate --overrides`**: o mapa de seletores (`tokens/migration-map.json`, espelhado em `src/lib/theme/generated/migration-map.ts`) cobre os seletores comuns da era PrimeNG que já têm token: tabela (fundo, texto, coluna ordenada, caption, rodapé, carregamento, painel de filtro, paginador dentro da tabela), paginador, árvore (nó, seleção, seta, busca), checkbox e radio (borda, espessura, marcado), botão (tamanhos, só ícone, arredondado, severidades, hover das variantes), diálogo (texto, borda, rodapé, ações) e campo (altura, fonte, placeholder, inválido, desabilitado). De 124 para 208 entradas.
+
+### Corrigido
+
+- [f12] **Tabela listrada**: `.p-datatable-striped .p-datatable-tbody > tr:nth-child(2n)` (e `even`) sugere `table.row.even.background`, e `2n+1`/`odd` sugere `table.row.odd.background`. Antes as duas regras caíam em `table.row.background`, o que pintava todas as linhas.
+- [f12] **`smz-theme migrate <theme.css>`**: quando uma variável legada (por exemplo `--surface-hover`) e uma `--smz-*` (`--smz-color-surface-3`) dão no mesmo token, vale a `--smz-*` em qualquer ordem; a legada aparece no relatório como ignorada (`report.ignoredLegacy`, aviso `... ignorada ...` no CLI), não como convertida. Antes valia a última do arquivo.
+- [f6a] **`ui-tree` com `scrollHeight="flex"`**: o host passa a ocupar a altura do contêiner (`h-full`), e a lista rola por dentro. Antes a raiz tinha `h-full` mas o host não, e uma árvore longa empurrava a página.
+- [f6d] **`ui-listbox` com `listStyle`**: a altura informada (`{ height: '200px' }`) vale. A lista era `flex-1` (base zero) e ignorava `height` dentro do cartão sem altura; agora é `flex-auto`. `max-height` continua igual.
+
+### Capturas regravadas de propósito
+
+- `smz-tree-with-details` (claro e escuro): borda dos painéis com o novo padrão de `treeWithDetails.panel.borderColor` (ver o CHANGELOG do core).
+- `smz-forms` (padrão, claro e escuro): o nome do checkbox aparece uma vez (ver o CHANGELOG do core).
+- `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` e `-tokens-search` (claro e escuro): só a contagem de tokens da árvore e da busca, que subiu com os tokens novos. A cena imprime o tamanho do catálogo; não houve como fixar a contagem sem trocar a árvore inteira da cena por dados de exemplo.
+- `e2e/layout` na página `/forms`: `forms-4` (1200, 992, 576) e `forms-6` (375, 768) e a geometria `page-forms` nas cinco larguras. O checkbox com `useLabel('Label Text')` passa a mostrar esse texto (antes repetia o nome) e as listas (`input-list`) passam a ter a altura configurada, `200px`, que o `ui-listbox` ignorava.
+
+Cenas novas: `layout-shell-content-body`, `layout-topbar-page-title`, `layout-footer-background-padding`, `smz-tables-row-menu-small`, `smz-trees-fill-height`, `smz-forms-checkbox-label`.
+
 ### 21.10.0-next.31 — correções da validação no app consumidor (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.31`. As correções da casca estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md).

@@ -10,7 +10,7 @@ import { LayoutService } from '../service/layout.service';
   imports: [NgTemplateOutlet],
   template: `
 @if (data(); as footer) {
-  <div class="flex items-center justify-between px-0 py-4 gap-4 border-t border-ui-layout-footer">
+  <div class="flex items-center justify-between px-ui-layout-footer-x py-ui-layout-footer-y gap-4 border-t border-ui-layout-footer bg-ui-layout-footer">
     @if (footer.leftLogoPath?.light && !layoutService.isDarkTheme()) {
       <img [src]="footer.leftLogoPath?.light" [alt]="footer.leftLogoPath?.light" class="max-h-7" />
     }
@@ -36,7 +36,7 @@ import { LayoutService } from '../service/layout.service';
       <img [src]="footer.rightLogoPath?.dark" [alt]="footer.rightLogoPath?.dark" class="max-h-7" />
     }
     @for (image of footer.rightSideImages; track $index) {
-      <img [src]="image" alt="" class="hidden lg:block max-h-7 object-contain" [class]="footer.rightSideImageStyleClass ?? 'max-w-24'" data-smz-part="right-image" />
+      <img [src]="image" alt="" class="hidden lg:block min-w-ui-layout-footer-image-min max-h-7 object-contain" [class]="footer.rightSideImageStyleClass ?? 'max-w-24'" data-smz-part="right-image" />
     }
     @if (footer.version) {
       <span class="font-ui-layout-footer text-ui-layout-footer-size leading-5">{{ footer.version }}</span>

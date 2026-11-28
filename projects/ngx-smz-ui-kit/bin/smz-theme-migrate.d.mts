@@ -45,6 +45,8 @@ export type SmzThemeNode =
 export interface SmzMigrateReport {
   converted: { light: number; dark: number };
   legacy: { name: string; token: string }[];
+  /** Variáveis legadas descartadas porque uma `--smz-*` do mesmo token e modo vale no lugar delas (`winner`). */
+  ignoredLegacy: { name: string; token: string; mode: 'light' | 'dark'; winner: string }[];
   unknown: { name: string; value: string; selector: string; reason: string }[];
   ignoredBlocks: { selector: string; variables: string[] }[];
   ignoredDeclarations: number;

@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1576 | 69 |
-| Total | 2218 | |
+| Componente | 1600 | 70 |
+| Total | 2242 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -31,11 +31,11 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`autoComplete`](#c-auto-complete) | 34 | `auto-complete` |
 | [`badge`](#c-badge) | 19 | `badge` |
 | [`blockUi`](#c-block-ui) | 3 | `block-ui` |
-| [`button`](#c-button) | 71 | `button` |
+| [`button`](#c-button) | 74 | `button` |
 | [`card`](#c-card) | 10 | `card` |
 | [`cardList`](#c-card-list) | 27 | `smz-cards` |
 | [`chart`](#c-chart) | 4 | `smz-charts` |
-| [`checkbox`](#c-checkbox) | 15 | `checkbox` |
+| [`checkbox`](#c-checkbox) | 16 | `checkbox` |
 | [`colorPicker`](#c-color-picker) | 8 | `color-picker` |
 | [`comments`](#c-comments) | 1 | `smz-comments` |
 | [`configurator`](#c-configurator) | 3 | `layout-configurator` |
@@ -46,7 +46,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`dock`](#c-dock) | 4 | `smz-dock` |
 | [`document`](#c-document) | 29 | `smz-documents` |
 | [`drawer`](#c-drawer) | 20 | `drawer` |
-| [`dynamicDialog`](#c-dynamic-dialog) | 26 | `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog` |
+| [`dynamicDialog`](#c-dynamic-dialog) | 28 | `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog` |
 | [`easyTable`](#c-easy-table) | 22 | `easy-table` |
 | [`eventTimeline`](#c-event-timeline) | 2 | `smz-timeline` |
 | [`exportDialog`](#c-export-dialog) | 4 | `smz-export-dialog` |
@@ -60,10 +60,10 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`input`](#c-input) | 21 | `input` |
 | [`inputMask`](#c-input-mask) | 13 | `input-mask` |
 | [`inputNumber`](#c-input-number) | 22 | `input-number` |
-| [`layout`](#c-layout) | 83 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`layout`](#c-layout) | 88 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
-| [`login`](#c-login) | 2 | `login` |
+| [`login`](#c-login) | 4 | `login` |
 | [`menu`](#c-menu) | 29 | `menu` |
 | [`message`](#c-message) | 21 | `message` |
 | [`messages`](#c-messages) | 30 | `smz-messages` |
@@ -76,13 +76,13 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`popover`](#c-popover) | 7 | `popover` |
 | [`progressBar`](#c-progress-bar) | 8 | `progress-bar` |
 | [`progressSpinner`](#c-progress-spinner) | 1 | `progress-spinner` |
-| [`radioButton`](#c-radio-button) | 15 | `radio-button` |
+| [`radioButton`](#c-radio-button) | 17 | `radio-button` |
 | [`select`](#c-select) | 37 | `select` |
 | [`selectButton`](#c-select-button) | 24 | `select-button` |
 | [`skeleton`](#c-skeleton) | 3 | `skeleton` |
 | [`splitter`](#c-splitter) | 10 | `splitter` |
 | [`svg`](#c-svg) | 3 | `smz-svg` |
-| [`table`](#c-table) | 73 | `smz-tables` |
+| [`table`](#c-table) | 80 | `smz-tables` |
 | [`tabs`](#c-tabs) | 16 | `tabs` |
 | [`tag`](#c-tag) | 17 | `tag` |
 | [`themeEditor`](#c-theme-editor) | 99 | `smz-theme-editor` |
@@ -91,10 +91,11 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`toggleSwitch`](#c-toggle-switch) | 14 | `toggle-switch` |
 | [`toolbar`](#c-toolbar) | 6 | `toolbar` |
 | [`tooltip`](#c-tooltip) | 41 | `tooltip` |
-| [`tree`](#c-tree) | 43 | `tree` |
+| [`tree`](#c-tree) | 44 | `tree` |
 | [`treeSelect`](#c-tree-select) | 34 | `tree-select` |
 | [`treeTable`](#c-tree-table) | 42 | `tree-table` |
 | [`treeWithDetails`](#c-tree-with-details) | 7 | `smz-tree-with-details` |
+| [`tenantSwitch`](#c-tenant-switch) | 1 | sem entrada na galeria |
 
 ## Camada primitiva
 
@@ -1076,7 +1077,7 @@ Galeria: `block-ui`. Tokens: 3.
 
 ### Componente `button`
 
-Galeria: `button`. Tokens: 71.
+Galeria: `button`. Tokens: 74.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1093,14 +1094,17 @@ Galeria: `button`. Tokens: 71.
 | `button.sm.paddingX` | `--smz-button-sm-padding-x` | dimension | `{control.paddingX.sm}` | Padding horizontal do botão pequeno. |
 | `button.sm.fontSize` | `--smz-button-sm-font-size` | dimension | `{text.sm}` | Tamanho de fonte do botão pequeno. |
 | `button.sm.iconOnly.width` | `--smz-button-sm-icon-only-width` | dimension | `{control.height.sm}` | Largura do botão pequeno que só tem ícone. |
+| `button.sm.iconOnly.height` | `--smz-button-sm-icon-only-height` | dimension | `{button.sm.height}` | Altura do botão pequeno que só tem ícone (também o arredondado). |
 | `button.md.height` | `--smz-button-md-height` | dimension | `{control.height.md}` | Altura do botão padrão. |
 | `button.md.paddingX` | `--smz-button-md-padding-x` | dimension | `{control.paddingX.md}` | Padding horizontal do botão padrão. |
 | `button.md.fontSize` | `--smz-button-md-font-size` | dimension | `{text.md}` | Tamanho de fonte do botão padrão. |
 | `button.md.iconOnly.width` | `--smz-button-md-icon-only-width` | dimension | `{control.height.md}` | Largura do botão padrão que só tem ícone. |
+| `button.md.iconOnly.height` | `--smz-button-md-icon-only-height` | dimension | `{button.md.height}` | Altura do botão padrão que só tem ícone (também o arredondado). |
 | `button.lg.height` | `--smz-button-lg-height` | dimension | `{control.height.lg}` | Altura do botão grande. |
 | `button.lg.paddingX` | `--smz-button-lg-padding-x` | dimension | `{control.paddingX.lg}` | Padding horizontal do botão grande. |
 | `button.lg.fontSize` | `--smz-button-lg-font-size` | dimension | `{text.lg}` | Tamanho de fonte do botão grande. |
 | `button.lg.iconOnly.width` | `--smz-button-lg-icon-only-width` | dimension | `{control.height.lg}` | Largura do botão grande que só tem ícone. |
+| `button.lg.iconOnly.height` | `--smz-button-lg-icon-only-height` | dimension | `{button.lg.height}` | Altura do botão grande que só tem ícone (também o arredondado). |
 | `button.solid.primary.background` | `--smz-button-solid-primary-background` | color | `{color.primary.default}` | Fundo do botão sólido primário. |
 | `button.solid.primary.color` | `--smz-button-solid-primary-color` | color | `{color.primary.contrast}` | Texto e ícone do botão sólido primário. |
 | `button.solid.primary.borderColor` | `--smz-button-solid-primary-border-color` | color | `transparent` | Borda do botão sólido primário. |
@@ -1224,7 +1228,7 @@ Galeria: `smz-charts`. Tokens: 4.
 
 ### Componente `checkbox`
 
-Galeria: `checkbox`. Tokens: 15.
+Galeria: `checkbox`. Tokens: 16.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1237,6 +1241,7 @@ Galeria: `checkbox`. Tokens: 15.
 | `checkbox.box.radius` | `--smz-checkbox-box-radius` | dimension | `0.25rem` | Raio da caixa do checkbox. |
 | `checkbox.box.background` | `--smz-checkbox-box-background` | color | `{color.surface.1}` | Fundo da caixa do checkbox desmarcado. |
 | `checkbox.box.borderColor` | `--smz-checkbox-box-border-color` | color | `{color.line.strong}` | Borda da caixa do checkbox desmarcado. |
+| `checkbox.box.borderWidth` | `--smz-checkbox-box-border-width` | dimension | `1px` | Espessura da borda da caixa do checkbox. |
 | `checkbox.box.duration` | `--smz-checkbox-box-duration` | duration | `{duration.default}` | Duração da transição de cor da caixa do checkbox. |
 | `checkbox.box.checked.background` | `--smz-checkbox-box-checked-background` | color | `{color.primary.default}` | Fundo da caixa do checkbox marcado. |
 | `checkbox.box.checked.borderColor` | `--smz-checkbox-box-checked-border-color` | color | `{color.primary.default}` | Borda da caixa do checkbox marcado. |
@@ -1512,7 +1517,7 @@ Galeria: `drawer`. Tokens: 20.
 
 ### Componente `dynamicDialog`
 
-Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 26.
+Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 28.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1529,6 +1534,8 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 26.
 | `dynamicDialog.title.fontWeight` | `--smz-dynamic-dialog-title-font-weight` | fontWeight | `600` | Peso da fonte do título do diálogo do core. |
 | `dynamicDialog.action.size` | `--smz-dynamic-dialog-action-size` | dimension | `2rem` | Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar). |
 | `dynamicDialog.action.radius` | `--smz-dynamic-dialog-action-radius` | dimension | `{dialog.action.radius}` | Raio dos botões do cabeçalho do diálogo do core. |
+| `dynamicDialog.action.borderColor` | `--smz-dynamic-dialog-action-border-color` | color | `{color.line.default}` | Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`). |
+| `dynamicDialog.action.borderWidth` | `--smz-dynamic-dialog-action-border-width` | dimension | `0` | Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão. |
 | `dynamicDialog.action.color` | `--smz-dynamic-dialog-action-color` | color | `{dialog.action.color}` | Ícone dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.duration` | `--smz-dynamic-dialog-action-duration` | duration | `{dialog.action.duration}` | Duração da transição de cor dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.hover.background` | `--smz-dynamic-dialog-action-hover-background` | color | `{dialog.action.hover.background}` | Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. |
@@ -1858,11 +1865,12 @@ Galeria: `input-number`. Tokens: 22.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 83.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 88.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
 | `layout.fontFamily` | `--smz-layout-font-family` | fontFamily | `'Lato', sans-serif` | Família de fonte da casca, aplicada em `body`. |
+| `layout.lineHeight` | `--smz-layout-line-height` | number | `1.2` | Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. |
 | `layout.duration` | `--smz-layout-duration` | duration | `0.2s` | Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. |
 | `layout.focus.outlineColor` | `--smz-layout-focus-outline-color` | color | `{color.focus}` | Cor do contorno de foco do logotipo e das ações da topbar. |
 | `layout.focus.ringWidth` | `--smz-layout-focus-ring-width` | dimension | `2px` | Espessura do contorno de foco do logotipo e das ações da topbar. |
@@ -1908,6 +1916,10 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.menu.item.active.fontWeight` | `--smz-layout-menu-item-active-font-weight` | fontWeight | `700` | Peso de fonte do item do menu lateral da rota ativa. |
 | `layout.menu.item.toggler.fontSize` | `--smz-layout-menu-item-toggler-font-size` | dimension | `75%` | Tamanho da seta de um item do menu lateral com submenu. |
 | `layout.menu.submenu.radius` | `--smz-layout-menu-submenu-radius` | dimension | `{radius.card}` | Raio da lista de um submenu do menu lateral. |
+| `layout.footer.background` | `--smz-layout-footer-background` | color | `transparent` | Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. |
+| `layout.footer.paddingX` | `--smz-layout-footer-padding-x` | dimension | `0` | Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). |
+| `layout.footer.paddingY` | `--smz-layout-footer-padding-y` | dimension | `1rem` | Espaçamento vertical interno do rodapé. |
+| `layout.footer.image.minWidth` | `--smz-layout-footer-image-min-width` | dimension | `auto` | Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço. |
 | `layout.footer.borderColor` | `--smz-layout-footer-border-color` | color | `{color.line.default}` | Cor da linha superior do rodapé. |
 | `layout.footer.fontSize` | `--smz-layout-footer-font-size` | dimension | `{text.md}` | Tamanho de fonte da versão e do copyright no rodapé. |
 | `layout.footer.fontWeight` | `--smz-layout-footer-font-weight` | fontWeight | `500` | Peso de fonte da versão e do copyright no rodapé. |
@@ -2018,12 +2030,14 @@ Galeria: `listbox`. Tokens: 28.
 
 ### Componente `login`
 
-Galeria: `login`. Tokens: 2.
+Galeria: `login`. Tokens: 4.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
 | `login.page.background` | `--smz-login-page-background` | color | `{color.primary.default}` | Fundo da tela de login, atrás do cartão. |
 | `login.card.background` | `--smz-login-card-background` | color | `{color.surface.2}` | Fundo do cartão de login (logo, formulário e botões). |
+| `login.card.maxWidth` | `--smz-login-card-max-width` | dimension | `28rem` | Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda). |
+| `login.logo.width` | `--smz-login-logo-width` | dimension | `40%` | Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido. |
 
 <a id="c-menu"></a>
 
@@ -2402,7 +2416,7 @@ Galeria: `progress-spinner`. Tokens: 1.
 
 ### Componente `radioButton`
 
-Galeria: `radio-button`. Tokens: 15.
+Galeria: `radio-button`. Tokens: 17.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -2415,7 +2429,9 @@ Galeria: `radio-button`. Tokens: 15.
 | `radioButton.box.radius` | `--smz-radio-button-box-radius` | dimension | `{radius.pill}` | Raio do círculo do radio. |
 | `radioButton.box.background` | `--smz-radio-button-box-background` | color | `{color.surface.1}` | Fundo do círculo do radio desmarcado. |
 | `radioButton.box.borderColor` | `--smz-radio-button-box-border-color` | color | `{color.line.strong}` | Borda do círculo do radio desmarcado. |
+| `radioButton.box.borderWidth` | `--smz-radio-button-box-border-width` | dimension | `1px` | Espessura da borda do círculo do radio. |
 | `radioButton.box.duration` | `--smz-radio-button-box-duration` | duration | `{duration.default}` | Duração da transição de cor do círculo do radio. |
+| `radioButton.box.checked.background` | `--smz-radio-button-box-checked-background` | color | `transparent` | Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão. |
 | `radioButton.box.checked.borderColor` | `--smz-radio-button-box-checked-border-color` | color | `{color.primary.default}` | Borda do círculo do radio selecionado. |
 | `radioButton.box.invalid.borderColor` | `--smz-radio-button-box-invalid-border-color` | color | `{color.danger.default}` | Borda do círculo do radio quando o controle está inválido e sujo. |
 | `radioButton.dot.size` | `--smz-radio-button-dot-size` | dimension | `0.625rem` | Largura e altura do ponto central do radio selecionado. |
@@ -2548,7 +2564,7 @@ Galeria: `smz-svg`. Tokens: 3.
 
 ### Componente `table`
 
-Galeria: `smz-tables`. Tokens: 73.
+Galeria: `smz-tables`. Tokens: 80.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -2558,6 +2574,7 @@ Galeria: `smz-tables`. Tokens: 73.
 | `table.caption.paddingX` | `--smz-table-caption-padding-x` | dimension | `1rem` | Padding horizontal do caption (faixa do título e das ações) e do rodapé de resumo da tabela. |
 | `table.caption.paddingY` | `--smz-table-caption-padding-y` | dimension | `0.75rem` | Padding vertical do caption e do rodapé de resumo da tabela. |
 | `table.caption.fontSize` | `--smz-table-caption-font-size` | dimension | `{table.fontSize}` | Tamanho de fonte do caption (título) e do rodapé de resumo da tabela. |
+| `table.caption.fontWeight` | `--smz-table-caption-font-weight` | fontWeight | `400` | Peso de fonte do caption (título) e do rodapé de resumo da tabela. |
 | `table.caption.background` | `--smz-table-caption-background` | color | `{color.surface.1}` | Fundo do caption e do rodapé de resumo da tabela. |
 | `table.caption.color` | `--smz-table-caption-color` | color | `{color.fg.default}` | Texto do caption (título) e do rodapé de resumo da tabela. |
 | `table.caption.borderColor` | `--smz-table-caption-border-color` | color | `{color.line.default}` | Divisor entre o caption (ou o rodapé de resumo) e a tabela. |
@@ -2617,11 +2634,17 @@ Galeria: `smz-tables`. Tokens: 73.
 | `table.filter.panel.color` | `--smz-table-filter-panel-color` | color | `{color.fg.default}` | Texto do painel de filtro de coluna da tabela. |
 | `table.filter.panel.borderColor` | `--smz-table-filter-panel-border-color` | color | `{color.line.default}` | Borda do painel de filtro de coluna e divisor acima dos seus botões. |
 | `table.filter.panel.shadow` | `--smz-table-filter-panel-shadow` | shadow | `{shadow.overlay}` | Sombra do painel de filtro de coluna da tabela. |
+| `table.paginator.background` | `--smz-table-paginator-background` | color | `transparent` | Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela. |
+| `table.paginator.borderColor` | `--smz-table-paginator-border-color` | color | `{color.line.default}` | Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`). |
+| `table.paginator.borderWidth` | `--smz-table-paginator-border-width` | dimension | `0` | Espessura da linha sob o paginador da tabela. Sem linha por padrão. |
+| `table.paginator.paddingX` | `--smz-table-paginator-padding-x` | dimension | `0` | Padding horizontal do paginador da tabela. |
 | `table.paginator.paddingY` | `--smz-table-paginator-padding-y` | dimension | `0.5rem` | Padding vertical do paginador da tabela. |
 | `table.paginator.color` | `--smz-table-paginator-color` | color | `{color.fg.default}` | Texto do paginador da tabela. |
 | `table.paginator.page.current.background` | `--smz-table-paginator-page-current-background` | color | `color-mix(in srgb, {color.primary.default} 10%, transparent)` | Fundo do botão da página atual no paginador da tabela. |
 | `table.paginator.page.current.color` | `--smz-table-paginator-page-current-color` | color | `{color.primary.default}` | Texto do botão da página atual no paginador da tabela. |
 | `table.paginator.page.current.fontWeight` | `--smz-table-paginator-page-current-font-weight` | fontWeight | `500` | Peso da fonte do botão da página atual no paginador da tabela. |
+| `table.rowMenu.height` | `--smz-table-row-menu-height` | dimension | `{button.sm.height}` | Altura do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela. |
+| `table.rowMenu.color` | `--smz-table-row-menu-color` | color | `{color.fg.default}` | Ícone do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela. |
 | `table.newTag.radius` | `--smz-table-new-tag-radius` | dimension | `0.25rem` | Raio da etiqueta de item novo na coluna de expansão da tabela. |
 | `table.newTag.background` | `--smz-table-new-tag-background` | color | `#22d3ee` | Fundo da etiqueta de item novo na coluna de expansão da tabela. |
 | `table.newTag.color` | `--smz-table-new-tag-color` | color | `#ffffff` | Texto da etiqueta de item novo na coluna de expansão da tabela. |
@@ -2974,7 +2997,7 @@ Galeria: `tooltip`. Tokens: 41.
 
 ### Componente `tree`
 
-Galeria: `tree`. Tokens: 43.
+Galeria: `tree`. Tokens: 44.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -3007,6 +3030,7 @@ Galeria: `tree`. Tokens: 43.
 | `tree.node.selected.color` | `--smz-tree-node-selected-color` | color | `{color.primary.default}` | Texto do nó selecionado da árvore. |
 | `tree.node.drop.ringColor` | `--smz-tree-node-drop-ring-color` | color | `{color.primary.default}` | Anel do nó da árvore que vai receber o nó arrastado como filho. |
 | `tree.dropIndicator.background` | `--smz-tree-drop-indicator-background` | color | `{color.primary.default}` | Linha que mostra onde o nó arrastado será solto, acima ou abaixo de um nó da árvore. |
+| `tree.toggler.size` | `--smz-tree-toggler-size` | dimension | `1.5rem` | Largura e altura do botão de expandir da árvore. |
 | `tree.toggler.radius` | `--smz-tree-toggler-radius` | dimension | `{radius.pill}` | Raio do botão de expandir da árvore. |
 | `tree.toggler.color` | `--smz-tree-toggler-color` | color | `{color.fg.muted}` | Seta do botão de expandir da árvore. |
 | `tree.toggler.duration` | `--smz-tree-toggler-duration` | duration | `{duration.default}` | Duração do giro da seta do botão de expandir da árvore. |
@@ -3127,7 +3151,17 @@ Galeria: `smz-tree-with-details`. Tokens: 7.
 | `treeWithDetails.panel.radius` | `--smz-tree-with-details-panel-radius` | dimension | `0.25rem` | Raio do painel da árvore e do painel de detalhes. |
 | `treeWithDetails.panel.background` | `--smz-tree-with-details-panel-background` | color | `{color.surface.1}` | Fundo do painel da árvore e do painel de detalhes. |
 | `treeWithDetails.panel.color` | `--smz-tree-with-details-panel-color` | color | `{color.fg.default}` | Texto do painel da árvore e do painel de detalhes. |
-| `treeWithDetails.panel.borderColor` | `--smz-tree-with-details-panel-border-color` | color | `{color.fg.default}` | Borda do painel da árvore e do painel de detalhes (hoje a cor do texto). |
+| `treeWithDetails.panel.borderColor` | `--smz-tree-with-details-panel-border-color` | color | `{color.line.default}` | Borda do painel da árvore e do painel de detalhes. |
 | `treeWithDetails.empty.fontSize` | `--smz-tree-with-details-empty-font-size` | dimension | `{text.xl}` | Tamanho de fonte da mensagem de nenhum item selecionado no painel de detalhes. |
 | `treeWithDetails.empty.icon.fontSize` | `--smz-tree-with-details-empty-icon-font-size` | dimension | `3rem` | Tamanho do ícone da mensagem de nenhum item selecionado no painel de detalhes. |
 | `treeWithDetails.empty.icon.color` | `--smz-tree-with-details-empty-icon-color` | color | `#eab308` | Cor do ícone da mensagem de nenhum item selecionado no painel de detalhes. |
+
+<a id="c-tenant-switch"></a>
+
+### Componente `tenantSwitch`
+
+Galeria: sem entrada na galeria. Tokens: 1.
+
+| Caminho | Variável CSS | Tipo | Padrão | Descrição |
+|---|---|---|---|---|
+| `tenantSwitch.minWidth` | `--smz-tenant-switch-min-width` | dimension | `auto` | Largura mínima da troca de tenant (o seletor encolhe até o nome do tenant mais longo sem ela). |

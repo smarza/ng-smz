@@ -253,11 +253,24 @@
 
 /* O paginador da tabela e o ui-paginator do kit: os tokens table.paginator.* valem so dentro da tabela. */
 .p-datatable ui-paginator {
+    padding-left: var(--smz-table-paginator-padding-x, 0);
+    padding-right: var(--smz-table-paginator-padding-x, 0);
+    background: var(--smz-table-paginator-background, transparent);
+    border-bottom: var(--smz-table-paginator-border-width, 0) solid var(--smz-table-paginator-border-color, var(--smz-line));
     --smz-paginator-padding-y: var(--smz-table-paginator-padding-y, 0.5rem);
     --smz-paginator-color: var(--smz-table-paginator-color, var(--smz-fg));
     --smz-paginator-page-current-background: var(--smz-table-paginator-page-current-background, color-mix(in srgb, var(--smz-primary) 10%, transparent));
     --smz-paginator-page-current-color: var(--smz-table-paginator-page-current-color, var(--smz-primary));
     --smz-paginator-page-current-font-weight: var(--smz-table-paginator-page-current-font-weight, 500);
+}
+
+/*
+ * Botao "..." do menu de linha nos tamanhos small e extra-small (botao de texto pequeno so com icone, montado pelo
+ * builder): os tokens table.rowMenu.* entram nas variaveis do botao do kit so dentro da tabela.
+ */
+.p-datatable smz-menu {
+    --smz-button-sm-icon-only-height: var(--smz-table-row-menu-height, var(--smz-button-sm-height, var(--smz-control-h-sm)));
+    --smz-button-text-secondary-color: var(--smz-table-row-menu-color, var(--smz-fg));
 }
 
 .p-datatable-table {
@@ -333,6 +346,7 @@
     font-size: var(--smz-table-caption-font-size, var(--smz-table-font-size, var(--smz-text-md)));
     background: var(--smz-table-caption-background, var(--smz-surface-1));
     color: var(--smz-table-caption-color, var(--smz-fg));
+    font-weight: var(--smz-table-caption-font-weight, 400);
     border-bottom: 1px solid var(--smz-table-caption-border-color, var(--smz-line));
 }
 

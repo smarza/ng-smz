@@ -1830,6 +1830,8 @@ export interface SmzComponentsTheme {
       iconOnly?: {
         /** Largura do botão pequeno que só tem ícone. Padrão: `{control.height.sm}`. Variável CSS: `--smz-button-sm-icon-only-width`. */
         width?: string;
+        /** Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: `{button.sm.height}`. Variável CSS: `--smz-button-sm-icon-only-height`. */
+        height?: string;
       };
     };
     md?: {
@@ -1842,6 +1844,8 @@ export interface SmzComponentsTheme {
       iconOnly?: {
         /** Largura do botão padrão que só tem ícone. Padrão: `{control.height.md}`. Variável CSS: `--smz-button-md-icon-only-width`. */
         width?: string;
+        /** Altura do botão padrão que só tem ícone (também o arredondado). Padrão: `{button.md.height}`. Variável CSS: `--smz-button-md-icon-only-height`. */
+        height?: string;
       };
     };
     lg?: {
@@ -1854,6 +1858,8 @@ export interface SmzComponentsTheme {
       iconOnly?: {
         /** Largura do botão grande que só tem ícone. Padrão: `{control.height.lg}`. Variável CSS: `--smz-button-lg-icon-only-width`. */
         width?: string;
+        /** Altura do botão grande que só tem ícone (também o arredondado). Padrão: `{button.lg.height}`. Variável CSS: `--smz-button-lg-icon-only-height`. */
+        height?: string;
       };
     };
     solid?: {
@@ -2187,6 +2193,8 @@ export interface SmzComponentsTheme {
       background?: string;
       /** Borda da caixa do checkbox desmarcado. Padrão: `{color.line.strong}`. Variável CSS: `--smz-checkbox-box-border-color`. */
       borderColor?: string;
+      /** Espessura da borda da caixa do checkbox. Padrão: `1px`. Variável CSS: `--smz-checkbox-box-border-width`. */
+      borderWidth?: string;
       /** Duração da transição de cor da caixa do checkbox. Padrão: `{duration.default}`. Variável CSS: `--smz-checkbox-box-duration`. */
       duration?: string;
       checked?: {
@@ -2765,6 +2773,10 @@ export interface SmzComponentsTheme {
       size?: string;
       /** Raio dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.radius}`. Variável CSS: `--smz-dynamic-dialog-action-radius`. */
       radius?: string;
+      /** Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`). Padrão: `{color.line.default}`. Variável CSS: `--smz-dynamic-dialog-action-border-color`. */
+      borderColor?: string;
+      /** Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão. Padrão: `0`. Variável CSS: `--smz-dynamic-dialog-action-border-width`. */
+      borderWidth?: string;
       /** Ícone dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.color}`. Variável CSS: `--smz-dynamic-dialog-action-color`. */
       color?: string;
       /** Duração da transição de cor dos botões do cabeçalho do diálogo do core. Padrão: `{dialog.action.duration}`. Variável CSS: `--smz-dynamic-dialog-action-duration`. */
@@ -3394,6 +3406,8 @@ export interface SmzComponentsTheme {
   layout?: {
     /** Família de fonte da casca, aplicada em `body`. Padrão: `'Lato', sans-serif`. Variável CSS: `--smz-layout-font-family`. */
     fontFamily?: string;
+    /** Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. Padrão: `1.2`. Variável CSS: `--smz-layout-line-height`. */
+    lineHeight?: string;
     /** Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: `0.2s`. Variável CSS: `--smz-layout-duration`. */
     duration?: string;
     focus?: {
@@ -3533,6 +3547,16 @@ export interface SmzComponentsTheme {
       };
     };
     footer?: {
+      /** Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: `transparent`. Variável CSS: `--smz-layout-footer-background`. */
+      background?: string;
+      /** Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). Padrão: `0`. Variável CSS: `--smz-layout-footer-padding-x`. */
+      paddingX?: string;
+      /** Espaçamento vertical interno do rodapé. Padrão: `1rem`. Variável CSS: `--smz-layout-footer-padding-y`. */
+      paddingY?: string;
+      image?: {
+        /** Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço. Padrão: `auto`. Variável CSS: `--smz-layout-footer-image-min-width`. */
+        minWidth?: string;
+      };
       /** Cor da linha superior do rodapé. Padrão: `{color.line.default}`. Variável CSS: `--smz-layout-footer-border-color`. */
       borderColor?: string;
       /** Tamanho de fonte da versão e do copyright no rodapé. Padrão: `{text.md}`. Variável CSS: `--smz-layout-footer-font-size`. */
@@ -3795,6 +3819,12 @@ export interface SmzComponentsTheme {
     card?: {
       /** Fundo do cartão de login (logo, formulário e botões). Padrão: `{color.surface.2}`. Variável CSS: `--smz-login-card-background`. */
       background?: string;
+      /** Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda). Padrão: `28rem`. Variável CSS: `--smz-login-card-max-width`. */
+      maxWidth?: string;
+    };
+    logo?: {
+      /** Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido. Padrão: `40%`. Variável CSS: `--smz-login-logo-width`. */
+      width?: string;
     };
   };
   menu?: {
@@ -4577,9 +4607,13 @@ export interface SmzComponentsTheme {
       background?: string;
       /** Borda do círculo do radio desmarcado. Padrão: `{color.line.strong}`. Variável CSS: `--smz-radio-button-box-border-color`. */
       borderColor?: string;
+      /** Espessura da borda do círculo do radio. Padrão: `1px`. Variável CSS: `--smz-radio-button-box-border-width`. */
+      borderWidth?: string;
       /** Duração da transição de cor do círculo do radio. Padrão: `{duration.default}`. Variável CSS: `--smz-radio-button-box-duration`. */
       duration?: string;
       checked?: {
+        /** Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão. Padrão: `transparent`. Variável CSS: `--smz-radio-button-box-checked-background`. */
+        background?: string;
         /** Borda do círculo do radio selecionado. Padrão: `{color.primary.default}`. Variável CSS: `--smz-radio-button-box-checked-border-color`. */
         borderColor?: string;
       };
@@ -4835,6 +4869,8 @@ export interface SmzComponentsTheme {
       paddingY?: string;
       /** Tamanho de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: `{table.fontSize}`. Variável CSS: `--smz-table-caption-font-size`. */
       fontSize?: string;
+      /** Peso de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: `400`. Variável CSS: `--smz-table-caption-font-weight`. */
+      fontWeight?: string;
       /** Fundo do caption e do rodapé de resumo da tabela. Padrão: `{color.surface.1}`. Variável CSS: `--smz-table-caption-background`. */
       background?: string;
       /** Texto do caption (título) e do rodapé de resumo da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-caption-color`. */
@@ -5009,6 +5045,14 @@ export interface SmzComponentsTheme {
       };
     };
     paginator?: {
+      /** Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela. Padrão: `transparent`. Variável CSS: `--smz-table-paginator-background`. */
+      background?: string;
+      /** Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`). Padrão: `{color.line.default}`. Variável CSS: `--smz-table-paginator-border-color`. */
+      borderColor?: string;
+      /** Espessura da linha sob o paginador da tabela. Sem linha por padrão. Padrão: `0`. Variável CSS: `--smz-table-paginator-border-width`. */
+      borderWidth?: string;
+      /** Padding horizontal do paginador da tabela. Padrão: `0`. Variável CSS: `--smz-table-paginator-padding-x`. */
+      paddingX?: string;
       /** Padding vertical do paginador da tabela. Padrão: `0.5rem`. Variável CSS: `--smz-table-paginator-padding-y`. */
       paddingY?: string;
       /** Texto do paginador da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-paginator-color`. */
@@ -5023,6 +5067,12 @@ export interface SmzComponentsTheme {
           fontWeight?: string;
         };
       };
+    };
+    rowMenu?: {
+      /** Altura do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: `{button.sm.height}`. Variável CSS: `--smz-table-row-menu-height`. */
+      height?: string;
+      /** Ícone do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: `{color.fg.default}`. Variável CSS: `--smz-table-row-menu-color`. */
+      color?: string;
     };
     newTag?: {
       /** Raio da etiqueta de item novo na coluna de expansão da tabela. Padrão: `0.25rem`. Variável CSS: `--smz-table-new-tag-radius`. */
@@ -5913,6 +5963,8 @@ export interface SmzComponentsTheme {
       background?: string;
     };
     toggler?: {
+      /** Largura e altura do botão de expandir da árvore. Padrão: `1.5rem`. Variável CSS: `--smz-tree-toggler-size`. */
+      size?: string;
       /** Raio do botão de expandir da árvore. Padrão: `{radius.pill}`. Variável CSS: `--smz-tree-toggler-radius`. */
       radius?: string;
       /** Seta do botão de expandir da árvore. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-tree-toggler-color`. */
@@ -6177,7 +6229,7 @@ export interface SmzComponentsTheme {
       background?: string;
       /** Texto do painel da árvore e do painel de detalhes. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-with-details-panel-color`. */
       color?: string;
-      /** Borda do painel da árvore e do painel de detalhes (hoje a cor do texto). Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-with-details-panel-border-color`. */
+      /** Borda do painel da árvore e do painel de detalhes. Padrão: `{color.line.default}`. Variável CSS: `--smz-tree-with-details-panel-border-color`. */
       borderColor?: string;
     };
     empty?: {
@@ -6190,5 +6242,9 @@ export interface SmzComponentsTheme {
         color?: string;
       };
     };
+  };
+  tenantSwitch?: {
+    /** Largura mínima da troca de tenant (o seletor encolhe até o nome do tenant mais longo sem ela). Padrão: `auto`. Variável CSS: `--smz-tenant-switch-min-width`. */
+    minWidth?: string;
   };
 }

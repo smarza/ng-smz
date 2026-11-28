@@ -6,6 +6,28 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor. O padrão de cada token novo é o valor de hoje.
+
+### Adicionado
+
+- [f10] **Tabela**: `table.paginator.background` (`transparent`), `table.paginator.borderColor` e `table.paginator.borderWidth` (linha sob o paginador; `0` por padrão), `table.paginator.paddingX` (`0`), `table.caption.fontWeight` (`400`) e `table.rowMenu.height`/`table.rowMenu.color` (botão "…" do menu de linha nos tamanhos `small` e `extra-small`). Cena nova `row-menu-small` na entrada `smz-tables`.
+- [f10] **Diálogo do core**: `dynamicDialog.action.borderColor` e `dynamicDialog.action.borderWidth` (borda dos botões fechar, maximizar e minimizar; `0` por padrão).
+- [f10] **Troca de tenant**: `tenantSwitch.minWidth` (`auto`) em `smz-tenant-switch`. O componente só aparece com usuário autenticado e tenants no estado do app, então não tem entrada na galeria (`gallery-entries.ts`, como `access`).
+- [f6b] **Login**: `login.card.maxWidth` (`28rem`, o antigo `md:max-w-md`) e `login.logo.width` (`40%`, o tamanho `medium` que o `SmzLoginBuilder` aplicava por padrão: sem `setLogoSize()`, o logo recebe `w-ui-login-logo`; com ele, a classe do tamanho escolhido, como antes).
+
+### Alterado
+
+- [f11] **`treeWithDetails.panel.borderColor`** passa de `{color.fg.default}` para `{color.line.default}`. Em tema escuro os painéis ganhavam uma borda quase branca. Mudança visual de propósito: capturas `smz-tree-with-details` (claro e escuro) regravadas. O app que quer a borda antiga define `treeWithDetails.panel.borderColor: '{color.fg.default}'` no tema.
+- [f6c] **Checkbox do formulário mostra o nome uma vez**: o `smz-label` de cima e o rótulo ao lado da caixa escreviam o mesmo `name`. Agora o nome fica só em cima; com `hideLabel()` ele vai para o lado da caixa, e `useLabel(texto)` (o opt-in que já existia, `showLabel`/`label`) mostra o texto próprio ao lado da caixa, como o builder sempre pretendeu (antes o texto de `useLabel` era ignorado). Capturas `smz-forms` (claro e escuro) regravadas; cena nova `checkbox-label`.
+
+### Corrigido
+
+- [f6a] **`smz-ui-tree` ocupa a altura do contêiner**: o host passa a `block h-full` e o `ui-tree` interno (`scrollHeight="flex"`) também; com altura no contêiner, a árvore rola por dentro em vez de empurrar a página, como o antigo `scrollHeight="flex"` do PrimeNG. Cena nova `fill-height` na entrada `smz-trees`.
+- [f6d] **Altura do campo de lista** (`input.height` do controle de lista, padrão `200px`) chega ao `ui-listbox`: a lista do kit ignorava a altura de `listStyle` (ver o CHANGELOG raiz).
+- [f7] **Folhas do `styles.scss` do core que liam variáveis legadas**: `extras/browser.scss` (preenchimento automático dos campos: `--surface-d`, `--text-color`, `--surface-f`), `extras/pretty-json.scss` (`--primary-color`, `--surface-400`, `--surface-900`) e `pages/app-exceptions.scss` (`--text-color-secondary`, `--primary-color`) passam a ler `--smz-line`, `--smz-fg`, `--smz-surface-2`, `--smz-primary`, `--smz-fg-subtle` e `--smz-fg-muted`. Com `legacy-layout.scss` o valor é o mesmo; sem ele, os campos preenchidos pelo navegador perdiam borda, fundo e cor do texto. Fora dessas três folhas, todas as leituras de variável legada do core estão nos três layouts legados e nas folhas congeladas (`smz-layouts`, `smz-contents.scss`), que só valem com esses layouts. O guia `docs/design-system/migracao-layout.md` diz quando remover `legacy-layout.scss`.
+
 ### 21.10.0-next.31 — alinhamento de versão (smarza/ng-smz#101)
 
 ### Corrigido

@@ -32,10 +32,10 @@ import { SmzValueAccessor } from '../core/value-accessor';
       />
       <span
         data-smz-part="box"
-        class="inline-flex h-ui-radio-button-box-size w-ui-radio-button-box-size items-center justify-center rounded-ui-radio-button-box border transition-colors
+        class="inline-flex h-ui-radio-button-box-size w-ui-radio-button-box-size items-center justify-center rounded-ui-radio-button-box border-ui-radio-button-box-width transition-colors
           duration-ui-radio-button-box peer-focus-visible:ring-2 peer-focus-visible:ring-ui-radio-button-focus
           group-[.ng-invalid.ng-dirty]/smz-field:border-ui-radio-button-box-invalid"
-        [class]="checked() ? 'border-ui-radio-button-box-checked' : 'border-ui-radio-button-box bg-ui-radio-button-box'"
+        [class]="checked() ? 'border-ui-radio-button-box-checked bg-ui-radio-button-box-checked' : 'border-ui-radio-button-box bg-ui-radio-button-box'"
         [attr.data-state]="checked() ? 'checked' : 'unchecked'"
       >
         @if (checked()) {

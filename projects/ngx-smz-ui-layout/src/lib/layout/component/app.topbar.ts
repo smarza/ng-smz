@@ -45,7 +45,7 @@ export type { TopbarValue } from './app.topbar-profile';
         }
       </div>
       <div class="layout-topbar-left-actions">
-        @if (topbar.showBackButton || pageTitleService.hasTitle()) {
+        @if (separatorVisible()) {
           <span class="topbar-separator"></span>
         }
         @if (topbar.showBackButton && navigationService.canGoBackSignal()) {
@@ -53,7 +53,7 @@ export type { TopbarValue } from './app.topbar-profile';
             <i class="fa-solid fa-arrow-left"></i>
           </button>
         }
-        @if (pageTitleService.hasTitle()) {
+        @if (pageTitleVisible()) {
           <span class="layout-topbar-page-title">
             <span>{{ pageTitleService.title() }}</span>
           </span>
@@ -134,6 +134,15 @@ export class AppTopbar {
   public navigationService: NavigationService = inject(NavigationService);
   public pageTitleService: PageTitleService = inject(PageTitleService);
 
+  /** Título da página (`data.title` da rota) visível: há título e `showPageTitle` não é `false`. */
+  protected readonly pageTitleVisible = computed(() => this.data()?.showPageTitle !== false && this.pageTitleService.hasTitle());
+  /** Separador depois da marca: há botão voltar ou título visível depois dele, e `showSeparator` não é `false`. */
+  protected readonly separatorVisible = computed(() => {
+    const topbar = this.data();
+
+    return topbar?.showSeparator !== false && (topbar?.showBackButton === true || this.pageTitleVisible());
+  });
+
   private readonly themeEditor = inject(SmzThemeEditorLauncher);
   /**
    * Width of the fixed topbar while the theme editor is docked to the side: the viewport minus the panel, so the
@@ -177,6 +186,16 @@ export interface Topbar
 {
   showMenuToggle?: boolean;
   showBackButton?: boolean;
+  /**
+   * Mostra o título da página (`data.title` da rota ativa, `PageTitleService`) depois da marca. Padrão: `true`.
+   * Os layouts antigos (`new-athena`) não mostravam o título: use `false` para reproduzi-los.
+   */
+  showPageTitle?: boolean;
+  /**
+   * Mostra o separador vertical depois da marca. Padrão: `true`, e ele só aparece quando há algo depois dele
+   * (`showBackButton` ou o título da página visível). Com `false`, o separador some mesmo com o botão voltar ou o título.
+   */
+  showSeparator?: boolean;
   /**
    * Shows the `<app-configurator>` shortcut (primary colour, surface, menu mode).
    *

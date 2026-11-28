@@ -42,7 +42,7 @@
 
   .exception-label-error {
     font-size: 5em;
-    color: var(--text-color-secondary);
+    color: var(--smz-fg-muted);
     padding: 0;
   }
 
@@ -56,17 +56,17 @@
     }
 
     &.exception-light {
-        border-bottom: 4px var(--primary-color) solid;
+        border-bottom: 4px var(--smz-primary) solid;
     }
   }
 
   .exception-label-message {
     font-size: 1.4em;
-    color: var(--primary-color);
+    color: var(--smz-primary);
     margin-bottom: 2em;
     padding: 0;
   }
 
   .exception-light {
-    color: var(--primary-color);
+    color: var(--smz-primary);
   }
