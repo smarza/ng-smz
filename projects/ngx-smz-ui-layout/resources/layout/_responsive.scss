@@ -149,5 +149,17 @@
                 display: block;
             }
         }
+
+        /*
+         * Menu horizontal: como no `new-athena`, a gaveta e a máscara começam abaixo da topbar, que continua à vista
+         * com o alternador do menu alcançável. Sem topbar na rota (`layout-topbar-hidden`), valem as regras acima.
+         */
+        &.layout-horizontal:not(.layout-topbar-hidden) {
+            .layout-sidebar,
+            .layout-mask {
+                top: var(--smz-layout-topbar-height, 4rem);
+                height: calc(100% - var(--smz-layout-topbar-height, 4rem));
+            }
+        }
     }
 }

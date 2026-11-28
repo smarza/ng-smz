@@ -16,6 +16,18 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.33 — casca comparada com as telas do `new-athena` no app consumidor (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.33`. As correções da casca (grupo ativo do menu horizontal, gaveta abaixo da topbar, botão "⋮" sem itens, popup do perfil abaixo da topbar) estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); o core só acompanha a versão.
+
+### Adicionado
+
+`@ngx-smz/ui-kit`:
+
+- **`ui-menu.showBelow(event, boundary)`**: abre o popup alinhado na horizontal com o gatilho do evento e com o topo na borda de baixo de `boundary` (a topbar da casca usa para o menu de perfil). O clique no próprio gatilho não conta como clique fora. `show()` e `toggle()` não mudam.
+
+Cena nova: `layout-menu-horizontal-string-links`. Teste novo: `e2e/layout/shell-consumer-regressions.spec.ts`. Nenhuma captura existente regravada.
+
 ### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.32`. Os ids entre colchetes são os do relato do consumidor. O que é da casca está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); tabela, diálogo, árvore, login, formulário e as folhas do core, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
