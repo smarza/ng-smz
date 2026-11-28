@@ -1,7 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs';
+import { ActivatedRouteSnapshot, Event, NavigationCancel, NavigationCancellationCode, NavigationEnd, NavigationError, NavigationSkipped, Router } from '@angular/router';
 
 /**
  * Peças da casca que a rota mostra:
@@ -36,23 +35,44 @@ export interface LayoutRouteData {
 
 const MODES: readonly LayoutRouteMode[] = ['full', 'menu-only', 'topbar-only', 'none'];
 
+/** Layout antes da primeira navegação: só o conteúdo da rota. */
+const PENDING: LayoutRouteData = { mode: 'none' };
+
+/** Cancelamentos seguidos de outra navegação: a casca continua esperando a rota final. */
+const CANCEL_WITH_FOLLOW_UP: readonly NavigationCancellationCode[] = [NavigationCancellationCode.Redirect, NavigationCancellationCode.SupersededByNewNavigation];
+
 /**
  * Layout da rota ativa para o `<app-layout>`. Sem `data.layout` em nenhuma rota, a casca renderiza inteira.
  *
+ * Antes da primeira navegação terminar ({@link pending}) ainda não há rota para ler: o layout vale `mode: 'none'`
+ * e a casca não monta topbar, menu, rodapé nem os slots (só o `router-outlet` e o loader). Assim uma rota inicial
+ * com `data.layout.mode: 'none'` (login) nunca instancia os slots. A espera acaba em `NavigationEnd`,
+ * `NavigationSkipped`, `NavigationError` ou em um `NavigationCancel` que não seja seguido de outra navegação
+ * (redirecionamento ou navegação substituída continuam esperando).
+ *
  * Fora do roteador (testes, galeria, uma tela que precisa trocar a casca sem navegar), {@link set} impõe um layout
- * no lugar do que vem da rota; `set(null)` devolve o controle à rota.
+ * no lugar do que vem da rota, inclusive antes da primeira navegação; `set(null)` devolve o controle à rota.
  */
 @Injectable({ providedIn: 'root' })
 export class RouteLayoutService {
   private readonly router = inject(Router);
 
-  private readonly fromRoute = signal<LayoutRouteData>(this.readRoute());
+  /** `true` depois que a primeira navegação terminou (ou se o roteador já tinha navegado quando o serviço nasceu). */
+  private readonly navigated = signal(this.router.navigated);
+
+  private readonly fromRoute = signal<LayoutRouteData>(this.navigated() ? this.readRoute() : {});
 
   private readonly forced = signal<LayoutRouteData | null>(null);
 
-  /** Layout em vigor, com os padrões preenchidos (`mode: 'full'`, `hideFooter: false`, `contentStyleClass: ''`). */
+  /** Nenhuma navegação terminou e nenhum layout foi imposto com {@link set}: a casca mostra só o conteúdo e o loader. */
+  public readonly pending = computed(() => this.forced() == null && !this.navigated());
+
+  /**
+   * Layout em vigor, com os padrões preenchidos (`mode: 'full'`, `hideFooter: false`, `contentStyleClass: ''`).
+   * Enquanto {@link pending}, vale `mode: 'none'`.
+   */
   public readonly layout = computed<LayoutRouteData>(() => {
-    const data = this.forced() ?? this.fromRoute();
+    const data = this.pending() ? PENDING : (this.forced() ?? this.fromRoute());
 
     return {
       mode: data.mode != null && MODES.includes(data.mode) ? data.mode : 'full',
@@ -69,14 +89,32 @@ export class RouteLayoutService {
   public readonly showFooter = computed(() => this.layout().mode === 'full' && !this.layout().hideFooter);
 
   constructor() {
-    this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd), takeUntilDestroyed())
-      .subscribe(() => this.fromRoute.set(this.readRoute()));
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (this.endsNavigation(event)) {
+        this.fromRoute.set(this.readRoute());
+        this.navigated.set(true);
+      }
+    });
   }
 
   /** Impõe um layout no lugar do `data.layout` da rota; `null` volta a ler a rota. */
   public set(layout: LayoutRouteData | null): void {
     this.forced.set(layout);
+  }
+
+  /** `NavigationEnd` sempre; os demais fins só contam enquanto a primeira navegação não terminou. */
+  private endsNavigation(event: Event): boolean {
+    if (event instanceof NavigationEnd) {
+      return true;
+    }
+    if (this.navigated()) {
+      return false;
+    }
+    if (event instanceof NavigationCancel) {
+      return !CANCEL_WITH_FOLLOW_UP.includes(event.code);
+    }
+
+    return event instanceof NavigationError || event instanceof NavigationSkipped;
   }
 
   /** Junta o `data.layout` da raiz até a rota ativa mais profunda do outlet principal. */

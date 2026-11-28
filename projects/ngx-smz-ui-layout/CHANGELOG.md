@@ -6,6 +6,17 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.31 — correções da validação no app consumidor (smarza/ng-smz#101)
+
+### Corrigido
+
+Relatos da validação no app consumidor (smarza/ng-smz#101):
+
+- **Casca antes da primeira navegação**: o `RouteLayoutService` lia a rota antes de haver rota ativa e a casca caía em `mode: 'full'`; até o primeiro `NavigationEnd` (cerca de 1 s com um guard assíncrono) topbar, sidebar, rodapé e os slots `headerExtras*`/`footerExtras` eram criados, mesmo com a rota inicial em `data.layout.mode: 'none'` (login), e um componente de slot fazia requisição autenticada na tela de login. Agora, enquanto nenhuma navegação terminou (`RouteLayoutService.pending`), a casca monta só o `router-outlet`, o loader e o toast. A espera acaba em `NavigationEnd`, `NavigationSkipped`, `NavigationError` ou em um `NavigationCancel` que não é seguido de outra navegação (redirecionamento e navegação substituída continuam esperando). `RouteLayoutService.set(...)` encerra a espera e continua tendo prioridade. Com `withEnabledBlockingInitialNavigation()` nada muda. Cena nova `pending-navigation` na entrada `layout-shell` da galeria e `e2e/layout/shell-pending-navigation.spec.ts`; nenhuma captura existente mudou.
+- **Folha de menu com `items: []`** (forma dos menus que vêm de uma API e do `MenuHelperService.setMenu` do core) era desenhada como grupo: `<a>` sem `routerLink`, seta de submenu e `<ul>` vazio, e o clique não navegava. O `app-menuitem` só trata como grupo um item com `items.length > 0`, no template e no clique (vale para os menus `static`, `overlay`, `horizontal` e `slim`).
+- **`queryParams` de item de menu como parâmetros de matriz**, como nos layouts do core (`new Navigate([link, item.queryParams])` do `menuItemAction` do `new-athena`): `/query;queryType=Query;group=Piping` em vez de `/query?queryType=Query&group=Piping`, que abria vazias as páginas que leem parâmetros de matriz. A rota ativa desses itens compara os parâmetros de matriz exatamente (`matrixParams: 'exact'`), e itens da mesma rota com parâmetros diferentes deixam de ficar `active-route` juntos; um `routerLinkActiveOptions` do item continua valendo. `routerLink` em texto ou lista. Itens sem `queryParams` não mudam. Cena nova `menu-from-api` na entrada `layout-menu` e `e2e/layout/menu-items-from-api.spec.ts`.
+- **`provideSmzLayoutLogging()` opcional**: sem ele o `<app-layout>` lançava NG0201 (`No provider found for SMZ_LAYOUT_LOGGING_CONFIG`, via `NavigationService` -> `LoggingService`) e a topbar não aparecia. O token `SMZ_LAYOUT_LOGGING_CONFIG` passa a ter um padrão com o log desligado; `provideSmzLayoutLogging()` continua valendo.
+
 ### 21.10.0-next.30 — botão do editor de tema na topbar (smarza/ng-smz#100)
 
 ### Adicionado

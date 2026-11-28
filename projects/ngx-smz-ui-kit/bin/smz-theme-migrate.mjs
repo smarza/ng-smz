@@ -350,16 +350,30 @@ function validateDefinition(engine, root, label) {
 const DARK_SELECTOR = /\.app-dark(?![\w-])|\.dark(?![\w-])|data-smz-mode\s*=\s*["']?dark/;
 const ROOT_SELECTOR = /^(:root|html|body|:host)(?![\w-])/;
 
-function blockMode(rule) {
-  const parts = splitTopLevel(rule.selector, ',');
-  if (parts.some((part) => DARK_SELECTOR.test(part))) return parts.every((part) => DARK_SELECTOR.test(part)) ? 'dark' : null;
-  if (!parts.every((part) => ROOT_SELECTOR.test(part) && !/\s/.test(part.replace(/\[[^\]]*\]/g, '')))) return null;
+/** Modo de um seletor da lista: `dark` (seletor do modo escuro), `light` (raiz sem descendente: `:root`, `html:root`) ou `null`. */
+function selectorMode(part) {
+  if (DARK_SELECTOR.test(part)) return 'dark';
 
-  return /prefers-color-scheme:\s*dark/.test(rule.media) ? 'dark' : 'light';
+  return ROOT_SELECTOR.test(part) && !/\s/.test(part.replace(/\[[^\]]*\]/g, '')) ? 'light' : null;
+}
+
+/**
+ * Modo do bloco: cada seletor da lista é classificado. Só raízes claras: `light`; só seletores escuros (ou
+ * `prefers-color-scheme: dark`): `dark`; raiz clara e escura na mesma lista: `both` (valores dos dois modos).
+ * Um seletor que não é raiz nem modo escuro (`.painel`) faz o bloco inteiro ser ignorado.
+ */
+function blockMode(rule) {
+  const modes = new Set(splitTopLevel(rule.selector, ',').map(selectorMode));
+  if (modes.size === 0 || modes.has(null)) return null;
+  if (/prefers-color-scheme:\s*dark/.test(rule.media)) return 'dark';
+
+  return modes.size === 2 ? 'both' : [...modes][0];
 }
 
 /**
  * Converte um CSS de tema antigo (variáveis `--smz-*` em `:root` e em um bloco escuro) na definição de tema.
+ * Um bloco cuja lista de seletores cobre a raiz clara e a escura (`html:root, html:root.app-dark`) vale para os dois
+ * modos; um valor igual nos dois modos sai uma vez, fora de `light`/`dark`.
  * Devolve `{ definition, source, report }`; `report.unknown` lista o que não foi convertido.
  */
 export function migrateThemeCss(css, { engine, map, name = 'app', exportName = 'appTheme', origin = 'theme.css' }) {
@@ -385,12 +399,16 @@ export function migrateThemeCss(css, { engine, map, name = 'app', exportName = '
       }
       if (legacy != null) report.legacy.push({ name: declaration.property, token: item.path });
       const entry = values.get(item.path) ?? { item };
-      if (entry[mode] != null && entry[`${mode}Source`] !== declaration.property) report.notes.push(`${item.path} (${mode}): definido por ${entry[`${mode}Source`]} e por ${declaration.property}; vale o último.`);
-      entry[mode] = convertValue(declaration.value, context);
-      entry[`${mode}Source`] = declaration.property;
-      if (/var\(/.test(entry[mode])) report.notes.push(`${item.path} (${mode}): "${entry[mode]}" ainda lê uma variável CSS que o mapa não conhece; confira.`);
+      const value = convertValue(declaration.value, context);
+      // Bloco dos dois modos: o valor entra em `light` e em `dark`; iguais, ele sai uma vez fora dos modos.
+      for (const target of mode === 'both' ? MODES : [mode]) {
+        if (entry[target] != null && entry[`${target}Source`] !== declaration.property) report.notes.push(`${item.path} (${target}): definido por ${entry[`${target}Source`]} e por ${declaration.property}; vale o último.`);
+        entry[target] = value;
+        entry[`${target}Source`] = declaration.property;
+        report.converted[target] += 1;
+      }
+      if (/var\(/.test(value)) report.notes.push(`${item.path} (${mode === 'both' ? 'claro e escuro' : mode}): "${value}" ainda lê uma variável CSS que o mapa não conhece; confira.`);
       values.set(item.path, entry);
-      report.converted[mode] += 1;
     }
   }
 

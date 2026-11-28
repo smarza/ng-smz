@@ -35,7 +35,7 @@ import { SmzTemplateDirective, smzFindTemplate } from '@ngx-smz/ui-kit';
             }
         </div>
         <div class="layout-mask animate-fadein"></div>
-        @if (shell.assistance != null) {
+        @if (shell.assistance != null && !routeLayout.pending()) {
           <app-assistance></app-assistance>
         }
         @if (shell.toast != null) {
@@ -61,7 +61,11 @@ export class AppLayout implements OnDestroy {
    */
   public readonly slotTemplates = contentChildren(SmzTemplateDirective);
 
-  /** Layout da rota ativa (`data.layout`): peças visíveis, espaçamento e classes da área de conteúdo. */
+  /**
+   * Layout da rota ativa (`data.layout`): peças visíveis, espaçamento e classes da área de conteúdo. Até a primeira
+   * navegação terminar (`pending`) a casca monta só o `router-outlet`, o loader e o toast: nada de topbar, menu,
+   * rodapé, slots ou assistência.
+   */
   public readonly routeLayout = inject(RouteLayoutService);
 
   /** Peças opcionais da casca (`loader`, `toast`, `assistance`); só são montadas quando configuradas. */

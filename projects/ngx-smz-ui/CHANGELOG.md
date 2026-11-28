@@ -6,6 +6,14 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.31 — alinhamento de versão (smarza/ng-smz#101)
+
+### Corrigido
+
+Relato da validação no app consumidor (smarza/ng-smz#101); a versão também acompanha as correções do kit e do layout:
+
+- **Textos do kit em inglês depois da troca para `<app-layout>`** (painel de filtro da tabela com "Match All", "Starts with", "Add Rule", "Clear"): quem chamava `PrimeConfigService.init()` era o `smz-ui-outlet` dos layouts do core. Agora `NgxSmzUiModule.forRoot` chama na inicialização (`ENVIRONMENT_INITIALIZER`), e a tradução do `SmzUiBuilder`, os modos de filtro e os filtros próprios do core valem sem layout. `init()` só regrava os mesmos valores: apps e layouts antigos que ainda o chamam não veem diferença. `PrimeConfigService` passa a obter `SmzFilterService` por `inject()` (o construtor não recebe mais parâmetro). `LayoutUiActions.Initialize` continua manual e não é necessário com a casca nova (ver `docs/design-system/migracao-layout.md`, passo 3).
+
 ### 21.10.0-next.30 — editor de tema e tema de usuário final (smarza/ng-smz#100)
 
 ### Adicionado

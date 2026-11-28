@@ -71,6 +71,60 @@ describe('smz-theme migrate <theme.css>', () => {
     const media = migrateThemeCss('@media (prefers-color-scheme: dark) { :root { --smz-color-primary: 1 2 3; } }', { engine, map });
     expect(media.definition).toEqual({ name: 'app', semantic: { dark: { color: { primary: { default: '#010203' } } } } });
   });
+
+  // Relatos da validação no app consumidor (smarza/ng-smz#101).
+  it('converte um bloco cuja lista de seletores cobre os dois modos, fora de light/dark', () => {
+    const css = `
+html:root, html:root.app-dark, html:root.dark, html:root[data-smz-mode='dark'] {
+  --smz-color-primary: 151 12 16;
+  --smz-color-surface-0: 241 242 247;
+  --smz-radius-control: 4px;
+}`;
+    const both = migrateThemeCss(css, { engine, map });
+    expect(both.definition).toEqual({
+      name: 'app',
+      semantic: { color: { primary: { default: '#970c10' }, surface: { 0: '#f1f2f7' } }, radius: { control: '4px' } },
+    });
+    expect(both.report.ignoredBlocks).toEqual([]);
+    expect(both.report.converted).toEqual({ light: 3, dark: 3 });
+    expect(() => engine.defineSmzTheme(both.definition)).not.toThrow();
+  });
+
+  it('em um bloco claro e um escuro, escreve uma vez fora dos modos o valor igual nos dois', () => {
+    const css = `
+:root {
+  --smz-color-primary: 151 12 16;
+  --smz-color-surface-0: 241 242 247;
+  --smz-radius-control: 4px;
+}
+html:root.app-dark {
+  --smz-color-primary: 229 111 116;
+  --smz-color-surface-0: 241 242 247;
+}`;
+    expect(migrateThemeCss(css, { engine, map }).definition).toEqual({
+      name: 'app',
+      semantic: {
+        color: { surface: { 0: '#f1f2f7' } },
+        radius: { control: '4px' },
+        light: { color: { primary: { default: '#970c10' } } },
+        dark: { color: { primary: { default: '#e56f74' } } },
+      },
+    });
+
+    // Bloco dos dois modos seguido de um bloco escuro: o escuro sobrescreve só o modo escuro.
+    const cascade = migrateThemeCss(':root, .dark { --smz-color-primary: 1 2 3; } .dark { --smz-color-primary: 4 5 6; }', { engine, map });
+    expect(cascade.definition).toEqual({ name: 'app', semantic: { light: { color: { primary: { default: '#010203' } } }, dark: { color: { primary: { default: '#040506' } } } } });
+  });
+
+  it('mantém o comportamento anterior: :root sozinho só no claro, lista com seletor que não é raiz ignorada', () => {
+    const light = migrateThemeCss(':root { --smz-color-primary: 151 12 16; --smz-radius-control: 4px; }', { engine, map });
+    expect(light.definition).toEqual({ name: 'app', semantic: { radius: { control: '4px' }, light: { color: { primary: { default: '#970c10' } } } } });
+    expect(light.report.converted).toEqual({ light: 2, dark: 0 });
+
+    const mixed = migrateThemeCss(':root, .painel { --smz-color-primary: 1 2 3; }', { engine, map });
+    expect(mixed.definition).toEqual({ name: 'app' });
+    expect(mixed.report.ignoredBlocks).toEqual([{ selector: ':root, .painel', variables: ['--smz-color-primary'] }]);
+  });
 });
 
 describe('smz-theme migrate --overrides', () => {

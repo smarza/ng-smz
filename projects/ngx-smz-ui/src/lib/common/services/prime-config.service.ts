@@ -12,7 +12,12 @@ export class PrimeConfigService {
 
   private readonly smzLocale = inject(SmzLocaleService);
 
-  constructor(private filterUtils: SmzFilterService) { }
+  private readonly filterUtils = inject(SmzFilterService);
+
+  /**
+   * Registra os filtros do core e aplica os modos de filtro e a tradução do `SmzUiBuilder` no kit. Já roda na
+   * inicialização por `NgxSmzUiModule.forRoot`; chamar de novo só regrava os mesmos valores.
+   */
   public init(): void {
     this.filters();
     this.setFilterMatchModeOptions();

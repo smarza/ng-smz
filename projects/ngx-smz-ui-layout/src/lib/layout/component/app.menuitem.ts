@@ -1,5 +1,5 @@
 import { Component, HostBinding, Input, OnInit, OnDestroy, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { IsActiveMatchOptions, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -7,6 +7,31 @@ import { CommonModule } from '@angular/common';
 import { LayoutService } from '../service/layout.service';
 import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 import { MenuFlyoutController, menuDesktopViewport, menuFlyoutLevel } from './menu-flyout';
+
+const DEFAULT_ACTIVE_OPTIONS: IsActiveMatchOptions = { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' };
+
+/** Itens com `queryParams` (parâmetros de matriz): itens da mesma rota com parâmetros diferentes não ficam ativos juntos. */
+const MATRIX_ACTIVE_OPTIONS: IsActiveMatchOptions = { ...DEFAULT_ACTIVE_OPTIONS, matrixParams: 'exact' };
+
+export interface MenuItemLink {
+  /** Valor do `[routerLink]`. */
+  commands: string | readonly unknown[] | null | undefined;
+  /** Valor do `[queryParams]`: `undefined` quando os parâmetros do item vão como parâmetros de matriz. */
+  queryParams: Record<string, unknown> | undefined;
+  /** Opções de rota ativa quando o item não define `routerLinkActiveOptions`. */
+  activeOptions: IsActiveMatchOptions;
+}
+
+/** Link de um item final: `routerLink` (texto ou lista) mais os `queryParams` como parâmetros de matriz. */
+function menuItemLink(item: SmzUiMenuItem): MenuItemLink {
+  if (item.queryParams == null || item.routerLink == null) {
+    return { commands: item.routerLink as MenuItemLink['commands'], queryParams: (item.queryParams as Record<string, unknown> | null) ?? undefined, activeOptions: DEFAULT_ACTIVE_OPTIONS };
+  }
+  const link = item.routerLink as string | readonly unknown[];
+  const segments: readonly unknown[] = typeof link === 'string' ? [link] : link;
+
+  return { commands: [...segments, item.queryParams as Record<string, unknown>], queryParams: undefined, activeOptions: MATRIX_ACTIVE_OPTIONS };
+}
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -17,38 +42,35 @@ import { MenuFlyoutController, menuDesktopViewport, menuFlyoutLevel } from './me
           @if (root && item.visible !== false) {
             <div class="layout-menuitem-root-text">{{ item.label }}</div>
           }
-          @if ((!item.routerLink || item.items) && item.visible !== false) {
+          @if ((!item.routerLink || hasChildren) && item.visible !== false) {
             <a [attr.href]="item.url" (click)="itemClick($event)" [ngClass]="item.styleClass" [attr.target]="item.target" tabindex="0" smzRipple>
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>
-              @if (item.items) {
+              @if (hasChildren) {
                 <i class="fa-solid fa-fw fa-angle-down layout-submenu-toggler"></i>
               }
             </a>
           }
-          @if (item.routerLink && !item.items && item.visible !== false) {
+          @if (item.routerLink && !hasChildren && item.visible !== false) {
             <a
               (click)="itemClick($event)"
               [ngClass]="item.styleClass"
-              [routerLink]="item.routerLink"
+              [routerLink]="link.commands"
               routerLinkActive="active-route"
-              [routerLinkActiveOptions]="item.routerLinkActiveOptions || { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"
+              [routerLinkActiveOptions]="item.routerLinkActiveOptions || link.activeOptions"
               [fragment]="item.fragment"
               [queryParamsHandling]="item.queryParamsHandling"
               [preserveFragment]="item.preserveFragment"
               [skipLocationChange]="item.skipLocationChange"
               [replaceUrl]="item.replaceUrl"
               [state]="item.state"
-              [queryParams]="item.queryParams"
+              [queryParams]="link.queryParams"
               [attr.target]="item.target"
               tabindex="0"
               smzRipple
               >
               <i [ngClass]="item.icon" class="layout-menuitem-icon"></i>
               <span class="layout-menuitem-text">{{ item.label }}</span>
-              @if (item.items) {
-                <i class="fa-solid fa-fw fa-angle-down layout-submenu-toggler"></i>
-              }
             </a>
           }
 
@@ -56,7 +78,7 @@ import { MenuFlyoutController, menuDesktopViewport, menuFlyoutLevel } from './me
             <span class="layout-menuitem-flyout-label">{{ item.label }}</span>
           }
 
-          @if (item.items && item.visible !== false) {
+          @if (hasChildren && item.visible !== false) {
             <ul [@children]="submenuAnimation">
               @for (child of item.items; track child; let i = $index) {
                 @if (child.visible !== false) {
@@ -114,6 +136,8 @@ export class AppMenuitem implements OnInit, OnDestroy {
   private readonly desktop = menuDesktopViewport();
 
   private readonly subscriptions = new Subscription();
+
+  private linkCache: { item: SmzUiMenuItem; routerLink: unknown; queryParams: unknown; link: MenuItemLink } | null = null;
 
   constructor(
     public router: Router,
@@ -174,8 +198,31 @@ export class AppMenuitem implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * O item é um grupo só com filhos de verdade: `items: []` (folha vinda de uma API ou do `MenuHelperService.setMenu`
+   * do core) é item final, com `routerLink`.
+   */
+  public get hasChildren(): boolean {
+    return (this.item.items?.length ?? 0) > 0;
+  }
+
+  /**
+   * Destino do link. Com `queryParams`, os parâmetros vão como parâmetros de matriz do último segmento
+   * (`/query;queryType=Query`), como nos layouts do core (`new Navigate([link, item.queryParams])`), e a rota ativa
+   * compara esses parâmetros exatamente. Sem `queryParams`, o link é o `routerLink` do item, como antes.
+   */
+  public get link(): MenuItemLink {
+    if (this.linkCache?.item !== this.item || this.linkCache.routerLink !== this.item.routerLink || this.linkCache.queryParams !== this.item.queryParams) {
+      this.linkCache = { item: this.item, routerLink: this.item.routerLink, queryParams: this.item.queryParams, link: menuItemLink(this.item) };
+    }
+
+    return this.linkCache.link;
+  }
+
   public updateActiveStateFromRoute(): void {
-    const activeRoute = this.router.isActive((this.item.routerLink as string[])[0], { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' });
+    const activeRoute = this.item.queryParams != null
+      ? this.router.isActive(this.router.createUrlTree([...(this.link.commands as readonly unknown[])]), MATRIX_ACTIVE_OPTIONS)
+      : this.router.isActive((this.item.routerLink as string[])[0], DEFAULT_ACTIVE_OPTIONS);
 
     if (activeRoute) {
       this.layoutService.onMenuStateChange({ key: this.key, routeEvent: true });
@@ -195,7 +242,7 @@ export class AppMenuitem implements OnInit, OnDestroy {
     }
 
     // toggle active state
-    if (this.item.items) {
+    if (this.hasChildren) {
       this.active = !this.active;
 
       if (this.flyout) {

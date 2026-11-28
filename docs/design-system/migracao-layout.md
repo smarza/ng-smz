@@ -8,6 +8,8 @@ Escrito a partir do código do branch `feat/89-ds-4-layout` (issue #99). Os nome
 
 Os três layouts do core ficaram fora do contrato de tema do Design System: continuam lendo as variáveis antigas (`--surface-a`, `--text-color`…) por alias e não respondem ao arquivo de tema. A casca de `@ngx-smz/layout` lê os tokens `layout.*` do tema, então cor, largura e tipografia da casca passam a ser definidas no mesmo arquivo que o resto do app. Na migração mudam o componente da casca (`<smz-ui-*-layout>` vira `<app-layout>`), a configuração (`SmzLayoutsConfig` e `NewAthenaLayout`/`AthenaLayout`/`HephaestusLayout` viram signals entregues a `configureSmzUILayout()`), o estado (NGXS vira signals em `LayoutService`), as folhas de estilo e a forma de tematizar. Não mudam as rotas do app, a chave `data.layout` das rotas, os nomes dos slots `smzTemplate`, o modelo do menu (`SmzUiMenuItem[]`) nem os demais módulos do core (formulários, tabelas, diálogos, autenticação).
 
+No menu, os `queryParams` de um item com `routerLink` vão como parâmetros de matriz (`/query;queryType=Query;group=Piping`), como nos layouts do core, e o item só fica ativo com os mesmos parâmetros. Um item com `items: []` é item final, como um sem `items`.
+
 ### Calendário de remoção
 
 | Quando | O que acontece |
@@ -134,7 +136,37 @@ Métodos do builder (`SmzUILayoutProvisionBuilder`):
 
 `provideSmzUILayout(initializers, resolveHasClaim?)` é a forma antiga e equivale a `withFeatures` + `withMenuAuthorization`.
 
+`provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }])` é opcional: liga e ajusta os logs da casca (`LoggingConfig`: `enabled`, `level`, `restrictedScopes`). Sem ele o log fica desligado e a casca funciona do mesmo jeito (até a `21.10.0-next.30`, a falta dele lançava NG0201 e a topbar não aparecia).
+
 A chamada `.layouts(smzLayoutsConfig)` do `SmzUiBuilder` continua existindo: outras partes do core ainda leem `GlobalInjector.config.layouts` (por exemplo `LayoutUiActions.Initialize`). Nesta etapa sai só o módulo do layout; os campos de `SmzLayoutsConfig` que a casca usava passam para os signals conforme a tabela da próxima seção.
+
+O que os layouts do core faziam ao nascer e quem faz agora:
+
+| Antes (layout do core) | Depois |
+|---|---|
+| `PrimeConfigService.init()` no `smz-ui-outlet`: tradução do `SmzUiBuilder` nos textos do kit (filtro da tabela, calendário) e filtros do core | Automático desde a `21.10.0-next.31`: `NgxSmzUiModule.forRoot` chama na inicialização. Até a `next.30`, sem a chamada os textos do kit saíam em inglês ("Match All", "Add Rule"). Chamar de novo não muda nada. |
+| `UiLocalizationDbActions.SetLocales`/`SetCurrent` no `smz-ui-outlet`, com `rbkUtils.uiLocalization.isEnabled` | No inicializador do app, só se o app usa `uiLocalization`. |
+| `LayoutUiActions.Initialize` no componente do layout: estado NGXS `layout` (nome, logotipo, loader, toast, assistência) e `SetColorSchema`, que grava as variáveis da paleta antiga no `<html>` | Não é necessário com a casca nova. Dispare só se o app ainda lê `LayoutUiSelectors` desse estado; ele regrava as variáveis da paleta antiga. |
+
+Inicializador completo de um app migrado (o perfil da topbar está na seção 5):
+
+```ts
+provideAppInitializer(() => {
+  const store = inject(Store);
+
+  // Só se o app monta o menu com `MenuHelperService.setMenu`: mantém `appSidebar` atualizado. Sem ele, o app preenche `appSidebar`.
+  inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar);
+
+  // Só com `rbkUtils.uiLocalization.isEnabled` (antes, o smz-ui-outlet fazia isto).
+  const localization = GlobalInjector.config.rbkUtils.uiLocalization;
+  if (localization?.isEnabled) {
+    store.dispatch(new UiLocalizationDbActions.SetLocales(localization.locales));
+    store.dispatch(new UiLocalizationDbActions.SetCurrent(localization.current));
+  }
+
+  // Não é mais preciso: `inject(PrimeConfigService).init()` (automático) nem `new LayoutUiActions.Initialize()`.
+}),
+```
 
 ### 4. Trocar o componente
 
@@ -569,6 +601,7 @@ Diferenças de comportamento conferidas no código. Não são regressões; avali
 | `[notifications]` | Lista passada por input. | Sino do core, ligado por `showNotifications`. |
 | Dock | `useDock` (sem leitura no código) e `<smz-ui-dock>` no outlet. | Sem equivalente por enquanto; pendente de confirmação de uso. |
 | Título da página em maiúsculas | O `hephaestus` escrevia o título da topbar em maiúsculas. | Não há token de caixa do texto: o título sai como foi escrito. |
+| Antes da primeira navegação | Os layouts só montavam a topbar depois de ler a rota. | Igual: até a primeira navegação terminar (`NavigationEnd`, ou um `NavigationCancel`/`NavigationError` sem nova navegação), a casca monta só o `router-outlet` e o loader (e o `<ui-toast>`, se configurado); topbar, menu, rodapé, assistência e os slots (`headerExtras*`, `footerExtras`) ainda não existem. Uma rota com `data.layout.mode: 'none'` (login) nunca instancia os slots. `RouteLayoutService.set(...)` encerra a espera. Com `withEnabledBlockingInitialNavigation()` a navegação inicial termina junto com o bootstrap e a tela é a mesma de antes. |
 | Loader durante requisições | O loader global também aparecia enquanto havia requisição HTTP pendente. | O loader da casca cobre a carga inicial (até a primeira navegação ou o `timeout`). Para outros momentos, o app chama `LayoutLoaderService.show()` e `hide()`. |
 | Formatos de logotipo | Quatro (`horizontal`, `vertical`, `typo`, `icon`). | Um por modo (`logoPath.light`, `logoPath.dark`). |
 | `important: true` do preset Tailwind do core | Ligado. | Continua ligado até a 22.0. A migração do layout não muda isso; utilitários seguem saindo com `!important`. |
@@ -597,9 +630,9 @@ Entradas `layout-*` (`LAYOUT_GALLERY_MANIFEST`), abertas em `design-system/galle
 
 | Entrada | Cenas |
 |---|---|
-| `layout-shell` | `static-inactive`, `overlay`, `overlay-active`, `no-sidebar`, `menu-horizontal`, `menu-slim`, `sidebar-width`, `content`, `preloader`, `loader`, `loader-square`, `route-full`, `route-topbar-only`, `route-menu-only`, `assistance` |
+| `layout-shell` | `static-inactive`, `overlay`, `overlay-active`, `no-sidebar`, `menu-horizontal`, `menu-slim`, `sidebar-width`, `content`, `preloader`, `loader`, `loader-square`, `route-full`, `route-topbar-only`, `route-menu-only`, `assistance`, `pending-navigation` |
 | `layout-topbar` | `slots`, `profile`, `notifications` |
-| `layout-menu` | `horizontal`, `horizontal-open`, `slim`, `slim-hover`, `widths` |
+| `layout-menu` | `horizontal`, `horizontal-open`, `slim`, `slim-hover`, `widths`, `menu-from-api` |
 | `layout-footer` | `texts-and-images`, `slot` |
 | `layout-errors` | `error-buttons`, `access`, `notfound`, `notfound-links` |
 
