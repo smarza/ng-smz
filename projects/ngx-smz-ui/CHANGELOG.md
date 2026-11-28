@@ -6,6 +6,10 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.33 — alinhamento de versão (smarza/ng-smz#101)
+
+Sem mudança no core: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/layout` (correções da casca no CHANGELOG do layout).
+
 ### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor. O padrão de cada token novo é o valor de hoje.

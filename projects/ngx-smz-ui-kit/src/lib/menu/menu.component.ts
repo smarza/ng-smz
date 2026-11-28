@@ -179,6 +179,18 @@ export class SmzMenuListComponent implements OnDestroy {
     this.open(anchor, anchor);
   }
 
+  /**
+   * Abre o popup alinhado na horizontal com o gatilho do evento, mas abaixo de `boundary` (uso tipico: a barra que
+   * contem o gatilho, como a topbar da casca): o painel comeca na borda de baixo de `boundary`, nao na do gatilho.
+   * Um novo clique no gatilho nao conta como clique fora; quem chama alterna com `visible` e `hide()`.
+   */
+  public showBelow(event: Event, boundary: Element): void {
+    const trigger = (event.currentTarget as Element | null) ?? (event.target as Element | null) ?? this.host.nativeElement;
+    const triggerRect = trigger.getBoundingClientRect();
+    const boundaryRect = boundary.getBoundingClientRect();
+    this.open({ x: triggerRect.left, y: boundaryRect.top, width: triggerRect.width, height: boundaryRect.height }, trigger);
+  }
+
   /** Abre o popup nas coordenadas da tela (uso tipico: menu de contexto). */
   public showAt(x: number, y: number): void {
     this.open({ x, y, width: 0, height: 0 }, undefined);

@@ -6,6 +6,21 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.33 — casca comparada com as telas do `new-athena` no app consumidor (smarza/ng-smz#101)
+
+Diferenças vistas na comparação de capturas do app migrado do `new-athena` (menu horizontal). Nenhuma captura existente da galeria muda; as regras novas valem abaixo de 992px ou com um popup aberto, estados que as capturas não tinham.
+
+### Corrigido
+
+- **Menu horizontal: grupo da rota ativa.** Com `routerLink` em texto (`'/templates'`), `AppMenuitem` lia `routerLink[0]` (`'/'`) para saber se a rota era a do item: na home todos esses itens contavam como ativos e o último grupo ficava destacado; na própria rota, nenhum. O item agora monta o destino a partir dos mesmos comandos do link (texto ou lista, com os `queryParams` como parâmetros de matriz) e usa as opções do `routerLinkActive` (`routerLinkActiveOptions` do item, também na forma `{ exact }`). Cena nova `horizontal-string-links` na entrada `layout-menu`; teste em `e2e/layout/shell-consumer-regressions.spec.ts`.
+- **Gaveta do menu horizontal abaixo de 992px.** A gaveta e a máscara cobriam a topbar, alternador incluído. No menu `horizontal`, como no `new-athena`, elas começam abaixo da topbar (`layout.topbar.height`), que continua à vista e clicável; rota sem topbar mantém a gaveta na altura toda. Os outros modos não mudam. Linha nova em "O que muda de propósito" do guia de migração.
+- **Botão "⋮" da topbar.** O botão do menu móvel das ações aparecia abaixo de 992px mesmo sem `menuItems`; agora só existe quando há itens para mostrar.
+- **Popup do perfil.** O menu de perfil abria logo abaixo do gatilho, que fica centralizado na topbar, e cobria a parte de baixo da barra. Ele passa a abrir abaixo da topbar, alinhado com o gatilho (`ui-menu.showBelow()`, novo no kit). Um novo clique no gatilho continua fechando o popup.
+
+### Documentação
+
+- `docs/design-system/migracao-layout.md`: o texto do rodapé usa peso `500` e `{text.md}` (padrões de `layout.footer.fontWeight` e `layout.footer.fontSize`, que reproduzem a casca nova anterior aos tokens), mais forte que o `.copyright` do `new-athena` (peso normal, `0.875rem`). O padrão não muda, porque mudaria as capturas do rodapé; o app que quer o visual antigo informa `layout.footer.fontWeight: '400'` e `layout.footer.fontSize: '0.875rem'` no tema.
+
 ### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor. O padrão de cada token e opção nova reproduz o de hoje; nenhuma captura existente muda.

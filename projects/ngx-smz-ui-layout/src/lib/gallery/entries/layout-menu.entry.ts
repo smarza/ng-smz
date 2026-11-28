@@ -11,7 +11,8 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
  * rota da própria galeria. `disabled` não tem estilo próprio e `badge` não é desenhado pelo `app-menuitem`.
  *
  * Cenas dos outros modos de menu (`menuMode`), todas acima do ponto de quebra do menu (abaixo dele o painel é a
- * gaveta, que depende da viewport e não é coberta): `horizontal` e `horizontal-open` (barra abaixo da topbar),
+ * gaveta, que depende da viewport e não é coberta): `horizontal`, `horizontal-open` e `horizontal-string-links`
+ * (barra abaixo da topbar; a última com `routerLink` em texto),
  * `slim` e `slim-hover` (só ícones) e `widths` (larguras pela configuração). Nesses modos o painel flutuante abre
  * por clique, por `:hover` (slim) ou já aberto com `expanded` no item, que é como as cenas o mostram.
  *
@@ -35,6 +36,13 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
           </smz-gallery-case>
           <smz-gallery-case label="foco em um grupo" force="focus" target=".layout-menu > li:nth-child(4) > a">
             <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontal" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('horizontal-string-links') {
+        <smz-gallery-section label="Menu horizontal: routerLink em texto" [columns]="1">
+          <smz-gallery-case label="routerLink como texto ('/rota') em vez de lista · só o grupo que contém a rota ativa (Cadastros) fica destacado">
+            <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontalStringLinks" />
           </smz-gallery-case>
         </smz-gallery-section>
       }
@@ -133,6 +141,7 @@ export class LayoutMenuGalleryEntryComponent {
   protected readonly short: SmzLayoutGalleryStageConfig = { sidebar: GALLERY_MENU_SHORT };
 
   protected readonly horizontal: SmzLayoutGalleryStageConfig = { sidebar: galleryMenu(this.path), layout: { menuMode: 'horizontal' } };
+  protected readonly horizontalStringLinks: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithStringLinks(), layout: { menuMode: 'horizontal' } };
   protected readonly horizontalOpen: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithOpenGroup(), layout: { menuMode: 'horizontal' } };
   protected readonly slim: SmzLayoutGalleryStageConfig = { sidebar: galleryMenu(this.path), layout: { menuMode: 'slim' } };
   protected readonly slimDenied: SmzLayoutGalleryStageConfig = { ...this.slim, hasClaim: (): boolean => false };
@@ -157,6 +166,36 @@ export class LayoutMenuGalleryEntryComponent {
           { label: 'Consulta A', icon: 'fa-solid fa-fw fa-magnifying-glass', routerLink: [path], queryParams: { queryType: 'A' }, items: [] },
           { label: 'Consulta B (Piping)', icon: 'fa-solid fa-fw fa-magnifying-glass', routerLink: path, queryParams: { queryType: 'B', group: 'Piping' }, items: [] },
         ],
+      },
+    ];
+  }
+
+  /**
+   * Menu com `routerLink` em texto (`'/clientes'`), forma aceita pelo `[routerLink]` e comum nos apps: a rota ativa
+   * (a da galeria) está em "Cadastros", e os outros grupos apontam para rotas que não são a atual.
+   */
+  private menuWithStringLinks(): SmzUiMenuItem[] {
+    return [
+      {
+        label: 'Início',
+        icon: 'fa-solid fa-fw fa-house',
+        items: [
+          { label: 'Painel', icon: 'fa-solid fa-fw fa-gauge', routerLink: '/painel' },
+          { label: 'Agenda', icon: 'fa-solid fa-fw fa-calendar', routerLink: '/agenda' },
+        ],
+      },
+      {
+        label: 'Cadastros',
+        icon: 'fa-solid fa-fw fa-folder',
+        items: [
+          { label: 'Clientes', icon: 'fa-solid fa-fw fa-users', routerLink: '/clientes' },
+          { label: 'Categorias', icon: 'fa-solid fa-fw fa-tags', routerLink: this.path },
+        ],
+      },
+      {
+        label: 'Relatórios',
+        icon: 'fa-solid fa-fw fa-chart-line',
+        items: [{ label: 'Vendas', icon: 'fa-solid fa-fw fa-chart-column', routerLink: '/relatorios/vendas' }],
       },
     ];
   }

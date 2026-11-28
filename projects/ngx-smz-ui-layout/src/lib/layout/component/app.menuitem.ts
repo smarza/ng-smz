@@ -33,6 +33,16 @@ function menuItemLink(item: SmzUiMenuItem): MenuItemLink {
   return { commands: [...segments, item.queryParams as Record<string, unknown>], queryParams: undefined, activeOptions: MATRIX_ACTIVE_OPTIONS };
 }
 
+/** Opções de `Router.isActive` a partir do `routerLinkActiveOptions` do item, que aceita também a forma `{ exact }`. */
+function routeMatchOptions(options: unknown, fallback: IsActiveMatchOptions): IsActiveMatchOptions | boolean {
+  if (options == null) {
+    return fallback;
+  }
+  const exact = (options as { exact?: unknown }).exact;
+
+  return typeof exact === 'boolean' ? exact : options as IsActiveMatchOptions;
+}
+
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '[app-menuitem]',
@@ -219,10 +229,16 @@ export class AppMenuitem implements OnInit, OnDestroy {
     return this.linkCache.link;
   }
 
+  /**
+   * Avisa o menu quando a rota ativa é a deste item, com as mesmas opções do `routerLinkActive` do link. O destino é
+   * montado a partir dos comandos do link: com `routerLink` em texto (`'/clientes'`), ler `routerLink[0]` dava `'/'`,
+   * e o item contava como ativo na home e nunca na própria rota (smarza/ng-smz#101).
+   */
   public updateActiveStateFromRoute(): void {
-    const activeRoute = this.item.queryParams != null
-      ? this.router.isActive(this.router.createUrlTree([...(this.link.commands as readonly unknown[])]), MATRIX_ACTIVE_OPTIONS)
-      : this.router.isActive((this.item.routerLink as string[])[0], DEFAULT_ACTIVE_OPTIONS);
+    const commands = this.link.commands;
+    const tree = this.router.createUrlTree(typeof commands === 'string' ? [commands] : [...(commands ?? [])]);
+    const options = routeMatchOptions(this.item.routerLinkActiveOptions, this.link.activeOptions);
+    const activeRoute = typeof options === 'boolean' ? this.router.isActive(tree, options) : this.router.isActive(tree, options);
 
     if (activeRoute) {
       this.layoutService.onMenuStateChange({ key: this.key, routeEvent: true });

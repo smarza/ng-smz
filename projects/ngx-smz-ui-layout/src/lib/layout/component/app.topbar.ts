@@ -65,9 +65,12 @@ export type { TopbarValue } from './app.topbar-profile';
             <ng-container [ngTemplateOutlet]="extras"></ng-container>
           </div>
         }
-        <button class="layout-topbar-menu-button layout-topbar-action" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
-          <i class="fa-solid fa-ellipsis-vertical"></i>
-        </button>
+        <!-- Botão do menu móvel das ações (abaixo de 992px): só existe quando há menuItems para mostrar nele. -->
+        @if (topbar.menuItems?.length) {
+          <button class="layout-topbar-menu-button layout-topbar-action" smzStyleClass="@next" enterFromClass="hidden" enterActiveClass="animate-scalein" leaveToClass="hidden" leaveActiveClass="animate-fadeout" [hideOnOutsideClick]="true">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
+        }
         <div class="layout-topbar-menu hidden lg:block">
           <div class="layout-topbar-menu-content">
             @for (item of topbar.menuItems; track item) {
@@ -108,16 +111,16 @@ export type { TopbarValue } from './app.topbar-profile';
           @for (feature of topbar.features; track feature) {
             <ui-menu #menu [model]="feature.menuItems" [popup]="true"></ui-menu>
             @if (feature.username != null || feature.profileMessage != null) {
-              <button type="button" class="layout-topbar-profile-text" data-smz-part="profile-text" (click)="menu.toggle($event)">
+              <button type="button" class="layout-topbar-profile-text" data-smz-part="profile-text" (click)="toggleProfileMenu(menu, $event)">
                 <app-topbar-profile-text [message]="feature.profileMessage" [username]="feature.username"></app-topbar-profile-text>
               </button>
             }
             @if (feature.avatar && feature.avatar() != null) {
               <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-ui-layout-topbar-avatar"
-                (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
+                (click)="toggleProfileMenu(menu, $event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
             }
             @else {
-            <button type="button" class="layout-topbar-action" (click)="menu.toggle($event)" [smzTooltip]="feature.tooltip">
+            <button type="button" class="layout-topbar-action" (click)="toggleProfileMenu(menu, $event)" [smzTooltip]="feature.tooltip">
               <i [ngClass]="feature.icon()"></i>
             </button>
           }
@@ -175,6 +178,24 @@ export class AppTopbar {
 
   public toggleDarkMode(): void {
     this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
+  }
+
+  /**
+   * Abre ou fecha o menu de perfil. O popup abre abaixo da topbar, alinhado com o gatilho, como no layout antigo:
+   * ancorado só ao gatilho (centralizado na topbar), ele cobria a parte de baixo da barra.
+   */
+  public toggleProfileMenu(menu: SmzMenuListComponent, event: Event): void {
+    if (menu.visible) {
+      menu.hide();
+      return;
+    }
+    const topbar = (event.currentTarget as Element | null)?.closest('.layout-topbar');
+    if (topbar != null) {
+      menu.showBelow(event, topbar);
+    }
+    else {
+      menu.show(event);
+    }
   }
 
   public handleMissingImage(event: Event, placeholder: string): void {
