@@ -1394,7 +1394,7 @@ Galeria: `dialog`. Tokens: 31.
 | `dialog.header.gap` | `--smz-dialog-header-gap` | dimension | `1rem` | Espaço entre o título e as ações do cabeçalho do dialog. |
 | `dialog.header.paddingX` | `--smz-dialog-header-padding-x` | dimension | `1rem` | Padding horizontal do cabeçalho do dialog. |
 | `dialog.header.paddingY` | `--smz-dialog-header-padding-y` | dimension | `0.75rem` | Padding vertical do cabeçalho do dialog. |
-| `dialog.header.borderColor` | `--smz-dialog-header-border-color` | color | `{color.line.default}` | Divisor abaixo do cabeçalho do dialog. |
+| `dialog.header.borderColor` | `--smz-dialog-header-border-color` | color | `{color.line.default}` | Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. |
 | `dialog.title.fontSize` | `--smz-dialog-title-font-size` | dimension | `{text.lg}` | Tamanho de fonte do título do dialog. |
 | `dialog.title.fontWeight` | `--smz-dialog-title-font-weight` | fontWeight | `500` | Peso da fonte do título do dialog. |
 | `dialog.actions.gap` | `--smz-dialog-actions-gap` | dimension | `0.25rem` | Espaço entre os botões de maximizar e fechar do dialog. |

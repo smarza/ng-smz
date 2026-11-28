@@ -27,12 +27,15 @@ Os três pacotes sobem para `21.10.0-next.30`. O editor de tema e o modo de usu�
 - **CLI `smz-theme`**: comandos `migrate` (variáveis legadas para tokens, com `tokens/migration-map.json`), `migrate --overrides` e `apply` (aplica em um arquivo de tema o JSON exportado pelo editor, incluindo `density` e `base.scale`). `apply` descarta comentários do objeto do tema e recusa arquivo de tema que usa variável importada. Corrigido o `smz-theme build` com `extends` de um preset.
 - **Avisos em desenvolvimento**: relatório de variáveis legadas e de seletores internos sobrescritos pelo app, e aviso de contraste abaixo de AA no tema do app.
 - **Catálogo**: grupo novo `themeEditor.*` (tokens do painel do editor). 1576 tokens de componente.
+- **`defaults.dialog`** no arquivo de tema: `closeButtonVariant` (`'text'`, padrão, ou `'outlined'`) define a aparência do botão fechar do `ui-dialog` e da moldura do `SmzDialogService`; a borda da variante `outlined` lê `dialog.header.borderColor` (nenhum token novo). `cancelButtonVariant` (padrão `'outlined'`) e `cancelButtonSeverity` valem para o botão Cancelar dos diálogos do core (ver o CHANGELOG do core). Tipos e funções novos: `SmzDialogDefaults`, `SMZ_DIALOG_DEFAULTS`, `smzResolveDialogCloseButtonVariant`, `smzDialogCloseButtonClass`, `smzResolveDialogCancelButton`. Os padrões reproduzem o visual anterior.
+- `smzSetComponentDefaults` passa a devolver uma função que desfaz a chamada (antes devolvia `void`).
 
 Demos, apps de vitrine e testes:
 
 - Editor de tema ligado no demos (botão dentro do painel de tema do cabeçalho) e no athena (botão da topbar). Página `/appearance` no demos para o modo de usuário final.
 - `e2e/theme-editor/`: criar um tema do zero, exportar, reimportar, rascunho que sobrevive ao recarregar, importação recusada, gravação sem a File System Access API e modo de usuário final.
 - Entrada `smz-theme-editor` na galeria de referência, com 16 cenas. Nenhuma captura existente mudou.
+- Cenas novas na galeria: `close-outlined` na entrada `dialog` e `cancel-theme` na entrada `smz-dialogs`. O demos deixou de definir `builtInButtons.cancelClass`, para o botão Cancelar seguir o tema.
 
 ### 21.10.0-next.29 — Design System: casca do layout em tokens, paridade com os layouts antigos e presets (ng-smz#99, épica ng-smz#89)
 

@@ -10,7 +10,7 @@
         }
       }
       @if (context.behaviors.showCancelButton) {
-        <button smzButton [attr.data-testid]="buildDialogTestId('cancel')" [label]="context.builtInButtons.cancelName" [styleClass]="context.builtInButtons.cancelClass" (click)="close()">
+        <button smzButton [attr.data-testid]="buildDialogTestId('cancel')" [label]="context.builtInButtons.cancelName" [styleClass]="context.builtInButtons.cancelClass" [variant]="cancelButton(context.builtInButtons.cancelClass).variant" [severity]="cancelButton(context.builtInButtons.cancelClass).severity" (click)="close()">
         </button>
       }
       <!-- DependsOnValidation -->

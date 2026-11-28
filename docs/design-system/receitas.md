@@ -24,7 +24,7 @@ Convenções:
 | 9 | Peso da fonte do botão | `components.button.fontWeight` |
 | 10 | Variante padrão do botão | `defaults.button` |
 | 11 | Botões de fechar e maximizar do diálogo | `components.dialog.action.*`, `components.dynamicDialog.action.*` |
-| 12 | Botão de cancelar da confirmação | `defaults.confirmDialog` |
+| 12 | Botão de cancelar da confirmação e dos diálogos, botão fechar | `defaults.confirmDialog`, `defaults.dialog` |
 | 13 | Cabeçalho da tabela | `components.table.header.*` |
 | 14 | Linhas ímpares e pares da tabela | `components.table.row.odd.background`, `components.table.row.even.background` |
 | 15 | Linha sob o ponteiro e linha selecionada | `components.table.row.hover.background`, `components.table.row.selected.*` |
@@ -41,6 +41,9 @@ Convenções:
 | 26 | Partir de um preset | `extends` |
 | 27 | Menu popup | `components.menu.*` |
 | 28 | Paleta primitiva | `primitive.<paleta>.<tom>` |
+| 29 | Ligar o editor de tema em desenvolvimento | `SmzUiBuilder.enableThemeEditor()` |
+| 30 | Deixar o usuário final mudar cor primária, modo, densidade e escala | `SmzUiBuilder.enableEndUserTheme()` |
+| 31 | Aplicar um JSON exportado pelo editor | `npx smz-theme apply` |
 
 ## 1. Cor primária
 
@@ -214,7 +217,7 @@ export const appTheme = defineSmzTheme({
 });
 ```
 
-## 12. Botão de cancelar da confirmação
+## 12. Botão de cancelar da confirmação e dos diálogos, botão fechar
 
 A confirmação do kit (`SmzConfirmationService`) lê `defaults.confirmDialog`: `rejectSeverity`, `rejectVariant`, `acceptSeverity`.
 
@@ -226,7 +229,24 @@ export const appTheme = defineSmzTheme({
 });
 ```
 
-O botão de cancelar dos diálogos do core (`SmzDialogBuilder`) não é configurado pelo tema. A aparência dele vem de `builtInButtons.cancelClass` da configuração de diálogos (padrão `'p-button-outlined'`), definida em `SmzUiBuilder.setDialogsConfigManually` ou por diálogo, no builder de botões. O exemplo `{ dialog: { closeButtonVariant: 'outlined' } }` que aparece em um comentário de `theme.models.ts` não é lido por nenhum componente.
+O botão Cancelar dos diálogos do core (`SmzDialogBuilder`) e o botão fechar do diálogo do kit leem `defaults.dialog`:
+
+```ts
+export const appTheme = defineSmzTheme({
+  defaults: {
+    dialog: { cancelButtonVariant: 'text', cancelButtonSeverity: 'secondary', closeButtonVariant: 'outlined' },
+  },
+  components: {
+    dialog: { header: { borderColor: '{color.line.strong}' } },
+  },
+});
+```
+
+- `cancelButtonVariant`: `'solid'`, `'outlined'` (padrão) ou `'text'`. `cancelButtonSeverity` não tem padrão: sem ele vale a severidade padrão do botão (`defaults.button.severity`).
+- `closeButtonVariant`: `'text'` (padrão, só o ícone) ou `'outlined'` (com borda, na cor de `dialog.header.borderColor`, a mesma do divisor do cabeçalho). Vale para o `ui-dialog` e para a moldura do `SmzDialogService`, que o `SmzConfirmationService` usa. O botão fechar do diálogo do core (`smz-dialogs`) não lê esta chave: ele segue `dynamicDialog.action.*` (receita 11).
+- Um `builtInButtons.cancelClass` definido em `SmzUiBuilder.setDialogsConfigManually`, em um preset ou por diálogo (`.buttons().cancel().setClass('p-button-text')`) decide a aparência do Cancelar sozinho. Para o tema valer, remova o `cancelClass` da configuração do app.
+
+Cenas na galeria: `/design-system/gallery/smz-dialogs?scene=cancel-theme` e `/design-system/gallery/dialog?scene=close-outlined`.
 
 ## 13. Cabeçalho da tabela
 
@@ -551,6 +571,82 @@ export const appTheme = defineSmzTheme({
 ```
 
 Primitivos não viram variável CSS. Para ler um deles em código (canvas, gráfico), use `inject(SmzThemeService).resolve('chart.vivid1.1')`.
+
+## 29. Ligar o editor de tema em desenvolvimento
+
+```ts
+// configuração do app (SmzUiBuilder)
+new SmzUiBuilder()
+  .setTheme(appTheme)
+  .enableThemeEditor({ themeFile: 'src/app/app.theme.ts' })
+```
+
+Com a casca do `@ngx-smz/layout`, mostre o botão na topbar (opção `showThemeEditor` do objeto `Topbar` entregue à casca):
+
+```ts
+export const appTopbar = signal<Topbar>({ showThemeEditor: true /* … */ });
+```
+
+Em um layout legado ou em um cabeçalho do próprio app, use o botão do core (`SmzThemeEditorButtonComponent`):
+
+```html
+<button smzThemeEditorButton class="…classes das ações do cabeçalho…"></button>
+```
+
+App sem o `SmzUiBuilder`: `provideSmzThemeEditor({ themeFile: 'src/app/app.theme.ts' })` nos providers do bootstrap.
+
+O editor não existe em build de produção, a menos que a opção `allowInProduction: true` seja passada. O rascunho fica no `localStorage` e volta ao recarregar (`restoreDraft: false` desliga). O `<app-configurator>` do layout é um atalho depreciado deste editor.
+
+## 30. Deixar o usuário final mudar cor primária, modo, densidade e escala
+
+```ts
+new SmzUiBuilder()
+  .setTheme(appTheme)
+  .enableEndUserTheme({
+    tokens: ['color.primary.default', 'mode', 'density', 'scale'],
+    claim: 'CHANGE_APPEARANCE', // opcional: sem ele, todo usuário
+  })
+```
+
+Coloque o painel onde o usuário chega, por exemplo em um diálogo aberto pelo menu de perfil (importe `SmzEndUserThemePanelComponent` de `@ngx-smz/core`):
+
+```html
+<smz-end-user-theme-panel closable (closed)="fechar()" />
+```
+
+Só o que está em `tokens` pode ser alterado e guardado. As preferências ficam no `localStorage` por padrão; para acompanharem o usuário entre dispositivos, passe um `store` que implemente `SmzThemeStore`:
+
+```ts
+const store: SmzThemeStore = {
+  load: () => firstValueFrom(http.get<SmzEndUserThemePreferences | null>('/api/me/theme')),
+  save: (preferences) => firstValueFrom(http.put<void>('/api/me/theme', preferences)),
+  clear: () => firstValueFrom(http.delete<void>('/api/me/theme')),
+};
+```
+
+Uma cor que deixa texto e fundo abaixo de WCAG AA pede confirmação (`contrastPolicy: 'confirm'`, padrão) ou é recusada (`'block'`). App sem o `SmzUiBuilder`: `provideSmzEndUserTheme({ tokens: [...] })`.
+
+## 31. Aplicar um JSON exportado pelo editor
+
+No editor, aba "Importar e exportar", exporte o JSON do `smz-theme apply` (ou use a aba "Salvar" em um navegador sem a File System Access API: ela entrega o `tema.json` e o comando). Depois:
+
+```bash
+npx smz-theme apply tema.json src/app/app.theme.ts
+```
+
+```json
+{
+  "name": "meu-app",
+  "overrides": {
+    "radius.control": "0.25rem",
+    "color.primary.default": { "light": "#7c3aed", "dark": "#a78bfa" }
+  },
+  "density": "compact",
+  "base": { "scale": 1 }
+}
+```
+
+O comando reescreve só o objeto de `defineSmzTheme({ … })` do arquivo de tema (`--out <arquivo>` grava em outro arquivo). Os comentários de dentro do objeto se perdem. Ele recusa, sem gravar, um caminho que não está no catálogo e um arquivo de tema com spread, chamadas, arrays ou templates com `${…}` dentro do objeto.
 
 ## Quando não há token
 

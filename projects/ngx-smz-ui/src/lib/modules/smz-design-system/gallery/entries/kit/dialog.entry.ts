@@ -1,22 +1,58 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, afterEveryRender, inject, signal } from '@angular/core';
-import { SmzButtonComponent, SmzConfirmationService, SmzDialogComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
+import { SMZ_COMPONENT_DEFAULTS, SmzButtonComponent, SmzComponentDefaults, SmzConfirmationService, SmzDialogComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 /**
+ * Cena `close-outlined`: o mesmo dialog aberto com `defaults.dialog.closeButtonVariant: 'outlined'`. O padrão do
+ * tema é fornecido só para este trecho da árvore (`SMZ_COMPONENT_DEFAULTS`), somado ao que o app já define.
+ */
+@Component({
+  selector: 'smz-gallery-dialog-close-outlined',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SmzButtonComponent, SmzDialogComponent, SmzTemplateDirective],
+  providers: [
+    {
+      provide: SMZ_COMPONENT_DEFAULTS,
+      useFactory: (): SmzComponentDefaults => {
+        const parent = inject(SMZ_COMPONENT_DEFAULTS, { optional: true, skipSelf: true }) ?? {};
+
+        return { ...parent, dialog: { ...(parent['dialog'] ?? {}), closeButtonVariant: 'outlined' } };
+      },
+    },
+  ],
+  template: `
+    <ui-dialog header="Editar cadastro (botão fechar outlined)" [visible]="true" [style]="tamanho">
+      <span class="text-ui-md text-ui-fg">Revise os dados antes de salvar.</span>
+      <ng-template smzTemplate="footer">
+        <button smzButton type="button" label="Cancelar" variant="outlined" severity="secondary"></button>
+        <button smzButton type="button" label="Salvar"></button>
+      </ng-template>
+    </ui-dialog>
+  `,
+})
+export class DialogCloseOutlinedGallerySceneComponent {
+  protected readonly tamanho: Record<string, string> = { width: '32rem' };
+}
+
+/**
  * Galeria: dialog. A cena `default` mostra só os gatilhos (fechado). Nas cenas `open` e `maximized` o
  * `ui-dialog` nasce com `visible` verdadeiro; na cena `confirm` o gatilho chama `SmzConfirmationService`
- * (que usa o `SmzDialogService` e o `ui-dialog-frame`).
+ * (que usa o `SmzDialogService` e o `ui-dialog-frame`). A cena `close-outlined` mostra o botão fechar com o
+ * padrão de tema `defaults.dialog.closeButtonVariant: 'outlined'`.
  */
 @Component({
   selector: 'smz-gallery-dialog-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SmzButtonComponent, SmzDialogComponent, SmzTemplateDirective, SmzGalleryCaseComponent, SmzGallerySectionComponent],
+  imports: [SmzButtonComponent, SmzDialogComponent, SmzTemplateDirective, SmzGalleryCaseComponent, SmzGallerySectionComponent, DialogCloseOutlinedGallerySceneComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
     @switch (scene()) {
+      @case ('close-outlined') {
+        <smz-gallery-dialog-close-outlined />
+      }
       @case ('open') {
         <ui-dialog header="Editar cadastro" maximizable [visible]="true" [style]="tamanho">
           <div class="flex flex-col gap-3">

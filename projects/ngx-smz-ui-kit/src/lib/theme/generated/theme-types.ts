@@ -2491,7 +2491,7 @@ export interface SmzComponentsTheme {
       paddingX?: string;
       /** Padding vertical do cabeçalho do dialog. Padrão: `0.75rem`. Variável CSS: `--smz-dialog-header-padding-y`. */
       paddingY?: string;
-      /** Divisor abaixo do cabeçalho do dialog. Padrão: `{color.line.default}`. Variável CSS: `--smz-dialog-header-border-color`. */
+      /** Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: `{color.line.default}`. Variável CSS: `--smz-dialog-header-border-color`. */
       borderColor?: string;
     };
     title?: {

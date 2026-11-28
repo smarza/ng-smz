@@ -119,8 +119,14 @@ Os dois se combinam (`16 / rootFontSize * scale`) e valem para tokens do tipo `d
 | `message` | `severity` | `'info'` |
 | `selectButton` | `size` | `'md'` |
 | `confirmDialog` | `rejectSeverity`, `rejectVariant`, `acceptSeverity` | `'secondary'`, `'outlined'`, `'primary'` |
+| `dialog` | `closeButtonVariant`, `cancelButtonVariant`, `cancelButtonSeverity` | `'text'`, `'outlined'`, sem padrão (vale a severidade padrão do botão) |
 
 `defaults` não é validado contra o catálogo: uma chave que nenhum componente lê é ignorada sem erro. A tabela acima é a lista do que o código lê hoje.
+
+Em `dialog`:
+
+- `closeButtonVariant` (`'text'` ou `'outlined'`) vale para o botão fechar do `ui-dialog` e da moldura do `SmzDialogService` (usada também pelo `SmzConfirmationService`). A borda da variante `outlined` lê o token `dialog.header.borderColor`, o mesmo do divisor do cabeçalho.
+- `cancelButtonVariant` (`'solid'`, `'outlined'` ou `'text'`) e `cancelButtonSeverity` valem para o botão Cancelar dos diálogos do `@ngx-smz/core` (`SmzDialogBuilder`). Um `builtInButtons.cancelClass` definido no builder de botões (`.cancel().setClass(...)`), em um preset ou em `SmzUiBuilder.setDialogsConfigManually` decide a aparência sozinho, e o tema não é consultado.
 
 Ordem de precedência, da maior para a menor: input explícito, `SMZ_COMPONENT_DEFAULTS` (fornecido por `provideSmzTheme`), `smzSetComponentDefaults` (chamado pelo builder do core), constante do componente.
 
@@ -181,7 +187,7 @@ O CSS aplicado em runtime entra depois do primeiro paint. Para ter o tema já no
 npx smz-theme build src/app/app.theme.ts --out src/theme.generated.css
 ```
 
-O CLI tem um único comando, `build`:
+O CLI tem três comandos: `build`, `migrate` e `apply`. Opções de `build`:
 
 | Opção | Efeito |
 |---|---|
@@ -198,6 +204,22 @@ Limites atuais do CLI:
 - Em `.json`, `extends` é o nome de um preset: `"default"`, `"legacyPrime"`, `"athena"` ou `"hephaestus"`.
 - O CSS gerado não carrega `defaults` nem a densidade. As props padrão dependem de `provideSmzTheme` (ou do builder). A densidade, sem o serviço, é o atributo `data-smz-density` no `<html>`.
 - Não há comando para validar, listar tokens ou comparar versões. Para validar, rode `build` (ele falha com a lista de problemas). Para comparar versões, veja [`versionamento-tokens.md`](./versionamento-tokens.md).
+
+`smz-theme apply <tema.json> <app.theme.ts> [--out arquivo]` aplica ao arquivo de tema o JSON que o editor de tema exporta:
+
+```json
+{
+  "name": "meu-app",
+  "overrides": {
+    "radius.control": "0.25rem",
+    "color.primary.default": { "light": "#7c3aed", "dark": "#a78bfa" }
+  },
+  "density": "compact",
+  "base": { "scale": 1 }
+}
+```
+
+`overrides` é obrigatório: caminho do token (sem a chave da camada) para um texto, que vale nos dois modos, ou para `{ light?, dark? }`. `name`, `density` e `base.scale` são opcionais. Todo caminho é conferido contra o catálogo, e nada é gravado se houver problema. O arquivo de tema não é executado, é lido: precisa ter uma única chamada `defineSmzTheme({ … })` com objeto literal (textos, números, booleanos, objetos, constantes literais de topo e `extends` com um identificador). Spread, chamadas, arrays e templates com `${…}` são recusados. Só o objeto é reescrito, e os comentários de dentro dele se perdem.
 
 Runtime e build combinam: o CSS de build cobre o primeiro paint e o provider entrega as props padrão e a troca ao vivo.
 
@@ -251,11 +273,67 @@ A galeria de referência mostra cada componente em todas as variantes e estados,
 
 Cada componente fica em `design-system/gallery/<id>`. O id de cada grupo de tokens está na coluna Galeria de [`catalogo.md`](./catalogo.md). As entradas da casca (`layout-*`) precisam de um provider adicional, descrito em [`migracao-layout.md`](./migracao-layout.md#conferência-por-comparação-de-telas).
 
+## Editor de tema e tema do usuário final
+
+As duas funções ficam no `@ngx-smz/core` e escrevem no mesmo contrato: tokens do catálogo, densidade e escala.
+
+### Editor de tema (desenvolvimento)
+
+```ts
+new SmzUiBuilder().setTheme(appTheme).enableThemeEditor({ themeFile: 'src/app/app.theme.ts' })
+```
+
+Sem o builder: `provideSmzThemeEditor(options)` nos providers do bootstrap. Opções (`SmzThemeEditorOptions`):
+
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `allowInProduction` | `false` | Mantém o editor em build de produção. Sem ela o editor só existe em modo de desenvolvimento. |
+| `storageKey` | nome da aplicação, ou `app` | Sufixo da chave do rascunho no `localStorage` (`smz-theme-editor:draft:v1:<sufixo>`). |
+| `themeFile` | `src/app/app.theme.ts` | Caminho do arquivo de tema mostrado no cabeçalho e no comando `smz-theme apply`. |
+| `themeExport` | `appTheme` | Nome da constante do arquivo de tema gerado. |
+| `restoreDraft` | `true` | Reaplica o rascunho guardado quando o app inicia. |
+
+O painel abre pelo botão da topbar do `@ngx-smz/layout` (`Topbar.showThemeEditor`) ou por um `<button smzThemeEditorButton>` em qualquer cabeçalho do app; por código, `inject(SmzThemeEditorLauncher)`. O botão se esconde quando o editor não está ligado. O código do editor é carregado sob demanda.
+
+Abas do painel: Tokens, Inspetor, Paleta, Contraste, Alterações, Histórico, Presets, Importar e exportar, Salvar. O rascunho é a diferença contra o tema com que o app iniciou (`overrides` por token e por modo, `density`, `scale`).
+
+| Formato | Exporta | Importa |
+|---|---|---|
+| Arquivo de tema em TypeScript (`defineSmzTheme({ … })` só com o que mudou) | sim | sim (o texto do arquivo, ou o objeto em JSON) |
+| JSON do `smz-theme apply` (`{ name?, overrides, density?, base? }`) | sim | sim |
+| Design Tokens (DTCG): grupos com `$type` e `$value`; valores por modo em `$extensions['smz.modes']` | sim | sim |
+| Variáveis CSS (`--smz-*`) | sim | não |
+
+A importação confere cada token contra o catálogo: token desconhecido é descartado com aviso; referência inexistente, valor de tipo errado ou entrada ilegível recusam o arquivo inteiro.
+
+A aba Salvar grava direto no arquivo de tema pela File System Access API (Chromium, em contexto seguro). Onde ela não existe, o painel entrega o `tema.json` e o comando `npx smz-theme apply tema.json src/app/app.theme.ts`.
+
+### Tema do usuário final
+
+```ts
+new SmzUiBuilder()
+  .setTheme(appTheme)
+  .enableEndUserTheme({ tokens: ['color.primary.default', 'mode', 'density', 'scale'], claim: 'CHANGE_APPEARANCE' })
+```
+
+Sem o builder: `provideSmzEndUserTheme(options)`. Opções (`SmzEndUserThemeOptions`):
+
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `tokens` | obrigatório | O que o usuário pode mudar: caminhos de token e as configurações `'mode'`, `'density'` e `'scale'`. O resto é descartado, também quando vem do armazenamento. |
+| `claim` | nenhum (todo usuário) | Claim, ou lista (basta um), exigido para ver o painel e ter as preferências aplicadas. Conferido pelos seletores de autorização do core; o app pode trocar a checagem fornecendo `SMZ_END_USER_THEME_ACCESS`. |
+| `store` | `localStorage` | Um `SmzThemeStore` (`load`, `save`, `clear`, todos com `Promise`) para guardar as preferências em outro lugar, por exemplo na API do app. |
+| `contrastPolicy` | `'confirm'` | O que fazer com uma cor que deixa um par de texto e fundo abaixo de WCAG AA: `'block'` recusa, `'confirm'` pede confirmação e oferece o tom mais próximo que passa. |
+| `storageKey` | nome da aplicação, ou `app` | Sufixo da chave do armazenamento padrão (`smz-theme:user:v1:<sufixo>`). |
+
+O painel é o componente `<smz-end-user-theme-panel />` (`SmzEndUserThemePanelComponent`, inputs `header`, `closable` e `colors`, output `closed`). Ele é só o conteúdo: coloque em um diálogo, gaveta ou página do app. Não renderiza nada para quem não tem o claim. As preferências são aplicadas quando o app inicia.
+
 ## O que está no contrato
 
 - Os tokens listados em [`catalogo.md`](./catalogo.md) e publicados em `@ngx-smz/ui-kit/tokens/tokens.json`: caminho, variável CSS e valor padrão.
 - A forma do arquivo de tema (`SmzThemeDefinition`) e o JSON Schema `tokens/theme.schema.json`.
-- `defineSmzTheme`, `smzThemeToCss`, `provideSmzTheme`, `SmzThemeService`, `SmzThemeDirective`, os presets e o comando `smz-theme build`.
+- `defineSmzTheme`, `smzThemeToCss`, `provideSmzTheme`, `SmzThemeService`, `SmzThemeDirective`, os presets e os comandos `smz-theme build`, `migrate` e `apply`.
+- O formato JSON de `smz-theme apply` e as opções de `enableThemeEditor` (`SmzThemeEditorOptions`) e de `enableEndUserTheme` (`SmzEndUserThemeOptions`, `SmzThemeStore`).
 - As chaves de `defaults` da tabela acima.
 - Os atributos `data-smz-mode` e `data-smz-density`.
 
@@ -272,7 +350,7 @@ Cada componente fica em `design-system/gallery/<id>`. O id de cada grupo de toke
 | Espaçamento estrutural dos templates (`flex`, `gap` interno que não define densidade) | Fora do contrato. |
 | Grupo `access` (páginas de `smz-access`) | Tem tokens, mas não tem entrada na galeria nem captura. |
 
-Previsto no ADR e ainda ausente do código: o editor de tema (`enableThemeEditor`, `SmzThemeStore`) e a importação e exportação em formato DTCG.
+A aparência do próprio painel do editor de tema tem tokens (`themeEditor.*`), mas a estrutura das abas não é API.
 
 Já existem, para quem migra: o codemod `smz-theme migrate <theme.css>` (gera o arquivo de tema a partir das variáveis `--smz-*` antigas), `smz-theme migrate --overrides <folha>` (sugere o token para cada seletor interno que o app sobrescrevia, a partir de `tokens/migration-map.json`), `smz-theme apply <tema.json> <app.theme.ts>` (aplica ao arquivo de tema o JSON exportado pelo editor de tema: `overrides`, `name`, `density` e `base.scale`) e, em modo de desenvolvimento, um aviso único no console listando as variáveis legadas que o app ainda define ou lê e os seletores internos das libs que as folhas do app sobrescrevem.
 

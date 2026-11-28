@@ -3,6 +3,7 @@ import '@angular/compiler';
 import { Injector, runInInjectionContext } from '@angular/core';
 import { describe, expect, it } from 'vitest';
 import { SMZ_CONFIRMATION_DEFAULTS, smzResolveConfirmationButtons } from '../confirm/confirmation.service';
+import { SMZ_DIALOG_DEFAULTS, SmzDialogDefaults, smzDialogCloseButtonClass, smzResolveDialogCancelButton, smzResolveDialogCloseButtonVariant } from '../dialog/dialog-defaults';
 import { smzNormalizeSelectButtonSize } from '../select-button/select-button.component';
 import { SMZ_COMPONENT_DEFAULTS, smzComponentDefaults, smzSetComponentDefaults } from './component-defaults';
 import { SmzComponentDefaults } from './engine/theme.models';
@@ -44,6 +45,58 @@ describe('smzResolveConfirmationButtons', () => {
     expect(smzResolveConfirmationButtons({}, theme)).toEqual({ rejectSeverity: 'secondary', rejectVariant: 'text', acceptSeverity: 'success' });
     expect(smzResolveConfirmationButtons({ acceptSeverity: 'danger', rejectSeverity: 'primary', rejectVariant: 'solid' }, theme))
       .toEqual({ rejectSeverity: 'primary', rejectVariant: 'solid', acceptSeverity: 'danger' });
+  });
+});
+
+describe('defaults.dialog', () => {
+  function themed(provided?: SmzComponentDefaults): SmzDialogDefaults {
+    const injector = Injector.create({ providers: provided ? [{ provide: SMZ_COMPONENT_DEFAULTS, useValue: provided }] : [] });
+
+    return runInInjectionContext(injector, () => smzComponentDefaults<SmzDialogDefaults>('dialog', SMZ_DIALOG_DEFAULTS));
+  }
+
+  it('o padrão do componente reproduz o visual anterior: fechar só com ícone, cancelar outlined sem severidade própria', () => {
+    expect(SMZ_DIALOG_DEFAULTS).toEqual({ closeButtonVariant: 'text', cancelButtonVariant: 'outlined' });
+    expect(smzResolveDialogCloseButtonVariant(themed())).toBe('text');
+    expect(smzDialogCloseButtonClass('text')).not.toContain('border');
+    expect(smzResolveDialogCancelButton(undefined, themed())).toEqual({ variant: 'outlined', severity: undefined });
+  });
+
+  it('o tema troca a variante do botão fechar, e um valor desconhecido cai no padrão do componente', () => {
+    expect(smzResolveDialogCloseButtonVariant(themed({ dialog: { closeButtonVariant: 'outlined' } }))).toBe('outlined');
+    expect(smzResolveDialogCloseButtonVariant(themed({ dialog: { closeButtonVariant: 'solid' } }))).toBe('text');
+    expect(smzDialogCloseButtonClass('outlined')).toContain('border border-ui-dialog-header');
+    expect(smzDialogCloseButtonClass('outlined')).toContain(smzDialogCloseButtonClass('text'));
+  });
+
+  it('o tema define variante e severidade do botão Cancelar quando não há cancelClass', () => {
+    const theme = themed({ dialog: { cancelButtonVariant: 'text', cancelButtonSeverity: 'secondary' } });
+
+    expect(smzResolveDialogCancelButton(undefined, theme)).toEqual({ variant: 'text', severity: 'secondary' });
+    expect(smzResolveDialogCancelButton('  ', theme)).toEqual({ variant: 'text', severity: 'secondary' });
+    expect(smzResolveDialogCancelButton(null, { cancelButtonSeverity: 'danger' })).toEqual({ variant: 'outlined', severity: 'danger' });
+  });
+
+  it('cancelClass definido vence o tema: o rodapé não passa variante nem severidade ao botão', () => {
+    const theme = themed({ dialog: { cancelButtonVariant: 'text', cancelButtonSeverity: 'secondary' } });
+
+    expect(smzResolveDialogCancelButton('p-button-outlined', theme)).toEqual({});
+    expect(smzResolveDialogCancelButton('smz-cancel-button', theme)).toEqual({});
+  });
+});
+
+describe('smzSetComponentDefaults (desfazer)', () => {
+  it('devolve uma função que restaura os padrões globais anteriores do componente', () => {
+    smzSetComponentDefaults({ 'spec-undo': { severity: 'success' } });
+    const undo = smzSetComponentDefaults({ 'spec-undo': { severity: 'danger', size: 'lg' }, 'spec-undo-new': { size: 'sm' } });
+
+    expect(read('spec-undo')).toEqual({ severity: 'danger', size: 'lg', rounded: false });
+    expect(read('spec-undo-new')).toEqual({ severity: 'primary', size: 'sm', rounded: false });
+
+    undo();
+
+    expect(read('spec-undo')).toEqual({ severity: 'success', size: 'md', rounded: false });
+    expect(read('spec-undo-new')).toEqual(BUILT_IN);
   });
 });
 

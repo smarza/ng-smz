@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { afterEveryRender, ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { SmzButtonComponent } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, smzSetComponentDefaults } from '@ngx-smz/ui-kit';
 import { SmzDialogBuilder } from '../../../../../builders/smz-dialogs/dialog-builder';
 import { SmzDialogsService } from '../../../../smz-dialogs/services/smz-dialogs.service';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
@@ -23,6 +23,7 @@ function noop(): void {
 /**
  * Galeria: diálogos montados pelo `SmzDialogBuilder` e abertos pelo `SmzDialogsService`.
  * A cena `default` mostra só os gatilhos; cada cena abre um diálogo pelo gatilho com `data-smz-auto-click`.
+ * A cena `cancel-theme` troca, enquanto está aberta, o padrão de tema do botão Cancelar (`defaults.dialog`).
  */
 @Component({
   selector: 'smz-gallery-smz-dialogs-entry',
@@ -56,6 +57,13 @@ function noop(): void {
         <smz-gallery-section label="Diálogo com formulário aberto" [columns]="2">
           <smz-gallery-case label="formulário em duas colunas, maximizar, botão customizado, cancelar e salvar (depende da validação)">
             <button smzButton type="button" label="Novo colaborador" data-smz-auto-click (click)="abrirFormulario()"></button>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('cancel-theme') {
+        <smz-gallery-section label="Botão Cancelar pelo tema" [columns]="2">
+          <smz-gallery-case label="defaults.dialog: cancelButtonVariant 'text', cancelButtonSeverity 'secondary'">
+            <button smzButton type="button" label="Editar setor" data-smz-auto-click (click)="abrirCancelarDoTema()"></button>
           </smz-gallery-case>
         </smz-gallery-section>
       }
@@ -93,7 +101,13 @@ export class SmzDialogsGalleryEntryComponent {
   private readonly document = inject(DOCUMENT);
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.dialogs.closeAll());
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => this.dialogs.closeAll());
+
+    // O rodapé do diálogo nasce no injetor raiz: o padrão do tema é trocado no registro global e desfeito ao sair da cena.
+    if (this.scene() === 'cancel-theme') {
+      destroyRef.onDestroy(smzSetComponentDefaults({ dialog: { cancelButtonVariant: 'text', cancelButtonSeverity: 'secondary' } }));
+    }
     afterEveryRender(() => this.forcarHoverDoCabecalho());
   }
 
@@ -120,6 +134,25 @@ export class SmzDialogsGalleryEntryComponent {
         .message(['O backup de 16/03/2026 foi concluído sem erros.'])
         .buttons()
           .ok('Entendi')
+            .buttons
+          .dialog
+        .build()
+    );
+  }
+
+  protected abrirCancelarDoTema(): void {
+    this.dialogs.open(
+      new SmzDialogBuilder<void>()
+        .setTitle('Editar setor')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('LARGE', 4)
+        .message(['O setor Contabilidade passa a se chamar Controladoria a partir de 01/04/2026.'])
+        .buttons()
+          .confirm('Salvar')
+            .callback(noop)
+            .buttons
+          .cancel('Cancelar')
+            .callback(noop)
             .buttons
           .dialog
         .build()

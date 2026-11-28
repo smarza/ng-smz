@@ -4,6 +4,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { map } from 'rxjs';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+// eslint-disable-next-line import/no-deprecated -- uso interno do atalho depreciado, mantido até a remoção
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '../service/layout.service';
 import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
@@ -176,6 +177,11 @@ export interface Topbar
 {
   showMenuToggle?: boolean;
   showBackButton?: boolean;
+  /**
+   * Shows the `<app-configurator>` shortcut (primary colour, surface, menu mode).
+   *
+   * @deprecated Use the theme editor: `SmzUiBuilder.enableThemeEditor()` and `showThemeEditor`.
+   */
   showConfigurator?: boolean;
   showDarkModeToggle?: boolean;
   /**

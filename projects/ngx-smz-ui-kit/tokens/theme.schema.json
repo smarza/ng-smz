@@ -6200,7 +6200,7 @@
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Divisor abaixo do cabeçalho do dialog. Padrão: {color.line.default}."
+                  "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
                 }
               }
             },
@@ -17092,7 +17092,7 @@
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Divisor abaixo do cabeçalho do dialog. Padrão: {color.line.default}."
+                      "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
                     }
                   }
                 },
@@ -27986,7 +27986,7 @@
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Divisor abaixo do cabeçalho do dialog. Padrão: {color.line.default}."
+                      "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
                     }
                   }
                 },

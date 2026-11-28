@@ -16,6 +16,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 - Com o painel do editor acoplado à lateral, a topbar, a sidebar, a barra do menu horizontal e a assistência recuam a largura do painel, em vez de ficarem por baixo dele. Sem o editor aberto nada muda.
 
+### Depreciado
+
+- **`<app-configurator>`, `AppFloatingConfigurator` (`<app-floating-configurator>`) e `Topbar.showConfigurator`**: passam a ser um atalho depreciado do editor de tema. Use `SmzUiBuilder.enableThemeEditor()` com `Topbar.showThemeEditor`, e `SmzUiBuilder.enableEndUserTheme()` com `<smz-end-user-theme-panel />` para o usuário final. Na primeira vez em que o configurador é criado em modo de desenvolvimento, o console avisa. Comportamento e visual não mudaram.
+
 ### 21.10.0-next.29 — casca no contrato de tema e paridade com os layouts do core (smarza/ng-smz#99)
 
 ### Adicionado

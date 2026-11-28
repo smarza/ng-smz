@@ -20,7 +20,6 @@ export const smzDialogsConfig: SmzDialogsConfig = {
       confirmName: 'Confirmar',
       confirmDependsOnValidation: true,
       cancelName: 'Cancelar',
-      cancelClass: 'p-button-outlined',
       okName: 'OK',
       okDependsOnValidation: false,
     },

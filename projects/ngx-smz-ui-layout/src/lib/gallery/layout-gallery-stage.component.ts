@@ -7,6 +7,7 @@ import { AccessPageComponent } from '../errors/access';
 import { ErrorPageComponent } from '../errors/error';
 import { ErrorPagesConfig, ErrorPagesConfigService } from '../errors/errors-pages-service';
 import { NotfoundPageComponent } from '../errors/notfound';
+// eslint-disable-next-line import/no-deprecated -- uso interno do atalho depreciado, mantido até a remoção
 import { AppConfigurator } from '../layout/component/app.configurator';
 import { AppFooter, Footer } from '../layout/component/app.footer';
 import { AppLayout } from '../layout/component/app.layout';

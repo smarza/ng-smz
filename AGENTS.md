@@ -49,7 +49,7 @@ The theme file (`defineSmzTheme`) is the only appearance contract of the three l
 | Group to gallery entry map (core and layout groups) | `projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/gallery-entries.ts` |
 | Engine, service, directive, presets | `projects/ngx-smz-ui-kit/src/lib/theme/` (`engine/`, `theme.service.ts`, `theme.directive.ts`, `provide-theme.ts`, `presets/index.ts`) |
 | Generated artifacts, committed, never edited by hand | `projects/ngx-smz-ui-kit/tokens/*`, `projects/ngx-smz-ui-kit/themes/default.css`, `projects/ngx-smz-ui-kit/src/lib/theme/generated/theme-types.ts`, `docs/design-system/catalogo.md` |
-| CLI published with the kit | `projects/ngx-smz-ui-kit/bin/smz-theme.mjs` (one command: `build`) |
+| CLI published with the kit | `projects/ngx-smz-ui-kit/bin/smz-theme.mjs` (commands: `build`, `migrate`, `apply`) |
 | Agent docs published with the kit | `projects/ngx-smz-ui-kit/AI.md`, `projects/ngx-smz-ui-kit/llms.txt` |
 | Reference gallery | `projects/ngx-smz-ui/src/lib/modules/smz-design-system/gallery/` (rules in its `README.md`); layout entries in `@ngx-smz/layout`; served by demos at `/design-system/gallery/<id>` |
 | Visual and token tests | `e2e/design-system/` (`gallery-visual.spec.ts`, `preset-visual.spec.ts`, `token-effect.spec.ts`), baselines in `e2e/design-system/__screenshots__/` |

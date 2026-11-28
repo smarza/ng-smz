@@ -1,8 +1,16 @@
 import { Component, computed, inject } from '@angular/core';
+// eslint-disable-next-line import/no-deprecated -- uso interno do atalho depreciado, mantido até a remoção
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '../service/layout.service';
 import { SmzButtonComponent, SmzStyleClassDirective } from '@ngx-smz/ui-kit';
 
+/**
+ * Botões flutuantes de modo escuro e do `<app-configurator>`.
+ *
+ * @deprecated Use o editor de tema do `@ngx-smz/core`: `SmzUiBuilder.enableThemeEditor()` (ou `provideSmzThemeEditor()`)
+ * e a opção `showThemeEditor` da topbar. Para o usuário final, `SmzUiBuilder.enableEndUserTheme()` com
+ * `<smz-end-user-theme-panel />`. O componente continua funcionando como antes até ser removido.
+ */
 @Component({
   selector: 'app-floating-configurator',
   imports: [SmzButtonComponent, SmzStyleClassDirective, AppConfigurator],

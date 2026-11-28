@@ -20,6 +20,11 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
   - rascunho guardado no `localStorage` e gravação direta no arquivo de tema pela File System Access API. Onde ela não existe, o painel mostra o comando `npx smz-theme apply`.
 - **Tema de usuário final**: `SmzUiBuilder.enableEndUserTheme({ tokens, claim, store })` oferece ao usuário do app um painel restrito aos tokens liberados. A escolha é guardada por um `SmzThemeStore` (há uma implementação em `localStorage`; o app pode fornecer a sua, por exemplo com API), uma cor que deixa um par abaixo de AA é recusada ou pede confirmação, e há restauração do padrão. Os valores valem para o modo em tela.
 - Tokens `themeEditor.*` para a aparência do painel e entrada `smz-theme-editor` na galeria de referência.
+- **Botão Cancelar dos diálogos pelo tema**: sem `builtInButtons.cancelClass`, o rodapé do diálogo (`SmzDialogBuilder`, presets) lê `defaults.dialog.cancelButtonVariant` (padrão `'outlined'`) e `defaults.dialog.cancelButtonSeverity` (sem padrão: vale a severidade padrão do botão) do arquivo de tema. Um `cancelClass` definido na chamada (`.cancel().setClass(...)`), no preset ou em `setDialogsConfigManually` continua decidindo sozinho. Cena `cancel-theme` na entrada `smz-dialogs` da galeria.
+
+### Alterado
+
+- O padrão `cancelClass: 'p-button-outlined'` saiu do `SmzDialogBuilder`, da configuração padrão de `setDialogsConfigManually` e do preset `CriticalConfirmation`: o mesmo visual agora vem de `defaults.dialog.cancelButtonVariant`. Só muda para o app que define um `cancelClass` global e usa o preset `CriticalConfirmation`: o preset deixou de trocar essa classe por `p-button-outlined`.
 
 ### 21.10.0-next.29 (smarza/ng-smz#99)
 

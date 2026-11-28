@@ -27,6 +27,7 @@ export * from './lib/core/object-utils';
 export * from './lib/core/zindex';
 export * from './lib/core/dom-handler';
 export * from './lib/core/autofocus.directive';
+export * from './lib/dialog/dialog-defaults';
 export * from './lib/dialog/dialog-ref';
 export * from './lib/dialog/dialog-frame.component';
 export * from './lib/dialog/dialog.service';

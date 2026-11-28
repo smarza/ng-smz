@@ -698,7 +698,7 @@ var DIALOG_TOKENS = {
     gap: dimension("1rem", "Espaço entre o título e as ações do cabeçalho do dialog."),
     paddingX: dimension("1rem", "Padding horizontal do cabeçalho do dialog."),
     paddingY: dimension("0.75rem", "Padding vertical do cabeçalho do dialog."),
-    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog.")
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`.")
   },
   title: {
     fontSize: dimension("{text.lg}", "Tamanho de fonte do título do dialog."),
