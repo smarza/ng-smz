@@ -16,6 +16,19 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.31 — correções da validação no app consumidor (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.31`. As correções da casca estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md).
+
+### Corrigido
+
+`@ngx-smz/ui-kit` (relato da validação no app consumidor, smarza/ng-smz#101):
+
+- **`smz-theme migrate <theme.css>`** aceita lista de seletores e raízes com `html` (`html:root, html:root.app-dark, html:root.dark, html:root[data-smz-mode='dark']`). Cada seletor da lista é classificado como raiz clara ou escura; um bloco que cobre os dois modos gera os valores fora de `light`/`dark`, válidos nos dois. Antes o bloco era ignorado inteiro (0 valores convertidos). Um valor igual em um bloco claro e em um escuro também sai uma vez fora dos modos. `:root` sozinho continua indo para o modo claro, e uma lista com um seletor que não é raiz (`.painel`) continua ignorada.
+
+Capturas da galeria regravadas de propósito: `date-picker` (seis cenas) e `smz-tables-column-filter`, em claro e escuro. Os textos passaram de inglês para português porque o core agora inicializa os textos do kit sozinho; o demos nunca chamava essa inicialização, então as referências antigas registravam o problema.
+
+
 ### 21.10.0-next.30 — Design System: documentação do contrato, material para agentes, CLI de migração e editor de tema (ng-smz#100, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.30`. O editor de tema e o modo de usuário final estão no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md); o botão da topbar, no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md).

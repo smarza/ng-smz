@@ -18,7 +18,8 @@ interface ShellScene {
  *
  * As cenas `loader*`, `route-*` e `assistance` mostram o que a casca monta por configuração (`withLoader`,
  * `withAssistance`) e o layout por rota. O palco não navega: o `data.layout` da cena entra por `routeLayout`, que o
- * palco impõe com `RouteLayoutService.set()`.
+ * palco impõe com `RouteLayoutService.set()`. A cena `pending-navigation` é a exceção: o palco entrega ao serviço um
+ * roteador que ainda não navegou, e a casca fica no estado de espera da primeira navegação.
  *
  * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
  * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
@@ -150,6 +151,11 @@ export class LayoutShellGalleryEntryComponent {
       section: 'Layout por rota: menu-only',
       label: 'data.layout · mode menu-only · sem topbar e sem rodapé',
       config: { ...this.base, layout: { menuMode: 'static' }, routeLayout: { mode: 'menu-only' } },
+    },
+    'pending-navigation': {
+      section: 'Antes da primeira navegação',
+      label: 'navegação inicial pendente · withLoader e withAssistance · só o router-outlet e o loader: sem topbar, menu, rodapé, slots nem assistência',
+      config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'cube' }, assistance: { buttonPosition: 'right-bottom', position: 'right' }, pendingNavigation: true },
     },
     assistance: {
       section: 'Assistência',

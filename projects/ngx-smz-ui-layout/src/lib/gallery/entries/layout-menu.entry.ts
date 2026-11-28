@@ -14,6 +14,9 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
  * gaveta, que depende da viewport e não é coberta): `horizontal` e `horizontal-open` (barra abaixo da topbar),
  * `slim` e `slim-hover` (só ícones) e `widths` (larguras pela configuração). Nesses modos o painel flutuante abre
  * por clique, por `:hover` (slim) ou já aberto com `expanded` no item, que é como as cenas o mostram.
+ *
+ * A cena `menu-from-api` mostra a forma dos menus que vêm de uma API: folha com `routerLink` e `items: []`, e
+ * `queryParams` enviados como parâmetros de matriz.
  */
 @Component({
   selector: 'smz-gallery-layout-menu-entry',
@@ -62,6 +65,13 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
           </smz-gallery-case>
           <smz-gallery-case label="painel fixado (clique, ou expanded no item) com a rota ativa dentro">
             <smz-gallery-layout-stage piece="sidebar" width="24rem" height="30rem" [config]="slimOpen" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('menu-from-api') {
+        <smz-gallery-section label="Menu vindo de API: folhas com items vazio e queryParams" [columns]="1">
+          <smz-gallery-case label="routerLink com items: [] é item final (sem seta nem submenu) · queryParams viram parâmetros de matriz (/rota;queryType=A), e o item só fica ativo com os mesmos parâmetros">
+            <smz-gallery-layout-stage piece="sidebar" width="24rem" height="22rem" [config]="fromApi" />
           </smz-gallery-case>
         </smz-gallery-section>
       }
@@ -129,7 +139,27 @@ export class LayoutMenuGalleryEntryComponent {
   protected readonly slimShort: SmzLayoutGalleryStageConfig = { sidebar: GALLERY_MENU_SHORT, layout: { menuMode: 'slim' } };
   protected readonly slimOpen: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithOpenItem(), layout: { menuMode: 'slim' } };
   protected readonly narrow: SmzLayoutGalleryStageConfig = { sidebar: GALLERY_MENU_SHORT, layout: { menuMode: 'static', sidebarWidth: '14rem' } };
+  protected readonly fromApi: SmzLayoutGalleryStageConfig = { sidebar: this.menuFromApi() };
   protected readonly slimNarrow: SmzLayoutGalleryStageConfig = { sidebar: GALLERY_MENU_SHORT, layout: { menuMode: 'slim', sidebarSlimWidth: '4.5rem' } };
+
+  /**
+   * Forma dos menus que vêm de uma API ou do `MenuHelperService.setMenu` do core: folhas com `items: []`, e itens da
+   * mesma rota com `queryParams` diferentes (parâmetros de matriz, como nos layouts do core).
+   */
+  private menuFromApi(): SmzUiMenuItem[] {
+    const path = this.path.split(';')[0];
+
+    return [
+      {
+        label: 'Consultas',
+        items: [
+          { label: 'Categorias', icon: 'fa-solid fa-fw fa-tags', routerLink: [path], items: [] },
+          { label: 'Consulta A', icon: 'fa-solid fa-fw fa-magnifying-glass', routerLink: [path], queryParams: { queryType: 'A' }, items: [] },
+          { label: 'Consulta B (Piping)', icon: 'fa-solid fa-fw fa-magnifying-glass', routerLink: path, queryParams: { queryType: 'B', group: 'Piping' }, items: [] },
+        ],
+      },
+    ];
+  }
 
   /** Menu completo com o grupo "Cadastros" (o da rota ativa) aberto: no menu horizontal, o painel dele. */
   private menuWithOpenGroup(): SmzUiMenuItem[] {

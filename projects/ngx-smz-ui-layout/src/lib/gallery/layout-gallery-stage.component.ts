@@ -1,6 +1,8 @@
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, DestroyableInjector, Injector, Type, afterRenderEffect, computed, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { SmzThemeService, SmzUiMenuItem } from '@ngx-smz/ui-kit';
+import { NEVER } from 'rxjs';
 import { SmzUILayout, SmzUILayoutConfigType } from '../config/config';
 import { SMZ_UI_LAYOUT_CONFIG } from '../config/provide';
 import { AccessPageComponent } from '../errors/access';
@@ -45,7 +47,15 @@ export interface SmzLayoutGalleryStageConfig {
   assistance?: LayoutAssistance;
   /** Layout por rota. No app vem de `data.layout` da rota ativa; o palco impõe o valor com `RouteLayoutService.set()`. */
   routeLayout?: LayoutRouteData;
+  /**
+   * Casca antes da primeira navegação terminar (`RouteLayoutService.pending`). O `RouteLayoutService` do palco lê um
+   * roteador que ainda não navegou, e `routeLayout` é ignorado.
+   */
+  pendingNavigation?: boolean;
 }
+
+/** Roteador que nunca navegou, só para o `RouteLayoutService` da cena de navegação pendente. */
+const PENDING_ROUTER: Pick<Router, 'navigated' | 'events'> = { navigated: false, events: NEVER };
 
 const PIECES: Record<SmzLayoutGalleryPiece, Type<unknown>> = {
   layout: AppLayout,
@@ -161,6 +171,12 @@ export class SmzLayoutGalleryStageComponent {
           // O palco não navega: o layout "da rota" é imposto, e o `data.layout` da rota da galeria não vaza para a peça.
           provide: RouteLayoutService,
           useFactory: (): RouteLayoutService => {
+            if (config.pendingNavigation === true) {
+              const pending = Injector.create({ parent: this.parent, providers: [{ provide: Router, useValue: PENDING_ROUTER }, RouteLayoutService] });
+              this.created.push(pending);
+
+              return pending.get(RouteLayoutService);
+            }
             const routeLayout = new RouteLayoutService();
             routeLayout.set(config.routeLayout ?? {});
 
