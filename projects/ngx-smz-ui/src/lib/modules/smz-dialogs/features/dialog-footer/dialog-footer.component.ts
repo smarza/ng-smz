@@ -18,6 +18,7 @@ import { DialogsActions } from '../../state/dialogs/dialogs.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { CustomError } from '../../../rbk-utils/error-handler/error.handler';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SMZ_DIALOG_DEFAULTS, SmzDialogCancelButton, SmzDialogDefaults, smzComponentDefaults, smzResolveDialogCancelButton } from '@ngx-smz/ui-kit';
 
 interface DialogInjectableInstance {
   form?: unknown;
@@ -47,6 +48,17 @@ export class DialogFooterComponent implements OnInit {
         private store: Store) { }
 
   private readonly ngZone = inject(NgZone);
+
+  /** Padrões do tema para os botões do diálogo (`defaults.dialog` do arquivo de tema). */
+  private readonly dialogDefaults = smzComponentDefaults<SmzDialogDefaults>('dialog', SMZ_DIALOG_DEFAULTS);
+
+  /**
+   * Aparência do botão Cancelar: `cancelClass` (chamada, preset ou configuração do app) decide sozinho; sem ele
+   * valem `defaults.dialog.cancelButtonVariant` e `cancelButtonSeverity` do tema, e por fim o padrão (`outlined`).
+   */
+  public cancelButton(cancelClass: string | null | undefined): SmzDialogCancelButton {
+    return smzResolveDialogCancelButton(cancelClass, this.dialogDefaults);
+  }
 
   public ngOnInit(): void {
     this.watchValidity();

@@ -15,6 +15,8 @@ export const appTopbar: WritableSignal<Topbar> = signal<Topbar>({
   },
   appName: undefined,
   showConfigurator: false,
+  // Editor de tema do core (só em build de desenvolvimento).
+  showThemeEditor: true,
   showDarkModeToggle: false,
   // O perfil é preenchido na inicialização (`app.config.ts`), porque lê o estado de autenticação.
   features: [],

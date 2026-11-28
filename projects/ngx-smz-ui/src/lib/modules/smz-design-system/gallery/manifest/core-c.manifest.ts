@@ -14,4 +14,10 @@ export const CORE_C_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'smz-export-dialog', label: 'Export Dialog', group: 'core', scenes: ['open'] },
   { id: 'smz-dock', label: 'Dock', group: 'core' },
   { id: 'smz-ui-guides', label: 'UI Guides', group: 'core', scenes: ['open', 'last-step'] },
+  {
+    id: 'smz-theme-editor',
+    label: 'Theme Editor',
+    group: 'core',
+    scenes: ['draft', 'saved', 'sheet', 'tokens-color', 'tokens-search', 'tokens-radius', 'tokens-shadow', 'tokens-duration', 'inspector', 'palette', 'contrast', 'history', 'presets', 'transfer', 'save', 'end-user'],
+  },
 ];

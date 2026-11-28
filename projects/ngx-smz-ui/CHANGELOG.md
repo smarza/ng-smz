@@ -6,6 +6,26 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.30 — editor de tema e tema de usuário final (smarza/ng-smz#100)
+
+### Adicionado
+
+- **Editor de tema**, ligado por `SmzUiBuilder.enableThemeEditor(options)`. Fica desligado em produção, a menos que a opção peça o contrário, e o código só é baixado quando o painel abre. O painel edita os tokens das três camadas (primitivos, semânticos e de componente) com o resultado aplicado ao app na hora:
+  - árvore de tokens com busca por caminho, componente e valor, e controles por tipo (cor com referência a outro token e alfa, tipografia, raio, sombra, borda, duração);
+  - modo claro e escuro, densidade, escala e prévia do app ou da galeria;
+  - inspetor, que aponta um elemento da página e lista os tokens da parte (`data-smz-part`);
+  - verificador de contraste AA dos pares declarados no catálogo e gerador de paleta de 11 tons;
+  - alterações contra o tema base, histórico com desfazer e refazer, restauração por token, por grupo e geral, e galeria de presets;
+  - exportar como arquivo `defineSmzTheme` só com o que mudou, JSON do `smz-theme apply`, DTCG e variáveis CSS; importar com validação contra o catálogo;
+  - rascunho guardado no `localStorage` e gravação direta no arquivo de tema pela File System Access API. Onde ela não existe, o painel mostra o comando `npx smz-theme apply`.
+- **Tema de usuário final**: `SmzUiBuilder.enableEndUserTheme({ tokens, claim, store })` oferece ao usuário do app um painel restrito aos tokens liberados. A escolha é guardada por um `SmzThemeStore` (há uma implementação em `localStorage`; o app pode fornecer a sua, por exemplo com API), uma cor que deixa um par abaixo de AA é recusada ou pede confirmação, e há restauração do padrão. Os valores valem para o modo em tela.
+- Tokens `themeEditor.*` para a aparência do painel e entrada `smz-theme-editor` na galeria de referência.
+- **Botão Cancelar dos diálogos pelo tema**: sem `builtInButtons.cancelClass`, o rodapé do diálogo (`SmzDialogBuilder`, presets) lê `defaults.dialog.cancelButtonVariant` (padrão `'outlined'`) e `defaults.dialog.cancelButtonSeverity` (sem padrão: vale a severidade padrão do botão) do arquivo de tema. Um `cancelClass` definido na chamada (`.cancel().setClass(...)`), no preset ou em `setDialogsConfigManually` continua decidindo sozinho. Cena `cancel-theme` na entrada `smz-dialogs` da galeria.
+
+### Alterado
+
+- O padrão `cancelClass: 'p-button-outlined'` saiu do `SmzDialogBuilder`, da configuração padrão de `setDialogsConfigManually` e do preset `CriticalConfirmation`: o mesmo visual agora vem de `defaults.dialog.cancelButtonVariant`. Só muda para o app que define um `cancelClass` global e usa o preset `CriticalConfirmation`: o preset deixou de trocar essa classe por `p-button-outlined`.
+
 ### 21.10.0-next.29 (smarza/ng-smz#99)
 
 ### Depreciado

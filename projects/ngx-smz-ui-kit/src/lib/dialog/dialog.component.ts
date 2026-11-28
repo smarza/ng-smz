@@ -23,7 +23,9 @@ import {
 import { filter } from 'rxjs';
 import { smzFindTemplate, SmzTemplateDirective } from '../core/template.directive';
 import { SmzZIndex } from '../core/zindex';
+import { SMZ_DIALOG_DEFAULTS, SmzDialogDefaults, smzDialogCloseButtonClass, smzResolveDialogCloseButtonVariant } from './dialog-defaults';
 import { smzSplitDialogSize } from './dialog-size';
+import { smzComponentDefaults } from '../theme/component-defaults';
 import { smzInheritThemeScope } from '../theme/theme-scope';
 
 /** Posicoes aceitas por `ui-dialog`. */
@@ -95,7 +97,8 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
               <button
                 type="button"
                 data-smz-part="close"
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
+                [attr.data-variant]="closeVariant"
+                [class]="closeClass"
                 aria-label="Fechar"
                 (click)="close()"
               >
@@ -146,6 +149,10 @@ export class SmzDialogComponent implements OnDestroy {
   protected readonly headerTemplate = computed(() => smzFindTemplate(this.templates(), 'header'));
   protected readonly headerFullTemplate = computed(() => smzFindTemplate(this.templates(), 'headerFull'));
   protected readonly footerTemplate = computed(() => smzFindTemplate(this.templates(), 'footer'));
+
+  /** Variante do botão fechar: padrão do tema (`defaults.dialog.closeButtonVariant`) ou o do componente. */
+  protected readonly closeVariant = smzResolveDialogCloseButtonVariant(smzComponentDefaults<SmzDialogDefaults>('dialog', SMZ_DIALOG_DEFAULTS));
+  protected readonly closeClass = smzDialogCloseButtonClass(this.closeVariant);
 
   private readonly overlay = inject(Overlay);
   private readonly viewContainer = inject(ViewContainerRef);

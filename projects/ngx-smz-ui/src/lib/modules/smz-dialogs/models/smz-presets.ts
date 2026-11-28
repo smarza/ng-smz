@@ -407,7 +407,6 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         confirmName: 'Sim',
         confirmClass: 'p-button-outlined p-button-danger',
         cancelName: 'Não',
-        cancelClass: 'p-button-outlined',
       },
       dialogTemplate: {
         extraSmall: { row: 12 },

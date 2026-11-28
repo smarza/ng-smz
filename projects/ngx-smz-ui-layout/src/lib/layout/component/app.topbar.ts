@@ -4,6 +4,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { map } from 'rxjs';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+// eslint-disable-next-line import/no-deprecated -- uso interno do atalho depreciado, mantido até a remoção
 import { AppConfigurator } from './app.configurator';
 import { LayoutService } from '../service/layout.service';
 import { SMZ_UI_LAYOUT_CONFIG } from '../../config';
@@ -14,16 +15,17 @@ import { PageTitleService } from '../service/page-title.service';
 import { SmzButtonComponent, SmzMenuListComponent, SmzStyleClassDirective, SmzTooltipDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 import { AppTopbarNotifications, smzTopbarNotificationsAvailable } from './app.topbar-notifications';
 import { AppTopbarProfileText, TopbarValue } from './app.topbar-profile';
+import { SmzThemeEditorButtonComponent, SmzThemeEditorLauncher } from '@ngx-smz/core';
 
 export type { TopbarValue } from './app.topbar-profile';
 
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent, AppTopbarProfileText],
+  imports: [RouterModule, CommonModule, SmzStyleClassDirective, AppConfigurator, ComponentInjectorDirective, SmzTooltipDirective, SmzMenuListComponent, SmzButtonComponent, AppTopbarProfileText, SmzThemeEditorButtonComponent],
   template: `
   @if (data(); as topbar) {
-    <div class="layout-topbar">
+    <div class="layout-topbar" [style.width]="dockedWidth()">
       <div class="layout-topbar-logo-container">
         @if (topbar.showMenuToggle) {
           <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
@@ -87,6 +89,9 @@ export type { TopbarValue } from './app.topbar-profile';
             <i [ngClass]="{ 'fa-solid': true, 'fa-moon': layoutService.isDarkTheme(), 'fa-sun': !layoutService.isDarkTheme() }"></i>
           </button>
         }
+        @if (topbar.showThemeEditor) {
+          <button smzThemeEditorButton class="layout-topbar-action"></button>
+        }
         @if (topbar.showConfigurator) {
           <div class="relative">
             <button class="layout-topbar-action layout-topbar-action-highlight" smzTooltip="Configurações"
@@ -129,6 +134,17 @@ export class AppTopbar {
   public navigationService: NavigationService = inject(NavigationService);
   public pageTitleService: PageTitleService = inject(PageTitleService);
 
+  private readonly themeEditor = inject(SmzThemeEditorLauncher);
+  /**
+   * Width of the fixed topbar while the theme editor is docked to the side: the viewport minus the panel, so the
+   * actions on the right stay reachable. `null` (the width of the style sheet) when the editor is closed.
+   */
+  protected readonly dockedWidth = computed(() => {
+    const inset = this.themeEditor.dockedInset();
+
+    return inset > 0 ? `calc(100% - ${inset}px)` : null;
+  });
+
   /** Conteúdo extra da topbar (`<ng-template smzTemplate="headerExtras">` em `<app-layout>`), nas duas orientações. */
   public readonly headerExtras = input<TemplateRef<unknown> | undefined>(undefined);
   /** Variante do conteúdo extra com a tela em paisagem; tem precedência sobre `headerExtras`. */
@@ -161,8 +177,19 @@ export interface Topbar
 {
   showMenuToggle?: boolean;
   showBackButton?: boolean;
+  /**
+   * Shows the `<app-configurator>` shortcut (primary colour, surface, menu mode).
+   *
+   * @deprecated Use the theme editor: `SmzUiBuilder.enableThemeEditor()` and `showThemeEditor`.
+   */
   showConfigurator?: boolean;
   showDarkModeToggle?: boolean;
+  /**
+   * Shows the button that opens the theme editor of the core (controls icon with the DEV badge), before the
+   * configurator. Needs the editor turned on in the app (`SmzUiBuilder.enableThemeEditor()` or
+   * `provideSmzThemeEditor()`); without it, or in a production build, the button stays hidden.
+   */
+  showThemeEditor?: boolean;
   /** When false, hides profile/feature menus on the right of the topbar. Defaults to visible when omitted. */
   showProfileMenu?: boolean;
   /**

@@ -24,6 +24,11 @@ export interface SmzDialogButtonsPreset
     confirmClass?: string;
     confirmDependsOnValidation?: boolean;
     cancelName?: string;
+    /**
+     * Classes do botão Cancelar (aceita o vocabulário `p-button-*`). Quando definido, decide a aparência sozinho.
+     * Sem valor, o botão segue o tema: `defaults.dialog.cancelButtonVariant` (padrão `'outlined'`) e
+     * `defaults.dialog.cancelButtonSeverity`.
+     */
     cancelClass?: string;
     okName?: string;
     okClass?: string;

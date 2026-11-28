@@ -12,11 +12,24 @@ const globalDefaults: SmzComponentDefaults = {};
 /**
  * Define props padrão de componentes fora da injeção de dependência (usado pelos builders do `@ngx-smz/core`,
  * que configuram a lib antes de existir injetor). O que vier de `SMZ_COMPONENT_DEFAULTS` tem precedência.
+ *
+ * Devolve uma função que desfaz a chamada: os componentes informados voltam aos padrões globais de antes
+ * (usada pela galeria de referência e por testes, que trocam um padrão por um tempo).
  */
-export function smzSetComponentDefaults(defaults: SmzComponentDefaults | null | undefined): void {
+export function smzSetComponentDefaults(defaults: SmzComponentDefaults | null | undefined): () => void {
+  const previous: Record<string, Record<string, unknown> | undefined> = {};
+
   for (const [component, values] of Object.entries(defaults ?? {})) {
+    previous[component] = globalDefaults[component];
     globalDefaults[component] = { ...(globalDefaults[component] ?? {}), ...values };
   }
+
+  return () => {
+    for (const [component, values] of Object.entries(previous)) {
+      if (values === undefined) delete globalDefaults[component];
+      else globalDefaults[component] = values;
+    }
+  };
 }
 
 /**

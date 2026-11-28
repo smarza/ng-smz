@@ -16,6 +16,6 @@ export const KIT_OVERLAYS_MANIFEST: SmzGalleryManifestEntry[] = [
     group: 'kit',
     scenes: ['dark', 'light', 'dark-rich', 'light-rich', 'no-arrow', 'primary', 'secondary', 'success', 'warning', 'danger', 'primary-rich'],
   },
-  { id: 'dialog', label: 'Dialog', group: 'kit', scenes: ['open', 'maximized', 'confirm', 'open-hover'] },
+  { id: 'dialog', label: 'Dialog', group: 'kit', scenes: ['open', 'maximized', 'confirm', 'open-hover', 'close-outlined'] },
   { id: 'drawer', label: 'Drawer', group: 'kit', scenes: ['right', 'left', 'right-hover', 'top'] },
 ];

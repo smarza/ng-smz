@@ -81,7 +81,6 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
       confirmName: 'CONFIRMAR',
       confirmDependsOnValidation: true,
       cancelName: 'CANCELAR',
-      cancelClass: 'p-button-outlined',
       okName: 'OK',
       okDependsOnValidation: false,
       ...this.defaultConfig?.dialogs?.builtInButtons

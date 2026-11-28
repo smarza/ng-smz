@@ -2491,7 +2491,7 @@ export interface SmzComponentsTheme {
       paddingX?: string;
       /** Padding vertical do cabeçalho do dialog. Padrão: `0.75rem`. Variável CSS: `--smz-dialog-header-padding-y`. */
       paddingY?: string;
-      /** Divisor abaixo do cabeçalho do dialog. Padrão: `{color.line.default}`. Variável CSS: `--smz-dialog-header-border-color`. */
+      /** Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: `{color.line.default}`. Variável CSS: `--smz-dialog-header-border-color`. */
       borderColor?: string;
     };
     title?: {
@@ -5127,6 +5127,296 @@ export interface SmzComponentsTheme {
       background?: string;
       /** Texto e ícone da tag de alerta. Padrão: `{color.warning.contrast}`. Variável CSS: `--smz-tag-warning-color`. */
       color?: string;
+    };
+  };
+  themeEditor?: {
+    /** Camada (z-index) do painel do editor de tema, abaixo dos overlays do kit. Padrão: `900`. Variável CSS: `--smz-theme-editor-z-index`. */
+    zIndex?: string;
+    /** Largura do painel do editor de tema ancorado à direita. Padrão: `26.875rem`. Variável CSS: `--smz-theme-editor-width`. */
+    width?: string;
+    /** Fundo do painel do editor de tema. Padrão: `{color.surface.1}`. Variável CSS: `--smz-theme-editor-background`. */
+    background?: string;
+    /** Texto do painel do editor de tema. Padrão: `{color.fg.default}`. Variável CSS: `--smz-theme-editor-color`. */
+    color?: string;
+    /** Borda entre o painel do editor de tema e o app. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-border-color`. */
+    borderColor?: string;
+    sheet?: {
+      /** Altura do painel do editor de tema quando vira folha inferior (tela estreita). Padrão: `66vh`. Variável CSS: `--smz-theme-editor-sheet-height`. */
+      height?: string;
+      /** Sombra do painel do editor de tema como folha inferior, sobre o app. Padrão: `{shadow.overlay}`. Variável CSS: `--smz-theme-editor-sheet-shadow`. */
+      shadow?: string;
+    };
+    header?: {
+      /** Espaço horizontal interno do cabeçalho do editor de tema. Padrão: `0.875rem`. Variável CSS: `--smz-theme-editor-header-padding-x`. */
+      paddingX?: string;
+      /** Espaço vertical interno do cabeçalho do editor de tema. Padrão: `0.625rem`. Variável CSS: `--smz-theme-editor-header-padding-y`. */
+      paddingY?: string;
+      /** Espaço entre o título, o estado do rascunho e as ações do cabeçalho do editor de tema. Padrão: `0.375rem`. Variável CSS: `--smz-theme-editor-header-gap`. */
+      gap?: string;
+      /** Linha sob o cabeçalho do editor de tema. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-header-border-color`. */
+      borderColor?: string;
+    };
+    title?: {
+      /** Tamanho da fonte do título do editor de tema. Padrão: `{text.lg}`. Variável CSS: `--smz-theme-editor-title-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do título do editor de tema. Padrão: `600`. Variável CSS: `--smz-theme-editor-title-font-weight`. */
+      fontWeight?: string;
+    };
+    status?: {
+      /** Espaço entre o marcador e o texto do estado do rascunho. Padrão: `0.375rem`. Variável CSS: `--smz-theme-editor-status-gap`. */
+      gap?: string;
+      /** Tamanho da fonte do estado do rascunho no cabeçalho do editor de tema. Padrão: `{text.xs}`. Variável CSS: `--smz-theme-editor-status-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do estado do rascunho. Padrão: `500`. Variável CSS: `--smz-theme-editor-status-font-weight`. */
+      fontWeight?: string;
+      /** Texto do estado do rascunho. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-theme-editor-status-color`. */
+      color?: string;
+    };
+    statusDot?: {
+      /** Diâmetro do marcador do estado do rascunho. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-status-dot-size`. */
+      size?: string;
+      /** Raio do marcador do estado do rascunho. Padrão: `{radius.pill}`. Variável CSS: `--smz-theme-editor-status-dot-radius`. */
+      radius?: string;
+      /** Marcador do estado do rascunho quando não há alterações. Padrão: `{color.fg.subtle}`. Variável CSS: `--smz-theme-editor-status-dot-background`. */
+      background?: string;
+      draft?: {
+        /** Marcador do estado do rascunho com alterações ainda não gravadas no arquivo de tema. Padrão: `{color.warning.default}`. Variável CSS: `--smz-theme-editor-status-dot-draft-background`. */
+        background?: string;
+      };
+      saved?: {
+        /** Marcador do estado do rascunho quando as alterações já foram gravadas no arquivo de tema. Padrão: `{color.success.default}`. Variável CSS: `--smz-theme-editor-status-dot-saved-background`. */
+        background?: string;
+      };
+    };
+    body?: {
+      /** Espaço horizontal interno do corpo (aba ativa) do editor de tema. Padrão: `0.875rem`. Variável CSS: `--smz-theme-editor-body-padding-x`. */
+      paddingX?: string;
+      /** Espaço vertical interno do corpo do editor de tema. Padrão: `0.75rem`. Variável CSS: `--smz-theme-editor-body-padding-y`. */
+      paddingY?: string;
+      /** Espaço entre os blocos do corpo do editor de tema. Padrão: `0.75rem`. Variável CSS: `--smz-theme-editor-body-gap`. */
+      gap?: string;
+    };
+    launcherBadge?: {
+      /** Fundo do selo DEV do botão que abre o editor de tema. Padrão: `{color.warning.default}`. Variável CSS: `--smz-theme-editor-launcher-badge-background`. */
+      background?: string;
+      /** Texto do selo DEV do botão que abre o editor de tema. Padrão: `{color.warning.contrast}`. Variável CSS: `--smz-theme-editor-launcher-badge-color`. */
+      color?: string;
+      /** Tamanho da fonte do selo DEV do botão que abre o editor de tema. Padrão: `0.5625rem`. Variável CSS: `--smz-theme-editor-launcher-badge-font-size`. */
+      fontSize?: string;
+      /** Peso da fonte do selo DEV do botão que abre o editor de tema. Padrão: `700`. Variável CSS: `--smz-theme-editor-launcher-badge-font-weight`. */
+      fontWeight?: string;
+      /** Raio do selo DEV do botão que abre o editor de tema. Padrão: `{radius.pill}`. Variável CSS: `--smz-theme-editor-launcher-badge-radius`. */
+      radius?: string;
+      /** Espaço horizontal interno do selo DEV do botão que abre o editor de tema. Padrão: `0.25rem`. Variável CSS: `--smz-theme-editor-launcher-badge-padding-x`. */
+      paddingX?: string;
+    };
+    tree?: {
+      layer?: {
+        /** Borda do bloco de cada camada (primitivos, semânticos, componentes) na árvore de tokens do editor de tema. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-tree-layer-border-color`. */
+        borderColor?: string;
+        /** Raio do bloco de cada camada na árvore de tokens do editor de tema. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-tree-layer-radius`. */
+        radius?: string;
+        /** Peso da fonte do nome da camada na árvore de tokens do editor de tema. Padrão: `600`. Variável CSS: `--smz-theme-editor-tree-layer-font-weight`. */
+        fontWeight?: string;
+      };
+      node?: {
+        /** Raio do cabeçalho de grupo e da linha de token na árvore do editor de tema. Padrão: `0.375rem`. Variável CSS: `--smz-theme-editor-tree-node-radius`. */
+        radius?: string;
+        hover?: {
+          /** Fundo do cabeçalho de grupo sob o ponteiro na árvore de tokens do editor de tema. Padrão: `{color.surface.3}`. Variável CSS: `--smz-theme-editor-tree-node-hover-background`. */
+          background?: string;
+        };
+      };
+      branch?: {
+        /** Linha-guia à esquerda dos filhos de um grupo aberto na árvore de tokens do editor de tema. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-tree-branch-border-color`. */
+        borderColor?: string;
+      };
+      count?: {
+        /** Fundo do contador de tokens de um grupo na árvore do editor de tema. Padrão: `{color.surface.3}`. Variável CSS: `--smz-theme-editor-tree-count-background`. */
+        background?: string;
+        /** Texto do contador de tokens de um grupo na árvore do editor de tema. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-theme-editor-tree-count-color`. */
+        color?: string;
+        /** Raio do contador de tokens de um grupo na árvore do editor de tema. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-tree-count-radius`. */
+        radius?: string;
+      };
+      changed?: {
+        /** Texto do aviso "N alterados" de um grupo na árvore de tokens do editor de tema. Padrão: `{color.warning.active}`. Variável CSS: `--smz-theme-editor-tree-changed-color`. */
+        color?: string;
+        /** Peso da fonte do aviso "N alterados" de um grupo na árvore de tokens do editor de tema. Padrão: `600`. Variável CSS: `--smz-theme-editor-tree-changed-font-weight`. */
+        fontWeight?: string;
+      };
+      row?: {
+        hover?: {
+          /** Fundo da linha de token sob o ponteiro na árvore do editor de tema. Padrão: `{color.surface.3}`. Variável CSS: `--smz-theme-editor-tree-row-hover-background`. */
+          background?: string;
+        };
+        selected?: {
+          /** Fundo da linha do token selecionado (controle aberto) na árvore do editor de tema. Padrão: `color-mix(in srgb, {color.primary.default} 9%, transparent)`. Variável CSS: `--smz-theme-editor-tree-row-selected-background`. */
+          background?: string;
+        };
+      };
+      marker?: {
+        /** Diâmetro do marcador de token alterado na árvore do editor de tema. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-tree-marker-size`. */
+        size?: string;
+        /** Raio do marcador de token alterado na árvore do editor de tema. Padrão: `{radius.pill}`. Variável CSS: `--smz-theme-editor-tree-marker-radius`. */
+        radius?: string;
+        /** Cor do marcador de token alterado na árvore do editor de tema. Padrão: `{color.warning.default}`. Variável CSS: `--smz-theme-editor-tree-marker-background`. */
+        background?: string;
+      };
+    };
+    search?: {
+      mark?: {
+        /** Realce do trecho que casou com a busca de tokens do editor de tema. Padrão: `color-mix(in srgb, {color.warning.default} 45%, transparent)`. Variável CSS: `--smz-theme-editor-search-mark-background`. */
+        background?: string;
+        /** Raio do realce do trecho que casou com a busca de tokens do editor de tema. Padrão: `0.125rem`. Variável CSS: `--smz-theme-editor-search-mark-radius`. */
+        radius?: string;
+      };
+      summary?: {
+        /** Peso da fonte do resumo dos resultados da busca de tokens do editor de tema. Padrão: `600`. Variável CSS: `--smz-theme-editor-search-summary-font-weight`. */
+        fontWeight?: string;
+      };
+    };
+    control?: {
+      /** Fundo do cartão de edição do token selecionado no editor de tema. Padrão: `{color.surface.0}`. Variável CSS: `--smz-theme-editor-control-background`. */
+      background?: string;
+      /** Borda do cartão de edição do token selecionado no editor de tema. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-control-border-color`. */
+      borderColor?: string;
+      /** Raio do cartão de edição do token selecionado no editor de tema. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-control-radius`. */
+      radius?: string;
+      /** Espaço interno do cartão de edição do token selecionado no editor de tema. Padrão: `0.75rem`. Variável CSS: `--smz-theme-editor-control-padding`. */
+      padding?: string;
+      /** Espaço entre os blocos do cartão de edição do token selecionado no editor de tema. Padrão: `0.625rem`. Variável CSS: `--smz-theme-editor-control-gap`. */
+      gap?: string;
+      path?: {
+        /** Peso da fonte do caminho do token no cartão de edição do editor de tema. Padrão: `600`. Variável CSS: `--smz-theme-editor-control-path-font-weight`. */
+        fontWeight?: string;
+      };
+      preview?: {
+        /** Fundo da amostra (raio, borda, sombra, tipografia) nos controles do editor de tema. Padrão: `{color.surface.1}`. Variável CSS: `--smz-theme-editor-control-preview-background`. */
+        background?: string;
+        /** Borda da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-control-preview-border-color`. */
+        borderColor?: string;
+        /** Raio da amostra de sombra e de tipografia nos controles do editor de tema. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-control-preview-radius`. */
+        radius?: string;
+        accent?: {
+          /** Borda da amostra de raio e de largura de borda nos controles do editor de tema. Padrão: `{color.primary.default}`. Variável CSS: `--smz-theme-editor-control-preview-accent-border-color`. */
+          borderColor?: string;
+        };
+      };
+      track?: {
+        /** Trilho da amostra de duração nos controles do editor de tema. Padrão: `{color.surface.3}`. Variável CSS: `--smz-theme-editor-control-track-background`. */
+        background?: string;
+        /** Raio do trilho e do marcador da amostra de duração nos controles do editor de tema. Padrão: `{radius.pill}`. Variável CSS: `--smz-theme-editor-control-track-radius`. */
+        radius?: string;
+      };
+      thumb?: {
+        /** Marcador que percorre o trilho da amostra de duração nos controles do editor de tema. Padrão: `{color.primary.default}`. Variável CSS: `--smz-theme-editor-control-thumb-background`. */
+        background?: string;
+      };
+    };
+    swatch?: {
+      /** Lado da amostra de valor na linha de token do editor de tema. Padrão: `1.125rem`. Variável CSS: `--smz-theme-editor-swatch-size`. */
+      size?: string;
+      /** Raio da amostra de valor na linha de token do editor de tema. Padrão: `0.25rem`. Variável CSS: `--smz-theme-editor-swatch-radius`. */
+      radius?: string;
+      /** Borda da amostra de valor na linha de token e da amostra grande de cor do editor de tema. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-swatch-border-color`. */
+      borderColor?: string;
+      large?: {
+        /** Altura da amostra grande de cor no controle de cor do editor de tema. Padrão: `2.75rem`. Variável CSS: `--smz-theme-editor-swatch-large-height`. */
+        height?: string;
+        /** Raio da amostra grande de cor no controle de cor do editor de tema. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-swatch-large-radius`. */
+        radius?: string;
+      };
+    };
+    toolbar?: {
+      /** Fundo da barra de modo, densidade, escala e prévia do editor de tema. Padrão: `{color.surface.0}`. Variável CSS: `--smz-theme-editor-toolbar-background`. */
+      background?: string;
+      /** Linha sob a barra de modo, densidade, escala e prévia do editor de tema. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-toolbar-border-color`. */
+      borderColor?: string;
+      /** Espaço horizontal interno da barra do editor de tema. Padrão: `0.875rem`. Variável CSS: `--smz-theme-editor-toolbar-padding-x`. */
+      paddingX?: string;
+      /** Espaço vertical interno da barra do editor de tema. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-toolbar-padding-y`. */
+      paddingY?: string;
+      /** Espaço entre os controles da barra do editor de tema. Padrão: `0.75rem`. Variável CSS: `--smz-theme-editor-toolbar-gap`. */
+      gap?: string;
+    };
+    inspector?: {
+      row?: {
+        /** Espaço horizontal interno da linha de token no inspetor do editor de tema. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-inspector-row-padding-x`. */
+        paddingX?: string;
+        /** Espaço vertical interno da linha de token no inspetor do editor de tema. Padrão: `0.25rem`. Variável CSS: `--smz-theme-editor-inspector-row-padding-y`. */
+        paddingY?: string;
+        /** Espaço entre a amostra, o nome e o valor da linha de token no inspetor. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-inspector-row-gap`. */
+        gap?: string;
+        /** Raio da linha de token no inspetor do editor de tema. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-inspector-row-radius`. */
+        radius?: string;
+        hover?: {
+          /** Fundo da linha de token do inspetor sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-theme-editor-inspector-row-hover-background`. */
+          background?: string;
+        };
+      };
+      swatch?: {
+        /** Lado da amostra de cor da linha de token no inspetor. Padrão: `1rem`. Variável CSS: `--smz-theme-editor-inspector-swatch-size`. */
+        size?: string;
+        /** Raio da amostra de cor da linha de token no inspetor. Padrão: `0.25rem`. Variável CSS: `--smz-theme-editor-inspector-swatch-radius`. */
+        radius?: string;
+        /** Borda da amostra de cor da linha de token no inspetor. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-inspector-swatch-border-color`. */
+        borderColor?: string;
+      };
+      highlight?: {
+        /** Contorno do elemento do app apontado ou selecionado pelo inspetor do editor de tema. Padrão: `{color.focus}`. Variável CSS: `--smz-theme-editor-inspector-highlight-border-color`. */
+        borderColor?: string;
+        /** Espessura do contorno do elemento apontado ou selecionado pelo inspetor. Padrão: `2px`. Variável CSS: `--smz-theme-editor-inspector-highlight-border-width`. */
+        borderWidth?: string;
+      };
+    };
+    contrast?: {
+      pair?: {
+        /** Espaço interno do cartão de um par de texto e fundo no verificador de contraste. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-contrast-pair-padding`. */
+        padding?: string;
+        /** Espaço entre a amostra, os tokens e as razões de um par no verificador de contraste. Padrão: `0.625rem`. Variável CSS: `--smz-theme-editor-contrast-pair-gap`. */
+        gap?: string;
+        /** Raio do cartão de um par no verificador de contraste. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-contrast-pair-radius`. */
+        radius?: string;
+        /** Borda do cartão de um par que passa em AA no verificador de contraste. Padrão: `{color.line.default}`. Variável CSS: `--smz-theme-editor-contrast-pair-border-color`. */
+        borderColor?: string;
+        fail?: {
+          /** Borda do cartão de um par abaixo de AA no modo em edição. Padrão: `{color.danger.default}`. Variável CSS: `--smz-theme-editor-contrast-pair-fail-border-color`. */
+          borderColor?: string;
+        };
+      };
+      sample?: {
+        /** Largura da amostra "Aa" de um par no verificador de contraste. Padrão: `3.25rem`. Variável CSS: `--smz-theme-editor-contrast-sample-width`. */
+        width?: string;
+        /** Altura da amostra "Aa" de um par no verificador de contraste. Padrão: `2.5rem`. Variável CSS: `--smz-theme-editor-contrast-sample-height`. */
+        height?: string;
+        /** Raio da amostra "Aa" de um par no verificador de contraste. Padrão: `0.375rem`. Variável CSS: `--smz-theme-editor-contrast-sample-radius`. */
+        radius?: string;
+        /** Borda da amostra "Aa" de um par no verificador de contraste. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-contrast-sample-border-color`. */
+        borderColor?: string;
+        /** Peso da fonte da amostra "Aa" de um par no verificador de contraste. Padrão: `600`. Variável CSS: `--smz-theme-editor-contrast-sample-font-weight`. */
+        fontWeight?: string;
+      };
+    };
+    palette?: {
+      shades?: {
+        /** Raio da faixa com os 11 tons no gerador de paleta. Padrão: `{radius.control}`. Variável CSS: `--smz-theme-editor-palette-shades-radius`. */
+        radius?: string;
+        /** Borda da faixa com os 11 tons no gerador de paleta. Padrão: `{color.line.strong}`. Variável CSS: `--smz-theme-editor-palette-shades-border-color`. */
+        borderColor?: string;
+      };
+      shade?: {
+        /** Altura de cada tom da faixa no gerador de paleta. Padrão: `3.875rem`. Variável CSS: `--smz-theme-editor-palette-shade-height`. */
+        height?: string;
+        /** Tamanho da fonte do número e do contraste de cada tom no gerador de paleta. Padrão: `0.5625rem`. Variável CSS: `--smz-theme-editor-palette-shade-font-size`. */
+        fontSize?: string;
+        label?: {
+          /** Tamanho da fonte do papel (default, hover, active, base) marcado sobre um tom. Padrão: `0.5rem`. Variável CSS: `--smz-theme-editor-palette-shade-label-font-size`. */
+          fontSize?: string;
+          /** Peso da fonte do papel marcado sobre um tom no gerador de paleta. Padrão: `700`. Variável CSS: `--smz-theme-editor-palette-shade-label-font-weight`. */
+          fontWeight?: string;
+        };
+      };
     };
   };
   timeline?: {

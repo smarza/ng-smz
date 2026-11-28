@@ -36,6 +36,7 @@ async function bundleEngine() {
         "export * from './engine/color';",
         "export * from './engine/define';",
         "export * from './engine/to-css';",
+        "export * from './presets/index';",
       ].join('\n'),
       resolveDir: themeDir,
       loader: 'ts',

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SmzSelectButtonComponent, SmzThemeService, SmzTokenOverride } from '@ngx-smz/ui-kit';
 import { LayoutService } from '../service/layout.service';
+import { warnSmzConfiguratorDeprecated } from './configurator-deprecation';
 import { NOIR_PALETTE_NAME, PRIMARY_PALETTE_NAMES, PaletteRole, SURFACE_PALETTE_NAMES, primaryPaletteRoles, resolvePalette, surfacePaletteRoles } from './primary-palettes';
 
 interface SurfacesType {
@@ -37,6 +38,13 @@ const APPLIED = new WeakMap<SmzThemeService, Map<string, AppliedRole>>();
 
 const sameOverride = (a: SmzTokenOverride | undefined, b: SmzTokenOverride | undefined): boolean => a?.light === b?.light && a?.dark === b?.dark;
 
+/**
+ * Atalho de cor primária, superfície e modo de menu do layout.
+ *
+ * @deprecated Use o editor de tema do `@ngx-smz/core`: `SmzUiBuilder.enableThemeEditor()` (ou `provideSmzThemeEditor()`)
+ * e a opção `showThemeEditor` da topbar. Para o usuário final, `SmzUiBuilder.enableEndUserTheme()` com
+ * `<smz-end-user-theme-panel />`. O configurador continua funcionando como antes até ser removido.
+ */
 @Component({
   selector: 'app-configurator',
   standalone: true,
@@ -101,6 +109,8 @@ export class AppConfigurator {
   ];
 
   constructor() {
+    warnSmzConfiguratorDeprecated();
+
     // Aplica cor primária e superfície no tema quando a configuração muda. Os valores valem para os dois modos:
     // a troca de claro/escuro não precisa reaplicar nada.
     effect(() => {

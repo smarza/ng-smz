@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { SmzThemeEditorButtonComponent } from '@ngx-smz/core';
 import { SmzPalette, SmzThemeService } from '@ngx-smz/ui-kit';
 import { DEMOS_DEFAULT_PRESET, DemosThemePresetService } from './theme-preset.service';
 
@@ -42,6 +43,7 @@ const DENSITIES: Record<Density, Record<string, string>> = {
 @Component({
   selector: 'app-theme-switcher',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SmzThemeEditorButtonComponent],
   host: { class: 'relative inline-flex items-center gap-1' },
   template: `
     <button type="button" class="h-8 w-8 rounded-full text-ui-fg hover:bg-ui-surface-3" [attr.aria-label]="state().dark ? 'Tema claro' : 'Tema escuro'" data-testid="theme-dark-toggle" (click)="toggleDark()">
@@ -91,6 +93,9 @@ const DENSITIES: Record<Density, Record<string, string>> = {
         </div>
 
         <button type="button" class="w-full rounded-control border border-ui-line-strong px-2 py-1 text-ui-sm hover:bg-ui-surface-3" (click)="resetAll()">Restaurar tema padrão</button>
+        <!-- Theme editor of the core. It sits inside the panel (closed by default) so the header gains no visible element. -->
+        <button smzThemeEditorButton data-testid="theme-editor-toggle" (click)="open.set(false)"
+          class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-control border border-ui-line-strong px-2 py-1 text-ui-sm hover:bg-ui-surface-3">Editor de tema</button>
       </div>
     }
   `,

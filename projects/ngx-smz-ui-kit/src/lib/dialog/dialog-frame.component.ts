@@ -11,8 +11,10 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { SMZ_DIALOG_DEFAULTS, SmzDialogDefaults, smzDialogCloseButtonClass, smzResolveDialogCloseButtonVariant } from './dialog-defaults';
 import { SmzDialogConfig, SmzDialogRef } from './dialog-ref';
 import { smzSplitDialogSize } from './dialog-size';
+import { smzComponentDefaults } from '../theme/component-defaults';
 
 /** Componente que sera criado dentro do dialog. */
 export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_CONTENT');
@@ -43,7 +45,8 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
             <button
               type="button"
               data-smz-part="close"
-              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
+              [attr.data-variant]="closeVariant"
+              [class]="closeClass"
               aria-label="Fechar"
               (click)="ref.close()"
             >
@@ -65,6 +68,10 @@ export class SmzDialogFrameComponent {
   protected readonly ref = inject(SmzDialogRef);
   /** Tamanho vai para o painel do overlay (ver `smzSplitDialogSize`); o frame ocupa 100% dele. */
   protected readonly size = smzSplitDialogSize(this.config.style, { width: this.config.width, height: this.config.height });
+
+  /** Variante do botão fechar: padrão do tema (`defaults.dialog.closeButtonVariant`) ou o do componente. */
+  protected readonly closeVariant = smzResolveDialogCloseButtonVariant(smzComponentDefaults<SmzDialogDefaults>('dialog', SMZ_DIALOG_DEFAULTS));
+  protected readonly closeClass = smzDialogCloseButtonClass(this.closeVariant);
 
   private readonly injector = inject(Injector);
   private readonly contentType = inject(SMZ_DIALOG_CONTENT);

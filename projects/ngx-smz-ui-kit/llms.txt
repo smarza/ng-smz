@@ -1,0 +1,40 @@
+# @ngx-smz/ui-kit
+
+> UI primitives for Angular 21 on Angular CDK and Tailwind CSS 3 (button, dialog, inputs, select, table pieces, tooltip, toast and others), plus the theme engine of the SMZ Design System. The appearance of `@ngx-smz/ui-kit`, `@ngx-smz/core` and `@ngx-smz/layout` is controlled by one typed theme file (`defineSmzTheme`) whose keys are design tokens in three layers: primitive, semantic and component. The token catalog, the JSON Schema of the theme file and a CLI that compiles a theme to CSS ship in this package.
+
+Paths below are relative to the package root (`node_modules/@ngx-smz/ui-kit/`). Token descriptions are written in Portuguese.
+
+## Instructions
+
+- [AI.md](AI.md): how an agent themes a consumer app: find the token, edit the theme file, validate, apply (complete `SmzUiBuilder` / `provideSmzTheme` wiring, first paint, `data-smz-density` and `data-smz-mode` on `<html>`), verify in the gallery, check contrast, and what never to do. Also covers theme `defaults` per component, the JSON theme shapes, the visual theme editor and the end-user theme mode of `@ngx-smz/core`.
+- [README.md](README.md): installation and Tailwind setup.
+
+## Tokens
+
+- [tokens/tokens.json](tokens/tokens.json): the token catalog. Every token with path, layer, type, default value per mode, description, CSS variable, affected components and gallery entries.
+- [tokens/theme.schema.json](tokens/theme.schema.json): JSON Schema of the theme file in JSON form (the input of `smz-theme build theme.json`). The package ships no validator; `smz-theme build` is the practical check.
+- [themes/default.css](themes/default.css): generated CSS of the default preset (all semantic `--smz-*` variables, dark mode and density blocks). Include it in the app styles; do not edit it.
+
+## Theme engine and CLI
+
+- [bin/smz-theme.mjs](bin/smz-theme.mjs): CLI. `npx smz-theme build <theme-file> [--out file.css] [--export name] [--full] [--scope selector]`; `npx smz-theme migrate <theme.css> [--out app.theme.ts] [--name name] [--export name]`; `npx smz-theme migrate --overrides <sheet.css|scss>`; `npx smz-theme apply <theme.json> <app.theme.ts> [--out file]` (applies `{ "name"?, "overrides": { "<token path>": string | { "light"?, "dark"? } }, "density"?, "base"?: { "scale" } }`, the JSON the theme editor exports). `build` needs `esbuild` resolvable from the current working directory for `.ts`/`.js` themes, nothing for `.json`. Messages are in Portuguese.
+- [tokens/theme-engine.cjs](tokens/theme-engine.cjs): catalog and engine in plain JavaScript for Node (`defineSmzTheme`, `smzThemeToCss`, `smzFindToken`, `smzLiteralTokenValue`, `smzParseColor`, `smzContrastRatio`, `SMZ_CONTRAST_AA`).
+- [types/ngx-smz-ui-kit.d.ts](types/ngx-smz-ui-kit.d.ts): public types, including `SmzThemeDefinition`, `SmzSemanticTheme`, `SmzComponentsTheme`, `SmzThemeService`, `SmzThemeDirective`, `provideSmzTheme` and the presets.
+
+## Theme editor and end-user theme (in `@ngx-smz/core`)
+
+- Visual theme editor, development builds only: `new SmzUiBuilder().setTheme(appTheme).enableThemeEditor({ themeFile: 'src/app/app.theme.ts' })`, or `provideSmzThemeEditor(options)`. Opened by `Topbar.showThemeEditor` (`@ngx-smz/layout`) or `<button smzThemeEditorButton>`. Exports a TypeScript theme file, the `smz-theme apply` JSON, DTCG and CSS variables.
+- End-user theme: `enableEndUserTheme({ tokens: ['color.primary.default', 'mode', 'density', 'scale'], claim?, store?, contrastPolicy?, storageKey? })`, or `provideSmzEndUserTheme(options)`, with `<smz-end-user-theme-panel />`. `store` is an `SmzThemeStore` (`load`, `save`, `clear`); default `localStorage`.
+- Theme defaults for dialog buttons: `defaults.confirmDialog` drives the kit `SmzConfirmationService`; `defaults.dialog.closeButtonVariant` the close button of kit dialogs; `defaults.dialog.cancelButtonVariant` / `cancelButtonSeverity` the Cancel button of `@ngx-smz/core` dynamic dialogs, including core confirmations.
+- The end-user theme is applied after bootstrap and derives nothing from a chosen colour (see AI.md).
+
+## Tailwind
+
+- [tailwind.preset.js](tailwind.preset.js): Tailwind preset that maps tokens to utilities (`bg-ui-primary`, `rounded-control`, `h-control`).
+- [tokens/tailwind-tokens.cjs](tokens/tailwind-tokens.cjs): generated `theme.extend` entries read by the preset.
+- [tailwind.content.js](tailwind.content.js): `content` globs the app's Tailwind config must include.
+
+## Optional
+
+- [Source repository](https://github.com/smarza/ng-smz): theme contract, recipes and versioning policy under `docs/design-system/` (Portuguese).
+- [Changelog](https://github.com/smarza/ng-smz/blob/main/CHANGELOG.md)

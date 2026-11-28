@@ -5,6 +5,8 @@ import { SmzDialogsConfig } from '../../modules/smz-dialogs/smz-dialogs.config';
 import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.module';
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
+import { SmzThemeEditorOptions } from '../../modules/smz-theme-editor/theme-editor.models';
+import { SmzEndUserThemeOptions } from '../../modules/smz-theme-editor/end-user/end-user-theme.models';
 import { SmzTheme, SmzThemeDefinition, SmzTooltipDefaults, defineSmzTheme, smzSetComponentDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
@@ -320,6 +322,37 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
     return this.that;
   }
 
+  /**
+   * Turns on the visual theme editor: a panel docked to the app that edits the theme tokens live, keeps the draft in
+   * `localStorage` and writes the app theme file. Open it with `Topbar.showThemeEditor` (`@ngx-smz/layout`) or with a
+   * `<button smzThemeEditorButton>` in the `headerExtras` template of a legacy layout.
+   *
+   * Off in production builds by default: pass `{ allowInProduction: true }` to force it on. The editor code is loaded
+   * on demand, so an app that never opens it does not download it.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme).enableThemeEditor({ themeFile: 'src/app/app.theme.ts' })
+   * ```
+   */
+  public enableThemeEditor(options: SmzThemeEditorOptions = {}): SmzUiBuilder {
+    this._state.themeEditor = { ...options, enabled: true };
+    return this.that;
+  }
+
+  /**
+   * Lets the end user change part of the appearance of the app: the listed tokens and the settings `'mode'`,
+   * `'density'` and `'scale'`. Preferences are kept by user (`localStorage` by default, or the given `store`) and
+   * applied when the app starts. Place `<smz-end-user-theme-panel />` where the user reaches it.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme).enableEndUserTheme({ tokens: ['color.primary.default', 'mode', 'density'], claim: 'CHANGE_APPEARANCE' })
+   * ```
+   */
+  public enableEndUserTheme(options: SmzEndUserThemeOptions): SmzUiBuilder {
+    this._state.endUserTheme = { ...options, enabled: true };
+    return this.that;
+  }
+
   public setDialogsConfigManually(config: SmzDialogsConfig): SmzUiBuilder {
     this._state.dialogs = mergeClone(defaultDialogsModuleConfig, config);
     return this.that;
@@ -556,7 +589,6 @@ const defaultDialogsModuleConfig: SmzDialogsConfig = {
       // confirmClass: 'smz-button-success',
       confirmDependsOnValidation: true,
       cancelName: 'CANCEL',
-      cancelClass: 'p-button-outlined',
       okName: 'OK',
       okDependsOnValidation: false,
       saveName: 'SALVAR',

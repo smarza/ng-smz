@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, Signal, inject, isDevMode, signal } from '@angular/core';
 import { SmzDensity, SmzThemeMode } from './catalog/token.models';
+import { smzReportThemeContrast } from './dev-report/contrast';
+import { smzScheduleLegacyUsageReport } from './dev-report/legacy-usage';
 import { smzParseColor, smzToChannels } from './engine/color';
 import { SMZ_DEFAULT_THEME, defineSmzTheme } from './engine/define';
 import { SmzTheme, SmzThemeDefinition } from './engine/theme.models';
@@ -47,6 +49,13 @@ export class SmzThemeService {
     if (isDevMode()) {
       // eslint-disable-next-line no-console
       for (const warning of smzThemeCssBlocks(resolved).warnings) console.warn(`[smz-theme] ${warning}`);
+      // Uma vez por página, depois da primeira renderização: variáveis legadas e seletores internos que o CSS do app ainda usa.
+      // O teste de `ngDevMode` deixa o build de produção descartar o relatório e as listas dele.
+      if (typeof ngDevMode === 'undefined' || ngDevMode) {
+        smzScheduleLegacyUsageReport(this.document, () => this.current(), SMZ_THEME_STYLE_ID);
+        // Pares de texto e fundo que o tema do app deixou abaixo de WCAG AA.
+        smzReportThemeContrast(resolved);
+      }
     }
   }
 
