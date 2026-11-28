@@ -10,7 +10,7 @@ export const TREE_WITH_DETAILS_TOKENS = {
     radius: dimension('0.25rem', 'Raio do painel da árvore e do painel de detalhes.'),
     background: color('{color.surface.1}', 'Fundo do painel da árvore e do painel de detalhes.'),
     color: color('{color.fg.default}', 'Texto do painel da árvore e do painel de detalhes.'),
-    borderColor: color('{color.fg.default}', 'Borda do painel da árvore e do painel de detalhes (hoje a cor do texto).'),
+    borderColor: color('{color.line.default}', 'Borda do painel da árvore e do painel de detalhes.'),
   },
   empty: {
     fontSize: dimension('{text.xl}', 'Tamanho de fonte da mensagem de nenhum item selecionado no painel de detalhes.'),

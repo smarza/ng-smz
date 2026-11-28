@@ -51,6 +51,8 @@ export class SmzUILayout {
   public topbar = signal<Topbar>({
     showMenuToggle: true,
     showBackButton: true,
+    showPageTitle: true,
+    showSeparator: true,
   });
   public layout = signal<LayoutConfig>({
     preset: 'Aura',

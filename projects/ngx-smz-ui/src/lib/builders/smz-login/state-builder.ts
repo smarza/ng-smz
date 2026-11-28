@@ -68,7 +68,8 @@ export class SmzLoginBuilder<TResponse, TPayload> {
   };
 
   constructor() {
-    this.setLogoSize('medium');
+    // Sem setLogoSize(): a largura do logo vem do token login.logo.width (padrão 40%, o antigo tamanho medium).
+    this.loginState.logo.styleClass = 'w-ui-login-logo';
   }
 
   public setMessage(message: string): SmzLoginBuilder<TResponse, TPayload> {

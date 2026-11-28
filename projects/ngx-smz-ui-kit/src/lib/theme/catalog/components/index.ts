@@ -67,6 +67,7 @@ import { TOOLTIP_TOKENS } from './tooltip';
 import { TREE_TOKENS } from './tree';
 import { TREE_SELECT_TOKENS } from './tree-select';
 import { TREE_TABLE_TOKENS } from './tree-table';
+import { TENANT_SWITCH_TOKENS } from './tenant-switch';
 import { TREE_WITH_DETAILS_TOKENS } from './tree-with-details';
 
 /**
@@ -145,4 +146,5 @@ export const SMZ_COMPONENT_TOKENS = {
   treeSelect: TREE_SELECT_TOKENS,
   treeTable: TREE_TABLE_TOKENS,
   treeWithDetails: TREE_WITH_DETAILS_TOKENS,
+  tenantSwitch: TENANT_SWITCH_TOKENS,
 } satisfies SmzTokenGroup;

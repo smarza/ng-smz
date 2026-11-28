@@ -127,6 +127,32 @@ html:root.app-dark {
   });
 });
 
+describe('smz-theme migrate <theme.css>: variável legada e --smz-* do mesmo token (ng-smz#101)', () => {
+  const legacyFirst = migrateThemeCss(':root { --surface-hover: #eeeeee; --smz-color-surface-3: 1 2 3; }', { engine, map, name: 'app' });
+  const smzFirst = migrateThemeCss(':root { --smz-color-surface-3: 1 2 3; --surface-hover: #eeeeee; }', { engine, map, name: 'app' });
+
+  it('a --smz-* vale em qualquer ordem', () => {
+    for (const result of [legacyFirst, smzFirst]) {
+      expect(result.definition).toEqual({ name: 'app', semantic: { light: { color: { surface: { 3: '#010203' } } } } });
+      expect(result.report.converted).toEqual({ light: 1, dark: 0 });
+    }
+  });
+
+  it('relata a legada como ignorada, não como convertida', () => {
+    for (const result of [legacyFirst, smzFirst]) {
+      expect(result.report.ignoredLegacy).toEqual([{ name: '--surface-hover', token: 'color.surface.3', mode: 'light', winner: '--smz-color-surface-3' }]);
+      expect(result.report.legacy).toEqual([]);
+      expect(result.report.notes).toEqual([]);
+    }
+  });
+
+  it('uma legada sem --smz-* do mesmo token continua convertida', () => {
+    const result = migrateThemeCss(':root { --surface-hover: #eeeeee; }', { engine, map, name: 'app' });
+    expect(result.report.legacy).toEqual([{ name: '--surface-hover', token: 'color.surface.3' }]);
+    expect(result.report.ignoredLegacy).toEqual([]);
+  });
+});
+
 describe('smz-theme migrate --overrides', () => {
   const SHEET = `
 .layout-wrapper .topbar { background-color: #970C10 !important; }
@@ -174,6 +200,32 @@ describe('smz-theme migrate --overrides', () => {
   it('achata o aninhamento do SCSS e ignora comentários e blocos que não são regra', () => {
     const rules = parseCssRules('@keyframes gira { from { opacity: 0 } } .a { .b, &.c { color: red } &:hover { color: blue } } @media (max-width: 10px) { .d { top: 0 } }');
     expect(rules.map((rule) => [rule.selector, rule.media])).toEqual([['.a .b, .a.c', ''], ['.a:hover', ''], ['.d', '@media (max-width: 10px)']]);
+  });
+
+  it('mapeia as linhas pares e ímpares da tabela listrada para os tokens de linha par e ímpar (ng-smz#101)', () => {
+    const tokens = (selector: string, property: string): string[] => matchSelectorEntries(map.selectors, selector, property).flatMap((entry) => entry.tokens);
+    expect(tokens('.p-datatable-striped .p-datatable-tbody > tr:nth-child(2n)', 'background')).toEqual(['table.row.even.background']);
+    expect(tokens('.p-datatable .p-datatable-tbody > tr:nth-child(even)', 'background-color')).toEqual(['table.row.even.background']);
+    expect(tokens('.p-datatable-striped .p-datatable-tbody > tr:nth-child(2n+1)', 'background')).toEqual(['table.row.odd.background']);
+    expect(tokens('.p-datatable .p-datatable-tbody > tr:nth-child(odd)', 'background')).toEqual(['table.row.odd.background']);
+    expect(tokens('.p-datatable .p-datatable-tbody > tr', 'background')).toEqual(['table.row.background']);
+    expect(tokens('.p-datatable .p-datatable-tbody > tr:nth-child(2n):hover', 'background')).toEqual(['table.row.hover.background']);
+  });
+
+  it('sugere tokens para os seletores comuns de tabela, paginador, árvore, checkbox, botão, diálogo e campo', () => {
+    const tokens = (selector: string, property: string): string[] => matchSelectorEntries(map.selectors, selector, property).flatMap((entry) => entry.tokens);
+    expect(tokens('.p-datatable .p-paginator', 'border-bottom')).toEqual(['table.paginator.borderColor']);
+    expect(tokens('.p-datatable .p-paginator', 'padding')).toEqual(['table.paginator.paddingX', 'table.paginator.paddingY']);
+    expect(tokens('.p-paginator .p-paginator-pages .p-paginator-page.p-highlight', 'background')).toEqual(['paginator.page.current.background']);
+    expect(tokens('.p-datatable .p-paginator .p-paginator-page.p-highlight', 'color')).toEqual(['table.paginator.page.current.color']);
+    expect(tokens('.p-tree .p-treenode-content.p-highlight', 'background')).toEqual(['tree.node.selected.background']);
+    expect(tokens('.p-tree .p-tree-toggler', 'width')).toEqual(['tree.toggler.size']);
+    expect(tokens('.p-checkbox .p-checkbox-box.p-highlight', 'background')).toEqual(['checkbox.box.checked.background']);
+    expect(tokens('.p-radiobutton .p-radiobutton-box.p-highlight', 'background')).toEqual(['radioButton.box.checked.background']);
+    expect(tokens('.p-button.p-button-icon-only', 'height')).toEqual(['button.md.iconOnly.height']);
+    expect(tokens('.p-dialog .p-dialog-footer', 'border-top')).toEqual(['dialog.footer.borderColor']);
+    expect(tokens('.p-inputtext:disabled', 'opacity')).toEqual(['input.disabled.opacity']);
+    expect(tokens('.p-datatable .p-datatable-header', 'font-weight')).toEqual(['table.caption.fontWeight']);
   });
 
   it('não trata como sobrescrita um descendente que só está dentro de um seletor interno', () => {

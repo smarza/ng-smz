@@ -61,7 +61,7 @@ export interface SmzListboxChangeEvent {
           <input smzInputText size="sm" type="text" role="searchbox" autocomplete="off" [value]="filterText()" (input)="onFilter($event)" />
         </div>
       }
-      <ul role="listbox" data-smz-part="list" class="min-h-0 flex-1 overflow-auto p-ui-listbox-list" [attr.aria-multiselectable]="multiple()" [ngStyle]="listStyle()">
+      <ul role="listbox" data-smz-part="list" class="min-h-0 flex-auto overflow-auto p-ui-listbox-list" [attr.aria-multiselectable]="multiple()" [ngStyle]="listStyle()">
         @for (option of visibleOptions(); track $index; let index = $index) {
           <li
             role="option"
@@ -127,6 +127,7 @@ export class SmzListboxComponent extends SmzValueAccessor<any> {
   public readonly readonly = input(false, { transform: booleanAttribute });
   public readonly emptyMessage = input<string | null | undefined>('Nenhum resultado');
   public readonly emptyFilterMessage = input<string | null | undefined>('Nenhum resultado');
+  /** Estilo da lista (`{ height: '200px' }`, `{ 'max-height': '6rem' }`). A altura vale: a lista parte do próprio tamanho (`flex-auto`). */
   public readonly listStyle = input<Record<string, string | number | null> | null | undefined>(null);
   public readonly style = input<Record<string, string | number | null> | null | undefined>(null);
   public readonly styleClass = input<string | null | undefined>('');

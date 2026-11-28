@@ -20,7 +20,7 @@ function noop(): void {}
  * `canGoBack`. Os menus de perfil (popup) ficam fechados. `showConfigurator` fica na entrada
  * `layout-configurator`, que abre o painel.
  *
- * Cenas: `slots` (conteúdo extra por template: `headerExtras` e a variante por orientação; o palco entrega os
+ * Cenas: `page-title` (`showPageTitle` e `showSeparator` desligados), `slots` (conteúdo extra por template: `headerExtras` e a variante por orientação; o palco entrega os
  * templates direto à topbar, como `<app-layout>` faz com os que recebe por projeção), `profile` (mensagem e nome do
  * usuário ao lado do perfil, por texto fixo, `Signal` e `Observable`) e `notifications` (sino do core; depende da
  * configuração de notificações e do estado `ui.notifications` do app hospedeiro, que a galeria não fornece: sem a
@@ -70,6 +70,15 @@ function noop(): void {}
           <smz-gallery-case label="foco visível no texto do perfil" force="focus-visible" target=".layout-topbar-profile-text">
             <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="profile[0].config" />
           </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('page-title') {
+        <smz-gallery-section label="Título da página e separador" [columns]="1">
+          @for (item of pageTitle; track item.label) {
+            <smz-gallery-case [label]="item.label">
+              <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="item.config" />
+            </smz-gallery-case>
+          }
         </smz-gallery-section>
       }
       @case ('notifications') {
@@ -169,6 +178,19 @@ export class LayoutTopbarGalleryEntryComponent {
     { label: 'showBackButton com histórico e título', config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showBackButton: true }, pageTitle: 'Clientes', canGoBack: true } },
     { label: 'showBackButton sem histórico (só o separador)', config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showBackButton: true } } },
     { label: 'showBackButton com histórico, sem título', config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showBackButton: true }, canGoBack: true } },
+  ];
+
+  protected readonly pageTitle: TopbarCase[] = [
+    { label: 'showPageTitle false: a rota tem título, a topbar não o mostra (como o new-athena)', config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showPageTitle: false }, pageTitle: 'Clientes' } },
+    {
+      label: 'showPageTitle false com showBackButton: o separador fica antes do botão voltar',
+      config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showPageTitle: false, showBackButton: true }, pageTitle: 'Clientes', canGoBack: true },
+    },
+    { label: 'showSeparator false: título sem o separador', config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showSeparator: false }, pageTitle: 'Clientes' } },
+    {
+      label: 'showSeparator false com showBackButton e título',
+      config: { topbar: { showMenuToggle: true, logoPath: GALLERY_LOGO, showSeparator: false, showBackButton: true }, pageTitle: 'Clientes', canGoBack: true },
+    },
   ];
 
   protected readonly actions: TopbarCase[] = [

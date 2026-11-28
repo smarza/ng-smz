@@ -17,6 +17,7 @@ export const CHECKBOX_TOKENS = {
     radius: dimension('0.25rem', 'Raio da caixa do checkbox.'),
     background: color('{color.surface.1}', 'Fundo da caixa do checkbox desmarcado.'),
     borderColor: color('{color.line.strong}', 'Borda da caixa do checkbox desmarcado.'),
+    borderWidth: dimension('1px', 'Espessura da borda da caixa do checkbox.'),
     duration: duration('{duration.default}', 'Duração da transição de cor da caixa do checkbox.'),
     checked: {
       background: color('{color.primary.default}', 'Fundo da caixa do checkbox marcado.'),

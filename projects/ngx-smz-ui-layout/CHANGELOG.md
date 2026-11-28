@@ -6,6 +6,21 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor. O padrão de cada token e opção nova reproduz o de hoje; nenhuma captura existente muda.
+
+### Adicionado
+
+- [f5] **`layout.lineHeight`** (`1.2`): altura de linha de `body`, que era fixa em `_core.scss` (a exceção do gate em `scripts/design-system-inventory.mjs` saiu). O palco da galeria aplica o token só na caixa marcada com `data-smz-gallery-layout-body`; cena nova `content-body` na entrada `layout-shell`.
+- [f8] **`Topbar.showPageTitle`** (padrão `true`) esconde o título da página (`data.title`) na topbar, como o `new-athena`, e **`Topbar.showSeparator`** (padrão `true`) esconde o separador depois da marca. O separador continua aparecendo só quando há algo depois dele (botão voltar ou título visível): com `showPageTitle: false` e sem `showBackButton`, ele some junto. Cena nova `page-title` na entrada `layout-topbar`; linha nova em "O que muda de propósito" do guia de migração.
+- [f9] **Rodapé**: `layout.footer.background` (`transparent`), `layout.footer.paddingX` (`0`) e `layout.footer.paddingY` (`1rem`). Com o `paddingX` do tema, o logotipo da esquerda e as imagens da direita deixam de encostar na borda. Cena nova `background-padding` na entrada `layout-footer`.
+- [f9] **`layout.footer.image.minWidth`** (`auto`): largura mínima de cada imagem de `rightSideImages`. Com `0` no tema, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço. Não virou o padrão porque encolher muda duas capturas existentes do rodapé (`layout-footer-texts-and-images` e `layout-footer-slot`, cujo palco é estreito); a cena `background-padding` mostra o rodapé estreito com o token em `0`.
+
+### Documentação
+
+- [f7] `docs/design-system/migracao-layout.md`: as três condições para remover `legacy-layout.scss` (core 21.10.0-next.32 ou mais novo, nenhum layout legado do core em uso e nenhuma leitura do vocabulário antigo no app), com a busca sugerida.
+
 ### 21.10.0-next.31 — correções da validação no app consumidor (smarza/ng-smz#101)
 
 ### Corrigido

@@ -13,7 +13,8 @@ interface FooterCase {
  *
  * Cenas: `texts-and-images` (texto livre dos dois lados e imagens de marca à direita) e `slot` (conteúdo extra por
  * template `footerExtras`; o palco entrega o template direto ao rodapé, como `<app-layout>` faz com o que recebe por
- * projeção).
+ * projeção) e `background-padding` (fundo e espaçamento do rodapé trocados por tokens e as imagens da direita em um
+ * rodapé estreito).
  */
 @Component({
   selector: 'smz-gallery-layout-footer-entry',
@@ -43,6 +44,20 @@ interface FooterCase {
           </smz-gallery-case>
           <smz-gallery-case label="footerExtras entre o texto da direita e as imagens, com versão e copyright">
             <smz-gallery-layout-stage piece="footer" [config]="complete" [inputs]="{ footerExtras: extras }" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('background-padding') {
+        <smz-gallery-section label="Rodapé: fundo, espaçamento e imagens em pouco espaço" [columns]="1">
+          <smz-gallery-case label="layout.footer.background, paddingX e paddingY trocados pelo tema">
+            <div [style.--smz-layout-footer-background]="'rgb(var(--smz-color-surface-2))'" [style.--smz-layout-footer-padding-x]="'2rem'" [style.--smz-layout-footer-padding-y]="'0.75rem'">
+              <smz-gallery-layout-stage piece="footer" [config]="complete" />
+            </div>
+          </smz-gallery-case>
+          <smz-gallery-case label="rightSideImages em um rodapé estreito com layout.footer.image.minWidth 0: as imagens encolhem e não passam da borda">
+            <div [style.--smz-layout-footer-image-min-width]="'0'">
+              <smz-gallery-layout-stage piece="footer" width="28rem" [config]="narrow" />
+            </div>
           </smz-gallery-case>
         </smz-gallery-section>
       }
@@ -87,6 +102,10 @@ export class LayoutFooterGalleryEntryComponent {
       version: 'v21.10.0',
       copyright: '© 2026 Gestão Comercial',
     },
+  };
+
+  protected readonly narrow: SmzLayoutGalleryStageConfig = {
+    footer: { leftLogoPath: GALLERY_LOGO, rightSideImages: [...this.images, ...this.images], version: 'v21.10.0' },
   };
 
   protected readonly textsAndImages: FooterCase[] = [

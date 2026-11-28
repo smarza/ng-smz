@@ -1,5 +1,5 @@
 import { SmzTokenGroup, token } from '../token.models';
-import { color, dimension, duration, fontWeight, shadow } from './helpers';
+import { color, dimension, duration, fontWeight, number, shadow } from './helpers';
 
 /** Tamanho de fonte de um nível de título (`h1` a `h6`) do conteúdo da casca. */
 const heading = (level: number, value: string): SmzTokenGroup => ({
@@ -16,6 +16,7 @@ const heading = (level: number, value: string): SmzTokenGroup => ({
  */
 export const LAYOUT_TOKENS = {
   fontFamily: token('fontFamily', '\'Lato\', sans-serif', 'Família de fonte da casca, aplicada em `body`.'),
+  lineHeight: number('1.2', 'Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam.'),
   duration: duration('0.2s', 'Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu.'),
   focus: {
     outlineColor: color('{color.focus}', 'Cor do contorno de foco do logotipo e das ações da topbar.'),
@@ -113,6 +114,12 @@ export const LAYOUT_TOKENS = {
     },
   },
   footer: {
+    background: color('transparent', 'Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal.'),
+    paddingX: dimension('0', 'Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita).'),
+    paddingY: dimension('1rem', 'Espaçamento vertical interno do rodapé.'),
+    image: {
+      minWidth: dimension('auto', 'Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço.'),
+    },
     borderColor: color('{color.line.default}', 'Cor da linha superior do rodapé.'),
     fontSize: dimension('{text.md}', 'Tamanho de fonte da versão e do copyright no rodapé.'),
     fontWeight: fontWeight('500', 'Peso de fonte da versão e do copyright no rodapé.'),

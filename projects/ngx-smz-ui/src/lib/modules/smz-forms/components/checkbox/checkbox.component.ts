@@ -23,6 +23,16 @@ export class CheckBoxComponent implements OnInit {
       this.formsService.registryDependsOnData(this.input, this.formId);
     }
 
+    /**
+     * Texto ao lado da caixa. O nome do campo aparece uma vez só: no rótulo de cima (`smz-label`) ou, com `hideLabel`,
+     * ao lado da caixa. `useLabel(texto)` do builder (`showLabel`) é o opt-in de um segundo texto ao lado da caixa.
+     */
+    public sideLabel(input: SmzCheckBoxControl): string | null {
+      if (input.showLabel === true) return input.label ?? input.name;
+
+      return input.hideLabel === true ? input.name : null;
+    }
+
     public emitChange(input: SmzCheckBoxControl, formId: string, event: unknown): void {
       this.formsService.setValue(input, formId, event);
       this.dialogVisibility.setValue(input, formId, event);

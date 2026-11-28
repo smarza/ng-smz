@@ -28,6 +28,8 @@ export const DYNAMIC_DIALOG_TOKENS = {
   action: {
     size: dimension('2rem', 'Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar).'),
     radius: dimension('{dialog.action.radius}', 'Raio dos botões do cabeçalho do diálogo do core.'),
+    borderColor: color('{color.line.default}', 'Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`).'),
+    borderWidth: dimension('0', 'Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão.'),
     color: color('{dialog.action.color}', 'Ícone dos botões do cabeçalho do diálogo do core.'),
     duration: duration('{dialog.action.duration}', 'Duração da transição de cor dos botões do cabeçalho do diálogo do core.'),
     hover: {

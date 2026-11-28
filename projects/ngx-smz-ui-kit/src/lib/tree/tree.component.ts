@@ -57,7 +57,12 @@ type DropPosition = -1 | 0 | 1;
   selector: 'ui-tree',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, NgStyle, NgTemplateOutlet],
-  host: { class: 'relative block font-ui text-ui-tree-size text-ui-tree' },
+  // Com `scrollHeight="flex"`, o host ocupa a altura do contêiner e a lista rola por dentro (o antigo `scrollHeight="flex"` do PrimeNG).
+  host: {
+    class: 'relative block font-ui text-ui-tree-size text-ui-tree',
+    '[class.h-full]': 'isFlex()',
+    '[class.min-h-0]': 'isFlex()',
+  },
   template: `
     <div data-smz-part="root" class="relative rounded-ui-tree border border-ui-tree bg-ui-tree p-ui-tree" [class]="scrollHeight() === 'flex' ? 'flex h-full flex-col' : ''" [ngClass]="styleClass()" [ngStyle]="style()">
       @if (loading()) {
@@ -109,7 +114,7 @@ type DropPosition = -1 | 0 | 1;
                 type="button"
                 tabindex="-1"
                 data-smz-part="toggler"
-                class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-ui-tree-toggler text-ui-tree-toggler hover:bg-ui-tree-toggler-hover"
+                class="inline-flex h-ui-tree-toggler-size w-ui-tree-toggler-size shrink-0 items-center justify-center rounded-ui-tree-toggler text-ui-tree-toggler hover:bg-ui-tree-toggler-hover"
                 [class.invisible]="isLeaf(row.node)"
                 [attr.aria-label]="row.node.expanded ? 'Recolher' : 'Expandir'"
                 (click)="toggle($event, row.node)"
@@ -185,6 +190,8 @@ export class SmzUiTreeComponent {
   public readonly droppableNodes = input(false, { transform: booleanAttribute });
   public readonly validateDrop = input(false, { transform: booleanAttribute });
   public readonly scrollHeight = input<string | null | undefined>(null);
+  /** `scrollHeight="flex"`: a árvore ocupa a altura do contêiner e a lista rola por dentro. */
+  protected readonly isFlex = computed(() => this.scrollHeight() === 'flex');
   public readonly style = input<Record<string, string | number | null> | null | undefined>(null);
   public readonly styleClass = input<string | null | undefined>('');
   /** Menu de contexto exibido no clique direito de um no (o consumidor atualiza o modelo em `nodeContextMenuSelect`). */

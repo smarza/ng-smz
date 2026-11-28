@@ -13,6 +13,8 @@ import { SmzMenuListComponent, SmzTemplateDirective, SmzTreeDropEvent, SmzTreeNo
 @Component({
   selector: 'smz-ui-tree',
   templateUrl: './tree.component.html',
+  // Ocupa a altura do contêiner: com altura definida, a árvore (`scrollHeight="flex"`) rola por dentro em vez de empurrar a página.
+  host: { class: 'block h-full min-h-0' },
   changeDetection: ChangeDetectionStrategy.Default,
   standalone: false
 })

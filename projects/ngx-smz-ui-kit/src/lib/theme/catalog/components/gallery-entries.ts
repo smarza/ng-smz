@@ -33,4 +33,7 @@ export const SMZ_TOKEN_GALLERY_ENTRIES: Record<string, string[]> = {
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
   'access': [],
+  // Sem entrada na galeria: `smz-tenant-switch` só aparece com usuário autenticado, `allowTenantSwitching` ligado e
+  // os tenants do usuário no estado do app.
+  'tenant-switch': [],
 };

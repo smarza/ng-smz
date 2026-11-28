@@ -141,6 +141,16 @@ function simples(titulo: string): SmzTableBuilder<Colaborador> {
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('row-menu-small') {
+        <smz-gallery-section label="Menu de linha nos tamanhos pequenos (botão &quot;…&quot;)" [columns]="2">
+          <smz-gallery-case label="small · botão de texto só com ícone">
+            <div class="w-full"><smz-ui-table [state]="menuPequena" [items]="poucos" /></div>
+          </smz-gallery-case>
+          <smz-gallery-case label="extra-small · botão de texto só com ícone">
+            <div class="w-full"><smz-ui-table [state]="menuExtraPequena" [items]="poucos" /></div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @case ('column-filter') {
         <smz-gallery-section label="Filtro de coluna aberto" [columns]="1">
           <smz-gallery-case label="filtro de texto (modo de comparação, operador e adicionar regra)">
@@ -285,6 +295,8 @@ export class SmzTablesGalleryEntryComponent {
 
   protected readonly menuFechado: SmzTableState = this.comMenu('Menu em overlay').build();
   protected readonly menuAberto: SmzTableState = this.comMenu('Menu em overlay').build();
+  protected readonly menuPequena: SmzTableState = this.comMenu('Menu small').setSize('small').build();
+  protected readonly menuExtraPequena: SmzTableState = this.comMenu('Menu extra-small').setSize('extra-small').build();
 
   protected readonly menuEmLinha: SmzTableState = simples('Menu em linha')
     .menu()

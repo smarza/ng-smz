@@ -32,5 +32,13 @@
   color: var(--text-color);
   background-color: var(--surface-ground);
 
+  /*
+   * Altura de linha de `body` (`layout.lineHeight`), só na caixa marcada (cena `content-body` de `layout-shell`).
+   * As demais caixas herdam a da página da galeria, como sempre fizeram.
+   */
+  &[data-smz-gallery-layout-body] {
+    line-height: var(--smz-layout-line-height, 1.2);
+  }
+
   @include meta.load-css('./layout.scss');
 }

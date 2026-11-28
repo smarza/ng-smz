@@ -17,8 +17,10 @@ export const RADIO_BUTTON_TOKENS = {
     radius: dimension('{radius.pill}', 'Raio do círculo do radio.'),
     background: color('{color.surface.1}', 'Fundo do círculo do radio desmarcado.'),
     borderColor: color('{color.line.strong}', 'Borda do círculo do radio desmarcado.'),
+    borderWidth: dimension('1px', 'Espessura da borda do círculo do radio.'),
     duration: duration('{duration.default}', 'Duração da transição de cor do círculo do radio.'),
     checked: {
+      background: color('transparent', 'Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão.'),
       borderColor: color('{color.primary.default}', 'Borda do círculo do radio selecionado.'),
     },
     invalid: {

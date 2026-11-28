@@ -59,6 +59,7 @@ export const TREE_TOKENS = {
     background: color('{color.primary.default}', 'Linha que mostra onde o nó arrastado será solto, acima ou abaixo de um nó da árvore.'),
   },
   toggler: {
+    size: dimension('1.5rem', 'Largura e altura do botão de expandir da árvore.'),
     radius: dimension('{radius.pill}', 'Raio do botão de expandir da árvore.'),
     color: color('{color.fg.muted}', 'Seta do botão de expandir da árvore.'),
     duration: duration('{duration.default}', 'Duração do giro da seta do botão de expandir da árvore.'),

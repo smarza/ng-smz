@@ -1,5 +1,5 @@
 import { SmzTokenGroup } from '../token.models';
-import { color } from './helpers';
+import { color, dimension } from './helpers';
 
 /**
  * Tokens da tela de login do `@ngx-smz/core` (`smz-ui-login`, montada pelo `SmzLoginBuilder` e usada pelas páginas
@@ -15,5 +15,9 @@ export const LOGIN_TOKENS = {
   },
   card: {
     background: color('{color.surface.2}', 'Fundo do cartão de login (logo, formulário e botões).'),
+    maxWidth: dimension('28rem', 'Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda).'),
+  },
+  logo: {
+    width: dimension('40%', 'Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido.'),
   },
 } satisfies SmzTokenGroup;

@@ -116,6 +116,13 @@ function comMenu(): SmzTreeState {
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('fill-height') {
+        <smz-gallery-section label="Árvore em um contêiner com altura" [columns]="2">
+          <smz-gallery-case label="contêiner de 14rem: a árvore ocupa a altura e a lista rola por dentro">
+            <div class="h-56 w-full" data-gallery-tree="altura"><smz-ui-tree [state]="altura" [items]="nosAltura" /></div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Nós, ícones e seleção" [columns]="3">
           <smz-gallery-case label="título, filtro, nós expandidos e recolhidos, sem seleção">
@@ -201,6 +208,8 @@ export class SmzTreesGalleryEntryComponent {
   protected readonly nosToolbarSemBorda: SmzTreeNode[] = documentos();
   protected readonly nosMenuFechado: SmzTreeNode[] = documentos();
   protected readonly nosMenuAberto: SmzTreeNode[] = documentos();
+  protected readonly nosAltura: SmzTreeNode[] = documentos();
+  protected readonly altura: SmzTreeState = new SmzTreeBuilder().setTitle('Documentos').build();
 
   protected readonly padrao: SmzTreeState = new SmzTreeBuilder()
     .setTitle('Documentos')

@@ -1732,6 +1732,989 @@
         "drawer.background"
       ],
       "note": "Fundo da gaveta."
+    },
+    {
+      "selector": ".p-datatable-striped .p-datatable-tbody > tr:nth-child(2n)",
+      "match": [
+        ".p-datatable-tbody",
+        "tr",
+        ":nth-child(2n)|:nth-child(even)|:nth-of-type(2n)|:nth-of-type(even)"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.row.even.background"
+      ],
+      "note": "Linhas pares da tabela listrada."
+    },
+    {
+      "selector": ".p-datatable-striped .p-datatable-tbody > tr:nth-child(2n+1)",
+      "match": [
+        ".p-datatable-tbody",
+        "tr",
+        ":nth-child(2n+1)|:nth-child(2n + 1)|:nth-child(odd)|:nth-of-type(2n+1)|:nth-of-type(odd)"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.row.odd.background"
+      ],
+      "note": "Linhas ímpares da tabela listrada."
+    },
+    {
+      "selector": ".p-datatable",
+      "match": [
+        ".p-datatable"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.background"
+      ],
+      "note": "Fundo da tabela."
+    },
+    {
+      "selector": ".p-datatable",
+      "match": [
+        ".p-datatable"
+      ],
+      "property": "color",
+      "tokens": [
+        "table.color"
+      ],
+      "note": "Texto da tabela."
+    },
+    {
+      "selector": ".p-datatable-thead > tr > th.p-highlight",
+      "match": [
+        ".p-datatable-thead",
+        "th",
+        ".p-highlight"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.header.sorted.background"
+      ],
+      "note": "Cabeçalho da coluna ordenada."
+    },
+    {
+      "selector": ".p-datatable-thead > tr > th.p-highlight",
+      "match": [
+        ".p-datatable-thead",
+        "th",
+        ".p-highlight"
+      ],
+      "property": "color",
+      "tokens": [
+        "table.header.sorted.color"
+      ],
+      "note": "Texto do cabeçalho da coluna ordenada."
+    },
+    {
+      "selector": ".p-datatable-header",
+      "match": [
+        ".p-datatable-header"
+      ],
+      "property": "color",
+      "tokens": [
+        "table.caption.color"
+      ],
+      "note": "Texto da barra acima da tabela."
+    },
+    {
+      "selector": ".p-datatable-header",
+      "match": [
+        ".p-datatable-header"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "table.caption.borderColor"
+      ],
+      "note": "Borda da barra acima da tabela."
+    },
+    {
+      "selector": ".p-datatable-header",
+      "match": [
+        ".p-datatable-header"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "table.caption.fontSize"
+      ],
+      "note": "Tamanho do texto da barra acima da tabela."
+    },
+    {
+      "selector": ".p-datatable-header",
+      "match": [
+        ".p-datatable-header"
+      ],
+      "property": "font-weight",
+      "tokens": [
+        "table.caption.fontWeight"
+      ],
+      "note": "Peso do texto da barra acima da tabela."
+    },
+    {
+      "selector": ".p-datatable-tfoot > tr > td",
+      "match": [
+        ".p-datatable-tfoot",
+        "td"
+      ],
+      "property": "color",
+      "tokens": [
+        "table.footer.color"
+      ],
+      "note": "Texto do rodapé da tabela."
+    },
+    {
+      "selector": ".p-datatable-tfoot > tr > td",
+      "match": [
+        ".p-datatable-tfoot",
+        "td"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "table.footer.borderColor"
+      ],
+      "note": "Borda do rodapé da tabela."
+    },
+    {
+      "selector": ".p-datatable-tfoot > tr > td",
+      "match": [
+        ".p-datatable-tfoot",
+        "td"
+      ],
+      "property": "font-weight",
+      "tokens": [
+        "table.footer.fontWeight"
+      ],
+      "note": "Peso do texto do rodapé da tabela."
+    },
+    {
+      "selector": ".p-datatable-loading-overlay",
+      "match": [
+        ".p-datatable-loading-overlay"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.loading.background"
+      ],
+      "note": "Máscara de carregamento da tabela."
+    },
+    {
+      "selector": ".p-column-filter-overlay",
+      "match": [
+        ".p-column-filter-overlay"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.filter.panel.background"
+      ],
+      "note": "Painel do filtro de coluna."
+    },
+    {
+      "selector": ".p-column-filter-overlay",
+      "match": [
+        ".p-column-filter-overlay"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "table.filter.panel.borderColor"
+      ],
+      "note": "Borda do painel do filtro de coluna."
+    },
+    {
+      "selector": ".p-column-filter-menu-button:hover",
+      "match": [
+        ".p-column-filter-menu-button",
+        ":hover"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.filter.button.hover.background"
+      ],
+      "note": "Botão de filtro da coluna sob o ponteiro."
+    },
+    {
+      "selector": ".p-datatable .p-paginator",
+      "match": [
+        ".p-datatable",
+        ".p-paginator"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.paginator.background"
+      ],
+      "note": "Fundo do paginador da tabela."
+    },
+    {
+      "selector": ".p-datatable .p-paginator",
+      "match": [
+        ".p-datatable",
+        ".p-paginator"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "table.paginator.borderColor"
+      ],
+      "note": "Linha sob o paginador da tabela."
+    },
+    {
+      "selector": ".p-datatable .p-paginator",
+      "match": [
+        ".p-datatable",
+        ".p-paginator"
+      ],
+      "property": "padding",
+      "tokens": [
+        "table.paginator.paddingX",
+        "table.paginator.paddingY"
+      ],
+      "note": "Espaço interno do paginador da tabela."
+    },
+    {
+      "selector": ".p-datatable .p-paginator",
+      "match": [
+        ".p-datatable",
+        ".p-paginator"
+      ],
+      "property": "color",
+      "tokens": [
+        "table.paginator.color"
+      ],
+      "note": "Texto do paginador da tabela."
+    },
+    {
+      "selector": ".p-datatable .p-paginator .p-paginator-page.p-highlight",
+      "match": [
+        ".p-datatable",
+        ".p-paginator",
+        ".p-paginator-page",
+        ".p-highlight"
+      ],
+      "property": "background",
+      "tokens": [
+        "table.paginator.page.current.background"
+      ],
+      "note": "Página atual do paginador da tabela."
+    },
+    {
+      "selector": ".p-datatable .p-paginator .p-paginator-page.p-highlight",
+      "match": [
+        ".p-datatable",
+        ".p-paginator",
+        ".p-paginator-page",
+        ".p-highlight"
+      ],
+      "property": "color",
+      "tokens": [
+        "table.paginator.page.current.color"
+      ],
+      "note": "Texto da página atual do paginador da tabela."
+    },
+    {
+      "selector": ".p-paginator",
+      "match": [
+        ".p-paginator"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "paginator.fontSize"
+      ],
+      "note": "Tamanho do texto do paginador."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-page",
+      "match": [
+        ".p-paginator",
+        ".p-paginator-element|.p-paginator-page|.p-paginator-first|.p-paginator-prev|.p-paginator-next|.p-paginator-last"
+      ],
+      "property": "color",
+      "tokens": [
+        "paginator.button.color"
+      ],
+      "note": "Botões de página e de navegação do paginador."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-page",
+      "match": [
+        ".p-paginator",
+        ".p-paginator-element|.p-paginator-page|.p-paginator-first|.p-paginator-prev|.p-paginator-next|.p-paginator-last"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "paginator.button.radius"
+      ],
+      "note": "Raio dos botões do paginador."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-page",
+      "match": [
+        ".p-paginator",
+        ".p-paginator-element|.p-paginator-page|.p-paginator-first|.p-paginator-prev|.p-paginator-next|.p-paginator-last"
+      ],
+      "property": "height",
+      "tokens": [
+        "paginator.button.height"
+      ],
+      "note": "Altura dos botões do paginador."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-page:hover",
+      "match": [
+        ".p-paginator",
+        ".p-paginator-element|.p-paginator-page|.p-paginator-first|.p-paginator-prev|.p-paginator-next|.p-paginator-last",
+        ":hover"
+      ],
+      "property": "background",
+      "tokens": [
+        "paginator.button.hover.background"
+      ],
+      "note": "Botão do paginador sob o ponteiro."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-page.p-highlight",
+      "match": [
+        ".p-paginator",
+        ".p-paginator-page",
+        ".p-highlight"
+      ],
+      "property": "background",
+      "tokens": [
+        "paginator.page.current.background"
+      ],
+      "note": "Página atual do paginador."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-page.p-highlight",
+      "match": [
+        ".p-paginator",
+        ".p-paginator-page",
+        ".p-highlight"
+      ],
+      "property": "color",
+      "tokens": [
+        "paginator.page.current.color"
+      ],
+      "note": "Texto da página atual do paginador."
+    },
+    {
+      "selector": ".p-paginator .p-paginator-current",
+      "match": [
+        ".p-paginator-current"
+      ],
+      "property": "color",
+      "tokens": [
+        "paginator.report.color"
+      ],
+      "note": "Texto \"1 a 10 de 50\" do paginador."
+    },
+    {
+      "selector": ".p-tree",
+      "match": [
+        ".p-tree"
+      ],
+      "property": "color",
+      "tokens": [
+        "tree.color"
+      ],
+      "note": "Texto da árvore."
+    },
+    {
+      "selector": ".p-tree",
+      "match": [
+        ".p-tree"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "tree.fontSize"
+      ],
+      "note": "Tamanho do texto da árvore."
+    },
+    {
+      "selector": ".p-tree",
+      "match": [
+        ".p-tree"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "tree.radius"
+      ],
+      "note": "Raio da árvore."
+    },
+    {
+      "selector": ".p-tree .p-treenode-content",
+      "match": [
+        ".p-treenode-content"
+      ],
+      "property": "padding",
+      "tokens": [
+        "tree.node.paddingX",
+        "tree.node.paddingY"
+      ],
+      "note": "Espaço interno de um nó da árvore."
+    },
+    {
+      "selector": ".p-tree .p-treenode-content",
+      "match": [
+        ".p-treenode-content"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "tree.node.radius"
+      ],
+      "note": "Raio de um nó da árvore."
+    },
+    {
+      "selector": ".p-tree .p-treenode-content:hover",
+      "match": [
+        ".p-treenode-content",
+        ":hover"
+      ],
+      "property": "background",
+      "tokens": [
+        "tree.node.hover.background"
+      ],
+      "note": "Nó da árvore sob o ponteiro."
+    },
+    {
+      "selector": ".p-tree .p-treenode-content.p-highlight",
+      "match": [
+        ".p-treenode-content",
+        ".p-highlight"
+      ],
+      "property": "background",
+      "tokens": [
+        "tree.node.selected.background"
+      ],
+      "note": "Nó selecionado da árvore."
+    },
+    {
+      "selector": ".p-tree .p-treenode-content.p-highlight",
+      "match": [
+        ".p-treenode-content",
+        ".p-highlight"
+      ],
+      "property": "color",
+      "tokens": [
+        "tree.node.selected.color"
+      ],
+      "note": "Texto do nó selecionado da árvore."
+    },
+    {
+      "selector": ".p-tree .p-tree-toggler",
+      "match": [
+        ".p-tree-toggler"
+      ],
+      "property": "color",
+      "tokens": [
+        "tree.toggler.color"
+      ],
+      "note": "Seta que abre e fecha um nó."
+    },
+    {
+      "selector": ".p-tree .p-tree-toggler",
+      "match": [
+        ".p-tree-toggler"
+      ],
+      "property": "width",
+      "tokens": [
+        "tree.toggler.size"
+      ],
+      "note": "Largura e altura da seta que abre e fecha um nó."
+    },
+    {
+      "selector": ".p-tree .p-tree-toggler",
+      "match": [
+        ".p-tree-toggler"
+      ],
+      "property": "height",
+      "tokens": [
+        "tree.toggler.size"
+      ],
+      "note": "Largura e altura da seta que abre e fecha um nó."
+    },
+    {
+      "selector": ".p-tree .p-tree-toggler",
+      "match": [
+        ".p-tree-toggler"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "tree.toggler.radius"
+      ],
+      "note": "Raio da seta que abre e fecha um nó."
+    },
+    {
+      "selector": ".p-tree .p-tree-toggler:hover",
+      "match": [
+        ".p-tree-toggler",
+        ":hover"
+      ],
+      "property": "background",
+      "tokens": [
+        "tree.toggler.hover.background"
+      ],
+      "note": "Seta de um nó sob o ponteiro."
+    },
+    {
+      "selector": ".p-tree .p-tree-filter",
+      "match": [
+        ".p-tree-filter"
+      ],
+      "property": "background",
+      "tokens": [
+        "tree.filter.field.background"
+      ],
+      "note": "Campo de busca da árvore."
+    },
+    {
+      "selector": ".p-tree .p-tree-filter",
+      "match": [
+        ".p-tree-filter"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "tree.filter.field.borderColor"
+      ],
+      "note": "Borda do campo de busca da árvore."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box",
+      "match": [
+        ".p-checkbox-box"
+      ],
+      "property": "border-width",
+      "tokens": [
+        "checkbox.box.borderWidth"
+      ],
+      "note": "Espessura da borda da caixa do checkbox."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box",
+      "match": [
+        ".p-checkbox-box"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "checkbox.box.radius"
+      ],
+      "note": "Raio da caixa do checkbox."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box",
+      "match": [
+        ".p-checkbox-box"
+      ],
+      "property": "width",
+      "tokens": [
+        "checkbox.box.size"
+      ],
+      "note": "Largura e altura da caixa do checkbox."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box",
+      "match": [
+        ".p-checkbox-box"
+      ],
+      "property": "height",
+      "tokens": [
+        "checkbox.box.size"
+      ],
+      "note": "Largura e altura da caixa do checkbox."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box.p-highlight",
+      "match": [
+        ".p-checkbox-box",
+        ".p-highlight"
+      ],
+      "property": "background",
+      "tokens": [
+        "checkbox.box.checked.background"
+      ],
+      "note": "Caixa do checkbox marcado."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box.p-highlight",
+      "match": [
+        ".p-checkbox-box",
+        ".p-highlight"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "checkbox.box.checked.borderColor"
+      ],
+      "note": "Borda da caixa do checkbox marcado."
+    },
+    {
+      "selector": ".p-checkbox .p-checkbox-box .p-checkbox-icon",
+      "match": [
+        ".p-checkbox-icon"
+      ],
+      "property": "color",
+      "tokens": [
+        "checkbox.box.checked.color"
+      ],
+      "note": "Marca do checkbox marcado."
+    },
+    {
+      "selector": ".p-radiobutton .p-radiobutton-box",
+      "match": [
+        ".p-radiobutton-box"
+      ],
+      "property": "background",
+      "tokens": [
+        "radioButton.box.background"
+      ],
+      "note": "Fundo da caixa do radio."
+    },
+    {
+      "selector": ".p-radiobutton .p-radiobutton-box",
+      "match": [
+        ".p-radiobutton-box"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "radioButton.box.borderColor"
+      ],
+      "note": "Borda da caixa do radio."
+    },
+    {
+      "selector": ".p-radiobutton .p-radiobutton-box",
+      "match": [
+        ".p-radiobutton-box"
+      ],
+      "property": "border-width",
+      "tokens": [
+        "radioButton.box.borderWidth"
+      ],
+      "note": "Espessura da borda da caixa do radio."
+    },
+    {
+      "selector": ".p-radiobutton .p-radiobutton-box.p-highlight",
+      "match": [
+        ".p-radiobutton-box",
+        ".p-highlight"
+      ],
+      "property": "background",
+      "tokens": [
+        "radioButton.box.checked.background"
+      ],
+      "note": "Caixa do radio marcado."
+    },
+    {
+      "selector": ".p-radiobutton .p-radiobutton-box.p-highlight",
+      "match": [
+        ".p-radiobutton-box",
+        ".p-highlight"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "radioButton.box.checked.borderColor"
+      ],
+      "note": "Borda da caixa do radio marcado."
+    },
+    {
+      "selector": ".p-radiobutton .p-radiobutton-box .p-radiobutton-icon",
+      "match": [
+        ".p-radiobutton-icon"
+      ],
+      "property": "background",
+      "tokens": [
+        "radioButton.dot.background"
+      ],
+      "note": "Ponto do radio marcado."
+    },
+    {
+      "selector": ".p-button",
+      "match": [
+        ".p-button"
+      ],
+      "property": "height",
+      "tokens": [
+        "button.md.height"
+      ],
+      "note": "Altura do botão no tamanho padrão."
+    },
+    {
+      "selector": ".p-button",
+      "match": [
+        ".p-button"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "button.md.fontSize"
+      ],
+      "note": "Tamanho do texto do botão no tamanho padrão."
+    },
+    {
+      "selector": ".p-button.p-button-sm",
+      "match": [
+        ".p-button",
+        ".p-button-sm"
+      ],
+      "property": "height",
+      "tokens": [
+        "button.sm.height"
+      ],
+      "note": "Altura do botão pequeno."
+    },
+    {
+      "selector": ".p-button.p-button-sm",
+      "match": [
+        ".p-button",
+        ".p-button-sm"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "button.sm.fontSize"
+      ],
+      "note": "Tamanho do texto do botão pequeno."
+    },
+    {
+      "selector": ".p-button.p-button-lg",
+      "match": [
+        ".p-button",
+        ".p-button-lg"
+      ],
+      "property": "height",
+      "tokens": [
+        "button.lg.height"
+      ],
+      "note": "Altura do botão grande."
+    },
+    {
+      "selector": ".p-button.p-button-lg",
+      "match": [
+        ".p-button",
+        ".p-button-lg"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "button.lg.fontSize"
+      ],
+      "note": "Tamanho do texto do botão grande."
+    },
+    {
+      "selector": ".p-button.p-button-icon-only",
+      "match": [
+        ".p-button",
+        ".p-button-icon-only"
+      ],
+      "property": "width",
+      "tokens": [
+        "button.md.iconOnly.width"
+      ],
+      "note": "Largura do botão só com ícone."
+    },
+    {
+      "selector": ".p-button.p-button-icon-only",
+      "match": [
+        ".p-button",
+        ".p-button-icon-only"
+      ],
+      "property": "height",
+      "tokens": [
+        "button.md.iconOnly.height"
+      ],
+      "note": "Altura do botão só com ícone."
+    },
+    {
+      "selector": ".p-button.p-button-rounded",
+      "match": [
+        ".p-button",
+        ".p-button-rounded"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "button.rounded.radius"
+      ],
+      "note": "Raio do botão arredondado."
+    },
+    {
+      "selector": ".p-button.p-button-success",
+      "match": [
+        ".p-button",
+        ".p-button-success"
+      ],
+      "property": "background",
+      "tokens": [
+        "button.solid.success.background"
+      ],
+      "note": "Fundo do botão de sucesso."
+    },
+    {
+      "selector": ".p-button.p-button-warning",
+      "match": [
+        ".p-button",
+        ".p-button-warning"
+      ],
+      "property": "background",
+      "tokens": [
+        "button.solid.warning.background"
+      ],
+      "note": "Fundo do botão de alerta."
+    },
+    {
+      "selector": ".p-button.p-button-secondary",
+      "match": [
+        ".p-button",
+        ".p-button-secondary"
+      ],
+      "property": "color",
+      "tokens": [
+        "button.solid.secondary.color"
+      ],
+      "note": "Texto do botão secundário."
+    },
+    {
+      "selector": ".p-button.p-button-danger",
+      "match": [
+        ".p-button",
+        ".p-button-danger"
+      ],
+      "property": "color",
+      "tokens": [
+        "button.solid.danger.color"
+      ],
+      "note": "Texto do botão de perigo."
+    },
+    {
+      "selector": ".p-button.p-button-outlined:hover",
+      "match": [
+        ".p-button",
+        ".p-button-outlined",
+        ":hover"
+      ],
+      "property": "background",
+      "tokens": [
+        "button.outlined.primary.hover.background"
+      ],
+      "note": "Botão com contorno sob o ponteiro."
+    },
+    {
+      "selector": ".p-button.p-button-text:hover",
+      "match": [
+        ".p-button",
+        ".p-button-text",
+        ":hover"
+      ],
+      "property": "background",
+      "tokens": [
+        "button.text.primary.hover.background"
+      ],
+      "note": "Botão sem fundo sob o ponteiro."
+    },
+    {
+      "selector": ".p-dialog",
+      "match": [
+        ".p-dialog"
+      ],
+      "property": "color",
+      "tokens": [
+        "dialog.color"
+      ],
+      "note": "Texto do diálogo."
+    },
+    {
+      "selector": ".p-dialog",
+      "match": [
+        ".p-dialog"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "dialog.borderColor"
+      ],
+      "note": "Borda do diálogo."
+    },
+    {
+      "selector": ".p-dialog .p-dialog-footer",
+      "match": [
+        ".p-dialog-footer"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "dialog.footer.borderColor"
+      ],
+      "note": "Linha acima do rodapé do diálogo."
+    },
+    {
+      "selector": ".p-dialog .p-dialog-header .p-dialog-header-icon",
+      "match": [
+        ".p-dialog-header-icon"
+      ],
+      "property": "border-radius",
+      "tokens": [
+        "dialog.action.radius"
+      ],
+      "note": "Raio dos ícones de fechar e maximizar."
+    },
+    {
+      "selector": ".p-dialog .p-dialog-header .p-dialog-header-icon",
+      "match": [
+        ".p-dialog-header-icon"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "dynamicDialog.action.borderColor"
+      ],
+      "note": "Borda do botão de fechar do diálogo dinâmico do core."
+    },
+    {
+      "selector": ".p-inputtext",
+      "match": [
+        ".p-inputtext"
+      ],
+      "property": "height",
+      "tokens": [
+        "input.md.height"
+      ],
+      "note": "Altura do campo no tamanho padrão."
+    },
+    {
+      "selector": ".p-inputtext",
+      "match": [
+        ".p-inputtext"
+      ],
+      "property": "font-size",
+      "tokens": [
+        "input.md.fontSize"
+      ],
+      "note": "Tamanho do texto do campo no tamanho padrão."
+    },
+    {
+      "selector": ".p-inputtext::placeholder",
+      "match": [
+        ".p-inputtext",
+        "::placeholder"
+      ],
+      "property": "color",
+      "tokens": [
+        "input.placeholder.color"
+      ],
+      "note": "Texto de exemplo do campo."
+    },
+    {
+      "selector": ".p-inputtext.ng-invalid.ng-dirty",
+      "match": [
+        ".p-inputtext",
+        ".ng-invalid|.p-invalid"
+      ],
+      "property": "border-color",
+      "tokens": [
+        "input.invalid.borderColor"
+      ],
+      "note": "Borda do campo inválido."
+    },
+    {
+      "selector": ".p-inputtext:disabled",
+      "match": [
+        ".p-inputtext",
+        ":disabled"
+      ],
+      "property": "opacity",
+      "tokens": [
+        "input.disabled.opacity"
+      ],
+      "note": "Opacidade do campo desabilitado."
     }
   ],
   "utilityColors": {

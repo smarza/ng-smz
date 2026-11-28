@@ -3,16 +3,6 @@
  "platform": "win32",
  "entries": [
   {
-   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
-   "cls": "col grid grid-nogutter w-full items-center justify-start",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 41.6,
-   "pl": 8,
-   "pr": 8
-  },
-  {
    "path": "[data-testid=\"visibility-condition\"] > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -33,22 +23,22 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"visibility-condition\"] > div > div > div > div > div > smz-multi-select > div",
-   "cls": "grid grid-nogutter",
+   "path": "[data-testid=\"demo-forms-visibility-cascade\"] > div > div > smz-form-group > div > form > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
    "fw": 1,
-   "py": 29.6,
-   "h": 40,
+   "py": 0,
+   "h": 95.2,
    "pl": 0,
    "pr": 0
   },
   {
-   "path": "[data-testid=\"visibility-condition\"] > div > div > div > div > div > smz-multi-select > div > ui-multi-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
+   "path": "[data-testid=\"demo-forms-visibility-cascade\"] > div > div > smz-form-group > div > form > div > div > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 40,
+   "h": 95.2,
    "pl": 0,
    "pr": 0
   },
@@ -73,46 +63,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-validator-utilities\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-validator-utilities\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-validator-utilities\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-validator-utilities\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(4) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
    "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -129,206 +79,6 @@
    "fw": 1,
    "py": 0,
    "h": 985.5,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-checkbox",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-checkbox > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.0156,
-   "fw": 1,
-   "py": -4,
-   "h": 65.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-checkbox > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.0156,
-   "fw": 1,
-   "py": 33.6,
-   "h": 36,
-   "pl": 4,
-   "pr": 4
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-checkbox-group",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 77.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-checkbox-group > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.0156,
-   "fw": 1,
-   "py": -4,
-   "h": 85.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-checkbox-group > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.0156,
-   "fw": 1,
-   "py": 33.6,
-   "h": 56,
-   "pl": 4,
-   "pr": 4
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(5) > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(5) > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(6) > smz-multi-select > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(6) > smz-multi-select > div > ui-multi-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(7) > smz-color-picker > div",
-   "cls": "grid grid-nogutter items-center justify-start flex-nowrap",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(8) > smz-input-currency > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0.064,
-   "fw": 0.936,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(10) > smz-radio-button",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 79.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(10) > smz-radio-button > div",
-   "cls": "flex flex-col col-12 gap-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 79.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(10) > smz-radio-button > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 29.6,
-   "h": 49.6,
-   "pl": 8,
-   "pr": 8
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(11) > smz-input-switch",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 29.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(11) > smz-input-switch > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 37.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(12) > smz-input-password > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-all-inputs\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(12) > smz-input-password > div > ui-password",
-   "cls": "min-w-0 col-12 flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -373,66 +123,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-checkbox\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-checkbox",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-checkbox > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 65.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-checkbox > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 33.6,
-   "h": 36,
-   "pl": 4,
-   "pr": 4
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-checkbox",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-checkbox > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 65.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-checkbox > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 33.6,
-   "h": 36,
-   "pl": 4,
-   "pr": 4
-  },
-  {
    "path": "[data-testid=\"demo-forms-checkbox-group\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -453,36 +143,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-checkbox-group\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox-group",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox-group\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox-group > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 65.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-checkbox-group\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox-group > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 33.6,
-   "h": 36,
-   "pl": 4,
-   "pr": 4
-  },
-  {
    "path": "[data-testid=\"demo-forms-dropdown\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -499,26 +159,6 @@
    "fw": 1,
    "py": 0,
    "h": 85.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-dropdown\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-dropdown\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -543,46 +183,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-linked-dropdown\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-linked-dropdown\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-linked-dropdown\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-linked-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-linked-dropdown\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-linked-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
    "path": "[data-testid=\"demo-forms-dropdown-visibility-condition\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -599,26 +199,6 @@
    "fw": 1,
    "py": 0,
    "h": 85.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-dropdown-visibility-condition\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-dropdown-visibility-condition\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -643,36 +223,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-visible-dropdown-condition\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-visible-dropdown-condition\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 65.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-visible-dropdown-condition\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 33.6,
-   "h": 36,
-   "pl": 4,
-   "pr": 4
-  },
-  {
    "path": "[data-testid=\"demo-forms-dropdown-visibility-function\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -689,26 +239,6 @@
    "fw": 1,
    "py": 0,
    "h": 85.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-dropdown-visibility-function\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-dropdown-visibility-function\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -733,36 +263,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-visible-dropdown-function\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 57.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-visible-dropdown-function\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox > div",
-   "cls": "grid col-12 grid-nogutter flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 65.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-visible-dropdown-function\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-checkbox > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 33.6,
-   "h": 36,
-   "pl": 4,
-   "pr": 4
-  },
-  {
    "path": "[data-testid=\"demo-forms-multiselect\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -779,26 +279,6 @@
    "fw": 1,
    "py": 0,
    "h": 85.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-multiselect\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-multi-select > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-multiselect\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-multi-select > div > ui-multi-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -823,46 +303,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-linked-multiselect\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-linked-multiselect\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-linked-multiselect\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-linked-multi-select > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-linked-multiselect\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-linked-multi-select > div > ui-multi-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
    "path": "[data-testid=\"demo-forms-color-picker\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -879,26 +319,6 @@
    "fw": 1,
    "py": 0,
    "h": 187.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-color-picker\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-color-picker > div",
-   "cls": "grid grid-nogutter items-center justify-start flex-nowrap",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-color-picker\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-color-picker > div",
-   "cls": "grid grid-nogutter items-center justify-start flex-nowrap",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -921,26 +341,6 @@
    "h": 187.2,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-currency\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-currency > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0.064,
-   "fw": 0.936,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-currency\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-currency > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0.064,
-   "fw": 0.936,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
   },
   {
    "path": "[data-testid=\"demo-forms-number\"] > div > div > smz-form-group > div > form > div > div",
@@ -983,36 +383,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-radio-group\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-radio-button",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 79.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-radio-group\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-radio-button > div",
-   "cls": "flex flex-col col-12 gap-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 79.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-radio-group\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-radio-button > div > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": 29.6,
-   "h": 49.6,
-   "pl": 8,
-   "pr": 8
-  },
-  {
    "path": "[data-testid=\"demo-forms-switch\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -1029,46 +399,6 @@
    "fw": 1,
    "py": 0,
    "h": 107.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-switch\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-switch",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 29.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-switch\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-switch > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 37.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-switch\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-switch",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 29.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-switch\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-switch > div",
-   "cls": "col-12 flex justify-start items-center gap-1 flex-gap-1",
-   "fx": -0.005,
-   "fw": 1,
-   "py": -4,
-   "h": 37.6,
    "pl": 0,
    "pr": 0
   },
@@ -1093,26 +423,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-text\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-text\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
    "path": "[data-testid=\"demo-forms-label-help-tooltip-popover\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -1131,56 +441,6 @@
    "h": 506.4,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-label-help-tooltip-popover\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-label-help-tooltip-popover\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-label-help-tooltip-popover\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-label-help-tooltip-popover\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(4) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-label-help-tooltip-popover\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(5) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
   },
   {
    "path": "[data-testid=\"demo-forms-text-button\"] > div > div > smz-form-group > div > form > div > div",
@@ -1203,16 +463,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-text-button\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > smz-input-text-button > div > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 0.9053,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
    "path": "[data-testid=\"demo-forms-text-button\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -1221,26 +471,6 @@
    "h": 187.2,
    "pl": 0,
    "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-text-button\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-text-button\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
   },
   {
    "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div",
@@ -1263,82 +493,12 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-text > div > input",
-   "cls": "col-12 flex-1 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 16,
-   "pr": 16
-  },
-  {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-file-upload > div",
-   "cls": "grid grid-nogutter items-center justify-center",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 99.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-file-upload > div > div",
-   "cls": "grid grid-nogutter flex-col items-center justify-center",
-   "fx": 0.3501,
-   "fw": 0.2998,
-   "py": 1,
-   "h": 97.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-file-upload > div > div > span",
-   "cls": "grid grid-nogutter gap-2",
-   "fx": 0,
-   "fw": 1,
-   "py": 60,
-   "h": 25.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-file-upload > div",
-   "cls": "grid grid-nogutter items-center justify-center",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 99.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-file-upload > div > div",
-   "cls": "grid grid-nogutter flex-col items-center justify-center",
-   "fx": 0.3501,
-   "fw": 0.2998,
-   "py": 1,
-   "h": 97.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-file\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(3) > smz-file-upload > div > div > span",
-   "cls": "grid grid-nogutter gap-2",
-   "fx": 0,
-   "fw": 1,
-   "py": 60,
-   "h": 25.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
    "path": "[data-testid=\"demo-forms-list-dialog-crud\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 240.6,
+   "h": 321.6,
    "pl": 0,
    "pr": 0
   },
@@ -1348,7 +508,7 @@
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 240.6,
+   "h": 321.6,
    "pl": 0,
    "pr": 0
   },
@@ -1358,7 +518,7 @@
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 240.6,
+   "h": 321.6,
    "pl": 0,
    "pr": 0
   },
@@ -1368,7 +528,7 @@
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 240.6,
+   "h": 321.6,
    "pl": 0,
    "pr": 0
   },
@@ -1393,26 +553,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-password\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-input-password > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-password\"] > div > div > smz-form-group > div > form > div > div > div > div > div > smz-input-password > div > ui-password",
-   "cls": "min-w-0 col-12 flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
    "path": "[data-testid=\"demo-forms-password-with-confirmation\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -1429,46 +569,6 @@
    "fw": 1,
    "py": 0,
    "h": 187.2,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-password-with-confirmation\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-password > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-password-with-confirmation\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1) > smz-input-password > div > ui-password",
-   "cls": "min-w-0 col-12 flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-password-with-confirmation\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-password > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-password-with-confirmation\"] > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2) > smz-input-password > div > ui-password",
-   "cls": "min-w-0 col-12 flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -1493,16 +593,6 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-tag-area\"] > div > div > smz-form-group > div > form > div > div > div > div > div > input-tag-area > div > smz-input-tag-area > textarea",
-   "cls": "col-12 transition-colors w-full",
-   "fx": 0,
-   "fw": 1,
-   "py": -106,
-   "h": 123,
-   "pl": 16,
-   "pr": 16
-  },
-  {
    "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
@@ -1523,52 +613,12 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
    "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
    "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
    "fw": 1,
    "py": 49.9,
    "h": 85.6,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
-   "fx": 0,
-   "fw": 1,
-   "py": 29.6,
-   "h": 40,
-   "pl": 0,
-   "pr": 0
-  },
-  {
-   "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
-   "fx": 0,
-   "fw": 1,
-   "py": 0,
-   "h": 40,
    "pl": 0,
    "pr": 0
   },
@@ -1583,22 +633,22 @@
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(3) > div:nth-of-type(2) > div > smz-dropdown > div",
-   "cls": "grid grid-nogutter",
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
    "fw": 1,
-   "py": 29.6,
-   "h": 40,
+   "py": 0,
+   "h": 187.2,
    "pl": 0,
    "pr": 0
   },
   {
-   "path": "[data-testid=\"demo-forms-multiple-groups\"] > div > div > smz-form-group > div > form > div > div > div:nth-of-type(3) > div:nth-of-type(2) > div > smz-dropdown > div > ui-select",
-   "cls": "min-w-0 col-12 grid-nogutter flex-1",
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 40,
+   "h": 187.2,
    "pl": 0,
    "pr": 0
   },
@@ -1609,6 +659,16 @@
    "fw": 1,
    "py": 8,
    "h": 69.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"demo-forms-visibility-cascade\"] > div > div > smz-form-group > div > form > div > div > div > div > div",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 8,
+   "h": 79.2,
    "pl": 0,
    "pr": 0
   },
@@ -2168,7 +1228,7 @@
    "fx": 0,
    "fw": 1,
    "py": 8,
-   "h": 224.6,
+   "h": 305.6,
    "pl": 0,
    "pr": 0
   },
@@ -2178,7 +1238,7 @@
    "fx": 0,
    "fw": 1,
    "py": 8,
-   "h": 224.6,
+   "h": 305.6,
    "pl": 0,
    "pr": 0
   },
@@ -2253,12 +1313,42 @@
    "pr": 0
   },
   {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div > div > div > div:nth-of-type(1)",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 8,
+   "h": 69.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"] > div > div > div > div > div:nth-of-type(2)",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 109.6,
+   "h": 69.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
    "path": "[data-testid=\"visibility-condition\"]",
    "cls": "",
    "fx": 0,
    "fw": 1,
    "py": 0,
    "h": 101.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"demo-forms-visibility-cascade\"] > div > div > smz-form-group > div > form",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 111.2,
    "pl": 0,
    "pr": 0
   },
@@ -2488,7 +1578,7 @@
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 256.6,
+   "h": 337.6,
    "pl": 0,
    "pr": 0
   },
@@ -2498,7 +1588,7 @@
    "fx": 0,
    "fw": 1,
    "py": 0,
-   "h": 256.6,
+   "h": 337.6,
    "pl": 0,
    "pr": 0
   },
@@ -2539,6 +1629,16 @@
    "fw": 1,
    "py": 0,
    "h": 303,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"linked-dropdown-custom-behavior\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 203.2,
    "pl": 0,
    "pr": 0
   },

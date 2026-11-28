@@ -4637,6 +4637,10 @@
                     "width": {
                       "type": "string",
                       "description": "Largura do botão pequeno que só tem ícone. Padrão: {control.height.sm}."
+                    },
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: {button.sm.height}."
                     }
                   }
                 }
@@ -4665,6 +4669,10 @@
                     "width": {
                       "type": "string",
                       "description": "Largura do botão padrão que só tem ícone. Padrão: {control.height.md}."
+                    },
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão padrão que só tem ícone (também o arredondado). Padrão: {button.md.height}."
                     }
                   }
                 }
@@ -4693,6 +4701,10 @@
                     "width": {
                       "type": "string",
                       "description": "Largura do botão grande que só tem ícone. Padrão: {control.height.lg}."
+                    },
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão grande que só tem ícone (também o arredondado). Padrão: {button.lg.height}."
                     }
                   }
                 }
@@ -5491,6 +5503,10 @@
                 "borderColor": {
                   "type": "string",
                   "description": "Borda da caixa do checkbox desmarcado. Padrão: {color.line.strong}."
+                },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da borda da caixa do checkbox. Padrão: 1px."
                 },
                 "duration": {
                   "type": "string",
@@ -6839,6 +6855,14 @@
                 "radius": {
                   "type": "string",
                   "description": "Raio dos botões do cabeçalho do diálogo do core. Padrão: {dialog.action.radius}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`). Padrão: {color.line.default}."
+                },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão. Padrão: 0."
                 },
                 "color": {
                   "type": "string",
@@ -8310,6 +8334,10 @@
               "type": "string",
               "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
             },
+            "lineHeight": {
+              "type": "string",
+              "description": "Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. Padrão: 1.2."
+            },
             "duration": {
               "type": "string",
               "description": "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: 0.2s."
@@ -8638,6 +8666,28 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: transparent."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). Padrão: 0."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Espaçamento vertical interno do rodapé. Padrão: 1rem."
+                },
+                "image": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "minWidth": {
+                      "type": "string",
+                      "description": "Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço. Padrão: auto."
+                    }
+                  }
+                },
                 "borderColor": {
                   "type": "string",
                   "description": "Cor da linha superior do rodapé. Padrão: {color.line.default}."
@@ -9245,6 +9295,20 @@
                 "background": {
                   "type": "string",
                   "description": "Fundo do cartão de login (logo, formulário e botões). Padrão: {color.surface.2}."
+                },
+                "maxWidth": {
+                  "type": "string",
+                  "description": "Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda). Padrão: 28rem."
+                }
+              }
+            },
+            "logo": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "string",
+                  "description": "Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido. Padrão: 40%."
                 }
               }
             }
@@ -11044,6 +11108,10 @@
                   "type": "string",
                   "description": "Borda do círculo do radio desmarcado. Padrão: {color.line.strong}."
                 },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da borda do círculo do radio. Padrão: 1px."
+                },
                 "duration": {
                   "type": "string",
                   "description": "Duração da transição de cor do círculo do radio. Padrão: {duration.default}."
@@ -11052,6 +11120,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão. Padrão: transparent."
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Borda do círculo do radio selecionado. Padrão: {color.primary.default}."
@@ -11640,6 +11712,10 @@
                   "type": "string",
                   "description": "Tamanho de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: {table.fontSize}."
                 },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: 400."
+                },
                 "background": {
                   "type": "string",
                   "description": "Fundo do caption e do rodapé de resumo da tabela. Padrão: {color.surface.1}."
@@ -12044,6 +12120,22 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela. Padrão: transparent."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`). Padrão: {color.line.default}."
+                },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da linha sob o paginador da tabela. Sem linha por padrão. Padrão: 0."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do paginador da tabela. Padrão: 0."
+                },
                 "paddingY": {
                   "type": "string",
                   "description": "Padding vertical do paginador da tabela. Padrão: 0.5rem."
@@ -12075,6 +12167,20 @@
                       }
                     }
                   }
+                }
+              }
+            },
+            "rowMenu": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do botão \"…\" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: {button.sm.height}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Ícone do botão \"…\" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: {color.fg.default}."
                 }
               }
             },
@@ -14138,6 +14244,10 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Largura e altura do botão de expandir da árvore. Padrão: 1.5rem."
+                },
                 "radius": {
                   "type": "string",
                   "description": "Raio do botão de expandir da árvore. Padrão: {radius.pill}."
@@ -14746,7 +14856,7 @@
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do painel da árvore e do painel de detalhes (hoje a cor do texto). Padrão: {color.fg.default}."
+                  "description": "Borda do painel da árvore e do painel de detalhes. Padrão: {color.line.default}."
                 }
               }
             },
@@ -14773,6 +14883,16 @@
                   }
                 }
               }
+            }
+          }
+        },
+        "tenantSwitch": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minWidth": {
+              "type": "string",
+              "description": "Largura mínima da troca de tenant (o seletor encolhe até o nome do tenant mais longo sem ela). Padrão: auto."
             }
           }
         },
@@ -15529,6 +15649,10 @@
                         "width": {
                           "type": "string",
                           "description": "Largura do botão pequeno que só tem ícone. Padrão: {control.height.sm}."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: {button.sm.height}."
                         }
                       }
                     }
@@ -15557,6 +15681,10 @@
                         "width": {
                           "type": "string",
                           "description": "Largura do botão padrão que só tem ícone. Padrão: {control.height.md}."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão padrão que só tem ícone (também o arredondado). Padrão: {button.md.height}."
                         }
                       }
                     }
@@ -15585,6 +15713,10 @@
                         "width": {
                           "type": "string",
                           "description": "Largura do botão grande que só tem ícone. Padrão: {control.height.lg}."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão grande que só tem ícone (também o arredondado). Padrão: {button.lg.height}."
                         }
                       }
                     }
@@ -16383,6 +16515,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Borda da caixa do checkbox desmarcado. Padrão: {color.line.strong}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda da caixa do checkbox. Padrão: 1px."
                     },
                     "duration": {
                       "type": "string",
@@ -17731,6 +17867,14 @@
                     "radius": {
                       "type": "string",
                       "description": "Raio dos botões do cabeçalho do diálogo do core. Padrão: {dialog.action.radius}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`). Padrão: {color.line.default}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão. Padrão: 0."
                     },
                     "color": {
                       "type": "string",
@@ -19202,6 +19346,10 @@
                   "type": "string",
                   "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
                 },
+                "lineHeight": {
+                  "type": "string",
+                  "description": "Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. Padrão: 1.2."
+                },
                 "duration": {
                   "type": "string",
                   "description": "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: 0.2s."
@@ -19530,6 +19678,28 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: transparent."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). Padrão: 0."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaçamento vertical interno do rodapé. Padrão: 1rem."
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "minWidth": {
+                          "type": "string",
+                          "description": "Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço. Padrão: auto."
+                        }
+                      }
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Cor da linha superior do rodapé. Padrão: {color.line.default}."
@@ -20137,6 +20307,20 @@
                     "background": {
                       "type": "string",
                       "description": "Fundo do cartão de login (logo, formulário e botões). Padrão: {color.surface.2}."
+                    },
+                    "maxWidth": {
+                      "type": "string",
+                      "description": "Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda). Padrão: 28rem."
+                    }
+                  }
+                },
+                "logo": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido. Padrão: 40%."
                     }
                   }
                 }
@@ -21936,6 +22120,10 @@
                       "type": "string",
                       "description": "Borda do círculo do radio desmarcado. Padrão: {color.line.strong}."
                     },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda do círculo do radio. Padrão: 1px."
+                    },
                     "duration": {
                       "type": "string",
                       "description": "Duração da transição de cor do círculo do radio. Padrão: {duration.default}."
@@ -21944,6 +22132,10 @@
                       "type": "object",
                       "additionalProperties": false,
                       "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão. Padrão: transparent."
+                        },
                         "borderColor": {
                           "type": "string",
                           "description": "Borda do círculo do radio selecionado. Padrão: {color.primary.default}."
@@ -22532,6 +22724,10 @@
                       "type": "string",
                       "description": "Tamanho de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: {table.fontSize}."
                     },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: 400."
+                    },
                     "background": {
                       "type": "string",
                       "description": "Fundo do caption e do rodapé de resumo da tabela. Padrão: {color.surface.1}."
@@ -22936,6 +23132,22 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela. Padrão: transparent."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`). Padrão: {color.line.default}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da linha sob o paginador da tabela. Sem linha por padrão. Padrão: 0."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do paginador da tabela. Padrão: 0."
+                    },
                     "paddingY": {
                       "type": "string",
                       "description": "Padding vertical do paginador da tabela. Padrão: 0.5rem."
@@ -22967,6 +23179,20 @@
                           }
                         }
                       }
+                    }
+                  }
+                },
+                "rowMenu": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão \"…\" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: {button.sm.height}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone do botão \"…\" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: {color.fg.default}."
                     }
                   }
                 },
@@ -25030,6 +25256,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do botão de expandir da árvore. Padrão: 1.5rem."
+                    },
                     "radius": {
                       "type": "string",
                       "description": "Raio do botão de expandir da árvore. Padrão: {radius.pill}."
@@ -25638,7 +25868,7 @@
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do painel da árvore e do painel de detalhes (hoje a cor do texto). Padrão: {color.fg.default}."
+                      "description": "Borda do painel da árvore e do painel de detalhes. Padrão: {color.line.default}."
                     }
                   }
                 },
@@ -25665,6 +25895,16 @@
                       }
                     }
                   }
+                }
+              }
+            },
+            "tenantSwitch": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "minWidth": {
+                  "type": "string",
+                  "description": "Largura mínima da troca de tenant (o seletor encolhe até o nome do tenant mais longo sem ela). Padrão: auto."
                 }
               }
             }
@@ -26423,6 +26663,10 @@
                         "width": {
                           "type": "string",
                           "description": "Largura do botão pequeno que só tem ícone. Padrão: {control.height.sm}."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão pequeno que só tem ícone (também o arredondado). Padrão: {button.sm.height}."
                         }
                       }
                     }
@@ -26451,6 +26695,10 @@
                         "width": {
                           "type": "string",
                           "description": "Largura do botão padrão que só tem ícone. Padrão: {control.height.md}."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão padrão que só tem ícone (também o arredondado). Padrão: {button.md.height}."
                         }
                       }
                     }
@@ -26479,6 +26727,10 @@
                         "width": {
                           "type": "string",
                           "description": "Largura do botão grande que só tem ícone. Padrão: {control.height.lg}."
+                        },
+                        "height": {
+                          "type": "string",
+                          "description": "Altura do botão grande que só tem ícone (também o arredondado). Padrão: {button.lg.height}."
                         }
                       }
                     }
@@ -27277,6 +27529,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Borda da caixa do checkbox desmarcado. Padrão: {color.line.strong}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda da caixa do checkbox. Padrão: 1px."
                     },
                     "duration": {
                       "type": "string",
@@ -28625,6 +28881,14 @@
                     "radius": {
                       "type": "string",
                       "description": "Raio dos botões do cabeçalho do diálogo do core. Padrão: {dialog.action.radius}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`). Padrão: {color.line.default}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão. Padrão: 0."
                     },
                     "color": {
                       "type": "string",
@@ -30096,6 +30360,10 @@
                   "type": "string",
                   "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
                 },
+                "lineHeight": {
+                  "type": "string",
+                  "description": "Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. Padrão: 1.2."
+                },
                 "duration": {
                   "type": "string",
                   "description": "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. Padrão: 0.2s."
@@ -30424,6 +30692,28 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: transparent."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). Padrão: 0."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Espaçamento vertical interno do rodapé. Padrão: 1rem."
+                    },
+                    "image": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "minWidth": {
+                          "type": "string",
+                          "description": "Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço. Padrão: auto."
+                        }
+                      }
+                    },
                     "borderColor": {
                       "type": "string",
                       "description": "Cor da linha superior do rodapé. Padrão: {color.line.default}."
@@ -31031,6 +31321,20 @@
                     "background": {
                       "type": "string",
                       "description": "Fundo do cartão de login (logo, formulário e botões). Padrão: {color.surface.2}."
+                    },
+                    "maxWidth": {
+                      "type": "string",
+                      "description": "Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda). Padrão: 28rem."
+                    }
+                  }
+                },
+                "logo": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido. Padrão: 40%."
                     }
                   }
                 }
@@ -32830,6 +33134,10 @@
                       "type": "string",
                       "description": "Borda do círculo do radio desmarcado. Padrão: {color.line.strong}."
                     },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da borda do círculo do radio. Padrão: 1px."
+                    },
                     "duration": {
                       "type": "string",
                       "description": "Duração da transição de cor do círculo do radio. Padrão: {duration.default}."
@@ -32838,6 +33146,10 @@
                       "type": "object",
                       "additionalProperties": false,
                       "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão. Padrão: transparent."
+                        },
                         "borderColor": {
                           "type": "string",
                           "description": "Borda do círculo do radio selecionado. Padrão: {color.primary.default}."
@@ -33426,6 +33738,10 @@
                       "type": "string",
                       "description": "Tamanho de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: {table.fontSize}."
                     },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso de fonte do caption (título) e do rodapé de resumo da tabela. Padrão: 400."
+                    },
                     "background": {
                       "type": "string",
                       "description": "Fundo do caption e do rodapé de resumo da tabela. Padrão: {color.surface.1}."
@@ -33830,6 +34146,22 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela. Padrão: transparent."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`). Padrão: {color.line.default}."
+                    },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da linha sob o paginador da tabela. Sem linha por padrão. Padrão: 0."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do paginador da tabela. Padrão: 0."
+                    },
                     "paddingY": {
                       "type": "string",
                       "description": "Padding vertical do paginador da tabela. Padrão: 0.5rem."
@@ -33861,6 +34193,20 @@
                           }
                         }
                       }
+                    }
+                  }
+                },
+                "rowMenu": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão \"…\" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: {button.sm.height}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone do botão \"…\" do menu de linha nos tamanhos `small` e `extra-small` da tabela. Padrão: {color.fg.default}."
                     }
                   }
                 },
@@ -35924,6 +36270,10 @@
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do botão de expandir da árvore. Padrão: 1.5rem."
+                    },
                     "radius": {
                       "type": "string",
                       "description": "Raio do botão de expandir da árvore. Padrão: {radius.pill}."
@@ -36532,7 +36882,7 @@
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do painel da árvore e do painel de detalhes (hoje a cor do texto). Padrão: {color.fg.default}."
+                      "description": "Borda do painel da árvore e do painel de detalhes. Padrão: {color.line.default}."
                     }
                   }
                 },
@@ -36559,6 +36909,16 @@
                       }
                     }
                   }
+                }
+              }
+            },
+            "tenantSwitch": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "minWidth": {
+                  "type": "string",
+                  "description": "Largura mínima da troca de tenant (o seletor encolhe até o nome do tenant mais longo sem ela). Padrão: auto."
                 }
               }
             }

@@ -16,6 +16,7 @@ export const TABLE_TOKENS = {
     paddingX: dimension('1rem', 'Padding horizontal do caption (faixa do título e das ações) e do rodapé de resumo da tabela.'),
     paddingY: dimension('0.75rem', 'Padding vertical do caption e do rodapé de resumo da tabela.'),
     fontSize: dimension('{table.fontSize}', 'Tamanho de fonte do caption (título) e do rodapé de resumo da tabela.'),
+    fontWeight: fontWeight('400', 'Peso de fonte do caption (título) e do rodapé de resumo da tabela.'),
     background: color('{color.surface.1}', 'Fundo do caption e do rodapé de resumo da tabela.'),
     color: color('{color.fg.default}', 'Texto do caption (título) e do rodapé de resumo da tabela.'),
     borderColor: color('{color.line.default}', 'Divisor entre o caption (ou o rodapé de resumo) e a tabela.'),
@@ -131,6 +132,10 @@ export const TABLE_TOKENS = {
     },
   },
   paginator: {
+    background: color('transparent', 'Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela.'),
+    borderColor: color('{color.line.default}', 'Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`).'),
+    borderWidth: dimension('0', 'Espessura da linha sob o paginador da tabela. Sem linha por padrão.'),
+    paddingX: dimension('0', 'Padding horizontal do paginador da tabela.'),
     paddingY: dimension('0.5rem', 'Padding vertical do paginador da tabela.'),
     color: color('{color.fg.default}', 'Texto do paginador da tabela.'),
     page: {
@@ -140,6 +145,10 @@ export const TABLE_TOKENS = {
         fontWeight: fontWeight('500', 'Peso da fonte do botão da página atual no paginador da tabela.'),
       },
     },
+  },
+  rowMenu: {
+    height: dimension('{button.sm.height}', 'Altura do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela.'),
+    color: color('{color.fg.default}', 'Ícone do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela.'),
   },
   newTag: {
     radius: dimension('0.25rem', 'Raio da etiqueta de item novo na coluna de expansão da tabela.'),

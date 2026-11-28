@@ -82,7 +82,10 @@ var SMZ_TOKEN_GALLERY_ENTRIES = {
   "theme-editor": ["smz-theme-editor"],
   // Sem entrada na galeria: as páginas de `smz-access` só renderizam com `.authorization()` configurado no app
   // (estados de usuários, perfis, claims e tenants) e com a API. Lista vazia = grupo ainda não conferido por captura.
-  "access": []
+  "access": [],
+  // Sem entrada na galeria: `smz-tenant-switch` só aparece com usuário autenticado, `allowTenantSwitching` ligado e
+  // os tenants do usuário no estado do app.
+  "tenant-switch": []
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/token.models.ts
@@ -320,7 +323,8 @@ var size = (name, label, text) => ({
   paddingX: dimension(`{control.paddingX.${name}}`, `Padding horizontal do botão ${label}.`),
   fontSize: dimension(`{text.${text}}`, `Tamanho de fonte do botão ${label}.`),
   iconOnly: {
-    width: dimension(`{control.height.${name}}`, `Largura do botão ${label} que só tem ícone.`)
+    width: dimension(`{control.height.${name}}`, `Largura do botão ${label} que só tem ícone.`),
+    height: dimension(`{button.${name}.height}`, `Altura do botão ${label} que só tem ícone (também o arredondado).`)
   }
 });
 var BUTTON_TOKENS = {
@@ -485,6 +489,7 @@ var CHECKBOX_TOKENS = {
     radius: dimension("0.25rem", "Raio da caixa do checkbox."),
     background: color("{color.surface.1}", "Fundo da caixa do checkbox desmarcado."),
     borderColor: color("{color.line.strong}", "Borda da caixa do checkbox desmarcado."),
+    borderWidth: dimension("1px", "Espessura da borda da caixa do checkbox."),
     duration: duration("{duration.default}", "Duração da transição de cor da caixa do checkbox."),
     checked: {
       background: color("{color.primary.default}", "Fundo da caixa do checkbox marcado."),
@@ -892,6 +897,8 @@ var DYNAMIC_DIALOG_TOKENS = {
   action: {
     size: dimension("2rem", "Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar)."),
     radius: dimension("{dialog.action.radius}", "Raio dos botões do cabeçalho do diálogo do core."),
+    borderColor: color("{color.line.default}", "Cor da borda dos botões do cabeçalho do diálogo do core (aparece com `dynamicDialog.action.borderWidth`)."),
+    borderWidth: dimension("0", "Espessura da borda dos botões do cabeçalho do diálogo do core (fechar, maximizar, minimizar). Sem borda por padrão."),
     color: color("{dialog.action.color}", "Ícone dos botões do cabeçalho do diálogo do core."),
     duration: duration("{dialog.action.duration}", "Duração da transição de cor dos botões do cabeçalho do diálogo do core."),
     hover: {
@@ -1352,6 +1359,7 @@ var heading = (level, value) => ({
 });
 var LAYOUT_TOKENS = {
   fontFamily: token("fontFamily", "'Lato', sans-serif", "Família de fonte da casca, aplicada em `body`."),
+  lineHeight: number("1.2", "Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam."),
   duration: duration("0.2s", "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu."),
   focus: {
     outlineColor: color("{color.focus}", "Cor do contorno de foco do logotipo e das ações da topbar."),
@@ -1449,6 +1457,12 @@ var LAYOUT_TOKENS = {
     }
   },
   footer: {
+    background: color("transparent", "Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal."),
+    paddingX: dimension("0", "Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita)."),
+    paddingY: dimension("1rem", "Espaçamento vertical interno do rodapé."),
+    image: {
+      minWidth: dimension("auto", "Largura mínima de cada imagem de `rightSideImages`. Com `0`, as imagens encolhem em vez de passar da borda do rodapé quando falta espaço.")
+    },
     borderColor: color("{color.line.default}", "Cor da linha superior do rodapé."),
     fontSize: dimension("{text.md}", "Tamanho de fonte da versão e do copyright no rodapé."),
     fontWeight: fontWeight("500", "Peso de fonte da versão e do copyright no rodapé.")
@@ -1615,7 +1629,11 @@ var LOGIN_TOKENS = {
     background: color("{color.primary.default}", "Fundo da tela de login, atrás do cartão.")
   },
   card: {
-    background: color("{color.surface.2}", "Fundo do cartão de login (logo, formulário e botões).")
+    background: color("{color.surface.2}", "Fundo do cartão de login (logo, formulário e botões)."),
+    maxWidth: dimension("28rem", "Largura máxima do cartão de login a partir do ponto de quebra `md` (abaixo dele o cartão ocupa a largura toda).")
+  },
+  logo: {
+    width: dimension("40%", "Largura do logo do cartão de login no tamanho padrão do builder (o antigo `medium`); `setLogoSize()` troca pela classe do tamanho escolhido.")
   }
 };
 
@@ -2128,8 +2146,10 @@ var RADIO_BUTTON_TOKENS = {
     radius: dimension("{radius.pill}", "Raio do círculo do radio."),
     background: color("{color.surface.1}", "Fundo do círculo do radio desmarcado."),
     borderColor: color("{color.line.strong}", "Borda do círculo do radio desmarcado."),
+    borderWidth: dimension("1px", "Espessura da borda do círculo do radio."),
     duration: duration("{duration.default}", "Duração da transição de cor do círculo do radio."),
     checked: {
+      background: color("transparent", "Fundo do círculo do radio selecionado (atrás do ponto). Transparente por padrão."),
       borderColor: color("{color.primary.default}", "Borda do círculo do radio selecionado.")
     },
     invalid: {
@@ -2302,6 +2322,7 @@ var TABLE_TOKENS = {
     paddingX: dimension("1rem", "Padding horizontal do caption (faixa do título e das ações) e do rodapé de resumo da tabela."),
     paddingY: dimension("0.75rem", "Padding vertical do caption e do rodapé de resumo da tabela."),
     fontSize: dimension("{table.fontSize}", "Tamanho de fonte do caption (título) e do rodapé de resumo da tabela."),
+    fontWeight: fontWeight("400", "Peso de fonte do caption (título) e do rodapé de resumo da tabela."),
     background: color("{color.surface.1}", "Fundo do caption e do rodapé de resumo da tabela."),
     color: color("{color.fg.default}", "Texto do caption (título) e do rodapé de resumo da tabela."),
     borderColor: color("{color.line.default}", "Divisor entre o caption (ou o rodapé de resumo) e a tabela.")
@@ -2417,6 +2438,10 @@ var TABLE_TOKENS = {
     }
   },
   paginator: {
+    background: color("transparent", "Fundo do paginador da tabela. Transparente por padrão: mostra o fundo atrás da tabela."),
+    borderColor: color("{color.line.default}", "Cor da linha sob o paginador da tabela (aparece com `table.paginator.borderWidth`)."),
+    borderWidth: dimension("0", "Espessura da linha sob o paginador da tabela. Sem linha por padrão."),
+    paddingX: dimension("0", "Padding horizontal do paginador da tabela."),
     paddingY: dimension("0.5rem", "Padding vertical do paginador da tabela."),
     color: color("{color.fg.default}", "Texto do paginador da tabela."),
     page: {
@@ -2426,6 +2451,10 @@ var TABLE_TOKENS = {
         fontWeight: fontWeight("500", "Peso da fonte do botão da página atual no paginador da tabela.")
       }
     }
+  },
+  rowMenu: {
+    height: dimension("{button.sm.height}", 'Altura do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela.'),
+    color: color("{color.fg.default}", 'Ícone do botão "…" do menu de linha nos tamanhos `small` e `extra-small` da tabela.')
   },
   newTag: {
     radius: dimension("0.25rem", "Raio da etiqueta de item novo na coluna de expansão da tabela."),
@@ -2992,6 +3021,7 @@ var TREE_TOKENS = {
     background: color("{color.primary.default}", "Linha que mostra onde o nó arrastado será solto, acima ou abaixo de um nó da árvore.")
   },
   toggler: {
+    size: dimension("1.5rem", "Largura e altura do botão de expandir da árvore."),
     radius: dimension("{radius.pill}", "Raio do botão de expandir da árvore."),
     color: color("{color.fg.muted}", "Seta do botão de expandir da árvore."),
     duration: duration("{duration.default}", "Duração do giro da seta do botão de expandir da árvore."),
@@ -3163,13 +3193,18 @@ var TREE_TABLE_TOKENS = {
   }
 };
 
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tenant-switch.ts
+var TENANT_SWITCH_TOKENS = {
+  minWidth: dimension("auto", "Largura mínima da troca de tenant (o seletor encolhe até o nome do tenant mais longo sem ela).")
+};
+
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/tree-with-details.ts
 var TREE_WITH_DETAILS_TOKENS = {
   panel: {
     radius: dimension("0.25rem", "Raio do painel da árvore e do painel de detalhes."),
     background: color("{color.surface.1}", "Fundo do painel da árvore e do painel de detalhes."),
     color: color("{color.fg.default}", "Texto do painel da árvore e do painel de detalhes."),
-    borderColor: color("{color.fg.default}", "Borda do painel da árvore e do painel de detalhes (hoje a cor do texto).")
+    borderColor: color("{color.line.default}", "Borda do painel da árvore e do painel de detalhes.")
   },
   empty: {
     fontSize: dimension("{text.xl}", "Tamanho de fonte da mensagem de nenhum item selecionado no painel de detalhes."),
@@ -3251,7 +3286,8 @@ var SMZ_COMPONENT_TOKENS = {
   tree: TREE_TOKENS,
   treeSelect: TREE_SELECT_TOKENS,
   treeTable: TREE_TABLE_TOKENS,
-  treeWithDetails: TREE_WITH_DETAILS_TOKENS
+  treeWithDetails: TREE_WITH_DETAILS_TOKENS,
+  tenantSwitch: TENANT_SWITCH_TOKENS
 };
 
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/primitive.ts

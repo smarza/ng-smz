@@ -379,7 +379,7 @@ function blockMode(rule) {
 export function migrateThemeCss(css, { engine, map, name = 'app', exportName = 'appTheme', origin = 'theme.css' }) {
   const context = createContext(engine, map);
   const values = new Map();
-  const report = { converted: { light: 0, dark: 0 }, legacy: [], unknown: [], ignoredBlocks: [], ignoredDeclarations: 0, notes: [] };
+  const report = { converted: { light: 0, dark: 0 }, legacy: [], ignoredLegacy: [], unknown: [], ignoredBlocks: [], ignoredDeclarations: 0, notes: [] };
   for (const rule of parseCssRules(css)) {
     const mode = blockMode(rule);
     const custom = rule.declarations.filter((declaration) => declaration.property.startsWith('--'));
@@ -397,20 +397,38 @@ export function migrateThemeCss(css, { engine, map, name = 'app', exportName = '
         report.unknown.push({ name: declaration.property, value: declaration.value, selector: rule.selector, reason: item == null ? 'sem token equivalente' : `escala fixa (${legacy.token}); use um token semântico` });
         continue;
       }
-      if (legacy != null) report.legacy.push({ name: declaration.property, token: item.path });
       const entry = values.get(item.path) ?? { item };
       const value = convertValue(declaration.value, context);
+      let used = false;
       // Bloco dos dois modos: o valor entra em `light` e em `dark`; iguais, ele sai uma vez fora dos modos.
       for (const target of mode === 'both' ? MODES : [mode]) {
-        if (entry[target] != null && entry[`${target}Source`] !== declaration.property) report.notes.push(`${item.path} (${target}): definido por ${entry[`${target}Source`]} e por ${declaration.property}; vale o último.`);
+        const previous = entry[`${target}Source`];
+        const previousLegacy = entry[`${target}Legacy`] === true;
+        // Variável legada e `--smz-*` que dão no mesmo token: vale a `--smz-*`, em qualquer ordem; a legada é ignorada.
+        if (previous != null && previous !== declaration.property && legacy != null && !previousLegacy) {
+          report.ignoredLegacy.push({ name: declaration.property, token: item.path, mode: target, winner: previous });
+          continue;
+        }
+        if (previous != null && previous !== declaration.property && legacy == null && previousLegacy) {
+          report.ignoredLegacy.push({ name: previous, token: item.path, mode: target, winner: declaration.property });
+          report.converted[target] -= 1;
+        }
+        else if (previous != null && previous !== declaration.property) report.notes.push(`${item.path} (${target}): definido por ${previous} e por ${declaration.property}; vale o último.`);
         entry[target] = value;
         entry[`${target}Source`] = declaration.property;
+        entry[`${target}Legacy`] = legacy != null;
         report.converted[target] += 1;
+        used = true;
       }
+      if (legacy != null && used) report.legacy.push({ name: declaration.property, token: item.path });
+      if (!used) continue;
       if (/var\(/.test(value)) report.notes.push(`${item.path} (${mode === 'both' ? 'claro e escuro' : mode}): "${value}" ainda lê uma variável CSS que o mapa não conhece; confira.`);
       values.set(item.path, entry);
     }
   }
+  // Legada que perdeu para uma `--smz-*` em todos os modos em que aparecia não foi convertida: sai da lista.
+  const sources = new Set([...values.values()].flatMap((entry) => MODES.map((target) => entry[`${target}Source`])));
+  report.legacy = report.legacy.filter((item) => sources.has(item.name));
 
   const root = objectNode();
   root.entries.push({ key: 'name', value: literalNode(name) });
