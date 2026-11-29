@@ -11,7 +11,8 @@ import { MenuFlyoutController, menuDesktopViewport, menuFlyoutLevel } from './me
   standalone: true,
   imports: [AppMenuitem, RouterModule],
   providers: [MenuFlyoutController],
-  host: { '(document:click)': 'closeFlyoutsFromOutside($event)' },
+  // A janela redimensionada muda a viewport em que os painéis flutuantes ficam contidos.
+  host: { '(document:click)': 'closeFlyoutsFromOutside($event)', '(window:resize)': 'flyouts.repositionAll()' },
   template: `<ul class="layout-menu" (scroll)="flyouts.repositionAll()">
     @for (item of model(); track item; let i = $index) {
       @if (!item.separator && item.visible !== false) {

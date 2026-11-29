@@ -6,6 +6,17 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.38 — painéis do menu horizontal e do slim dentro da viewport (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor.
+
+### Corrigido
+
+- **[varejo-101-submenu-borda] Painel de um grupo do menu horizontal passava da borda direita da viewport.** O painel abria sempre alinhado à borda esquerda do grupo: com oito grupos a 992px, o último começava em x=833 e o painel (`layout.menu.horizontal.submenu.minWidth` em `18rem`, 252px com a raiz em 14px) ia até x=1085, com 93px fora da tela, inclusive as setas dos itens com subnível; com o padrão `15rem` também passava. Agora `AppMenuitem.positionFlyout()` mede o painel aberto: alinhado à esquerda do grupo quando cabe (a posição de antes, sem mudança); senão, alinhado à borda direita do grupo; se ainda não couber, empurrado para dentro da viewport com uma folga de 8px. O cálculo roda ao abrir, na criação (`expanded`), a cada rolagem da barra e, novo, a cada redimensionamento da janela (`(window:resize)` do `app-menu`) e a cada mudança de tamanho do painel (`ResizeObserver`, que cobre a abertura por clique e os subníveis que expandem). Os subníveis de um painel (item com filhos dentro dele) abrem em acordeão dentro do próprio painel, então ficam na mesma caixa contida; um painel mais alto que o espaço abaixo da barra passa a rolar na vertical (`max-height` e `overflow-y: auto` em `_menu.scss`) em vez de passar da borda de baixo.
+- **[varejo-101-submenu-borda] Menu slim: mesma contenção.** O painel de um item (`left: 100%`, `top: 100%`, aberto por clique, `:hover` ou `:focus-within`) abre para cima, terminando no topo do item, quando não cabe abaixo do rótulo; passando da borda direita, ou sem espaço em nenhum dos lados, é empurrado para dentro da viewport. Mais alto que a viewport, rola. Cabendo, a posição do CSS fica como está.
+
+Sem token novo; nenhuma captura existente da galeria muda (o palco da galeria não chega à borda da viewport, então não há cena nova). Testes novos em `e2e/layout/shell-horizontal-overflow.spec.ts`, a 992px: o painel do último de oito grupos fica dentro da viewport e alinhado à borda direita do grupo, também depois de redimensionar a janela; o painel do menu slim perto da borda de baixo abre para cima, dentro da viewport.
+
 ### 21.10.0-next.37 — alinhamento de versão (smarza/ng-smz#101)
 
 Sem mudança no layout: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/core` (`varejo-101-pares-e-login`, o fundo da página de login pronta do core segue `login.page.background`; detalhes no CHANGELOG do core).

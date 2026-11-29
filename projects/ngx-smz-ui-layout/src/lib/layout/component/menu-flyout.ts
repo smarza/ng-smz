@@ -38,9 +38,39 @@ export function menuFlyoutLevel(menuMode: string | undefined, desktop: boolean):
   return menuMode === 'slim' ? 1 : -1;
 }
 
+/** Folga, em pixels, entre um painel flutuante empurrado para dentro da viewport e a borda dela. */
+export const MENU_FLYOUT_VIEWPORT_MARGIN = 8;
+
+/** Área visível da página (sem as barras de rolagem), em coordenadas da viewport. */
+export function menuFlyoutViewport(): { left: number; top: number; right: number; bottom: number } {
+  const root = document.documentElement;
+
+  return { left: 0, top: 0, right: root.clientWidth, bottom: root.clientHeight };
+}
+
+/**
+ * Início de um painel de tamanho `size` aberto junto de um gatilho que vai de `start` a `end` (mesmo eixo), contido
+ * entre `min` e `max`:
+ * 1. alinhado ao início do gatilho, se couber (a posição de sempre);
+ * 2. senão, alinhado ao fim do gatilho (o painel cresce para o outro lado), se couber;
+ * 3. senão, empurrado para dentro da área, com a folga `MENU_FLYOUT_VIEWPORT_MARGIN`; maior que a área, fica no início.
+ */
+export function containFlyout(start: number, end: number, size: number, min: number, max: number): number {
+  if (start >= min && start + size <= max) {
+    return start;
+  }
+
+  const reversed = end - size;
+  if (reversed >= min && end <= max) {
+    return reversed;
+  }
+
+  return Math.max(min + MENU_FLYOUT_VIEWPORT_MARGIN, Math.min(reversed, max - MENU_FLYOUT_VIEWPORT_MARGIN - size));
+}
+
 /**
  * Canal de um `app-menu` para os painéis flutuantes dos seus itens: fechar (clique fora, navegação, item final) e
- * reposicionar (rolagem da barra do menu horizontal).
+ * reposicionar (rolagem da barra do menu horizontal, redimensionamento da janela).
  */
 @Injectable()
 export class MenuFlyoutController {
