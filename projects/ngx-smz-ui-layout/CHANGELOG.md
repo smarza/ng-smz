@@ -6,6 +6,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.37 — alinhamento de versão (smarza/ng-smz#101)
+
+Sem mudança no layout: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/core` (`varejo-101-pares-e-login`, o fundo da página de login pronta do core segue `login.page.background`; detalhes no CHANGELOG do core).
+
 ### 21.10.0-next.36 — menu horizontal, raiz do documento e topbar do app vindo do `new-athena` (smarza/ng-smz#101)
 
 Relato do segundo app consumidor (layout `new-athena` com menu horizontal, oito grupos na raiz, `html` em 14px) migrado na `next.34`. Os ids entre colchetes são os do relato. O padrão de cada token novo reproduz o visual de hoje; nenhuma captura existente da galeria muda.

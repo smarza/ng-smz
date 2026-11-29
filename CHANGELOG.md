@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.37 — fundo da página de login pronta (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.37`. A página de login pronta do core passa a seguir `login.page.background` quando o app configura o token (`varejo-101-pares-e-login`, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md)); sem token novo e sem mudança de padrão no catálogo (no `@ngx-smz/ui-kit` só o comentário de `catalog/components/login.ts`).
+
 ### 21.10.0-next.36 — menu horizontal, raiz do documento, topbar e menu do `MenuHelperService` (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.36`. Relato do segundo app consumidor (layout `new-athena` com menu horizontal, oito grupos na raiz, `html` em 14px). As correções da casca (`varejo-101-menu-horizontal`, `varejo-101-raiz-14px`, `varejo-101-topbar`, `varejo-101-tipografia`) e a altura da área de conteúdo (`varejo-101-altura-conteudo`, `.layout-main` com `flex: 1 1 0`) estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); a do `MenuHelperService.bindNavigationMenuToSidebar` (`varejo-101-doc-sidebar`) e a tipagem de `SmzFormGroupBuilder` e `showPersistentDialog`, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).

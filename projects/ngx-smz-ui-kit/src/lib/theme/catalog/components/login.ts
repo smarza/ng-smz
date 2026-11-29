@@ -6,6 +6,9 @@ import { color, dimension } from './helpers';
  * `login` e `superuser-login`). São os padrões de `styleClass.background` e `styleClass.card` do builder: o app que
  * chama `setBackground()` ou `setCard()` troca as classes inteiras e deixa de ler estes tokens.
  *
+ * As páginas prontas `login` e `superuser-login` mantêm o fundo histórico (`#1e293b` e preto) enquanto o app não
+ * configura `login.page.background`; com o token configurado, passam a usar `bg-ui-login-page`.
+ *
  * Campos e botões são os do formulário (`form.*`, `input.*`, `button.*`). O cartão não tem raio nem sombra hoje
  * (a classe `shadow-6` do template não existe em nenhuma folha), então não há token para eles.
  */
