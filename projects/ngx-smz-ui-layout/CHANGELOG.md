@@ -170,6 +170,11 @@ Relatos da validação no app consumidor (smarza/ng-smz#101):
 ### Alterado
 
 - **Tipagens (sem mudança de comportamento, ng-smz#61)**: `LoggingService`/`ScopedLogger` recebem `message?: unknown, ...optionalParams: unknown[]` em vez de `any`; `provideSmzUILayout` passa a ter uma única assinatura com `resolveHasClaim` opcional (mesmas chamadas); `LayoutService.overlayOpen$` é `Observable<null>`; `AppLayout.menuOutsideClickListener` é `(() => void) | null`. Membros sem modificador ganham `public`.
+[21.2.1] - 2026-10-23
+
+### Alterado
+
+- Versão publicada junto com `@ngx-smz/core` `21.8.1`. Sem mudanças funcionais no layout.
 
 [21.2.0] - 2026-09-09
 

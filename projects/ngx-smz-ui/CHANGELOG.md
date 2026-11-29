@@ -191,6 +191,18 @@ Relato da validação no app consumidor (smarza/ng-smz#101); a versão também a
 
 - **`smz-form-group` / `statusChanges`**: `getData()` passa a refletir `hasChangesFromInitialState` em `hasUnsavedChanges` (antes era sempre `false` nas respostas montadas fora de `updateHasChanges()`). O payload de `statusChanges` e o `smz-ui-form-submit` (Salvar/Desfazer) agora enxergam a alteração do formulário, e `undoChanges()` volta a `false`.
 
+[21.8.2] - 2026-11-09
+
+### Corrigido
+
+- **`smz-forms` / Visibilidade**: a cascata de visibilidade agora funciona em N níveis. Esconder um campo (ou grupo) esconde também os campos que dependem dele, e reexibir restaura a cadeia. A visibilidade inicial considera campos `RADIO`, e dependências circulares são ignoradas para evitar loop infinito (issue #77).
+
+[21.8.1] - 2026-10-23
+
+### Adicionado
+
+- **`smz-ui-cards` / Pesquisa Global**: `setGlobalFilterProperties(...)` informa quais dados do item a busca considera, inclusive em flip card e card com conteúdo próprio. `hideGlobalFilter()` esconde só o campo. Sem caminhos configurados, digitar não filtra a lista. Textos marcados com `enableGlobalFilter()` continuam entrando na mesma busca.
+
 [21.8.0] - 2026-10-11
 
 ### Alterado
