@@ -6,6 +6,14 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.37 — fundo da página de login pronta segue `login.page.background` (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor.
+
+### Corrigido
+
+- **[varejo-101-pares-e-login] Página de login pronta (`smz-ui-login-page`, rota de login com `useSmzLoginModule`) ignorava o token `login.page.background`.** O `LoginComponent` chamava `setBackground('bg-[#1e293b]')` e essa classe fixa trocava a padrão do builder (`SMZ_LOGIN_DEFAULT_STYLE_CLASS.background`, `bg-ui-login-page`): um app com `components.login.page.background` no tema continuava com o fundo `rgb(30, 41, 59)`. Agora a página usa `bg-ui-login-page` (e segue o token) quando o app o configura: no tema aplicado pelo `SmzThemeService` ou com a variável `--smz-login-page-background` já presente no `<html>` (folha gerada pelo CLI, `setVariable`). Sem essa configuração, o fundo continua `#1e293b`, como antes. O padrão do token não muda (`{color.primary.default}`, o fundo da galeria e das telas que o app monta com o `SmzLoginBuilder`), então nenhuma captura muda. A página `smz-ui-superuser-login-page` (fundo `bg-black`) segue a mesma regra. Um `setBackground()` em `authentication().login()` continua vencendo os dois. Helper interno `smzLoginPageBackground` em `builders/smz-login/login-page-background.ts`, com testes em `login-page-background.spec.ts` (sem configuração, tema que só troca a primária, token no tema, variável no `<html>`, sem documento).
+
 ### 21.10.0-next.36 — menu do `MenuHelperService` no `appSidebar` (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor.
