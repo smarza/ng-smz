@@ -1,10 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { Directive, ElementRef, OnDestroy, effect, inject, input } from '@angular/core';
+import { Directive, OnDestroy, effect, inject, input } from '@angular/core';
 import { SmzDensity, SmzThemeMode } from './catalog/token.models';
 import { defineSmzTheme } from './engine/define';
 import { SmzTheme, SmzThemeDefinition } from './engine/theme.models';
 import { smzThemeToCss } from './engine/to-css';
 import { SMZ_THEME_SCOPE_ATTRIBUTE } from './theme-scope';
+import { SmzThemeService } from './theme.service';
 
 let nextScopeId = 0;
 
@@ -27,22 +28,30 @@ let nextScopeId = 0;
 export class SmzThemeDirective implements OnDestroy {
   /** Tema pronto (`defineSmzTheme`) ou definição parcial, aplicada sobre o preset padrão. */
   public readonly smzTheme = input.required<SmzTheme | SmzThemeDefinition | null | undefined>();
-  /** Força o modo dentro do escopo, independentemente do modo do app. */
+  /**
+   * Força o modo dentro do escopo, independentemente do modo do app: o escopo declara os valores desse modo, e uma
+   * definição parcial (sem `extends`) parte do tema do app (`SmzThemeService.theme()`). Sem ele, o escopo segue o
+   * modo da raiz.
+   */
   public readonly smzThemeMode = input<SmzThemeMode | null | undefined>(undefined);
   public readonly smzThemeDensity = input<SmzDensity | null | undefined>(undefined);
 
   protected readonly scopeId = `smz-scope-${(nextScopeId += 1)}`;
 
   private readonly document = inject(DOCUMENT);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly themeService = inject(SmzThemeService);
   private style: HTMLStyleElement | null = null;
   private resolved: SmzTheme | null = null;
 
   constructor() {
     effect(() => {
       const value = this.smzTheme();
-      this.resolved = value == null ? null : 'overrides' in value ? value : defineSmzTheme(value);
-      const css = this.resolved == null ? '' : smzThemeToCss(this.resolved, { scope: `[${SMZ_THEME_SCOPE_ATTRIBUTE}="${this.scopeId}"]` });
+      const mode = this.smzThemeMode() ?? undefined;
+      // Com modo fixo, o escopo declara os valores daquele modo (a raiz pode estar no outro). Uma definição parcial
+      // parte então do tema do app, para o que ela não muda continuar igual ao app, como no escopo sem modo.
+      const base = mode != null ? this.themeService.theme() : undefined;
+      this.resolved = value == null ? null : 'overrides' in value ? value : defineSmzTheme(base != null && value.extends == null ? { ...value, extends: base } : value);
+      const css = this.resolved == null ? '' : smzThemeToCss(this.resolved, { scope: `[${SMZ_THEME_SCOPE_ATTRIBUTE}="${this.scopeId}"]`, mode });
       this.styleElement().textContent = css;
     });
   }

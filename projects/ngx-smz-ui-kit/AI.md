@@ -143,7 +143,7 @@ Both wirings apply the theme at runtime: `SmzThemeService.setTheme` writes a `<s
 | Key | Meaning |
 |---|---|
 | `extends` | A resolved theme to start from: another `defineSmzTheme` result or a preset (`smzDefaultPreset`, `smzLegacyPrimePreset`, `smzAthenaPreset`, `smzHephaestusPreset`). Omitted: the default preset. |
-| `semantic.light`, `semantic.dark`, `components.light`, `components.dark` | Values for one mode only. Values outside these keys apply to both modes. |
+| `semantic.light`, `semantic.dark`, `components.light`, `components.dark` | Values for one mode only. Values outside these keys apply to both modes. Precedence: in one definition a `light`/`dark` value beats the same token at the layer root for that mode, whatever the key order; with `extends`, a child value (root or mode) overrides the parent in the modes it covers. |
 | `density` | Control height and padding preset. |
 | `base.rootFontSize`, `base.scale` | Convert and scale `rem` dimensions. |
 | `defaults` | Default inputs per component (next table). Unknown keys are ignored without error. `defaults` reach components only through `provideSmzTheme` or `SmzUiBuilder.setTheme`, not through CSS. An input set on the component or in the call always wins over the default. |
@@ -199,7 +199,7 @@ The JSON for `smz-theme apply` is a different, flat shape: see "Apply a JSON exp
 
 Runtime API (`SmzThemeService`, injectable): `setTheme`, `patch`, `setMode('light' | 'dark')`, `setDensity`, `setScale`, `resolve(path)`, and the signals `theme` and `mode`. Mode and density are attributes on `<html>` (see "First paint").
 
-Scoped theme: import `SmzThemeDirective` and write `<section [smzTheme]="{ semantic: { radius: { control: '0' } } }" smzThemeMode="dark">`. Overlays opened from inside the section inherit it.
+Scoped theme: import `SmzThemeDirective` and write `<section [smzTheme]="{ semantic: { radius: { control: '0' } } }" smzThemeMode="dark">`. Overlays opened from inside the section inherit it. With `smzThemeMode`, the scope declares that mode's values and wins over the app mode either way (light scope in a dark app, dark scope in a light app); a partial definition without `extends` then starts from the app theme. Without it, the scope follows the root mode.
 
 ## Theme editor and end-user theme (`@ngx-smz/core`)
 

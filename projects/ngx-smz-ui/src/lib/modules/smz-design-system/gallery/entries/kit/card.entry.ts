@@ -1,15 +1,44 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SmzButtonComponent, SmzCardComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SmzButtonComponent, SmzCardComponent, SmzTemplateDirective, SmzThemeDefinition, SmzThemeDirective } from '@ngx-smz/ui-kit';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
 
-/** Galeria: card com título e subtítulo em texto ou template, área de cabeçalho, rodapé e conteúdos extremos. */
+/**
+ * Galeria: card com título e subtítulo em texto ou template, área de cabeçalho, rodapé e conteúdos extremos.
+ *
+ * A cena `theme-scope` mostra o card dentro de `[smzTheme]` com `smzThemeMode` fixo, claro e escuro lado a lado:
+ * na captura escura da galeria o escopo claro fica claro, e na clara o escopo escuro fica escuro (smarza/ng-smz#101).
+ */
 @Component({
   selector: 'smz-gallery-card-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SmzButtonComponent, SmzCardComponent, SmzTemplateDirective, SmzGalleryCaseComponent, SmzGallerySectionComponent],
+  imports: [SmzButtonComponent, SmzCardComponent, SmzTemplateDirective, SmzThemeDirective, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'theme-scope') {
+      <smz-gallery-section label="Escopo de tema com modo fixo" [columns]="2">
+        <smz-gallery-case label="[smzTheme] smzThemeMode light · claro também com o app no modo escuro">
+          <div class="flex w-full flex-col gap-4 bg-ui-surface-0 p-4 text-ui-fg" [smzTheme]="scopeTheme" smzThemeMode="light" data-smz-gallery-scope="light">
+            <ui-card class="w-full" header="Contrato 2024/018" subheader="Vigente até 31/12/2025">{{ resumo }}</ui-card>
+            <div class="flex gap-2">
+              <button smzButton type="button" label="Renovar"></button>
+              <button smzButton type="button" label="Detalhes" variant="outlined"></button>
+            </div>
+          </div>
+        </smz-gallery-case>
+        <smz-gallery-case label="[smzTheme] smzThemeMode dark · escuro também com o app no modo claro">
+          <div class="flex w-full flex-col gap-4 bg-ui-surface-0 p-4 text-ui-fg" [smzTheme]="scopeTheme" smzThemeMode="dark" data-smz-gallery-scope="dark">
+            <ui-card class="w-full" header="Contrato 2024/018" subheader="Vigente até 31/12/2025">{{ resumo }}</ui-card>
+            <div class="flex gap-2">
+              <button smzButton type="button" label="Renovar"></button>
+              <button smzButton type="button" label="Detalhes" variant="outlined"></button>
+            </div>
+          </div>
+        </smz-gallery-case>
+      </smz-gallery-section>
+    }
+    @else {
     <smz-gallery-section label="Título e subtítulo" [columns]="4">
       <smz-gallery-case label="só conteúdo">
         <ui-card class="w-full">{{ resumo }}</ui-card>
@@ -117,9 +146,14 @@ import { SmzGallerySectionComponent } from '../../gallery-section.component';
         </ui-card>
       </smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class CardGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  /** Definição vazia: o escopo só fixa o modo, com os valores do tema do app. */
+  protected readonly scopeTheme: SmzThemeDefinition = {};
+
   protected readonly resumo = 'Manutenção preventiva dos equipamentos da linha 2, com visitas mensais.';
 
   protected readonly campos: { rotulo: string; valor: string }[] = [

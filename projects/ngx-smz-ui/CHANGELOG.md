@@ -40,6 +40,7 @@ Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design Sys
 ### Corrigido
 
 - Cascata de visibilidade dos formulários em N níveis (a correção da `21.8.2` está nesta linha), pesquisa global configurável do `smz-ui-cards` (a da `21.8.1`), `hasUnsavedChanges` do `statusChanges`, linked dropdown sem `defaultValue`, botões e edição inline do `smz-input-list`, destaque da linha selecionada e tamanho `extra-small` da tabela, conteúdo do `smz-comments`, altura do `smz-ui-tree` e do campo de lista, fundo da página de login pronta (`login.page.background`) e `MenuHelperService.bindNavigationMenuToSidebar`.
+- Galeria: cena nova `card` › `theme-scope`, com `[smzTheme]` em `smzThemeMode` claro e escuro lado a lado, para a correção do escopo com modo fixo do kit (`varejo-101-escopo-claro`, smarza/ng-smz#101; detalhe no [CHANGELOG da raiz](../../CHANGELOG.md)).
 
 ### Depreciado (saem na 22.0)
 

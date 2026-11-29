@@ -1,7 +1,11 @@
 import { SmzDensity, SmzThemeMode } from '../catalog/token.models';
 import { SmzComponentsTheme, SmzPrimitiveTheme, SmzSemanticTheme } from '../generated/theme-types';
 
-/** Valores de uma camada, com sobrescritas opcionais por modo (`light`, `dark`). O que fica fora deles vale nos dois. */
+/**
+ * Valores de uma camada, com sobrescritas opcionais por modo (`light`, `dark`). O que fica fora deles vale nos dois.
+ * Na mesma definição, o valor de um modo vence o da raiz naquele modo, qualquer que seja a ordem das chaves; com
+ * `extends`, o que o filho define (na raiz ou em um modo) sobrescreve o pai nos modos em que vale.
+ */
 export type SmzThemeLayer<T> = T & { light?: T; dark?: T };
 
 /** Props padrão por componente, por exemplo `{ dialog: { closeButtonVariant: 'outlined' } }`. */

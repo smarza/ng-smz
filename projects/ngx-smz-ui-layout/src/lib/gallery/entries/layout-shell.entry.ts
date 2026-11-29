@@ -38,6 +38,10 @@ interface ShellScene {
  * (`layout.lineHeight`); nas demais o palco herda a altura de linha da página da galeria. A cena `content-root` faz o
  * mesmo com o tamanho de fonte que `html` recebe (`layout.root.fontSize`), na caixa marcada com
  * `data-smz-gallery-layout-root`.
+ *
+ * A cena `dark-initial` passa `darkTheme: true` no valor inicial do signal de `withLayout`: o `LayoutService` aplica o
+ * modo escuro ao nascer (classe `app-dark` no `<html>`), então a captura do modo claro também sai escura
+ * (`e2e/layout/shell-dark-initial.spec.ts`).
  */
 @Component({
   selector: 'smz-gallery-layout-shell-entry',
@@ -227,6 +231,11 @@ export class LayoutShellGalleryEntryComponent {
       section: 'Loader da casca depois da carga inicial',
       label: 'withLoader · show() do app ou carregamento global · fundo translúcido layout.preloader.overlay.background sobre a página, que segue bloqueada',
       config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'cube' }, loaderService: this.scene() === 'loader-overlay' ? this.shownLoader() : undefined },
+    },
+    'dark-initial': {
+      section: 'Modo escuro no valor inicial',
+      label: 'withLayout com darkTheme true no valor inicial (como um app que restaura a escolha do storage) · a casca abre escura, também na captura do modo claro',
+      config: { ...this.base, layout: { menuMode: 'static', darkTheme: true } },
     },
   };
 

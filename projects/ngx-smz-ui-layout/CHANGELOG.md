@@ -33,6 +33,10 @@ Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design Sys
 - `provideSmzLayoutLogging()` é opcional (sem ele o log fica desligado).
 - Com o editor de tema acoplado, topbar, sidebar, barra horizontal e assistência recuam a largura do painel.
 
+### Corrigido
+
+- **[varejo-101-dark-inicial] `darkTheme: true` no valor inicial de `withLayout` era ignorado** (smarza/ng-smz#101). O `LayoutService` só aplicava o modo nas mudanças seguintes do signal, então um app que restaura `darkTheme: true` do storage abria claro, com o alternador da topbar no estado "escuro". Agora o primeiro valor com `darkTheme: true` aplica o modo escuro sem transição (a classe `app-dark` no `<html>`, a mesma do alternador); as mudanças seguintes mantêm a transição. Sem `darkTheme`, o primeiro valor não mexe no documento (o modo claro pode vir do `SmzThemeService` ou do `index.html`). Cena nova `layout-shell` › `dark-initial` na galeria e `e2e/layout/shell-dark-initial.spec.ts`.
+
 ### Depreciado
 
 - `<app-configurator>`, `<app-floating-configurator>` e `Topbar.showConfigurator`: use `SmzUiBuilder.enableThemeEditor()` com `Topbar.showThemeEditor`, e `SmzUiBuilder.enableEndUserTheme()` com `<smz-end-user-theme-panel />`.

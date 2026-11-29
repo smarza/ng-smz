@@ -48,6 +48,13 @@ As `peerDependencies` `@ngx-smz/*` de core e layout passam a `>=21.10.0-0 <22.0.
 - **Ordem dos utilitários de token**: vêm depois da escala do Tailwind. Em componente que não mescla classes (`progress-bar`), uma classe como `h-2` passada pelo app deixa de vencer; use o token (`components.progressBar.height`) ou `!h-2`.
 - **Estado inválido**: select, multi-select, tree-select, checkbox, radio-button, toggle-switch, input-mask, password, auto-complete e date-picker mostram a borda de erro quando obrigatórios, sujos e inválidos.
 
+### Corrigido
+
+Os ids entre colchetes são os do relato do consumidor (smarza/ng-smz#101).
+
+- **[varejo-101-precedencia] Valor por modo perdia para a raiz da camada.** Em `defineSmzTheme`, um token na raiz de `semantic`/`components` vencia o mesmo token em `dark` (ou `light`) quando a chave do modo vinha antes no objeto (medido com `table.header.sorted.color`): a ordem das chaves decidia. Agora a raiz é lida primeiro e os blocos `light`/`dark` depois, sempre: na mesma definição, o valor do modo vence naquele modo. Com `extends`, o que o filho define (na raiz ou em um modo) sobrescreve o pai nos modos em que vale. Os presets e o CSS gerado (`themes/default.css`, `tokens/*`) não mudam.
+- **[varejo-101-escopo-claro] `[smzTheme]` com `smzThemeMode="light"` em app escuro ficava escuro.** O CSS do escopo só redeclarava o que o tema mudava, e o resto (`--smz-fg`, `--smz-color-surface-1`…) chegava da raiz no modo do app. Com `smzThemeMode`, o escopo passa a declarar, em um bloco só, os valores daquele modo: toda variável que muda entre os modos (canais e aliases), o que o tema muda e o que depende delas; vale nos dois sentidos (escopo claro em app escuro e escuro em app claro). Uma definição parcial sem `extends` parte do tema do app (`SmzThemeService.theme()`). Sem `smzThemeMode`, nada muda. `smzThemeToCss` ganha a opção `mode` (com `scope`). Cena nova `card` › `theme-scope` na galeria.
+
 ### Depreciado
 
 - `SMZ_SOLID_TONE` e `SMZ_SOFT_TONE`: badge, tag e message têm tokens próprios por severidade.

@@ -3767,15 +3767,20 @@ function smzTokenReferences(value) {
   return Array.from(value.matchAll(REFERENCE2), (match) => match[1]);
 }
 var MODE_KEYS = new Set(SMZ_THEME_MODES);
-function collect(tree, layer, prefix, modes, into, problems) {
-  for (const [key, node] of Object.entries(tree ?? {})) {
-    if (prefix === "" && MODE_KEYS.has(key)) {
-      collect(node, layer, "", [key], into, problems);
-      continue;
-    }
+function collect(tree, layer, into, problems) {
+  const entries = Object.entries(tree ?? {});
+  walk(entries.filter(([key]) => !MODE_KEYS.has(key)), layer, "", SMZ_THEME_MODES, into, problems);
+  for (const mode of SMZ_THEME_MODES) {
+    const node = tree?.[mode];
+    if (node != null && typeof node === "object") walk(Object.entries(node), layer, "", [mode], into, problems);
+    else if (node != null) problems.push(`"${mode}" na camada ${layer} precisa ser um objeto de tokens`);
+  }
+}
+function walk(entries, layer, prefix, modes, into, problems) {
+  for (const [key, node] of entries) {
     const path = prefix === "" ? key : `${prefix}.${key}`;
     if (node != null && typeof node === "object") {
-      collect(node, layer, path, modes, into, problems);
+      walk(Object.entries(node), layer, path, modes, into, problems);
       continue;
     }
     if (node == null) continue;
@@ -3820,9 +3825,9 @@ function defineSmzTheme(definition) {
   const parent = definition.extends ?? SMZ_DEFAULT_THEME;
   const own = {};
   const problems = [];
-  collect(definition.primitive, "primitive", "", SMZ_THEME_MODES, own, problems);
-  collect(definition.semantic, "semantic", "", SMZ_THEME_MODES, own, problems);
-  collect(definition.components, "component", "", SMZ_THEME_MODES, own, problems);
+  collect(definition.primitive, "primitive", own, problems);
+  collect(definition.semantic, "semantic", own, problems);
+  collect(definition.components, "component", own, problems);
   checkReferences(own, problems);
   if (problems.length > 0) throw new Error(`defineSmzTheme(${definition.name ?? "tema"}): ${problems.join("; ")}`);
   const overrides = {};
@@ -3951,9 +3956,26 @@ ${lines.join("\n")}
 `;
 };
 var SMZ_DARK_ROOT_SELECTORS = [":root[data-smz-mode='dark']", ":root.app-dark", ":root.dark"];
+function fixedModeDeclarations(theme, mode, full) {
+  const all = desired(theme);
+  const own = all[mode];
+  if (full) return { ...own };
+  const other = all[mode === "dark" ? "light" : "dark"];
+  const changed = smzThemeCssBlocks(theme);
+  const picked = {};
+  for (const [name, value] of Object.entries(own)) {
+    if (other[name] !== value || name in changed.light || name in changed.dark) picked[name] = value;
+  }
+  return withDependents(picked, own);
+}
 function smzThemeToCss(theme, options = {}) {
   const blocks = smzThemeCssBlocks(theme, { full: options.full });
   const scope = options.scope;
+  const density = (level) => scope == null ? `:root[data-smz-density='${level}']` : `${scope}[data-smz-density='${level}'], :root[data-smz-density='${level}'] ${scope}`;
+  const densityBlocks = Object.entries(blocks.density).map(([level, declarations]) => block(density(level), declarations ?? {}));
+  if (scope != null && options.mode != null) {
+    return [block(scope, fixedModeDeclarations(theme, options.mode, options.full === true)), ...densityBlocks].filter(Boolean).join("\n");
+  }
   if (scope != null && !options.full) {
     const all = desired(theme);
     blocks.light = withDependents(blocks.light, all.light);
@@ -3962,12 +3984,7 @@ function smzThemeToCss(theme, options = {}) {
   }
   const base = scope ?? ":root";
   const dark = scope == null ? SMZ_DARK_ROOT_SELECTORS.join(",\n") : [...SMZ_DARK_ROOT_SELECTORS.map((root) => `${root} ${scope}`), `${scope}[data-smz-mode='dark']`].join(",\n");
-  const density = (level) => scope == null ? `:root[data-smz-density='${level}']` : `${scope}[data-smz-density='${level}'], :root[data-smz-density='${level}'] ${scope}`;
-  return [
-    block(base, blocks.light),
-    block(dark, blocks.dark),
-    ...Object.entries(blocks.density).map(([level, declarations]) => block(density(level), declarations ?? {}))
-  ].filter(Boolean).join("\n");
+  return [block(base, blocks.light), block(dark, blocks.dark), ...densityBlocks].filter(Boolean).join("\n");
 }
 
 // projects/ngx-smz-ui-kit/src/lib/theme/presets/index.ts

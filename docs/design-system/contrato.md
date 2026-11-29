@@ -82,6 +82,8 @@ O tema filho herda as sobrescritas, `base`, `density` e `defaults` do pai e apli
 
 `semantic` e `components` aceitam as chaves `light` e `dark`. O que fica fora delas vale nos dois modos; o que fica dentro vale só naquele modo.
 
+Precedência: dentro de uma definição, o valor de `light`/`dark` vence o mesmo token na raiz da camada naquele modo, qualquer que seja a ordem das chaves; com `extends`, o que o filho define (na raiz ou em um modo) sobrescreve o pai nos modos em que vale, e o resto vem do pai.
+
 ```ts
 semantic: {
   radius: { card: '0.5rem' },                         // claro e escuro
@@ -249,7 +251,7 @@ import { SmzThemeDirective } from '@ngx-smz/ui-kit';
 | Input | Tipo | Efeito |
 |---|---|---|
 | `smzTheme` (obrigatório) | `SmzTheme \| SmzThemeDefinition \| null` | Tema do escopo. |
-| `smzThemeMode` | `'light' \| 'dark'` | Força o modo dentro do escopo. |
+| `smzThemeMode` | `'light' \| 'dark'` | Força o modo dentro do escopo: o escopo declara os valores desse modo e vence o modo do app nos dois sentidos. Uma definição parcial sem `extends` parte então do tema do app. Sem ele, o escopo segue o modo da raiz. |
 | `smzThemeDensity` | `'compact' \| 'normal' \| 'comfortable'` | Densidade dentro do escopo. |
 
 - Uma definição parcial parte do preset padrão. O escopo só redeclara o que ela muda (e as variáveis que dependem disso), então o restante continua vindo do tema do app pela cascata. Para partir explicitamente do tema do app, use `defineSmzTheme({ extends: appTheme, … })`.
