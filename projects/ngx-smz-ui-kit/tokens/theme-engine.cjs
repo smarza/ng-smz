@@ -1506,6 +1506,12 @@ var LAYOUT_TOKENS = {
     color: color("{color.primary.default}", "Cor dos anéis da tela de pré-carregamento."),
     radius: dimension("50%", "Raio dos anéis da tela de pré-carregamento."),
     borderWidth: dimension("1em", "Espessura dos anéis da tela de pré-carregamento."),
+    overlay: {
+      background: color(
+        "rgb(0 0 0 / 0.5)",
+        "Fundo do loader da casca (`app-loader`) depois da carga inicial (carregamento global do core ou `show()`): camada translúcida sobre a página, que segue bloqueando cliques. Na carga inicial vale `layout.preloader.background`."
+      )
+    },
     box: {
       background: color("{color.surface.1}", "Fundo da caixa do loader da casca (`app-loader`)."),
       borderColor: color("{color.line.default}", "Cor da borda da caixa do loader da casca."),

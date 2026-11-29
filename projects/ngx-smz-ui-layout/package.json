@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/layout",
-  "version": "21.10.0-next.34",
+  "version": "21.10.0-next.35",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/smarza/ng-smz.git",
@@ -10,7 +10,8 @@
 
   "peerDependencies": {
     "@ngx-smz/ui-kit": ">=21.10.0-0",
-    "@ngx-smz/core": ">=21.10.0-0"
+    "@ngx-smz/core": ">=21.10.0-0",
+    "@ngxs/store": ">=21.0.0 <22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"

@@ -3639,6 +3639,10 @@ export interface SmzComponentsTheme {
       radius?: string;
       /** Espessura dos anéis da tela de pré-carregamento. Padrão: `1em`. Variável CSS: `--smz-layout-preloader-border-width`. */
       borderWidth?: string;
+      overlay?: {
+        /** Fundo do loader da casca (`app-loader`) depois da carga inicial (carregamento global do core ou `show()`): camada translúcida sobre a página, que segue bloqueando cliques. Na carga inicial vale `layout.preloader.background`. Padrão: `rgb(0 0 0 / 0.5)`. Variável CSS: `--smz-layout-preloader-overlay-background`. */
+        background?: string;
+      };
       box?: {
         /** Fundo da caixa do loader da casca (`app-loader`). Padrão: `{color.surface.1}`. Variável CSS: `--smz-layout-preloader-box-background`. */
         background?: string;

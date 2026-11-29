@@ -64,6 +64,11 @@ $preloader-square-turn: 5s;
     user-select: none;
 }
 
+/* Depois da carga inicial (carregamento global ou `show()`): camada translúcida sobre a página, ainda bloqueando cliques. */
+.preloader.preloader-shell[data-state="overlay"] {
+    background: var(--smz-layout-preloader-overlay-background, rgb(0 0 0 / 0.5));
+}
+
 .preloader-box {
     display: flex;
     align-items: center;

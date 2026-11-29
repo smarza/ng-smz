@@ -127,7 +127,7 @@ Métodos do builder (`SmzUILayoutProvisionBuilder`):
 | `withLayout(layout)` | sim | `WritableSignal<LayoutConfig>` |
 | `withLayoutState(state)` | sim | `WritableSignal<LayoutState>` |
 | `withMenu(options)` | não | `{ menuMode?, sidebarWidth?, sidebarSlimWidth? }`, gravado no signal de `withLayout` |
-| `withLoader(loader?)` | não | `LayoutLoader` ou signal; sem a chamada a casca não monta loader |
+| `withLoader(loader?)` | não | `LayoutLoader` ou signal; sem a chamada a casca não monta loader. Com ela, o loader cobre a carga inicial, o carregamento global do core (`globalIsLoading`) e o `LayoutLoaderService.show()` do app |
 | `withToast(toast?)` | não | `LayoutToast` ou signal; sem a chamada a casca não monta `<ui-toast>` |
 | `withAssistance(assistance?)` | não | `LayoutAssistance` ou signal; sem a chamada não há assistência |
 | `withMenuAuthorization(factory)` | não | fábrica executada no bootstrap (pode usar `inject()`), devolve `(claims: string[]) => boolean` |
@@ -264,7 +264,7 @@ Veja [Conferência por comparação de telas](#conferência-por-comparação-de-
 | `loader.type` | `.withLoader({ type })` | `'cube'` ou `'square'` (`LayoutLoaderType`); não usa mais o enum `SmzLoader`. |
 | `loader.title` | `.withLoader({ title })` | Padrão `Carregando...`. |
 | `loader.message` | `.withLoader({ message })` | Padrão `Aguarde por favor`. |
-| `loader.globalLoaderPendingTimeout` | `.withLoader({ timeout })` | Não é o mesmo conceito: `timeout` é o prazo (ms) para o loader inicial se esconder sozinho. Confira o uso antes de copiar o valor. |
+| `loader.globalLoaderPendingTimeout` | continua no `SmzUiBuilder` do core (`layouts.loader.globalLoaderPendingTimeout`) | Quem lê é o interceptor de requisições pendentes do core, que espera esse prazo depois da última requisição antes de despachar `StopGlobalLoading`; vale também com a casca nova. Não é o `timeout` de `.withLoader()`, que é o prazo (ms) para o loader inicial se esconder sozinho. |
 | `pages.notFoundTitle` | `ErrorPagesConfigService.updateConfig({ notfound: { title } })` | Ver exemplo abaixo. |
 | `pages.notFoundMessage` | `notfound.message` | |
 | `pages.notFoundImagePath` | `notfound.backgroundPath` | |
@@ -321,7 +321,8 @@ O estado saiu do NGXS. Não há ações: o app lê e grava os signals.
 | `LayoutUiActions.NavigateBack` | `NavigationService.goBack()` |
 | `LayoutUiActions.ShowConfigAssistance`, `HideConfigAssistance` | campo `isVisible` do signal entregue a `withAssistance` |
 | `LayoutUiActions.SetToastPosition` | campo `position` do signal entregue a `withToast` |
-| mostrar e esconder o loader global | `LayoutLoaderService.show(timeout?)` e `hide()` |
+| `ApplicationActions.StartGlobalLoading`, `StopGlobalLoading` (`ApplicationSelectors.globalIsLoading`) | Continuam no core e valem com a casca: com `.withLoader()`, o `<app-loader>` mostra o loader enquanto `globalIsLoading` está ligado |
+| mostrar e esconder o loader por conta do app | `LayoutLoaderService.show(timeout?)` e `hide()`; `hide()` desfaz só o `show()` do app, sem esconder o loader inicial nem o do carregamento global |
 | `LayoutUiActions.SetContentTheme`, `SetColorSchema` | `SmzThemeService.setTheme(...)` e `LayoutConfig.darkTheme` |
 
 ## Inputs e slots
@@ -611,7 +612,7 @@ Diferenças de comportamento conferidas no código. Não são regressões; avali
 | Título da página e separador na topbar | O `new-athena` não mostrava o título da rota nem o separador depois do logotipo. | Mostra `data.title` da rota e um separador vertical antes do botão voltar e do título. `Topbar.showPageTitle: false` esconde o título e `Topbar.showSeparator: false` esconde o separador; os dois valem `true` por padrão (21.10.0-next.32, ng-smz#101). |
 | Título da página em maiúsculas | O `hephaestus` escrevia o título da topbar em maiúsculas. | Não há token de caixa do texto: o título sai como foi escrito. |
 | Antes da primeira navegação | Os layouts só montavam a topbar depois de ler a rota. | Igual: até a primeira navegação terminar (`NavigationEnd`, ou um `NavigationCancel`/`NavigationError` sem nova navegação), a casca monta só o `router-outlet` e o loader (e o `<ui-toast>`, se configurado); topbar, menu, rodapé, assistência e os slots (`headerExtras*`, `footerExtras`) ainda não existem. Uma rota com `data.layout.mode: 'none'` (login) nunca instancia os slots. `RouteLayoutService.set(...)` encerra a espera. Com `withEnabledBlockingInitialNavigation()` a navegação inicial termina junto com o bootstrap e a tela é a mesma de antes. |
-| Loader durante requisições | O loader global também aparecia enquanto havia requisição HTTP pendente. | O loader da casca cobre a carga inicial (até a primeira navegação ou o `timeout`). Para outros momentos, o app chama `LayoutLoaderService.show()` e `hide()`. |
+| Loader durante requisições | O `smz-ui-global-loader` do `smz-ui-outlet` aparecia enquanto `ApplicationSelectors.globalIsLoading` estava ligado: o interceptor de requisições pendentes despacha `StartGlobalLoading` para as requisições com `loadingBehavior: 'global'` (o padrão dos serviços gerados) e `StopGlobalLoading` depois da última, e tabelas, upload de arquivos e documentos também despacham. | Com `.withLoader()`, igual: a casca segue `globalIsLoading` do core, além da carga inicial (até a primeira navegação ou o `timeout`) e do `LayoutLoaderService.show()` do app (21.10.0-next.35, ng-smz#101). As fontes somam: o loader fica visível enquanto qualquer uma o pede, e `hide()` desfaz só o `show()` do app. O app não precisa mais se inscrever em `globalIsLoading` nem chamar `show()`/`hide()` por conta das requisições; remova esse contorno ao atualizar. O título e a mensagem vêm de `.withLoader()`, não do estado `layout` do core (`LayoutUiActions`). Depois da carga inicial (carregamento global ou `show()`) o fundo é a camada translúcida `layout.preloader.overlay.background` (padrão `rgb(0 0 0 / 0.5)`) sobre a página, que continua bloqueando cliques, como a camada escura do legado (que também desfocava a página: sem desfoque aqui); na carga inicial vale `layout.preloader.background`. Sem `.withLoader()` não há loader nenhum, nem para requisições. |
 | Formatos de logotipo | Quatro (`horizontal`, `vertical`, `typo`, `icon`). | Um por modo (`logoPath.light`, `logoPath.dark`). |
 | `important: true` do preset Tailwind do core | Ligado. | Continua ligado até a 22.0. A migração do layout não muda isso; utilitários seguem saindo com `!important`. |
 
@@ -639,7 +640,7 @@ Entradas `layout-*` (`LAYOUT_GALLERY_MANIFEST`), abertas em `design-system/galle
 
 | Entrada | Cenas |
 |---|---|
-| `layout-shell` | `static-inactive`, `overlay`, `overlay-active`, `no-sidebar`, `menu-horizontal`, `menu-slim`, `sidebar-width`, `content`, `preloader`, `loader`, `loader-square`, `route-full`, `route-topbar-only`, `route-menu-only`, `assistance`, `pending-navigation` |
+| `layout-shell` | `static-inactive`, `overlay`, `overlay-active`, `no-sidebar`, `menu-horizontal`, `menu-slim`, `sidebar-width`, `content`, `preloader`, `loader`, `loader-square`, `route-full`, `route-topbar-only`, `route-menu-only`, `assistance`, `pending-navigation`, `loader-sources`, `loader-overlay` |
 | `layout-topbar` | `slots`, `profile`, `notifications` |
 | `layout-menu` | `horizontal`, `horizontal-open`, `slim`, `slim-hover`, `widths`, `menu-from-api` |
 | `layout-footer` | `texts-and-images`, `slot` |

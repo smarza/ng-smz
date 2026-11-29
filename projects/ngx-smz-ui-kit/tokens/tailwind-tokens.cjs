@@ -1723,6 +1723,7 @@ module.exports = {
     "ui-layout-mark": "color-mix(in srgb, var(--smz-layout-mark-background, #fff8e1) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-card": "color-mix(in srgb, var(--smz-layout-card-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-preloader": "color-mix(in srgb, var(--smz-layout-preloader-background, #edf1f5) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-preloader-overlay": "color-mix(in srgb, var(--smz-layout-preloader-overlay-background, rgb(0 0 0 / 0.5)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-preloader-box": "color-mix(in srgb, var(--smz-layout-preloader-box-background, var(--smz-surface-1)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-preloader-spinner": "color-mix(in srgb, var(--smz-layout-preloader-spinner-background, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-assistance-button": "color-mix(in srgb, var(--smz-layout-assistance-button-background, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",

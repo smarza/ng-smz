@@ -6,6 +6,23 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.35 — loader da casca segue o carregamento global do core (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor. Nenhuma captura existente da galeria muda.
+
+### Corrigido
+
+- **[m10-f16] Loader da casca durante as requisições.** O loader de `.withLoader()` só aparecia até a primeira navegação: ninguém na casca lia `ApplicationSelectors.globalIsLoading` do `@ngx-smz/core`, que o interceptor de requisições pendentes liga (`StartGlobalLoading`) para as requisições com `loadingBehavior: 'global'` e desliga (`StopGlobalLoading`) depois da última, e que o `smz-ui-global-loader` dos layouts legados seguia. Agora o `<app-loader>` se inscreve nesse estado (só existe com `.withLoader()`; sem ele nada muda e a store não é lida). Sem a store do NGXS ou sem o estado `application` registrado, a casca não falha e o loader segue com as outras fontes.
+- **Fontes do loader somadas.** `LayoutLoaderService` passa a guardar quem pede o loader (`LayoutLoaderSource`: `initial`, `explicit`, `global`) e `visible` vale `true` enquanto qualquer fonte pede. `hide()` desfaz só o `show()` do app: não esconde mais o loader inicial nem o do carregamento global, e o fim do carregamento global não esconde um `show()`. O `timeout` de `show(timeout)` e o de `withLoader({ timeout })` valem cada um só para a sua fonte. O contorno do app (inscrever-se em `globalIsLoading` e chamar `show()`/`hide()`, com `skip(1)` para não esconder o loader de entrada) deixa de ser necessário. Método novo `setGlobal(active)`, usado pelo `<app-loader>`.
+- **[m10-f16] Fundo translúcido depois da carga inicial.** Com o fundo opaco de `layout.preloader.background` (o natural na carga inicial), a página sumia durante o carregamento global. Quando o loader está visível só por carregamento global ou `show()` (a carga inicial já terminou), ele usa o token novo **`layout.preloader.overlay.background`** (padrão `rgb(0 0 0 / 0.5)`): camada escura translúcida sobre a página, com a caixa animada no centro, que continua bloqueando cliques, como no layout legado. Enquanto a carga inicial está ativa vale `layout.preloader.background`, sem mudança. O `[data-smz-part="loader"]` recebe `data-state="initial"` ou `data-state="overlay"`; `LayoutLoaderService.overlay` (signal novo) diz qual vale.
+- `@ngxs/store` (`>=21.0.0 <22.0.0`, o mesmo intervalo do core) entra nas `peerDependencies`, porque a casca passa a importar a `Store`.
+
+Cenas novas na entrada `layout-shell`: `loader-sources` (casca com roteador próprio ainda sem navegar e botões que despacham `StartGlobalLoading`/`StopGlobalLoading`, chamam `show()`/`hide()` e encerram a primeira navegação) e `loader-overlay` (loader de um `show()` depois da carga inicial, com `layout.preloader.overlay.background`). Nas cenas `loader`, `loader-square` e `pending-navigation` o palco da galeria passa a prender o loader na carga inicial (antes era um `show()`), para que continuem com o fundo de sempre. Teste em `e2e/layout/shell-loader-sources.spec.ts` (fontes somadas e troca entre os dois fundos).
+
+### Documentação
+
+- `docs/design-system/migracao-layout.md`: a linha "Loader durante requisições" diz que a casca segue o carregamento global do core com `.withLoader()`; `loader.globalLoaderPendingTimeout` continua no `SmzUiBuilder` (lido pelo interceptor) e não é o `timeout` de `.withLoader()`.
+
 ### 21.10.0-next.34 — alinhamento de versão (smarza/ng-smz#101)
 
 Sem mudança no layout: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/core` (f13, checkbox do formulário com o nome ao lado da caixa e `defaults.form.checkbox.labelPosition`; f14, tokens `dataInfo.*` e `button.<tamanho>.iconOnly.rounded.height`). O token novo `dataInfo.title.fontSize` tem como padrão `{layout.heading.h3.fontSize}`, o tamanho de `h3` da casca. As capturas `forms-6-*` e a geometria `page-forms-*` de `e2e/layout` foram regravadas de propósito pelo novo padrão do checkbox.

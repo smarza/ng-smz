@@ -184,8 +184,10 @@ export class SmzUILayoutProvisionBuilder {
   }
 
   /**
-   * Loader montado pelo `<app-layout>`: cobre a tela até a primeira navegação terminar e sempre que o app chama
-   * `LayoutLoaderService.show()`. Opcional; sem esta chamada a casca não monta loader.
+   * Loader montado pelo `<app-layout>`: cobre a tela até a primeira navegação terminar, enquanto o carregamento global
+   * do `@ngx-smz/core` está ligado (`ApplicationActions.StartGlobalLoading` / `StopGlobalLoading`, despachados pelo
+   * interceptor para as requisições com `loadingBehavior: 'global'`) e enquanto o app mantém um
+   * `LayoutLoaderService.show()`. Opcional; sem esta chamada a casca não monta loader nem lê a store.
    * Aceita o valor ou um signal gravável (`type`: `cube` ou `square`, `title`, `message`, `timeout` em ms).
    */
   public withLoader(loader: LayoutLoader | WritableSignal<LayoutLoader> = {}): this {
