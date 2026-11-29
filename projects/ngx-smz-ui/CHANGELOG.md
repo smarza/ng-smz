@@ -6,6 +6,10 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.35 — alinhamento de versão (smarza/ng-smz#101)
+
+Sem mudança no core: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/layout` (m10-f16, o loader da casca segue `ApplicationSelectors.globalIsLoading`; detalhes no CHANGELOG do layout).
+
 ### 21.10.0-next.34 — checkbox com o nome ao lado da caixa e aviso de lista vazia no tema (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor.

@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1605 | 71 |
-| Total | 2247 | |
+| Componente | 1606 | 71 |
+| Total | 2248 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -61,7 +61,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`input`](#c-input) | 21 | `input` |
 | [`inputMask`](#c-input-mask) | 13 | `input-mask` |
 | [`inputNumber`](#c-input-number) | 22 | `input-number` |
-| [`layout`](#c-layout) | 88 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`layout`](#c-layout) | 89 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
 | [`login`](#c-login) | 4 | `login` |
@@ -1880,7 +1880,7 @@ Galeria: `input-number`. Tokens: 22.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 88.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 89.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1954,6 +1954,7 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.preloader.color` | `--smz-layout-preloader-color` | color | `{color.primary.default}` | Cor dos anéis da tela de pré-carregamento. |
 | `layout.preloader.radius` | `--smz-layout-preloader-radius` | dimension | `50%` | Raio dos anéis da tela de pré-carregamento. |
 | `layout.preloader.borderWidth` | `--smz-layout-preloader-border-width` | dimension | `1em` | Espessura dos anéis da tela de pré-carregamento. |
+| `layout.preloader.overlay.background` | `--smz-layout-preloader-overlay-background` | color | `rgb(0 0 0 / 0.5)` | Fundo do loader da casca (`app-loader`) depois da carga inicial (carregamento global do core ou `show()`): camada translúcida sobre a página, que segue bloqueando cliques. Na carga inicial vale `layout.preloader.background`. |
 | `layout.preloader.box.background` | `--smz-layout-preloader-box-background` | color | `{color.surface.1}` | Fundo da caixa do loader da casca (`app-loader`). |
 | `layout.preloader.box.borderColor` | `--smz-layout-preloader-box-border-color` | color | `{color.line.default}` | Cor da borda da caixa do loader da casca. |
 | `layout.preloader.box.radius` | `--smz-layout-preloader-box-radius` | dimension | `{radius.pill}` | Raio da caixa do loader da casca. |

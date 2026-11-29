@@ -8886,6 +8886,16 @@
                   "type": "string",
                   "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
                 },
+                "overlay": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do loader da casca (`app-loader`) depois da carga inicial (carregamento global do core ou `show()`): camada translúcida sobre a página, que segue bloqueando cliques. Na carga inicial vale `layout.preloader.background`. Padrão: rgb(0 0 0 / 0.5)."
+                    }
+                  }
+                },
                 "box": {
                   "type": "object",
                   "additionalProperties": false,
@@ -19953,6 +19963,16 @@
                     "borderWidth": {
                       "type": "string",
                       "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                    },
+                    "overlay": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do loader da casca (`app-loader`) depois da carga inicial (carregamento global do core ou `show()`): camada translúcida sobre a página, que segue bloqueando cliques. Na carga inicial vale `layout.preloader.background`. Padrão: rgb(0 0 0 / 0.5)."
+                        }
+                      }
                     },
                     "box": {
                       "type": "object",
@@ -31023,6 +31043,16 @@
                     "borderWidth": {
                       "type": "string",
                       "description": "Espessura dos anéis da tela de pré-carregamento. Padrão: 1em."
+                    },
+                    "overlay": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do loader da casca (`app-loader`) depois da carga inicial (carregamento global do core ou `show()`): camada translúcida sobre a página, que segue bloqueando cliques. Na carga inicial vale `layout.preloader.background`. Padrão: rgb(0 0 0 / 0.5)."
+                        }
+                      }
                     },
                     "box": {
                       "type": "object",

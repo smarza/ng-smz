@@ -41,6 +41,12 @@ export interface SmzLayoutGalleryStageConfig {
   errors?: Partial<ErrorPagesConfig>;
   /** Loader da casca (`withLoader`). No palco ele fica visível o tempo todo; no app, até a primeira navegação terminar. */
   loader?: LayoutLoader;
+  /**
+   * Serviço do loader que a cena controla (`show()`, `hide()`). Sem ele o palco cria um preso na fase de carga inicial
+   * (visível o tempo todo, com o fundo da carga inicial); com ele o loader segue só as fontes que a cena liga (o
+   * `<app-loader>` ainda segue o carregamento global).
+   */
+  loaderService?: LayoutLoaderService;
   /** Toast da casca (`withToast`). */
   toast?: LayoutToast;
   /** Assistência da casca (`withAssistance`). */
@@ -186,8 +192,13 @@ export class SmzLayoutGalleryStageComponent {
         {
           provide: LayoutLoaderService,
           useFactory: (): LayoutLoaderService => {
-            const loader = new LayoutLoaderService();
-            if (config.loader != null) loader.show();
+            if (config.loaderService != null) return config.loaderService;
+            // Sem serviço da cena, o loader fica na fase de carga inicial (fundo `layout.preloader.background`): o
+            // serviço lê um roteador que nunca navega, e a carga inicial não termina.
+            const pending = Injector.create({ parent: this.parent, providers: [{ provide: Router, useValue: PENDING_ROUTER }, LayoutLoaderService] });
+            this.created.push(pending);
+            const loader = pending.get(LayoutLoaderService);
+            if (config.loader != null) loader.startInitial();
 
             return loader;
           },

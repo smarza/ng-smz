@@ -22,6 +22,7 @@ export type { LayoutConfig, LayoutState } from './lib/layout/service/layout.serv
 export { RouteLayoutService } from './lib/layout/service/route-layout.service';
 export type { LayoutRouteData, LayoutRouteMode } from './lib/layout/service/route-layout.service';
 export { LayoutLoaderService } from './lib/layout/service/layout-loader.service';
+export type { LayoutLoaderSource } from './lib/layout/service/layout-loader.service';
 export { AppLoader } from './lib/layout/component/app.loader';
 export type { LayoutLoader, LayoutLoaderType } from './lib/layout/component/app.loader';
 export { AppAssistance } from './lib/layout/component/app.assistance';

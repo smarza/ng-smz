@@ -1,6 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { SMZ_GALLERY_SCENE, SmzGalleryCaseComponent, SmzGallerySectionComponent } from '@ngx-smz/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Injector, inject } from '@angular/core';
+import { Event as RouterEvent, NavigationEnd, Router } from '@angular/router';
+import { Subject } from 'rxjs';
+import { ApplicationActions, SMZ_GALLERY_SCENE, SmzGalleryCaseComponent, SmzGallerySectionComponent } from '@ngx-smz/core';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
+import { Store } from '@ngxs/store';
+import { LayoutLoaderService } from '../../layout/service/layout-loader.service';
 import { SmzLayoutGalleryStageComponent, SmzLayoutGalleryStageConfig } from '../layout-gallery-stage.component';
 import { GALLERY_FOOTER, GALLERY_TOPBAR, galleryMenu } from '../layout-gallery.fixtures';
 
@@ -21,6 +25,13 @@ interface ShellScene {
  * palco impõe com `RouteLayoutService.set()`. A cena `pending-navigation` é a exceção: o palco entrega ao serviço um
  * roteador que ainda não navegou, e a casca fica no estado de espera da primeira navegação.
  *
+ * A cena `loader-sources` entrega ao palco um `LayoutLoaderService` com um roteador próprio que ainda não navegou e
+ * botões que despacham `StartGlobalLoading` / `StopGlobalLoading` na store do app, chamam `show()` / `hide()` e
+ * encerram a primeira navegação (`NavigationEnd`): o loader aparece enquanto qualquer fonte o pede, com o fundo da
+ * carga inicial enquanto ela durar e o fundo translúcido depois (`e2e/layout/shell-loader-sources.spec.ts`). A captura
+ * mostra a carga inicial. A cena `loader-overlay` mostra o loader de um `show()` depois da carga inicial
+ * (`layout.preloader.overlay.background`); nas demais cenas `loader*` o palco prende o loader na carga inicial.
+ *
  * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
  * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
  * caixa com o mesmo atributo do palco. A cena `content-body` acrescenta o que `body` recebe em um app com a casca
@@ -29,7 +40,7 @@ interface ShellScene {
 @Component({
   selector: 'smz-gallery-layout-shell-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SmzGalleryCaseComponent, SmzGallerySectionComponent, SmzLayoutGalleryStageComponent],
+  imports: [SmzButtonComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent, SmzLayoutGalleryStageComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
     @switch (scene()) {
@@ -81,6 +92,22 @@ interface ShellScene {
                   <div class="preloader-content"></div>
                 </div>
               </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('loader-sources') {
+        <smz-gallery-section label="Loader da casca: fontes somadas" [columns]="1">
+          <smz-gallery-case label="withLoader · carregamento global do core (StartGlobalLoading / StopGlobalLoading) e show() / hide() do app · visível enquanto qualquer fonte pede">
+            <div class="flex flex-col gap-4" data-smz-gallery-loader-sources>
+              <div class="flex flex-wrap gap-2">
+                <button smzButton type="button" label="StartGlobalLoading" data-smz-gallery-loader-action="global-start" (click)="globalLoading(true)"></button>
+                <button smzButton type="button" label="StopGlobalLoading" data-smz-gallery-loader-action="global-stop" (click)="globalLoading(false)"></button>
+                <button smzButton type="button" variant="outlined" label="show()" data-smz-gallery-loader-action="show" (click)="loaderService.show()"></button>
+                <button smzButton type="button" variant="outlined" label="hide()" data-smz-gallery-loader-action="hide" (click)="loaderService.hide()"></button>
+                <button smzButton type="button" variant="outlined" label="NavigationEnd" data-smz-gallery-loader-action="navigation-end" (click)="endInitialNavigation()"></button>
+              </div>
+              <smz-gallery-layout-stage piece="layout" height="100vh" [config]="loaderSourcesConfig" />
             </div>
           </smz-gallery-case>
         </smz-gallery-section>
@@ -182,8 +209,56 @@ export class LayoutShellGalleryEntryComponent {
       label: 'withAssistance · botão flutuante em right-bottom (o painel abre em um overlay, fora do palco)',
       config: { ...this.base, layout: { menuMode: 'static' }, assistance: { buttonPosition: 'right-bottom', position: 'right' } },
     },
+    'loader-overlay': {
+      section: 'Loader da casca depois da carga inicial',
+      label: 'withLoader · show() do app ou carregamento global · fundo translúcido layout.preloader.overlay.background sobre a página, que segue bloqueada',
+      config: { ...this.base, layout: { menuMode: 'static' }, loader: { type: 'cube' }, loaderService: this.scene() === 'loader-overlay' ? this.shownLoader() : undefined },
+    },
   };
 
   // A entrada é recriada a cada troca de cena (o host da galeria recarrega o componente).
   protected readonly current = this.scenes[this.scene()] ?? this.scenes['default'];
+
+  /**
+   * Cena `loader-sources`: roteador próprio da cena, que ainda não navegou. O `<app-loader>` liga a carga inicial ao
+   * nascer, e o botão `NavigationEnd` a encerra.
+   */
+  private readonly sceneRouterEvents = new Subject<RouterEvent>();
+  private readonly sceneRouter: Pick<Router, 'navigated' | 'events'> = { navigated: false, events: this.sceneRouterEvents.asObservable() };
+  private readonly sceneInjector = Injector.create({ parent: inject(Injector), providers: [{ provide: Router, useValue: this.sceneRouter }, LayoutLoaderService] });
+
+  /** Cena `loader-sources`: serviço do loader da cena, sem fonte ligada até o `<app-loader>` iniciar a carga inicial. */
+  protected readonly loaderService = this.sceneInjector.get(LayoutLoaderService);
+
+  protected readonly loaderSourcesConfig: SmzLayoutGalleryStageConfig = {
+    ...this.base,
+    layout: { menuMode: 'static' },
+    loader: { type: 'cube' },
+    loaderService: this.loaderService,
+  };
+
+  private readonly store = inject(Store, { optional: true });
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.sceneInjector.destroy());
+  }
+
+  /** Encerra a primeira navegação do roteador da cena `loader-sources`. */
+  protected endInitialNavigation(): void {
+    this.sceneRouter.navigated = true;
+    this.sceneRouterEvents.next(new NavigationEnd(1, '/', '/'));
+  }
+
+  /** Cena `loader-overlay`: serviço com um `show()` do app, depois da carga inicial. */
+  private shownLoader(): LayoutLoaderService {
+    const loader = new LayoutLoaderService();
+    loader.show();
+
+    return loader;
+  }
+
+  /** Liga ou desliga o carregamento global do `@ngx-smz/core`, como o interceptor de requisições pendentes faz. */
+  protected globalLoading(active: boolean): void {
+    this.store?.dispatch(active ? new ApplicationActions.StartGlobalLoading() : new ApplicationActions.StopGlobalLoading());
+  }
 }

@@ -16,6 +16,18 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.35 — loader da casca durante as requisições (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.35`. A correção (m10-f16: com `.withLoader()`, o loader da casca segue o carregamento global do core, as fontes do `LayoutLoaderService` somam e, depois da carga inicial, o fundo é translúcido) está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); o core só acompanha a versão.
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (catálogo):
+
+- [m10-f16] `layout.preloader.overlay.background` (padrão `rgb(0 0 0 / 0.5)`): fundo do loader da casca depois da carga inicial (carregamento global ou `show()`). `layout.preloader.background` continua sendo o da carga inicial, sem mudança.
+
+Cenas novas: `layout-shell-loader-sources`, `layout-shell-loader-overlay` (capturas win32 novas; as linux faltam, a gravar pelo workflow "E2E Demos (Playwright)" com `update_baselines`). Capturas regravadas de propósito pela contagem do catálogo (1605 para 1606 tokens de componente), só no modo claro: `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` (win32 regravadas; as linux também mudam e precisam ser regravadas pelo workflow). Nenhuma outra captura muda.
+
 ### 21.10.0-next.34 — checkbox do formulário e tokens que o app consumidor ainda pedia (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.34`. Os ids entre colchetes são os do relato do consumidor. O checkbox do formulário (f13) e o aviso de lista vazia (f14) estão no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md): o padrão do checkbox de `next.32` e `next.33` (nome em cima) volta a ser o nome ao lado da caixa, com `defaults.form.checkbox.labelPosition` no tema.
