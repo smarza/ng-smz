@@ -6,7 +6,7 @@ import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { LayoutService } from '../service/layout.service';
 import { SmzRippleDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
-import { MenuFlyoutController, menuDesktopViewport, menuFlyoutLevel } from './menu-flyout';
+import { MenuFlyoutController, containFlyout, menuDesktopViewport, menuFlyoutLevel, menuFlyoutViewport } from './menu-flyout';
 
 const DEFAULT_ACTIVE_OPTIONS: IsActiveMatchOptions = { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' };
 
@@ -151,6 +151,8 @@ export class AppMenuitem implements OnInit, OnDestroy {
 
   private readonly subscriptions = new Subscription();
 
+  private resizeObserver: ResizeObserver | null = null;
+
   private linkCache: { item: SmzUiMenuItem; routerLink: unknown; queryParams: unknown; link: MenuItemLink } | null = null;
 
   constructor(
@@ -212,17 +214,21 @@ export class AppMenuitem implements OnInit, OnDestroy {
       this.updateActiveStateFromRoute();
     }
 
-    if (this.root) {
-      // Painel aberto já na criação (`item.expanded`): o `left` depende do grupo desenhado.
-      afterNextRender(() => this.positionFlyout(), { injector: this.injector });
+    if (this.level <= 1 && this.hasChildren) {
+      // Itens que podem abrir painel flutuante (grupo da raiz no horizontal, item de grupo no slim). Painel aberto já
+      // na criação (`item.expanded`): a posição depende do item desenhado. Depois, o painel é reposicionado sempre
+      // que muda de tamanho: ao abrir (por clique, `:hover` ou `:focus-within`, de `display: none` para visível), ao
+      // fechar e quando um subnível expande dentro dele. A chamada do observador vem antes da pintura do quadro.
+      afterNextRender(() => {
+        this.positionFlyout();
+        this.observeFlyoutSize();
+      }, { injector: this.injector });
     }
   }
 
   /**
-   * Menu horizontal: alinha o painel do grupo da raiz à borda esquerda do grupo, descontada a rolagem da barra. O
-   * painel tem como referência a barra (`.layout-sidebar`), fora da área que rola, para não ser cortado por ela
-   * (`_menu.scss`); o grupo é medido nessa mesma referência, desfeita a escala de um `transform` (palco da galeria).
-   * Nos outros modos o `left` em linha sai.
+   * Posição do painel flutuante deste item, contido na viewport (smarza/ng-smz#101, `varejo-101-submenu-borda`).
+   * Quando o painel cabe na posição de sempre, nada muda nela. Nos modos sem painel flutuante a posição em linha sai.
    */
   public positionFlyout(): void {
     const panel = this.host.nativeElement.querySelector<HTMLElement>(':scope > ul');
@@ -230,18 +236,83 @@ export class AppMenuitem implements OnInit, OnDestroy {
       return;
     }
 
+    if (!this.flyout) {
+      panel.style.removeProperty('left');
+      panel.style.removeProperty('top');
+      return;
+    }
+
+    if (this.root) {
+      this.positionBelowBar(panel);
+    }
+    else {
+      this.positionBeside(panel);
+    }
+  }
+
+  /**
+   * Menu horizontal: painel do grupo da raiz logo abaixo do grupo. O painel tem como referência a barra
+   * (`.layout-sidebar`), fora da área que rola, para não ser cortado por ela (`_menu.scss`); o grupo é medido nessa
+   * mesma referência, descontada a rolagem e desfeita a escala de um `transform` (palco da galeria).
+   * Alinhado à borda esquerda do grupo; se assim passar da borda direita da viewport, alinhado à borda direita do
+   * grupo (como no menu horizontal dos layouts antigos); se ainda não couber, empurrado para dentro da viewport.
+   * Painel fechado (largura zero): a borda esquerda do grupo, para a abertura partir dela.
+   */
+  private positionBelowBar(panel: HTMLElement): void {
     const reference = this.host.nativeElement.offsetParent as HTMLElement | null;
-    if (!this.root || !this.flyout || reference == null) {
+    if (reference == null) {
       panel.style.removeProperty('left');
       return;
     }
 
-    // Posição visível do grupo (já descontada a rolagem), com fração de pixel, na escala de layout da referência.
     const box = reference.getBoundingClientRect();
-    const scale = reference.offsetWidth > 0 ? box.width / reference.offsetWidth : 1;
-    const left = (this.host.nativeElement.getBoundingClientRect().left - box.left) / (scale || 1) - reference.clientLeft;
+    const scale = (reference.offsetWidth > 0 ? box.width / reference.offsetWidth : 1) || 1;
+    const group = this.host.nativeElement.getBoundingClientRect();
+    const width = panel.getBoundingClientRect().width;
+    const viewport = menuFlyoutViewport();
+    const x = width > 0 ? containFlyout(group.left, group.right, width, viewport.left, viewport.right) : group.left;
 
-    panel.style.left = `${left}px`;
+    panel.style.left = `${(x - box.left) / scale - reference.clientLeft}px`;
+  }
+
+  /**
+   * Menu slim: painel do item ao lado do item e abaixo do rótulo (`left: 100%`, `top: 100%` em `_menu.scss`). Se
+   * passar da borda de baixo da viewport, abre para cima (termina no topo do item); se passar da borda direita, ou
+   * se nenhum lado couber, é empurrado para dentro da viewport. Cabendo, a posição do CSS fica como está.
+   */
+  private positionBeside(panel: HTMLElement): void {
+    panel.style.removeProperty('left');
+    panel.style.removeProperty('top');
+
+    const rect = panel.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) {
+      return;
+    }
+
+    const host = this.host.nativeElement;
+    const item = host.getBoundingClientRect();
+    const scale = (host.offsetWidth > 0 ? item.width / host.offsetWidth : 1) || 1;
+    const viewport = menuFlyoutViewport();
+    const top = containFlyout(rect.top, item.top, rect.height, viewport.top, viewport.bottom);
+    const left = rect.right > viewport.right ? containFlyout(rect.left, item.left, rect.width, viewport.left, viewport.right) : rect.left;
+
+    if (top !== rect.top) {
+      panel.style.top = `${(top - item.top) / scale - host.clientTop}px`;
+    }
+    if (left !== rect.left) {
+      panel.style.left = `${(left - item.left) / scale - host.clientLeft}px`;
+    }
+  }
+
+  /** Reposiciona o painel quando o tamanho dele muda. Mudar `left`/`top` não muda o tamanho: não há laço. */
+  private observeFlyoutSize(): void {
+    const panel = this.host.nativeElement.querySelector<HTMLElement>(':scope > ul');
+    if (panel == null || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    this.resizeObserver = new ResizeObserver(() => this.positionFlyout());
+    this.resizeObserver.observe(panel);
   }
 
   /**
@@ -337,5 +408,6 @@ export class AppMenuitem implements OnInit, OnDestroy {
     }
 
     this.subscriptions.unsubscribe();
+    this.resizeObserver?.disconnect();
   }
 }

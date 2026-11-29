@@ -6,6 +6,10 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.38 — alinhamento de versão (smarza/ng-smz#101)
+
+Sem mudança no core: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/layout` (`varejo-101-submenu-borda`, os painéis do menu horizontal e do slim ficam dentro da viewport; detalhes no CHANGELOG do layout).
+
 ### 21.10.0-next.37 — fundo da página de login pronta segue `login.page.background` (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor.

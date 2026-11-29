@@ -16,6 +16,10 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.38 — painéis do menu dentro da viewport (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.38`. O painel de um grupo do menu horizontal e o do menu slim ficam dentro da viewport (`varejo-101-submenu-borda`, no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md)); sem token novo, sem mudança no catálogo do `@ngx-smz/ui-kit` e no core. Testes novos em `e2e/layout/shell-horizontal-overflow.spec.ts`; nenhuma captura muda.
+
 ### 21.10.0-next.37 — fundo da página de login pronta (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.37`. A página de login pronta do core passa a seguir `login.page.background` quando o app configura o token (`varejo-101-pares-e-login`, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md)); sem token novo e sem mudança de padrão no catálogo (no `@ngx-smz/ui-kit` só o comentário de `catalog/components/login.ts`).
