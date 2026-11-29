@@ -71,6 +71,7 @@ export class MenuHelperService {
     this.accessMenuBehavior = accessBehavior;
 
     this.setupMenu();
+    this.refreshSidebarNavigationBindings();
   }
 
   public setProfile(data: MenuCreation[], accessBehavior: 'hide' | 'disable' = 'hide'): void {
@@ -88,6 +89,16 @@ export class MenuHelperService {
     this.notifications = [];
   }
 
+  /**
+   * Liga um signal de sidebar (por exemplo o `appSidebar` do `@ngx-smz/layout`) ao menu do core.
+   *
+   * - App que monta o menu com `setMenu` ou `setMenuBuild`: o signal recebe o menu montado (`menu`, que já inclui o
+   *   menu de navegação da autorização) e é atualizado a cada `setMenu` e a cada `rebuild()`, inclusive os que o
+   *   serviço dispara em `RemoteLoginSuccess` e `LocalLoginSuccess`. Com `setMenuBuild`, o menu existe a partir do
+   *   primeiro `rebuild()`; até lá o signal fica como está.
+   * - App que nunca chamou `setMenu` nem `setMenuBuild`: só o menu de navegação da autorização
+   *   (`rbkUtils.authorization.navigationMenu`) é mesclado ao que o signal já tem.
+   */
   public bindNavigationMenuToSidebar(sidebar: WritableSignal<SmzUiMenuItem[]>): void {
     const without = this.sidebarNavigationTargets.filter((s) => s !== sidebar);
 
@@ -97,6 +108,19 @@ export class MenuHelperService {
   }
 
   private refreshSidebarNavigationBindings(): void {
+    if (this.menuCreationCallback != null || this.menuCreationData != null) {
+      // O app monta o menu pelo serviço (smarza/ng-smz#101): o signal recebe esse menu, sem mesclar a navegação de novo.
+      if (this.menu == null) {
+        return;
+      }
+
+      for (const target of this.sidebarNavigationTargets) {
+        target.set(cloneDeep(this.menu));
+      }
+
+      return;
+    }
+
     for (const target of this.sidebarNavigationTargets) {
       const stripped = this.stripAuthorizationNavigationMenuFromMenuItems(cloneDeep(target()));
 

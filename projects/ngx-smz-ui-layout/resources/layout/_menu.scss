@@ -160,20 +160,32 @@
         z-index: 996;
         overflow: visible;
         border-radius: 0;
-        padding: 0 2rem;
+        padding: 0;
+        box-shadow: var(--smz-layout-sidebar-horizontal-shadow, none);
 
+        /*
+         * Os grupos que não cabem rolam na horizontal (sem corte nem quebra de linha; o foco pelo teclado rola o grupo
+         * para a vista). O espaçamento da barra fica dentro da área que rola. Os grupos da raiz não são posicionados:
+         * o painel de cada um (`> ul`, absoluto) tem como referência a barra, fora da área que rola, e por isso não é
+         * cortado por ela; o `app-menuitem` ajusta o `left` do painel ao grupo, descontada a rolagem.
+         */
         .layout-menu {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: var(--smz-layout-menu-horizontal-gap, 0.5rem);
             height: 100%;
+            padding: 0 var(--smz-layout-sidebar-horizontal-padding-x, 2rem);
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scroll-padding-inline: var(--smz-layout-sidebar-horizontal-padding-x, 2rem);
 
             > .menu-separator {
                 display: none;
             }
 
             > .layout-root-menuitem {
-                position: relative;
+                flex-shrink: 0;
 
                 > .layout-menuitem-root-text {
                     display: none;
@@ -186,7 +198,7 @@
                     white-space: nowrap;
                     color: var(--smz-layout-menu-item-color, var(--smz-fg));
                     cursor: pointer;
-                    padding: 0.75rem 1rem;
+                    padding: var(--smz-layout-menu-horizontal-item-padding-y, 0.75rem) var(--smz-layout-menu-horizontal-item-padding-x, 1rem);
                     border-radius: var(--smz-layout-menu-item-radius, var(--smz-radius-card));
                     transition:
                         background-color var(--smz-layout-menu-item-duration, var(--smz-duration)),
@@ -217,17 +229,24 @@
                     }
                 }
 
+                /* Grupo com o painel aberto. Vem antes da regra da rota ativa, que vence quando o grupo aberto é o dela. */
+                &.active-menuitem > a {
+                    color: var(--smz-layout-menu-horizontal-item-open-color, var(--smz-layout-menu-item-color, var(--smz-fg)));
+                }
+
                 /* Grupo que contém a rota ativa. */
                 &.layout-menuitem-route-active > a {
                     color: var(--smz-layout-menu-item-active-color, var(--smz-primary));
                 }
 
+                /*
+                 * Painel do grupo. Sem `top`, fica logo abaixo do grupo (posição estática); o `left` vem do `app-menuitem`
+                 * (até lá, a posição estática, que é a borda esquerda do grupo sem rolagem).
+                 */
                 > ul {
                     display: none;
                     position: absolute;
-                    top: 100%;
-                    left: 0;
-                    min-width: 15rem;
+                    min-width: var(--smz-layout-menu-horizontal-submenu-min-width, 15rem);
                     padding: 0.5rem;
                     background-color: var(--smz-layout-sidebar-background, var(--smz-surface-2));
                     border-radius: var(--smz-layout-menu-submenu-radius, var(--smz-radius-card));

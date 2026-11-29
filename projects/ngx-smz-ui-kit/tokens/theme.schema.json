@@ -8386,6 +8386,16 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "root": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa. Padrão: {text.md}."
+                }
+              }
+            },
             "fontFamily": {
               "type": "string",
               "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
@@ -8467,6 +8477,20 @@
                     "radius": {
                       "type": "string",
                       "description": "Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: {radius.card}."
+                    },
+                    "logo": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "maxHeight": {
+                          "type": "string",
+                          "description": "Altura máxima da imagem do logotipo (`logoPath`) na topbar. Padrão: 2.25rem."
+                        },
+                        "minHeight": {
+                          "type": "string",
+                          "description": "Altura mínima da imagem do logotipo (`logoPath`) na topbar. Padrão: 2rem."
+                        }
+                      }
                     }
                   }
                 },
@@ -8557,6 +8581,10 @@
                     "radius": {
                       "type": "string",
                       "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
+                    },
+                    "size": {
+                      "type": "string",
+                      "description": "Largura e altura do avatar de perfil na topbar. Padrão: 2rem."
                     }
                   }
                 },
@@ -8574,7 +8602,17 @@
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {color.fg.default}."
+                      "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`). Padrão: {color.fg.default}."
+                    },
+                    "icon": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele). Padrão: {layout.topbar.action.icon.fontSize}."
+                        }
+                      }
                     }
                   }
                 }
@@ -8627,6 +8665,14 @@
                     "height": {
                       "type": "string",
                       "description": "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: 4rem."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo. Padrão: 2rem."
+                    },
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra da barra do menu horizontal. Padrão: none."
                     }
                   }
                 }
@@ -8715,6 +8761,50 @@
                       "description": "Raio da lista de um submenu do menu lateral. Padrão: {radius.card}."
                     }
                   }
+                },
+                "horizontal": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os grupos da raiz na barra do menu horizontal. Padrão: 0.5rem."
+                    },
+                    "item": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "paddingX": {
+                          "type": "string",
+                          "description": "Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. Padrão: 1rem."
+                        },
+                        "paddingY": {
+                          "type": "string",
+                          "description": "Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. Padrão: 0.75rem."
+                        },
+                        "open": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "type": "string",
+                              "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "submenu": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "minWidth": {
+                          "type": "string",
+                          "description": "Largura mínima do painel de um grupo da raiz no menu horizontal. Padrão: 15rem."
+                        }
+                      }
+                    }
+                  }
                 }
               }
             },
@@ -8758,6 +8848,16 @@
                 }
               }
             },
+            "paragraph": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lineHeight": {
+                  "type": "string",
+                  "description": "Altura de linha dos parágrafos (`p`) no conteúdo da casca. Padrão: {text.leading}."
+                }
+              }
+            },
             "heading": {
               "type": "object",
               "additionalProperties": false,
@@ -8765,6 +8865,10 @@
                 "fontWeight": {
                   "type": "string",
                   "description": "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: 700."
+                },
+                "lineHeight": {
+                  "type": "string",
+                  "description": "Altura de linha dos títulos (h1 a h6) no conteúdo da casca. Padrão: {text.leading}."
                 },
                 "color": {
                   "type": "string",
@@ -19464,6 +19568,16 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "root": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa. Padrão: {text.md}."
+                    }
+                  }
+                },
                 "fontFamily": {
                   "type": "string",
                   "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
@@ -19545,6 +19659,20 @@
                         "radius": {
                           "type": "string",
                           "description": "Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: {radius.card}."
+                        },
+                        "logo": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "maxHeight": {
+                              "type": "string",
+                              "description": "Altura máxima da imagem do logotipo (`logoPath`) na topbar. Padrão: 2.25rem."
+                            },
+                            "minHeight": {
+                              "type": "string",
+                              "description": "Altura mínima da imagem do logotipo (`logoPath`) na topbar. Padrão: 2rem."
+                            }
+                          }
                         }
                       }
                     },
@@ -19635,6 +19763,10 @@
                         "radius": {
                           "type": "string",
                           "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
+                        },
+                        "size": {
+                          "type": "string",
+                          "description": "Largura e altura do avatar de perfil na topbar. Padrão: 2rem."
                         }
                       }
                     },
@@ -19652,7 +19784,17 @@
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {color.fg.default}."
+                          "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`). Padrão: {color.fg.default}."
+                        },
+                        "icon": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele). Padrão: {layout.topbar.action.icon.fontSize}."
+                            }
+                          }
                         }
                       }
                     }
@@ -19705,6 +19847,14 @@
                         "height": {
                           "type": "string",
                           "description": "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: 4rem."
+                        },
+                        "paddingX": {
+                          "type": "string",
+                          "description": "Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo. Padrão: 2rem."
+                        },
+                        "shadow": {
+                          "type": "string",
+                          "description": "Sombra da barra do menu horizontal. Padrão: none."
                         }
                       }
                     }
@@ -19793,6 +19943,50 @@
                           "description": "Raio da lista de um submenu do menu lateral. Padrão: {radius.card}."
                         }
                       }
+                    },
+                    "horizontal": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "gap": {
+                          "type": "string",
+                          "description": "Espaço entre os grupos da raiz na barra do menu horizontal. Padrão: 0.5rem."
+                        },
+                        "item": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "paddingX": {
+                              "type": "string",
+                              "description": "Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. Padrão: 1rem."
+                            },
+                            "paddingY": {
+                              "type": "string",
+                              "description": "Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. Padrão: 0.75rem."
+                            },
+                            "open": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "color": {
+                                  "type": "string",
+                                  "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "submenu": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "minWidth": {
+                              "type": "string",
+                              "description": "Largura mínima do painel de um grupo da raiz no menu horizontal. Padrão: 15rem."
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 },
@@ -19836,6 +20030,16 @@
                     }
                   }
                 },
+                "paragraph": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha dos parágrafos (`p`) no conteúdo da casca. Padrão: {text.leading}."
+                    }
+                  }
+                },
                 "heading": {
                   "type": "object",
                   "additionalProperties": false,
@@ -19843,6 +20047,10 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: 700."
+                    },
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha dos títulos (h1 a h6) no conteúdo da casca. Padrão: {text.leading}."
                     },
                     "color": {
                       "type": "string",
@@ -30544,6 +30752,16 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
+                "root": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa. Padrão: {text.md}."
+                    }
+                  }
+                },
                 "fontFamily": {
                   "type": "string",
                   "description": "Família de fonte da casca, aplicada em `body`. Padrão: 'Lato', sans-serif."
@@ -30625,6 +30843,20 @@
                         "radius": {
                           "type": "string",
                           "description": "Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: {radius.card}."
+                        },
+                        "logo": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "maxHeight": {
+                              "type": "string",
+                              "description": "Altura máxima da imagem do logotipo (`logoPath`) na topbar. Padrão: 2.25rem."
+                            },
+                            "minHeight": {
+                              "type": "string",
+                              "description": "Altura mínima da imagem do logotipo (`logoPath`) na topbar. Padrão: 2rem."
+                            }
+                          }
                         }
                       }
                     },
@@ -30715,6 +30947,10 @@
                         "radius": {
                           "type": "string",
                           "description": "Raio do avatar de perfil na topbar. Padrão: {radius.pill}."
+                        },
+                        "size": {
+                          "type": "string",
+                          "description": "Largura e altura do avatar de perfil na topbar. Padrão: 2rem."
                         }
                       }
                     },
@@ -30732,7 +30968,17 @@
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: {color.fg.default}."
+                          "description": "Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`). Padrão: {color.fg.default}."
+                        },
+                        "icon": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "fontSize": {
+                              "type": "string",
+                              "description": "Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele). Padrão: {layout.topbar.action.icon.fontSize}."
+                            }
+                          }
                         }
                       }
                     }
@@ -30785,6 +31031,14 @@
                         "height": {
                           "type": "string",
                           "description": "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: 4rem."
+                        },
+                        "paddingX": {
+                          "type": "string",
+                          "description": "Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo. Padrão: 2rem."
+                        },
+                        "shadow": {
+                          "type": "string",
+                          "description": "Sombra da barra do menu horizontal. Padrão: none."
                         }
                       }
                     }
@@ -30873,6 +31127,50 @@
                           "description": "Raio da lista de um submenu do menu lateral. Padrão: {radius.card}."
                         }
                       }
+                    },
+                    "horizontal": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "gap": {
+                          "type": "string",
+                          "description": "Espaço entre os grupos da raiz na barra do menu horizontal. Padrão: 0.5rem."
+                        },
+                        "item": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "paddingX": {
+                              "type": "string",
+                              "description": "Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. Padrão: 1rem."
+                            },
+                            "paddingY": {
+                              "type": "string",
+                              "description": "Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. Padrão: 0.75rem."
+                            },
+                            "open": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "color": {
+                                  "type": "string",
+                                  "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "submenu": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "minWidth": {
+                              "type": "string",
+                              "description": "Largura mínima do painel de um grupo da raiz no menu horizontal. Padrão: 15rem."
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 },
@@ -30916,6 +31214,16 @@
                     }
                   }
                 },
+                "paragraph": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha dos parágrafos (`p`) no conteúdo da casca. Padrão: {text.leading}."
+                    }
+                  }
+                },
                 "heading": {
                   "type": "object",
                   "additionalProperties": false,
@@ -30923,6 +31231,10 @@
                     "fontWeight": {
                       "type": "string",
                       "description": "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: 700."
+                    },
+                    "lineHeight": {
+                      "type": "string",
+                      "description": "Altura de linha dos títulos (h1 a h6) no conteúdo da casca. Padrão: {text.leading}."
                     },
                     "color": {
                       "type": "string",

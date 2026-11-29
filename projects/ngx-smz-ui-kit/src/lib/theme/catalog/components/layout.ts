@@ -15,6 +15,16 @@ const heading = (level: number, value: string): SmzTokenGroup => ({
  * porque uma media query não lê variável CSS. As páginas de erro têm grupo próprio (`layoutErrors`).
  */
 export const LAYOUT_TOKENS = {
+  root: {
+    fontSize: token(
+      'dimension',
+      '{text.md}',
+      'Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app ' +
+        'com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela ' +
+        'conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa.',
+      { $unscaled: true },
+    ),
+  },
   fontFamily: token('fontFamily', '\'Lato\', sans-serif', 'Família de fonte da casca, aplicada em `body`.'),
   lineHeight: number('1.2', 'Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam.'),
   duration: duration('0.2s', 'Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu.'),
@@ -40,6 +50,10 @@ export const LAYOUT_TOKENS = {
       fontWeight: fontWeight('500', 'Peso de fonte do logotipo e do nome do app na topbar.'),
       color: color('{color.fg.default}', 'Texto do logotipo e do nome do app na topbar.'),
       radius: dimension('{radius.card}', 'Raio do link do logotipo na topbar (aparece no contorno de foco).'),
+      logo: {
+        maxHeight: dimension('2.25rem', 'Altura máxima da imagem do logotipo (`logoPath`) na topbar.'),
+        minHeight: dimension('2rem', 'Altura mínima da imagem do logotipo (`logoPath`) na topbar.'),
+      },
     },
     title: {
       fontSize: dimension('1.25rem', 'Tamanho de fonte do título da página na topbar.'),
@@ -66,11 +80,18 @@ export const LAYOUT_TOKENS = {
     },
     avatar: {
       radius: dimension('{radius.pill}', 'Raio do avatar de perfil na topbar.'),
+      size: dimension('2rem', 'Largura e altura do avatar de perfil na topbar.'),
     },
     profile: {
       fontSize: dimension('{text.md}', 'Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar.'),
       fontWeight: fontWeight('500', 'Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar.'),
-      color: color('{color.fg.default}', 'Texto da mensagem e do nome do usuário ao lado do perfil na topbar.'),
+      color: color('{color.fg.default}', 'Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`).'),
+      icon: {
+        fontSize: dimension(
+          '{layout.topbar.action.icon.fontSize}',
+          'Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele).',
+        ),
+      },
     },
   },
   sidebar: {
@@ -86,6 +107,8 @@ export const LAYOUT_TOKENS = {
     },
     horizontal: {
       height: dimension('4rem', 'Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela.'),
+      paddingX: dimension('2rem', 'Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo.'),
+      shadow: shadow('none', 'Sombra da barra do menu horizontal.'),
     },
   },
   menu: {
@@ -112,6 +135,23 @@ export const LAYOUT_TOKENS = {
     submenu: {
       radius: dimension('{radius.card}', 'Raio da lista de um submenu do menu lateral.'),
     },
+    horizontal: {
+      gap: dimension('0.5rem', 'Espaço entre os grupos da raiz na barra do menu horizontal.'),
+      item: {
+        paddingX: dimension('1rem', 'Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal.'),
+        paddingY: dimension('0.75rem', 'Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal.'),
+        open: {
+          color: color(
+            '{layout.menu.item.color}',
+            'Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; ' +
+              'o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa.',
+          ),
+        },
+      },
+      submenu: {
+        minWidth: dimension('15rem', 'Largura mínima do painel de um grupo da raiz no menu horizontal.'),
+      },
+    },
   },
   footer: {
     background: color('transparent', 'Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal.'),
@@ -124,8 +164,12 @@ export const LAYOUT_TOKENS = {
     fontSize: dimension('{text.md}', 'Tamanho de fonte da versão e do copyright no rodapé.'),
     fontWeight: fontWeight('500', 'Peso de fonte da versão e do copyright no rodapé.'),
   },
+  paragraph: {
+    lineHeight: number('{text.leading}', 'Altura de linha dos parágrafos (`p`) no conteúdo da casca.'),
+  },
   heading: {
     fontWeight: fontWeight('700', 'Peso de fonte dos títulos (h1 a h6) no conteúdo da casca.'),
+    lineHeight: number('{text.leading}', 'Altura de linha dos títulos (h1 a h6) no conteúdo da casca.'),
     color: color('{color.fg.default}', 'Texto dos títulos (h1 a h6) no conteúdo da casca.'),
     h1: heading(1, '2.5rem'),
     h2: heading(2, '2rem'),

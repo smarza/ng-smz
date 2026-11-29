@@ -72,6 +72,7 @@ module.exports = {
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
     "ui-layout-topbar": "var(--smz-layout-topbar-height, 4rem)",
     "ui-layout-topbar-action-size": "var(--smz-layout-topbar-action-size, 2.5rem)",
+    "ui-layout-topbar-avatar-size": "var(--smz-layout-topbar-avatar-size, 2rem)",
     "ui-layout-sidebar-horizontal": "var(--smz-layout-sidebar-horizontal-height, 4rem)",
     "ui-layout-assistance-button-size": "var(--smz-layout-assistance-button-size, 3.5rem)",
     "ui-multi-select-trigger": "var(--smz-multi-select-trigger-height, var(--smz-input-md-height, var(--smz-control-h)))",
@@ -137,6 +138,7 @@ module.exports = {
     "ui-input-mask": "var(--smz-input-mask-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-input-number": "var(--smz-input-number-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-layout-topbar": "var(--smz-layout-topbar-height, 4rem)",
+    "ui-layout-topbar-brand-logo-min": "var(--smz-layout-topbar-brand-logo-min-height, 2rem)",
     "ui-layout-sidebar-horizontal": "var(--smz-layout-sidebar-horizontal-height, 4rem)",
     "ui-multi-select-trigger": "var(--smz-multi-select-trigger-height, var(--smz-input-md-height, var(--smz-control-h)))",
     "ui-notifications-item": "var(--smz-notifications-item-height, 90px)",
@@ -224,6 +226,9 @@ module.exports = {
     "ui-input-textarea-y": "var(--smz-input-textarea-padding-y, 0.5rem)",
     "ui-input-mask-x": "var(--smz-input-mask-padding-x, var(--smz-input-md-padding-x, var(--smz-input-px)))",
     "ui-input-number-x": "var(--smz-input-number-padding-x, var(--smz-input-md-padding-x, var(--smz-input-px)))",
+    "ui-layout-sidebar-horizontal-x": "var(--smz-layout-sidebar-horizontal-padding-x, 2rem)",
+    "ui-layout-menu-horizontal-item-x": "var(--smz-layout-menu-horizontal-item-padding-x, 1rem)",
+    "ui-layout-menu-horizontal-item-y": "var(--smz-layout-menu-horizontal-item-padding-y, 0.75rem)",
     "ui-layout-footer-x": "var(--smz-layout-footer-padding-x, 0)",
     "ui-layout-footer-y": "var(--smz-layout-footer-padding-y, 1rem)",
     "ui-listbox-header": "var(--smz-listbox-header-padding, 0.5rem)",
@@ -551,6 +556,7 @@ module.exports = {
     "ui-faqs-button": "var(--smz-faqs-button-shadow, 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12))",
     "ui-layout-focus": "var(--smz-layout-focus-shadow, none)",
     "ui-layout-floating": "var(--smz-layout-floating-shadow, 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05), 0px 1px 4px rgba(0, 0, 0, 0.08))",
+    "ui-layout-sidebar-horizontal": "var(--smz-layout-sidebar-horizontal-shadow, none)",
     "ui-layout-preloader-box": "var(--smz-layout-preloader-box-shadow, var(--smz-shadow-overlay))",
     "ui-layout-assistance-button": "var(--smz-layout-assistance-button-shadow, var(--smz-shadow-overlay))",
     "ui-menu-popup": "var(--smz-menu-popup-shadow, var(--smz-shadow-overlay))",
@@ -858,6 +864,10 @@ module.exports = {
       "var(--smz-input-number-font-size, var(--smz-input-md-font-size, var(--smz-text-md)))",
       "var(--smz-leading)"
     ],
+    "ui-layout-root-size": [
+      "var(--smz-layout-root-font-size, var(--smz-text-md))",
+      "var(--smz-leading)"
+    ],
     "ui-layout-topbar-brand-size": [
       "var(--smz-layout-topbar-brand-font-size, 1.5rem)",
       "var(--smz-leading)"
@@ -876,6 +886,10 @@ module.exports = {
     ],
     "ui-layout-topbar-profile-size": [
       "var(--smz-layout-topbar-profile-font-size, var(--smz-text-md))",
+      "var(--smz-leading)"
+    ],
+    "ui-layout-topbar-profile-icon-size": [
+      "var(--smz-layout-topbar-profile-icon-font-size, var(--smz-layout-topbar-action-icon-font-size, 1.25rem))",
       "var(--smz-leading)"
     ],
     "ui-layout-menu-group-size": [
@@ -1203,6 +1217,8 @@ module.exports = {
     "ui-form-checkbox-label": "var(--smz-form-checkbox-label-line-height, 1.25rem)",
     "ui-gauge-title": "var(--smz-gauge-title-line-height, 2rem)",
     "ui-layout": "var(--smz-layout-line-height, 1.2)",
+    "ui-layout-paragraph": "var(--smz-layout-paragraph-line-height, var(--smz-leading))",
+    "ui-layout-heading": "var(--smz-layout-heading-line-height, var(--smz-leading))",
     "ui-messages-block": "var(--smz-messages-block-line-height, 1.4285em)",
     "ui-notifications-bell": "var(--smz-notifications-bell-line-height, 1.6rem)",
     "ui-notifications-item-tag": "var(--smz-notifications-item-tag-line-height, 1rem)",
@@ -1330,6 +1346,7 @@ module.exports = {
     "ui-layout-menu-group": "color-mix(in srgb, var(--smz-layout-menu-group-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-menu-item": "color-mix(in srgb, var(--smz-layout-menu-item-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-menu-item-active": "color-mix(in srgb, var(--smz-layout-menu-item-active-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
+    "ui-layout-menu-horizontal-item-open": "color-mix(in srgb, var(--smz-layout-menu-horizontal-item-open-color, var(--smz-layout-menu-item-color, var(--smz-fg))) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-heading": "color-mix(in srgb, var(--smz-layout-heading-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-preloader": "color-mix(in srgb, var(--smz-layout-preloader-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-layout-preloader-spinner": "color-mix(in srgb, var(--smz-layout-preloader-spinner-color, var(--smz-on-primary)) calc(<alpha-value> * 100%), transparent)",
@@ -1496,6 +1513,7 @@ module.exports = {
     "ui-file-upload-remove-size": "var(--smz-file-upload-remove-size, 1.5rem)",
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
     "ui-layout-topbar-action-size": "var(--smz-layout-topbar-action-size, 2.5rem)",
+    "ui-layout-topbar-avatar-size": "var(--smz-layout-topbar-avatar-size, 2rem)",
     "ui-layout-sidebar": "var(--smz-layout-sidebar-width, 20rem)",
     "ui-layout-sidebar-slim": "var(--smz-layout-sidebar-slim-width, 6rem)",
     "ui-layout-assistance-button-size": "var(--smz-layout-assistance-button-size, 3.5rem)",
@@ -1536,6 +1554,7 @@ module.exports = {
     "ui-faqs-panel": "var(--smz-faqs-panel-width, 550px)",
     "ui-layout-sidebar": "var(--smz-layout-sidebar-width, 20rem)",
     "ui-layout-sidebar-slim": "var(--smz-layout-sidebar-slim-width, 6rem)",
+    "ui-layout-menu-horizontal-submenu-min": "var(--smz-layout-menu-horizontal-submenu-min-width, 15rem)",
     "ui-layout-footer-image-min": "var(--smz-layout-footer-image-min-width, auto)",
     "ui-layout-errors-accent": "var(--smz-layout-errors-accent-width, 30%)",
     "ui-login-logo": "var(--smz-login-logo-width, 40%)",
@@ -2095,6 +2114,7 @@ module.exports = {
     "ui-file-upload-item": "var(--smz-file-upload-item-gap, 0.5rem)",
     "ui-form-group-title": "var(--smz-form-group-title-gap, 0.2em)",
     "ui-form-label": "var(--smz-form-label-gap, 0.25em)",
+    "ui-layout-menu-horizontal": "var(--smz-layout-menu-horizontal-gap, 0.5rem)",
     "ui-listbox-option": "var(--smz-listbox-option-gap, 0.5rem)",
     "ui-menu-item": "var(--smz-menu-item-gap, 0.5rem)",
     "ui-message": "var(--smz-message-gap, 0.5rem)",
@@ -2202,6 +2222,7 @@ module.exports = {
   "maxHeight": {
     "ui-auto-complete-panel-max": "var(--smz-auto-complete-panel-max-height, 18rem)",
     "ui-dialog-max": "var(--smz-dialog-max-height, 90vh)",
+    "ui-layout-topbar-brand-logo-max": "var(--smz-layout-topbar-brand-logo-max-height, 2.25rem)",
     "ui-multi-select-panel-max": "var(--smz-multi-select-panel-max-height, 18rem)",
     "ui-select-panel-max": "var(--smz-select-panel-max-height, 18rem)",
     "ui-tree-select-panel-max": "var(--smz-tree-select-panel-max-height, 20rem)"
@@ -2223,6 +2244,7 @@ module.exports = {
     "ui-file-upload-remove-size": "var(--smz-file-upload-remove-size, 1.5rem)",
     "ui-input-number-clear-size": "var(--smz-input-number-clear-size, 1.5rem)",
     "ui-layout-topbar-action-size": "var(--smz-layout-topbar-action-size, 2.5rem)",
+    "ui-layout-topbar-avatar-size": "var(--smz-layout-topbar-avatar-size, 2rem)",
     "ui-layout-assistance-button-size": "var(--smz-layout-assistance-button-size, 3.5rem)",
     "ui-radio-button-box-size": "var(--smz-radio-button-box-size, 1.25rem)",
     "ui-radio-button-dot-size": "var(--smz-radio-button-dot-size, 0.625rem)",

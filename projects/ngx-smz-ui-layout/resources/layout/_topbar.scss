@@ -76,6 +76,18 @@
             background-color: var(--smz-primary);
             color: var(--smz-on-primary);
         }
+
+        /* Ícone de perfil (`features[].icon`): tamanho próprio, que segue o das ações por padrão. */
+        &.layout-topbar-profile-icon i {
+            font-size: var(--smz-layout-topbar-profile-icon-font-size, var(--smz-layout-topbar-action-icon-font-size, 1.25rem));
+        }
+    }
+
+    /* Seta depois do perfil (`features[].showCaret`), como no `new-athena`. */
+    .layout-topbar-profile-caret {
+        align-self: center;
+        color: var(--smz-layout-topbar-profile-color, var(--smz-fg));
+        cursor: pointer;
     }
 
     .layout-menu-button {

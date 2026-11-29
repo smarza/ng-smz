@@ -38,14 +38,25 @@ export function menuFlyoutLevel(menuMode: string | undefined, desktop: boolean):
   return menuMode === 'slim' ? 1 : -1;
 }
 
-/** Canal de um `app-menu` para fechar os painéis flutuantes dos seus itens (clique fora, navegação, item final). */
+/**
+ * Canal de um `app-menu` para os painéis flutuantes dos seus itens: fechar (clique fora, navegação, item final) e
+ * reposicionar (rolagem da barra do menu horizontal).
+ */
 @Injectable()
 export class MenuFlyoutController {
   private readonly closeSource = new Subject<void>();
 
+  private readonly repositionSource = new Subject<void>();
+
   public readonly close$ = this.closeSource.asObservable();
+
+  public readonly reposition$ = this.repositionSource.asObservable();
 
   public closeAll(): void {
     this.closeSource.next();
+  }
+
+  public repositionAll(): void {
+    this.repositionSource.next();
   }
 }

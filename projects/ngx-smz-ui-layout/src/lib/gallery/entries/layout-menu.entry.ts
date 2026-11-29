@@ -12,7 +12,9 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
  *
  * Cenas dos outros modos de menu (`menuMode`), todas acima do ponto de quebra do menu (abaixo dele o painel é a
  * gaveta, que depende da viewport e não é coberta): `horizontal`, `horizontal-open` e `horizontal-string-links`
- * (barra abaixo da topbar; a última com `routerLink` em texto),
+ * (barra abaixo da topbar; a última com `routerLink` em texto), `horizontal-overflow` (oito grupos em uma barra
+ * estreita: a barra rola, e o painel aberto sai dela sem corte), `horizontal-open-root` (grupo aberto que não é o da
+ * rota ativa, com a cor de grupo aberto),
  * `slim` e `slim-hover` (só ícones) e `widths` (larguras pela configuração). Nesses modos o painel flutuante abre
  * por clique, por `:hover` (slim) ou já aberto com `expanded` no item, que é como as cenas o mostram.
  *
@@ -50,6 +52,23 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
         <smz-gallery-section label="Menu horizontal: painel de um grupo aberto" [columns]="1">
           <smz-gallery-case label="grupo Cadastros aberto (clique, ou expanded no item) · submenu da rota ativa expandido dentro do painel">
             <smz-gallery-layout-stage piece="sidebar" height="30rem" [config]="horizontalOpen" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('horizontal-overflow') {
+        <smz-gallery-section label="Menu horizontal: grupos que não cabem na barra" [columns]="1">
+          <smz-gallery-case label="oito grupos em uma barra estreita · a barra rola na horizontal, sem cortar nem quebrar os grupos">
+            <smz-gallery-layout-stage piece="sidebar" width="40rem" height="12rem" [config]="horizontalOverflow" />
+          </smz-gallery-case>
+          <smz-gallery-case label="painel de um grupo aberto na barra que rola · o painel sai da barra e não é cortado pela rolagem">
+            <smz-gallery-layout-stage piece="sidebar" width="40rem" height="20rem" [config]="horizontalOverflowOpen" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('horizontal-open-root') {
+        <smz-gallery-section label="Menu horizontal: grupo aberto fora da rota ativa" [columns]="1">
+          <smz-gallery-case label="grupo Início aberto (clique, ou expanded no item) · cor layout.menu.horizontal.item.open.color; Cadastros, da rota ativa, segue destacado">
+            <smz-gallery-layout-stage piece="sidebar" height="16rem" [config]="horizontalOpenRoot" />
           </smz-gallery-case>
         </smz-gallery-section>
       }
@@ -143,6 +162,12 @@ export class LayoutMenuGalleryEntryComponent {
   protected readonly horizontal: SmzLayoutGalleryStageConfig = { sidebar: galleryMenu(this.path), layout: { menuMode: 'horizontal' } };
   protected readonly horizontalStringLinks: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithStringLinks(), layout: { menuMode: 'horizontal' } };
   protected readonly horizontalOpen: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithOpenGroup(), layout: { menuMode: 'horizontal' } };
+  protected readonly horizontalOverflow: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithManyGroups(), layout: { menuMode: 'horizontal' } };
+  protected readonly horizontalOverflowOpen: SmzLayoutGalleryStageConfig = { sidebar: this.menuWithManyGroups('Vendas'), layout: { menuMode: 'horizontal' } };
+  protected readonly horizontalOpenRoot: SmzLayoutGalleryStageConfig = {
+    sidebar: galleryMenu(this.path).map((group) => (group.label === 'Início' ? { ...group, expanded: true } : group)),
+    layout: { menuMode: 'horizontal' },
+  };
   protected readonly slim: SmzLayoutGalleryStageConfig = { sidebar: galleryMenu(this.path), layout: { menuMode: 'slim' } };
   protected readonly slimDenied: SmzLayoutGalleryStageConfig = { ...this.slim, hasClaim: (): boolean => false };
   protected readonly slimShort: SmzLayoutGalleryStageConfig = { sidebar: GALLERY_MENU_SHORT, layout: { menuMode: 'slim' } };
@@ -198,6 +223,27 @@ export class LayoutMenuGalleryEntryComponent {
         items: [{ label: 'Vendas', icon: 'fa-solid fa-fw fa-chart-column', routerLink: '/relatorios/vendas' }],
       },
     ];
+  }
+
+  /**
+   * Oito grupos da raiz, como no app do `new-athena` que migrou (smarza/ng-smz#101): na barra estreita da cena eles
+   * não cabem. `open` abre o painel do grupo com esse rótulo.
+   */
+  private menuWithManyGroups(open?: string): SmzUiMenuItem[] {
+    const groups: [string, string][] = [
+      ['Início', 'fa-house'], ['Cadastros', 'fa-folder'], ['Vendas', 'fa-cart-shopping'], ['Compras', 'fa-truck'],
+      ['Estoque', 'fa-boxes-stacked'], ['Financeiro', 'fa-coins'], ['Relatórios', 'fa-chart-line'], ['Administração', 'fa-user-gear'],
+    ];
+
+    return groups.map(([label, icon]) => ({
+      label,
+      icon: `fa-solid fa-fw ${icon}`,
+      expanded: label === open,
+      items: [
+        { label: `Painel de ${label}`, icon: 'fa-solid fa-fw fa-gauge', command: (): void => {} },
+        { label: `Consultas de ${label}`, icon: 'fa-solid fa-fw fa-magnifying-glass', command: (): void => {} },
+      ],
+    }));
   }
 
   /** Menu completo com o grupo "Cadastros" (o da rota ativa) aberto: no menu horizontal, o painel dele. */

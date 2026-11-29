@@ -29,6 +29,8 @@ npm install @ngx-smz/ui-kit @ngx-smz/core @ngx-smz/layout
 
 `@ngx-smz/layout` exige `@ngx-smz/ui-kit` e `@ngx-smz/core` em `>=21.10.0-0`.
 
+Depois do `npm install` de uma versão nova das bibliotecas, reinicie o `ng serve` que estiver rodando: um servidor de desenvolvimento que já estava no ar continua servindo o JavaScript anterior da biblioteca (o CSS atualiza), o que dá resultado falso ao conferir uma correção.
+
 ### 2. Criar os signals de configuração
 
 A casca recebe cinco signals graváveis. Crie um arquivo para cada um (os apps de vitrine usam `src/app/layout/`):
@@ -154,7 +156,9 @@ Inicializador completo de um app migrado (o perfil da topbar está na seção 5)
 provideAppInitializer(() => {
   const store = inject(Store);
 
-  // Só se o app monta o menu com `MenuHelperService.setMenu`: mantém `appSidebar` atualizado. Sem ele, o app preenche `appSidebar`.
+  // Só se o app monta o menu com `MenuHelperService.setMenu`/`setMenuBuild`: `appSidebar` recebe esse menu e acompanha
+  // cada `rebuild()` (inclusive os de login). Sem `setMenu`, o app preenche `appSidebar`, e o bind só acrescenta o menu
+  // de navegação da autorização (`rbkUtils.authorization.navigationMenu`).
   inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar);
 
   // Só com `rbkUtils.uiLocalization.isEnabled` (antes, o smz-ui-outlet fazia isto).
@@ -201,7 +205,9 @@ export class AppComponent {}
 
 ### 5. Mover menu, perfil e notificações
 
-- Menu: grave os itens em `appSidebar` (`appSidebar.set(items)`). Se o app usa o menu de navegação do core, `inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar)` mantém o signal atualizado.
+- Menu: há dois caminhos, e `inject(MenuHelperService).bindNavigationMenuToSidebar(appSidebar)` serve aos dois.
+  - App que monta o menu com `MenuHelperService.setMenu` ou `setMenuBuild` (como fazia com os layouts do core): chame o bind uma vez. `appSidebar` recebe o menu montado (`MenuHelperService.menu`, que já inclui o menu de navegação da autorização, sem duplicar) e é atualizado a cada `setMenu` e a cada `rebuild()`, inclusive os que o serviço dispara em `RemoteLoginSuccess` e `LocalLoginSuccess`. Com `setMenuBuild`, o menu existe a partir do primeiro `rebuild()`. Até a 21.10.0-next.35 o bind não copiava esse menu e a barra ficava vazia (ng-smz#101).
+  - App que grava os itens direto (`appSidebar.set(items)`): o bind só acrescenta o menu de navegação da autorização (`rbkUtils.authorization.navigationMenu`) ao que o signal já tem, e o refaz a cada `rebuild()`.
 - Perfil: os itens do antigo `[profile]` vão para `topbar.features[].menuItems`. Exemplo, em um `provideAppInitializer`:
 
 ```ts
@@ -532,6 +538,20 @@ Apps que usam só o kit aplicam com `provideSmzTheme(appTheme)`. Em runtime, `Sm
 
 O modo escuro da casca vem de `LayoutConfig.darkTheme`: `LayoutService` põe a classe `app-dark` no `<html>`, que o CSS do tema reconhece junto com `data-smz-mode='dark'`.
 
+### Raiz do documento em 14px com escala própria
+
+A casca aplica `html { font-size: var(--smz-layout-root-font-size) }` (token `layout.root.fontSize`), que por padrão segue `text.md` (`0.875rem`, os 14px de sempre). Um app cuja raiz é 14px e cujo tema troca a escala (por exemplo `text.md: '1rem'` com `base.rootFontSize: 14`) perdia a raiz: ela vinha de `text.md` e passava a 16px, e a tela toda crescia uns 14%. A partir da 21.10.0-next.36 o app fixa a raiz no token:
+
+```ts
+defineSmzTheme({
+  base: { rootFontSize: 14 },
+  semantic: { text: { md: '1rem' } },
+  components: { layout: { root: { fontSize: '14px' } } },
+});
+```
+
+O valor de `layout.root.fontSize` sai como está: não passa pela conversão de `base.rootFontSize` e `base.scale` (na raiz, `rem` é relativo ao tamanho inicial do navegador, não à raiz do app; converter aplicaria a raiz duas vezes). Prefira `px`. Sem o token, nada muda: a raiz segue `text.md`, com a conversão dele.
+
 ### De CSS sobre seletores internos para tokens `layout.*`
 
 Os tokens da casca estão em `projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/layout.ts` (grupos `topbar`, `sidebar`, `menu`, `footer`, `heading`, `card`, `preloader`, `assistance`, `mask`, `focus`, `floating`, além de `fontFamily` e `duration`). Cada token vira uma variável `--smz-layout-…` lida por `layout.scss`.
@@ -586,6 +606,20 @@ defineSmzTheme({
 configureSmzUILayout().withLayout(appLayout).withMenu({ sidebarWidth: '18rem', sidebarSlimWidth: '5rem' })
 ```
 
+## Regras de elemento que o layout antigo impunha
+
+Os layouts do core (`new-athena`, `athena` e `hephaestus`) carregavam a folha de estilo com `ViewEncapsulation.None`: regras de ELEMENTO (`html`, `h1`, `p`, `a`, `.card`) valiam para o documento inteiro enquanto o componente do layout existia, e somem quando ele deixa de ser criado. Na comparação de capturas de um app migrado (546 telas, ng-smz#101), quase toda diferença no corpo das páginas vinha daqui. Valores conferidos em `projects/ngx-smz-ui/src/lib/modules/smz-layouts/layouts/*/styles.scss` e, na casca nova, em `resources/layout/_core.scss`, `_typography.scss` e `_utils.scss`.
+
+| Regra do layout antigo | O que a casca nova faz | O que o app ajusta |
+|---|---|---|
+| `html { font-size: 14px }` (os três) | `html { font-size: var(--smz-layout-root-font-size) }`, que segue `text.md` (`0.875rem`, 14px com a escala padrão). | Nada com o tema padrão. Com escala própria (`text.md: '1rem'`), fixe `components.layout.root.fontSize: '14px'` (seção "Raiz do documento em 14px com escala própria"). |
+| `body { font-size: 14px }` (`new-athena`, `athena`) | `body` não define tamanho: herda a raiz. | Nada, se a raiz ficou em 14px. |
+| `h1`…`h6 { font-weight: normal; line-height: 1.2; color: inherit }` (`new-athena`, `athena`; `hephaestus` com peso `600`) | Peso `layout.heading.fontWeight` (`700`), altura de linha `layout.heading.lineHeight` (`{text.leading}`, 1.5) e cor `layout.heading.color` (`{color.fg.default}`). Tamanhos e margens iguais aos do legado. | Para o visual do legado: `components: { layout: { heading: { fontWeight: '400', lineHeight: '1.2' } } }` (`'600'` para quem vinha do `hephaestus`). O padrão não muda, para não alterar os apps que já usam a casca. |
+| `p { margin: 0 0 1rem; line-height: 1.5 }` e `p:last-child { margin-bottom: 0 }` (os três) | A mesma regra, com a altura de linha em `layout.paragraph.lineHeight` (`{text.leading}`, 1.5). | Nada com `text.leading` padrão. Se o tema muda `text.leading`, fixe `layout.paragraph.lineHeight: '1.5'` para manter os parágrafos. |
+| `body a { color: var(--primary-color) }` (`new-athena`, `athena`); `a { color: #1976d2 }` (`hephaestus`) | Só `a { text-decoration: none }`: o link herda a cor do texto. Não há token de cor de link. | Se as páginas contavam com links na cor primária, ponha a regra no estilo do app (`.layout-main a { color: var(--smz-primary) }`) ou use a classe do componente (`text-ui-primary`). |
+| `.card { padding: 1.5rem; margin-bottom: 1rem; border-radius: 2px; box-shadow: … }` (`new-athena`, `athena`; `hephaestus` com `1.25rem`/`2rem`/`4px`) | `.card` global em `_utils.scss`: fundo `layout.card.background`, raio `layout.card.radius`, `padding: 2rem`, `margin-bottom: 2rem` (`0` no último), sem sombra. A regra vale para qualquer elemento com a classe `card`, inclusive um `.card` próprio do app. | Fundo e raio pelos tokens. Se o app usa `card` como classe própria e não quer o espaçamento da casca, sobrescreva no estilo do app com um seletor do app (`.minha-tela .card { padding: …; margin-bottom: … }`) ou troque o nome da classe; não reescreva seletores da biblioteca. A regra da casca não foi restringida porque mudaria as telas dos apps que contam com ela. |
+| Checkbox do formulário com o nome ao lado da caixa (layouts antigos e core até a `next.31`) | Igual desde a `next.34`. Na `next.32` e na `next.33` o padrão foi o nome em cima da caixa. | Quem migrou nessas versões e ajustou telas para o nome em cima: `defaults: { form: { checkbox: { labelPosition: 'above' } } }` mantém aquele visual; sem isso, vale o do legado (`'inline'`). |
+
 ## O que muda de propósito
 
 Diferenças de comportamento conferidas no código. Não são regressões; avalie cada uma antes de comparar telas.
@@ -613,7 +647,10 @@ Diferenças de comportamento conferidas no código. Não são regressões; avali
 | Título da página em maiúsculas | O `hephaestus` escrevia o título da topbar em maiúsculas. | Não há token de caixa do texto: o título sai como foi escrito. |
 | Antes da primeira navegação | Os layouts só montavam a topbar depois de ler a rota. | Igual: até a primeira navegação terminar (`NavigationEnd`, ou um `NavigationCancel`/`NavigationError` sem nova navegação), a casca monta só o `router-outlet` e o loader (e o `<ui-toast>`, se configurado); topbar, menu, rodapé, assistência e os slots (`headerExtras*`, `footerExtras`) ainda não existem. Uma rota com `data.layout.mode: 'none'` (login) nunca instancia os slots. `RouteLayoutService.set(...)` encerra a espera. Com `withEnabledBlockingInitialNavigation()` a navegação inicial termina junto com o bootstrap e a tela é a mesma de antes. |
 | Loader durante requisições | O `smz-ui-global-loader` do `smz-ui-outlet` aparecia enquanto `ApplicationSelectors.globalIsLoading` estava ligado: o interceptor de requisições pendentes despacha `StartGlobalLoading` para as requisições com `loadingBehavior: 'global'` (o padrão dos serviços gerados) e `StopGlobalLoading` depois da última, e tabelas, upload de arquivos e documentos também despacham. | Com `.withLoader()`, igual: a casca segue `globalIsLoading` do core, além da carga inicial (até a primeira navegação ou o `timeout`) e do `LayoutLoaderService.show()` do app (21.10.0-next.35, ng-smz#101). As fontes somam: o loader fica visível enquanto qualquer uma o pede, e `hide()` desfaz só o `show()` do app. O app não precisa mais se inscrever em `globalIsLoading` nem chamar `show()`/`hide()` por conta das requisições; remova esse contorno ao atualizar. O título e a mensagem vêm de `.withLoader()`, não do estado `layout` do core (`LayoutUiActions`). Depois da carga inicial (carregamento global ou `show()`) o fundo é a camada translúcida `layout.preloader.overlay.background` (padrão `rgb(0 0 0 / 0.5)`) sobre a página, que continua bloqueando cliques, como a camada escura do legado (que também desfocava a página: sem desfoque aqui); na carga inicial vale `layout.preloader.background`. Sem `.withLoader()` não há loader nenhum, nem para requisições. |
-| Formatos de logotipo | Quatro (`horizontal`, `vertical`, `typo`, `icon`). | Um por modo (`logoPath.light`, `logoPath.dark`). |
+| Formatos de logotipo | Quatro (`horizontal`, `vertical`, `typo`, `icon`). | Um por modo (`logoPath.light`, `logoPath.dark`). A altura da imagem vem dos tokens `layout.topbar.brand.logo.minHeight` (`2rem`) e `layout.topbar.brand.logo.maxHeight` (`2.25rem`): ajuste no tema em vez de redesenhar o arquivo. |
+| Seta depois do perfil | O `new-athena` mostrava uma seta (`fa-angle-down`) depois do avatar ou do ícone, indicando o menu. | Sem seta por padrão. Para mostrá-la, `showCaret: true` no recurso de perfil (`Topbar.features[]`); a seta usa a cor de `layout.topbar.profile.color` e também abre o menu (21.10.0-next.36, ng-smz#101). O ícone de perfil tem tamanho próprio, `layout.topbar.profile.icon.fontSize` (segue `layout.topbar.action.icon.fontSize`), e o avatar, `layout.topbar.avatar.size` (`2rem`). |
+| Grupo aberto no menu `horizontal` | O grupo da raiz com o painel aberto ficava na cor ativa. | Só o grupo da rota ativa fica na cor ativa; o aberto segue a cor dos itens. Para o visual do legado: `components: { layout: { menu: { horizontal: { item: { open: { color: '{layout.menu.item.active.color}' } } } } } }` (21.10.0-next.36, ng-smz#101). |
+| Grupos que não cabem na barra `horizontal` | Variava por layout. | A barra rola na horizontal, sem cortar nem quebrar os grupos; o foco pelo teclado rola o grupo para a vista e o painel aberto sai da barra sem corte. Espaçamentos nos tokens `layout.sidebar.horizontal.paddingX`, `layout.menu.horizontal.gap`, `layout.menu.horizontal.item.paddingX`/`paddingY`; sombra em `layout.sidebar.horizontal.shadow`; largura mínima do painel em `layout.menu.horizontal.submenu.minWidth` (21.10.0-next.36). |
 | `important: true` do preset Tailwind do core | Ligado. | Continua ligado até a 22.0. A migração do layout não muda isso; utilitários seguem saindo com `!important`. |
 
 ## Conferência por comparação de telas

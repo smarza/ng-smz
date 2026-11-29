@@ -37,5 +37,7 @@ export * from './features/form-group/form-group.component';
 export * from './features/form-submit/form-submit.component';
 
 export * from '../../builders/smz-forms/form-builder';
+// Grupo devolvido por `SmzFormBuilder.group()`: exportado para o app tipar variáveis e funções que recebem o grupo.
+export { SmzFormGroupBuilder } from '../../builders/smz-forms/form-group-builder';
 
 export * from './services/smz-forms-repository.service';

@@ -92,6 +92,12 @@ export interface SmzTokenDefinition {
   $contrast?: string;
   /** Componentes que o token afeta (para o catálogo, a busca do editor e as receitas). */
   $components?: string[];
+  /**
+   * Só para dimensão: o valor não passa pela conversão de `base.rootFontSize` e `base.scale` (um `rem` do token sai
+   * como está). Serve para o tamanho da raiz do documento, em que `rem` é relativo ao tamanho inicial do navegador e
+   * não à raiz do app: converter o valor aplicaria a raiz duas vezes.
+   */
+  $unscaled?: boolean;
   /** Token mantido por compatibilidade: mensagem com o substituto. */
   $deprecated?: string;
 }

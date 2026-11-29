@@ -12,7 +12,7 @@ import { MenuFlyoutController, menuDesktopViewport, menuFlyoutLevel } from './me
   imports: [AppMenuitem, RouterModule],
   providers: [MenuFlyoutController],
   host: { '(document:click)': 'closeFlyoutsFromOutside($event)' },
-  template: `<ul class="layout-menu">
+  template: `<ul class="layout-menu" (scroll)="flyouts.repositionAll()">
     @for (item of model(); track item; let i = $index) {
       @if (!item.separator && item.visible !== false) {
         <li app-menuitem [item]="item" [index]="i" [root]="true"></li>
@@ -28,7 +28,7 @@ export class AppMenu {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly layoutService = inject(LayoutService);
-  private readonly flyouts = inject(MenuFlyoutController);
+  protected readonly flyouts = inject(MenuFlyoutController);
   private readonly desktop = menuDesktopViewport();
 
   /** Menu horizontal e slim: um clique fora do menu fecha os painéis flutuantes abertos por clique. */

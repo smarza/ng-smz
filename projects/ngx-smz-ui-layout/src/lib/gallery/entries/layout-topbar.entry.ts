@@ -22,7 +22,8 @@ function noop(): void {}
  *
  * Cenas: `page-title` (`showPageTitle` e `showSeparator` desligados), `slots` (conteúdo extra por template: `headerExtras` e a variante por orientação; o palco entrega os
  * templates direto à topbar, como `<app-layout>` faz com os que recebe por projeção), `profile` (mensagem e nome do
- * usuário ao lado do perfil, por texto fixo, `Signal` e `Observable`) e `notifications` (sino do core; depende da
+ * usuário ao lado do perfil, por texto fixo, `Signal` e `Observable`), `profile-caret` (seta depois do perfil com
+ * `showCaret`) e `notifications` (sino do core; depende da
  * configuração de notificações e do estado `ui.notifications` do app hospedeiro, que a galeria não fornece: sem a
  * configuração, a cena mostra um aviso no lugar da topbar).
  */
@@ -70,6 +71,15 @@ function noop(): void {}
           <smz-gallery-case label="foco visível no texto do perfil" force="focus-visible" target=".layout-topbar-profile-text">
             <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="profile[0].config" />
           </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('profile-caret') {
+        <smz-gallery-section label="Perfil: seta do menu (showCaret)" [columns]="1">
+          @for (item of profileCaret; track item.label) {
+            <smz-gallery-case [label]="item.label">
+              <smz-gallery-layout-stage piece="topbar" height="4rem" [config]="item.config" />
+            </smz-gallery-case>
+          }
         </smz-gallery-section>
       }
       @case ('page-title') {
@@ -246,6 +256,15 @@ export class LayoutTopbarGalleryEntryComponent {
     {
       label: 'completo: menuItems, modo escuro e perfil com nome',
       config: { ...this.complete, topbar: { ...this.complete.topbar, features: [{ ...this.avatarFeature, profileMessage: 'Olá, ', username: 'Maria Souza' }] } },
+    },
+  ];
+
+  /** Cena `profile-caret`: a seta depois do perfil, como no `new-athena` (opcional, desligada por padrão). */
+  protected readonly profileCaret: TopbarCase[] = [
+    { label: 'showCaret com ícone', config: { topbar: { logoPath: GALLERY_LOGO, features: [{ ...this.iconFeature, showCaret: true }] } } },
+    {
+      label: 'showCaret com avatar, mensagem e nome (seta na cor de layout.topbar.profile.color)',
+      config: { topbar: { logoPath: GALLERY_LOGO, features: [{ ...this.avatarFeature, profileMessage: 'Olá, ', username: 'Maria Souza', showCaret: true }] } },
     },
   ];
 
