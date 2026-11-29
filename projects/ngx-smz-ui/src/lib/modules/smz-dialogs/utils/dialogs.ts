@@ -1,7 +1,7 @@
 /* eslint-disable no-console -- optional logResult logging */
 import { ValidatorFn, Validators } from '@angular/forms';
 import { Store } from '@ngxs/store';
-import { SmzDialog } from '../models/smz-dialogs';
+import { SmzDialog, SmzDialogSaveAction } from '../models/smz-dialogs';
 import { SmzPresets } from '../models/smz-presets';
 import { SmzDialogsService } from '../services/smz-dialogs.service';
 import { convertFormFeature, InputConfig, InputConversionOptions } from '../../../builders/smz-dialogs/dialog-input-conversion';
@@ -10,15 +10,15 @@ import { SmzDialogBuilder } from '../../../builders/smz-dialogs/dialog-builder';
 import { PrettyJsonPipe } from '../../../common/data-pipes/pipes/pretty-json.pipe';
 
 /**
- * Diálogo de edição persistente (botão salvar) para uma entidade da UI definition. `action` recebe o payload do
- * salvar; o tipo `TPayload` aceita uma ação tipada (`(payload: MeuPayload) => void`) sem cast. Só tipagem: o diálogo
- * chama a ação como antes.
+ * Diálogo de edição persistente (botão salvar) para uma entidade da UI definition. `action` é a classe da ação NGXS
+ * que o salvar despacha com `new action(payload)`; `TPayload` é o tipo do parâmetro do construtor, então uma classe
+ * com payload tipado é aceita sem cast.
  */
 export function showPersistentDialog<TPayload = unknown>(
   entity: Record<string, unknown>,
   entityName: string,
   title: string,
-  action: (payload: TPayload) => void,
+  action: SmzDialogSaveAction<TPayload>,
   options: InputConversionOptions = null,
 ): void {
 
@@ -50,7 +50,7 @@ export function showPersistentDialog<TPayload = unknown>(
     },
     callbacks: {
       // O diálogo entrega o payload do formulário (`unknown` para ele); o tipo do payload é contrato do chamador.
-      onSaveAction: action as (payload?: unknown) => void
+      onSaveAction: action as SmzDialogSaveAction
     }
   });
 }
