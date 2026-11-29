@@ -6,6 +6,58 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.0] - 2026-11-29
+
+Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design System SMZ", validada em dois apps consumidores), para quem vem da `21.8.2`. Sai junto com `@ngx-smz/ui-kit` `21.10.0` e `@ngx-smz/layout` `21.10.0`. O resumo do kit (arquivo de tema, tokens, presets, CLI) está no [CHANGELOG da raiz](../../CHANGELOG.md); o detalhe de cada pré-release continua abaixo, em "Histórico das pré-releases".
+
+### Adicionado
+
+- **Tema**: `SmzUiBuilder.setTheme(tema)` recebe o arquivo de tema do app (`defineSmzTheme` do kit) e o `NgxSmzUiModule.forRoot` o aplica na inicialização. Os módulos com interface do core (tabelas, easy-table, árvore com detalhes, diálogos, formulários, mensagens, notificações, faqs, cards, documentos, comentários, timeline, gráficos, gauge, login, troca de tenant, aviso de lista vazia) leem tokens de componente; o padrão de cada token reproduz o valor que estava fixo.
+- **Editor de tema**: `SmzUiBuilder.enableThemeEditor(options)` (desligado em produção por padrão, carregado sob demanda): tokens das três camadas, modo, densidade, escala, inspetor por `data-smz-part`, contraste AA, presets, exportação (`defineSmzTheme`, JSON do `smz-theme apply`, DTCG, CSS) e gravação no arquivo de tema.
+- **Tema de usuário final**: `SmzUiBuilder.enableEndUserTheme({ tokens, claim, store })`, com `SmzThemeStore` (há implementação em `localStorage`).
+- **Galeria de referência**: `SMZ_DESIGN_SYSTEM_GALLERY_ROUTES` monta uma página por componente com variantes e estados; `SMZ_GALLERY_ENTRIES` (multi) registra entradas do app e de outras bibliotecas.
+- **Diálogos**: botão Cancelar pelo tema (`defaults.dialog.cancelButtonVariant` e `cancelButtonSeverity`), `setIcon` nos botões custom do rodapé, `--smz-dialog-footer-gap`, `buttons().customButtonsOrder('first' | 'last')`.
+- **Tabelas**: rodapé de totais (`useSubTotal`), `footerOnly()`, `setRowSelectable`, `allowSingleSelection`, `SmzTableSelectionHandle`, pesquisa por palavras soltas (`setGlobalFilterMode('allWords')`, `setFilterAllWords()`).
+- **Formulários**: `defaults.form.checkbox.labelPosition` no tema e `setLabelPosition('inline' | 'above')` no campo; `SmzFormGroupBuilder` na API pública.
+- **Toasts e tooltips**: `SmzUiBuilder.setToastDefaults` (`showProgress`, `pauseOnHover`, `maxVisible`, `groupDuplicates`, `lifeBySeverity`), `ToastService.loading(...)`, `SmzUiBuilder.setTooltipDefaults`.
+- **Login**: `.allowTenantSwitching().keepRouteOnTenantSwitch()` mantém a rota atual na troca de tenant.
+- `scripts/migrate-grid.mjs` e `scripts/check-legacy-grid.mjs` publicados com o pacote.
+
+### Alterado (pode exigir ajuste no app)
+
+- **PrimeNG removido**: o core usa o `@ngx-smz/ui-kit` (novo peer, `>=21.10.0-0 <22.0.0`) e `@angular/cdk`. Saem os peers `primeng`, `@primeuix/themes`, `primeflex`, `primeicons` e `tailwindcss-primeui`; os ícones da lib são Font Awesome Free (`@fortawesome/fontawesome-free`, `resources/assets/scss/fontawesome-free.scss`). O `TableModule` exportado é um fork do `p-table` com os seletores `p-*`.
+- **API de layout dos builders** (`21.10.0-next.1`): `SmzResponsive.row` é o número de colunas (1 a 12); `setLayout(bp, 'col-N')` e `useLayout(campo, bp, 'col-N')` recebem o número; `horizontalAlignment` e `verticalAlignment` saem. Abaixo do primeiro breakpoint declarado o campo ocupa a linha inteira.
+- **CSS do grid legado removido** (`21.10.0-next.5`): `prime-grid/_grid.scss` (`.grid`, `.col-N`…) e `flex-gap-1/2/4` não são mais publicados. Migração com `scripts/migrate-grid.mjs` e `docs/migracao-grid-legado.md`.
+- **Textos do kit**: `NgxSmzUiModule.forRoot` inicializa sozinho as traduções do `SmzUiBuilder`, os modos de filtro e os filtros do core; não depende mais do `smz-ui-outlet` dos layouts antigos. `PrimeConfigService` não recebe mais parâmetro no construtor.
+- **Checkbox do formulário**: o nome aparece uma vez, ao lado da caixa (antes o `smz-label` de cima repetia o nome); `useLabel(texto)` põe o nome em cima e o texto ao lado da caixa; `hideLabel()` deixa o nome ao lado.
+- **Diálogos**: `cancelClass: 'p-button-outlined'` sai do padrão do `SmzDialogBuilder`, de `setDialogsConfigManually` e do preset `CriticalConfirmation`; o mesmo visual vem de `defaults.dialog.cancelButtonVariant`.
+- **Toasts**: aviso e erro ficam 8s (`lifeBySeverity`), no máximo 5 visíveis, repetidas viram contador, sucesso e informação passam a `role="status"`.
+- **Tooltips da lib** também abrem no foco por teclado (padrão `tooltipEvent: 'both'` do kit).
+- **`treeWithDetails.panel.borderColor`** passa a `{color.line.default}` (no escuro a borda era quase branca).
+- **Preset Tailwind do core**: sai a escala `surface-50`…`surface-900` (a do kit já valia).
+- Cores que estavam fixas em estados fora da galeria passam a seguir o tema (mensagens de validação, ícones booleanos, arrastar arquivo, nó não selecionável).
+
+### Corrigido
+
+- Cascata de visibilidade dos formulários em N níveis (a correção da `21.8.2` está nesta linha), pesquisa global configurável do `smz-ui-cards` (a da `21.8.1`), `hasUnsavedChanges` do `statusChanges`, linked dropdown sem `defaultValue`, botões e edição inline do `smz-input-list`, destaque da linha selecionada e tamanho `extra-small` da tabela, conteúdo do `smz-comments`, altura do `smz-ui-tree` e do campo de lista, fundo da página de login pronta (`login.page.background`) e `MenuHelperService.bindNavigationMenuToSidebar`.
+
+### Depreciado (saem na 22.0)
+
+- Layouts `athena`, `new-athena` e `hephaestus` (aviso no console em desenvolvimento), `theme-manager`, `SmzContentTheme`/`SmzContentThemes`, `ColorSchemaDefinition`/`SmzColorSchemas` e as folhas `layouts/smz-theme-*.scss`, `extras/colors.scss`, `extras/dividers.scss`, `pages/app-exceptions.scss`, `smz-ui.scss`, `smz-contents.scss` e `dialogs/responsive.scss`.
+- Vocabulário Tailwind herdado do preset do core (`bg-surface-a`, `text-text-color`, `bg-primary-color`…) e a opção `important: true`.
+
+### Como atualizar
+
+1. Atualize os três pacotes juntos para `21.10.0` e troque o PrimeNG pelo kit (passos no [CHANGELOG da raiz](../../CHANGELOG.md), "Como atualizar").
+2. Converta o tema com `npx smz-theme migrate <theme.css>` e aplique com `SmzUiBuilder.setTheme(tema)`.
+3. Converta `row: 'col-N'` e as classes do grid legado (`docs/migracao-grid-legado.md`).
+4. Troque os layouts antigos por `<app-layout>` do `@ngx-smz/layout`: `docs/design-system/migracao-layout.md`.
+5. Referência para agentes: `node_modules/@ngx-smz/ui-kit/AI.md`.
+
+### Histórico das pré-releases
+
+As entradas abaixo são as pré-releases que compõem a `21.10.0`, da mais nova para a mais antiga.
+
 ### 21.10.0-next.38 — alinhamento de versão (smarza/ng-smz#101)
 
 Sem mudança no core: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/layout` (`varejo-101-submenu-borda`, os painéis do menu horizontal e do slim ficam dentro da viewport; detalhes no CHANGELOG do layout).

@@ -59,8 +59,8 @@ Autenticação por **Trusted Publishing (OIDC)**, sem token (e sem provenance, q
 
 ## Promover para estável
 
-Depois de validar: trocar a versão para estável (`21.9.0` nas três), `npm run publish:<pkg>` sem `--tag` (vira `latest`).
+Depois de validar: trocar a versão para estável (`21.10.0` nas três) em `staging` e mergear `staging` em `main`; o `publish.yml` publica em `latest` a partir de `main` (em `staging` a versão estável é ignorada). Sem o pipeline: `npm run publish:<pkg>` sem `--tag`.
 
 ## peerDependencies entre as três libs
 
-Semver só casa prerelease cuja tupla `major.minor.patch` apareça num comparador do intervalo: `>=21.9.0-0` **não** aceita `21.10.0-next.1`. Por isso os peers `@ngx-smz/*` de core e layout devem apontar para a linha atual (`>=21.10.0-0` enquanto a versão for `21.10.x`). **Ao abrir uma nova minor, atualize os peers junto com a versão.**
+Semver só casa prerelease cuja tupla `major.minor.patch` apareça num comparador do intervalo: `>=21.9.0-0` **não** aceita `21.10.0-next.1`. Por isso os peers `@ngx-smz/*` de core e layout devem apontar para a linha atual: `>=21.10.0-0 <22.0.0` enquanto a versão for `21.10.x`. Esse intervalo aceita as pré-releases `21.10.0-next.*`, a `21.10.0` e as versões seguintes da linha 21, e recusa a 22 (que acompanha o Angular 22). **Ao abrir uma nova minor com pré-releases, atualize o limite de baixo dos peers junto com a versão.**
