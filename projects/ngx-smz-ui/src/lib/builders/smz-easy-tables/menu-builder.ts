@@ -1,10 +1,10 @@
-import { MenuItem } from 'primeng/api';
 import { uuidv4 } from '../../common/utils/utils';
 import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { SmzEasyTableActionContent, SmzEasyTableContentType } from '../../standalones/easy-table/models/smz-easy-table-contents';
 import { SmzEasyTableBodyColumn, SmzEasyTableHeader } from '../../standalones/easy-table/models/smz-easy-table-state';
 import { SmzDocumentWidthTypes } from '../smz-documents/document-base-cell';
 import { SmzEasyTableBuilder } from './state-builder';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export class SmzEasyMenuTableBuilder {
   constructor(private tableBuilderRef: SmzEasyTableBuilder, items: SmzMenuItem[] = []) {
@@ -133,7 +133,7 @@ export class SmzMenuItemEasyTableBuilder {
     return this;
   }
 
-  public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuItemEasyTableBuilder {
+  public addTransformRule<T>(callback: (item: T) => Partial<SmzUiMenuItem>): SmzMenuItemEasyTableBuilder {
     this.itemRef.transforms.push(callback);
     return this;
   }

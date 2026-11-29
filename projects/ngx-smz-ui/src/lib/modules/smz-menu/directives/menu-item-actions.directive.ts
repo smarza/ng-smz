@@ -17,42 +17,36 @@ export class SmzMenuItemActionsDirective {
 
     @HostListener('click', ['$event'])
     public onClick(event: any): void {
-      if (this.item.disabled) {return ;}
-
-      if (this.item.confirmable?.isCritical) {
-        CriticalConfirmableFunction(this.item.confirmable.title, this.item.confirmable.message, () => { this.resolveCommand(event); });
-      }
-      else if (this.item.confirmable != null && this.item.confirmable.isCritical === false) {
-        ConfirmableFunction(this.item.confirmable.title, this.item.confirmable.message, () => { this.resolveCommand(event); });
-      }
-      else {
-        this.resolveCommand(event);
-      }
+      executeSmzMenuItem(this.store, this.item, this.data, event);
     }
+}
 
-    public resolveCommand(event: any): void {
-      if (this.item.command != null) {
+/**
+ * Executa um item de menu com o `data` da linha: respeita `disabled`, `confirmable`, `dataMap`, `command` e `routerLink`/`queryParams`.
+ * Compartilhado entre o modo inline (`smzMenuItemAction`) e o modo overlay (`smz-menu`).
+ */
+export function executeSmzMenuItem(store: Store, item: SmzMenuItem, data: any, event: any): void {
+  if (item.disabled) { return; }
 
-        if (this.item.dataMap != null) {
-          // Caso o menu tenha uma função para remapear o data
-          const mappedData = this.item.dataMap(this.data);
-          this.item.command(mappedData);
-        }
-        else {
-          this.item.command(this.data);
-        }
-      }
-      else if (this.item.routerLink != null) {
-
-        if (this.item.queryParams != null) {
-          this.store.dispatch(new Navigate([this.item.routerLink[0], this.item.queryParams]));
-        }
-        else {
-          this.store.dispatch(new Navigate(this.item.routerLink));
-        }
-      }
-      else {
-        console.error('Nether command nor routerLink was set on the item. Please review the menu item model', event, this.item);
-      }
+  const resolve = (): void => {
+    if (item.command != null) {
+      item.command(item.dataMap != null ? item.dataMap(data) : data);
     }
+    else if (item.routerLink != null) {
+      store.dispatch(new Navigate(item.queryParams != null ? [item.routerLink[0], item.queryParams] : item.routerLink));
+    }
+    else {
+      console.error('Nether command nor routerLink was set on the item. Please review the menu item model', event, item);
+    }
+  };
+
+  if (item.confirmable?.isCritical) {
+    CriticalConfirmableFunction(item.confirmable.title, item.confirmable.message, resolve);
+  }
+  else if (item.confirmable != null && item.confirmable.isCritical === false) {
+    ConfirmableFunction(item.confirmable.title, item.confirmable.message, resolve);
+  }
+  else {
+    resolve();
+  }
 }

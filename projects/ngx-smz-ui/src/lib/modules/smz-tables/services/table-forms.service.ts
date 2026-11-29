@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Injectable } from '@angular/core';
-import { ObjectUtils } from 'primeng/utils';
 import { SmzEditableType } from '../models/editable-types';
 import { SmzTableState } from '../models/table-state';
 import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { SmzTableColumn } from '../models/table-column';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 // SERVIÇO COM INSTANCIAS DIFERENTES POR TABELA
 @Injectable()
@@ -23,10 +23,10 @@ export class TableFormsService {
             .filter(c => c.editable.type !== SmzEditableType.NONE)
             .forEach(col => {
 
-              // console.log('col', col);
+              // console.log('flex-1', col);
 
               // VALOR
-              const value = ObjectUtils.resolveFieldData(row, col.editable.property);
+              const value = SmzObjectUtils.resolveFieldData(row, col.editable.property);
 
               // CRIAR VALIDADORES COM BASE NA CONFIGURAÇÃO DA COLUNA
               const validators = this.getValidators(col);

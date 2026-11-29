@@ -6,6 +6,9 @@ import { SmzLoginState } from '../../modules/smz-layouts/features/login/login-st
 import { GlobalInjector } from '../../common/services/global-injector';
 import { SmzGenericMenuBuilder } from '../smz-menu/generic-menu-builder';
 
+/** Classes padrão da tela de login: fundo da página e do cartão, lidos dos tokens `login.*` do tema. */
+export const SMZ_LOGIN_DEFAULT_STYLE_CLASS: Readonly<{ background: string; card: string }> = { background: 'bg-ui-login-page', card: 'bg-ui-login-card' };
+
 export class SmzLoginBuilder<TResponse, TPayload> {
   public loginState: SmzLoginState<TResponse, TPayload> = {
     isDebug: false,
@@ -28,7 +31,7 @@ export class SmzLoginBuilder<TResponse, TPayload> {
             {
               propertyName: 'username', type: SmzControlType.TEXT, name: 'Usuário',
               validatorsPreset: { isRequired: true },
-              template: { extraSmall: { row: 'col-12' } }
+              template: { extraSmall: { row: 12 } }
             },
             {
               propertyName: 'password', type: SmzControlType.PASSWORD, name: 'Senha',
@@ -41,10 +44,10 @@ export class SmzLoginBuilder<TResponse, TPayload> {
               mediumRegex: '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})',
               strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).',
               validatorsPreset: { isRequired: true },
-              template: { extraSmall: { row: 'col-12' } }
+              template: { extraSmall: { row: 12 } }
             }
           ],
-          template: { extraSmall: { row: 'col-12' } }
+          template: { extraSmall: { row: 12 } }
         }
       ],
     },
@@ -60,15 +63,13 @@ export class SmzLoginBuilder<TResponse, TPayload> {
       logout: AuthenticationActions.Logout,
       login: AuthenticationActions.RemoteLogin
     },
-    styleClass: {
-      background: 'bg-primary-color',
-      card: 'bg-surface-overlay'
-    },
+    styleClass: { ...SMZ_LOGIN_DEFAULT_STYLE_CLASS },
     customButtons: []
   };
 
   constructor() {
-    this.setLogoSize('medium');
+    // Sem setLogoSize(): a largura do logo vem do token login.logo.width (padrão 40%, o antigo tamanho medium).
+    this.loginState.logo.styleClass = 'w-ui-login-logo';
   }
 
   public setMessage(message: string): SmzLoginBuilder<TResponse, TPayload> {

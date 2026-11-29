@@ -1,12 +1,6 @@
 import { NgModule, ModuleWithProviders } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
-import { DialogModule } from 'primeng/dialog';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { MessageModule } from 'primeng/message';
-import { ProgressSpinnerModule } from 'primeng/progressspinner';
-import { ToolbarModule } from 'primeng/toolbar';
 import { NgxSmzFormsModule } from '../smz-forms/smz-forms.module';
 import { InjectContentAppModule } from '../../common/modules/inject-content/inject-content.module';
 import { DialogContentManagerComponent } from './features/dialog-content-manager/dialog-content-manager.component';
@@ -18,19 +12,16 @@ import { DynamicDialogModule } from './dynamicdialog/dynamicdialog';
 import { DynamicDialogConfig } from './dynamicdialog/dynamicdialog-config';
 import { DialogFooterComponent, ConfirmOnEnterDirective } from './features/dialog-footer/dialog-footer.component';
 import { SmzTemplatesPipeModule } from '../../common/pipes/templates.pipe';
-import { TooltipModule } from 'primeng/tooltip';
 import { HtmlContentComponent } from './features/html-content/html-content.component';
-import { ProgressBarModule } from 'primeng/progressbar';
 import { SafeContentPipeModule } from '../../common/pipes/safe-html.pipe';
 import { NgxSmzTablesModule } from '../smz-tables/ngx-smz-tables.module';
 import { TableContentComponent } from './features/table-content/table-content.component';
 import { NgxSmzDocumentsModule } from '../smz-documents/ngx-smz-documents.module';
 import { DocumentContentComponent } from './features/document-content/document-content.component';
-import { ContextMenuService } from 'primeng/api';
 import { MarkdownContentComponent } from './features/markdown-content/markdown-content.component';
 import { GuideFooterComponent } from './features/guide-footer/guide-footer.component';
-import { AutoFocusModule } from 'primeng/autofocus';
 import { MessageFromObservableContentComponent } from './features/message-from-observable-content/message-from-observable-content.component';
+import { SmzAutoFocusDirective, SmzButtonComponent, SmzMessageComponent, SmzProgressBarComponent, SmzToolbarComponent, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 
 // export const ngxsModuleForFeatureDialogsState = NgxsModule.forFeature([DialogsState]);
 
@@ -50,26 +41,23 @@ import { MessageFromObservableContentComponent } from './features/message-from-o
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    DialogModule,
     // ngxsModuleForFeatureDialogsState,
-    TableModule,
-    ButtonModule,
-    MessageModule,
-    ProgressSpinnerModule,
+    SmzButtonComponent,
+    SmzToolbarComponent,
+    SmzMessageComponent,
     NgxSmzFormsModule,
     InjectContentAppModule,
     NgGroupByPipeModule,
     DynamicDialogModule,
-    ToolbarModule,
     SmzTemplatesPipeModule,
-    TooltipModule,
-    ProgressBarModule,
+    SmzTooltipDirective,
+    SmzProgressBarComponent,
     SafeContentPipeModule,
     NgxSmzTablesModule,
     NgxSmzDocumentsModule,
-    AutoFocusModule,
+    SmzAutoFocusDirective,
   ],
-  providers: [SmzDynamicDialogConfig, DynamicDialogConfig, DynamicDialogRef, ContextMenuService]
+  providers: [SmzDynamicDialogConfig, DynamicDialogConfig, DynamicDialogRef]
 })
 
 export class NgxSmzDialogsModule {

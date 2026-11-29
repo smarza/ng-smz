@@ -5,13 +5,12 @@ import mapValues from 'lodash-es/mapValues';
 const cloneDeepTyped = cloneDeep as <T>(value: T) => T;
 const groupByTyped = groupBy as <T>(collection: T[], iteratee: (item: T) => string) => Record<string, T[]>;
 const mapValuesTyped = mapValues as <T, U>(object: Record<string, T>, callback: (value: T) => U) => Record<string, U>;
-import { TreeNode } from 'primeng/api';
-import { ObjectUtils } from 'primeng/utils';
 import { SimpleEntity, SimpleNamedEntity, SimpleParentEntity } from '../../common/models/simple-named-entity';
 import { SmzTreeNode } from '../../modules/smz-trees/models/tree-node';
 import { SmzTreeGroupData, SmzTreeGroupNodeConfig, SmzTreeNestedData, SmzTreeOverridesConfig } from '../../modules/smz-trees/models/tree-state';
 import { FormGroupConfig } from '../smz-dialogs/dialog-input-conversion';
 import { cloneAndRemoveProperties, toSimpleNamedEntity } from '../../common/utils/utils';
+import { SmzObjectUtils, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 /*
     Checks if a string is null, undefined or empty
@@ -58,8 +57,8 @@ export function groupTreeNode(items: unknown[], endNode: SmzTreeGroupNodeConfig,
       const node: SmzTreeNode<unknown> = {
         ...group.nodeOverrides,
         type: group.type,
-        label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
-        key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
+        label:  SmzObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
+        key: SmzObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
         data:  item,
         children: [],
       };
@@ -71,7 +70,7 @@ export function groupTreeNode(items: unknown[], endNode: SmzTreeGroupNodeConfig,
 
   }
 
-  const grouped = groupByTyped(items, (i: unknown) => ObjectUtils.resolveFieldData(i, group.keyPropertyValue) as string);
+  const grouped = groupByTyped(items, (i: unknown) => SmzObjectUtils.resolveFieldData(i, group.keyPropertyValue) as string);
 
   mapValuesTyped(grouped, (uniques: unknown[]) => {
     const unique = cloneDeepTyped(uniques[0]) as Record<string, unknown>;
@@ -79,16 +78,16 @@ export function groupTreeNode(items: unknown[], endNode: SmzTreeGroupNodeConfig,
     const node: SmzTreeNode<unknown> = {
       ...group.nodeOverrides,
       type: group.type,
-      label: ObjectUtils.resolveFieldData(unique, group.labelProperty) as string,
-      key:  ObjectUtils.resolveFieldData(unique, group.keyPropertyValue) as string,
-      data:  ObjectUtils.resolveFieldData(unique, group.keyPropertyData) as unknown,
+      label: SmzObjectUtils.resolveFieldData(unique, group.labelProperty) as string,
+      key:  SmzObjectUtils.resolveFieldData(unique, group.keyPropertyValue) as string,
+      data:  SmzObjectUtils.resolveFieldData(unique, group.keyPropertyData) as unknown,
       children: group.group != null ?
         groupTreeNode(uniques, endNode, group.group) :
         uniques.map((x: unknown) => ({
           ...endNode.nodeOverrides,
           type: endNode.type,
-          label:  ObjectUtils.resolveFieldData(x, endNode.labelProperty) as string,
-          key: ObjectUtils.resolveFieldData(x, endNode.keyPropertyValue) as string,
+          label:  SmzObjectUtils.resolveFieldData(x, endNode.labelProperty) as string,
+          key: SmzObjectUtils.resolveFieldData(x, endNode.keyPropertyValue) as string,
           data: x,
           children: null
         })),
@@ -116,12 +115,12 @@ export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTree
         throw new Error('createTreeFromNestedData(): You cannot provide an children null.');
       }
 
-      const children: TreeNode<SimpleNamedEntity>[] = [];
+      const children: SmzUiTreeNode<SimpleNamedEntity>[] = [];
 
       nodeConfig.children.forEach(child => {
 
         if (child.group.makeChildrenAsGroup) {
-          const childKey = ObjectUtils.resolveFieldData(item, child.group.key) as string;
+          const childKey = SmzObjectUtils.resolveFieldData(item, child.group.key) as string;
 
           const childData = createTreeData(item, child, nodeConfig);
 
@@ -131,17 +130,17 @@ export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTree
             key: childKey,
             data: childData as SimpleNamedEntity,
             type: child.group.type,
-            children: createTreeNodes((ObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child),
-          } as TreeNode<SimpleNamedEntity>);
+            children: createTreeNodes((SmzObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child),
+          } as SmzUiTreeNode<SimpleNamedEntity>);
         }
         else {
-          children.push(...createTreeNodes((ObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child));
+          children.push(...createTreeNodes((SmzObjectUtils.resolveFieldData(item, child.key) as T[] | null) || [], child));
         }
 
       });
 
-      const label = ObjectUtils.resolveFieldData(item, nodeConfig.labelKey) as string;
-      const key = ObjectUtils.resolveFieldData(item, nodeConfig.valueKey) as string;
+      const label = SmzObjectUtils.resolveFieldData(item, nodeConfig.labelKey) as string;
+      const key = SmzObjectUtils.resolveFieldData(item, nodeConfig.valueKey) as string;
 
       const nodeData = createTreeData(item, nodeConfig, nodeConfig);
 
@@ -163,7 +162,7 @@ export function createTreeFromNestedData<T = unknown>(data: T[], config: SmzTree
 
 }
 
-function transformNodeOverride(config: SmzTreeOverridesConfig, item: unknown): Partial<TreeNode<unknown>> {
+function transformNodeOverride(config: SmzTreeOverridesConfig, item: unknown): Partial<SmzUiTreeNode<unknown>> {
 
   return {
     selectable: config.conditionalSelection(item),
@@ -194,7 +193,7 @@ export function groupSimpleParentEntity<TInput extends { parentId: TResponse, da
   const keyPropertyValue = 'parentId';
   const result: SimpleParentEntity<TResponse>[] = [];
 
-  const grouped = groupByTyped(items, (i: TInput) => ObjectUtils.resolveFieldData(i, keyPropertyValue) as string);
+  const grouped = groupByTyped(items, (i: TInput) => SmzObjectUtils.resolveFieldData(i, keyPropertyValue) as string);
 
   mapValuesTyped(grouped, (uniques: TInput[]) => {
     const unique = cloneDeepTyped(uniques[0]) as TInput;
@@ -212,7 +211,7 @@ export function groupSimpleParentEntity<TInput extends { parentId: TResponse, da
   return result;
 }
 
-export function arrayToTreeNodeWithRoot(items: unknown[], endNode: SmzTreeGroupNodeConfig, rootName: string, overrides: Partial<TreeNode<unknown>> = {}): SmzTreeNode<unknown>[] {
+export function arrayToTreeNodeWithRoot(items: unknown[], endNode: SmzTreeGroupNodeConfig, rootName: string, overrides: Partial<SmzUiTreeNode<unknown>> = {}): SmzTreeNode<unknown>[] {
 
   const rootNode: { type: string; label: string; key: string; data: null; children: SmzTreeNode<unknown>[] } = {
     ...overrides,
@@ -229,8 +228,8 @@ export function arrayToTreeNodeWithRoot(items: unknown[], endNode: SmzTreeGroupN
     const node: SmzTreeNode<unknown> = {
       ...endNode.nodeOverrides,
       type: endNode.type,
-      label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
-      key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
+      label:  SmzObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
+      key: SmzObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
       data:  item,
       children: null,
     };
@@ -249,8 +248,8 @@ export function arrayToTreeNode(items: unknown[], endNode: SmzTreeGroupNodeConfi
     const node: SmzTreeNode<unknown> = {
       ...endNode.nodeOverrides,
       type: endNode.type,
-      label:  ObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
-      key: ObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
+      label:  SmzObjectUtils.resolveFieldData(item, endNode.labelProperty) as string,
+      key: SmzObjectUtils.resolveFieldData(item, endNode.keyPropertyValue) as string,
       data:  item,
       children: null,
     };

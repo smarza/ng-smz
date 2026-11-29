@@ -1,0 +1,36 @@
+{
+ "viewport": 768,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "[data-testid=\"conditional-content\"] > smz-dialog-content-manager > div > div > div",
+   "cls": "grid grid-cols-12 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 22.4,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"conditional\"]",
+   "cls": "w-full lg:w-6/12 xl:w-8/12",
+   "fx": 0,
+   "fw": 1,
+   "py": 359.8,
+   "h": 180.4,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"conditional-content\"]",
+   "cls": "",
+   "fx": 0.0013,
+   "fw": 0.9974,
+   "py": 54,
+   "h": 64.4,
+   "pl": 21,
+   "pr": 21
+  }
+ ]
+}

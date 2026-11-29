@@ -1,7 +1,7 @@
-import { MenuItem } from 'primeng/api';
 import { SmzCardActions } from '../../modules/smz-cards/models/smz-cards-state';
 import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { SmzCardsBuilder } from './state-builder';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export class SmzCardsMenuBuilder<TData> {
   public items: SmzMenuItem[] = [];
@@ -104,7 +104,7 @@ export class SmzMenuItemCardsBuilder<TData> {
     return this;
   }
 
-  public addTransformRule(callback: (item: TData) => Partial<MenuItem>): SmzMenuItemCardsBuilder<TData> {
+  public addTransformRule(callback: (item: TData) => Partial<SmzUiMenuItem>): SmzMenuItemCardsBuilder<TData> {
     this.menuItem.transforms.push(callback);
     return this;
   }

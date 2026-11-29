@@ -101,23 +101,23 @@
 }
 
 .smz-document-text-base {
-  font-size: 1em;
-  line-height: 1.5em;
+  font-size: var(--smz-document-text-base-font-size, 1em);
+  line-height: var(--smz-document-text-base-line-height, 1.5em);
 }
 
 .smz-document-text-xs {
-  font-size: 0.75em;
-  line-height: 1em;
+  font-size: var(--smz-document-text-xs-font-size, 0.75em);
+  line-height: var(--smz-document-text-xs-line-height, 1em);
 }
 
 .smz-document-text-lg {
-  font-size: 1.125em;
-  line-height: 1.75em;
+  font-size: var(--smz-document-text-lg-font-size, 1.125em);
+  line-height: var(--smz-document-text-lg-line-height, 1.75em);
 }
 
 .smz-document-text-2xl {
-  font-size: 1.5em;
-  line-height: 2em;
+  font-size: var(--smz-document-text-2xl-font-size, 1.5em);
+  line-height: var(--smz-document-text-2xl-line-height, 2em);
 }
 
 .smz-document-border::after {
@@ -125,9 +125,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -148,9 +148,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-right: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-right: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -159,9 +159,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-left: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-left: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -170,9 +170,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-top: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-top: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -181,10 +181,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-left: solid 1px #424242;
-  border-right: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-left: solid var(--smz-document-cell-border-width, 1px);
+  border-right: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -193,10 +193,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-top: solid 1px #424242;
-  border-bottom: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-top: solid var(--smz-document-cell-border-width, 1px);
+  border-bottom: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -205,11 +205,11 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-top: solid 1px #424242;
-  border-left: solid 1px #424242;
-  border-right: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-top: solid var(--smz-document-cell-border-width, 1px);
+  border-left: solid var(--smz-document-cell-border-width, 1px);
+  border-right: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -218,11 +218,11 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-bottom: solid 1px #424242;
-  border-left: solid 1px #424242;
-  border-right: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-bottom: solid var(--smz-document-cell-border-width, 1px);
+  border-left: solid var(--smz-document-cell-border-width, 1px);
+  border-right: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -231,10 +231,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-bottom: solid 1px #424242;
-  border-right: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-bottom: solid var(--smz-document-cell-border-width, 1px);
+  border-right: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -243,10 +243,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-bottom: solid 1px #424242;
-  border-left: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-bottom: solid var(--smz-document-cell-border-width, 1px);
+  border-left: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
 }
 
@@ -255,8 +255,19 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: -1px;
-  bottom: -1px;
-  border-bottom: solid 1px #424242;
+  right: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  bottom: calc(var(--smz-document-cell-border-width, 1px) * -1);
+  border-bottom: solid var(--smz-document-cell-border-width, 1px);
   pointer-events: none;
+}
+/*
+ * Cor da borda das células: a célula lê o token (ela mesma não tem borda) e o contorno, desenhado no ::after,
+ * herda dela. Fica no fim do arquivo para valer sobre o atalho `border` de cada variação.
+ */
+[class*="smz-document-border"] {
+  border-color: var(--smz-document-cell-border-color, #424242);
+}
+
+[class*="smz-document-border"]::after {
+  border-color: inherit;
 }

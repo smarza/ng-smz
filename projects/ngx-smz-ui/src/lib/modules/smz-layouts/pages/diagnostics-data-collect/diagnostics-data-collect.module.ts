@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
 import { NgxSmzFormsModule } from '../../../smz-forms/smz-forms.module';
 import { SmzRouteData } from '../../core/models/route-layout-data';
 import { DiagnosticsDataCollectComponent } from './diagnostics-data-collect.component';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 const data: SmzRouteData = {
   layout: {
@@ -31,7 +31,7 @@ export const routerModuleForChildDiagnosticsDataCollectModule = RouterModule.for
   imports: [
     CommonModule,
     routerModuleForChildDiagnosticsDataCollectModule,
-    ButtonModule,
+    SmzButtonComponent,
     NgxSmzFormsModule,
   ],
   exports: []

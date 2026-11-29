@@ -3,14 +3,12 @@ import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@an
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { NgxsModule } from '@ngxs/store';
-import { NgxSmzFaqsModule, NgxSmzUiModule, buildState, provideSmzCoreLogging } from '@ngx-smz/core';
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { NgxSmzFaqsModule, NgxSmzUiModule, SMZ_GALLERY_ENTRIES, buildState, provideSmzCoreLogging } from '@ngx-smz/core';
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
 
 import { routes } from './app.routes';
 import { UiBuilder } from './globals/smz-ui-config-builder';
-import { provideSmzLayoutLogging } from '@ngx-smz/layout';
+import { SMZ_LAYOUT_GALLERY_ENTRIES, provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
 import { smzFaqsDemoConfig } from './pages/demos/faqs/faqs-demo.config';
@@ -31,14 +29,10 @@ export const appConfig: ApplicationConfig = {
     ),
     provideRouter(routes),
     provideAnimationsAsync(),
-    providePrimeNG({
-      theme: {
-        preset: Aura,
-        options: { darkModeSelector: '.app-dark' }
-      },
-    }),
     provideSmzCoreLogging(() => [{ logging: appLoggingCore }]),
     provideSmzLayoutLogging(() => [{ logging: appLoggingLayout }]),
+    // Peças da casca de @ngx-smz/layout na galeria do Design System.
+    { provide: SMZ_GALLERY_ENTRIES, multi: true, useValue: SMZ_LAYOUT_GALLERY_ENTRIES },
     importProvidersFrom(
       // Keep this group order: Ui → forRoot → router plugin → feature modules
       NgxSmzUiModule.forRoot(UiBuilder),

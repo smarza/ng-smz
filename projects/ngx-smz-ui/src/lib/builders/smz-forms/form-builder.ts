@@ -24,8 +24,6 @@ export class SmzFormBuilder<TResponse> {
     formId: generateGUID(),
     groups: [],
     template: {
-      extraSmall: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
-      small: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
       ...this.defaultConfig?.forms?.formTemplates
     },
     behaviors: {

@@ -1,0 +1,36 @@
+{
+ "viewport": 992,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "[data-testid=\"builtin-buttons-content\"] > smz-dialog-content-manager > div > div > div",
+   "cls": "grid grid-cols-12 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 0,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"builtin-buttons\"]",
+   "cls": "w-full lg:w-6/12 xl:w-8/12",
+   "fx": 0.25,
+   "fw": 0.5,
+   "py": 371,
+   "h": 158,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"builtin-buttons-content\"]",
+   "cls": "",
+   "fx": 0.002,
+   "fw": 0.996,
+   "py": 54,
+   "h": 42,
+   "pl": 21,
+   "pr": 21
+  }
+ ]
+}

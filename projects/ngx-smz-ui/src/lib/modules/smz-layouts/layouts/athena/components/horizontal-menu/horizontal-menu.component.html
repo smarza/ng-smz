@@ -11,25 +11,23 @@
                   @case (false) {
                     <li class="layout-root-menuitem" [ngClass]="{ 'active-menuitem' : item.expanded }">
                       <div class="layout-menuitem-root-text clickable" menuItemAction [item]="item" [parent]="null" [breadcrumbs]="true" (collapse)="collapseAll(menu)">{{ item.label }}</div>
-                      <a class="p-ripple" menuItemAction [item]="item" [parent]="null" [breadcrumbs]="true" (collapse)="collapseAll(menu)" [tabindex]="itemIndex" [ngClass]="{ 'active-first-route': route.url | urlChecker : item.routerLink }">
+                      <a smzRipple menuItemAction [item]="item" [parent]="null" [breadcrumbs]="true" (collapse)="collapseAll(menu)" [tabindex]="itemIndex" [ngClass]="{ 'active-first-route': route.url | urlChecker : item.routerLink }">
                         @if (item.icon) {
                           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
                         }
                         <span>{{ item.label }}</span>
-                        <span class="p-ink"></span>
                       </a>
                     </li>
                   }
                   @case (true) {
                     <li class="layout-root-menuitem" [ngClass]="{ 'active-menuitem' : item.expanded }">
                       <div class="layout-menuitem-root-text">{{ item.label }}</div>
-                      <a class="p-ripple" [tabindex]="itemIndex" (click)="toogleOnly(item, menu)">
+                      <a smzRipple [tabindex]="itemIndex" (click)="toogleOnly(item, menu)">
                         @if (item.icon) {
                           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
                         }
                         <span>{{ item.label }}</span>
-                        <i class="pi pi-fw pi-angle-down layout-menuitem-toggler"></i>
-                        <span class="p-ink"></span>
+                        <i class="fa-solid fa-fw fa-angle-down layout-menuitem-toggler"></i>
                       </a>
                       <ul smz-ui-athena-horizontal-menu-node [item]="item" [currentUrl]="route.url" role="menu" style="z-index: 100;" (collapse)="collapseAll(menu)"></ul>
                     </li>

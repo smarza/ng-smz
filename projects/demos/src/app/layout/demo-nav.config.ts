@@ -20,6 +20,7 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
     items: [
       { path: '', label: 'Início' },
       { path: 'login-return', label: 'Login return' },
+      { path: 'design-system/gallery', label: 'Design System: galeria' },
     ],
   },
   {
@@ -51,8 +52,11 @@ export const DEMO_NAV_SECTIONS: DemoNavSection[] = [
       // { path: 'svg', label: 'SVG' },
       { path: 'table', label: 'Table' },
       { path: 'timeline', label: 'Timeline' },
-      // { path: 'toast', label: 'Toast' },
+      { path: 'toast', label: 'Toast' },
+      { path: 'tooltip', label: 'Tooltip' },
       { path: 'tree', label: 'Tree' },
+      { path: 'ui-kit', label: 'UI Kit (novo)' },
+      { path: 'ui-kit-extras', label: 'UI Kit (extras)' },
       // { path: 'tree-with-details', label: 'Tree With Details' },
       // { path: 'ui-block', label: 'UI Block' },
       // { path: 'ui-guides', label: 'UI Guides' },

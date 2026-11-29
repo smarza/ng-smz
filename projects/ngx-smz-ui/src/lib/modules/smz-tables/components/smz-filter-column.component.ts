@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, ChangeDetectorRef, Component, ContentChildren, ElementRef, Input, QueryList, Renderer2, TemplateRef, ViewChild, OnDestroy } from '@angular/core';
-import { PrimeTemplate } from 'primeng/api';
-import { ColumnFilter } from 'primeng/table';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
+import { ColumnFilter, isInsideCdkOverlay } from '../ui-table/ui-table';
 
 @Component({
   selector: 'smz-column-filter',
@@ -15,17 +15,18 @@ import { ColumnFilter } from 'primeng/table';
       [showAddButton]="showAddButton"
       [showMatchModes]="showMatchModes"
       [showOperator]="showOperator"
+      [showApplyButton]="showApplyButton"
       [type]="type">
       <!-- TODO: [showTime]="showTime" -->
 
       @if (headerTemplate) {
-        <ng-template pTemplate="header">
+        <ng-template smzTemplate="header">
           <ng-container *ngTemplateOutlet="headerTemplate"></ng-container>
         </ng-template>
       }
 
       @if (filterTemplate) {
-        <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+        <ng-template smzTemplate="filter" let-value let-filter="filterCallback">
           <ng-container *ngTemplateOutlet="filterTemplate; context: { $implicit: value, filter: filter }"></ng-container>
         </ng-template>
       }
@@ -36,7 +37,7 @@ import { ColumnFilter } from 'primeng/table';
 })
 
 export class SmzColumnFilterComponent implements AfterContentInit, OnDestroy {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @ViewChild(ColumnFilter) public columnFilter: ColumnFilter;
   @Input() public currency: string;
   @Input() public display = 'menu';
@@ -45,6 +46,8 @@ export class SmzColumnFilterComponent implements AfterContentInit, OnDestroy {
   @Input() public showAddButton = true;
   @Input() public showMatchModes = true;
   @Input() public showOperator = true;
+  /** Padrao `false`: todos os filtros de coluna do smz aplicam na hora (sem botao "Aplicar"), de forma consistente. */
+  @Input() public showApplyButton = false;
   @Input() public type = 'text';
   @Input() public showTime = false;
   public documentClickListener: any;
@@ -95,7 +98,7 @@ export class SmzColumnFilterComponent implements AfterContentInit, OnDestroy {
   }
 
   public isOutsideClicked(event): boolean {
-    return !(this.columnFilter.overlay.isSameNode(event.target) || this.columnFilter.overlay.contains(event.target));
+    return !(isInsideCdkOverlay(event) || this.columnFilter.overlay.isSameNode(event.target) || this.columnFilter.overlay.contains(event.target));
   }
 
   public hide(): void {

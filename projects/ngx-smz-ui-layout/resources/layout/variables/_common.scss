@@ -1,20 +1,24 @@
+/*
+ * Variáveis herdadas, mantidas para o CSS dos apps que ainda as lê. A casca não as lê mais: `layout.scss` usa os
+ * tokens `--smz-layout-*` e os semânticos `--smz-*`. Redefinir uma delas no app não muda mais a casca.
+ */
 :root {
-    --primary-color: var(--p-primary-color);
-    --primary-contrast-color: var(--p-primary-contrast-color);
-    --text-color: var(--p-text-color);
-    --text-color-secondary: var(--p-text-muted-color);
-    --surface-border: var(--p-content-border-color);
-    --surface-card: var(--p-content-background);
-    --surface-hover: var(--p-content-hover-background);
-    --surface-overlay: var(--p-overlay-popover-background);
-    --transition-duration: var(--p-transition-duration);
-    --maskbg: var(--p-mask-background);
-    --content-border-radius: var(--p-content-border-radius);
-    --layout-section-transition-duration: 0.2s;
-    --element-transition-duration: var(--p-transition-duration);
-    --focus-ring-width: var(--p-focus-ring-width);
-    --focus-ring-style: var(--p-focus-ring-style);
-    --focus-ring-color: var(--p-focus-ring-color);
-    --focus-ring-offset: var(--p-focus-ring-offset);
-    --focus-ring-shadow: var(--p-focus-ring-shadow);
+    --primary-color: rgb(var(--smz-color-primary));
+    --primary-contrast-color: rgb(var(--smz-color-on-primary));
+    --text-color: rgb(var(--smz-color-fg));
+    --text-color-secondary: rgb(var(--smz-color-fg-muted));
+    --surface-border: rgb(var(--smz-color-line));
+    --surface-card: rgb(var(--smz-color-surface-1));
+    --surface-hover: rgb(var(--smz-color-surface-3));
+    --surface-overlay: rgb(var(--smz-color-surface-2));
+    --transition-duration: var(--smz-duration);
+    --maskbg: var(--smz-layout-mask-background, rgb(0 0 0 / 0.4));
+    --content-border-radius: var(--smz-radius-card);
+    --layout-section-transition-duration: var(--smz-layout-duration, 0.2s);
+    --element-transition-duration: var(--smz-duration);
+    --focus-ring-width: var(--smz-layout-focus-ring-width, 2px);
+    --focus-ring-style: solid;
+    --focus-ring-color: var(--smz-layout-focus-outline-color, var(--smz-focus));
+    --focus-ring-offset: 2px;
+    --focus-ring-shadow: var(--smz-layout-focus-shadow, none);
 }

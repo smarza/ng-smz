@@ -1,8 +1,8 @@
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { TreeNode } from 'primeng/api';
 
 export namespace TreeHelpers {
-  export function synchronizeTrees(destinationTrees: TreeNode[], sourceTrees: TreeNode[]): void {
+  export function synchronizeTrees(destinationTrees: SmzUiTreeNode[], sourceTrees: SmzUiTreeNode[]): void {
     for (const destinationTree of destinationTrees) {
       const sourceRoot = sourceTrees.find(x => x.key === destinationTree.key);
       if (sourceRoot != null) {
@@ -21,7 +21,7 @@ export namespace TreeHelpers {
     }
   }
 
-  export function findTreeNodeByKey<T>(nodes: TreeNode<T>[] | undefined, key: string): TreeNode<T> | null {
+  export function findTreeNodeByKey<T>(nodes: SmzUiTreeNode<T>[] | undefined, key: string): SmzUiTreeNode<T> | null {
     if (!nodes) return null; // Se não há nós, retorna nulo
 
     for (const node of nodes) {
@@ -40,7 +40,7 @@ export namespace TreeHelpers {
     return null;
   }
 
-  export function findTreeNodeDataByKey<T>(nodes: TreeNode<T>[] | undefined, key: string): T | null {
+  export function findTreeNodeDataByKey<T>(nodes: SmzUiTreeNode<T>[] | undefined, key: string): T | null {
     if (!nodes) return null; // Se não há nós, retorna nulo
 
     for (const node of nodes) {
@@ -59,8 +59,8 @@ export namespace TreeHelpers {
     return null;
   }
 
-  export function findTreeNodesByKeys<T>(nodes: TreeNode<T>[] | undefined, keys: string[]): TreeNode<T>[] {
-    let foundNodes: TreeNode<T>[] = [];
+  export function findTreeNodesByKeys<T>(nodes: SmzUiTreeNode<T>[] | undefined, keys: string[]): SmzUiTreeNode<T>[] {
+    let foundNodes: SmzUiTreeNode<T>[] = [];
 
     if (!nodes) return foundNodes; // Se não há nós, retorna o array vazio
 
@@ -77,7 +77,7 @@ export namespace TreeHelpers {
     return foundNodes;
   }
 
-  export function findTreeNodesDataByKeys<T>(nodes: TreeNode<T>[] | undefined, keys: string[]): T[] {
+  export function findTreeNodesDataByKeys<T>(nodes: SmzUiTreeNode<T>[] | undefined, keys: string[]): T[] {
     let foundNodes: T[] = [];
 
     if (!nodes) return foundNodes; // Se não há nós, retorna o array vazio

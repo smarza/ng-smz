@@ -2,7 +2,7 @@
 import { SmzTreeSourceTransform } from '../../modules/smz-trees/models/tree-state';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzDataSourceTreeBuilder } from './data-source-tree-builder';
-import { TreeNode } from 'primeng/api';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export class SmzPropertyBasedDataSourceTreeBuilder<TBuilder> extends SmzBuilderUtilities<SmzPropertyBasedDataSourceTreeBuilder<TBuilder>> {
   protected override that = this;
@@ -87,9 +87,9 @@ export class SmzPropertyBasedDataSourceTreeBuilder<TBuilder> extends SmzBuilderU
 
     if (this.configRef !== null && this.configRef !== undefined) {
 
-      this.contentRef.dataTransform = (options: unknown[]): TreeNode[] => {
+      this.contentRef.dataTransform = (options: unknown[]): SmzUiTreeNode[] => {
 
-        // Mapeia cada item do array para um TreeNode usando createTreeFromPropertyBasedConfig
+        // Mapeia cada item do array para um SmzUiTreeNode usando createTreeFromPropertyBasedConfig
         const trees = options.map(item => createTreeFromPropertyBasedConfig(item, this.configRef)).filter(tree => tree !== null);
 
         return trees.length > 0 ? trees : [];
@@ -101,10 +101,10 @@ export class SmzPropertyBasedDataSourceTreeBuilder<TBuilder> extends SmzBuilderU
 
 }
 
-function createTreeFromPropertyBasedConfig(item: unknown, config: SmzTreePropertyBasedConfig): TreeNode | null {
+function createTreeFromPropertyBasedConfig(item: unknown, config: SmzTreePropertyBasedConfig): SmzUiTreeNode | null {
   if (!item || typeof item !== 'object') return null; // Garante que o item é um objeto
 
-  let rootNode: TreeNode = {};
+  let rootNode: SmzUiTreeNode = {};
 
   const rootNodeConfig = config.nodes.find(x => x.property === null);
 
@@ -124,7 +124,7 @@ function createTreeFromPropertyBasedConfig(item: unknown, config: SmzTreePropert
         // Para cada item na propriedade, cria um novo nó
         propertyValue.forEach(subItem => {
 
-          let childNode: TreeNode | null = null;
+          let childNode: SmzUiTreeNode | null = null;
 
           if (getTypeCallback !== null && getTypeCallback !== undefined) {
             childNode = buildNode(subItem, getTypeCallback(subItem), config); // Aqui usamos property ao invés de type para construir o nó
@@ -143,11 +143,11 @@ function createTreeFromPropertyBasedConfig(item: unknown, config: SmzTreePropert
   return rootNode;
 }
 
-function buildNode(item: unknown, type: string, config: SmzTreePropertyBasedConfig): TreeNode | null {
+function buildNode(item: unknown, type: string, config: SmzTreePropertyBasedConfig): SmzUiTreeNode | null {
   if (!item || typeof item !== 'object') return null;
 
-  // Cria um novo TreeNode sem levar em conta o type, apenas usa a labelProperty para o rótulo
-  const node: TreeNode = {
+  // Cria um novo SmzUiTreeNode sem levar em conta o type, apenas usa a labelProperty para o rótulo
+  const node: SmzUiTreeNode = {
     label: item[config.labelProperty] ?? 'Unknown',
     data: config.includeData ? item : undefined,
     type,
@@ -163,7 +163,7 @@ function buildNode(item: unknown, type: string, config: SmzTreePropertyBasedConf
       if (Array.isArray(items)) {
         items.forEach(subItem => {
 
-          let childNode: TreeNode | null = null;
+          let childNode: SmzUiTreeNode | null = null;
 
           if (configItem.getTypeCallback !== null && configItem.getTypeCallback !== undefined) {
             childNode = buildNode(subItem, configItem.getTypeCallback(subItem), config);
@@ -189,6 +189,6 @@ export interface SmzTreePropertyBasedConfig {
   nodes: {
     property: string;
     type: string;
-    getTypeCallback: (node: TreeNode) => string
+    getTypeCallback: (node: SmzUiTreeNode) => string
   }[]
 }

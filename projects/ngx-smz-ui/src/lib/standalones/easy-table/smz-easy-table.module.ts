@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
 import { SafeContentPipeModule } from '../../common/pipes/safe-html.pipe';
 import { NgxSmzMenuModule } from '../../modules/smz-menu/smz-menu.module';
 import { GlobalSearchComponent } from './components/common/global-search/global-search.component';
@@ -15,19 +13,18 @@ import { DesktopTableComponent } from './containers/desktop/desktop-table.compon
 import { SmzEasyTableComponent } from './containers/easy-table/smz-easy-table.component';
 import { MobileTableComponent } from './containers/mobile/mobile-table.component';
 import { SmzTableContentPipe } from './pipes/table-content.pipe';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
+import { SmzButtonComponent, SmzIconFieldComponent, SmzInputIconComponent, SmzInputTextDirective } from '@ngx-smz/ui-kit';
 
 @NgModule({
   imports: [
     CommonModule,
-    ButtonModule,
+    SmzButtonComponent,
     NgxSmzMenuModule,
     SafeContentPipeModule,
-    InputTextModule,
+    SmzInputTextDirective,
     FormsModule,
-    IconFieldModule,
-    InputIconModule
+    SmzIconFieldComponent,
+    SmzInputIconComponent
   ],
   exports: [
     SmzEasyTableComponent

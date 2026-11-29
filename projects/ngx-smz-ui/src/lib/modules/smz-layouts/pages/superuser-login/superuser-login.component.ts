@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { Component } from '@angular/core';
+import { Component, DOCUMENT, inject } from '@angular/core';
+import { SmzThemeService } from '@ngx-smz/ui-kit';
 import { SmzLoginBuilder } from '../../../../builders/smz-login/state-builder';
 import { SmzLoginState } from '../../features/login/login-state';
 import { GlobalInjector } from '../../../../common/services/global-injector';
@@ -8,6 +9,7 @@ import { LoginPayload } from '../../../rbk-utils/auth/auth.service';
 import { Store } from '@ngxs/store';
 import { SmzFormBuilder } from '../../../../builders/smz-forms/form-builder';
 import { AuthenticationActions } from '../../../../state/global/authentication/authentication.actions';
+import { smzLoginPageBackground } from '../../../../builders/smz-login/login-page-background';
 
 interface LoginData {
   tenant?: SimpleEntity<string>;
@@ -35,7 +37,8 @@ export class SuperuserLoginComponent {
     .setMessage('Entre com suas credenciais')
     .setLogoType('horizontal')
     .setLogoSize('large')
-    .setBackground('bg-black')
+    // Fundo histórico da página pronta; o token `login.page.background` vale assim que o app o configura.
+    .setBackground(smzLoginPageBackground('bg-black', inject(SmzThemeService).theme(), inject(DOCUMENT)))
     .setPayloadCallback((response: LoginData) => {
 
       let extraProperties: { [name: string]: string } = { };
@@ -59,7 +62,7 @@ export class SuperuserLoginComponent {
         .enableSubmitOnEnter()
         .disableFlattenResponse()
         .group()
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_SMALL', 12)
           .text(nameof<LoginData>('username'), 'Usuário Adminstrativo')
             .validators().required().input
             .group

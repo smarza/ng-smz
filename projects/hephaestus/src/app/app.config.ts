@@ -6,7 +6,7 @@ import ptBr from '@angular/common/locales/pt';
 import 'moment/locale/pt-br';
 import moment from 'moment';
 import { registerLocaleData } from '@angular/common';
-import { NgxSmzUiModule, buildState, LayoutUiActions, provideSmzEnvironment, PrimeConfigService, AuthenticationActions, AccessControlService, HephaestusProviderModule, MenuHelperService } from '@ngx-smz/core';
+import { NgxSmzUiModule, buildState, LayoutUiActions, provideSmzEnvironment, PrimeConfigService, AuthenticationActions, AuthenticationSelectors, AccessControlService, MenuHelperService } from '@ngx-smz/core';
 import { UiBuilder } from './global/smz-ui-config-builder';
 import { NgxsModule, Store } from '@ngxs/store';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
@@ -19,12 +19,9 @@ import { appLayoutState } from './layout/app.state';
 import { appLayout } from './layout/app.layout';
 import { provideHttpClient } from '@angular/common/http';
 import { withFetch } from '@angular/common/http';
-import { providePrimeNG } from 'primeng/config';
-import { HephaestusPreset } from './layout/app.theme';
 import { provideSmzCoreLogging } from '@ngx-smz/core';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
-import { smzHephaestusConfig } from './global/deprecated/smz-layouts.config';
 
 registerLocaleData(ptBr);
 moment.locale('pt-br');
@@ -41,7 +38,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
     provideHttpClient(withFetch()),
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: HephaestusPreset, options: { darkModeSelector: '.app-dark' } } }),
     importProvidersFrom(
       [
         // Não alterar a ordem desse grupo
@@ -49,8 +45,6 @@ export const appConfig: ApplicationConfig = {
 
         NgxsModule.forRoot(buildState(), { developmentMode: !environment.production }),
         NgxsRouterPluginModule.forRoot(),
-
-        HephaestusProviderModule.forRoot(smzHephaestusConfig),
       ]
     ),
     { provide: LOCALE_ID, useFactory: (): string => 'pt-BR' },
@@ -62,6 +56,11 @@ export const appConfig: ApplicationConfig = {
       .withTopbar(appTopbar)
       .withLayout(appLayout)
       .withLayoutState(appLayoutState)
+      // Sidebar no estilo do antigo `HephaestusLayout` (só ícones, rótulo e submenu ao lado), com as mesmas larguras.
+      .withMenu({ menuMode: 'slim', sidebarWidth: '300px', sidebarSlimWidth: '8rem' })
+      // Antigos `loader` e `toast` do `SmzLayoutsConfig`, agora montados pela casca.
+      .withLoader({ type: 'square', title: 'Carregando...', message: 'Aguarde por favor' })
+      .withToast({ position: 'bottom-right' })
       .withMenuAuthorization(() => {
         const accessControlService = inject(AccessControlService);
 
@@ -81,6 +80,8 @@ export const appConfig: ApplicationConfig = {
         avatar: undefined,
         placeholder: 'avatar-placeholder.png',
         label: 'Perfil do Usuário',
+        // Antigo `usernameProperty` do `SmzLayoutsConfig`.
+        username: store.select(AuthenticationSelectors.username),
         menuItems: [
           {
             label: 'Deslogar',

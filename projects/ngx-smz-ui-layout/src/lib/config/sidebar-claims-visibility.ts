@@ -1,6 +1,6 @@
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
-export type MenuItemWithClaims = MenuItem & { claims?: string[] };
+export type MenuItemWithClaims = SmzUiMenuItem & { claims?: string[] };
 
 /**
  * Clones the menu tree and sets `visible: false` where the host denies access via `hasClaim`.
@@ -8,9 +8,9 @@ export type MenuItemWithClaims = MenuItem & { claims?: string[] };
  * Layout shells only need `visible` / `isVisible`; authorization stays in the injected callback.
  */
 export function cloneMenuItemsWithClaimVisibility(
-  items: MenuItem[] | undefined,
+  items: SmzUiMenuItem[] | undefined,
   hasClaim: ((claims: string[]) => boolean) | undefined
-): MenuItem[] {
+): SmzUiMenuItem[] {
   if (items == null || items.length === 0) {
     return [];
   }
@@ -19,11 +19,11 @@ export function cloneMenuItemsWithClaimVisibility(
 }
 
 function cloneMenuItemWithClaimVisibility(
-  item: MenuItem,
+  item: SmzUiMenuItem,
   hasClaim: ((claims: string[]) => boolean) | undefined
-): MenuItem {
+): SmzUiMenuItem {
   const source = item as MenuItemWithClaims;
-  const cloned: MenuItem = {
+  const cloned: SmzUiMenuItem = {
     ...source,
     items: source.items?.map((child) => cloneMenuItemWithClaimVisibility(child, hasClaim))
   };

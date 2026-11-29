@@ -1,0 +1,36 @@
+{
+ "viewport": 768,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-multi-tables-demo > section:nth-of-type(1) > div > div > smz-ui-multi-tables > ui-tabs > ui-tab-panels > ui-tab-panel:nth-of-type(1) > smz-ui-table",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 519,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-multi-tables-demo > section:nth-of-type(2) > div > div > smz-ui-multi-tables > ui-tabs > ui-tab-panels > ui-tab-panel:nth-of-type(1) > smz-ui-table",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 359,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-multi-tables-demo > section:nth-of-type(1) > div > div > smz-ui-multi-tables > ui-tabs > ui-tab-panels > ui-tab-panel:nth-of-type(1) > smz-ui-table > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  }
+ ]
+}

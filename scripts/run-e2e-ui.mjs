@@ -12,17 +12,13 @@ const serverReadyTimeoutInMilliseconds = 120_000;
 const serverPollIntervalInMilliseconds = 1_000;
 
 const workspaceLibraries = [
+  'ngx-smz-ui-kit',
   'ngx-smz-ui',
   'ngx-smz-ui-layout',
-  'ngx-smz-ui-spec',
-  'ngx-smz-ui-spec-render',
-  'ngx-smz-ui-spec-host',
 ];
 
 const e2eApplications = [
   { projectName: 'demos', port: 4105 },
-  { projectName: 'ui-spec-demo', port: 4106 },
-  { projectName: 'e2e-builder-harness', port: 4107 },
 ];
 
 const startedServerProcesses = [];

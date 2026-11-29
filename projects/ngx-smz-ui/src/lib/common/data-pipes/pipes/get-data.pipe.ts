@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { ObjectUtils } from 'primeng/utils';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 @Pipe({
   name: 'getData',
@@ -18,7 +18,7 @@ export class SmzGetDataPipe implements PipeTransform {
       return { result: '' };
     }
 
-    const rawValue = ObjectUtils.resolveFieldData(data, field) as string;
+    const rawValue = SmzObjectUtils.resolveFieldData(data, field) as string;
 
     return { result: dataTransform != null ? dataTransform(rawValue, data, index) : String(rawValue) };
   }

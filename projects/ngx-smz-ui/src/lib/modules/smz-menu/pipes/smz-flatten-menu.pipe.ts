@@ -2,10 +2,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { cloneDeep } from 'lodash-es';
-import { MenuItem } from 'primeng/api';
 import { AuthenticationSelectors } from '../../../state/global/authentication/authentication.selectors';
 import { SmzMenuItem } from '../models/smz-menu-item';
 import { GlobalInjector } from '../../../common/services/global-injector';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Pipe({
   name: 'smzFlattenMenu',
@@ -18,13 +18,13 @@ export class SmzFlattenMenuPipe implements PipeTransform {
 
     if (menu == null || menu.length === 0) return null;
 
-    const result: MenuItem[] = [];
+    const result: SmzUiMenuItem[] = [];
     this.loop(result, menu, data);
 
     return result;
   }
 
-  private loop(result: MenuItem[], items: SmzMenuItem[], data: any): void {
+  private loop(result: SmzUiMenuItem[], items: SmzMenuItem[], data: any): void {
 
     items.forEach((item) => {
       const clonedItems = cloneDeep({ ...item, items: []});
@@ -43,7 +43,7 @@ export class SmzFlattenMenuPipe implements PipeTransform {
     });
   }
 
-  private applyMenuState(item: SmzMenuItem, data: any): MenuItem {
+  private applyMenuState(item: SmzMenuItem, data: any): SmzUiMenuItem {
 
     let items;
 

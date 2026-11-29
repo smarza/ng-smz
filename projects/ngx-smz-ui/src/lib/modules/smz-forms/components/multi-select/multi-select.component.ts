@@ -5,7 +5,7 @@ import { SmzMultiSelectControl } from '../../models/control-types';
 import { SmzFormsDropdownService } from '../../services/smz-forms-dropdown.service';
 import { SmzFormsVisibilityService } from '../../services/smz-forms-visibility.service';
 import { SmzDialogsVisibilityService } from '../../../smz-dialogs/services/smz-dialogs-visibility.service';
-import { MultiSelectChangeEvent } from 'primeng/multiselect';
+import { SmzMultiSelectChangeEvent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-multi-select',
@@ -34,9 +34,9 @@ export class MultiSelectComponent implements OnInit {
       }
     }
 
-    public emitChange(input: SmzMultiSelectControl<any>, formId: string, event: MultiSelectChangeEvent): void {
-      this.dropdownService.setValue(input, formId, event);
-      this.dialogVisibility.setValue(input as any, formId, event);
+    public emitChange(input: SmzMultiSelectControl<any>, formId: string, event: SmzMultiSelectChangeEvent): void {
+      this.dropdownService.setValue(input, formId, event as never);
+      this.dialogVisibility.setValue(input as any, formId, event as never);
       this.formsVisibility.setValue(input as any, formId, event);
     }
 

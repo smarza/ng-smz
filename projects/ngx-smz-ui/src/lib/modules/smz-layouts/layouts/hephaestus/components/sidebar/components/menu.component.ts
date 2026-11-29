@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, Input, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-hephaestus-menu-expandable-item',
@@ -10,8 +10,7 @@ import { MenuItem } from 'primeng/api';
         <a [tabindex]="index" (click)="item.expanded = !item.expanded;">
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
-          <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
-          <span class="p-ink"></span>
+          <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
         </a>
 
         @for (subItem of item.items | isVisible; track subItem; let subItemIndex = $index) {
@@ -33,7 +32,7 @@ import { MenuItem } from 'primeng/api';
 })
 
 export class HephaestusMenuExpandableItemComponent implements OnInit {
-  @Input() public item: MenuItem;
+  @Input() public item: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }
@@ -45,10 +44,9 @@ export class HephaestusMenuExpandableItemComponent implements OnInit {
   selector: 'smz-ui-hephaestus-menu-item',
   template: `
       <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : item.routerLink }">
-        <a class="p-ripple" [ngClass]="{ 'active-route': currentUrl | urlChecker : item.routerLink, 'opacity-50 hover:bg-inherit select-none focus:shadow-none cursor-default': item.disabled }" menuItemAction [item]="item" [parent]="parent" [breadcrumbs]="true" [tabindex]="index">
+        <a smzRipple [ngClass]="{ 'active-route': currentUrl | urlChecker : item.routerLink, 'opacity-50 hover:bg-inherit select-none focus:shadow-none cursor-default': item.disabled }" menuItemAction [item]="item" [parent]="parent" [breadcrumbs]="true" [tabindex]="index">
           <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
           <span class="layout-menuitem-text">{{ item.label }}</span>
-          <span class="p-ink"></span>
         </a>
 
         @for (subItem of item.items | isVisible; track subItem) {
@@ -61,8 +59,8 @@ export class HephaestusMenuExpandableItemComponent implements OnInit {
 })
 
 export class HephaestusMenuItemComponent implements OnInit {
-  @Input() public item: MenuItem;
-  @Input() public parent: MenuItem;
+  @Input() public item: SmzUiMenuItem;
+  @Input() public parent: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }
@@ -92,7 +90,7 @@ export class HephaestusMenuItemComponent implements OnInit {
 })
 
 export class HephaestusMenuNodeComponent implements OnInit {
-  @Input() public item: MenuItem;
+  @Input() public item: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }
@@ -107,15 +105,14 @@ export class HephaestusMenuNodeComponent implements OnInit {
       @switch (subItem | hasChild) {
         @case (false) {
           <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : subItem.routerLink }">
-            <a class="p-ripple" [tabindex]="subItemIndex" menuItemAction [item]="subItem" [parent]="parent" [breadcrumbs]="true">
+            <a smzRipple [tabindex]="subItemIndex" menuItemAction [item]="subItem" [parent]="parent" [breadcrumbs]="true">
               @if (subItem.icon != null) {
                 <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
               }
               @if (subItem.icon == null) {
-                <i class="layout-menuitem-icon pi pi-fw"></i>
+                <i class="layout-menuitem-icon fa-solid fa-fw"></i>
               }
               <span class="layout-menuitem-text">{{ subItem.label }}</span>
-              <span class="p-ink"></span>
             </a>
           </li>
         }
@@ -129,8 +126,8 @@ export class HephaestusMenuNodeComponent implements OnInit {
 })
 
 export class HephaestusMenuSlimNodeComponent implements OnInit {
-  @Input() public item: MenuItem;
-  @Input() public parent: MenuItem;
+  @Input() public item: SmzUiMenuItem;
+  @Input() public parent: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   constructor() { }

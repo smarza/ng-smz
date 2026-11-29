@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { cloneDeep } from 'lodash-es';
-import { ObjectUtils } from 'primeng/utils';
 import { SmzCardsBaseContext } from './smz-base-context';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export type SmzFlipCardStatus = 'front' | 'back';
 export interface SmzFlipCardContextState { key: string, status: SmzFlipCardStatus, timestamp: number }
@@ -41,14 +41,14 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
     const timestamp = new Date().getTime();
 
     data?.forEach(item => {
-      const key = ObjectUtils.resolveFieldData(item, this.propertyPath);
+      const key = SmzObjectUtils.resolveFieldData(item, this.propertyPath);
 
       let status: SmzFlipCardStatus = 'front';
 
       // Se houver statusDataProperty então o card pode iniciar em estados diferentes de frontal.
       if (this.statusDataProperty) {
         // Pega no dado a propriedade booleana chave que define se o card deverá iniciar virado ou não
-        const value = ObjectUtils.resolveFieldData(item, this.statusDataProperty);
+        const value = SmzObjectUtils.resolveFieldData(item, this.statusDataProperty);
 
         if (value != null) {
           status = value == true ? 'back' : 'front';
@@ -88,14 +88,14 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
     const timestamp = new Date().getTime();
 
     data?.forEach(item => {
-      const key = ObjectUtils.resolveFieldData(item, this.propertyPath);
+      const key = SmzObjectUtils.resolveFieldData(item, this.propertyPath);
 
       let status: SmzFlipCardStatus = 'front';
 
       // Se houver statusDataProperty então o card pode iniciar em estados diferentes de frontal.
       if (this.statusDataProperty) {
         // Pega no dado a propriedade booleana chave que define se o card deverá iniciar virado ou não
-        const value = ObjectUtils.resolveFieldData(item, this.statusDataProperty);
+        const value = SmzObjectUtils.resolveFieldData(item, this.statusDataProperty);
 
         if (value != null) {
           status = value == true ? 'back' : 'front';
@@ -123,7 +123,7 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
   }
 
   public flip(data: any): SmzFlipCardChanges {
-    const key = ObjectUtils.resolveFieldData(data, this.propertyPath);
+    const key = SmzObjectUtils.resolveFieldData(data, this.propertyPath);
     const entity = this.state.find(x => x.key === key);
     let backCount = this.state.filter(x => x.status == 'back').length;
 
@@ -163,13 +163,13 @@ export class SmzFlipCardContext extends SmzCardsBaseContext {
   }
 
   public getFlipContext(data: any): SmzFlipCardContextState {
-    const key = ObjectUtils.resolveFieldData(data, this.propertyPath);
+    const key = SmzObjectUtils.resolveFieldData(data, this.propertyPath);
     const entity = this.state.find(x => x.key === key);
     return entity;
   }
 
   public getFlipState(data: any): SmzFlipCardStatus {
-    const key = ObjectUtils.resolveFieldData(data, this.propertyPath);
+    const key = SmzObjectUtils.resolveFieldData(data, this.propertyPath);
     const entity = this.state.find(x => x.key === key);
     return entity.status;
   }

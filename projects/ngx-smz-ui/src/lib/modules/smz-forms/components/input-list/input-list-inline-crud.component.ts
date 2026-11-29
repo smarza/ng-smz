@@ -9,7 +9,7 @@ import { MustBeUnique } from '../../../../../lib/common/utils/custom-validations
   template: `
     @if (form != null) {
       <smz-form-group #formComponent [config]="form" clickStopPropagation></smz-form-group>
-      <button pButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="pi pi-check" label="Confirmar" styleClass="mr-2"></button>
+      <button smzButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="fa-solid fa-check" label="Confirmar" styleClass="mr-2"></button>
     }
     `,
   standalone: false
@@ -32,7 +32,7 @@ export class InputListInlineCrudComponent implements OnInit {
       propertyName: 'name', name: 'nome', type: SmzControlType.TEXT, hideName: true,
       validatorsPreset: { isRequired: true },
       advancedSettings: { validators: [MustBeUnique(this.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse dado.' }] },
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       defaultValue: this.defaultValue as string | undefined,
     };
 
@@ -52,7 +52,7 @@ export class InputListInlineCrudComponent implements OnInit {
         {
           name: '', showName: false,
           children: [input ?? textInput],
-          template: { large: { row: 'col-12' } }
+          template: { large: { row: 12 } }
         }
       ],
     };

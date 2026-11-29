@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { DynamicDialogRef } from 'primeng/dynamicdialog';
+import { SmzDialogRef } from '@ngx-smz/ui-kit';
 
 @Injectable({providedIn: 'root'})
 export class DialogCrudStateService {
-  public ref: DynamicDialogRef;
+  public ref: SmzDialogRef;
 }

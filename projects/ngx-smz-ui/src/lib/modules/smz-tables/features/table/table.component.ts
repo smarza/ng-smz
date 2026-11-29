@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, guard-for-in, no-cond-assign */
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, EventEmitter, HostBinding, Input, OnChanges, OnInit, Output, QueryList, SimpleChanges, TemplateRef, ViewChild, OnDestroy, AfterViewInit } from '@angular/core';
-import { PrimeTemplate, FilterMetadata } from 'primeng/api';
 import { SmzContentType, SmzExportableContentType } from '../../models/content-types';
 import { SmzFilterType } from '../../models/filter-types';
 import { SmzTableState, SmzTableContext, SmzTableViewportStateData } from '../../models/table-state';
 import { SmzTableColumn } from '../../models/table-column';
+import { hasFooter } from '../../models/table-footer';
 import { SmzEditableType } from '../../models/editable-types';
 import { TableEditableService } from '../../services/table-editable.service';
 import { TableFormsService } from '../../services/table-forms.service';
-// import { Table } from '../../../prime/table/table';
 import { shorten, uuidv4 } from '../../../../common/utils/utils';
 import { TableHelperService } from '../../services/table-helper.service';
 import { SmzExportableColumn, SmzExportDialogData } from '../../../smz-export-dialog/smz-export-dialog.model';
@@ -20,12 +19,12 @@ import { SmzExcelsBuilder } from '../../../../builders/smz-excels/excels-builder
 import { SmzExcelState } from '../../../smz-excels/models/smz-excel-table';
 import { AuthenticationSelectors } from '../../../../state/global/authentication/authentication.selectors';
 import { SmzExcelFontDefinitions, SmzExcelThemeDefinitions } from '../../../smz-excels/models/smz-excel-definitions';
-import { ObjectUtils } from 'primeng/utils';
 import { isBoolean } from 'lodash-es';
 import { ApplicationActions } from '../../../../state/global/application/application.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
-import { Table } from 'primeng/table';
+import { Table } from '../../ui-table/ui-table';
 import { buildSmzTableTestId, resolveSmzTableRowId } from '../../models/smz-table-test-ids';
+import { SmzFilterMetadata, SmzObjectUtils, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-table',
@@ -37,7 +36,7 @@ import { buildSmzTableTestId, resolveSmzTableRowId } from '../../models/smz-tabl
 export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentInit, OnChanges, OnDestroy {
   public uiConfig = GlobalInjector.config;
   public tableKey = uuidv4();
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @ViewChild('dt') public table: Table<any>;
   @ViewChild('columnMultiselect') public columnMultiselect: any;
   @Input() public state: SmzTableState;
@@ -50,6 +49,8 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   @Output() public selectionChange: EventEmitter<any> = new EventEmitter<any>();
+  /** Validade da tabela (selecao obrigatoria). O `state` pode ser substituido por uma copia internamente, entao a validade tambem sai por aqui. */
+  @Output() public validChange: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Output() public filterChange: EventEmitter<any> = new EventEmitter<any>();
   @Output() public columnVisibilityChange: EventEmitter<string[]> = new EventEmitter<string[]>();
   @Output() public create: EventEmitter<any> = new EventEmitter<any>();
@@ -64,7 +65,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   public emptyActionsTemplate: TemplateRef<any>;
   public emptyStateTemplate: TemplateRef<any>;
   public rowContentTemplate: TemplateRef<any>;
-  public selectedItems: any[];
+  public selectedItems: any;
   public selectedColumns: SmzTableColumn[] = [];
   public showSkeleton = false;
   public documentClickListener = null;
@@ -168,7 +169,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
       return;
     }
 
-    const globalFilter = viewportData.filters?.['global'] as FilterMetadata;
+    const globalFilter = viewportData.filters?.['global'] as SmzFilterMetadata;
 
     if (globalFilter != null) {
       this.globalSearchInput = globalFilter.value;
@@ -210,7 +211,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   public updateGlobalFilter(value: string): void {
-    this.table.filterGlobal(value, 'contains');
+    this.table.filterGlobal(value, this.state.caption?.globalFilter?.matchMode === 'allWords' ? 'containsAllWords' : 'contains');
   }
 
   public updateColumnsVisibility(triggerViewport: boolean): void {
@@ -332,7 +333,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     this.globalSearchInput = '';
     this.table.clear();
 
-    const globalFilter = state.data.filters['global'] as FilterMetadata;
+    const globalFilter = state.data.filters['global'] as SmzFilterMetadata;
     // Global Filter
     if (globalFilter != null) {
       this.globalSearchInput = globalFilter.value;
@@ -425,8 +426,10 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
       if (newState != null) {
 
         if (!newState.caption?.rowSelection?.isButtonVisible) {
-          this.selectedItems = [];
+          this.selectedItems = newState.caption?.rowSelection?.mode === 'single' ? null : [];
         }
+
+        newState.caption?.rowSelection?.attach?.({ clear: () => this.clearSelection(), get: () => this.selectedItems });
 
         // Se estiver com a validação desligada, considerar tabela como válida
         this.state.isValid = newState.caption.rowSelection.validationMode === 'none';
@@ -746,7 +749,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
 
   private resolveData(data: any, field: string): { result: string } {
     if (data == null) return { result: '' };
-    return { result: ObjectUtils.resolveFieldData(data, field) };
+    return { result: SmzObjectUtils.resolveFieldData(data, field) };
   }
 
   public onRowSelection(context: SmzTableContext): void {
@@ -774,7 +777,27 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     }
   }
 
-  public emitSelection(event: any[]): void {
+  /** Arrow function: ui-table calls it detached as `rowSelectable({ data, index })` */
+  public rowSelectable = (event: { data: any }): boolean => this.isRowSelectable(event.data);
+
+  public isRowSelectable(item: any): boolean {
+    const isSelectable = this.state?.caption?.rowSelection?.isRowSelectable;
+    return isSelectable == null ? true : isSelectable(item);
+  }
+
+  public hasFooter = hasFooter;
+
+  /**
+   * Clears the row selection (multiple or single mode) and notifies the selection callback and output.
+   * Also available through `SmzTableSelectionHandle.clear()`.
+   */
+  public clearSelection(): void {
+    this.selectedItems = this.state?.caption?.rowSelection?.mode === 'single' ? null : [];
+    this.emitSelection(this.selectedItems);
+    this.cdr.markForCheck();
+  }
+
+  public emitSelection(event: any): void {
     this.selectionChange.emit(event);
 
     if (this.state.caption.rowSelection.isEnabled) {
@@ -784,12 +807,14 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
     }
 
     if (this.state.caption.rowSelection.validationMode === 'required') {
-      this.state.isValid = event.length > 0;
+      this.state.isValid = Array.isArray(event) ? event.length > 0 : event != null;
+      this.validChange.emit(this.state.isValid);
     }
   }
 
   public onFilter(event: any): void {
     this.filterChange.emit(event);
+    this.cdr.markForCheck();
     this.viewportChange();
   }
 
@@ -841,6 +866,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   public ngOnDestroy(): void {
+    this.state?.caption?.rowSelection?.attach?.(null);
 
     if (this.state.viewport.state?.isEnabled) {
 

@@ -7,6 +7,9 @@
       ],
       "@ngx-smz/layout": [
         "../ngx-smz-ui-layout/src/public-api.ts"
+      ],
+      "@ngx-smz/ui-kit": [
+        "../ngx-smz-ui-kit/src/public-api.ts"
       ]
     }
   }

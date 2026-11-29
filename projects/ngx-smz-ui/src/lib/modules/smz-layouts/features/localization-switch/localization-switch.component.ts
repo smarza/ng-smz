@@ -3,18 +3,17 @@ import { CommonModule } from '@angular/common';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { Store } from '@ngxs/store';
 import { FormsModule } from '@angular/forms';
-import { SharedModule } from 'primeng/api';
 import { SmzResponsiveComponent } from '../../../smz-responsive/smz-responsive.component';
 import { showSwitchLocalizationDialog } from './show-localization-switch-dialog';
 import { SmzUiLocale } from '../../../../state/database/ui-localization/ui-localization.state';
 import { UiLocalizationDbSelectors } from '../../../../state/database/ui-localization/ui-localization.selectors';
 import { UiLocalizationDbActions } from '../../../../state/database/ui-localization/ui-localization.actions';
-import { SelectModule } from 'primeng/select';
+import { SmzSelectComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 
 @Component({
   selector: 'smz-localization-switch',
-  imports: [CommonModule, SelectModule, FormsModule, SharedModule, SmzResponsiveComponent],
+  imports: [CommonModule, SmzSelectComponent, FormsModule, SmzTemplateDirective, SmzResponsiveComponent],
   host: { class: 'h-full relative' },
   styles: [
     '.smz-localization-switch-small .p-inputtext { padding: 0.5rem 0.75rem !important; }'
@@ -23,12 +22,12 @@ import { SelectModule } from 'primeng/select';
   changeDetection: ChangeDetectionStrategy.Default,
   template: `
   @if (showLocalizationSwitch) {
-    <smz-responsive class="col grid grid-nogutter w-full items-center justify-start">
+    <smz-responsive class="flex-1 basis-0 flex flex-wrap w-full items-center justify-start p-2">
       <!-- LANDSCAPE -->
-      <ng-template pTemplate="landscape">
-        <div  class="h-full grid grid-nogutter items-center justify-center">
-          <p-select appendTo="body" [options]="locales$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (onChange)="onSelectorChange($event.value)">
-            <ng-template pTemplate="selectedItem">
+      <ng-template smzTemplate="landscape">
+        <div  class="h-full flex flex-wrap items-center justify-center">
+          <ui-select appendTo="body" [options]="locales$ | async" styleClass="smz-tenant-switch-small" optionLabel="alias" dataKey="name" [(ngModel)]="selected" (changed)="onSelectorChange($event.value)">
+            <ng-template smzTemplate="selectedItem">
               @if (selected) {
                 <div class="flex align-items-center gap-2">
                   <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'flag flag-' + selected.country.toLowerCase()" style="width: 18px"/>
@@ -36,17 +35,17 @@ import { SelectModule } from 'primeng/select';
                 </div>
               }
             </ng-template>
-            <ng-template let-locale pTemplate="item">
+            <ng-template let-locale smzTemplate="item">
               <div class="flex align-items-center gap-2">
                 <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'flag flag-' + locale.country.toLowerCase()" style="width: 18px"/>
                 <div>{{ locale.name }}</div>
               </div>
             </ng-template>
-          </p-select>
+          </ui-select>
         </div>
       </ng-template>
       <!-- PORTRAIT -->
-      <ng-template pTemplate="portrait">
+      <ng-template smzTemplate="portrait">
         <i class="fa-solid fa-repeat cursor-pointer text-2xl text-text-color switch-tenant" (click)="showSwitchDialog()">
         </i>
       </ng-template>

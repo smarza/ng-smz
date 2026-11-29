@@ -24,6 +24,15 @@ export class SmzDialogButtonsBuilder<TResponse> extends SmzBuilderUtilities<SmzD
     return this;
   }
 
+  /**
+   * Defines whether the custom buttons are rendered before ('first') or after ('last')
+   * the built-in buttons (cancel, confirm, ok, ...).
+   */
+  public customButtonsOrder(order: 'first' | 'last'): SmzDialogButtonsBuilder<TResponse> {
+    this.dialogBuilderRef.dialogState.customButtonsOrder = order;
+    return this;
+  }
+
   public confirm(name: string = null): SmzDialogConfirmButtonBuilder<TResponse> {
     if (name !== null && name !== undefined) {
       this.dialogBuilderRef.dialogState.builtInButtons.confirmName = name;
@@ -85,6 +94,11 @@ export class SmzDialogCustomButtonBuilder<TResponse> {
 
   public hide(): SmzDialogCustomButtonBuilder<TResponse> {
     this.button.visible = false;
+    return this;
+  }
+
+  public setIcon(icon: string): SmzDialogCustomButtonBuilder<TResponse> {
+    this.button.icon = icon;
     return this;
   }
 
@@ -379,8 +393,8 @@ export class SmzDialogHelpButtonBuilder<TResponse> {
             .setTitle(this.helpTitle)
             .allowMaximize()
             .html([data])
-            .setLayout('EXTRA_SMALL', 'col-12')
-            .setLayout('EXTRA_LARGE', 'col-6')
+            .setLayout('EXTRA_SMALL', 12)
+            .setLayout('EXTRA_LARGE', 6)
             .hideFooter()
             .build());
         });
@@ -390,8 +404,8 @@ export class SmzDialogHelpButtonBuilder<TResponse> {
           .setTitle(this.helpTitle)
           .allowMaximize()
           .html([this.helpData])
-          .setLayout('EXTRA_SMALL', 'col-12')
-          .setLayout('EXTRA_LARGE', 'col-6')
+          .setLayout('EXTRA_SMALL', 12)
+          .setLayout('EXTRA_LARGE', 6)
           .hideFooter()
           .build());
       }

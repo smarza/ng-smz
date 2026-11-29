@@ -1,27 +1,29 @@
 @use './tailwind.css';
+@use '../../ngx-smz-ui-kit/themes/default.css';
+@use '@angular/cdk/overlay-prebuilt.css';
 @use '../../ngx-smz-ui/resources/assets/scss/fontawesome-free.scss';
 @use '../../ngx-smz-ui/resources/assets/scss/styles.scss';
+// Casca de @ngx-smz/layout, só dentro do palco da galeria do Design System (o demos tem a própria moldura).
+@use '../../ngx-smz-ui-layout/resources/layout/gallery-stage.scss';
 
-/* Variáveis do tema (light only) */
+/* Variaveis do shell do demo: seguem os tokens do kit (claro/escuro/cor primaria trocados pelo seletor de tema). */
 :root {
-  --demos-bg: #ffffff;
-  --demos-header-bg: #f8fafc;
-  --demos-text: #0f172a;
-  --demos-muted: #64748b;
-  --demos-border: #e2e8f0;
-  --demos-hover: #f1f5f9;
-  --demos-input-bg: #f1f5f9;
+  --demos-bg: rgb(var(--smz-color-surface-1));
+  --demos-header-bg: rgb(var(--smz-color-surface-0));
+  --demos-text: rgb(var(--smz-color-fg));
+  --demos-muted: rgb(var(--smz-color-fg-muted));
+  --demos-border: rgb(var(--smz-color-line));
+  --demos-hover: rgb(var(--smz-color-surface-3));
+  --demos-input-bg: rgb(var(--smz-color-surface-3));
+  --demos-accent: rgb(var(--smz-color-primary));
   --demos-header-height: 4rem;
 
-  /*
-   * Tokens legados (Athena / PrimeNG clássico) usados por módulos como smz-faqs.
-   * O demos usa Aura, que não define essas variáveis — sem elas o painel fica transparente.
-   */
-  --surface-f: #ffffff;
-  --surface-a: #ffffff;
-  --text-color: #0f172a;
-  --primary-color: #0ea5e9;
-  --primary-color-text: #ffffff;
+  /* Tokens legados (Athena) usados por modulos como smz-faqs. */
+  --surface-f: rgb(var(--smz-color-surface-1));
+  --surface-a: rgb(var(--smz-color-surface-1));
+  --text-color: rgb(var(--smz-color-fg));
+  --primary-color: rgb(var(--smz-color-primary));
+  --primary-color-text: rgb(var(--smz-color-on-primary));
 }
 
 /* TOC: âncoras ficam visíveis abaixo do header ao clicar nos links "On this page" */
@@ -55,14 +57,15 @@ body {
   margin: 0 0 1rem;
 }
 
-.demos-main h2 {
+.demos-main h2:not(:where([data-smz-gallery-layout-stage] *)) {
   font-size: 1.25rem;
   font-weight: 600;
   margin: 1rem 0 0.75rem;
   padding-bottom: 0.25rem;
 }
 
-.demos-main h3 {
+/* `data-smz-gallery-native-headings`: cena da galeria que mostra o tamanho de título da própria lib (sem este h3 do demos). */
+.demos-main h3:not(:where([data-smz-gallery-layout-stage] *, [data-smz-gallery-native-headings] *)) {
   font-size: 1.0625rem;
   font-weight: 600;
   margin: 1.5rem 0 0.5rem;

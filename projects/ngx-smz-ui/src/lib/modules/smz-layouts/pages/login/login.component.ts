@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { Component, inject } from '@angular/core';
+import { Component, DOCUMENT, inject } from '@angular/core';
+import { SmzThemeService } from '@ngx-smz/ui-kit';
 import { SmzLoginBuilder } from '../../../../builders/smz-login/state-builder';
 import { SmzLoginState } from '../../features/login/login-state';
 import { GlobalInjector } from '../../../../common/services/global-injector';
@@ -13,6 +14,7 @@ import { compareInsensitive, getFirst } from '../../../../common/utils/utils';
 import { AuthenticationActions } from '../../../../state/global/authentication/authentication.actions';
 import { SmzTextPattern } from '../../../smz-forms/public-api';
 import { SmzEnvironment } from '../../../../config';
+import { smzLoginPageBackground } from '../../../../builders/smz-login/login-page-background';
 
 interface LoginData {
   tenant?: SimpleEntity<string>;
@@ -45,7 +47,8 @@ export class LoginComponent {
       .setMessage('Entre com suas credenciais')
       .setLogoType('horizontal')
       .setLogoSize('large')
-      .setBackground('bg-[#1e293b]')
+      // Fundo histórico da página pronta; o token `login.page.background` vale assim que o app o configura.
+      .setBackground(smzLoginPageBackground('bg-[#1e293b]', inject(SmzThemeService).theme(), inject(DOCUMENT)))
       .setPayloadCallback((response: LoginData) => {
 
         let extraProperties: { [name: string]: string } = { };
@@ -77,7 +80,7 @@ export class LoginComponent {
           .enableSubmitOnEnter()
           .disableFlattenResponse()
           .group()
-            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_SMALL', 12)
             .if(authConfig.login.showTenantSelector)
               .dropdown('tenant', config.locale.authorization.tenant.displayName, tenants, defaultTenant)
                 .validators().required().input

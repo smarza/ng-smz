@@ -1,25 +1,17 @@
 <div class="ui-g form-group">
   <div class="ui-g-12 ui-md-12">
-    <p-pickList [source]="claims" [target]="targetClaims" [responsive]="true"
-      sourceHeader="Claims disponíveis" targetHeader="Claims associados"
-      sourceFilterPlaceholder="Filtrar claims" targetFilterPlaceholder="Filtrar claims" filterBy="name"
-      [showSourceControls]="false" [showTargetControls]="false" [dragdrop]="true"
-      (onMoveToTarget)="addItemToTarget($event)"
-      (onMoveToSource)="addItemToSource($event)"
-      (onMoveAllToTarget)="addItemToTarget($event)"
-      (onMoveAllToSource)="addItemToSource($event)"
-      >
-      <ng-template let-item pTemplate="item">
+    <ui-pick-list [source]="claims" [target]="targetClaims" [responsive]="true" sourceHeader="Claims disponíveis" targetHeader="Claims associados" sourceFilterPlaceholder="Filtrar claims" targetFilterPlaceholder="Filtrar claims" filterBy="name" [showSourceControls]="false" [showTargetControls]="false" [dragdrop]="true" (movedToTarget)="addItemToTarget($event)" (movedToSource)="addItemToSource($event)" (movedAllToTarget)="addItemToTarget($event)" (movedAllToSource)="addItemToSource($event)">
+      <ng-template let-item smzTemplate="item">
 
         <!-- TARGET -->
         @if (item.access != null) {
-          <div class="grid grid-nogutter items-center justify-start gap-2">
+          <div class="flex flex-wrap items-center justify-start gap-2">
             <div class="claim-access-type-indicator">
               @if (item.access.id === 0) {
-                <strong class="block-text"><i class="pi pi-lock" [title]="item.access.name"></i></strong>
+                <strong class="block-text"><i class="fa-solid fa-lock" [title]="item.access.name"></i></strong>
               }
               @if (item.access.id === 1) {
-                <strong class="allow-text"><i class="pi pi-lock-open" [title]="item.access.name"></i></strong>
+                <strong class="allow-text"><i class="fa-solid fa-lock-open" [title]="item.access.name"></i></strong>
               }
             </div>
             <div>{{ item.claim.name }}</div>
@@ -32,6 +24,6 @@
         <!-- SOURCE -->
 
       </ng-template>
-    </p-pickList>
+    </ui-pick-list>
   </div>
 </div>

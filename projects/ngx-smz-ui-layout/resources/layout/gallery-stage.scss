@@ -1,0 +1,52 @@
+@use 'sass:meta';
+
+/*
+ * Estilos da casca restritos ao palco da galeria do Design System (`smz-gallery-layout-stage`).
+ * Para apps que mostram a galeria sem usar `<app-layout>` como casca: carrega `layout.scss` dentro do palco,
+ * de modo que as regras globais dele (`html`, `body`) não alcancem o app.
+ */
+[data-smz-gallery-layout-stage] {
+  /* Em um app com a casca, estas variáveis vêm de `variables/_common.scss` e `_light.scss`, em `:root`. */
+  --primary-color: rgb(var(--smz-color-primary));
+  --primary-contrast-color: rgb(var(--smz-color-on-primary));
+  --text-color: rgb(var(--smz-color-fg));
+  --text-color-secondary: rgb(var(--smz-color-fg-muted));
+  --surface-border: rgb(var(--smz-color-line));
+  --surface-card: rgb(var(--smz-color-surface-1));
+  --surface-hover: rgb(var(--smz-color-surface-3));
+  --surface-overlay: rgb(var(--smz-color-surface-2));
+  --surface-ground: rgb(var(--smz-color-surface-0));
+  --transition-duration: var(--smz-duration);
+  --maskbg: rgb(0 0 0 / 0.4);
+  --content-border-radius: var(--smz-radius-card);
+  --layout-section-transition-duration: 0.2s;
+  --element-transition-duration: var(--smz-duration);
+  --focus-ring-width: 2px;
+  --focus-ring-style: solid;
+  --focus-ring-color: rgb(var(--smz-color-focus));
+  --focus-ring-offset: 2px;
+  --focus-ring-shadow: none;
+
+  /* O que `body` recebe em um app com a casca. */
+  font-family: var(--smz-layout-font-family, 'Lato', sans-serif);
+  color: var(--text-color);
+  background-color: var(--surface-ground);
+
+  /*
+   * Altura de linha de `body` (`layout.lineHeight`), só na caixa marcada (cena `content-body` de `layout-shell`).
+   * As demais caixas herdam a da página da galeria, como sempre fizeram.
+   */
+  &[data-smz-gallery-layout-body] {
+    line-height: var(--smz-layout-line-height, 1.2);
+  }
+
+  /*
+   * Tamanho de fonte de `html` (`layout.root.fontSize`), só na caixa marcada (cena `content-root` de `layout-shell`):
+   * o texto da caixa usa `em`, que segue o token como o `rem` de um app com a casca segue a raiz.
+   */
+  &[data-smz-gallery-layout-root] {
+    font-size: var(--smz-layout-root-font-size, var(--smz-text-md));
+  }
+
+  @include meta.load-css('./layout.scss');
+}

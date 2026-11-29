@@ -137,9 +137,9 @@
 }
 
 .demos-nav__link--active {
-  border-left-color: #0ea5e9;
-  color: #0284c7;
-  background: rgba(14, 165, 233, 0.08);
+  border-left-color: var(--demos-accent);
+  color: var(--demos-accent);
+  background: color-mix(in srgb, var(--demos-accent) 10%, transparent);
 }
 
 .demos-main {
@@ -192,12 +192,12 @@
 }
 
 .demos-toc__link:hover {
-  color: #0284c7;
+  color: var(--demos-accent);
 }
 
 .demos-toc__link--active {
-  border-left-color: #0ea5e9;
-  color: #0284c7;
+  border-left-color: var(--demos-accent);
+  color: var(--demos-accent);
   font-weight: 500;
 }
 
@@ -210,4 +210,12 @@
   font-size: 0.8125rem;
   color: var(--demos-muted, #64748b);
   margin: 0;
+}
+
+/* Abaixo de md (768px) as barras laterais esmagavam o conteudo (main com 80px em 375px). Para os baselines do grid em
+   viewports estreitos (ng-smz#27) o conteudo ocupa a largura toda e a navegacao fica so pelo topo. */
+@media (max-width: 767.98px) {
+  .demos-sidebar {
+    display: none;
+  }
 }

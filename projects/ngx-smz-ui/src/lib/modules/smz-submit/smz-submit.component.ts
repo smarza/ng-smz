@@ -2,19 +2,19 @@
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { ButtonModule } from 'primeng/button';
 import { SmzUiBlockService } from '../smz-ui-block/smz-ui-block.service';
 import { SmzFormsResponse } from '../smz-forms/models/smz-forms';
 import { SmzSubmitState } from './smz-submit';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
-  imports: [CommonModule, ButtonModule],
+  imports: [CommonModule, SmzButtonComponent],
   selector: 'smz-ui-submit',
   template: `
   @if (state != null && response != null) {
-    <div class="grid grid-nogutter items-center justify-start gap-2">
-      <button pButton pRipple type="button" [icon]="saveIcon" [ngClass]="saveStyleClass" [disabled]="!response.isValid || !response.hasUnsavedChanges" (click)="submitSave()" [label]="saveLabel"></button>
-      <button pButton pRipple type="button" [icon]="resetIcon" [ngClass]="resetStyleClass" [disabled]="!response.hasUnsavedChanges" (click)="cancel()" [label]="resetLabel"></button>
+    <div class="flex flex-wrap items-center justify-start gap-2">
+      <button smzButton smzRipple type="button" [icon]="saveIcon" [styleClass]="saveStyleClass" [disabled]="!response.isValid || !response.hasUnsavedChanges" (click)="submitSave()" [label]="saveLabel"></button>
+      <button smzButton smzRipple type="button" [icon]="resetIcon" [styleClass]="resetStyleClass" [disabled]="!response.hasUnsavedChanges" (click)="cancel()" [label]="resetLabel"></button>
     </div>
   }
   `
@@ -26,10 +26,10 @@ export class SmzSubmitComponent implements OnInit, OnChanges, OnDestroy {
   @Input() public useBlockUi = true;
   @Input() public resetLabel: string;
   @Input() public resetStyleClass = 'p-button-rounded p-button-danger p-button-text';
-  @Input() public resetIcon = 'pi pi-times';
+  @Input() public resetIcon = 'fa-solid fa-xmark';
   @Input() public saveLabel: string;
   @Input() public saveStyleClass = 'p-button-rounded p-button-text';
-  @Input() public saveIcon = 'pi pi-check';
+  @Input() public saveIcon = 'fa-solid fa-check';
   @Output() public save: EventEmitter<any> = new EventEmitter<any>();
   public response: SmzFormsResponse<any>;
   public hook: Subscription;

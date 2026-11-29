@@ -1,4 +1,5 @@
 module.exports = {
+    "root": true,
     "env": {
         "browser": true,
         "es6": true,
@@ -11,15 +12,11 @@ module.exports = {
         "project": [
             "./e2e/tsconfig.eslint.json",
             "./projects/demos/tsconfig.app.eslint.json",
-            "./demo/ui-spec-demo/tsconfig.app.eslint.json",
             "./projects/ngx-smz-ui/tsconfig.lib.json",
+            "./projects/ngx-smz-ui/tsconfig.spec.json",
             "./projects/ngx-smz-ui-layout/tsconfig.lib.json",
-            "./projects/ngx-smz-ui-spec-render/tsconfig.eslint.json",
-            "./projects/ngx-smz-ui-spec/tsconfig.eslint.json",
-            "./projects/ngx-smz-ui-spec-host/tsconfig.eslint.json",
-            "./projects/overview/tsconfig.app.eslint.json",
-            "./projects/playground/tsconfig.app.eslint.json",
-            "./projects/pwa-demo/tsconfig.app.eslint.json",
+            "./projects/ngx-smz-ui-kit/tsconfig.lib.json",
+            "./projects/ngx-smz-ui-kit/tsconfig.spec.json",
             "./projects/athena/tsconfig.app.eslint.json",
             "./projects/hephaestus/tsconfig.app.eslint.json"
         ],
@@ -47,7 +44,7 @@ module.exports = {
             "error",
             {
                 "type": "attribute",
-                "prefix": "fury",
+                "prefix": ["fury", "smz"],
                 "style": "camelCase"
             }
         ],
@@ -191,7 +188,16 @@ module.exports = {
                 "@typescript-eslint/no-unsafe-assignment": "off",
                 "@typescript-eslint/no-unsafe-member-access": "off",
                 "@typescript-eslint/no-unsafe-call": "off",
-                "@typescript-eslint/no-unsafe-return": "off"
+                "@typescript-eslint/no-unsafe-return": "off",
+                // Playwright specs: boundingBox()/textContent() return nullable values that the spec has just asserted on; `!` is the idiomatic form there.
+                "@typescript-eslint/no-non-null-assertion": "off"
+            }
+        },
+        {
+            // Layout shell components keep their PrimeNG template names (AppLayout, AppTopbar, ...); AppLayout and AppFloatingConfigurator are public API, so the suffix rule would force a breaking rename.
+            "files": ["projects/ngx-smz-ui-layout/src/lib/layout/component/*.ts"],
+            "rules": {
+                "@angular-eslint/component-class-suffix": "off"
             }
         },
         {

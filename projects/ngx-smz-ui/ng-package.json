@@ -2,6 +2,7 @@
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../dist/ngx-smz-ui",
   "assets": [
+    "./scripts/*.mjs",
     "./resources/assets/scss/*.*",
     "./resources/assets/scss/layouts/*.*",
     "./resources/assets/scss/pages/*.*",
@@ -10,7 +11,6 @@
     "./resources/assets/scss/dock/*.*",
     "./resources/assets/scss/forms/*.*",
     "./resources/assets/scss/documents/*.*",
-    "./resources/assets/scss/prime-grid/*.*",
     "./resources/assets/scss/overlay-panel/*.*",
     "./resources/assets/fonts/*.*",
     "./resources/assets/images/*.*",
@@ -19,8 +19,6 @@
     "./resources/assets/images/tables/*.*",
     "./resources/assets/images/dock/*.*",
     "./resources/assets/locales/*.*",
-    "./resources/assets/themes/**/*.*",
-    "./resources/assets/scss/legacy/**/*.*",
     "./resources/assets/help/**/*.*",
     "./tailwind.preset.js"
   ],

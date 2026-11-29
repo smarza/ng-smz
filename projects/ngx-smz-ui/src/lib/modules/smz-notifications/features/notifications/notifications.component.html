@@ -1,17 +1,17 @@
 @if (notifications$ | async; as notifications) {
-  <smz-responsive class="col grid grid-nogutter w-full items-center justify-start">
+  <smz-responsive class="flex-1 basis-0 flex flex-wrap w-full items-center justify-start p-2">
     <!-- LANDSCAPE -->
-    <ng-template pTemplate="landscape">
-      <i class="pi pi-bell badge-color regular-badge" pBadge [value]="(newCount$ | async).toString()">
+    <ng-template smzTemplate="landscape">
+      <i class="fa-solid fa-bell badge-color regular-badge" smzBadge [value]="(newCount$ | async).toString()">
         <div class="absolute inset-0 notification-container cursor-pointer" (click)="op.toggle($event)"></div>
       </i>
-      <p-popover #op [style]="{ 'width': uiConfig.rbkUtils.notifications.width, 'z-index': uiConfig.rbkUtils.notifications.zIndex }" [ngClass]="uiConfig.rbkUtils.notifications.styleClass" appendTo="body" [autoZIndex]="false">
+      <ui-popover #op [style]="{ 'width': uiConfig.rbkUtils.notifications.width, 'z-index': uiConfig.rbkUtils.notifications.zIndex }" [styleClass]="uiConfig.rbkUtils.notifications.styleClass" appendTo="body" [autoZIndex]="false">
         <smz-notifications-list></smz-notifications-list>
-      </p-popover>
+      </ui-popover>
     </ng-template>
     <!-- PORTRAIT -->
-    <ng-template pTemplate="portrait">
-      <i class="pi pi-bell badge-color regular-badge" pBadge [value]="(newCount$ | async).toString()">
+    <ng-template smzTemplate="portrait">
+      <i class="fa-solid fa-bell badge-color regular-badge" smzBadge [value]="(newCount$ | async).toString()">
         <div class="absolute inset-0 notification-container cursor-pointer" (click)="showDialog()"></div>
       </i>
     </ng-template>

@@ -14,9 +14,9 @@ export function UpdateRoleDialog(claim: RolesDetails): SmzDialog<RenameRole> {
 
   return new SmzDialogBuilder<RenameRole>()
     .setTitle('Renomea Perfil')
-    .setLayout('LARGE', 'col-4')
-    .setLayout('MEDIUM', 'col-6')
-    .setLayout('SMALL', 'col-12')
+    .setLayout('LARGE', 4)
+    .setLayout('MEDIUM', 6)
+    .setLayout('SMALL', 12)
     .confirmOnEnter()
     .closeOnEscape()
     .form()

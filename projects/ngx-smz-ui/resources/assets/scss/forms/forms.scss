@@ -4,19 +4,19 @@
 }
 
 .smz-input-content-mask {
-  color: var(--text-color);
-  background: var(--surface-a);
-  border: 1px solid var(--surface-d);
-  border-radius: 2px;
-  padding: 0.5em;
+  color: var(--smz-form-content-mask-color, var(--smz-input-color, var(--smz-fg)));
+  background: var(--smz-form-content-mask-background, var(--smz-input-background, var(--smz-surface-1)));
+  border: 1px solid var(--smz-form-content-mask-border-color, var(--smz-line));
+  border-radius: var(--smz-form-content-mask-radius, 2px);
+  padding: var(--smz-form-content-mask-padding, 0.5em);
 }
 
 .smz-input-content-mask-disabled {
-  color: var(--surface-c);
+  color: var(--smz-form-content-mask-disabled-color, var(--smz-surface-3));
 }
 
 .not-selectable-treenode > div:first-of-type {
-  opacity: 0.6 !important;
+  opacity: var(--smz-opacity-disabled) !important;
 }
 
 .selectable-treenode > div:first-of-type {

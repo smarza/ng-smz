@@ -1,18 +1,11 @@
-/* THEME CUSTOMIZATIONS */
+/* Base das libs. A aparência (cores, casca) vem do arquivo de tema: app/app.theme.ts. */
 @use './tailwind.css';
-@use 'primeicons/primeicons.css';
-@use '../../ngx-smz-ui-layout/resources/layout/legacy-layout.scss';
+@use '../../ngx-smz-ui-layout/resources/layout/layout.scss';
 @use '../../ngx-smz-ui/resources/assets/scss/fontawesome-free.scss';
 @use '../../ngx-smz-ui/resources/assets/scss/styles.scss';
 
 /* APP CUSTOMIZATION */
-@use "styles/custom-theme";
 @use "styles/custom-scroll";
-@use "styles/custom-colors";
-@use "styles/custom-table";
-@use "styles/custom-tabview";
-@use "styles/custom-menu";
-@use "styles/custom-tree";
 
 /* Definição das colunas para cada painel */
 .custom-col-span-4 {

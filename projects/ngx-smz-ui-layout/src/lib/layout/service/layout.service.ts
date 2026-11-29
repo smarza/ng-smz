@@ -8,7 +8,16 @@ export interface LayoutConfig
   primary?: string;
   surface?: string | undefined | null;
   darkTheme?: boolean;
+  /**
+   * Modo do menu: `static` (padrão, sidebar fixa), `overlay` (sidebar sobre o conteúdo), `horizontal` (barra abaixo
+   * da topbar, com os grupos abrindo em painel) ou `slim` (sidebar estreita só com ícones; rótulo e submenu aparecem
+   * ao lado do item). Abaixo do ponto de quebra do menu (992px) todos os modos viram a gaveta.
+   */
   menuMode?: string;
+  /** Largura da sidebar (`16rem`, `280px`…). Sem valor, vale o token `layout.sidebar.width` do tema. */
+  sidebarWidth?: string;
+  /** Largura da sidebar no menu `slim`. Sem valor, vale o token `layout.sidebar.slim.width` do tema. */
+  sidebarSlimWidth?: string;
   /** When false, the sidebar is not rendered and main content uses full width. Defaults to true. */
   showSidebar?: boolean;
 }
@@ -31,64 +40,64 @@ interface MenuChangeEvent
 @Injectable({
   providedIn: 'root'
 })
-export class LayoutService
-{
+export class LayoutService {
   private readonly config = inject(SMZ_UI_LAYOUT_CONFIG);
 
-  layoutConfig = this.config.layout;
+  public layoutConfig = this.config.layout;
 
-  layoutState = this.config.state;
+  public layoutState = this.config.state;
 
   private configUpdate = new Subject<LayoutConfig>();
 
-  private overlayOpen = new Subject<any>();
+  private overlayOpen = new Subject<null>();
 
   private menuSource = new Subject<MenuChangeEvent>();
 
   private resetSource = new Subject();
 
-  menuSource$ = this.menuSource.asObservable();
+  public menuSource$ = this.menuSource.asObservable();
 
-  resetSource$ = this.resetSource.asObservable();
+  public resetSource$ = this.resetSource.asObservable();
 
-  configUpdate$ = this.configUpdate.asObservable();
+  public configUpdate$ = this.configUpdate.asObservable();
 
-  overlayOpen$ = this.overlayOpen.asObservable();
+  public overlayOpen$ = this.overlayOpen.asObservable();
 
-  theme = computed(() => (this.layoutConfig()?.darkTheme ? 'light' : 'dark'));
+  public theme = computed(() => (this.layoutConfig()?.darkTheme ? 'light' : 'dark'));
 
-  isSidebarActive = computed(() => this.layoutState().overlayMenuActive || this.layoutState().staticMenuMobileActive);
+  public isSidebarActive = computed(() => this.layoutState().overlayMenuActive || this.layoutState().staticMenuMobileActive);
 
-  isDarkTheme = computed(() => this.layoutConfig().darkTheme);
+  public isDarkTheme = computed(() => this.layoutConfig().darkTheme);
 
-  getPrimary = computed(() => this.layoutConfig().primary);
+  public getPrimary = computed(() => this.layoutConfig().primary);
 
-  getSurface = computed(() => this.layoutConfig().surface);
+  public getSurface = computed(() => this.layoutConfig().surface);
 
-  isOverlay = computed(() => this.layoutConfig().menuMode === 'overlay');
+  public isOverlay = computed(() => this.layoutConfig().menuMode === 'overlay');
 
-  transitionComplete = signal<boolean>(false);
+  public transitionComplete = signal<boolean>(false);
 
+  /** Falso até o primeiro valor do signal de `withLayout`, que é aplicado sem transição. */
   private initialized = false;
 
-  constructor()
-  {
-    effect(() =>
-    {
+  constructor() {
+    effect(() => {
       const config = this.layoutConfig();
-      if (config)
-      {
+      if (config) {
         this.onConfigUpdate();
       }
     });
 
-    effect(() =>
-    {
+    effect(() => {
       const config = this.layoutConfig();
+      if (!config) return;
 
-      if (!this.initialized || !config)
-      {
+      if (!this.initialized) {
         this.initialized = true;
+        // Valor inicial do signal de `withLayout` (por exemplo `darkTheme: true` restaurado do storage): aplica o modo
+        // escuro sem transição, com as mesmas classes do alternador da topbar. Sem `darkTheme`, o documento fica como
+        // está: o modo claro inicial pode vir de outro dono (o `SmzThemeService` do kit ou o `index.html` do app).
+        if (config.darkTheme === true) this.toggleDarkMode(config);
         return;
       }
 
@@ -96,102 +105,83 @@ export class LayoutService
     });
   }
 
-  private handleDarkModeTransition(config: LayoutConfig): void
-  {
-    if ((document as any).startViewTransition)
-    {
+  private handleDarkModeTransition(config: LayoutConfig): void {
+    if (typeof document.startViewTransition === 'function') {
       this.startViewTransition(config);
-    } else
-    {
+    }
+    else {
       this.toggleDarkMode(config);
       this.onTransitionEnd();
     }
   }
 
-  private startViewTransition(config: LayoutConfig): void
-  {
-    const transition = (document as any).startViewTransition(() =>
-    {
+  private startViewTransition(config: LayoutConfig): void {
+    const transition = document.startViewTransition(() => {
       this.toggleDarkMode(config);
     });
 
     transition.ready
-      .then(() =>
-      {
+      .then(() => {
         this.onTransitionEnd();
       })
       .catch(() => { });
   }
 
-  toggleDarkMode(config?: LayoutConfig): void
-  {
-    const _config = config || this.layoutConfig();
-    if (_config.darkTheme)
-    {
+  public toggleDarkMode(config?: LayoutConfig): void {
+    const effectiveConfig = config || this.layoutConfig();
+    if (effectiveConfig.darkTheme) {
       document.documentElement.classList.add('app-dark');
-    } else
-    {
+    }
+    else {
       document.documentElement.classList.remove('app-dark');
     }
   }
 
-  private onTransitionEnd()
-  {
+  private onTransitionEnd(): void {
     this.transitionComplete.set(true);
-    setTimeout(() =>
-    {
+    setTimeout(() => {
       this.transitionComplete.set(false);
     });
   }
 
-  onMenuToggle()
-  {
-    if (this.isOverlay())
-    {
+  public onMenuToggle(): void {
+    if (this.isOverlay()) {
       this.layoutState.update((prev) => ({ ...prev, overlayMenuActive: !this.layoutState().overlayMenuActive }));
 
-      if (this.layoutState().overlayMenuActive)
-      {
+      if (this.layoutState().overlayMenuActive) {
         this.overlayOpen.next(null);
       }
     }
 
-    if (this.isDesktop())
-    {
+    if (this.isDesktop()) {
       this.layoutState.update((prev) => ({ ...prev, staticMenuDesktopInactive: !this.layoutState().staticMenuDesktopInactive }));
-    } else
-    {
+    }
+    else {
       this.layoutState.update((prev) => ({ ...prev, staticMenuMobileActive: !this.layoutState().staticMenuMobileActive }));
 
-      if (this.layoutState().staticMenuMobileActive)
-      {
+      if (this.layoutState().staticMenuMobileActive) {
         this.overlayOpen.next(null);
       }
     }
   }
 
-  isDesktop()
-  {
+  public isDesktop(): boolean {
     return window.innerWidth > 991;
   }
 
-  isMobile()
-  {
+  public isMobile(): boolean {
     return !this.isDesktop();
   }
 
-  onConfigUpdate()
-  {
+  public onConfigUpdate(): void {
     this.configUpdate.next(this.layoutConfig());
   }
 
-  onMenuStateChange(event: MenuChangeEvent)
-  {
+  public onMenuStateChange(event: MenuChangeEvent): void {
     this.menuSource.next(event);
   }
 
-  reset()
-  {
+  public reset(): void {
     this.resetSource.next(true);
   }
 }

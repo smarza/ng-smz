@@ -8,10 +8,10 @@ import { generateGUID } from '../../common/utils/guid-generator';
   selector: 'smz-ui-multi-tables',
   template: `
 @if (state != null) {
-  <p-tabs [value]="0" [ngClass]="state.styleClass">
-    <p-tablist>
+  <ui-tabs [value]="0" [ngClass]="state.styleClass">
+    <ui-tab-list>
       @for (tab of state.tabs; track $index) {
-        <p-tab [value]="$index">
+        <ui-tab [value]="$index">
           @if (tab.header.icon.isVisible) {
             <i class="{{ tab.header.icon.name }} mr-2" [ngClass]="tab.header.icon.styleClass"></i>
           }
@@ -19,19 +19,19 @@ import { generateGUID } from '../../common/utils/guid-generator';
           @if (tab.allowDuplication) {
             <i class="fa-solid fa-clone cursor-pointer ml-2" (click)="duplicate(tab)"></i>
           }
-        </p-tab>
+        </ui-tab>
       }
-    </p-tablist>
-    <p-tabpanels>
+    </ui-tab-list>
+    <ui-tab-panels>
       @for (tab of state.tabs; track $index) {
-        <p-tabpanel [value]="$index">
+        <ui-tab-panel [value]="$index">
           @if (tab.table != null) {
             <smz-ui-table [items]="tab.table.items$ | async" [state]="tab.table.state"></smz-ui-table>
           }
-        </p-tabpanel>
+        </ui-tab-panel>
       }
-    </p-tabpanels>
-  </p-tabs>
+    </ui-tab-panels>
+  </ui-tabs>
 }
 `,
   standalone: false

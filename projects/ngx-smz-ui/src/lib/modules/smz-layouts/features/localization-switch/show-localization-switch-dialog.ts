@@ -25,11 +25,11 @@ export function showSwitchLocalizationDialog(): void {
 
   dialogs.open(new SmzDialogBuilder<{ tenant: SimpleNamedEntity }>()
     .setTitle(`Alterar ${tenantDisplayName}`)
-    .setLayout('EXTRA_LARGE', 'col-12')
-    .setLayout('LARGE', 'col-12')
-    .setLayout('MEDIUM', 'col-12')
-    .setLayout('SMALL', 'col-12')
-    .setLayout('EXTRA_SMALL', 'col-12')
+    .setLayout('EXTRA_LARGE', 12)
+    .setLayout('LARGE', 12)
+    .setLayout('MEDIUM', 12)
+    .setLayout('SMALL', 12)
+    .setLayout('EXTRA_SMALL', 12)
     .form()
       .disableFlattenResponse()
       .group()
@@ -38,20 +38,20 @@ export function showSwitchLocalizationDialog(): void {
         // TENANT ATUAL
         .text('currentTenant', `${tenantDisplayName} atual`, currentTenant.name)
           .disable()
-          .setLayout('EXTRA_LARGE', 'col-12')
-          .setLayout('LARGE', 'col-12')
-          .setLayout('MEDIUM', 'col-12')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_LARGE', 12)
+          .setLayout('LARGE', 12)
+          .setLayout('MEDIUM', 12)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .group
 
         // SELETOR DE TENANT
         .dropdown('tenant', 'Alterar para', allowedTenants)
-          .setLayout('EXTRA_LARGE', 'col-12')
-          .setLayout('LARGE', 'col-12')
-          .setLayout('MEDIUM', 'col-12')
-          .setLayout('SMALL', 'col-12')
-          .setLayout('EXTRA_SMALL', 'col-12')
+          .setLayout('EXTRA_LARGE', 12)
+          .setLayout('LARGE', 12)
+          .setLayout('MEDIUM', 12)
+          .setLayout('SMALL', 12)
+          .setLayout('EXTRA_SMALL', 12)
           .validators().required().input
           .group
         .form

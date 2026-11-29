@@ -7,7 +7,7 @@
 
 @if (!data.breakPage.enabled) {
   <table
-    class="w-full h-full border-collapse bg-white smz-document-content-tag"
+    class="w-full h-full border-collapse bg-ui-document-content smz-document-content-tag"
     [ngClass]="data.container.styles"
     cellspacing="0"
     cellpadding="0"
@@ -63,7 +63,7 @@
             @if (isDebug) {
               <div
                 class="absolute inset-0 w-full h-full border-dotted border border-red-500 cursor-pointer hover:bg-red-700 hover:opacity-10 transition-all"
-                [pTooltip]="'colspan: ' + cell.colspan + ' - rowspan: ' + cell.rowspan" appendTo="body" [hideDelay]="200" [showDelay]="50">
+                [smzTooltip]="'colspan: ' + cell.colspan + ' - rowspan: ' + cell.rowspan" appendTo="body" [hideDelay]="200" [showDelay]="50">
               </div>
             }
           </td>

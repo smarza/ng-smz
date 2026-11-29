@@ -44,8 +44,8 @@ export function SmzAuthorizationDeactivatedUsersTableBuilder(): SmzTableBuilder<
       .setDateFormat('medium')
       .columns
     .icon('isConfirmed', 'Confirmação')
-      .addIconConfiguration('fa-solid fa-check text-green-500 text-lg', true, 'Usuário confimado')
-      .addIconConfiguration('fa-regular fa-circle-xmark text-amber-500 text-lg', false, 'Usuário não confimado')
+      .addIconConfiguration('fa-solid fa-check text-ui-access-icon-success text-ui-access-icon-size leading-ui-access-icon', true, 'Usuário confimado')
+      .addIconConfiguration('fa-regular fa-circle-xmark text-ui-access-icon-warning text-ui-access-icon-size leading-ui-access-icon', false, 'Usuário não confimado')
       .columns
   .table;
 }

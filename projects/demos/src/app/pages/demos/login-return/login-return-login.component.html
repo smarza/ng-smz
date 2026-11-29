@@ -15,24 +15,12 @@
 
   <p>Simula o botão que envia o usuário ao provedor SSO externo.</p>
 
-  <button
-    pButton
-    type="button"
-    data-testid="login-return-sso-button"
-    label="LOGIN SSO"
-    (click)="signInWithSso()"
-  ></button>
+  <button smzButton type="button" data-testid="login-return-sso-button" label="LOGIN SSO" (click)="signInWithSso()"></button>
 
 } @else {
 
   <p>Login por formulário. Não chama API: dispara <code>RemoteLoginSuccess</code> com um JWT de demo.</p>
 
-  <button
-    pButton
-    type="button"
-    data-testid="login-return-form-button"
-    label="Entrar"
-    (click)="signInWithForm()"
-  ></button>
+  <button smzButton type="button" data-testid="login-return-form-button" label="Entrar" (click)="signInWithForm()"></button>
 
 }

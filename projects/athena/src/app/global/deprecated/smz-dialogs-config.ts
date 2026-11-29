@@ -1,9 +1,9 @@
 import { SmzControlType, SmzDialogsConfig, SmzFormsPresets } from '@ngx-smz/core';
 
 const linearPreset: SmzFormsPresets = {
-  formTemplates: { extraSmall: { horizontalAlignment: 'justify-start', verticalAlignment: 'items-start' } },
-  groupTemplates: { extraSmall: { row: 'col-12' } },
-  inputTemplates: { extraSmall: { row: 'col-12', } },
+  formTemplates: { extraSmall: { } },
+  groupTemplates: { extraSmall: { row: 12 } },
+  inputTemplates: { extraSmall: { row: 12, } },
   globalStyleScale: 1
 };
 
@@ -27,11 +27,11 @@ export const smzDialogsConfig: SmzDialogsConfig = {
       cancelClass: 'p-button-outlined p-button-danger'
     },
     featureTemplate: {
-      extraSmall: { row: 'col-12' }
+      extraSmall: { row: 12 }
     },
     dialogTemplate: {
-      extraSmall: { row: 'col-12' },
-      extraLarge: { row: 'col-6' },
+      extraSmall: { row: 12 },
+      extraLarge: { row: 6 },
     }
   },
   forms: {

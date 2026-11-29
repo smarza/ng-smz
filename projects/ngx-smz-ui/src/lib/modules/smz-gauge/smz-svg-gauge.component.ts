@@ -12,11 +12,12 @@ import { SmzGaugeThreshold } from './smz-gauge.types';
 <svg [attr.width]="size" [attr.height]="size" [attr.viewBox]="'0 0 ' + size + ' ' + size">
   <!-- Círculo de Fundo -->
   <circle
+    class="smz-gauge-track"
     [attr.cx]="size / 2"
     [attr.cy]="size / 2"
     [attr.r]="radius"
     [attr.stroke-width]="strokeWidth"
-    [attr.stroke]="backgroundColor"
+    [style.stroke]="backgroundColor"
     stroke-linecap="round"
     [attr.stroke-dasharray]="dashArray"
     [attr.transform]="transformBase"
@@ -25,12 +26,12 @@ import { SmzGaugeThreshold } from './smz-gauge.types';
 
   <!-- Arco do Gauge -->
   <circle
-    class="gauge_percent"
+    class="gauge_percent smz-gauge-arc"
     [attr.cx]="size / 2"
     [attr.cy]="size / 2"
     [attr.r]="radius"
     [attr.stroke-width]="strokeWidth"
-    [attr.stroke]="currentColor"
+    [style.stroke]="currentColor"
     fill="transparent"
     stroke-linecap="round"
     [attr.stroke-dasharray]="dashArray"
@@ -41,28 +42,28 @@ import { SmzGaugeThreshold } from './smz-gauge.types';
 
   <!-- Texto Central -->
   <text
+    class="smz-gauge-value"
     x="50%"
     y="50%"
     text-anchor="middle"
     dy=".3em"
     [attr.font-size]="size * 0.16"
     [attr.font-weight]="valueFontWeight"
-    [attr.color]="valueFontColor"
-    fill="#333">
+    [attr.color]="valueFontColor">
     {{ value | number: valuePipeFormat }}{{unit}}
   </text>
 
   <!-- Texto Min -->
   @if (showMin) {
     <text
+      class="smz-gauge-min-max"
       x="18%"
       y="93%"
       text-anchor="middle"
       dy=".3em"
       [attr.font-size]="size * 0.06"
       [attr.font-weight]="minMaxFontWeight"
-      [attr.color]="minMaxFontColor"
-      fill="#333">
+      [attr.color]="minMaxFontColor">
       {{ min | number: minMaxPipeFormat }}{{unit}}
     </text>
   }
@@ -70,14 +71,14 @@ import { SmzGaugeThreshold } from './smz-gauge.types';
   <!-- Texto Max -->
   @if (showMax) {
     <text
+      class="smz-gauge-min-max"
       x="82%"
       y="93%"
       text-anchor="middle"
       dy=".3em"
       [attr.font-size]="size * 0.06"
       [attr.font-weight]="minMaxFontWeight"
-      [attr.color]="minMaxFontColor"
-      fill="#333">
+      [attr.color]="minMaxFontColor">
       {{ max | number: minMaxPipeFormat }}{{unit}}
     </text>
   }
@@ -89,6 +90,23 @@ import { SmzGaugeThreshold } from './smz-gauge.types';
 svg {
   display: block;
   margin: 0 auto;
+}
+
+/* A cor que o app passa (fundo, limites) entra como estilo inline e vale sobre o token. */
+.smz-gauge-track {
+  stroke: var(--smz-gauge-track-stroke, #e6e6e6);
+}
+
+.smz-gauge-arc {
+  stroke: var(--smz-gauge-arc-stroke, #000000);
+}
+
+.smz-gauge-value {
+  fill: var(--smz-gauge-value-fill, #333);
+}
+
+.smz-gauge-min-max {
+  fill: var(--smz-gauge-min-max-fill, #333);
 }
     `
   ]
@@ -104,13 +122,14 @@ export class SmzSvgGaugeComponent implements OnChanges {
 
   @Input() valuePipeFormat = '1.0-0';
   @Input() valueFontWeight = 'bold';
-  @Input() valueFontColor = '#000000';
+  @Input() valueFontColor: string;
 
   @Input() minMaxPipeFormat = '1.0-0';
   @Input() minMaxFontWeight = 'bold';
-  @Input() minMaxFontColor = '#000000';
+  @Input() minMaxFontColor: string;
 
-  @Input() backgroundColor = '#e6e6e6';
+  /** Cor do trilho. Sem valor, vale o token `gauge.track.stroke` do tema. */
+  @Input() backgroundColor: string | null = null;
 
   @Input() showMin = true;
   @Input() showMax = true;
@@ -122,7 +141,8 @@ export class SmzSvgGaugeComponent implements OnChanges {
   public dashArray: string | undefined;
   public transformBase: string | undefined;
   public transformProgress: string | undefined;
-  public currentColor = '#000000';
+  /** Cor do arco de valor, calculada dos limites. Sem limites, vale o token `gauge.arc.stroke` do tema. */
+  public currentColor: string | null = null;
 
   ngOnChanges(changes: SimpleChanges): void {
     this.calculateGauge();
@@ -148,10 +168,10 @@ export class SmzSvgGaugeComponent implements OnChanges {
     this.currentColor = this.calculateColor(percentNormalized);
   }
 
-  private calculateColor(value: number): string {
+  private calculateColor(value: number): string | null {
     if (this.thresholds.length === 0) {
-      // Cor padrão se nenhum threshold for fornecido
-      return '#000000';
+      // Sem limites, a cor do arco é a do tema (token gauge.arc.stroke)
+      return null;
     }
 
     // Garante que os thresholds estejam ordenados por valor

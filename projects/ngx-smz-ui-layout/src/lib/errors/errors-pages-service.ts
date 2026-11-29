@@ -59,7 +59,7 @@ export class ErrorPagesConfigService {
       ]
     },
     access: {
-      icon: 'pi pi-fw pi-lock',
+      icon: 'fa-solid fa-fw fa-lock',
       title: 'Acesso restrito',
       message: 'Acesso restrito',
       imagePath: 'assets/images/asset-access.svg',
@@ -74,7 +74,7 @@ export class ErrorPagesConfigService {
       ]
     },
     error: {
-      icon: 'pi pi-fw pi-exclamation-circle',
+      icon: 'fa-solid fa-fw fa-circle-exclamation',
       title: 'Ocorreu um erro',
       message: 'Ocorreu um erro ao carregar a página.',
       imagePath: 'assets/images/asset-error.svg',

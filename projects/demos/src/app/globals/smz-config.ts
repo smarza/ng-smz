@@ -20,12 +20,11 @@ export const smzDialogsConfig: SmzDialogsConfig = {
       confirmName: 'Confirmar',
       confirmDependsOnValidation: true,
       cancelName: 'Cancelar',
-      cancelClass: 'p-button-outlined',
       okName: 'OK',
       okDependsOnValidation: false,
     },
-    featureTemplate: { extraSmall: { row: 'col-12' } },
-    dialogTemplate: { extraSmall: { row: 'col-12' }, extraLarge: { row: 'col-6' } }
+    featureTemplate: { extraSmall: { row: 12 } },
+    dialogTemplate: { extraSmall: { row: 12 }, extraLarge: { row: 6 } }
   },
   forms: {
     behaviors: {
@@ -50,11 +49,9 @@ export const smzDialogsConfig: SmzDialogsConfig = {
       [SmzControlType.FILE]: { fileAccept: 'image/*,application/pdf' },
     },
     formTemplates: {
-      extraSmall: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
-      small: { horizontalAlignment: 'justify-between', verticalAlignment: 'items-start' },
     },
-    groupTemplates: { extraSmall: { row: 'col-12' } },
-    inputTemplates: { extraSmall: { row: 'col-12' } },
+    groupTemplates: { extraSmall: { row: 12 } },
+    inputTemplates: { extraSmall: { row: 12 } },
     globalStyleScale: 1
   },
   charts: { emptyMessage: 'Sem dados para exibir' }

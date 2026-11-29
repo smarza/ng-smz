@@ -1,0 +1,4 @@
+/* Gap between footer buttons: token `dynamicDialog.footer.gap`, whose default is the kit `--smz-dialog-footer-gap` (0.5rem). */
+.smz-dialog-footer-actions {
+  gap: var(--smz-dynamic-dialog-footer-gap, var(--smz-dialog-footer-gap, 0.5rem));
+}

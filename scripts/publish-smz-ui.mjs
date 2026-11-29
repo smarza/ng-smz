@@ -11,6 +11,13 @@ const npmRegistryUrl = 'https://registry.npmjs.org/';
 const npmRegistryAuthEntry = '//registry.npmjs.org/:_authToken';
 
 const packageDefinitions = {
+  kit: {
+    label: '@ngx-smz/ui-kit',
+    buildScriptName: 'build-prod-smz-ui-kit',
+    distFolderName: 'ngx-smz-ui-kit',
+    sourcePackageJsonPath: path.join(repositoryRoot, 'projects', 'ngx-smz-ui-kit', 'package.json'),
+    logPrefix: 'publish:kit',
+  },
   core: {
     label: '@ngx-smz/core',
     buildScriptName: 'build-prod-smz-ui',
@@ -51,6 +58,7 @@ function parseCliFlags(argumentsList) {
   const flags = {
     dryRun: false,
     skipBuild: false,
+    pack: false,
     tag: '',
     packageName: 'core',
   };
@@ -68,15 +76,20 @@ function parseCliFlags(argumentsList) {
       continue;
     }
 
+    if (argument === '--pack') {
+      flags.pack = true;
+      continue;
+    }
+
     if (argument === '--package') {
       const packageValue = argumentsList[index + 1];
 
       if (packageValue == null || packageValue.startsWith('--')) {
-        fail('Flag --package requer um valor (core | layout).');
+        fail('Flag --package requer um valor (kit | core | layout).');
       }
 
       if (packageDefinitions[packageValue] == null) {
-        fail(`Pacote desconhecido: ${packageValue}. Use: core | layout`);
+        fail(`Pacote desconhecido: ${packageValue}. Use: kit | core | layout`);
       }
 
       flags.packageName = packageValue;
@@ -97,7 +110,7 @@ function parseCliFlags(argumentsList) {
     }
 
     fail(
-      `Argumento desconhecido: ${argument}\nUso: node scripts/publish-smz-ui.mjs [--package core|layout] [--dry-run] [--skip-build] [--tag <dist-tag>]`,
+      `Argumento desconhecido: ${argument}\nUso: node scripts/publish-smz-ui.mjs [--package kit|core|layout] [--dry-run] [--skip-build] [--pack] [--tag <dist-tag>]`,
     );
   }
 
@@ -440,6 +453,14 @@ function publishFromDist(userconfigPath) {
   logMessage(`Pacote: ${packageName} | versao ${packageVersion}`);
   logMessage(`Pasta:  ${distFolderPath}`);
 
+  // Pre-release (ex.: 0.1.0-next.1) nunca pode virar `latest`: exige dist-tag explicita.
+  if (packageVersion.includes('-') && cliFlags.tag.length === 0) {
+    fail(`${packageVersion} e uma pre-release: informe --tag (ex.: --tag next) para nao sobrescrever o latest.`);
+  }
+  if (packageVersion.includes('-') === false && cliFlags.tag.length > 0) {
+    logMessage(`Atencao: versao estavel ${packageVersion} publicada com a tag "${cliFlags.tag}".`);
+  }
+
   if (cliFlags.dryRun === false && isVersionAlreadyPublished(packageName, packageVersion)) {
     fail(
       `${packageName}@${packageVersion} ja existe no npm. Incrementa a version em ${sourcePackageJsonPath}.`,
@@ -473,6 +494,27 @@ function publishFromDist(userconfigPath) {
   }
 
   logMessage(`Publicado ${packageName}@${packageVersion}.`);
+}
+
+function packLocalTarball() {
+  const { packageName, packageVersion } = readDistPackageManifest();
+  const packsFolderPath = path.join(repositoryRoot, 'dist', 'packs');
+  fs.mkdirSync(packsFolderPath, { recursive: true });
+  const packResult = runNpm(['pack', '--pack-destination', JSON.stringify(packsFolderPath)], { cwd: distFolderPath });
+
+  if (packResult.status !== 0) {
+    fail(`npm pack falhou para ${packageName}@${packageVersion}.`, packResult.status ?? 1);
+  }
+
+  logMessage(`Tarball gerado em ${packsFolderPath} (instale com: npm i <caminho>.tgz). Nada foi publicado.`);
+}
+
+if (cliFlags.pack) {
+  if (cliFlags.skipBuild === false) {
+    buildProductionLibrary();
+  }
+  packLocalTarball();
+  process.exit(0);
 }
 
 const resolvedToken = resolveNpmToken();

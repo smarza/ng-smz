@@ -10,11 +10,9 @@ on:
       - main
     paths:
       - 'projects/demos/**'
+      - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-ui-spec/**'
-      - 'projects/ngx-smz-ui-spec-host/**'
-      - 'projects/ngx-smz-ui-spec-render/**'
       - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -50,15 +48,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Demos resolve @ngx-smz/* via tsconfig paths. Keep this order so dist exists before dependent targets.
-      # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
-      - name: Build workspace libraries for demos path mappings
-        run: |
-          pnpm exec ng build ngx-smz-ui --configuration development
-          pnpm exec ng build ngx-smz-ui-layout --configuration development
-          pnpm exec ng build ngx-smz-ui-spec --configuration development
-          pnpm exec ng build ngx-smz-ui-spec-render --configuration development
-          pnpm exec ng build ngx-smz-ui-spec-host --configuration development
+      # Demos resolve @ngx-smz/* via tsconfig paths. Keep this order (kit -> core -> layout) so dist exists before dependent targets.
+      - name: Build workspace libraries
+        run: pnpm run build:libs
 
       - name: Build demos for GitHub Pages
         run: pnpm exec ng build demos --configuration production --base-href /ng-smz/

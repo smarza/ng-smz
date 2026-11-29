@@ -1,0 +1,86 @@
+{
+ "viewport": 1200,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "[data-testid=\"form-calendar-content\"] > smz-dialog-content-manager > div > div > div",
+   "cls": "grid grid-cols-12 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 211.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar-content\"] > smz-dialog-content-manager > div > div > div > div > smz-form-group > div > form > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 195.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar-content\"] > smz-dialog-content-manager > div > div > div > div > smz-form-group > div > form > div > div > div > div",
+   "cls": "grid grid-cols-12 gap-4 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 195.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar-content\"] > smz-dialog-content-manager > div > div > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(1)",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 8,
+   "h": 77.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar-content\"] > smz-dialog-content-manager > div > div > div > div > smz-form-group > div > form > div > div > div > div > div:nth-of-type(2)",
+   "cls": "min-w-0 col-span-12",
+   "fx": 0,
+   "fw": 1,
+   "py": 117.6,
+   "h": 69.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar-content\"] > smz-dialog-content-manager > div > div > div > div > smz-form-group > div > form",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 211.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar\"]",
+   "cls": "w-full lg:w-6/12 xl:w-6/12",
+   "fx": 0.25,
+   "fw": 0.5,
+   "py": 265.4,
+   "h": 369.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"form-calendar-content\"]",
+   "cls": "",
+   "fx": 0.0017,
+   "fw": 0.9967,
+   "py": 54,
+   "h": 253.2,
+   "pl": 21,
+   "pr": 21
+  }
+ ]
+}

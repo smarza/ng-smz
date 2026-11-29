@@ -23,15 +23,15 @@ function getGlobalFilterInput(section: Locator): Locator {
 }
 
 function getPaginator(section: Locator): Locator {
-  return getTable(section).locator('.p-paginator');
+  return getTable(section).locator('.smz-paginator');
 }
 
 function getActivePageButton(section: Locator): Locator {
-  return getPaginator(section).locator('.p-paginator-page-selected');
+  return getPaginator(section).locator('.smz-paginator-page-selected');
 }
 
 function getRowsPerPageDropdown(section: Locator): Locator {
-  return getPaginator(section).locator('.p-paginator-rpp-dropdown');
+  return getPaginator(section).locator('.smz-paginator-rpp');
 }
 
 async function goToPage(section: Locator, pageNumber: number): Promise<void> {
@@ -51,7 +51,7 @@ async function setRowsPerPage(section: Locator, rows: number): Promise<void> {
 async function hideColumn(section: Locator, columnLabel: string): Promise<void> {
   const page = section.page();
   const multiselect = section.getByTestId(getTableTestId(useCaseId, 'column-visibility'));
-  const panel = page.locator('.p-multiselect-overlay');
+  const panel = page.locator('.cdk-overlay-container [role="listbox"]');
 
   await multiselect.click();
   await panel.waitFor({ state: 'visible' });

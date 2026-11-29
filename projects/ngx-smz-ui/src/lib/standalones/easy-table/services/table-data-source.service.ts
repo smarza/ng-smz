@@ -4,11 +4,11 @@ import { Observable, Subscription, BehaviorSubject, throttle, interval, throttle
 import { SmzEasyTableState } from '../models/smz-easy-table-state';
 import { GlobalSearchData, SmzEasyTableData, SmzEasyTableViewport } from '../models/smz-easy-table-data';
 import { paginator } from './table-data-utils';
-import { ObjectUtils } from 'primeng/utils';
 import { SmzEasyTableContentType } from '../models/smz-easy-table-contents';
 import { cloneDeep, isEmpty } from 'lodash-es';
 import { formatDate } from '@angular/common';
 import { sortArrayOfObjects } from '../../../common/utils/utils';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 @Injectable()
 export class TableDataSourceService {
@@ -189,19 +189,19 @@ export class TableDataSourceService {
 
       switch (column.content.type) {
       case SmzEasyTableContentType.TEXT:
-        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        result[i] = SmzObjectUtils.resolveFieldData(item, column.content.dataPath);
         break;
 
       case SmzEasyTableContentType.CALENDAR:
-        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        result[i] = SmzObjectUtils.resolveFieldData(item, column.content.dataPath);
         break;
 
       case SmzEasyTableContentType.CUSTOM:
-        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        result[i] = SmzObjectUtils.resolveFieldData(item, column.content.dataPath);
         break;
 
       case SmzEasyTableContentType.DATA_TRANSFORM:
-        result[i] = ObjectUtils.resolveFieldData(item, column.content.dataPath);
+        result[i] = SmzObjectUtils.resolveFieldData(item, column.content.dataPath);
         break;
 
       default:
@@ -235,12 +235,12 @@ export class TableDataSourceService {
         break;
 
       case SmzEasyTableContentType.CUSTOM:
-        const customResolve = ObjectUtils.resolveFieldData(item[i], searchPath);
+        const customResolve = SmzObjectUtils.resolveFieldData(item[i], searchPath);
         searchData += `${customResolve ?? item[i]}`.toLowerCase();
         break;
 
       case SmzEasyTableContentType.DATA_TRANSFORM:
-        const transformResolve = ObjectUtils.resolveFieldData(item[i], searchPath);
+        const transformResolve = SmzObjectUtils.resolveFieldData(item[i], searchPath);
         searchData += `${transformResolve ?? item[i]}`.toLowerCase();
         break;
       }
@@ -260,15 +260,15 @@ export class TableDataSourceService {
 
       switch (column.content.type) {
       case SmzEasyTableContentType.TEXT:
-        item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
+        item[i] = SmzObjectUtils.resolveFieldData(updateData, column.content.dataPath);
         break;
 
       case SmzEasyTableContentType.CALENDAR:
-        item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
+        item[i] = SmzObjectUtils.resolveFieldData(updateData, column.content.dataPath);
         break;
 
       case SmzEasyTableContentType.DATA_TRANSFORM:
-        item[i] = ObjectUtils.resolveFieldData(updateData, column.content.dataPath);
+        item[i] = SmzObjectUtils.resolveFieldData(updateData, column.content.dataPath);
         break;
 
       default:

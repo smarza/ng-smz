@@ -1,49 +1,64 @@
-# Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios per specs/223-playwright-demo-e2e).
-# Green runs: HTML report is optional to retain; failed runs upload traces/screenshots under test-results/.
+# Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios).
+# A suite roda em 4 shards paralelos (um runner por shard, 1 worker cada: mesma determinacao de antes,
+# so que o tempo de parede cai ~4x). Failed runs upload traces/screenshots under test-results/.
 
 name: E2E Demos (Playwright)
 
 on:
   workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: 'Regerar baselines (geometria e screenshots) nesta branch e commitar (Linux)'
+        type: boolean
+        default: false
+      baseline_dirs:
+        description: 'Pastas de spec cujas baselines serao regeradas (separadas por espaco)'
+        type: string
+        default: 'e2e/layout e2e/design-system'
   push:
     branches:
       - main
     paths:
       - 'projects/demos/**'
-      - 'projects/e2e-builder-harness/**'
+      - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-ui-spec/**'
-      - 'projects/ngx-smz-ui-spec-host/**'
-      - 'projects/ngx-smz-ui-spec-render/**'
       - 'e2e/**'
-      - 'demo/ui-spec-demo-api/**'
-      - 'demo/ui-spec-demo/**'
       - 'playwright.config.ts'
+      - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/e2e-demos.yml'
   pull_request:
     paths:
       - 'projects/demos/**'
-      - 'projects/e2e-builder-harness/**'
+      - 'projects/ngx-smz-ui-kit/**'
       - 'projects/ngx-smz-ui/**'
       - 'projects/ngx-smz-ui-layout/**'
-      - 'projects/ngx-smz-ui-spec/**'
-      - 'projects/ngx-smz-ui-spec-host/**'
-      - 'projects/ngx-smz-ui-spec-render/**'
       - 'e2e/**'
-      - 'demo/ui-spec-demo-api/**'
-      - 'demo/ui-spec-demo/**'
       - 'playwright.config.ts'
+      - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - '.github/workflows/e2e-demos.yml'
 
+permissions:
+  contents: write
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   e2e-demos:
+    if: ${{ !inputs.update_baselines }}
+    name: e2e-demos (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -61,29 +76,76 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Demos resolve @ngx-smz/* via tsconfig paths. ngx-smz-ui-spec-render / ngx-smz-ui-spec-host lib builds prefer dist/* for sibling packages (see each project's tsconfig.lib.json); keep this order so dist exists before those targets.
-      # Governance: .specify/memory/constitution.md Principle XI — keep this list in sync when demos imports a new path-mapped package.
-      - name: Build workspace libraries for demos path mappings
-        run: |
-          pnpm exec ng build ngx-smz-ui --configuration development
-          pnpm exec ng build ngx-smz-ui-layout --configuration development
-          pnpm exec ng build ngx-smz-ui-spec --configuration development
-          pnpm exec ng build ngx-smz-ui-spec-render --configuration development
-          pnpm exec ng build ngx-smz-ui-spec-host --configuration development
+      # Demos resolve @ngx-smz/* via tsconfig paths. Keep this order (kit -> core -> layout) so dist exists before dependent targets.
+      - name: Build workspace libraries
+        run: pnpm run build:libs
+
+      # O download do Chromium se repete nos 4 shards: guardado por versao do lockfile.
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright Chromium
         # Local clones get Chromium from package.json postinstall; CI skips that hook (CI=true) so deploy jobs do not download browsers.
         run: pnpm exec playwright install chromium
 
-      - name: Run E2E (CI)
-        run: pnpm run e2e:ci
+      - name: Legacy grid gate (ng-smz#26)
+        run: pnpm run check:legacy-grid
+
+      - name: Run E2E (CI, shard ${{ matrix.shard }}/4)
+        run: pnpm exec cross-env CI=true playwright test --shard=${{ matrix.shard }}/4
 
       - name: Upload Playwright report and test results on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-e2e-failure
+          name: playwright-e2e-failure-shard-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: warn
+
+  # Baselines visuais (grid ng-smz#27, galeria do Design System ng-smz#89) sao por plataforma: os de Linux so podem nascer aqui.
+  # Revisar o diff antes de aceitar: na galeria, diferenca em baseline existente e regressao, nao atualizacao.
+  # Job separado e sem shards: gera tudo e faz um unico commit na branch.
+  update-baselines:
+    if: ${{ inputs.update_baselines }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace libraries
+        run: pnpm run build:libs
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install chromium
+
+      - name: Update baselines (geometry + screenshots)
+        env:
+          GEOMETRY_UPDATE: '1'
+        run: CI=true pnpm exec playwright test ${{ inputs.baseline_dirs }} --project=chromium-demos --update-snapshots
+
+      - name: Commit updated baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/layout/__geometry__ e2e/*/__screenshots__
+          git diff --cached --quiet && echo "baselines sem mudanca" && exit 0
+          git commit -m "test(e2e): update visual baselines (linux)"
+          git push

@@ -1,0 +1,286 @@
+{
+ "viewport": 375,
+ "platform": "win32",
+ "entries": [
+  {
+   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
+   "cls": "col grid grid-nogutter w-full items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div",
+   "cls": "grid grid-nogutter items-center justify-start flex-col gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 568.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter items-start justify-start gap-2",
+   "fx": 0.8252,
+   "fw": 1.2029,
+   "py": 0,
+   "h": 88,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > header > smz-document-content > table > tr > td:nth-of-type(1) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > header > smz-document-content > table > tr > td:nth-of-type(2) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1 items-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > header > smz-document-content > table > tr > td:nth-of-type(3) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1 items-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(1) > td > smz-document-sub-title > div",
+   "cls": "grid grid-nogutter items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 31.5,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(1) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(2) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(3) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(3) > td > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(4) > td > smz-document-sub-title > div",
+   "cls": "grid grid-nogutter items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 31.5,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(5) > td:nth-of-type(1) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(5) > td:nth-of-type(2) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(5) > td:nth-of-type(3) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(6) > td:nth-of-type(1) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(6) > td:nth-of-type(2) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(1) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(6) > td:nth-of-type(3) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 52,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div",
+   "cls": "grid grid-nogutter items-center justify-start flex-col gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 394.8,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(1)",
+   "cls": "grid grid-nogutter items-start justify-start gap-2",
+   "fx": 1.3825,
+   "fw": 1.2029,
+   "py": 0,
+   "h": 88,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > header > smz-document-content > table > tr > td:nth-of-type(1) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > header > smz-document-content > table > tr > td:nth-of-type(2) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1 items-center",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(1) > td > smz-document-sub-title > div",
+   "cls": "grid grid-nogutter items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 25.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(1) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(2) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(3) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(2) > td:nth-of-type(4) > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "app-root > app-demos-layout > div > div > main > app-document-demo > section:nth-of-type(2) > div > div > smz-ui-document > document-viewer > div > div:nth-of-type(2) > div > content > smz-document-content > table > tr:nth-of-type(3) > td > smz-document-field > div",
+   "cls": "grid grid-nogutter items-start justify-center flex-col p-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  }
+ ]
+}

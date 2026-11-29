@@ -3,36 +3,31 @@
 
   <smz-ui-table #smzdt [items]="users" [state]="tableState" [loading]="false">
 
-    <ng-template pTemplate="caption" let-primeTable>
+    <ng-template smzTemplate="caption" let-primeTable>
       @for (action of (uiConfig.rbkUtils.authorization.users.pageActions | smzFlattenMenu : null); track action) {
         @if (action.visible) {
-          <button pButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [ngClass]="action.styleClass" [disabled]="action.disabled"></button>
+          <button smzButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [styleClass]="action.styleClass" [disabled]="action.disabled"></button>
         }
       }
 
       @if (uiConfig.rbkUtils.authorization.users.removalBehavior === 'deactivation') {
-        <p-selectButton
-          appendTo="body"
-          [options]="viewOptions"
-          [(ngModel)]="selectedView"
-          (onChange)="handleViewOptionChange($event.value)"
-          optionLabel="label" optionValue="value">
-        </p-selectButton>
+        <ui-select-button appendTo="body" [options]="viewOptions" [(ngModel)]="selectedView" (changed)="handleViewOptionChange($event.value)" optionLabel="label" optionValue="value">
+        </ui-select-button>
       }
 
     </ng-template>
 
     <!-- CONTEÚDOS COM OVERRIDE -->
-    <ng-template pTemplate="content" let-item let-col="col">
+    <ng-template smzTemplate="content" let-item let-col="col">
 
       @switch (col.field) {
         @case ('displayName') {
-          <div class="grid grid-nogutter items-center gap-3 justify-start">
+          <div class="flex flex-wrap items-center justify-start gap-3">
             <!-- CONTROLE DE ACESSO NÃO ENCONTROU O IDENTIFICADOR DO USUÁRIO -->
             @if (item.avatar == null) {
               <img
                 [src]="uiConfig.rbkUtils.authorization.users.avatarPlaceholderPath"
-                class="w-14 align-middle"
+                class="w-ui-access-user-avatar align-middle"
                 />
             }
             <!-- USUÁRIO COM AVATAR INFORMADO PELO CONTROLE DE ACESSO -->
@@ -40,7 +35,7 @@
               <img
                 [src]="item.avatar"
                 (error)="handleMissingImage($event, item.name, item.avatar)"
-                class="w-14 align-middle"
+                class="w-ui-access-user-avatar align-middle"
                 />
             }
             <span>{{ item.displayName }}</span>

@@ -45,7 +45,7 @@ export class SmzFormViewdata {
     const response: SmzFormsResponse<T> & { validationMessagesByField: Record<string, string[]> } = {
       data,
       isValid: true,
-      hasUnsavedChanges: false,
+      hasUnsavedChanges: this.hasChangesFromInitialState,
       validationMessagesByField: {}
     };
     const formFlattenResponse = this.config.behaviors?.flattenResponse ?? false;

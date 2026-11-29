@@ -1,84 +1,42 @@
 @if (dialogConfig.data._context; as context) {
-  <p-toolbar class="smz-dialog-footer">
-    <div class="grid grid-nogutter items-center justify-end gap-2">
+  <ui-toolbar class="smz-dialog-footer">
+    <div class="flex flex-wrap items-center justify-end smz-dialog-footer-actions">
       @if (context.customButtonsOrder == null || context.customButtonsOrder === 'first') {
         @for (customButton of context.customButtons; track customButton) {
           @if (customButton.visible == null || customButton.visible) {
-            <p-button
-              [attr.data-testid]="buildCustomButtonTestId(customButton)"
-              [label]="customButton.name"
-              [styleClass]="customButton.class"
-              [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled"
-              [pTooltip]="customButton.tooltip"
-              appendTo="body"
-              tooltipPosition="top"
-              (onClick)="customClick(customButton)">
-            </p-button>
+            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [icon]="customButton.icon" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
+            </button>
           }
         }
       }
       @if (context.behaviors.showCancelButton) {
-        <p-button
-          [attr.data-testid]="buildDialogTestId('cancel')"
-          [label]="context.builtInButtons.cancelName"
-          [styleClass]="context.builtInButtons.cancelClass"
-          (onClick)="close()">
-        </p-button>
+        <button smzButton [attr.data-testid]="buildDialogTestId('cancel')" [label]="context.builtInButtons.cancelName" [styleClass]="context.builtInButtons.cancelClass" [variant]="cancelButton(context.builtInButtons.cancelClass).variant" [severity]="cancelButton(context.builtInButtons.cancelClass).severity" (click)="close()">
+        </button>
       }
       <!-- DependsOnValidation -->
       @if (context.behaviors.showConfirmButton) {
-        <p-button
-          [attr.data-testid]="buildDialogTestId('confirm')"
-          [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
-          [dialogId]="context.id"
-          [label]="context.builtInButtons.confirmName"
-          [styleClass]="context.builtInButtons.confirmClass"
-          [disabled]="context.isGlobalDisabled"
-          (onClick)="confirm()">
-        </p-button>
+        <button smzButton [attr.data-testid]="buildDialogTestId('confirm')" [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter" [dialogId]="context.id" [label]="context.builtInButtons.confirmName" [styleClass]="context.builtInButtons.confirmClass" [disabled]="context.isGlobalDisabled" (click)="confirm()">
+        </button>
       }
       <!-- DependsOnValidation -->
       @if (context.behaviors.showOkButton) {
-        <p-button
-          [attr.data-testid]="buildDialogTestId('ok')"
-          [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
-          [dialogId]="context.id"
-          [label]="context.builtInButtons.okName"
-          [styleClass]="context.builtInButtons.okClass"
-          [disabled]="context.isGlobalDisabled"
-          (onClick)="ok()">
-        </p-button>
+        <button smzButton [attr.data-testid]="buildDialogTestId('ok')" [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter" [dialogId]="context.id" [label]="context.builtInButtons.okName" [styleClass]="context.builtInButtons.okClass" [disabled]="context.isGlobalDisabled" (click)="ok()">
+        </button>
       }
       <!-- DependsOnValidation -->
       @if (context.behaviors.showSaveButton) {
-        <p-button
-          [attr.data-testid]="buildDialogTestId('save')"
-          [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter"
-          [dialogId]="context.id"
-          [label]="context.builtInButtons.saveName"
-          [styleClass]="context.builtInButtons.saveClass"
-          [icon]="context.isLoading ? 'fa-solid fa-spinner fa-spin' : ''"
-          [disabled]="context.isGlobalDisabled"
-          (onClick)="save()">
-        </p-button>
+        <button smzButton [attr.data-testid]="buildDialogTestId('save')" [confirmOnEnter]="context.isLoading ? false : context.behaviors.confirmOnEnter" [dialogId]="context.id" [label]="context.builtInButtons.saveName" [styleClass]="context.builtInButtons.saveClass" [icon]="context.isLoading ? 'fa-solid fa-spinner fa-spin' : ''" [disabled]="context.isGlobalDisabled" (click)="save()">
+        </button>
       }
       @if (context.customButtonsOrder === 'last') {
         @for (customButton of context.customButtons; track customButton) {
           <!-- DependsOnValidation -->
           @if (customButton.visible == null || customButton.visible) {
-            <p-button
-              [attr.data-testid]="buildCustomButtonTestId(customButton)"
-              [label]="customButton.name"
-              [styleClass]="customButton.class"
-              [disabled]="context.isGlobalDisabled || customButton.disabled"
-              [pTooltip]="customButton.tooltip"
-              appendTo="body"
-              tooltipPosition="top"
-              (onClick)="customClick(customButton)">
-            </p-button>
+            <button smzButton [attr.data-testid]="buildCustomButtonTestId(customButton)" [label]="customButton.name" [icon]="customButton.icon" [styleClass]="customButton.class" [disabled]="context.isGlobalDisabled || customButton.dependsOnValidation && !isValid() || customButton.disabled" [smzTooltip]="customButton.tooltip" tooltipPosition="top" (click)="customClick(customButton)">
+            </button>
           }
         }
       }
     </div>
-  </p-toolbar>
+  </ui-toolbar>
 }

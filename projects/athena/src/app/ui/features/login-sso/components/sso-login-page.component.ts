@@ -2,8 +2,6 @@ import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationActions, GlobalInjector, NgxSmzFormsModule, SimpleEntity, SmzFormBuilder, SmzLoginBuilder, SmzLoginModule, SmzLoginState, SmzTextPattern, TenantsSelectors, getFirst, nameof } from '@ngx-smz/core';
 
-import { SharedModule } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
 import { NavigateToExternalSsoUrl } from '../sso-redirect-function';
 import { ActivatedRoute } from '@angular/router';
 import { SsoSessionLoginPayload, UsernameLoginPayload } from '../sso-login-payload';
@@ -11,6 +9,7 @@ import { SsoAuthActions } from '../states/sso-auth.actions';
 import { Location } from '@angular/common';
 import { SsoLoginEnviroment, ssoEnvironment } from '../sso.environment';
 import { environment } from '../../../../../environments/environment';
+import { SmzButtonComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 interface SsoSessionLoginData {
   tenant?: SimpleEntity<string>;
@@ -25,8 +24,8 @@ interface UsernameLoginData {
   selector: 'sso-login-page',
   template: '@if (state != null) {<smz-ui-login [state]="state"></smz-ui-login>}',
   imports: [
-    SharedModule,
-    ButtonModule,
+    SmzTemplateDirective,
+    SmzButtonComponent,
     NgxSmzFormsModule,
     SmzLoginModule
   ]
@@ -73,7 +72,7 @@ export class SsoLoginPageComponent {
           .enableSubmitOnEnter()
           .disableFlattenResponse()
           .group()
-            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_SMALL', 12)
             .dropdown(nameof<SsoSessionLoginData>('tenant'), config.locale.authorization.tenant.displayName, tenants, defaultTenant)
               .validators().required().input
               .group
@@ -106,7 +105,7 @@ export class SsoLoginPageComponent {
           .enableSubmitOnEnter()
           .disableFlattenResponse()
           .group()
-            .setLayout('EXTRA_SMALL', 'col-12')
+            .setLayout('EXTRA_SMALL', 12)
             .dropdown(nameof<UsernameLoginData>('tenant'), config.locale.authorization.tenant.displayName, tenants, defaultTenant)
               .validators().required().input
               .group

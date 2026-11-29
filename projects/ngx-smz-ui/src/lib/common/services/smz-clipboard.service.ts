@@ -32,9 +32,9 @@ export class SmzClipboardService {
         title: 'Area de transferência',
         features: [{ type: 'message', data: 'Mensagem copiada com sucesso.' }],
         dialogTemplate: {
-          extraSmall: { row: 'col-10' },
-          large: { row: 'col-4' },
-          extraLarge: { row: 'col-3' },
+          extraSmall: { row: 10 },
+          large: { row: 4 },
+          extraLarge: { row: 3 },
         }
       });
     }

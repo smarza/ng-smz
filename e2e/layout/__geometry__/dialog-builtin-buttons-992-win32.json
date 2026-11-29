@@ -1,0 +1,56 @@
+{
+ "viewport": 992,
+ "platform": "win32",
+ "entries": [
+  {
+   "path": "app-root > app-demos-layout > div > header > div:nth-of-type(2) > smz-ui-notifications > smz-responsive",
+   "cls": "col grid grid-nogutter w-full items-center justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 41.6,
+   "pl": 8,
+   "pr": 8
+  },
+  {
+   "path": "[data-testid=\"builtin-buttons\"]",
+   "cls": "col-12 lg:col-6 xl:col-8",
+   "fx": 0.25,
+   "fw": 0.5,
+   "py": 371,
+   "h": 158,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"builtin-buttons-content\"] > smz-dialog-content-manager > div > div > div",
+   "cls": "grid grid-nogutter items-start justify-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 0,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"builtin-buttons-footer\"] > smz-dialog-footer > ui-toolbar > div",
+   "cls": "grid grid-nogutter items-center justify-end gap-2",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 40,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"builtin-buttons-content\"]",
+   "cls": "",
+   "fx": 0.002,
+   "fw": 0.996,
+   "py": 54,
+   "h": 42,
+   "pl": 21,
+   "pr": 21
+  }
+ ]
+}

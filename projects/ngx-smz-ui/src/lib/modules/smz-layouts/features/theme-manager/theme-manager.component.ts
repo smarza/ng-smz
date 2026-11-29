@@ -6,6 +6,7 @@ import { LayoutUiSelectors } from '../../../../state/ui/layout/layout.selectors'
 import { ThemeManagerService } from './theme-manager.service';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 
+/** @deprecated Troca de tema por folha de estilo do PrimeNG, fora do contrato de tema do Design System (ADR 0001). Use o arquivo de tema (`defineSmzTheme`, `SmzThemeService`). Sai na 22.0. */
 @Component({
   selector: 'smz-ui-theme-manager',
   template: '',

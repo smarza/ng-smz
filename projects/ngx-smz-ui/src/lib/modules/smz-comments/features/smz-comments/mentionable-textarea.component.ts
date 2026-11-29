@@ -2,15 +2,14 @@
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy, ViewEncapsulation } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { TextareaModule } from 'primeng/textarea';
-import { ListboxModule } from 'primeng/listbox';
+import { SmzListboxComponent, SmzTextareaDirective } from '@ngx-smz/ui-kit';
 
 @Component({
-  imports: [FormsModule, TextareaModule, ListboxModule],
+  imports: [FormsModule, SmzTextareaDirective, SmzListboxComponent],
   selector: 'mentionable-textarea',
   template: `
     <div class="w-full">
-      <textarea pInputTextarea [(ngModel)]="commentText" (keyup)="onTextChange($event)" rows="5"></textarea>
+      <textarea smzTextarea [(ngModel)]="commentText" (keyup)="onTextChange($event)" rows="5"></textarea>
       @if (filteredUsers.length > 0) {
         <ul class="mention-suggestions">
           @for (user of filteredUsers; track user) {

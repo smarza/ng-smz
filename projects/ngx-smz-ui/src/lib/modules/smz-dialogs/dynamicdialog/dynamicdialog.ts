@@ -1,22 +1,21 @@
 /* eslint-disable max-len -- template and config strings */
 /* eslint-disable @angular-eslint/no-output-on-prefix -- PrimeNG-style outputs */
-import { Component, NgModule, Type, ViewChild, OnDestroy, ComponentRef, AfterViewInit, ChangeDetectorRef, Renderer2, NgZone, ElementRef, ChangeDetectionStrategy, ViewRef, HostListener, HostBinding, OnInit, Output, EventEmitter, ViewEncapsulation, inject } from '@angular/core';
+import { Component, NgModule, Type, ViewChild, OnDestroy, ComponentRef, AfterViewInit, ChangeDetectorRef, Renderer2, NgZone, ElementRef, ChangeDetectionStrategy, ViewRef, HostListener, HostBinding, OnInit, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
 import { trigger, style, transition, animate, AnimationEvent, animation, useAnimation } from '@angular/animations';
 import { DynamicDialogContent, DynamicDialogFooter } from './dynamicdialogcontent';
 import { DynamicDialogConfig } from './dynamicdialog-config';
 import { CommonModule } from '@angular/common';
-import { DomHandler } from 'primeng/dom';
-import { ZIndexUtils } from 'primeng/utils';
 import { DynamicDialogRef } from './dynamicdialog-ref';
 import { SmzDynamicDialogConfig } from '../models/smz-dialogs';
 import { SmzDockService } from '../../smz-dock/services/smz-dock.service';
-import { TooltipModule } from 'primeng/tooltip';
 import { DialogOverlayPanel } from './dialog-overlay-panel';
 import { SafeContentPipeModule } from '../../../common/pipes/safe-html.pipe';
-import { AutoFocusModule } from 'primeng/autofocus';
-import { PrimeNG } from 'primeng/config';
 import { SmzDialogTopbarButton } from '../models/smz-dialogs';
 import { buildSmzDialogTestId, buildSmzDialogTopbarButtonTestId } from '../models/smz-dialog-test-ids';
+import { SmzAutoFocusDirective, SmzDomHandler, SmzTooltipDirective, SmzZIndex } from '@ngx-smz/ui-kit';
+
+/** Z-index base dos dialogs modais (mesmo valor padrao do PrimeNG). */
+const MODAL_Z_INDEX = 1100;
 
 const showAnimation = animation([
   style({ transform: '{{transform}}', opacity: 0 }),
@@ -42,7 +41,7 @@ const hideAnimation = animation([
 }
 <div #mask id="dialog-mask" [attr.data-testid]="buildDialogTestId('mask')" [ngClass]="{'p-dialog-mask-free': dialogConfig.data.behaviors.showAsLinkedOverlayPanel, 'p-component-overlay p-component-overlay-enter' : config.modal !== false && !dialogConfig.data.behaviors.showAsLinkedOverlayPanel, 'p-dialog-mask-scrollblocker': config.modal !== false, 'smz-dialog-minimized': minimized }" class="smz_form_grid_container p-dialog-mask">
   @if (visible) {
-    <div #dialogContainer id="dialog-container" [attr.data-testid]="buildDialogTestId()" [pAutoFocus]="config.autoFocus" [ngClass]="{'p-dialog p-dynamic-dialog p-component': true, 'p-dialog-rtl': config.rtl, 'p-dialog-maximized': maximized}" [ngStyle]="config.style" class="{{ config.styleClass }} {{ dialogConfig?.data?.containerStyleClass }}"
+    <div #dialogContainer id="dialog-container" [attr.data-testid]="buildDialogTestId()" [smzAutoFocus]="config.autoFocus" [ngClass]="{'p-dialog p-dynamic-dialog p-component': true, 'p-dialog-rtl': config.rtl, 'p-dialog-maximized': maximized}" [ngStyle]="config.style" class="{{ config.styleClass }} {{ dialogConfig?.data?.containerStyleClass }}"
       [@animation]="{value: 'visible', params: {transform: transformOptions, transition: config.transitionOptions || '150ms cubic-bezier(0, 0, 0.2, 1)'}}"
       (@animation.start)="onAnimationStart($event)" (@animation.done)="onAnimationEnd($event)" role="dialog"
       [style.width]="config.width" [style.height]="config.height">
@@ -52,29 +51,29 @@ const hideAnimation = animation([
           <div class="p-dialog-header-icons flex gap-3" [ngClass]="{ 'disable-a': dialogConfig.data._context.isGlobalDisabled }">
             @for (topbarButton of dialogConfig.data.topbarButtons; track $index) {
               @if (topbarButton.visible) {
-                <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildTopbarButtonTestId(topbarButton, $index)" (click)="topbarButton.onClick()" [pTooltip]="topbarButton.tooltip">
+                <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildTopbarButtonTestId(topbarButton, $index)" (click)="topbarButton.onClick()" [smzTooltip]="topbarButton.tooltip">
                   <span [ngClass]="topbarButton.class"></span>
                 </button>
               }
             }
             @if (config.minimizable !== false) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('minimize')" (click)="minimize()" (keydown.enter)="minimize()">
-                <span class="p-dialog-header-close-icon pi pi-minus"></span>
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('minimize')" (click)="minimize()" (keydown.enter)="minimize()">
+                <span class="p-dialog-header-close-icon fa-solid fa-minus"></span>
               </button>
             }
             @if (config.maximizable !== false && !maximized) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('maximize')" (click)="maximize()" (keydown.enter)="maximize()">
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('maximize')" (click)="maximize()" (keydown.enter)="maximize()">
                 <span class="p-dialog-header-close-icon" [ngClass]="maximizeIcon"></span>
               </button>
             }
             @if (maximized && !config.blockRestoreButton) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('restore')" (click)="maximize()" (keydown.enter)="maximize()">
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('restore')" (click)="maximize()" (keydown.enter)="maximize()">
                 <span class="p-dialog-header-close-icon" [ngClass]="minimizeIcon"></span>
               </button>
             }
             @if (config.closable !== false) {
-              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link'" type="button" [attr.data-testid]="buildDialogTestId('close')" (click)="hide()" (keydown.enter)="hide()">
-                <span class="p-dialog-header-close-icon pi pi-times"></span>
+              <button [ngClass]="'p-dialog-header-icon p-dialog-header-maximize p-link duration-ui-dynamic-dialog-action'" type="button" [attr.data-testid]="buildDialogTestId('close')" (click)="hide()" (keydown.enter)="hide()">
+                <span class="p-dialog-header-close-icon fa-solid fa-xmark"></span>
               </button>
             }
           </div>
@@ -111,7 +110,6 @@ const hideAnimation = animation([
   standalone: false
 })
 export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy {
-  private readonly primeConfig = inject(PrimeNG);
 
   public visible = true;
 
@@ -146,8 +144,8 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
   public transformOptions = 'scale(0.7)';
   @HostBinding('attr.id') public domId = 'smz-dialog';
-  public minimizeIcon = 'pi pi-window-minimize';
-  public maximizeIcon = 'pi pi-window-maximize';
+  public minimizeIcon = 'fa-solid fa-window-minimize';
+  public maximizeIcon = 'fa-solid fa-window-maximize';
   @Output() public onMaximize: EventEmitter<unknown> = new EventEmitter();
   public maximized: boolean;
 
@@ -232,7 +230,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     if (this.config.autoZIndex === false || !this.container) {
       return;
     }
-    ZIndexUtils.set('modal', this.container, (this.config.baseZIndex ?? 0) + this.primeConfig.zIndex.modal);
+    SmzZIndex.set('modal', this.container, (this.config.baseZIndex ?? 0) + MODAL_Z_INDEX);
     this.wrapper.style.zIndex = String(parseInt(this.container.style.zIndex, 10) - 1);
   }
 
@@ -242,6 +240,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       this.container = event.element as HTMLDivElement;
       this.wrapper = this.container.parentElement as HTMLElement;
       this.moveOnTop();
+      this.promoteToTopLayer();
       this.bindGlobalListeners();
 
       if (this.config.modal !== false) {
@@ -252,9 +251,29 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
     case 'void':
       if (this.wrapper && this.config.modal !== false) {
-        DomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
+        SmzDomHandler.addClass(this.wrapper, 'p-component-overlay-leave');
       }
       break;
+    }
+  }
+
+  /**
+   * Overlays do CDK (ui-drawer, ui-dialog, menus...) vivem na top layer do navegador (Popover API), onde `z-index` nao
+   * adianta: um dialog fora dela fica SEMPRE atras do backdrop deles. Promove a mascara do dialog a `popover="manual"`:
+   * a top layer empilha pela ordem de abertura, entao um dialog aberto depois aparece acima do que ja estava aberto.
+   * Sem suporte a Popover API, segue so com z-index.
+   */
+  private promoteToTopLayer(): void {
+    const mask = this.maskViewChild?.nativeElement as (HTMLElement & { showPopover?: () => void; hidePopover?: () => void }) | undefined;
+    if (!mask || typeof mask.showPopover !== 'function') {
+      return;
+    }
+    try {
+      mask.setAttribute('popover', 'manual');
+      mask.showPopover();
+    }
+    catch {
+      mask.removeAttribute('popover');
     }
   }
 
@@ -269,7 +288,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     this.unbindGlobalListeners();
 
     if (this.container && this.config.autoZIndex !== false) {
-      ZIndexUtils.clear(this.container);
+      SmzZIndex.clear(this.container);
     }
 
     if (this.config.modal !== false) {
@@ -303,17 +322,47 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 
   public maximize(): void {
     this.maximized = !this.maximized;
+    this.syncSizeAroundMaximize();
 
     if (!this.config.modal) {
       if (this.maximized) {
-        DomHandler.addClass(document.body, 'p-overflow-hidden');
+        SmzDomHandler.addClass(document.body, 'p-overflow-hidden');
       }
       else {
-        DomHandler.removeClass(document.body, 'p-overflow-hidden');
+        SmzDomHandler.removeClass(document.body, 'p-overflow-hidden');
       }
     }
 
     this.onMaximize.emit({ maximized: this.maximized });
+  }
+
+  /**
+   * O dialog tem tamanho automatico (segue o conteudo). Conteudo que fixa tamanho em px enquanto o dialog esta
+   * maximizado (tabelas, graficos, componentes que medem o contentor) o deixaria maior ao restaurar. Guarda o
+   * tamanho de antes de maximizar e, ao restaurar, o usa como teto (max-width/max-height): o dialog volta ao
+   * tamanho original e ainda pode encolher se o conteudo encolher. Tamanhos definidos pelo consumidor (`width`,
+   * `height`, `style`) sao respeitados e nao sao tocados.
+   */
+  private syncSizeAroundMaximize(): void {
+    const container = this.container;
+    if (!container) return;
+
+    container.style.removeProperty('max-width');
+    container.style.removeProperty('max-height');
+
+    if (this.maximized) {
+      this.preMaximizeContainerWidth = container.offsetWidth;
+      this.preMaximizeContainerHeight = container.offsetHeight;
+      return;
+    }
+
+    const configStyle = (this.config.style ?? {}) as Record<string, unknown>;
+    if (this.preMaximizeContainerWidth > 0 && !this.config.width && configStyle['width'] == null && configStyle['maxWidth'] == null) {
+      container.style.maxWidth = `${this.preMaximizeContainerWidth}px`;
+    }
+    if (this.preMaximizeContainerHeight > 0 && !this.config.height && configStyle['height'] == null && configStyle['maxHeight'] == null) {
+      container.style.maxHeight = `${this.preMaximizeContainerHeight}px`;
+    }
   }
 
   public enableModality(): void {
@@ -326,7 +375,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     }
 
     if (this.config.modal !== false) {
-      DomHandler.addClass(document.body, 'p-overflow-hidden');
+      SmzDomHandler.addClass(document.body, 'p-overflow-hidden');
     }
   }
 
@@ -337,7 +386,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       }
 
       if (this.config.modal !== false) {
-        DomHandler.removeClass(document.body, 'p-overflow-hidden');
+        SmzDomHandler.removeClass(document.body, 'p-overflow-hidden');
       }
 
       if (!(this.cd as ViewRef).destroyed) {
@@ -353,7 +402,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
       if (!this.container) {
         return;
       }
-      const focusableElements = DomHandler.getFocusableElements(this.container) as HTMLElement[];
+      const focusableElements = SmzDomHandler.getFocusableElements(this.container) as HTMLElement[];
 
       if (focusableElements?.length > 0) {
         const first = focusableElements[0];
@@ -390,7 +439,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
     if (!this.container) {
       return;
     }
-    const focusable = DomHandler.findSingle(this.container, '[autofocus]') as HTMLElement | null;
+    const focusable = SmzDomHandler.findSingle(this.container, '[autofocus]') as HTMLElement | null;
     if (focusable) {
       this.zone.runOutsideAngular(() => {
         setTimeout(() => focusable.focus(), 5);
@@ -427,17 +476,24 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
   }
 
   public bindDocumentEscapeListener(): void {
-    const maskEl = this.maskViewChild?.nativeElement as HTMLElement & { ownerDocument?: Document } | undefined;
-    const documentTarget: Document = maskEl?.ownerDocument ?? window.document;
-
-    const teardown = this.renderer.listen(documentTarget, 'keydown', (event: KeyboardEvent) => {
-      if (event.which === 27 && this.container) {
-        if (parseInt(this.container.style.zIndex, 10) === ZIndexUtils.getCurrent()) {
-          this.hide();
-        }
+    // Captura na `window` (antes do listener no `body` do CDK): o ESC do dialog do topo fecha so ele e nao chega a um
+    // overlay do CDK aberto por baixo (ex.: ui-drawer), que fecharia junto.
+    const listener = (event: KeyboardEvent): void => {
+      if (event.key !== 'Escape' || !this.container) {
+        return;
       }
-    }) as (() => void) | undefined;
-    this.documentEscapeListener = teardown ?? null;
+      if (parseInt(this.container.style.zIndex, 10) !== SmzZIndex.getCurrent()) {
+        return;
+      }
+      event.stopPropagation();
+      const data = this.dialogConfig.data as { context?: { isLoading?: boolean } };
+      const dialogContext = data.context ?? (data as unknown as { _context?: { isLoading?: boolean } })['_context'];
+      if (!dialogContext?.isLoading) {
+        this.zone.run(() => this.hide());
+      }
+    };
+    window.addEventListener('keydown', listener, true);
+    this.documentEscapeListener = (): void => window.removeEventListener('keydown', listener, true);
   }
 
   public unbindDocumentEscapeListener(): void {
@@ -466,7 +522,7 @@ export class DynamicDialogComponent implements AfterViewInit, OnInit, OnDestroy 
 }
 
 @NgModule({
-  imports: [CommonModule, TooltipModule, SafeContentPipeModule, AutoFocusModule],
+  imports: [CommonModule, SmzTooltipDirective, SafeContentPipeModule, SmzAutoFocusDirective],
   declarations: [DynamicDialogComponent, DynamicDialogContent, DynamicDialogFooter]
 })
 export class DynamicDialogModule { }

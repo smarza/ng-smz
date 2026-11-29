@@ -4,7 +4,6 @@
 /dist
 /tmp
 /out-tsc
-/bazel-out
 
 # Node
 /node_modules
@@ -34,15 +33,6 @@ yarn-error.log
 /blob-report/
 /.cache/playwright
 
-# Cursor Agent skills: directory links created by `npm run cursor:skills` (see AGENTS.md)
-/.cursor/skills/
-
-# .NET (demo API and local tool builds)
-**/bin/
-**/obj/
-*.user
-*.suo
-
 # Local npm publish credentials (never commit)
 .npm-token
 .env
@@ -59,3 +49,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# vitest cache
+projects/*/node_modules/
+
+# npm lockfile: o gerenciador do workspace e pnpm (pnpm-lock.yaml)
+package-lock.json

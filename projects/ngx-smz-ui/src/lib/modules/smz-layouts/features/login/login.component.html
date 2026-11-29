@@ -1,4 +1,4 @@
-<div [ngClass]="state.styleClass.card" class="flex overflow-y-auto flex-col flex-nowrap items-stretch justify-center gap-3 w-full md:max-w-md h-full mx-auto shadow-6">
+<div [ngClass]="state.styleClass.card" class="flex overflow-y-auto flex-col flex-nowrap items-stretch justify-center gap-3 w-full md:max-w-ui-login-card-max h-full mx-auto shadow-6">
 
   @if (state.logo.customPath != null) {
     <img [ngClass]="state.logo.styleClass" class="object-fill ml-auto mr-auto" [src]="state.logo.customPath" />
@@ -8,15 +8,15 @@
   }
 
   @if (state.isFormVisible) {
-    <div class="w-full grid grid-nogutter flex-col items-stretch justify-center gap-4 p-6">
+    <div class="w-full flex flex-wrap flex-col items-stretch justify-center p-6 gap-4">
       @if (state.message) {
         <div class="ml-auto mr-auto" [innerHtml]="state.message | safeHtml"></div>
       }
       <smz-form-group #formComponent (submit)="login($any(formComponent.getData()))" [config]="state.form"></smz-form-group>
-      <button pButton class="" [disabled]="!formComponent.isValid" type="button" [label]="state.loginButtonLabel" (click)="login($any(formComponent.getData()))"></button>
+      <button smzButton [disabled]="!formComponent.isValid" type="button" [label]="state.loginButtonLabel" (click)="login($any(formComponent.getData()))"></button>
       @for (action of (state.customButtons | smzFlattenMenu : null); track action) {
         @if (action.visible) {
-          <button pButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [ngClass]="action.styleClass" [disabled]="action.disabled"></button>
+          <button smzButton type="button" smzMenuItemAction [item]="action" [label]="action.label" [icon]="action.icon" [styleClass]="action.styleClass" [disabled]="action.disabled"></button>
         }
       }
       @if (state.extraInfo) {

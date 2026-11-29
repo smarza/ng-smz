@@ -2,8 +2,8 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ContentChildren, ElementRef, HostBinding, inject, Input, OnInit, QueryList } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { AuthenticationSelectors } from '../../../../../../state/global/authentication/authentication.selectors';
-import { MenuItem, PrimeTemplate } from 'primeng/api';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
+import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-new-athena-profile-menu]',
@@ -11,7 +11,7 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
       <!-- <ng-content></ng-content> -->
-      <a class="profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
+      <a class="profile clickable flex flex-wrap items-center justify-end m-0 p-0 gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
         @if (userData$ | async; as userdata) {
           <span class="username">{{ uiConfig.layouts.profileMessage }}{{ userdata[uiConfig.layouts.usernameProperty] }}</span>
           @if (uiConfig.layouts.useAvatar && userdata[uiConfig.layouts.avatarProperty]) {
@@ -24,10 +24,10 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
           @if (!uiConfig.layouts.useAvatar || (uiConfig.layouts.useAvatar && !userdata[uiConfig.layouts.avatarProperty])) {
             <i class="fa-solid fa-circle-user profile-icon profile-icon-menu"></i>
           }
-          <i class="profile-submenu-icon pi pi-angle-down"></i>
+          <i class="profile-submenu-icon fa-solid fa-angle-down"></i>
         } @else {
           <i class="fa-solid fa-circle-user profile-icon profile-icon-menu"></i>
-          <i class="profile-submenu-icon pi pi-angle-down"></i>
+          <i class="profile-submenu-icon fa-solid fa-angle-down"></i>
         }
 
       </a>
@@ -38,10 +38,10 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
   standalone: false
 })
 export class NewAthenaProfileMenuComponent implements OnInit, AfterViewInit {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
-  @Input() public profile: MenuItem[] = [];
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
+  @Input() public profile: SmzUiMenuItem[] = [];
   public userData$ = inject(Store).select(AuthenticationSelectors.userdata);
-  public items: MenuItem[] = [];
+  public items: SmzUiMenuItem[] = [];
   public isExpanded = false;
   private isLoaded = false;
   public uiConfig = GlobalInjector.config;

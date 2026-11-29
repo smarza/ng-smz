@@ -20,6 +20,7 @@ import { SmzCaptionButtonsBuilder } from './caption-buttons-builder';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { generateGUID } from '../../common/utils/guid-generator';
 import { WritableSignal } from '@angular/core';
+import { SmzTableSelectionHandle } from '../../modules/smz-tables/models/table-selection-handle';
 
 // SCROLL TRUE =>
 //   MIN-WIDTH PODE TER PX
@@ -29,6 +30,7 @@ import { WritableSignal } from '@angular/core';
 //   MIN-WIDTH PODE SER PX
 //   MIN-WIDTH PODE SER AUTO
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- public default generic; `unknown` would break consumers that omit TData
 export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBuilder<TData>>{
   protected override that = this;
   public tableState: SmzTableState = {
@@ -49,7 +51,7 @@ export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBu
         isVisible: false,
         items: [],
         styles: {
-          icon: 'pi pi-bars',
+          icon: 'fa-solid fa-bars',
           styleClass: '',
           buttonClass: ''
         },
@@ -302,6 +304,20 @@ export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBu
     return this;
   }
 
+  /**
+   * Defines how the global search term is matched. With `allWords` the term is split by spaces and every word must appear
+   * in at least one searchable field, in any order (accent and case insensitive). Default is `contains`.
+   */
+  public setGlobalFilterMode(matchMode: 'contains' | 'allWords'): SmzTableBuilder<TData> {
+
+    if (!this.tableState.caption.globalFilter.isVisible) {
+      throw Error('You need to call \'enableGlobalFilter\' before');
+    }
+
+    this.tableState.caption.globalFilter.matchMode = matchMode;
+    return this;
+  }
+
   public expandGlobalFilterInput(): SmzTableBuilder<TData> {
 
     if (!this.tableState.caption.globalFilter.isVisible) {
@@ -438,6 +454,49 @@ export class SmzTableBuilder<TData = any> extends SmzBuilderUtilities<SmzTableBu
    */
   public allowDefaultMultiSelection(): SmzTableBuilder<TData> {
     this.tableState.caption.rowSelection.isEnabled = true;
+    return this;
+  }
+
+  /**
+   * Enables single selection: a radio button in each row, only one item selected at a time.
+   * The callback (and the `selectionChange` output) receive the selected item, or null when cleared.
+   */
+  public allowSingleSelection(callback?: (item: TData | null) => void): SmzTableBuilder<TData> {
+    this.tableState.caption.rowSelection.isEnabled = true;
+    this.tableState.caption.rowSelection.mode = 'single';
+
+    if (callback != null) {
+      this.tableState.caption.rowSelection.callback = callback;
+    }
+
+    return this;
+  }
+
+  /**
+   * Decides, per row, if it can be selected. Rows that return false get a disabled checkbox/radio
+   * and are skipped by the header 'select all' checkbox. Works with multiple and single selection.
+   */
+  public setRowSelectable(isSelectable: (item: TData) => boolean): SmzTableBuilder<TData> {
+    this.tableState.caption.rowSelection.isRowSelectable = isSelectable;
+    return this;
+  }
+
+  /**
+   * Binds a handle to the table so the selection can be cleared (or read) programmatically:
+   * `const handle = new SmzTableSelectionHandle<Item>(); builder.useSelectionHandle(handle); ... handle.clear();`
+   */
+  public useSelectionHandle(handle: SmzTableSelectionHandle<TData>): SmzTableBuilder<TData> {
+    this.tableState.caption.rowSelection.attach = (controls): void => handle.attach(controls);
+    return this;
+  }
+
+  /**
+   * Renders only the header and the footer (totals) of the table, hiding the body rows.
+   * Use it with `useSubTotal()` on the columns to build a summary table.
+   */
+  public footerOnly(): SmzTableBuilder<TData> {
+    this.tableState.footer = { ...this.tableState.footer, hideBody: true };
+    this.tableState.pagination.isVisible = false;
     return this;
   }
 

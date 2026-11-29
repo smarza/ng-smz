@@ -29,8 +29,7 @@
                     <a class="hover:shadow-none" [tabindex]="itemIndex" menuItemAction [item]="item" [parent]="null" [breadcrumbs]="true" [ngClass]="{ 'active-first-route': route.url | urlChecker : item.routerLink }">
                       <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
                       <span class="layout-menuitem-text">{{ item.label }}</span>
-                      <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
-                      <span class="p-ink"></span>
+                      <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
                     </a>
                   </li>
                 }
@@ -72,27 +71,24 @@
                   }
                   <!-- ITENS PARA O MENU COLAPSADO -->
                   @if (item.command == null && item.routerLink == null && !$any(item).showAsCaption) {
-                    <a class="p-ripple" [tabindex]="itemIndex" (click)="toogleOnly(item, menu)" (mouseover)="toogleOnly(item, menu)">
+                    <a smzRipple [tabindex]="itemIndex" (click)="toogleOnly(item, menu)" (mouseover)="toogleOnly(item, menu)">
                       <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
                       <span class="layout-menuitem-text">{{ item.label }}</span>
-                      <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
-                      <span class="p-ink"></span>
+                      <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
                     </a>
                   }
                   @if ($any(item).showAsCaption) {
                     <a class="cursor-default bg-black bg-opacity-20" [tabindex]="itemIndex">
                       <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
                       <span class="layout-menuitem-text">{{ item.label }}</span>
-                      <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
-                      <span class="p-ink"></span>
+                      <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
                     </a>
                   }
                   @if (item.command != null || item.routerLink != null && !$any(item).showAsCaption) {
-                    <a class="p-ripple" [tabindex]="itemIndex" menuItemAction [item]="item" [parent]="null" [breadcrumbs]="true" [ngClass]="{ 'active-first-route': route.url | urlChecker : item.routerLink }">
+                    <a smzRipple [tabindex]="itemIndex" menuItemAction [item]="item" [parent]="null" [breadcrumbs]="true" [ngClass]="{ 'active-first-route': route.url | urlChecker : item.routerLink }">
                       <i class="layout-menuitem-icon" [ngClass]="item.icon"></i>
                       <span class="layout-menuitem-text">{{ item.label }}</span>
-                      <i class="pi pi-fw pi-chevron-down layout-submenu-toggler"></i>
-                      <span class="p-ink"></span>
+                      <i class="fa-solid fa-fw fa-chevron-down layout-submenu-toggler"></i>
                     </a>
                   }
                   @if (item.expanded) {

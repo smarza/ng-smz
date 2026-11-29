@@ -1,6 +1,6 @@
 # Changelog — workspace ng-smz
 
-Índice dos registos de alterações por pacote publicável e secção para o **resto do monorepo** (json-render / **ui-spec**, demos, tooling).
+Índice dos registos de alterações por pacote publicável e secção para o **resto do monorepo** (ui-kit, demos, tooling).
 
 O formato segue [Keep a Changelog](https://keepachangelog.com) e [Semantic Versioning](https://semver.org).
 
@@ -10,11 +10,430 @@ O formato segue [Keep a Changelog](https://keepachangelog.com) e [Semantic Versi
 |--------|----------|
 | **@ngx-smz/core** | [`projects/ngx-smz-ui/CHANGELOG.md`](projects/ngx-smz-ui/CHANGELOG.md) |
 | **@ngx-smz/layout** | [`projects/ngx-smz-ui-layout/CHANGELOG.md`](projects/ngx-smz-ui-layout/CHANGELOG.md) |
-| **@ngx-smz/ui-spec**, **@ngx-smz/ui-spec-render**, **@ngx-smz/ui-spec-host**, demos, CI, scripts | Secção **[Unreleased]** abaixo (e futuras secções versionadas neste ficheiro, se aplicável) |
+| **@ngx-smz/ui-kit**, demos, CI, scripts | Secção **[Unreleased]** abaixo (e futuras secções versionadas neste ficheiro, se aplicável) |
 
 Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [`docs/CHANGELOG-legacy-unified.md`](docs/CHANGELOG-legacy-unified.md).
 
 [Unreleased]
+
+[21.10.0] - 2026-11-29
+
+Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design System SMZ", validada em dois apps consumidores). Os três pacotes saem juntos em `21.10.0`; a última estável do `@ngx-smz/core` era a `21.8.2` e a do `@ngx-smz/layout`, a `21.2.1`. Para o `@ngx-smz/ui-kit` esta é a primeira versão estável: no npm só saíram as pré-releases `21.9.0-next.*` e `21.10.0-next.*`. Esta entrada resume a linha para quem atualiza; o que é do core e do layout está resumido nos CHANGELOGs deles, e o detalhe de cada pré-release continua abaixo, em "Histórico das pré-releases".
+
+As `peerDependencies` `@ngx-smz/*` de core e layout passam a `>=21.10.0-0 <22.0.0`: aceitam a `21.10.0`, os patches e minors seguintes da linha 21 e as pré-releases `21.10.0-next.*`, e não aceitam a 22.
+
+### Adicionado (`@ngx-smz/ui-kit`)
+
+- **Biblioteca de componentes** sobre Angular CDK e Tailwind, que substitui o PrimeNG no core e no layout: botões, campos, select, multi-select, tree-select, date-picker, tabela em árvore, dialog, drawer, menu, popover, toast, tooltip, card, panel, splitter, file-upload, `SmzConfirmationService` e os demais. Mapa Prime para kit em `docs/mapeamento-prime-para-kit.md`.
+- **Arquivo de tema**: `defineSmzTheme({ extends, primitive, semantic, components, base, density, defaults })` com referências entre tokens (`'{blue.600}'`), valores por modo e herança de preset; `provideSmzTheme(tema)` aplica na inicialização. Contrato em `docs/design-system/contrato.md` e `adr-0001-contrato-de-tema.md`.
+- **Catálogo de tokens** como fonte única das três bibliotecas: 592 primitivos, 50 semânticos e 1620 tokens de componente (`<componente>.<parte>.<estado>.<propriedade>`), com os grupos do core e do layout. Publicado em `tokens/tokens.json`, `tokens/theme.schema.json` e `themes/default.css`; lista legível em `docs/design-system/catalogo.md`. O padrão de cada token reproduz o visual anterior.
+- **Presets**: `smzDefaultPreset`, `smzLegacyPrimePreset` (aproxima o Lara azul do PrimeNG), `smzAthenaPreset`, `smzHephaestusPreset` e o mapa `SMZ_THEME_PRESETS`.
+- **`SmzThemeService`**: `setTheme`, `patch`, `setMode`, `setDensity`, `setScale`, `setVariable` e `resolve(caminho)`. Diretiva `[smzTheme]` para tema por escopo (os overlays abertos dentro dele herdam), densidade `data-smz-density` e `base.rootFontSize` para apps com raiz diferente de 16px.
+- **Props padrão pelo tema** (`defaults`): button, input, select-button, tag, badge, message, confirmação, `defaults.dialog` (botão fechar e botão Cancelar) e `defaults.form.checkbox.labelPosition`. `SMZ_COMPONENT_DEFAULTS` e `smzSetComponentDefaults` (devolve a função que desfaz).
+- **Ganchos estáveis** `data-smz-part` nas partes dos componentes; as classes `p-*` e `smz-*` usadas como gancho continuam.
+- **CLI `smz-theme`** publicado com o pacote: `build` (CSS do tema em build), `migrate <theme.css>` (variáveis antigas para tokens), `migrate --overrides <folha>` (seletores sobrescritos para tokens, com `tokens/migration-map.json`) e `apply` (aplica o JSON exportado pelo editor).
+- **Material para agentes**: `AI.md` e `llms.txt` no pacote.
+- **Avisos em desenvolvimento**: variáveis legadas, seletores internos sobrescritos pelo app e pares de contraste abaixo de AA no tema do app.
+- **`ui-toast` novo**: barra de progresso, ícone por severidade, animações, `loading()`, `update()`, ação na mensagem, agrupamento de repetidas e `provideSmzToastDefaults`.
+- **`smzTooltip` novo**: seta, variantes `dark`/`light`, `tooltipSeverity`, `tooltipShortcut`, `tooltipTitle`, conteúdo por `TemplateRef`, toque longo e `provideSmzTooltipDefaults`.
+- `ui-menu.showBelow(event, boundary)`.
+
+### Alterado (pode exigir ajuste no app)
+
+- **PrimeNG removido**: `primeng`, `@primeuix/themes`, `primeflex`, `tailwindcss-primeui` e `primeicons` deixam de ser dependências. Ícones `pi pi-*` passados aos builders viram Font Awesome Free (`fa-solid fa-*`).
+- **`ui-dialog`**: `smzTemplate="header"` acrescenta ações à barra padrão em vez de substituí-la; para trocar a barra inteira use `smzTemplate="headerFull"` (`21.10.0-next.9`).
+- **`smzTooltip`**: o padrão de `tooltipEvent` passa de `'hover'` para `'both'` (o foco por teclado também abre). Para o comportamento antigo, `provideSmzTooltipDefaults({ tooltipEvent: 'hover' })`.
+- **`ui-toast`**: sem `life`, aviso e erro ficam 6s; no máximo 5 toasts visíveis por container; mensagens repetidas viram contador (`groupDuplicates: false` desliga); sucesso e informação passam a `role="status"`.
+- **Cor dos utilitários `ui-*`**: leem a cor completa por `color-mix`. `getComputedStyle` devolve `color(srgb …)` em vez de `rgb(…)`; os pixels são os mesmos.
+- **Ordem dos utilitários de token**: vêm depois da escala do Tailwind. Em componente que não mescla classes (`progress-bar`), uma classe como `h-2` passada pelo app deixa de vencer; use o token (`components.progressBar.height`) ou `!h-2`.
+- **Estado inválido**: select, multi-select, tree-select, checkbox, radio-button, toggle-switch, input-mask, password, auto-complete e date-picker mostram a borda de erro quando obrigatórios, sujos e inválidos.
+
+### Corrigido
+
+Os ids entre colchetes são os do relato do consumidor (smarza/ng-smz#101).
+
+- **[varejo-101-precedencia] Valor por modo perdia para a raiz da camada.** Em `defineSmzTheme`, um token na raiz de `semantic`/`components` vencia o mesmo token em `dark` (ou `light`) quando a chave do modo vinha antes no objeto (medido com `table.header.sorted.color`): a ordem das chaves decidia. Agora a raiz é lida primeiro e os blocos `light`/`dark` depois, sempre: na mesma definição, o valor do modo vence naquele modo. Com `extends`, o que o filho define (na raiz ou em um modo) sobrescreve o pai nos modos em que vale. Os presets e o CSS gerado (`themes/default.css`, `tokens/*`) não mudam.
+- **[varejo-101-escopo-claro] `[smzTheme]` com `smzThemeMode="light"` em app escuro ficava escuro.** O CSS do escopo só redeclarava o que o tema mudava, e o resto (`--smz-fg`, `--smz-color-surface-1`…) chegava da raiz no modo do app. Com `smzThemeMode`, o escopo passa a declarar, em um bloco só, os valores daquele modo: toda variável que muda entre os modos (canais e aliases), o que o tema muda e o que depende delas; vale nos dois sentidos (escopo claro em app escuro e escuro em app claro). Uma definição parcial sem `extends` parte do tema do app (`SmzThemeService.theme()`). Sem `smzThemeMode`, nada muda. `smzThemeToCss` ganha a opção `mode` (com `scope`). Cena nova `card` › `theme-scope` na galeria.
+
+### Depreciado
+
+- `SMZ_SOLID_TONE` e `SMZ_SOFT_TONE`: badge, tag e message têm tokens próprios por severidade.
+- Variáveis em canais RGB das cores semânticas (`--smz-color-primary: 37 99 235`): continuam aceitas como alias na linha 21.x.
+
+### Demos, CI e tooling
+
+- **Galeria de referência** em `/design-system/gallery` no demos, regressão visual por cena em claro e escuro (`e2e/design-system/`), teste de efeito por token e capturas por preset.
+- **Gates**: `check:design-tokens` (valores de estilo fixos em zero nas três bibliotecas), `check:component-tokens`, `check:design-tokens-generated`, `check:primeng` e `check:legacy-grid`.
+- **CI**: `ci.yml` em todo PR, e2e em 4 shards em `ubuntu-24.04`, `publish.yml` (push em `staging` publica em `next`, push em `main` publica em `latest`).
+- Editor de tema ligado no demos e no athena; `athena` e `hephaestus` migrados para `<app-layout>` e arquivo de tema.
+- Workspace limpo antes do release (ng-smz#59): saem as bibliotecas `@ngx-smz/ui-spec*` e os apps que não eram usados.
+- Merge do `main` na linha 21.10: as correções publicadas lá (core `21.8.1`, `21.8.2` e layout `21.2.1`) já estavam nesta linha; o runner `ubuntu-24.04` do e2e também.
+
+### Como atualizar
+
+1. Instale os três pacotes na mesma versão: `npm i @ngx-smz/ui-kit@21.10.0 @ngx-smz/core@21.10.0 @ngx-smz/layout@21.10.0`, mais `@angular/cdk` e `@fortawesome/fontawesome-free`. Remova `providePrimeNG`, `primeng`, `@primeuix/themes`, `primeflex`, `tailwindcss-primeui` e `primeicons`.
+2. Em `angular.json` → `styles`: `node_modules/@ngx-smz/ui-kit/themes/default.css` e `@angular/cdk/overlay-prebuilt.css`. No `tailwind.config.js`: `presets: [require('@ngx-smz/ui-kit/tailwind.preset.js')]` e o `tailwind.content.js` do kit; tire o plugin `tailwindcss-primeui`.
+3. Converta o tema antigo: `npx smz-theme migrate <theme.css> --out app.theme.ts`; para as folhas que sobrescrevem seletores, `npx smz-theme migrate --overrides <folha.scss>`. Aplique com `SmzUiBuilder.setTheme(tema)` ou `provideSmzTheme(tema)`.
+4. Grid legado: `node node_modules/@ngx-smz/core/scripts/migrate-grid.mjs` e `docs/migracao-grid-legado.md`.
+5. Casca: troque os layouts `athena`, `new-athena` e `hephaestus` por `<app-layout>` seguindo `docs/design-system/migracao-layout.md`.
+6. Para agentes de código: `node_modules/@ngx-smz/ui-kit/AI.md` (fonte em `projects/ngx-smz-ui-kit/AI.md`).
+
+### Histórico das pré-releases
+
+As entradas abaixo são as pré-releases que compõem a `21.10.0`, da mais nova para a mais antiga.
+
+### 21.10.0-next.38 — painéis do menu dentro da viewport (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.38`. O painel de um grupo do menu horizontal e o do menu slim ficam dentro da viewport (`varejo-101-submenu-borda`, no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md)); sem token novo, sem mudança no catálogo do `@ngx-smz/ui-kit` e no core. Testes novos em `e2e/layout/shell-horizontal-overflow.spec.ts`; nenhuma captura muda.
+
+### 21.10.0-next.37 — fundo da página de login pronta (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.37`. A página de login pronta do core passa a seguir `login.page.background` quando o app configura o token (`varejo-101-pares-e-login`, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md)); sem token novo e sem mudança de padrão no catálogo (no `@ngx-smz/ui-kit` só o comentário de `catalog/components/login.ts`).
+
+### 21.10.0-next.36 — menu horizontal, raiz do documento, topbar e menu do `MenuHelperService` (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.36`. Relato do segundo app consumidor (layout `new-athena` com menu horizontal, oito grupos na raiz, `html` em 14px). As correções da casca (`varejo-101-menu-horizontal`, `varejo-101-raiz-14px`, `varejo-101-topbar`, `varejo-101-tipografia`) e a altura da área de conteúdo (`varejo-101-altura-conteudo`, `.layout-main` com `flex: 1 1 0`) estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); a do `MenuHelperService.bindNavigationMenuToSidebar` (`varejo-101-doc-sidebar`) e a tipagem de `SmzFormGroupBuilder` e `showPersistentDialog`, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (catálogo; padrão = o visual de hoje):
+
+- [varejo-101-menu-horizontal] `layout.sidebar.horizontal.paddingX` (`2rem`), `layout.sidebar.horizontal.shadow` (`none`), `layout.menu.horizontal.gap` (`0.5rem`), `layout.menu.horizontal.item.paddingX` (`1rem`), `layout.menu.horizontal.item.paddingY` (`0.75rem`), `layout.menu.horizontal.item.open.color` (`{layout.menu.item.color}`) e `layout.menu.horizontal.submenu.minWidth` (`15rem`).
+- [varejo-101-raiz-14px] `layout.root.fontSize` (`{text.md}`), lido por `html`. Campo novo `$unscaled` na definição de token (`token.models.ts`): a dimensão não passa pela conversão de `base.rootFontSize` e `base.scale` em `smzThemeToCss` (o valor do tema sai como está; o padrão, uma referência a `text.md`, segue a conversão do semântico). Specs novas em `theme-engine.spec.ts`.
+- [varejo-101-tipografia] `layout.paragraph.lineHeight` e `layout.heading.lineHeight` (`{text.leading}`).
+- [varejo-101-topbar] `layout.topbar.brand.logo.maxHeight` (`2.25rem`), `layout.topbar.brand.logo.minHeight` (`2rem`), `layout.topbar.profile.icon.fontSize` (`{layout.topbar.action.icon.fontSize}`) e `layout.topbar.avatar.size` (`2rem`). Propriedade nova `minHeight` em `SMZ_COMPONENT_PROPERTIES` (utilitário `min-h-ui-<nome>-min`).
+
+Cenas novas: `layout-menu-horizontal-overflow`, `layout-menu-horizontal-open-root`, `layout-shell-content-root`, `layout-topbar-profile-caret` (capturas win32 novas; as linux faltam, a gravar pelo workflow "E2E Demos (Playwright)" com `update_baselines`). Testes novos `e2e/layout/shell-horizontal-overflow.spec.ts` e `e2e/layout/shell-content-height.spec.ts`. Capturas regravadas de propósito pela contagem do catálogo (1606 para 1620 tokens de componente), nos modos claro e escuro: `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` (win32 regravadas; as linux foram apagadas e precisam ser gravadas pelo workflow). Nenhuma outra captura muda.
+
+### 21.10.0-next.35 — loader da casca durante as requisições (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.35`. A correção (m10-f16: com `.withLoader()`, o loader da casca segue o carregamento global do core, as fontes do `LayoutLoaderService` somam e, depois da carga inicial, o fundo é translúcido) está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); o core só acompanha a versão.
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (catálogo):
+
+- [m10-f16] `layout.preloader.overlay.background` (padrão `rgb(0 0 0 / 0.5)`): fundo do loader da casca depois da carga inicial (carregamento global ou `show()`). `layout.preloader.background` continua sendo o da carga inicial, sem mudança.
+
+Cenas novas: `layout-shell-loader-sources`, `layout-shell-loader-overlay` (capturas win32 novas; as linux faltam, a gravar pelo workflow "E2E Demos (Playwright)" com `update_baselines`). Capturas regravadas de propósito pela contagem do catálogo (1605 para 1606 tokens de componente), só no modo claro: `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` (win32 regravadas; as linux também mudam e precisam ser regravadas pelo workflow). Nenhuma outra captura muda.
+
+### 21.10.0-next.34 — checkbox do formulário e tokens que o app consumidor ainda pedia (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.34`. Os ids entre colchetes são os do relato do consumidor. O checkbox do formulário (f13) e o aviso de lista vazia (f14) estão no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md): o padrão do checkbox de `next.32` e `next.33` (nome em cima) volta a ser o nome ao lado da caixa, com `defaults.form.checkbox.labelPosition` no tema.
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (padrão = o valor de hoje):
+
+- [f14] `button.sm|md|lg.iconOnly.rounded.height` (padrão `{button.<tamanho>.iconOnly.height}`): a altura do botão arredondado só com ícone, separada da do quadrado (o botão redondo do legado era mais baixo). `iconOnly.height` passa a valer só para o quadrado; a largura dos dois continua em `iconOnly.width`. Cena nova `icon-only-rounded` na entrada `button`.
+- [f13] `defaults.form.checkbox.labelPosition` entra na tabela de `defaults` do `AI.md`, de `docs/design-system/contrato.md` e nas receitas 32 a 34 de `docs/design-system/receitas.md`.
+
+Cenas novas: `button-icon-only-rounded`, `smz-data-info-title`. Capturas regravadas de propósito (win32 regravadas; linux apagadas, a regravar pelo workflow "E2E Demos (Playwright)" com `update_baselines`): `smz-forms` e `smz-forms-checkbox-label` (padrão do checkbox, f13); `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` (contagem do catálogo: 1600 para 1605 tokens de componente); `e2e/layout` `forms-6-*` e a geometria `page-forms-*` (checkbox da página `/forms`). Nenhuma outra captura muda; `dataInfo.*` e `iconOnly.rounded.height` reproduzem o visual de hoje.
+
+### 21.10.0-next.33 — casca comparada com as telas do `new-athena` no app consumidor (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.33`. As correções da casca (grupo ativo do menu horizontal, gaveta abaixo da topbar, botão "⋮" sem itens, popup do perfil abaixo da topbar) estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); o core só acompanha a versão.
+
+### Adicionado
+
+`@ngx-smz/ui-kit`:
+
+- **`ui-menu.showBelow(event, boundary)`**: abre o popup alinhado na horizontal com o gatilho do evento e com o topo na borda de baixo de `boundary` (a topbar da casca usa para o menu de perfil). O clique no próprio gatilho não conta como clique fora. `show()` e `toggle()` não mudam.
+
+Cena nova: `layout-menu-horizontal-string-links`. Teste novo: `e2e/layout/shell-consumer-regressions.spec.ts`. Nenhuma captura existente regravada.
+
+### 21.10.0-next.32 — o que o app consumidor ainda precisava de CSS próprio (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.32`. Os ids entre colchetes são os do relato do consumidor. O que é da casca está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); tabela, diálogo, árvore, login, formulário e as folhas do core, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (padrão de cada token = o valor de hoje, nenhuma captura existente muda):
+
+- [f10] `checkbox.box.borderWidth` e `radioButton.box.borderWidth` (`1px`), `radioButton.box.checked.background` (`transparent`, fundo do círculo marcado atrás do ponto), `tree.toggler.size` (`1.5rem`) e `button.sm|md|lg.iconOnly.height` (padrão `{button.<tamanho>.height}`): a altura do botão só com ícone, inclusive o arredondado, passa a ter token próprio.
+- [f12] **`smz-theme migrate --overrides`**: o mapa de seletores (`tokens/migration-map.json`, espelhado em `src/lib/theme/generated/migration-map.ts`) cobre os seletores comuns da era PrimeNG que já têm token: tabela (fundo, texto, coluna ordenada, caption, rodapé, carregamento, painel de filtro, paginador dentro da tabela), paginador, árvore (nó, seleção, seta, busca), checkbox e radio (borda, espessura, marcado), botão (tamanhos, só ícone, arredondado, severidades, hover das variantes), diálogo (texto, borda, rodapé, ações) e campo (altura, fonte, placeholder, inválido, desabilitado). De 124 para 208 entradas.
+
+### Corrigido
+
+- [f12] **Tabela listrada**: `.p-datatable-striped .p-datatable-tbody > tr:nth-child(2n)` (e `even`) sugere `table.row.even.background`, e `2n+1`/`odd` sugere `table.row.odd.background`. Antes as duas regras caíam em `table.row.background`, o que pintava todas as linhas.
+- [f12] **`smz-theme migrate <theme.css>`**: quando uma variável legada (por exemplo `--surface-hover`) e uma `--smz-*` (`--smz-color-surface-3`) dão no mesmo token, vale a `--smz-*` em qualquer ordem; a legada aparece no relatório como ignorada (`report.ignoredLegacy`, aviso `... ignorada ...` no CLI), não como convertida. Antes valia a última do arquivo.
+- [f6a] **`ui-tree` com `scrollHeight="flex"`**: o host passa a ocupar a altura do contêiner (`h-full`), e a lista rola por dentro. Antes a raiz tinha `h-full` mas o host não, e uma árvore longa empurrava a página.
+- [f6d] **`ui-listbox` com `listStyle`**: a altura informada (`{ height: '200px' }`) vale. A lista era `flex-1` (base zero) e ignorava `height` dentro do cartão sem altura; agora é `flex-auto`. `max-height` continua igual.
+
+### Capturas regravadas de propósito
+
+- `smz-tree-with-details` (claro e escuro): borda dos painéis com o novo padrão de `treeWithDetails.panel.borderColor` (ver o CHANGELOG do core).
+- `smz-forms` (padrão, claro e escuro): o nome do checkbox aparece uma vez (ver o CHANGELOG do core).
+- `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` e `-tokens-search` (claro e escuro): só a contagem de tokens da árvore e da busca, que subiu com os tokens novos. A cena imprime o tamanho do catálogo; não houve como fixar a contagem sem trocar a árvore inteira da cena por dados de exemplo.
+- `e2e/layout` na página `/forms`: `forms-4` (1200, 992, 576) e `forms-6` (375, 768) e a geometria `page-forms` nas cinco larguras. O checkbox com `useLabel('Label Text')` passa a mostrar esse texto (antes repetia o nome) e as listas (`input-list`) passam a ter a altura configurada, `200px`, que o `ui-listbox` ignorava.
+
+Cenas novas: `layout-shell-content-body`, `layout-topbar-page-title`, `layout-footer-background-padding`, `smz-tables-row-menu-small`, `smz-trees-fill-height`, `smz-forms-checkbox-label`.
+
+### 21.10.0-next.31 — correções da validação no app consumidor (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.31`. As correções da casca estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md).
+
+### Corrigido
+
+`@ngx-smz/ui-kit` (relato da validação no app consumidor, smarza/ng-smz#101):
+
+- **`smz-theme migrate <theme.css>`** aceita lista de seletores e raízes com `html` (`html:root, html:root.app-dark, html:root.dark, html:root[data-smz-mode='dark']`). Cada seletor da lista é classificado como raiz clara ou escura; um bloco que cobre os dois modos gera os valores fora de `light`/`dark`, válidos nos dois. Antes o bloco era ignorado inteiro (0 valores convertidos). Um valor igual em um bloco claro e em um escuro também sai uma vez fora dos modos. `:root` sozinho continua indo para o modo claro, e uma lista com um seletor que não é raiz (`.painel`) continua ignorada.
+
+Capturas da galeria regravadas de propósito: `date-picker` (seis cenas) e `smz-tables-column-filter`, em claro e escuro. Os textos passaram de inglês para português porque o core agora inicializa os textos do kit sozinho; o demos nunca chamava essa inicialização, então as referências antigas registravam o problema.
+
+
+### 21.10.0-next.30 — Design System: documentação do contrato, material para agentes, CLI de migração e editor de tema (ng-smz#100, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.30`. O editor de tema e o modo de usuário final estão no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md); o botão da topbar, no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md).
+
+`@ngx-smz/ui-kit`:
+
+- **Documentação do contrato de tema** em `docs/design-system/`: `contrato.md`, `receitas.md`, `versionamento-tokens.md` e `catalogo.md` (gerado do catálogo por `build:design-tokens` e conferido por `check:design-tokens-generated`).
+- **Material para agentes publicado com o pacote**: `AI.md` e `llms.txt`, ao lado de `tokens/`.
+- **CLI `smz-theme`**: comandos `migrate` (variáveis legadas para tokens, com `tokens/migration-map.json`), `migrate --overrides` e `apply` (aplica em um arquivo de tema o JSON exportado pelo editor, incluindo `density` e `base.scale`). `apply` descarta comentários do objeto do tema e recusa arquivo de tema que usa variável importada. Corrigido o `smz-theme build` com `extends` de um preset.
+- **Avisos em desenvolvimento**: relatório de variáveis legadas e de seletores internos sobrescritos pelo app, e aviso de contraste abaixo de AA no tema do app.
+- **Catálogo**: grupo novo `themeEditor.*` (tokens do painel do editor). 1576 tokens de componente.
+- **`defaults.dialog`** no arquivo de tema: `closeButtonVariant` (`'text'`, padrão, ou `'outlined'`) define a aparência do botão fechar do `ui-dialog` e da moldura do `SmzDialogService`; a borda da variante `outlined` lê `dialog.header.borderColor` (nenhum token novo). `cancelButtonVariant` (padrão `'outlined'`) e `cancelButtonSeverity` valem para o botão Cancelar dos diálogos do core (ver o CHANGELOG do core). Tipos e funções novos: `SmzDialogDefaults`, `SMZ_DIALOG_DEFAULTS`, `smzResolveDialogCloseButtonVariant`, `smzDialogCloseButtonClass`, `smzResolveDialogCancelButton`. Os padrões reproduzem o visual anterior.
+- `smzSetComponentDefaults` passa a devolver uma função que desfaz a chamada (antes devolvia `void`).
+
+Demos, apps de vitrine e testes:
+
+- Editor de tema ligado no demos (botão dentro do painel de tema do cabeçalho) e no athena (botão da topbar). Página `/appearance` no demos para o modo de usuário final.
+- `e2e/theme-editor/`: criar um tema do zero, exportar, reimportar, rascunho que sobrevive ao recarregar, importação recusada, gravação sem a File System Access API e modo de usuário final.
+- Entrada `smz-theme-editor` na galeria de referência, com 16 cenas. Nenhuma captura existente mudou.
+- Cenas novas na galeria: `close-outlined` na entrada `dialog` e `cancel-theme` na entrada `smz-dialogs`. O demos deixou de definir `builtInButtons.cancelClass`, para o botão Cancelar seguir o tema.
+
+### 21.10.0-next.29 — Design System: casca do layout em tokens, paridade com os layouts antigos e presets (ng-smz#99, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.29`. O detalhe da casca está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md) e o guia para quem usa os layouts antigos em [`docs/design-system/migracao-layout.md`](docs/design-system/migracao-layout.md).
+
+`@ngx-smz/ui-kit`:
+
+- **Presets do arquivo de tema**: `smzDefaultPreset`, `smzLegacyPrimePreset` (aproxima o tema Lara azul do PrimeNG usado com `ngx-smz-ui@17`), `smzAthenaPreset`, `smzHephaestusPreset` e o mapa `SMZ_THEME_PRESETS`. Um app usa um preset direto ou parte dele com `defineSmzTheme({ extends: … })`. Os pares de texto e fundo declarados no catálogo são testados em AA nos quatro, em claro e escuro. Ficam abaixo de AA, listados no teste: o verde de sucesso com texto branco (3,30:1, herdado do visual atual, decisão pendente) e o azul do `legacyPrime` com texto branco no modo claro (3,68:1, como no tema original do PrimeNG).
+- **Catálogo**: 1477 tokens de componente (grupos novos `layout`, `layoutErrors` e `configurator`) e 592 primitivos (209 tons novos das paletas que o configurador oferece).
+
+Demos, apps de vitrine e testes:
+
+- **Seletor de preset no demos**, dentro do painel de tema do cabeçalho. Sem escolha gravada o demos renderiza como antes.
+- **Apps `athena` e `hephaestus` migrados** para `<app-layout>` e para arquivo de tema; saem `theme.css`, `legacy-layout.scss` e as folhas `_custom-*.scss` que sobrescreviam seletores internos.
+- **Galeria**: 22 cenas novas da casca (modos de menu, slots, perfil, notificações, rodapé, loader, layout por rota, assistência, conteúdo, configurador) e capturas de três presets em cinco cenas (`e2e/design-system/preset-visual.spec.ts`). Nenhuma captura existente mudou.
+- **Gate de valores de estilo fixos em zero nas três bibliotecas.**
+- O job que regrava as referências visuais no CI passa a ter 60 minutos; a galeria espera um pouco mais antes de se declarar pronta para a captura.
+
+### 21.10.0-next.28 — Design System: módulos do core em tokens de componente (ng-smz#98, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.28`. Os módulos com interface do `@ngx-smz/core` passam a ler tokens do arquivo de tema; o detalhe por módulo está no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
+
+`@ngx-smz/ui-kit`:
+
+- **Catálogo**: 1369 tokens de componente (eram 1027), com os grupos do core: `table`, `easyTable`, `treeWithDetails`, `dynamicDialog`, `form`, `exportDialog`, `dock`, `messages`, `notifications`, `faqs`, `cardList`, `document`, `eventTimeline`, `infoDate`, `svg`, `access`, `comments`, `chart`, `gauge` e `login`.
+- **Paletas de gráfico** viram primitivos `chart.<paleta>.<n>` (63 paletas), lidas em tempo de execução por `SmzThemeService.resolve(caminho)`.
+- **Tokens lidos em folha de estilo**: o CSS do core usa `var(--smz-<token>, <padrão>)`; o padrão é copiado do catálogo por `scripts/sync-token-css.mjs` e conferido por `check:design-tokens-generated`.
+
+Demos:
+
+- O arquivo de tema do demos (`app.theme.ts`) ganha a primeira sobrescrita de token de componente: `notifications.bell.color`. O sino lia `--text-color-secondary`, que o demos nunca definiu, e por isso herdava a cor do texto; o padrão do token é a cor atenuada, como nos apps que usam a casca do layout.
+
+Tooling e testes:
+
+- **Gate de valores de estilo fixos** (`check:design-tokens`): o core chega a zero, como o kit. Ficam fora da contagem os layouts legados e as folhas que só eles usam (congelados e depreciados), a reserva de um token dentro de `var(--smz-…, reserva)`, código comentado, `@font-face` e declarações que só zeram uma propriedade. Espaçamento e tamanho escritos em CSS (`padding`, `margin`, `width`…) passam a seguir a mesma regra dos utilitários de espaçamento do Tailwind: aparecem no relatório e não contam como dívida. As exceções restantes (`!important` funcional, contorno de depuração) estão listadas com o motivo em `scripts/design-system-inventory.mjs`.
+- `check:component-tokens` confere as três libs e aceita token lido por `var()`.
+- **Efeito por token**: o teste passa a ler pseudo-elementos (`::before`, `::after`) e duração de transição definida em CSS.
+- **Tolerância da regressão visual da galeria**: a comparação usava o padrão do Playwright (0,2 por pixel), que deixa passar troca real de cor. Agora usa 0,02 por pixel e até 16 pixels por captura (com zero, a pilha de toasts falha de vez em quando por 5 pixels de antialiasing). Medido com a tolerância antiga zerada, o que já estava publicado na `next.27` não era idêntico pixel a pixel: a tinta de severidade do toast difere em até 3 níveis de cor por canal (em 255) e o filtro aberto do select e do multi-select em até 2. São diferenças de arredondamento, invisíveis a olho.
+
+Capturas da galeria regravadas de propósito nesta versão (o resto continua sem diferença):
+
+- `smz-tables` (claro e escuro): a linha selecionada agora aparece destacada e a tabela `extra-small` fica de fato menor (ver "Corrigido" no core).
+- `smz-comments` (claro e escuro): a página mostrava "indisponível" porque lia o estado no lugar errado; agora mostra a conversa.
+- Página `/comments` do demos (captura e geometria, nas cinco larguras): os comentários passam a aparecer (ver "Corrigido" no core).
+- `smz-cards` e `smz-timeline` (escuro): legenda e divisor ignoravam o modo escuro.
+- `login` e `smz-ui-guides` (claro e escuro): o cartão do login e os marcadores de passo do guia eram transparentes em apps que não definem as variáveis legadas `--surface-overlay` e `--surface-ground`; agora leem as superfícies do tema.
+
+### 21.10.0-next.27 — Design System: todos os componentes do ui-kit em tokens de componente (ng-smz#97, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.27`. Cada parte e estado de cada componente do kit passa a ter token próprio no arquivo de tema. **Sem mudança visual**, fora as correções listadas em "Corrigido": as capturas de tela existentes da galeria continuam idênticas, pixel a pixel.
+
+`@ngx-smz/ui-kit`:
+
+- **Tokens de componente**: mais de mil tokens em 45 componentes (`button.solid.primary.hover.background`, `select.option.selected.background`, `dialog.header.paddingX`…), com descrição, no catálogo, nos tipos do arquivo de tema e no `tokens/tokens.json`. No tema: `components: { button: { radius: '9999px' }, select: { option: { selected: { background: '{color.success.default}' } } } }`.
+- **O preset não declara variável de componente**: o utilitário lê `var(--smz-button-radius, var(--smz-radius-control))`. O CSS do tema só leva o que o app sobrescreve, e um semântico trocado em um escopo (`[smzTheme]`) continua valendo para os componentes dentro dele.
+- **Campos herdam do `input`**: input-mask, input-number, password, auto-complete, date-picker e os gatilhos de select, multi-select e tree-select têm tokens próprios cujo padrão é o token correspondente do `input`. `input.background` ou `input.borderColor` no tema mudam todos os campos de texto; cada componente ainda pode divergir.
+- **Semânticos novos**: `radius.pill` (`--smz-radius-pill`, utilitário `rounded-pill`) e `opacity.disabled` (`--smz-opacity-disabled`, utilitário `opacity-ui-disabled`).
+- **Estado inválido** em select, multi-select, tree-select, checkbox, radio-button e toggle-switch: controle obrigatório, sujo e inválido mostra a borda de erro, com token próprio (`<componente>.…invalid.borderColor`).
+- **Props padrão pelo tema**: button, input, select-button, tag, badge, message e o diálogo de confirmação leem `defaults` do tema (`defaults: { button: { variant: 'outlined' } }`); o input explícito continua vencendo.
+- **`select-button`**: `size` aceita `sm` e `lg` além de `small` e `large`.
+- **Ganchos estáveis**: as partes dos componentes levam `data-smz-part`. As classes `p-*` e `smz-*` usadas como gancho continuam.
+- **Distância entre gatilho e painel** dos overlays ancorados (select, menu, popover…) virou token e é aplicada como margem no painel.
+- `SMZ_SOLID_TONE` e `SMZ_SOFT_TONE` continuam exportados e estão depreciados: badge, tag e message têm os próprios tokens por severidade.
+
+Corrigido (`@ngx-smz/ui-kit`):
+
+- **input-mask, password, auto-complete e date-picker não mostravam a borda de inválido**: o controle do formulário é o componente, então `ng-invalid`/`ng-dirty` ficam no host e o `<input>` interno nunca casava.
+- **Botão grande só com ícone** ficava com 50px de largura em apps com `important` no Tailwind: o padding só entra no botão com rótulo.
+- **Input grande** (`size="lg"`) ficava sem padding horizontal (a classe usada não existia) e o **select-button grande** renderizava no tamanho médio.
+
+Atenção ao atualizar:
+
+- Um utilitário de token (`h-ui-progress-bar`) vem depois da escala padrão do Tailwind na folha de estilo. Em componente que não mescla classes (`progress-bar`), uma classe `h-2` passada pelo app no mesmo elemento deixa de vencer: use o token (`components.progressBar.height`) ou `!h-2`.
+
+Workspace:
+
+- **Galeria**: entradas para os módulos do `@ngx-smz/core` e para a casca do `@ngx-smz/layout`, gravadas antes de qualquer migração desses componentes.
+- **Teste de efeito por componente**: cada token precisa alterar a renderização da entrada do próprio componente na galeria.
+- **Gate `check:component-tokens`** (CI): toda classe de token usada no kit existe no catálogo e todo token tem classe em uso.
+- **Gate `check:design-tokens`**: o kit fica sem valores de estilo fixos.
+
+### 21.10.0-next.26 — Design System: arquivo de tema, catálogo de tokens e galeria de referência (ng-smz#96, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.26`. Primeira entrega da épica do Design System: a fundação. **Sem mudança visual**: o preset padrão reproduz a aparência atual, conferida por captura de tela de cada componente em claro e escuro.
+
+`@ngx-smz/ui-kit`:
+
+- **Arquivo de tema**: `defineSmzTheme({ extends, primitive, semantic, components, base, density, defaults })` declara o tema do app em um objeto tipado, com referências entre tokens (`'{blue.600}'`), valores por modo (`semantic.dark`) e herança. `provideSmzTheme(tema)` o aplica na inicialização. Decisões em `docs/design-system/adr-0001-contrato-de-tema.md`.
+- **Catálogo de tokens** (`src/lib/theme/catalog`) como fonte única: 68 primitivos (paletas) e 48 semânticos. Os 48 `--smz-*` existentes mantêm nome e valor. Dele são gerados (`npm run build:design-tokens`) o `themes/default.css`, o preset Tailwind, os tipos do tema e os arquivos publicados em `tokens/`: `tokens.json` (catálogo legível por máquina) e `theme.schema.json`.
+- **Qualquer cor CSS no tema**: cada cor semântica ganhou a variável com a cor completa (`--smz-primary`, `--smz-surface-1`, `--smz-fg`…), que os utilitários `ui-*` passam a ler por `color-mix`. As variáveis em canais (`--smz-color-primary: 37 99 235`) continuam existindo e continuam sendo aceitas: no preset padrão a cor completa é definida a partir delas, então um `theme.css` anterior segue funcionando sem alteração. Efeito colateral para quem lê cor por `getComputedStyle` (testes, por exemplo): o navegador passa a devolver `color(srgb 0.145 0.388 0.922)` em vez de `rgb(37, 99, 235)` para as cores aplicadas pelos utilitários `ui-*`; os pixels são os mesmos.
+- **`SmzThemeService`**: novos `setTheme`, `patch`, `setMode` (marca `data-smz-mode` e a classe `app-dark`), `setDensity`, `setScale` e `setVariable`. `reset()` passa a remover só o que o próprio serviço escreveu no `<html>` (antes removia todo `--smz-*` inline).
+- **Densidade e escala**: `data-smz-density="compact|comfortable"` no `<html>` e `base.rootFontSize` no tema (apps com raiz diferente de 16px não precisam mais recalcular os tokens em `rem`).
+- **Tema por escopo**: diretiva `[smzTheme]` aplica um tema ou sobrescrita parcial a um contêiner; os overlays do kit (select, menu, popover, tooltip, dialog, drawer) abertos a partir dele herdam o escopo.
+- **Props padrão por componente**: `defaults` do tema, `SMZ_COMPONENT_DEFAULTS` e `smzSetComponentDefaults` (os componentes passam a ler na próxima entrega).
+- **CLI `smz-theme build <arquivo-de-tema>`**: gera o CSS do tema em build, a partir de JSON ou de um módulo TS/JS, para ter o tema no primeiro paint.
+
+Workspace:
+
+- **Galeria de referência** em `/design-system/gallery` no demos (distribuída no `@ngx-smz/core`): uma página por componente do kit com variantes e estados lado a lado.
+- **Regressão visual por componente** (`e2e/design-system`): uma captura por cena da galeria, em claro e escuro, com hover, foco e ativo forçados pelo protocolo do Chromium. As baselines foram gravadas antes da troca do preset e não mudaram.
+- **Teste de efeito por token**: todo token do catálogo precisa alterar a renderização de alguma cena.
+- **Gates**: `check:design-tokens` (a contagem de valores de estilo fixos por componente só pode descer; baseline em `scripts/design-tokens-baseline.json`) e `check:design-tokens-generated` (artefatos do catálogo em dia), ambos no CI, com os testes unitários do motor (`test:smz-ui-kit`).
+- `playwright.config.ts`: as baselines visuais ficam em `__screenshots__` ao lado de cada spec. O workflow `e2e-demos` (`update_baselines`) aceita as pastas a regerar e guarda os browsers do Playwright em cache.
+
+### e2e — screenshots de layout sem o menu lateral (ng-smz#94)
+
+Sem mudança nos pacotes. `e2e/layout/grid-visual.spec.ts` esconde o conteúdo do menu lateral do demos nos screenshots de página e de dialog: cada página nova de demo mudava os baselines de todas as outras. Screenshots win32 regerados (estavam defasados desde 17/10); os de Linux pelo workflow `e2e-demos` (`update_baselines`). Geometria win32 mantida (regerar esvaziaria os baselines, porque a captura descobre os elementos pelas classes do grid legado).
+
+### 21.10.0-next.25 — novo `ui-toast`: barra de progresso, ícone por severidade e animações (ng-smz#85)
+
+Os três pacotes sobem para `21.10.0-next.25`. `@ngx-smz/ui-kit`, `ui-toast` / `SmzMessageService`:
+
+- **Visual**: ícone padrão por severidade (SVG inline em círculo na cor da severidade; `message.icon` continua sobrescrevendo), título em `font-semibold`, detalhe em `text-ui-fg-muted`, largura `w-96`, sombra mais marcada. Sai a faixa lateral `border-l-4`; a severidade fica no ícone, na barra e numa tinta leve sobre fundo opaco.
+- **Barra de progresso** de 3px na cor da severidade, por padrão em todo toast com tempo de vida. Barra e fechamento são a mesma animação (Web Animations API): pausar é pausar a animação e o toast fecha quando ela termina, então nunca dessincronizam. Pausa com o mouse ou o foco em qualquer toast da pilha (a pilha inteira espera) e com a aba em segundo plano. `sticky` não tem barra. Com `showProgress: false` a barra fica invisível e continua sendo o relógio.
+- **Animação**: entrada deslizando do lado do container, saída com fade + leve escala e colapso da altura. Com `prefers-reduced-motion` só fade; a barra continua.
+- **Novo na mensagem**: `showProgress`, `pauseOnHover`, `action: { label, callback, closeOnClick? }`, `group`. **Novo no serviço**: `loading(msg)` (handle com `success`/`error`/`update`/`close`, troca o spinner pelo resultado no mesmo toast) e `update(id, changes)`. Mensagem idêntica a uma ainda visível reinicia o tempo e mostra um contador (`×3`).
+- **Novo no container**: inputs `showProgress`, `pauseOnHover`, `maxVisible` (padrão 5; as excedentes entram quando abrir espaço) e `lifeBySeverity`. Arrastar para o lado dispensa o toast em telas de toque. `Esc` com foco no toast fecha.
+- **Acessibilidade**: `success`/`info`/`secondary`/`contrast` usam `role="status"` + `aria-live="polite"`; `warn`/`error` seguem `role="alert"`. Barra com `aria-hidden`.
+- **Padrões globais**: `provideSmzToastDefaults({ showProgress, pauseOnHover, maxVisible, life, lifeBySeverity, groupDuplicates })` (token `SMZ_TOAST_DEFAULTS`) ou `smzSetToastDefaults(...)`.
+- **Mudanças de comportamento padrão**: sem `life` na mensagem nem no container, aviso e erro ficam 6s (antes 3s); no máximo 5 toasts visíveis por container; repetidas viram contador (desligue com `groupDuplicates: false` ou `group: false` na mensagem); o input `life` do `ui-toast` não tem mais valor inicial (`undefined` = padrão global de 3s).
+- **Contraste** (texto sobre o fundo do card, medido no e2e, mínimo AA 4.5:1): título `ui-fg` e detalhe `ui-fg-muted` passam nas 6 severidades em tema claro e escuro.
+
+Decisão de implementação: a proposta falava em animação CSS + `animationend`; foi usada a Web Animations API porque resets globais de `prefers-reduced-motion` (`animation-duration: 0.01ms !important`) fechariam o toast na hora. Sem `Element.animate` (SSR, testes) cai para `setTimeout`.
+
+`@ngx-smz/core`: padrões expostos em `rbkUtils.toastConfig` / `SmzUiBuilder.setToastDefaults`, `ToastService.loading`, código morto de progresso removido (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `/toast` com progresso ligado/desligado, sticky, ação, carregamento, repetidas, pilha e as 7 posições; e2e `e2e/toast/toast-demo.spec.ts`.
+
+### 21.10.0-next.24 — novo `smzTooltip`: seta, animação, conteúdo rico e atalhos (ng-smz#88)
+
+Os três pacotes sobem para `21.10.0-next.24`. `@ngx-smz/ui-kit`, `smzTooltip`:
+
+- **Visual**: seta que aponta para o host e acompanha o lado real quando o CDK inverte a posição; texto em `text-ui-sm`, `px-2.5 py-1.5`, largura máxima de 280px; animação de 120ms (fade + 4px), desligada com `prefers-reduced-motion`. Variantes `tooltipVariant="dark"` (padrão) e `"light"`; `tooltipSeverity` (`primary`, `secondary`, `success`, `warning`, `danger` e os nomes antigos). Contraste texto/fundo ≥ 4.5:1 em tema claro e escuro (`success` usa o tom `-hover`, porque branco sobre o tom base dá 3.3:1).
+- **Conteúdo**: `tooltipShortcut="Ctrl+S"` (teclas em chips), `tooltipTitle` (título + descrição) e `smzTooltip` aceitando `TemplateRef`.
+- **Comportamento**: aquecimento (com um tooltip aberto, ou fechado há menos de 500ms, o próximo abre na hora e sem animação); um tooltip por vez; o mouse pode entrar no tooltip sem fechá-lo (WCAG 1.4.13); `tooltipOnOverflow` (só mostra se o host está truncado); toque longo (~450ms) abre e tocar fora fecha; posições `top-start`, `top-end`, `bottom-start`, `bottom-end`; `Esc` fecha também quando o foco não está no host; durante a rolagem o tooltip acompanha o host e só fecha quando ele sai da vista (antes qualquer rolagem fechava, inclusive a provocada pelo próprio foco).
+- **Acessibilidade**: `id` no tooltip e `aria-describedby` no host enquanto aberto.
+- **Mudança de comportamento padrão**: `tooltipEvent` passa de `'hover'` para `'both'`. O foco só abre com `:focus-visible` (teclado) e sem atraso; clique de mouse não abre. Quem quiser o comportamento antigo usa `tooltipEvent="hover"` ou `provideSmzTooltipDefaults({ tooltipEvent: 'hover' })`.
+- **Corrigido**: `tooltipStyleClass` (input e `tooltipOptions`) era aceito mas nunca aplicado.
+- **Padrões globais**: `provideSmzTooltipDefaults({ variant, arrow, showDelay, hideDelay, warmupWindow, tooltipEvent, position })` (token `SMZ_TOOLTIP_DEFAULTS`) ou `smzSetTooltipDefaults(...)`; no core, `SmzUiBuilder.setTooltipDefaults(...)`.
+- Tooltip em botão desabilitado: wrapper com `tabindex="0"` e `pointer-events-none` no botão (o navegador não entrega hover sobre `disabled`).
+
+Demo `/tooltip`; e2e `e2e/tooltip/tooltip-demo.spec.ts` (pasta `tooltip` adicionada ao `testMatch` do Playwright).
+
+### 21.10.0-next.23 — `customBehavior` volta a rodar quando o linked dropdown recebe opções (ng-smz#86)
+
+Os três pacotes sobem para `21.10.0-next.23`. `@ngx-smz/core`: linked dropdown com `defaultValue: undefined` volta a ser limpo quando o pai muda, o que dispara o `statusChanges` do formulário e o `customBehavior` logo depois da carga, como na 17 (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `forms#linked-dropdown-custom-behavior`; e2e `e2e/forms/smz-form-linked-dropdown-custom-behavior.spec.ts`; unit `smz-forms-dropdown.service.spec.ts`.
+
+### 21.10.0-next.22 — painel do `ui-select` com a largura do campo (ng-smz#87)
+
+Os três pacotes sobem para `21.10.0-next.22`. `@ngx-smz/ui-kit`: o painel suspenso do `ui-select`, `ui-multi-select`, `ui-auto-complete` e `ui-tree-select` volta a ocupar pelo menos a largura do campo (`min-w-full`); antes encolhia para o texto das opções, porque o `.cdk-overlay-pane` é `display: flex`. Opções mais largas que o campo continuam alargando o painel. e2e `e2e/forms/ui-kit-select-panel-width.spec.ts`.
+
+### 21.10.0-next.21 — troca de tenant mantendo a rota atual
+
+Os três pacotes sobem para `21.10.0-next.21`. `@ngx-smz/core`: `.allowTenantSwitching().keepRouteOnTenantSwitch()` faz a troca de tenant recarregar a página na rota atual, em vez de voltar para `authenticatedRoot` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Ativado no `athena`.
+
+### 21.10.0-next.20 — controle LIST acompanha o descarte do formulário
+
+Os três pacotes sobem para `21.10.0-next.20`. `@ngx-smz/core`: o `smz-input-list` reconstrói a lista quando o valor do controle muda por fora, por exemplo em `undoChanges()` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). e2e `e2e/forms/smz-form-list-inline-edit.spec.ts`.
+
+### 21.10.0-next.19 — controle LIST: botões de volta e edição inline (ng-smz#81)
+
+Os três pacotes sobem para `21.10.0-next.19`. `@ngx-smz/core`: o `smz-input-list` volta a renderizar cabeçalho, ações da linha e rodapé, e a edição inline trata o teclado corretamente (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). `@ngx-smz/ui-kit`: o `ui-listbox` ignora Enter e setas ↑/↓ vindos de conteúdo projetado no item (inputs, botões). e2e `e2e/forms/smz-form-list-inline-edit.spec.ts`.
+
+### 21.10.0-next.18 — pesquisa por palavras soltas na `smz-ui-table` (ng-smz#75)
+
+Os três pacotes sobem para `21.10.0-next.18`. `@ngx-smz/core`: `setGlobalFilterMode('allWords')` e `setFilterAllWords()` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demo `columns-with-filter` usa os dois; e2e `e2e/tables/table-all-words-search.spec.ts`.
+
+### 21.10.0-next.17 — rodapé de totais, seleção por linha e ordem dos botões do dialog
+
+Os três pacotes sobem para `21.10.0-next.17`. `@ngx-smz/core`: rodapé de totais na `smz-ui-table`, seleção única/por linha/limpeza programática e `customButtonsOrder` no builder de botões do dialog (smarza/ng-smz#65; detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `footer-totals`, `footer-only`, `row-selectable`, `single-selection`, `selection-clear` (tabelas) e `custom-buttons-order` (dialogs); e2e `e2e/tables/table-footer.spec.ts`, `e2e/tables/table-selection.spec.ts` e `e2e/dialogs/dialog-custom-buttons-order.spec.ts`. Baselines visuais win32 de `/table` e das páginas de dialog regerados (novas entradas no índice lateral); os linux são regerados pelo workflow `e2e-demos` (`update_baselines`).
+
+### 21.10.0-next.16 — contraste do `ui-toast` + demo de toasts (ng-smz#66)
+
+Os três pacotes sobem para `21.10.0-next.16`. **Causa raiz (lib, não CSS do consumidor):** `toneClasses()` concatenava `SMZ_SOFT_TONE` (texto na cor da severidade, fundo `/10`) com `bg-ui-surface-2`; as duas utilidades de `background-color` competiam pela ordem do CSS gerado e, quando a tinta vencia, o fundo ficava translúcido sobre a página. Texto na cor da severidade sobre a tinta dava contraste de 1.91:1 (warning, claro), 2.83:1 (success, claro), 3.96:1 (danger, claro e escuro) e 4.31:1 (primary, claro), todos abaixo de AA 4.5:1. **Correção (sem mudança de API):** fundo opaco `surface-2` com a tinta como `linear-gradient` por cima, texto/ícone/botão fechar em `ui-fg`/`ui-fg-muted` (≥ 13:1 nos dois temas) e a severidade na borda e numa faixa lateral de 4px. `SMZ_SOFT_TONE` (usado por `ui-message`) não foi alterado. Nova página `toast` no demos (todos os tipos/opções do `ui-toast`, 7 posições e a API do core) e e2e `e2e/toast/toast-demo.spec.ts` (visibilidade, `role="alert"`, fundo opaco e contraste AA em tema claro e escuro).
+
+### CI — e2e em 4 shards paralelos
+
+O `e2e-demos.yml` passa a rodar o Playwright em 4 shards (um runner por shard, 1 worker cada). A suíte serial levava ~18 min (244 testes, 1 worker); cada shard leva ~5 min. O job de regeneração de baselines (`update_baselines`) ficou separado e sem shards. Execuções antigas do mesmo PR passam a ser canceladas.
+
+### CI — publicação automática no npm
+
+Novo workflow `publish.yml`: push em `staging` publica `@ngx-smz/ui-kit|core|layout` com a tag `next` e push em `main` publica com `latest`, só para versões ainda não publicadas, via npm Trusted Publishing (OIDC, sem token). Sem provenance: o npm só a aceita em repositórios públicos. Os três `package.json` ganham o campo `repository` (boa prática e requisito de provenance se o repositório virar público). Guia em `docs/publishing-prerelease.md` (opção C).
+
+### 21.10.0-next.15 — ícone e gap no rodapé do dialog
+
+Os três pacotes sobem para `21.10.0-next.15`. `@ngx-smz/core`: `setIcon` nos botões custom do rodapé e `--smz-dialog-footer-gap` (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Demos `icon-buttons`/`footer-gap` e e2e `e2e/dialogs/dialog-footer-icon-gap.spec.ts`.
+
+### 21.10.0-next.14 — fix `smz-form-group` `statusChanges.hasUnsavedChanges`
+
+Os três pacotes sobem para `21.10.0-next.14`. `@ngx-smz/core`: `statusChanges` e `getData()` passam a reportar `hasUnsavedChanges: true` quando o formulário foi alterado (detalhes em `projects/ngx-smz-ui/CHANGELOG.md`). Novo spec vitest (`form-viewdata.spec.ts`), o demo `forms` mostra o último `hasUnsavedChanges` emitido com um botão Undo, e o e2e `e2e/forms/smz-form-group-status-changes.spec.ts` cobre editar → `true` e `undoChanges()` → `false`.
+
+### Workspace — limpeza antes do release 21.10.0 (ng-smz#59)
+
+O repositório passa a conter só o que é usado: as libs `@ngx-smz/ui-kit`, `@ngx-smz/core` e `@ngx-smz/layout`, o app `demos` (showcase, GitHub Pages e alvo do e2e) e os apps de tema `athena` e `hephaestus`. Removidos: as libs `@ngx-smz/ui-spec`, `ui-spec-render` e `ui-spec-host` com o demo `demo/ui-spec-demo` e a API .NET `demo/ui-spec-demo-api`; os apps `playground`, `overview`, `pwa-demo` e `e2e-builder-harness`; os specs e2e do UI Spec e do harness (os cenários de forms/dialogs/tables/login-return/layout contra o `demos` ficam); `specs/`, `.specify/` e os comandos spec-kit do Cursor; prompts e instruções do Copilot do UI Spec; a saída do `nx graph` (`graph.html`, `static/`, `.nx/`); relatórios de lint versionados (~14 MB de `.txt`); `Dockerfile`, `ng-smz.sln`, `KNOWN_BUGS.md`, `QUICK_GUIDE.md`, `package-lock.json` (o gerenciador é pnpm) e scripts/relatórios obsoletos em `scripts/`. Karma/Jasmine saem das devDependencies (só os projetos removidos usavam `ng test`; o core usa vitest); `marked`, `prismjs`, `ngx-pipes` e `@angular/service-worker` saem das dependencies por não terem uso (`animate.css` e `hover.css` ficam: o `resources/assets/scss/styles.scss` do core os importa). `package.json` ganha `build:libs` (kit → core → layout) e `lint` (todos os lints). Novo workflow `ci.yml` (build de produção das libs, vitest, `check:primeng`, build do demos; lint informativo até o baseline de ESLint pré-existente ser zerado) em todo PR; os workflows de e2e e Pages deixam de buildar os pacotes removidos. README da raiz reescrito (o anterior documentava `ngx-rbk-utils`/PrimeNG 14); READMEs dos pacotes (publicados no npm) deixam de ser o boilerplate do Angular CLI. Sem mudança de código nas libs.
+
+### BREAKING (21.10.0-next.5) — CSS do grid legado removido (ng-smz#30)
+
+`@ngx-smz/core` deixa de publicar `resources/assets/scss/prime-grid/_grid.scss` (clone do primeflex: `.grid`, `.grid-nogutter`, `.col`, `.col-N`, `sm:/md:/lg:/xl:col-N`, `.col-offset-N`, `.col-fixed`) e as classes `flex-gap-1/2/4` de `dialogs/responsive.scss`. Consequências no consumidor: (1) templates que ainda usem essas classes perdem o layout — migre com `scripts/migrate-grid.mjs` (tabela em `docs/migracao-grid-legado.md`); (2) `grid`/`grid-cols-*` do Tailwind passam a funcionar sem `!important` (antes eram neutralizados por `.grid { display:flex !important }`); (3) `npm run check:legacy-grid` (copie `scripts/check-legacy-grid.mjs`) falha em qualquer classe legada e na presença do CSS. Lint da lib com baseline **zero**.
+
+### BREAKING (21.10.0-next.1) — API de layout: `row` vira número de colunas (ng-smz#28)
+
+`SmzResponsive.row` passa a ser `SmzColumns` (1 a 12); `'col-N'` é erro de compilação. `setLayout(bp, 'col-N')`/`useLayout(campo, bp, 'col-N')` recebem o número. `horizontalAlignment`/`verticalAlignment` removidos (nunca geraram classes válidas). Formulário, grupo e conteúdo do dialog renderizam em `grid grid-cols-12 gap-4` com `col-span-N`; a largura do dialog usa `w-N/12`. O preset do ui-kit traz a `safelist` dessas classes. Geometria idêntica ao legado (baselines de ng-smz#27 inalterados). Migração: regex `row:\s*'col-(\d+)'` → `row: $1` e `(setLayout|useLayout)\(([^()]*?)'col-(\d+)'\)` → `$1($2$3)`; remover as linhas de alinhamento das configs. Guia completo em `docs/migracao-grid-legado.md`.
+
+### Alterado
+- **`21.10.0-next.11`** (regressão da next.9 apontada pelo Comercial): na barra padrão do `ui-dialog` o título tinha `shrink-0` e, em dialogs estreitos (375 px), empurrava Maximizar/Fechar para fora do dialog e mudava a altura da barra; o título volta a poder encolher/quebrar (`min-w-0`) e a área de ações do `smzTemplate="header"` fica oculta quando não há template. e2e em 375 px cobre os controles dentro do dialog.
+- **`21.10.0-next.10`** (ng-smz#51, mudança de design aprovada pelo Comercial): barra superior compacta (`<= 1024px`) dos layouts athena/new-athena centraliza logo/menu/usuário (`padding: 0 15px; display: flex; align-items: center` em vez de `3px 15px 14px`) e o cluster de ações não quebra mais em duas linhas em 375px (`flex-nowrap`; `.extras-container` com `min-w-0 overflow-hidden`, o conteúdo projetado pelo app encolhe/corta em vez de empurrar o avatar para fora da barra).
+- **`21.10.0-next.9`** (**breaking** no `ui-dialog`): `smzTemplate="header"` deixa de substituir o cabeçalho inteiro e passa a **acrescentar ações** à barra padrão (título `header()`, maximizar/restaurar conforme `maximizable()` e fechar conforme `closable()` continuam; o arraste pelo cabeçalho segue valendo). Quem precisa substituir a barra toda usa o novo `smzTemplate="headerFull"` (comportamento antigo). A barra também aparece com só `maximizable`. Fix #53. (Inclui o conteúdo da `next.8`/PR #52, que não chegou a ser publicada.)
+- **`21.10.0-next.8`**: `@ngx-smz/core` passa a publicar `scripts/migrate-grid.mjs` e `scripts/check-legacy-grid.mjs` (uso no consumidor: `node node_modules/@ngx-smz/core/scripts/<script>.mjs`; a catraca aceita `--roots` e `--baseline` e usa o diretório atual como raiz). Guia `docs/migracao-grid-legado.md` reescrito como documento completo para consumidores novos: resumo executivo com ordem e versões, receita da rede de proteção (fase A), tabela de conversão alinhada ao codemod, tabela sintoma→causa→correção com as regressões reais do Comercial. Sem mudança de código da lib.
+- **`21.10.0-next.7`** (achado do Comercial): o `.grid` legado impunha `flex-wrap: wrap !important`, então `flex-nowrap` escrito junto nunca teve efeito; ao sair o CSS legado ele "acordou" e o cabeçalho dos layouts athena/new-athena subiu ~8 px abaixo de 1200 px. Removido o `flex-nowrap` morto nos 10 templates convertidos da lib (topbar, profile-menu, comments, color-picker, file-upload, notification-item); o codemod agora descarta `flex-nowrap`/`flex-wrap-reverse` ao converter um contêiner legado e lista em "revisar".
+- **`21.10.0-next.6`** (regressão da fase C apontada pelo Comercial): o cluster do usuário na barra superior dos layouts `new-athena`/`athena` tinha deslocado ~1rem porque a raiz do template de `topbar-actions` e os spans dentro de `ng-template` receberam `p-2` do codemod (no legado eram filhos de `grid-nogutter`, sem padding). Removido na lib (também em `tree-with-details`). O codemod agora atravessa `ng-template`/`ng-container` para achar o pai real e marca colunas na raiz do template em "revisar".
+- **`21.10.0-next.4`** (ng-smz#29): todos os templates internos de `@ngx-smz/core` e `@ngx-smz/layout` deixam de usar o grid legado (`grid`, `grid-nogutter`, `col`, `col-N`, `flex-gap-N`, `p-col-*`...) e passam a Tailwind puro com a mesma geometria: contêineres só de `col-N` viram `grid grid-cols-12` + `col-span-N`; contêineres com `col`/`col-fixed` ou `justify-*` viram `flex flex-wrap` com `flex-1`/`flex-none`/`w-N/12`; `flex-gap-N` vira `-m-N` no contêiner + `p-N` nos filhos (exato); o gutter do `grid` puro é reproduzido com `gap-4 pb-2` (grid) ou `-mt-2 -mx-2` + `p-2` (flex). Codemod reutilizável em `scripts/migrate-grid.mjs` (`--write`, `--report`), relatório em `scripts/legacy-grid-migration-report.json`. Geometria/visual: 155/155 em 5 viewports (screenshots pixel-idênticos; só caixas de wrapper mudam). `check:legacy-grid` zerado para kit, core e layout.
+- **`21.10.0-next.3`** (regressões da fase B apontadas pelo Comercial): `SetTemplateClasses` normaliza `row` em runtime (`'col-N'`, `'N'`, `'col'`/`'col-auto'` → 12; inválido é descartado com aviso em dev) — layouts persistidos em JSON/API não geram mais `col-span-NaN`; e, na grade, um template sem `extraSmall` (ou nulo) recebe a base `col-span-12`: **abaixo do primeiro breakpoint declarado o campo ocupa a linha inteira** (no legado, `col` dividia a linha com os vizinhos; para manter dois por linha em `<lg`, declare `medium: { row: 6 }`).
+- **`21.10.0-next.2`**: `peerDependencies` `@ngx-smz/*` de core e layout passam a `>=21.10.0-0` (o intervalo `>=21.9.0-0` não casa com prereleases de 21.10, e `npm i` falhava com ERESOLVE). Sem mudança de código.
+
+- **Rede de proteção do grid (ng-smz#27)**: e2e de geometria (`e2e/layout/grid-geometry.spec.ts`, baselines por caminho no DOM em 5 viewports e por plataforma) e visual (`grid-visual.spec.ts`, `toHaveScreenshot`) nos demos; vitest exaustivo do `SetTemplateClasses` (função pura movida para `common/pipes/template-classes.ts`, sem mudança de comportamento; documenta que `horizontalAlignment`/`verticalAlignment` nunca geraram classes válidas); catraca `npm run check:legacy-grid` (por token, com baseline em `scripts/legacy-grid-baseline.json`) no CI; job manual `update_baselines` no workflow E2E para regerar baselines Linux; sidebars do app `demos` ocultas abaixo de 768px (esmagavam o conteúdo).
+- **`21.9.0-next.21`**: `ui-dialog` (kit, usado por `SmzDialogService`/dialogs do core): restaurar depois de maximizar deixava o `.cdk-overlay-pane` com `height`/`max-height: 100vh` e `min-*: 0` e o alinhamento flex-start do maximizado (dialog restaurado mais alto e colado ao topo). O `updateSize` do CDK só mescla as chaves recebidas; agora ao restaurar `width/height/min-*/max-*` são repostos explicitamente (vazio remove o estilo inline) e a estratégia de posição é reaplicada. e2e compara x, y, largura e altura antes/depois. Issue #25 (reaberto).
+- **`21.9.0-next.19`/`next.20`**: `ui-input-mask` (e `smz-input-number`, que o usa) exibe valores numéricos no modelo (`FormControl` com `5`/`10`/`0`): `writeValue` converte para texto antes de distribuir nos slots (antes `text.length` era `undefined` e o campo abria vazio). Fix #34.
+- **`21.9.0-next.18`**: dialog dinâmico do core (`SmzDialogsService`): restaurar depois de maximizar não voltava ao tamanho original. O dialog tem tamanho automático; conteúdo que fixa tamanho em px enquanto maximizado (tabelas, gráficos, componentes que medem o contentor) o deixava mais largo/alto (e, centralizado, deslocado) ao restaurar. `maximize()` agora guarda o tamanho de antes (`preMaximizeContainerWidth/Height`) e, ao restaurar, usa como teto (`max-width`/`max-height`); `width`/`height`/`style` definidos pelo consumidor são respeitados. Novo caso de demo `maximize-table` e e2e de restauração. Issue #25.
+- **`21.9.0-next.17`**: `smzMergeClasses` (`smzInputText`, `smzTextarea`, botões): qualquer classe começando com `p-` (ex.: `p-col-12`, `p-column-filter`, legadas do PrimeFlex/PrimeNG) era tratada como utilitário de padding e removia o `px-input-x`/`py-*` base, deixando o campo com `padding: 0`. Agora só conta como padding o que é de fato utilitário (`p-4`, `px-[3px]`, `pl-px`, `px-auto`, tokens `p*-input-*`/`p*-control-*`). Issue #24.
+- **`21.9.0-next.16`**: campos do `SmzForm` (`input-number`, `input-mask` e `calendar`): o `id` passava para o elemento host (`ui-input-number`, `ui-input-mask`, `ui-date-picker`) e o `<input>` interno ficava sem `id`/`name`, então o `label for` não associava ao campo (avisos do Chrome, clique no rótulo sem foco, autofill prejudicado). Agora o `<input>` real recebe o `id` (via `inputId`) e `ui-input-mask`/`ui-input-number` ganham o input `name`. Issue #23.
+- **`21.9.0-next.15`**: dialog com tabela (`.table(...)`) e `.setSelectionAsRequired()` + `confirm().dependsOnValidation()`: marcar uma linha agora habilita o confirm de fato. A `smz-ui-table` trabalha com uma cópia de `state` (ex.: ao atualizar visibilidade de colunas), então o `isValid` gravado nela não chegava ao `TableContentComponent`; a validade agora também sai pelo novo output `validChange` da tabela.
+- **`21.9.0-next.14`**: dialogs do `SmzDialogsService` (core) abertos com um `ui-drawer`/overlay do CDK aberto ficavam atrás do backdrop deles e sem receber cliques (o CDK 21 usa a top layer do navegador via Popover API, onde `z-index` não vale). A máscara do dialog passa a `popover="manual"` (top layer, empilha por ordem de abertura); o ESC do dialog do topo é tratado em captura na `window` e fecha só ele (não chega ao drawer). O container do `ui-toast` também passa à top layer para continuar visível acima de dialogs. Sem Popover API, segue só com z-index.
+- **`21.9.0-next.13`**: `smz-dialog-footer` reavalia os botões `dependsOnValidation` quando o componente injetado fica válido depois da abertura (sem zone.js, mudar o campo `isValid` não agendava detecção de mudanças; o footer agora amostra a validade a cada 150 ms enquanto existir botão que dependa dela e marca a view quando muda); e os botões custom exibidos por último (`customButtonsOrder: 'last'`, padrão do builder) agora também respeitam `dependsOnValidation` (antes eram sempre habilitados).
+- **`21.9.0-next.12`**: `ui-tree-table`: o cabeçalho `smzTtSortableColumn` da coluna ordenada (inclusive pelo `sortField`/`sortOrder` iniciais, sem clique) ganha destaque (`p-highlight`, fundo/cor primary) e `aria-sort`; o `ui-tree-table-sort-icon` destaca a seta ativa e expõe `data-sort-dir`.
+- **`21.9.0-next.11`**: `ui-dialog`/`SmzDialogService` com `width`/`height`/`min-*`/`max-*` em % agora são relativos à viewport (aplicados ao painel do CDK Overlay; antes eram % de um painel shrink-to-fit); `ui-timeline` horizontal (`align="alternate"|"top"|"bottom"`) em grade com subgrade: marcadores na mesma linha, conector contínuo e colunas iguais (obs.: não usar a classe Tailwind `grid` no kit — o CSS legado `.grid` do core a sobrescreve com `display:flex !important`); `ui-panel` ganha `toggler="icon"|"header"` (cabeçalho inteiro alterna, com teclado/aria-expanded; controles do template `icons` não alternam); `ui-tree-table` aceita `smzTemplate="colgroup"` (larguras por coluna; `table-layout: fixed` quando existe).
+- **`21.9.0-next.10`**: `ui-select` aceita `smzTemplate="item"` e `smzTemplate="selectedItem"`; `ui-multi-select` aceita `item` e `selectedItems` (paridade com `pTemplate` do `p-select`/`p-multiselect`). Sem template, mantém o `optionLabel`.
+- **`21.9.0-next.9`**: `ui-input-mask` com máscara de tamanho fixo (ex.: CPF `999.999.999-99`, CNPJ) aceitava só o primeiro dígito: o `maxlength` do `<input>` era igual ao tamanho do texto exibido (`5__.___.___-__`), então o navegador bloqueava qualquer inserção. Removido o `maxlength` (o excedente já era descartado por `fitToSlots`); e2e de digitação sequencial, colar, letras, backspace/delete no meio e `unmask`.
+- **`21.9.0-next.8`**: menus horizontais/sidebar dos layouts Athena, New-Athena e Hephaestus do core não emitem mais `<span class="p-ink">` nem `class="p-ripple"` (o CSS vinha do PrimeNG; sem ele o `p-ink` virava item solto do `<a>` flex e jogava o chevron do submenu para o meio e alargava os itens). Passam a usar `smzRipple` do kit. A catraca `check:primeng` agora falha se `p-ripple`/`p-ink` voltarem.
+- **`21.9.0-next.7`**: token `--smz-input-px` (padding horizontal só dos campos); foco dos campos com borda + anel de 1px; paginador com botões redondos e sem links com 0 registros; item selecionado do `ui-multi-select` destacado.
+- **`21.9.0-next.6`**: filtros por coluna da `smz-ui-table` aplicam sempre na hora (texto/número com debounce de 300 ms, data/booleano/multi-select/dropdown imediatos) e o botão "Aplicar" deixou de ser exibido — fechar o painel antes do debounce não perde o filtro; corrigido o NG0956 (constraints/modos de filtro rastreados por identidade recriavam a lista a cada mudança); e2e da seleção múltipla da tabela (callback do consumidor recebe os itens); filtros por coluna da tabela: selects do filtro (operador/modo) mostravam `[object Object]` (opções-objeto sem `optionLabel`; agora `label`/`value` são o padrão nos selects do kit), e clicar numa lista do CDK (multi-select, select, date-picker) fechava o painel do filtro antes de aplicar; cobertura e2e de todos os tipos de filtro (texto, numérico, moeda, data, booleano, multi-select, dropdown/multi-select/array de objetos) e de filtros acumulados; `ui-date-picker` aceita string/timestamp e ignora valores inválidos sem lançar; `smz-ui-table` (coluna ordenada, zebra, tamanho `sm`, botão e painel do filtro de coluna); `ui-select-button` segmentado; `ui-card` sem borda; botão só-ícone com largura fixa; rodapé de dialog do core. Guia de tema/PrimeFlex em `docs/guia-tema-tokens-e-primeflex.md`.
+- **`21.9.0-next.5`**: corrige o menu `overlay` de `smz-menu` (callback recebia o evento em vez do dado da linha; `confirmable`/`dataMap`/`routerLink` não eram aplicados); `ui-dialog` ganha `draggable`/`resizable`/`maximizable`/`position`; `ui-tree-table` ganha filtro, `clear()`, `rowHover` e relatório de página; pequenos gaps de `smzTextarea`, `ui-input-mask`, `ui-checkbox`, `ui-color-picker`, `ui-accordion`, `SmzConfirmation`, `ui-select-button`, `ui-paginator`. Detalhes em `docs/next5-gaps-consumidor-comercial.md`.
+- **`21.9.0-next.4`**: `@ngx-smz/ui-kit` ganha `ui-card`, `ui-panel`, `ui-float-label`, `ui-splitter`, `ui-progress-spinner`, `ui-tree-table`, `ui-file-upload` e `SmzConfirmationService`; a core exporta o `TableModule` (fork do `p-table`, seletores `p-*`). Mapeamento completo Prime → kit em `docs/mapeamento-prime-para-kit.md`.
+- **Ícones**: `primeicons` removido; todos os ícones (`pi pi-*`) migrados para Font Awesome Free (`fa-solid fa-*`). Apps que passam ícones `pi pi-*` aos builders devem migrar para `fa-*` e carregar `@fortawesome/fontawesome-free` (`resources/assets/scss/fontawesome-free.scss`).
+- **PrimeNG removido** do workspace: `primeng`, `@primeuix/themes`, `primeflex` e `tailwindcss-primeui` deixam de ser dependências (a lib de componentes é `@ngx-smz/ui-kit`). O tema passa a ser o CSS de variáveis do kit (`themes/default.css`, `.app-dark`/`.dark`) + preset Tailwind; `SmzThemeService` altera tokens em runtime. Apps: remover `providePrimeNG` e o plugin `tailwindcss-primeui`. Removidos os temas estáticos do Prime e o SCSS legado.
 
 ### Adicionado
 - **`@ngx-smz/ui-spec-render`**: tipos e evento de pré-execução de ações de catálogo (**`SmzBeforeCatalogActionEvent`**, **`SmzBeforeCatalogActionMetadata`**) em **`json-render-events.types.ts`**, reexportados em **`public-api.ts`**, para observabilidade e **`cancelDefault()`** síncrono antes do handler por defeito.

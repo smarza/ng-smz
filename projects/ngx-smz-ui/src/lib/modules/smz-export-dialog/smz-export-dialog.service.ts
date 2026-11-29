@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, local-rules/no-unknown-member-access */
 import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
-import { ObjectUtils } from 'primeng/utils';
 import { SmzDocumentState } from '../smz-documents/models/smz-document';
 import { SmzDocumentBuilder } from '../../builders/smz-documents/document-builder';
 import { SmzDialogsService } from '../smz-dialogs/services/smz-dialogs.service';
@@ -10,6 +9,7 @@ import { SmzDialogBuilder } from '../../builders/smz-dialogs/dialog-builder';
 import { Store } from '@ngxs/store';
 import { LayoutUiActions } from '../../state/ui/layout/layout.actions';
 import { SmzExportableContentSource } from '../smz-tables/public-api';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 @Injectable()
 export class SmzExportDialogService {
@@ -22,9 +22,9 @@ export class SmzExportDialogService {
 
     this.dialogs.open(new SmzDialogBuilder()
       .setTitle(data.title)
-      .setLayout('EXTRA_SMALL', 'col-12')
-      .setLayout('LARGE', 'col-10')
-      .setLayout('EXTRA_LARGE', 'col-10')
+      .setLayout('EXTRA_SMALL', 12)
+      .setLayout('LARGE', 10)
+      .setLayout('EXTRA_LARGE', 10)
       .closeOnEscape()
       .allowMaximize()
       .dismissableMask()
@@ -87,8 +87,8 @@ export class SmzExportDialogService {
 
     // TÍTULO
     .title(data.title)
-    .overrideContainerStyles('justify-around bg-slate-50 pt-2')
-    .overrideTextStyles('text-black text-xl font-bold')
+    .overrideContainerStyles('justify-around bg-ui-export-dialog-title pt-2')
+    .overrideTextStyles('text-ui-export-dialog-title text-ui-export-dialog-title-size leading-7 font-ui-export-dialog-title')
     .row
 
     .content
@@ -120,7 +120,7 @@ export class SmzExportDialogService {
 
   private resolveData(data: any, field: string): { result: string } {
     if (data == null) return { result: '' };
-    return { result: ObjectUtils.resolveFieldData(data, field) };
+    return { result: SmzObjectUtils.resolveFieldData(data, field) };
   }
 
 }

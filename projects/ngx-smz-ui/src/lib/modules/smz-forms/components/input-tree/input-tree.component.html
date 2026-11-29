@@ -8,31 +8,16 @@
     [help]="input.tooltip?.()"
     [popover]="input.popover?.()">
   </smz-label>
-  <div class="input_inner__wrapper grid grid-nogutter">
-    <p-treeSelect
-      class="col-12 grid-nogutter smz__input_value flex-1"
-      containerStyleClass="w-full"
-      [formControl]="control"
-      [options]="nodes"
-      [placeholder]="input.name"
-      appendTo="body"
-      [filter]="input.showFilter ? true : false"
-      [selectionMode]="input.selectionMode"
-      [filterInputAutoFocus]="input.autofocusFilter"
-      [emptyMessage]="input.emptyMessage"
-      [showClear]="input.showClear"
-      [filterPlaceholder]="input.emptyFilterMessage"
-      [scrollHeight]="input.scrollHeight"
-      [display]="input.display"
-      >
+  <div class="input_inner__wrapper flex flex-wrap">
+    <ui-tree-select class="w-full m-0 smz__input_value flex-1" containerStyleClass="w-full" [formControl]="control" [options]="nodes" [placeholder]="input.name" appendTo="body" [filter]="input.showFilter ? true : false" [selectionMode]="input.selectionMode" [filterInputAutoFocus]="input.autofocusFilter" [emptyMessage]="input.emptyMessage" [showClear]="input.showClear" [filterPlaceholder]="input.emptyFilterMessage" [scrollHeight]="input.scrollHeight" [display]="input.display">
       @for (inputType of input.allTypes; track inputType) {
-        <ng-template let-node [pTemplate]="inputType">
+        <ng-template let-node [smzTemplate]="inputType">
           @if (node != null) {
-            <div [innerHTML]="node.label | safeHtml" [pTooltip]="node.tooltip"></div>
+            <div [innerHTML]="node.label | safeHtml" [smzTooltip]="node.tooltip"></div>
           }
         </ng-template>
       }
-    </p-treeSelect>
+    </ui-tree-select>
     <smz-validation-messages [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>
   </div>
 }

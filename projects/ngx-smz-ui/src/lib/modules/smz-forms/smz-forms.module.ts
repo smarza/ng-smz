@@ -1,7 +1,6 @@
 import { Injector, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { ListboxModule } from 'primeng/listbox';
 
 import { FormGroupComponent } from './features/form-group/form-group.component';
 
@@ -17,26 +16,13 @@ import { ColorPickerComponent } from './components/color-picker/color-picker.com
 import { InputTextAreaComponent } from './components/input-text-area/input-text-area.component';
 import { InputTreeComponent } from './components/input-tree/input-tree.component';
 
-import { DatePickerModule } from 'primeng/datepicker';
-import { SelectModule } from 'primeng/select';
-import { FileUploadModule } from 'primeng/fileupload';
-import { InputTextModule } from 'primeng/inputtext';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { ColorPickerModule } from 'primeng/colorpicker';
-import { TextareaModule } from 'primeng/textarea';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { InputNumberModule } from 'primeng/inputnumber';
 
 import { NgGroupByPipeModule } from '../../common/pipes/group-by.pipe';
 import { FormFocusFirstInputDirective } from './directives/form-focus-first-input.directive';
 import { InjectContentAppModule } from '../../common/modules/inject-content/inject-content.module';
-import { PasswordModule } from 'primeng/password';
-import { CheckboxModule } from 'primeng/checkbox';
 import { CheckBoxComponent } from './components/checkbox/checkbox.component';
 import { CheckBoxGroupComponent } from './components/checkbox-group/checkbox-group.component';
 import { InputSwitchComponent } from './components/input-switch/input-switch.component';
-import { InputMaskModule } from 'primeng/inputmask';
 
 import { InputMaskComponent } from './components/input-mask/input-mask.component';
 import { SmzFormsConfig } from './smz-forms.config';
@@ -46,7 +32,6 @@ import { LinkedDropdownComponent } from './components/linked-dropdown/linked-dro
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { SmzTemplatesPipeModule } from '../../common/pipes/templates.pipe';
 import { ValidationMessagesComponent } from './components/validation-messages/validation-messages.component';
-import { TooltipModule } from 'primeng/tooltip';
 import { LinkedMultiSelectComponent } from './components/linked-multi-select/linked-multi-select.component';
 
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
@@ -63,21 +48,38 @@ import { TransferValueAccessor } from './directives/transfer-value-acessor';
 import { InputContentMaskTextPipe } from './components/input-content-mask/input-content-mask.pipe';
 import { InputListDialogCrudComponent } from './components/input-list/input-list-dialog-crud.component';
 import { InputListInlineCrudComponent } from './components/input-list/input-list-inline-crud.component';
-import { DialogService } from 'primeng/dynamicdialog';
 import { InputListBatchCrudComponent } from './components/input-list/input-list-batch-crud.component';
 import { InputTextButtonComponent } from './components/input-text-button/input-text-button.component';
-import { ButtonModule } from 'primeng/button';
 import { FormSubmitComponent } from './features/form-submit/form-submit.component';
-import { AutoFocusModule } from 'primeng/autofocus';
-import { TreeSelectModule } from 'primeng/treeselect';
 import { SmzInputAutocompleteTagArea } from './components/input-autocomplete-tag-area/smz-input-autocomplete-tag-area.component';
 import { SmzAutocompleteSelectorComponent } from './components/input-autocomplete-tag-area/smz-autocomplete-selector-component';
 import { SmzSmartTagModule } from './directives/smart-tag.directive';
 import { SmzSmartAutocompleteTagModule } from './directives/smart-autocomplete-tag.directive';
 import { GetCurrentMultiselectOptionsPipe } from './components/linked-multi-select/get-current-multiselect-options.pipe';
-import { MessageModule } from 'primeng/message';
 import { LabelComponent } from './components/label.component';
-import { PopoverModule } from 'primeng/popover';
+import {
+  SmzAutoFocusDirective,
+  SmzButtonComponent,
+  SmzCheckboxComponent,
+  SmzColorPickerComponent,
+  SmzDatePickerComponent,
+  SmzDialogService,
+  SmzInputMaskComponent,
+  SmzInputNumberComponent,
+  SmzInputTextDirective,
+  SmzListboxComponent,
+  SmzMessageComponent,
+  SmzMultiSelectComponent,
+  SmzPasswordComponent,
+  SmzPopoverComponent,
+  SmzRadioButtonComponent,
+  SmzSelectComponent,
+  SmzTemplateDirective,
+  SmzTextareaDirective,
+  SmzToggleSwitchComponent,
+  SmzTooltipDirective,
+  SmzTreeSelectComponent,
+} from '@ngx-smz/ui-kit';
 
 export const defaultFormsModuleConfig: SmzFormsConfig = {
   behaviors: {
@@ -132,7 +134,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
       maxFileSize: null,
       thumbnailSize: '90px',
       allowZoom: true,
-      dragIconClass: 'pi pi-upload text-primary-color',
+      dragIconClass: 'fa-solid fa-upload text-ui-form-upload-icon',
       inputMessage: 'Escolha o arquivo',
       dragMessage: 'Arraste aqui',
       showFileSize: true,
@@ -150,7 +152,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
       strongRegex: '^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,}).'
     },
     [SmzControlType.CONTENT_MASK]: {
-      tagClass: 'text-green-500 font-bold',
+      tagClass: 'text-ui-form-content-mask-variable font-ui-form-content-mask-variable',
       variableBegin: '{{',
       variableEnd: '}}',
       exportHtmlNewLine: false,
@@ -205,7 +207,7 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
     CheckBoxComponent,
     CheckBoxGroupComponent,
     ColorPickerComponent,
-    SelectModule,
+    SmzSelectComponent,
     FileUploadComponent,
     FormGroupComponent,
     InputCurrencyComponent,
@@ -226,42 +228,42 @@ export const defaultFormsModuleConfig: SmzFormsConfig = {
   ],
   imports: [
     CommonModule,
-    DatePickerModule,
-    CheckboxModule,
+    SmzDatePickerComponent,
+    SmzCheckboxComponent,
     ClickStopPropagationModule,
-    ColorPickerModule,
-    SelectModule,
-    FileUploadModule,
+    SmzColorPickerComponent,
+    SmzSelectComponent,
     FormsModule,
     InjectContentAppModule,
-    InputMaskModule,
-    InputNumberModule,
-    ToggleSwitchModule,
-    TextareaModule,
-    InputTextModule,
-    ListboxModule,
-    MultiSelectModule,
+    SmzInputMaskComponent,
+    SmzInputNumberComponent,
+    SmzToggleSwitchComponent,
+    SmzTextareaDirective,
+    SmzInputTextDirective,
+    SmzListboxComponent,
+    SmzTemplateDirective,
+    SmzMultiSelectComponent,
     NgGroupByPipeModule,
-    PasswordModule,
-    RadioButtonModule,
+    SmzPasswordComponent,
+    SmzRadioButtonComponent,
     ReactiveFormsModule,
     SmzTemplatesPipeModule,
-    TooltipModule,
-    MessageModule,
+    SmzTooltipDirective,
+    SmzMessageComponent,
     SafeContentPipeModule,
     SmzInputTagAreaModule,
     NgxSmzDataPipesModule,
-    ButtonModule,
-    AutoFocusModule,
-    TreeSelectModule,
+    SmzButtonComponent,
+    SmzAutoFocusDirective,
+    SmzTreeSelectComponent,
     SmzAutocompleteSelectorComponent,
     SmzSmartTagModule,
     SmzSmartAutocompleteTagModule,
     LabelComponent,
-    PopoverModule
+    SmzPopoverComponent
   ],
   providers: [
-    DialogService,
+    SmzDialogService,
     provideHttpClient(withInterceptorsFromDi())
   ]
 })

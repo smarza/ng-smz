@@ -1,9 +1,9 @@
 @if (layout$ | async; as layout) {
-  <smz-responsive class="grid grid-nogutter w-full items-center justify-start">
+  <smz-responsive class="flex flex-wrap w-full items-center justify-start">
     <!-- LANDSCAPE -->
-    <ng-template pTemplate="landscape">
+    <ng-template smzTemplate="landscape">
       <div class="topbar clearfix">
-        <div class="w-full h-full grid grid-nogutter items-center justify-start flex-nowrap" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerLandscapeTemplate" [profile]="profile" [notifications]="notifications">
+        <div class="w-full h-full flex flex-wrap items-center justify-start" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerLandscapeTemplate" [profile]="profile" [notifications]="notifications">
           <a class="topbar-logo">
             @if ((appLogo$ | async); as appLogo) {
               <img routerlink="/" [src]="appLogo.horizontal" [routerLink]="uiConfig.rbkUtils.authentication.authenticatedRoot"
@@ -14,16 +14,16 @@
             </a>
             @if (!layout.hideResponsiveMenuButton) {
               <a id="menu-button" class="clickable" (click)="toggle()">
-                <i class="pi pi-align-left"></i>
+                <i class="fa-solid fa-align-left"></i>
               </a>
             }
           </div>
         </div>
       </ng-template>
       <!-- PORTRAIT -->
-      <ng-template pTemplate="portrait">
+      <ng-template smzTemplate="portrait">
         <div class="topbar clearfix">
-          <div class="w-full h-full grid grid-nogutter items-center justify-start flex-nowrap" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerPortraitTemplate" [profile]="profile" [notifications]="notifications">
+          <div class="w-full h-full flex flex-wrap items-center justify-start" smz-ui-new-athena-topbar-actions [headerExtrasTemplate]="headerPortraitTemplate" [profile]="profile" [notifications]="notifications">
             <a class="topbar-logo max-w-[100px]">
               @if ((appLogo$ | async); as appLogo) {
                 <img routerlink="/" [src]="appLogo.horizontal" [routerLink]="uiConfig.rbkUtils.authentication.authenticatedRoot"
@@ -33,7 +33,7 @@
               </a>
               @if (!layout.hideResponsiveMenuButton) {
                 <a id="menu-button" class="clickable" (click)="toggle()">
-                  <i class="pi pi-align-left"></i>
+                  <i class="fa-solid fa-align-left"></i>
                 </a>
               }
             </div>

@@ -1,7 +1,7 @@
 /* eslint-disable no-console -- debug logging controlled by GlobalInjector.config.debugMode */
 /* eslint-disable no-underscore-dangle -- _context is part of dialog data API */
 /* eslint-disable @angular-eslint/directive-selector -- confirmOnEnter is custom directive name */
-import { ChangeDetectorRef, Component, DestroyRef, Directive, ElementRef, HostListener, inject, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, Directive, ElementRef, HostListener, inject, Input, NgZone, OnInit, ViewEncapsulation } from '@angular/core';
 import { SmzDynamicDialogConfig, SmzDialogCustomButton } from '../../models/smz-dialogs';
 import { buildSmzDialogCustomButtonTestId, buildSmzDialogTestId } from '../../models/smz-dialog-test-ids';
 import { DynamicDialogRef } from '../../dynamicdialog/dynamicdialog-ref';
@@ -18,6 +18,7 @@ import { DialogsActions } from '../../state/dialogs/dialogs.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { CustomError } from '../../../rbk-utils/error-handler/error.handler';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SMZ_DIALOG_DEFAULTS, SmzDialogCancelButton, SmzDialogDefaults, smzComponentDefaults, smzResolveDialogCancelButton } from '@ngx-smz/ui-kit';
 
 interface DialogInjectableInstance {
   form?: unknown;
@@ -46,7 +47,49 @@ export class DialogFooterComponent implements OnInit {
         private actions$: Actions,
         private store: Store) { }
 
+  private readonly ngZone = inject(NgZone);
+
+  /** Padrões do tema para os botões do diálogo (`defaults.dialog` do arquivo de tema). */
+  private readonly dialogDefaults = smzComponentDefaults<SmzDialogDefaults>('dialog', SMZ_DIALOG_DEFAULTS);
+
+  /**
+   * Aparência do botão Cancelar: `cancelClass` (chamada, preset ou configuração do app) decide sozinho; sem ele
+   * valem `defaults.dialog.cancelButtonVariant` e `cancelButtonSeverity` do tema, e por fim o padrão (`outlined`).
+   */
+  public cancelButton(cancelClass: string | null | undefined): SmzDialogCancelButton {
+    return smzResolveDialogCancelButton(cancelClass, this.dialogDefaults);
+  }
+
   public ngOnInit(): void {
+    this.watchValidity();
+  }
+
+  /**
+   * `isValid` dos componentes injetados e um campo comum (nao signal): sem zone.js (zoneless) mudar `instance.isValid`
+   * nao agenda deteccao de mudancas, e o `[disabled]` dos botoes `dependsOnValidation` ficava defasado ate a proxima
+   * interacao. Enquanto houver botao que depende de validacao, a validade e amostrada e o footer e marcado quando muda.
+   */
+  private watchValidity(): void {
+    const context = this.dialogConfig.data?._context;
+    const dependsOnValidation = (context?.customButtons ?? []).some((button: SmzDialogCustomButton<unknown>) => button.dependsOnValidation)
+      || context?.builtInButtons?.confirmDependsOnValidation
+      || context?.builtInButtons?.okDependsOnValidation
+      || context?.builtInButtons?.saveDependsOnValidation;
+    if (!dependsOnValidation) {
+      return;
+    }
+
+    let last = this.isValid();
+    this.ngZone.runOutsideAngular(() => {
+      const handle = setInterval(() => {
+        const current = this.isValid();
+        if (current !== last) {
+          last = current;
+          this.ngZone.run(() => this.cdf.markForCheck());
+        }
+      }, 150);
+      this.destroyRef.onDestroy(() => clearInterval(handle));
+    });
   }
 
   public buildDialogTestId(suffix: string): string | null {

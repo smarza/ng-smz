@@ -1,22 +1,14 @@
-import { SmzLayoutsConfig, SmzContentTheme, SmzLoader, MenuType, SidebarState, HephaestusLayout } from '@ngx-smz/core';
+import { SmzLayoutsConfig, SmzContentTheme, SmzLoader } from '@ngx-smz/core';
 
 declare const require;
 
 const version: string = require( '../../../../../../package.json').version;
 
-export const smzHephaestusConfig: HephaestusLayout = {
-  menu: MenuType.STATIC,
-  sidebarState: SidebarState.ACTIVE,
-  mobileSidebarState: SidebarState.INACTIVE,
-  sidebarWidth: '300px',
-  sidebarSlimWidth: '8rem',
-  topbarMenuIcon: {
-    toClose: 'fa-solid fa-minus',
-    toOpen: 'fa-solid fa-window-maximize'
-  },
-  enableNavigationBack: true
-};
-
+/**
+ * Configuração que o builder do core ainda lê em `.layouts(...)` (diálogos, tabelas, estado de layout do core).
+ * A casca do app vem de `configureSmzUILayout()` em `app.config.ts`; logotipo, loader e toast daqui não são mais
+ * desenhados (o texto do rodapé é reaproveitado em `layout/app.footer.ts`).
+ */
 export const smzLayoutsConfig: SmzLayoutsConfig = {
   debugMode: false,
   appLogo: {

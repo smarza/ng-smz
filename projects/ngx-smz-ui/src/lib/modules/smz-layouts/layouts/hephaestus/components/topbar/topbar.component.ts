@@ -2,7 +2,6 @@
 import { AfterContentInit, Component, ContentChildren, inject, Input, OnInit, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { Location } from '@angular/common';
-import { MenuItem, PrimeTemplate } from 'primeng/api';
 import { LayoutUiSelectors } from '../../../../../../state/ui/layout/layout.selectors';
 import { UiHephaestusActions } from '../../state/ui-layout.actions';
 import { SmzNotification } from '../../../../core/models/notifications';
@@ -10,6 +9,7 @@ import { UiHephaestusSelectors } from '../../state/ui-layout.selectors';
 import { MenuType } from '../../../../core/models/menu-types';
 import { SidebarState } from '../../../../core/models/sidebar-states';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
+import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-hephaestus-topbar',
@@ -19,9 +19,9 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
   standalone: false
 })
 export class HephaestusTopbarComponent implements OnInit, AfterContentInit {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @Input() public notifications: SmzNotification[];
-  @Input() public profile: MenuItem[];
+  @Input() public profile: SmzUiMenuItem[];
   public topbarTitle$ = inject(Store).select(LayoutUiSelectors.topbarTitle);
   public layout$ = inject(Store).select(UiHephaestusSelectors.layout);
   public headerExtrasTemplate: TemplateRef<any>;

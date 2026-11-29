@@ -1,15 +1,15 @@
 <smz-ui-table [items]="roles$ | async" [state]="tableState">
 
-  <ng-template pTemplate="caption">
-    <button pButton type="button" class="p-button p-button-primary mx-1" label="CRIAR" (click)="showCreationDialog()" [disabled]="!(canCreateClaims | rbkCanAccessAny)"></button>
+  <ng-template smzTemplate="caption">
+    <button smzButton type="button" class="mx-1" label="CRIAR" (click)="showCreationDialog()" [disabled]="!(canCreateClaims | rbkCanAccessAny)" severity="primary"></button>
   </ng-template>
 
   <!-- CONTEÚDOS COM OVERRIDE -->
-  <ng-template pTemplate="content" let-item let-col="col">
+  <ng-template smzTemplate="content" let-item let-col="col">
 
     @switch (col.field) {
       @case ('claims') {
-        <div class="grid grid-nogutter items-start justify-start flex-col gap-1">
+        <div class="flex flex-wrap items-start justify-start flex-col gap-1">
           <ng-container *ngVar="(item.claims | smzInitial : 3) as limitedClaims">
             <!-- <div [innerHTML]="limitedClaims | prettyjson"></div> -->
             <ul class="list-disc">
@@ -24,7 +24,7 @@
               <button
                 type="button"
                 (click)="onShowRoleClaimsDialog(item)"
-                class="block rounded-md bg-amber-400 px-2.5 py-1.5 text-center text-sm font-semibold text-black shadow-sm hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
+                class="block rounded-ui-access-role-more bg-ui-access-role-more px-ui-access-role-more-x py-ui-access-role-more-y text-center text-ui-access-role-more-size leading-ui-access-role-more font-ui-access-role-more text-ui-access-role-more shadow-ui-access-role-more hover:bg-ui-access-role-more-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ui-access-role-more-focus">
                 <i class="fa-solid fa-circle-info mr-2"></i>Ver mais
               </button>
             }

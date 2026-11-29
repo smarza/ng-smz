@@ -1,0 +1,128 @@
+/*
+ * Aparencia dos elementos da core que ainda usam marcacao `p-*` (antes pintados pelo tema do PrimeNG).
+ * Usa somente os tokens do kit (--smz-*): qualquer tema do kit restila tudo.
+ */
+
+/* Campo de texto (diretiva pInputText) */
+.p-inputtext {
+  height: var(--smz-input-md-height, var(--smz-control-h));
+  padding: 0 var(--smz-input-md-padding-x, var(--smz-input-px));
+  border: 1px solid var(--smz-input-border-color, var(--smz-line-strong));
+  border-radius: var(--smz-input-radius, var(--smz-radius-control));
+  background: var(--smz-input-background, var(--smz-surface-1));
+  color: var(--smz-input-color, var(--smz-fg));
+  font-family: var(--smz-font-sans);
+  font-size: var(--smz-input-md-font-size, var(--smz-text-md));
+  transition: border-color var(--smz-input-duration, var(--smz-duration)), box-shadow var(--smz-input-duration, var(--smz-duration));
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--smz-input-focus-ring-color, var(--smz-focus)) 45%, transparent);
+    border-color: var(--smz-input-focus-border-color, var(--smz-focus));
+  }
+
+  &:disabled {
+    opacity: var(--smz-input-disabled-opacity, var(--smz-opacity-disabled));
+    cursor: not-allowed;
+  }
+}
+
+/* Grupo de input com addon */
+.p-inputgroup {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+
+  > .p-inputtext,
+  > * .p-inputtext {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  > :not(:first-child) {
+    border-top-left-radius: var(--smz-icon-field-group-joined-radius, 0);
+    border-bottom-left-radius: var(--smz-icon-field-group-joined-radius, 0);
+  }
+
+  > :not(:last-child) {
+    border-top-right-radius: var(--smz-icon-field-group-joined-radius, 0);
+    border-bottom-right-radius: var(--smz-icon-field-group-joined-radius, 0);
+  }
+}
+
+.p-inputgroup-addon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--smz-control-px);
+  border: 1px solid var(--smz-icon-field-addon-border-color, var(--smz-line-strong));
+  border-right: 0;
+  border-radius: var(--smz-icon-field-addon-radius, var(--smz-radius-control)) 0 0 var(--smz-icon-field-addon-radius, var(--smz-radius-control));
+  background: var(--smz-icon-field-addon-background, var(--smz-surface-3));
+  color: var(--smz-icon-field-addon-color, var(--smz-fg-muted));
+}
+
+/* Mensagem inline (smz-tag-message) */
+.p-inline-message {
+  gap: var(--smz-messages-tag-gap, var(--smz-message-gap, 0.5rem));
+  padding: var(--smz-messages-tag-padding-y, var(--smz-message-padding-y, 0.5rem)) var(--smz-messages-tag-padding-x, var(--smz-message-padding-x, 0.75rem));
+  border-radius: var(--smz-messages-tag-radius, var(--smz-message-radius, var(--smz-radius-control)));
+  background: var(--smz-messages-tag-primary-background, color-mix(in srgb, var(--smz-primary) 12%, transparent));
+  color: var(--smz-messages-tag-primary-color, var(--smz-message-primary-color, var(--smz-primary)));
+  font-family: var(--smz-font-sans);
+  font-size: var(--smz-messages-tag-font-size, var(--smz-message-font-size, var(--smz-text-md)));
+}
+
+.p-inline-message-success {
+  background: var(--smz-messages-tag-success-background, color-mix(in srgb, var(--smz-success) 12%, transparent));
+  color: var(--smz-messages-tag-success-color, var(--smz-success-active));
+}
+
+.p-inline-message-warn,
+.p-inline-message-warning {
+  background: var(--smz-messages-tag-warning-background, color-mix(in srgb, var(--smz-warning) 16%, transparent));
+  color: var(--smz-messages-tag-warning-color, var(--smz-warning-active));
+}
+
+.p-inline-message-error,
+.p-inline-message-danger {
+  background: var(--smz-messages-tag-danger-background, color-mix(in srgb, var(--smz-danger) 12%, transparent));
+  color: var(--smz-messages-tag-danger-color, var(--smz-danger-active));
+}
+
+.p-inline-message-secondary,
+.p-inline-message-contrast {
+  background: var(--smz-messages-tag-secondary-background, var(--smz-message-secondary-background, var(--smz-surface-3)));
+  color: var(--smz-messages-tag-secondary-color, var(--smz-message-secondary-color, var(--smz-fg)));
+}
+
+/* Painel ancorado (overlay do dialog-overlay-panel) */
+.p-overlaypanel {
+  background: var(--smz-dynamic-dialog-background, var(--smz-dialog-background, var(--smz-surface-2)));
+  color: var(--smz-dynamic-dialog-color, var(--smz-dialog-color, var(--smz-fg)));
+  border: 1px solid var(--smz-dynamic-dialog-border-color, var(--smz-dialog-border-color, var(--smz-line)));
+  border-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
+  font-family: var(--smz-font-sans);
+
+  &:after,
+  &:before {
+    border-color: transparent;
+    border-bottom-color: var(--smz-dynamic-dialog-background, var(--smz-dialog-background, var(--smz-surface-2)));
+  }
+
+  &:before {
+    border-bottom-color: var(--smz-dynamic-dialog-border-color, var(--smz-dialog-border-color, var(--smz-line)));
+  }
+}
+
+.p-overlaypanel-content {
+  padding: 1rem;
+}
+
+/* Rodape de dialog do core: toolbar sem borda/fundo (o rodape do dialog ja tem o seu). */
+ui-toolbar.smz-dialog-footer {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}

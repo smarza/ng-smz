@@ -8,16 +8,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 @Component({
   selector: 'et-global-search',
   template: `
-  <p-iconfield class="p-input-icon-left w-full p-input-icon-right">
-    <p-inputicon styleClass="pi pi-search" />
-    <input class="w-full" type="text" pInputText [placeholder]="state.locale.globalSearch.placeholder" [(ngModel)]="value" (ngModelChange)="onSearchChange($event)"/>
+  <ui-icon-field class="p-input-icon-left w-full p-input-icon-right">
+    <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
+    <input class="w-full" type="text" smzInputText [placeholder]="state.locale.globalSearch.placeholder" [(ngModel)]="value" (ngModelChange)="onSearchChange($event)"/>
     @if (value != null && value !== '') {
-      <i class="pi pi-times cursor-pointer" (click)="clear()"></i>
+      <i class="fa-solid fa-xmark cursor-pointer" (click)="clear()"></i>
     }
     @if (value == null || value === '') {
       <i class=""></i>
     }
-  </p-iconfield>
+  </ui-icon-field>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false

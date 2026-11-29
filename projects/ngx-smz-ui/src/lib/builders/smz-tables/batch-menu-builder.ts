@@ -1,6 +1,6 @@
-import { MenuItem } from 'primeng/api';
 import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { SmzTableBuilder } from './state-builder';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export class SmzBatchMenuBuilder<TData> {
   constructor(private tableBuilderRef: SmzTableBuilder<TData>) {
@@ -76,7 +76,7 @@ export class SmzBatchMenuItemBuilder<TData> {
     return this;
   }
 
-  public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzBatchMenuItemBuilder<TData> {
+  public addTransformRule<T>(callback: (item: T) => Partial<SmzUiMenuItem>): SmzBatchMenuItemBuilder<TData> {
     this.itemRef.transforms.push(callback);
     return this;
   }

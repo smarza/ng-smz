@@ -1,8 +1,7 @@
 /* eslint-disable max-len -- long clipPath template strings */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call -- DOM APIs */
-import { DomHandler } from 'primeng/dom';
-import { ZIndexUtils } from 'primeng/utils';
 import { SmzDialogOverlayPanel } from '../models/smz-dialogs';
+import { SmzDomHandler, SmzZIndex } from '@ngx-smz/ui-kit';
 
 export class DialogOverlayPanel {
   private target: HTMLElement;
@@ -19,7 +18,7 @@ export class DialogOverlayPanel {
   }
 
   public kill(): void {
-    DomHandler.removeClass(this.target, 'pointer-events-none');
+    SmzDomHandler.removeClass(this.target, 'pointer-events-none');
   }
 
   public initializeOverlay(): void {
@@ -36,7 +35,7 @@ export class DialogOverlayPanel {
 
   private handleOverlayClip(): void {
 
-    DomHandler.addClass(this.target, 'pointer-events-none');
+    SmzDomHandler.addClass(this.target, 'pointer-events-none');
 
     const position = this.target.getBoundingClientRect();
     const screen = this.mask.getBoundingClientRect();
@@ -70,14 +69,14 @@ export class DialogOverlayPanel {
     this.overlayClip.style.zIndex = this.mask.style.zIndex;
     this.container.style.setProperty('width', this.config.width);
     this.container.style.setProperty('height', this.config.height);
-    DomHandler.addClass(this.container, 'p-overlaypanel');
+    SmzDomHandler.addClass(this.container, 'p-overlaypanel');
   }
 
   private handleOverlayDepth(): void {
 
-    ZIndexUtils.set('overlay', this.container, this.config.baseZIndex);
+    SmzZIndex.set('overlay', this.container, this.config.baseZIndex);
 
-    const clipZIndex = ZIndexUtils.get(this.container);
+    const clipZIndex = SmzZIndex.get(this.container);
 
     this.highlight.style.zIndex = `${clipZIndex - 4}`;
     this.blend.style.zIndex = `${clipZIndex - 3}`;
@@ -108,7 +107,7 @@ export class DialogOverlayPanel {
     this.container.style.setProperty('--overlayArrowLeft', `${arrowLeft}px`);
 
     if (containerOffset.top < targetOffsetTop) {
-      DomHandler.addClass(this.container, 'p-overlaypanel-flipped');
+      SmzDomHandler.addClass(this.container, 'p-overlaypanel-flipped');
     }
 
   }

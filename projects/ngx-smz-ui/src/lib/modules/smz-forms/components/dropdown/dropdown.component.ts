@@ -5,7 +5,7 @@ import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzCheckBoxControl, SmzDropDownControl } from '../../models/control-types';
 import { SmzFormsDropdownService } from '../../services/smz-forms-dropdown.service';
 import { SmzFormsVisibilityService } from '../../services/smz-forms-visibility.service';
-import { SelectChangeEvent } from 'primeng/select';
+import { SmzSelectChangeEvent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-dropdown',
@@ -35,7 +35,7 @@ export class DropdownComponent implements OnInit {
       }
     }
 
-    public emitChange(input: SmzDropDownControl<unknown>, formId: string, event: SelectChangeEvent): void {
+    public emitChange(input: SmzDropDownControl<unknown>, formId: string, event: SmzSelectChangeEvent): void {
       this.dropdownService.setValue(input, formId, event);
       this.dialogVisibility.setValue(input as SmzCheckBoxControl, formId, event);
       this.formsVisibility.setValue(input as SmzCheckBoxControl, formId, event);

@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { ButtonModule } from 'primeng/button';
 import { RolesPageComponent } from './features/roles-page/roles-page.component';
 import { ROLES_STATE_NAME } from '../../state/roles/roles.state';
 import { CLAIMS_STATE_NAME } from '../../state/claims/claims.state';
@@ -12,6 +11,7 @@ import { NgxSmzTablesModule } from '../../../smz-tables/ngx-smz-tables.module';
 import { NgxSmzDataPipesModule } from '../../../../common/data-pipes/data-pipes.module';
 import { NgVarModule } from '../../../../common/directives/ng-var/ng-var.module';
 import { RbkAccessControlModule } from '../../../rbk-utils/auth/guards/access-control.module';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 const data: SmzRouteData = {
   layout: {
@@ -45,7 +45,7 @@ const routes: Routes = [
     NgxSmzTablesModule,
     NgxSmzDataPipesModule,
     NgVarModule,
-    ButtonModule,
+    SmzButtonComponent,
     RbkAccessControlModule,
   ],
   exports: [],

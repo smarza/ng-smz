@@ -4,20 +4,20 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call -- dialog ref */
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { UntypedFormControl, ValidatorFn } from '@angular/forms';
-import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { DialogCrudStateService } from '../../../smz-dialogs/state/dialogs/dialog-crud-state.service';
 import { SmzControlType, SmzTextControl } from '../../models/control-types';
 import { SmzForm } from '../../models/smz-forms';
 import { FormGroupComponent } from '../../features/form-group/form-group.component';
+import { SmzDialogConfig } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-list-batch-crud',
   template: `
     @if (form != null) {
-      <div class="grid grid-nogutter items-start justify-start">
-        <smz-form-group class="col" #formComponent [config]="form" clickStopPropagation></smz-form-group>
-        <div class="w-full grid grid-nogutter items-start justify-end">
-          <button pButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="pi pi-check" label="Confirmar" styleClass="mr-2"></button>
+      <div class="flex flex-wrap items-start justify-start">
+        <smz-form-group class="flex-1" #formComponent [config]="form" clickStopPropagation></smz-form-group>
+        <div class="w-full flex flex-wrap items-start justify-end">
+          <button smzButton (click)="confirm()" type="button" [disabled]="!formComponent.isValid" icon="fa-solid fa-check" label="Confirmar" styleClass="mr-2"></button>
         </div>
       </div>
     }
@@ -28,7 +28,7 @@ import { FormGroupComponent } from '../../features/form-group/form-group.compone
 export class InputListBatchCrudComponent implements OnInit {
   @ViewChild('formComponent') public formComponent: FormGroupComponent;
   public form: SmzForm<any> = null;
-  constructor(public dialogCrudService: DialogCrudStateService, public config: DynamicDialogConfig) { }
+  constructor(public dialogCrudService: DialogCrudStateService, public config: SmzDialogConfig) { }
 
   public ngOnInit(): void {
     this.form = this.createEditForm(true, this.config.data.value);
@@ -39,7 +39,7 @@ export class InputListBatchCrudComponent implements OnInit {
       propertyName: 'names', name: 'Nomes', type: SmzControlType.TEXT_AREA, hideName: true,
       validatorsPreset: { isRequired: true },
       advancedSettings: { validators: [unique(this.config.data.input.options)], validationMessages: [{ type: 'unique', message: 'Já existe um item com esse nome.' }] },
-      template: { large: { row: 'col-12' } },
+      template: { large: { row: 12 } },
       defaultValue: defaultValue,
     };
 
@@ -50,7 +50,7 @@ export class InputListBatchCrudComponent implements OnInit {
         {
           name: '', showName: false,
           children: [input],
-          template: { large: { row: 'col-12' } }
+          template: { large: { row: 12 } }
         }
       ],
     };

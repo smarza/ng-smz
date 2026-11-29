@@ -34,16 +34,12 @@
 /* BROWSER STUFFS */
 @use "./extras/browser" as *;
 
-@use "./smz-prime-fix" as *;
+/* APARENCIA DE ELEMENTOS p-* (tokens do kit) */
+@use "./smz-skin" as *;
 
 /* OVERLAY DO PRIME */
 @use "./overlay-panel/overlay-panel" as *;
 
-/* FOI FEITO UM OVERRIDE DO PRIME GRID ORIGINAL PARA ADICIONAR !IMPORTANT */
-@use './prime-grid/grid' as *;
-
-/* PRIME ICONS */
-@use "primeicons/primeicons.css" as *;
 
 /* ANIMATIONS */
 // @import "hover.css/css/hover-min.css";

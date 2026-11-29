@@ -1,7 +1,16 @@
 {
   "name": "@ngx-smz/core",
-  "version": "21.8.2",
+  "version": "21.10.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smarza/ng-smz.git",
+    "directory": "projects/ngx-smz-ui"
+  },
+
+
   "peerDependencies": {
+    "@ngx-smz/ui-kit": ">=21.10.0-0 <22.0.0",
+    "@angular/cdk": ">=21.0.0 <22.0.0",
     "@angular/animations": ">=21.0.0 <22.0.0",
     "@angular/common": ">=21.0.0 <22.0.0",
     "@angular/core": ">=21.0.0 <22.0.0",
@@ -10,15 +19,11 @@
     "@angular/router": ">=21.0.0 <22.0.0",
     "@ngxs/store": ">=21.0.0 <22.0.0",
     "@ngxs/router-plugin": ">=21.0.0 <22.0.0",
-    "@primeuix/themes": ">=2.0.3",
     "html2pdf.js": ">=0.14.0",
     "jspdf": ">=4.0.0",
     "moment": ">=2.30.1",
-    "primeflex": ">=4.0.0",
-    "primeicons": ">=7.0.0",
-    "primeng": ">=21.0.0 <22.0.0",
-    "tailwindcss": ">=3.4.17",
-    "tailwindcss-primeui": ">=0.6.1"
+    "@fortawesome/fontawesome-free": ">=6.5.2",
+    "tailwindcss": ">=3.4.17"
   },
   "dependencies": {
     "tslib": "^2.3.0"
@@ -26,5 +31,12 @@
   "sideEffects": false,
   "publishConfig": {
     "access": "public"
+  },
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    "./tailwind.preset": "./tailwind.preset.js",
+    "./tailwind.preset.js": "./tailwind.preset.js"
   }
 }

@@ -128,7 +128,12 @@ export class AuthenticationState {
     return this.authenticationService.switchTenant(action.data).pipe(
       tap((result: JwtResponse) => {
         ctx.dispatch(new AuthenticationActions.RemoteLoginSuccess(result.accessToken, result.refreshToken));
-        window.location.href = '';
+        if (GlobalInjector.config.rbkUtils.authentication.keepRouteOnTenantSwitch) {
+          window.location.reload();
+        }
+        else {
+          window.location.href = '';
+        }
       })
     );
   }

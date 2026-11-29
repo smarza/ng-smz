@@ -6,7 +6,7 @@
       [message]="context.state.emptyFeedback.message"
       [callbackInfo]="context.state.emptyFeedback.extraInfo"
       [actions]="context.state.emptyFeedback.actionButtons">
-      <ng-template pTemplate="actions">
+      <ng-template smzTemplate="actions">
         <ng-container *ngTemplateOutlet="emptyActionsTemplate; context: { $implicit: {} }"></ng-container>
       </ng-template>
     </smz-data-info>
@@ -20,6 +20,8 @@
             [stripedRows]="context.state.styles.striped"
             [value]="clonedData.items"
             [(selection)]="selectedItems"
+            [selectionMode]="context.state.caption.rowSelection.isEnabled && context.state.caption.rowSelection.mode === 'single' ? 'single' : null"
+            [rowSelectable]="rowSelectable"
             [tableStyleClass]="context.state.styles.tableStyleClass"
             [size]="context.state.styles.size === 'extra-small' ? 'small' : context.state.styles.size === 'small' ? 'small' : context.state.styles.size === 'large' ? 'large' : undefined"
             [class]="'p-datatable-smz-ui-table' + (context.state.styles.showGrid ? ' p-datatable-gridlines' : '') + (context.state.styles.size === 'extra-small' ? ' p-datatable-xs' : '') + (context.state.styles.size === 'small' ? ' p-datatable-sm' : '') + (context.state.styles.size === 'large' ? ' p-datatable-lg' : '')"
@@ -51,69 +53,54 @@
             (selectionChange)="emitSelection($event)"
             >
             @if (context.state.caption.isVisible) {
-              <ng-template pTemplate="caption">
-                <div class="grid grid-nogutter items-center gap-2" [attr.data-testid]="buildTableTestId('caption')" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
+              <ng-template smzTemplate="caption">
+                <div class="flex flex-wrap items-center gap-2" [attr.data-testid]="buildTableTestId('caption')" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
                   @if (context.state.caption.title != null) {
-                    <div class="col database-title" [attr.data-testid]="buildTableTestId('title')" [innerHTML]="context.state.caption.title"></div>
+                    <div class="flex-1 database-title" [attr.data-testid]="buildTableTestId('title')" [innerHTML]="context.state.caption.title"></div>
                   }
                   <ng-container *ngTemplateOutlet="captionTemplate; context: { $implicit: dt }"></ng-container>
                   <smz-table-caption-buttons [buttons]="context.state.caption.buttons" [tableTestId]="state.tableTestId"></smz-table-caption-buttons>
                   @if (context.state.caption.exportToPdf.isButtonVisible) {
-                    <button pButton [attr.data-testid]="buildTableTestId('export-pdf')" [label]="context.state.locale.exportToPdf.label" class="p-button-outlined" icon="fa-solid fa-file-pdf" (click)="exportToPdf(context, clonedData.items)" [disabled]="clonedData.showSkeleton"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('export-pdf')" [label]="context.state.locale.exportToPdf.label" icon="fa-solid fa-file-pdf" (click)="exportToPdf(context, clonedData.items)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.exportToExcel.isButtonVisible) {
-                    <button pButton [attr.data-testid]="buildTableTestId('export-excel')" [label]="context.state.locale.exportToExcel.label" class="p-button-outlined" icon="fa-solid fa-file-excel" (click)="exportToExcel(table, context, clonedData.items)" [disabled]="clonedData.showSkeleton"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('export-excel')" [label]="context.state.locale.exportToExcel.label" icon="fa-solid fa-file-excel" (click)="exportToExcel(table, context, clonedData.items)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.editable.creation.isButtonVisible) {
-                    <button pButton [attr.data-testid]="buildTableTestId('create')" [label]="context.state.editable.creation.buttonLabel" class="p-button-outlined" icon="fa-solid fa-plus" (click)="editableService.onRowCreateInit(table, context.columns)" [disabled]="clonedData.showSkeleton || editableService.isEditing || editableService.isCreating || context.state.editable.creation.isButtonDisabled"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('create')" [label]="context.state.editable.creation.buttonLabel" icon="fa-solid fa-plus" (click)="editableService.onRowCreateInit(table, context.columns)" [disabled]="clonedData.showSkeleton || editableService.isEditing || editableService.isCreating || context.state.editable.creation.isButtonDisabled" variant="outlined"></button>
                   }
                   @if (context.state.caption.rowSelection.isButtonVisible) {
-                    <button pButton [attr.data-testid]="buildTableTestId('row-selection')" [label]="context.state.locale.rowSelection.label" class="p-button-outlined" icon="fa-solid fa-check-double" (click)="onRowSelection(context)" [disabled]="clonedData.showSkeleton"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('row-selection')" [label]="context.state.locale.rowSelection.label" icon="fa-solid fa-check-double" (click)="onRowSelection(context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.rowExpansion.isButtonVisible) {
-                    <button pButton [attr.data-testid]="buildTableTestId('row-expansion')" [label]="context.state.rowExpansion.label" class="p-button-outlined" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('row-expansion')" [label]="context.state.rowExpansion.label" icon="fa-solid fa-list" (click)="onRowExpansion(context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.clearFilters.isButtonVisible) {
-                    <button pButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" class="p-button-outlined" icon="pi pi-filter-slash" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton"></button>
+                    <button smzButton [attr.data-testid]="buildTableTestId('clear-filters')" [label]="context.state.locale.clearFilters.label" icon="fa-solid fa-filter-circle-xmark" (click)="clear(table, context)" [disabled]="clonedData.showSkeleton" variant="outlined"></button>
                   }
                   @if (context.state.caption.columnVisibility.showDropdownSelector) {
-                    <p-multiSelect
-                      #columnMultiselect
-                      [attr.data-testid]="buildTableTestId('column-visibility')"
-                      class="ml-2 col-12 md:col-2"
-                      styleClass="w-full"
-                      appendTo="body"
-                      [options]="context.hideableColumns"
-                      [(ngModel)]="selectedColumns"
-                      [placeholder]="context.state.locale.columnVisibility.placeholder"
-                      [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel"
-                      optionLabel="name"
-                      dataKey="field"
-                      optionLabel="header"
-                      [filter]="true"
-                      (onPanelHide)="updateColumnsVisibility(true)"
-                      [pTooltip]="context.state.locale.columnVisibility.pTooltip">
-                    </p-multiSelect>
+                    <ui-multi-select #columnMultiselect [attr.data-testid]="buildTableTestId('column-visibility')" class="ml-2 w-full flex-none md:w-2/12" styleClass="w-full" appendTo="body" [options]="context.hideableColumns" [(ngModel)]="selectedColumns" [placeholder]="context.state.locale.columnVisibility.placeholder" [selectedItemsLabel]="context.state.locale.columnVisibility.selectedItemsLabel" optionLabel="name" dataKey="field" optionLabel="header" [filter]="true" (panelHide)="updateColumnsVisibility(true)" [smzTooltip]="context.state.locale.columnVisibility.pTooltip">
+                    </ui-multi-select>
                   }
                   @if (context.state.caption.globalFilter.isVisible) {
-                    <p-iconfield class="col-12" [ngClass]="{ 'md:col-2': !context.state.caption.globalFilter.expanded }">
-                      <p-inputicon styleClass="pi pi-search" />
-                      <input #inputGlobal [(ngModel)]="globalSearchInput" pInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" [attr.data-testid]="buildTableTestId('search')" />
-                    </p-iconfield>
+                    <ui-icon-field class="w-full flex-none" [ngClass]="{ 'md:w-2/12 flex-none': !context.state.caption.globalFilter.expanded }">
+                      <ui-input-icon styleClass="fa-solid fa-magnifying-glass"></ui-input-icon>
+                      <input #inputGlobal [(ngModel)]="globalSearchInput" smzInputText type="text" styleClass="database-global-search" (input)="updateGlobalFilter(inputGlobal.value)"  [disabled]="clonedData.showSkeleton" [placeholder]="context.state.locale.globalFilter.placeholder" [attr.data-testid]="buildTableTestId('search')" />
+                    </ui-icon-field>
                   }
                 </div>
                 @if (toolbarTemplate != null) {
-                  <div class="grid grid-nogutter items-center mt-2" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
+                  <div class="flex flex-wrap items-center mt-2" [ngClass]="'justify-' + context.state.caption.toolbarAlignment">
                     <ng-container *ngTemplateOutlet="toolbarTemplate; context: { $implicit: dt }"></ng-container>
                   </div>
                 }
               </ng-template>
             }
-            <ng-template pTemplate="header" let-columns>
+            <ng-template smzTemplate="header" let-columns>
               <tr [ngClass]="{ 'invisible-header': !context.state.header.isVisible }">
                 @if (context.state.caption.rowSelection.isEnabled) {
                   <th [ngStyle]="context.state.caption.rowSelection.ngStyle">
-                    @if (!context.state.actions.batchActions.isVisible) {
+                    @if (!context.state.actions.batchActions.isVisible && context.state.caption.rowSelection.mode !== 'single') {
                       <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                     }
                   </th>
@@ -166,7 +153,7 @@
                             <smz-column-filter type="date" [field]="col.filterField" [showTime]="col.filter.showTime"></smz-column-filter>
                           }
                           @case (filterTypes.text) {
-                            <smz-column-filter type="text" [field]="col.filterField"></smz-column-filter>
+                            <smz-column-filter type="text" [field]="col.filterField" [matchMode]="col.filter.matchMode === 'allWords' ? 'containsAllWords' : undefined" [showMatchModes]="col.filter.matchMode !== 'allWords'"></smz-column-filter>
                           }
                           @case (filterTypes.boolean) {
                             <smz-column-filter type="boolean" [field]="col.filterField"></smz-column-filter>
@@ -174,13 +161,13 @@
                           @case (filterTypes.dropdown) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField + '.id'" matchMode="dropdown" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-select appendTo="body" [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" optionLabel="name" dataKey="id"></p-select>
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
+                                  <ui-select appendTo="body" [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id"></ui-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -188,13 +175,13 @@
                           @case (filterTypes.multiselect) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField" matchMode="in" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-multiSelect [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" optionLabel="name" dataKey="id"></p-multiSelect>
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
+                                  <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -202,13 +189,13 @@
                           @case (filterTypes.multiselect_array) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField" matchMode="array-some" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-multiSelect [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : true" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" optionLabel="name" dataKey="id" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></p-multiSelect>
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
+                                  <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField + '.id' : filterField : null : 'name' : true" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" optionLabel="name" dataKey="id" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -216,13 +203,13 @@
                           @case (filterTypes.multiselect_string) {
                             @if (col.filterField | filterObject; as filterField) {
                               <smz-column-filter [field]="filterField" matchMode="multiselectByString" [showMatchModes]="false" [showOperator]="false" [showAddButton]="false">
-                                <ng-template pTemplate="header">
+                                <ng-template smzTemplate="header">
                                   <div class="px-3 pt-3 pb-0">
                                     <span class="p-text-bold">{{ col.header }}</span>
                                   </div>
                                 </ng-template>
-                                <ng-template pTemplate="filter" let-value let-filter="filter">
-                                  <p-multiSelect [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField : filterField : null : true : false : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (onChange)="filter($event.value)" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></p-multiSelect>
+                                <ng-template smzTemplate="filter" let-value let-filter="filter">
+                                  <ui-multi-select [ngModel]="value" [options]="(clonedData.items != null ? clonedData.items : []) | uniqueFilter : filterField : filterField : null : true : false : false" [placeholder]="context.state.locale.dropdownFilter.placeholder" (changed)="filter($event.value)" [maxSelectedLabels]="2" [selectedItemsLabel]="'{0}'"></ui-multi-select>
                                 </ng-template>
                               </smz-column-filter>
                             }
@@ -230,7 +217,7 @@
                         }
                       }
                       @if (context.state.caption.columnVisibility.showColumnHideButton) {
-                        <button pButton type="button" icon="fa-solid fa-eye-slash" class="p-button-rounded p-button-text p-button-plain" (click)="hideColumn(col, context)"></button>
+                        <button smzButton type="button" icon="fa-solid fa-eye-slash" (click)="hideColumn(col, context)" [rounded]="true" variant="text" styleClass="p-button-plain"></button>
                       }
                     </div>
                   </ng-template>
@@ -243,12 +230,12 @@
                 <tr>
                   <th [attr.colspan]="columns.length + ((context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) ? 1 : 0) + (context.state.caption.rowSelection.isEnabled ? 1 : 0) + (context.state.rowExpansion.isEnabled ? 1 : 0)"
                     [ngStyle]="context.state.actions.customActions.ngStyle" class="px-0">
-                    <div class="grid grid-nogutter items-center justify-start">
+                    <div class="flex flex-wrap items-center justify-start">
                       <p-tableHeaderCheckbox class="mr-4"></p-tableHeaderCheckbox>
                       @if (selectedItems?.length > 0) {
                         @for (batchItem of context.state.actions.batchActions.items; track batchItem.label) {
                           @if (batchItem.visible) {
-                            <button pButton [label]="batchItem.label" class="p-button-rounded p-button-text p-button-plain animate__animated animate__fadeIn" [ngClass]="batchItem.styleClass" [icon]="batchItem.icon" (click)="batchItem.command(selectedItems); selectedItems = [];" [disabled]="batchItem.disabled" [pTooltip]="batchItem.tooltip"></button>
+                            <button smzButton [label]="batchItem.label" class="animate__animated animate__fadeIn" [styleClass]="'p-button-plain ' + (batchItem.styleClass)" [icon]="batchItem.icon" (click)="batchItem.command(selectedItems); selectedItems = [];" [disabled]="batchItem.disabled" [smzTooltip]="batchItem.tooltip" [rounded]="true" variant="text"></button>
                           }
                         }
                       }
@@ -257,7 +244,8 @@
                 </tr>
               }
             </ng-template>
-            <ng-template pTemplate="body" let-item let-editing="editing" let-rowIndex="rowIndex" let-columns="columns">
+            <ng-template smzTemplate="body" let-item let-editing="editing" let-rowIndex="rowIndex" let-columns="columns">
+              @if (!context.state.footer?.hideBody) {
               <tr #editableRowElement
                 [pEditableRow]="item"
                 tableItemAction
@@ -266,6 +254,7 @@
                 [expandRowOnClick]="context.state.actions.rowBehavior.expandRowOnClick"
                 [item]="item"
                 class="p-selectable-row"
+                [class.p-datatable-row-selected]="context.state.caption.rowSelection.isEnabled && dt.isSelected(item)"
                 [attr.data-testid]="buildRowTestId(item, rowIndex)"
                 [ngClass]="{ 'highlight-row': item?.id === state.actions.rowBehavior.highlights, 'preserve-in-small': state.actions.rowBehavior.preserveLayoutInSmallDevices }"
                 >
@@ -273,40 +262,38 @@
                   <td
                     clickStopPropagation
                     class="{{ state.actions.rowBehavior.cellStyleClass }}"
-                    [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }"
+                    [ngClass]="{ 'opacity-ui-disabled pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }"
                     [ngStyle]="context.state.caption.rowSelection.ngStyle"
                     >
-                    <p-tableCheckbox [value]="item"></p-tableCheckbox>
+                    @if (context.state.caption.rowSelection.mode === 'single') {
+                      <p-tableRadioButton [value]="item" [index]="rowIndex" [disabled]="!isRowSelectable(item)"></p-tableRadioButton>
+                    } @else {
+                      <p-tableCheckbox [value]="item" [index]="rowIndex" [disabled]="!isRowSelectable(item)"></p-tableCheckbox>
+                    }
                   </td>
                 }
                 @if (context.state.rowExpansion.isEnabled && !clonedData.showSkeleton) {
                   <td
                     clickStopPropagation
                     class="{{ state.actions.rowBehavior.cellStyleClass }}"
-                    [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'grid grid-nogutter justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
+                    [ngClass]="{ 'opacity-ui-disabled pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading, 'flex flex-wrap justify-start items-center gap-2': context.state.rowExpansion.highlightNewItems && item._isNew }"
                     [ngStyle]="context.state.rowExpansion.ngStyle"
                     >
-                    <button
-                      pButton
-                      type="button"
-                      class="p-button-text p-button-rounded p-button-sm smz-table-row-expansion-toggle"
-                      [icon]="item._isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'"
-                      (click)="item._isExpanded = !item._isExpanded; item._isNew = false"
-                    ></button>
+                    <button smzButton type="button" class="smz-table-row-expansion-toggle" [icon]="item._isExpanded ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'" (click)="item._isExpanded = !item._isExpanded; item._isNew = false" variant="text" [rounded]="true" size="sm"></button>
                     @if (context.state.rowExpansion.highlightNewItems && item._isNew) {
-                      <div class="rounded bg-cyan-400 text-sm text-white px-2 py-0 smz-table-new-tag" (click)="item._isNew = false">{{ context.state.rowExpansion.highlightLabel }}</div>
+                      <div class="rounded-ui-table-new-tag bg-ui-table-new-tag text-ui-md leading-5 text-ui-table-new-tag px-2 py-0 smz-table-new-tag" (click)="item._isNew = false">{{ context.state.rowExpansion.highlightLabel }}</div>
                     }
                   </td>
                 }
                 @for (col of columns; track col.field) {
                   @if (clonedData.showSkeleton) {
-                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngStyle]="col.content.ngStyle"><p-skeleton width="100%" height="1rem"></p-skeleton></td>
+                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [ngStyle]="col.content.ngStyle"><ui-skeleton width="100%" height="1rem"></ui-skeleton></td>
                   } @else {
-                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [attr.data-testid]="buildCellTestId(item, rowIndex, col.field)" [ngClass]="{ 'opacity-50 pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }" [ngStyle]="col.content.ngStyle">
+                    <td class="{{ state.actions.rowBehavior.cellStyleClass }}" [attr.data-testid]="buildCellTestId(item, rowIndex, col.field)" [ngClass]="{ 'opacity-ui-disabled pointer-events-none': editableService.context[item.id]?.hasErrors || editableService.context[item.id]?.isLoading }" [ngStyle]="col.content.ngStyle">
                       <span class="p-column-title">{{ col.header }}</span>
                       <p-cellEditor>
                         <!-- CELULAR COM EDITOR -->
-                        <ng-template pTemplate="input">
+                        <ng-template smzTemplate="input">
                           @switch (col.editable.type) {
                             @case (editableTypes.none) {
                               <smz-table-content class="cursor-default" [ngClass]="col.content.contentStyleClass" [col]="col" [contentTypes]="contentTypes" [item]="item" [rowIndex]="rowIndex" [contentTemplate]="contentTemplate"></smz-table-content>
@@ -319,7 +306,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <input pInputText type="text" [formControl]="$any(control)" style="width: 100%;">
+                                    <input smzInputText type="text" [formControl]="$any(control)" style="width: 100%;">
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -330,20 +317,8 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-inputNumber
-                                      *ngVar="col.editable.data as numberData"
-                                      [formControl]="$any(control)"
-                                      [mode]="numberData.mode"
-                                      [minFractionDigits]="numberData.minFractionDigits"
-                                      [maxFractionDigits]="numberData.maxFractionDigits"
-                                      [currency]="numberData.currency"
-                                      [useGrouping]="numberData.useGrouping"
-                                      [allowEmpty]="numberData.allowEmpty"
-                                      [showClear]="numberData.showClear"
-                                      [showButtons]="numberData.showButtons"
-                                      [prefix]="numberData.prefix"
-                                      [suffix]="numberData.suffix">
-                                    </p-inputNumber>
+                                    <ui-input-number *ngVar="col.editable.data as numberData" [formControl]="$any(control)" [mode]="numberData.mode" [minFractionDigits]="numberData.minFractionDigits" [maxFractionDigits]="numberData.maxFractionDigits" [currency]="numberData.currency" [useGrouping]="numberData.useGrouping" [allowEmpty]="numberData.allowEmpty" [showClear]="numberData.showClear" [showButtons]="numberData.showButtons" [prefix]="numberData.prefix" [suffix]="numberData.suffix">
+                                    </ui-input-number>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -354,7 +329,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-toggleswitch [formControl]="$any(control)"></p-toggleswitch>
+                                    <ui-toggle-switch [formControl]="$any(control)"></ui-toggle-switch>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -365,7 +340,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <textarea pInputTextarea type="text" [formControl]="$any(control)" [rows]="$any(col.editable.data).rows" required style="width: 100%;"></textarea>
+                                    <textarea smzTextarea type="text" [formControl]="$any(control)" [rows]="$any(col.editable.data).rows" required style="width: 100%;"></textarea>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -376,7 +351,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-select appendTo="body" [formControl]="$any(control)" styleClass="w-full" [options]="col.editable.data | editableSource" optionLabel="name" dataKey="id" [placeholder]="$any(col.editable.data).placeholder" [showClear]="!col.editable.validatorsPreset?.isRequired" [filter]="true"></p-select>
+                                    <ui-select appendTo="body" [formControl]="$any(control)" styleClass="w-full" [options]="col.editable.data | editableSource" optionLabel="name" dataKey="id" [placeholder]="$any(col.editable.data).placeholder" [showClear]="!col.editable.validatorsPreset?.isRequired" [filter]="true"></ui-select>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -387,7 +362,7 @@
                               @if (editableService.context[item.id]?.form; as form) {
                                 @if (form.controls[col.editable.property]; as control) {
                                   <div class="relative w-full">
-                                    <p-datepicker [formControl]="$any(control)" appendTo="body" styleClass="w-full" [ngClass]="{ 'pl-5': !control.valid }"></p-datepicker>
+                                    <ui-date-picker [formControl]="$any(control)" appendTo="body" styleClass="w-full" [ngClass]="{ 'pl-5': !control.valid }"></ui-date-picker>
                                     <smz-table-validation-messages [errors]="control.errors" [messages]="uiConfig.dialogs.forms.validationMessages" [isFormInvalid]="form.invalid" [isFormDirty]="form.dirty"></smz-table-validation-messages>
                                   </div>
                                 }
@@ -396,10 +371,10 @@
                           }
                         </ng-template>
                         <!-- CELULAR COM CONTEÚDO -->
-                        <ng-template pTemplate="output">
+                        <ng-template smzTemplate="output">
                           <smz-table-content
                             [col]="col"
-                            [pTooltip]="col.content.tooltip != null ? col.content.tooltip(item) : null"
+                            [smzTooltip]="col.content.tooltip != null ? col.content.tooltip(item) : null"
                             tooltipPosition="left"
                             [ngClass]="col.content.contentStyleClass" [contentTypes]="contentTypes" [item]="item" [rowIndex]="rowIndex" [contentTemplate]="contentTemplate">
                           </smz-table-content>
@@ -410,19 +385,19 @@
                 }
                 @if (context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) {
                   <td [ngStyle]="context.state.actions.customActions.ngStyle" class="px-0">
-                    <div class="grid grid-nogutter items-center justify-center">
+                    <div class="flex flex-wrap items-center justify-center">
                       @if (clonedData.showSkeleton) {
                         <div class="w-full">
-                          <p-skeleton width="100%" height="1rem"></p-skeleton>
+                          <ui-skeleton width="100%" height="1rem"></ui-skeleton>
                         </div>
                       } @else {
                         <!-- SEM EDITAR -->
                         @if (!editing) {
                           @if (context.state.editable.update.isButtonVisible) {
-                            <button pButton type="button" icon="pi pi-pencil" (click)="editableService.onRowEditInit(item)" class="p-button-rounded p-button-text mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.update.isButtonDisabled || (!context.state.editable.update.condition(item))" pInitEditableRow></button>
+                            <button smzButton type="button" icon="fa-solid fa-pencil" (click)="editableService.onRowEditInit(item)" class="mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.update.isButtonDisabled || (!context.state.editable.update.condition(item))" pInitEditableRow [rounded]="true" variant="text"></button>
                           }
                           @if (context.state.editable.remove.isButtonVisible) {
-                            <button pButton type="button" icon="pi pi-trash" (click)="editableService.onRowRemove($event, table, item)" class="p-button-rounded p-button-text p-button-secondary mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.remove.isButtonDisabled || (!context.state.editable.remove.condition(item))"></button>
+                            <button smzButton type="button" icon="fa-solid fa-trash" (click)="editableService.onRowRemove($event, table, item)" class="mx-1" [disabled]="editableService.isEditing || editableService.isCreating || context.state.editable.remove.isButtonDisabled || (!context.state.editable.remove.condition(item))" [rounded]="true" variant="text" severity="secondary"></button>
                           }
                         }
                         <!-- EDITANDO -->
@@ -430,7 +405,7 @@
                           @if (editableService.context[item.id]; as editableContext) {
                             <!-- COM LOADING -->
                             @if (editableContext.isLoading) {
-                              <button pButton type="button" icon="fa-solid fa-rotate fa-spin" [disabled]="true" class="p-button-rounded p-button-text p-button-info mr-2"></button>
+                              <button smzButton type="button" icon="fa-solid fa-rotate fa-spin" [disabled]="true" class="mr-2" [rounded]="true" variant="text" styleClass="p-button-info"></button>
                             }
                             <!-- SEM LOADING -->
                             @if (!editableContext.isLoading) {
@@ -438,28 +413,28 @@
                               @if (!editableContext.hasErrors) {
                                 <!-- CRIANDO -->
                                 @if (item._context?.isCreating) {
-                                  <button pButton type="button" icon="pi pi-check" (click)="editableService.onRowCreateSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="p-button-rounded p-button-text p-button-success mr-2"></button>
-                                  <button pButton type="button" icon="pi pi-times" (click)="editableService.onRowCreateCancel($event, table, item)" class="p-button-rounded p-button-text p-button-danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-check" (click)="editableService.onRowCreateSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="mr-2" [rounded]="true" variant="text" severity="success"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowCreateCancel($event, table, item)" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                                 <!-- ATUALIZANDO -->
                                 @if (item._context?.isUpdating) {
-                                  <button pButton type="button" icon="pi pi-check" (click)="editableService.onRowEditSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="p-button-rounded p-button-text p-button-success mr-2"></button>
-                                  <button pButton type="button" icon="pi pi-times" (click)="editableService.onRowEditCancel($event, table, item)" class="p-button-rounded p-button-text p-button-danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-check" (click)="editableService.onRowEditSave($event, table, editableRowElement, item)" [disabled]="!editableContext.hasChanged || !editableService.context[item.id]?.form.valid" class="mr-2" [rounded]="true" variant="text" severity="success"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowEditCancel($event, table, item)" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                               }
                               <!-- COM ERRORS -->
                               @if (editableContext.hasErrors) {
-                                <p-popover #errorsOverlay appendTo="body" [style]="{ width: '450px' }">
+                                <ui-popover #errorsOverlay appendTo="body" [style]="{ width: '450px' }">
                                   <div [innerHtml]="editableContext.errors | contentErrors"></div>
-                                </p-popover>
-                                <button pButton type="button" icon="fas fa-exclamation-triangle" [disabled]="false" class="p-button-sm p-button-rounded p-button-text p-button-danger mr-2" (click)="errorsOverlay.toggle($event)"></button>
+                                </ui-popover>
+                                <button smzButton type="button" icon="fas fa-exclamation-triangle" [disabled]="false" class="mr-2" (click)="errorsOverlay.toggle($event)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 <!-- CRIANDO -->
                                 @if (item._context?.isCreating) {
-                                  <button pButton type="button" icon="pi pi-times" (click)="editableService.onRowCreateCancel($event, table, item)" class="p-button-sm p-button-rounded p-button-text p-button-danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowCreateCancel($event, table, item)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                                 <!-- ATUALIZANDO -->
                                 @if (item._context?.isUpdating) {
-                                  <button pButton type="button" icon="pi pi-times" (click)="editableService.onRowEditCancel($event, table, item)" class="p-button-sm p-button-rounded p-button-text p-button-danger"></button>
+                                  <button smzButton type="button" icon="fa-solid fa-xmark" (click)="editableService.onRowEditCancel($event, table, item)" size="sm" [rounded]="true" variant="text" severity="danger"></button>
                                 }
                               }
                             }
@@ -485,17 +460,40 @@
                   </td>
                 </tr>
               }
+              }
             </ng-template>
-            <ng-template pTemplate="emptymessage" let-columns>
+            @if (!context.state.footer?.hideBody) {
+            <ng-template smzTemplate="emptymessage" let-columns>
               <tr>
                 <td [attr.colspan]="columns.length + ((context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) ? 1 : 0) + (context.state.caption.rowSelection.isEnabled ? 1 : 0) + (context.state.rowExpansion.isEnabled ? 1 : 0)" [ngStyle]="{ 'text-align': 'center' }">
                   <div [innerHtml]="context.state.emptyFeedback.message"></div>
                   @if (context.state.caption.clearFilters.isButtonVisible && hasFilters()) {
-                    <button pButton [label]="context.state.locale.clearFilters.label" class="p-button-outlined mt-3" icon="pi pi-filter-slash" (click)="clear(table, context)"></button>
+                    <button smzButton [label]="context.state.locale.clearFilters.label" class="mt-3" icon="fa-solid fa-filter-circle-xmark" (click)="clear(table, context)" variant="outlined"></button>
                   }
                 </td>
               </tr>
             </ng-template>
+            }
+            @if (hasFooter(context.visibleColumns)) {
+              <ng-template smzTemplate="footer" let-columns>
+                <tr [attr.data-testid]="buildTableTestId('footer')">
+                  @if (context.state.caption.rowSelection.isEnabled) {
+                    <td></td>
+                  }
+                  @if (context.state.rowExpansion.isEnabled) {
+                    <td></td>
+                  }
+                  @for (col of columns; track col.field) {
+                    <td [attr.data-testid]="buildTableTestId('footer-' + col.field)" [ngStyle]="col.content.ngStyle">
+                      <div class="font-ui-table-footer" [ngClass]="col.footer?.styleClass">{{ col.footer?.isEnabled ? (col | tableFooter : (dt.filteredValue ?? clonedData.items)) : col.footer?.label }}</div>
+                    </td>
+                  }
+                  @if (context.state.actions.menu.isVisible || context.state.actions.customActions.isVisible || context.state.editable.isEditable) {
+                    <td></td>
+                  }
+                </tr>
+              </ng-template>
+            }
           </p-table>
         }
       </ng-container>

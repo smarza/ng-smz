@@ -327,7 +327,7 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
 
       if (input.editMode == null) input.editMode = 'dialog';
     },
-    clear: (control: AbstractControl) => { control.patchValue(''); },
+    clear: (control: AbstractControl) => { control.patchValue([]); },
     applyDefaultValue: (control: AbstractControl, input: SmzListControl) => { control.patchValue(input.defaultValue); },
     getValue: (form: UntypedFormGroup, input: SmzListControl, flattenResponse: boolean) => {
       const value = form.get(input.propertyName).value;

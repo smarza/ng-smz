@@ -9,10 +9,12 @@ import { getInitialProteusState, PROTEUS_STATE_NAME, ProteusState } from '../ui/
 import { CustomUserTableBuilder } from './functions/custom-user-table-state';
 import { getInitialPlantsState, PLANTS_STATE_NAME, PlantsState } from '../ui/features/home/state/plants/plants.state';
 import { PlantsActions } from '../ui/features/home/state/plants/plants.actions';
+import { hephaestusTheme } from '../app.theme';
 
 export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .debugMode()
   .setApplicationName('GIANTS')
+  .setTheme(hephaestusTheme)
   .setDialogsConfigManually(smzDialogsConfig)
   .layouts(smzLayoutsConfig)
     .setLoader(SmzLoader.SQUARE)

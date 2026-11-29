@@ -13,9 +13,9 @@ export function UpdateClaimDialog(claim: ClaimDetails): SmzDialog<UpdateClaim> {
 
   return new SmzDialogBuilder<UpdateClaim>()
     .setTitle('Renomear Permissão de Acesso')
-    .setLayout('LARGE', 'col-4')
-    .setLayout('MEDIUM', 'col-6')
-    .setLayout('SMALL', 'col-12')
+    .setLayout('LARGE', 4)
+    .setLayout('MEDIUM', 6)
+    .setLayout('SMALL', 12)
     .confirmOnEnter()
     .closeOnEscape()
     .form()

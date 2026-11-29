@@ -1,20 +1,20 @@
-<div class="grid grid-nogutter items-center justify-start flex-col gap-2" [ngClass]="state.viewer.container.styleClass">
+<div class="flex flex-wrap items-center justify-start flex-col gap-2" [ngClass]="state.viewer.container.styleClass">
 
-  <div class="grid grid-nogutter items-start justify-start gap-2">
+  <div class="flex flex-wrap items-start justify-start gap-2">
 
     @if (state.viewer.zoom.isEnabled) {
-      <button pButton type="button" class="p-button p-button-outlined" label="ZOOM -" (click)="documentService.lessZoom()"></button>
-      <button pButton type="button" class="p-button p-button-outlined" label="100%" (click)="documentService.restoreZoom()"></button>
-      <button pButton type="button" class="p-button p-button-outlined" label="ZOOM +" (click)="documentService.moreZoom()"></button>
+      <button smzButton type="button" label="ZOOM -" (click)="documentService.lessZoom()" variant="outlined"></button>
+      <button smzButton type="button" label="100%" (click)="documentService.restoreZoom()" variant="outlined"></button>
+      <button smzButton type="button" label="ZOOM +" (click)="documentService.moreZoom()" variant="outlined"></button>
     }
     @if (state.viewer.open.isEnabled) {
-      <button pButton type="button" class="p-button p-button-success" [label]="state.viewer.open.label" (click)="documentService.generate('open')" [disabled]="state.isDebug"></button>
+      <button smzButton type="button" [label]="state.viewer.open.label" (click)="documentService.generate('open')" [disabled]="state.isDebug" severity="success"></button>
     }
     @if (state.viewer.print.isEnabled) {
-      <button pButton type="button" class="p-button p-button-success" [label]="state.viewer.print.label" (click)="documentService.generate('print')" [disabled]="state.isDebug"></button>
+      <button smzButton type="button" [label]="state.viewer.print.label" (click)="documentService.generate('print')" [disabled]="state.isDebug" severity="success"></button>
     }
     @if (state.viewer.download.isEnabled) {
-      <button pButton type="button" class="p-button p-button-success" [label]="state.viewer.download.label" (click)="documentService.generate('download')" [disabled]="state.isDebug"></button>
+      <button smzButton type="button" [label]="state.viewer.download.label" (click)="documentService.generate('download')" [disabled]="state.isDebug" severity="success"></button>
     }
   </div>
 

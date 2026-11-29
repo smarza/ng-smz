@@ -41,21 +41,21 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         okDependsOnValidation: false
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
       formBehaviors: {},
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {},
       formControlTemplate: {}
@@ -83,21 +83,21 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         okDependsOnValidation: false
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
       formBehaviors: {},
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {},
       formControlTemplate: {}
@@ -125,21 +125,21 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         okDependsOnValidation: false
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-10' },
-        large: { row: 'col-10' },
-        extraLarge: { row: 'col-10' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 10 },
+        large: { row: 10 },
+        extraLarge: { row: 10 },
       }
     },
     features: {
       formBehaviors: {},
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {},
       formControlTemplate: {}
@@ -167,11 +167,11 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         okDependsOnValidation: false
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
@@ -184,25 +184,25 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         showErrorsMethod: 'touched',
       },
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formControlTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       }
     },
     globals: {
@@ -232,11 +232,11 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         saveName: 'SALVAR'
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
@@ -249,25 +249,25 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         showErrorsMethod: 'dirty',
       },
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formControlTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       }
     },
     globals: {
@@ -297,11 +297,11 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         okDependsOnValidation: false
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
@@ -314,25 +314,25 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         showErrorsMethod: 'touched',
       },
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formControlTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       }
     },
     globals: {
@@ -364,21 +364,21 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         cancelName: 'Não'
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
       formBehaviors: {},
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {},
       formControlTemplate: {}
@@ -407,24 +407,23 @@ const SmzPreset: { [key in SmzPresets]: SmzDialogPreset } = {
         confirmName: 'Sim',
         confirmClass: 'p-button-outlined p-button-danger',
         cancelName: 'Não',
-        cancelClass: 'p-button-outlined',
       },
       dialogTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-10' },
-        medium: { row: 'col-8' },
-        large: { row: 'col-8' },
-        extraLarge: { row: 'col-6' },
+        extraSmall: { row: 12 },
+        small: { row: 10 },
+        medium: { row: 8 },
+        large: { row: 8 },
+        extraLarge: { row: 6 },
       }
     },
     features: {
       formBehaviors: {},
       featureTemplate: {
-        extraSmall: { row: 'col-12' },
-        small: { row: 'col-12' },
-        medium: { row: 'col-12' },
-        large: { row: 'col-12' },
-        extraLarge: { row: 'col-12' },
+        extraSmall: { row: 12 },
+        small: { row: 12 },
+        medium: { row: 12 },
+        large: { row: 12 },
+        extraLarge: { row: 12 },
       },
       formGroupTemplate: {},
       formControlTemplate: {}

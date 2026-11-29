@@ -10,14 +10,13 @@
 /* eslint-disable no-prototype-builtins -- hasOwnProperty check in merge */
 /* eslint-disable @typescript-eslint/typedef -- legacy utils params */
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types -- legacy utils */
-import { TreeNode } from 'primeng/api';
-import { ObjectUtils } from 'primeng/utils';
 import { SimpleNamedEntity } from '../models/simple-named-entity';
 import { b64toBlob, handleBase64 } from './base64-helper';
 import { GlobalInjector } from '../services/global-injector';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { SmzEnvironment } from '../../config';
+import { SmzObjectUtils, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export function getFirst<T>(array: T[]): T | null {
   return array == null || array.length === 0 ? null : array[0];
@@ -457,10 +456,10 @@ export function sortArray<T>(data: T[], property: string, order = 1): T[] {
 
 export function sortArrayOfObjects<T>(data: T[], dataPath: string, order = 1): T[] {
   return data.sort((obj1, obj2) => {
-    if (ObjectUtils.resolveFieldData(obj1, dataPath) > ObjectUtils.resolveFieldData(obj2, dataPath)) {
+    if (SmzObjectUtils.resolveFieldData(obj1, dataPath) > SmzObjectUtils.resolveFieldData(obj2, dataPath)) {
       return order;
     }
-    if (ObjectUtils.resolveFieldData(obj1, dataPath) < ObjectUtils.resolveFieldData(obj2, dataPath)) {
+    if (SmzObjectUtils.resolveFieldData(obj1, dataPath) < SmzObjectUtils.resolveFieldData(obj2, dataPath)) {
       return -order;
     }
     return 0;
@@ -581,10 +580,10 @@ export const base64ToFile = async (
   return new File([buf], filename, { type: mimeType });
 };
 
-export function getTreeNodeFromKey(elements: TreeNode[] | null, key: string): TreeNode | null {
+export function getTreeNodeFromKey(elements: SmzUiTreeNode[] | null, key: string): SmzUiTreeNode | null {
   if (elements != null) {
     let i: number;
-    let result: TreeNode | null = null;
+    let result: SmzUiTreeNode | null = null;
 
     for (i = 0; result === null && i < elements.length; i++) {
       result = searchTreeNode(elements[i], key);
@@ -598,13 +597,13 @@ export function getTreeNodeFromKey(elements: TreeNode[] | null, key: string): Tr
   return null;
 }
 
-function searchTreeNode(element: TreeNode, key: string): TreeNode | null {
+function searchTreeNode(element: SmzUiTreeNode, key: string): SmzUiTreeNode | null {
   if (element.key === key) {
     return element;
   }
   else if (element.children != null) {
     let i: number;
-    let result: TreeNode | null = null;
+    let result: SmzUiTreeNode | null = null;
 
     for (i = 0; result === null && i < element.children.length; i++) {
       result = searchTreeNode(element.children[i], key);
@@ -683,8 +682,8 @@ export function cloneAndRemoveProperties(
 
 export function toSimpleNamedEntity(item: unknown, idProperty: string = 'id', nameProperty: string = 'name'): SimpleNamedEntity {
   return {
-    id: ObjectUtils.resolveFieldData(item, idProperty),
-    name: ObjectUtils.resolveFieldData(item, nameProperty)
+    id: SmzObjectUtils.resolveFieldData(item, idProperty),
+    name: SmzObjectUtils.resolveFieldData(item, nameProperty)
   };
 }
 

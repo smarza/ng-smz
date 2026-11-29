@@ -1,18 +1,23 @@
 import { inject, Injectable } from '@angular/core';
-import { FilterMatchMode, FilterService } from 'primeng/api';
 import { SimpleNamedEntity } from '../models/simple-named-entity';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 import { GlobalInjector } from './global-injector';
 import moment from 'moment';
-import { PrimeNG } from 'primeng/config';
+import { SmzFilterMatchMode, SmzFilterService, SmzLocaleService } from '@ngx-smz/ui-kit';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PrimeConfigService {
 
-  private readonly primeConfig = inject(PrimeNG);
+  private readonly smzLocale = inject(SmzLocaleService);
 
-  constructor(private filterUtils: FilterService) { }
+  private readonly filterUtils = inject(SmzFilterService);
+
+  /**
+   * Registra os filtros do core e aplica os modos de filtro e a tradução do `SmzUiBuilder` no kit. Já roda na
+   * inicialização por `NgxSmzUiModule.forRoot`; chamar de novo só regrava os mesmos valores.
+   */
   public init(): void {
     this.filters();
     this.setFilterMatchModeOptions();
@@ -21,7 +26,7 @@ export class PrimeConfigService {
 
   private filters(): void {
 
-    this.filterUtils.register(FilterMatchMode.DATE_IS, (value: Date, filter: Date): boolean => {
+    this.filterUtils.register(SmzFilterMatchMode.DATE_IS, (value: Date, filter: Date): boolean => {
       if (filter == null) {
         return true;
       }
@@ -45,7 +50,7 @@ export class PrimeConfigService {
       }
     });
 
-    this.filterUtils.register(FilterMatchMode.DATE_BEFORE, (value: Date, filter: Date): boolean => {
+    this.filterUtils.register(SmzFilterMatchMode.DATE_BEFORE, (value: Date, filter: Date): boolean => {
       if (filter == null) {
         return true;
       }
@@ -57,7 +62,7 @@ export class PrimeConfigService {
       return value == null ? false : moment(value)?.isBefore(filter);
     });
 
-    this.filterUtils.register(FilterMatchMode.DATE_AFTER, (value: Date, filter: Date): boolean => {
+    this.filterUtils.register(SmzFilterMatchMode.DATE_AFTER, (value: Date, filter: Date): boolean => {
       if (filter == null) {
         return true;
       }
@@ -69,7 +74,7 @@ export class PrimeConfigService {
       return value == null ? false : moment(value)?.isAfter(filter);
     });
 
-    this.filterUtils.register(FilterMatchMode.DATE_IS_NOT, (value: Date, filter: Date): boolean => {
+    this.filterUtils.register(SmzFilterMatchMode.DATE_IS_NOT, (value: Date, filter: Date): boolean => {
       if (filter == null) {
         return true;
       }
@@ -79,6 +84,22 @@ export class PrimeConfigService {
       }
 
       return value == null ? false : !moment(value)?.isSame(filter);
+    });
+
+    // todas as palavras (separadas por espaco) precisam existir no valor, em qualquer ordem; sem acento e sem diferenciar maiusculas
+    this.filterUtils.register('containsAllWords', (value: unknown, filter: unknown, locale?: string): boolean => {
+      if (filter == null || String(filter).trim() === '') {
+        return true;
+      }
+
+      if (value == null) {
+        return false;
+      }
+
+      const normalize = (text: string): string => (SmzObjectUtils.removeAccents(text) as string).toLocaleLowerCase(locale);
+      const subject = normalize(String(value));
+
+      return normalize(String(filter)).split(/\s+/).filter(word => word !== '').every(word => subject.includes(word));
     });
 
     this.filterUtils.register('multiselectById', (value: string, filter: { id: string }[]): boolean => filter?.findIndex(x => x.id === value) > -1);
@@ -110,34 +131,34 @@ export class PrimeConfigService {
   }
 
   private setFilterMatchModeOptions(): void {
-    this.primeConfig.filterMatchModeOptions = {
+    this.smzLocale.filterMatchModeOptions = {
       text: [
-        FilterMatchMode.CONTAINS,
-        FilterMatchMode.STARTS_WITH,
-        FilterMatchMode.NOT_CONTAINS,
-        FilterMatchMode.ENDS_WITH,
-        FilterMatchMode.EQUALS,
-        FilterMatchMode.NOT_EQUALS
+        SmzFilterMatchMode.CONTAINS,
+        SmzFilterMatchMode.STARTS_WITH,
+        SmzFilterMatchMode.NOT_CONTAINS,
+        SmzFilterMatchMode.ENDS_WITH,
+        SmzFilterMatchMode.EQUALS,
+        SmzFilterMatchMode.NOT_EQUALS
       ],
       numeric: [
-        FilterMatchMode.EQUALS,
-        FilterMatchMode.NOT_EQUALS,
-        FilterMatchMode.LESS_THAN,
-        FilterMatchMode.LESS_THAN_OR_EQUAL_TO,
-        FilterMatchMode.GREATER_THAN,
-        FilterMatchMode.GREATER_THAN_OR_EQUAL_TO
+        SmzFilterMatchMode.EQUALS,
+        SmzFilterMatchMode.NOT_EQUALS,
+        SmzFilterMatchMode.LESS_THAN,
+        SmzFilterMatchMode.LESS_THAN_OR_EQUAL_TO,
+        SmzFilterMatchMode.GREATER_THAN,
+        SmzFilterMatchMode.GREATER_THAN_OR_EQUAL_TO
       ],
       date: [
-        FilterMatchMode.DATE_IS,
-        FilterMatchMode.DATE_IS_NOT,
-        FilterMatchMode.DATE_BEFORE,
-        FilterMatchMode.DATE_AFTER
+        SmzFilterMatchMode.DATE_IS,
+        SmzFilterMatchMode.DATE_IS_NOT,
+        SmzFilterMatchMode.DATE_BEFORE,
+        SmzFilterMatchMode.DATE_AFTER
       ]
     };
   }
 
   private setTranslation(): void {
-    this.primeConfig.setTranslation(GlobalInjector.config.locale.translation);
+    this.smzLocale.setTranslation(GlobalInjector.config.locale.translation);
   }
 
 }

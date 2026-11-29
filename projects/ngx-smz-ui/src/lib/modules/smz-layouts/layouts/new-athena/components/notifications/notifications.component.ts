@@ -10,8 +10,8 @@ import { SmzNotification } from '../../../../core/models/notifications';
   template: `
       <a class="notification clickable" (click)="toggle()">
         <!-- <span class="username">Notificações</span>
-        <i class="profile-submenu-icon pi pi-angle-down"></i> -->
-        <i class="pi pi-bell"></i><span class="topbar-badge">{{ items.length }}</span>
+        <i class="profile-submenu-icon fa-solid fa-angle-down"></i> -->
+        <i class="fa-solid fa-bell"></i><span class="topbar-badge">{{ items.length }}</span>
       </a>
       @if (isExpanded) {
         <ul class="topbar-menu topbar-notification-menu-top-adjust fadeInDown topbar-menu-visible" smz-ui-new-athena-notification-items [items]="items"></ul>

@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { SmzFormsBaseControl } from '../../modules/smz-forms/models/controls';
 
 export class SmzFormTooltipHelpBuilder<TInput, TResponse> {
-  private styleClass = 'text-blue-500';
+  private styleClass = 'text-ui-form-label-help';
   private position: 'top' | 'bottom' | 'left' | 'right' = 'top';
 
   constructor(

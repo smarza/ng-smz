@@ -91,9 +91,7 @@ export class SmzFormsManagerService {
     // USING BUILT-IN PRESET
     return {
       extraSmall: {
-        row: 'col-12',
-        horizontalAlignment: 'justify-start',
-        verticalAlignment: 'items-start'
+        row: 12
       }
     };
 

@@ -1,6 +1,6 @@
 @if (date | smzInfoDate : daysCount; as alert) {
   <div class="date_alert_container">
-    <div class="date_input" [pTooltip]="date | date : 'medium'">{{ date | date : format }}</div>
+    <div class="date_input" [smzTooltip]="date | date : 'medium'">{{ date | date : format }}</div>
     @if (alert.isPast && checkForDue) {
       <div class="date_input date_alert due">
         ATRASADO

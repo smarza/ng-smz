@@ -1,3 +1,4 @@
+/* @deprecated Folha dos layouts legados do core, fora do contrato de tema do Design System (ADR 0001): os valores aqui não seguem o arquivo de tema. Sai na 22.0. */
 body {
   font-family: var(
     --font-family,
@@ -90,7 +91,7 @@ body {
   color: var(--text-color);
 }
 
-i:not([class~="pi"]) {
+i:not([class*="fa-"]) {
   background-color: var(--surface-b);
 }
 

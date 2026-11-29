@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type, @angular-eslint/directive-selector, @angular-eslint/directive-class-suffix */
 import { Directive, ViewContainerRef, Input, AfterContentInit, OnDestroy } from '@angular/core';
-import { ObjectUtils } from 'primeng/utils';
 import { takeWhile } from 'rxjs/operators';
 import { SmzAdvancedInjectable } from '../models/smz-cards-component';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 @Directive({
   selector: '[smzInjectDataPathComponent]',
@@ -75,7 +75,7 @@ export class SmzInjectDataPathComponent implements AfterContentInit, OnDestroy {
 
     private getValue(data: any, field: string): string {
       if (data == null) return '';
-      return ObjectUtils.resolveFieldData(data, field) ?? '';
+      return SmzObjectUtils.resolveFieldData(data, field) ?? '';
     }
 
     public ngOnDestroy(): void {

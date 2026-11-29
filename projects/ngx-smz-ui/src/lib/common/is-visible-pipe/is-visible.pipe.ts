@@ -1,8 +1,8 @@
 import { Injectable, Pipe, PipeTransform } from '@angular/core';
-import { MenuItem } from 'primeng/api';
 
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Pipe({
   name: 'isVisible',
@@ -12,7 +12,7 @@ import { NgModule } from '@angular/core';
 @Injectable()
 export class IsVisiblePipe implements PipeTransform {
 
-  public transform(items: MenuItem[]): MenuItem[] {
+  public transform(items: SmzUiMenuItem[]): SmzUiMenuItem[] {
     if (items == null || items.length === 0) return [];
 
     return items.filter(x => x.visible !== false);

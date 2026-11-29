@@ -4,7 +4,7 @@ import { routes } from './app.routes';
 import ptBr from '@angular/common/locales/pt';
 import moment from 'moment';
 import { registerLocaleData } from '@angular/common';
-import { NgxSmzUiModule, buildState, LayoutUiActions, provideSmzEnvironment, PrimeConfigService, AuthenticationActions, AccessControlService, NewAthenaProviderModule, NgxSmzFaqsModule, MenuHelperService } from '@ngx-smz/core';
+import { NgxSmzUiModule, buildState, LayoutUiActions, provideSmzEnvironment, PrimeConfigService, AuthenticationActions, AuthenticationSelectors, AccessControlService, NgxSmzFaqsModule, MenuHelperService } from '@ngx-smz/core';
 import { UiBuilder } from './global/smz-ui-config-builder';
 import { NgxsModule, Store } from '@ngxs/store';
 import { NgxsRouterPluginModule } from '@ngxs/router-plugin';
@@ -17,12 +17,9 @@ import { appLayoutState } from './layout/app.state';
 import { appLayout } from './layout/app.layout';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { withFetch } from '@angular/common/http';
-import { providePrimeNG } from 'primeng/config';
-import { AthenaPreset } from './layout/app.theme';
 import { provideSmzCoreLogging } from '@ngx-smz/core';
 import { provideSmzLayoutLogging } from '@ngx-smz/layout';
 import { appLoggingCore, appLoggingLayout } from './layout/app.logging';
-import { smzAthenaConfig } from './global/deprecated/smz-layouts-config';
 import { smzFaqsConfig } from './global/deprecated/smz-faqs-config';
 import { athenaDevApiMockInterceptor } from './global/dev-api-mock.interceptor';
 
@@ -40,7 +37,6 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
     provideHttpClient(withFetch(), withInterceptors([athenaDevApiMockInterceptor])),
-    providePrimeNG({ theme: { preset: AthenaPreset, options: { darkModeSelector: '.app-dark' } } }),
     importProvidersFrom(
       [
         // Não alterar a ordem desse grupo
@@ -50,8 +46,6 @@ export const appConfig: ApplicationConfig = {
         NgxsRouterPluginModule.forRoot(),
 
         NgxSmzFaqsModule.forRoot(smzFaqsConfig),
-
-        NewAthenaProviderModule.forRoot(smzAthenaConfig),
       ]
     ),
     { provide: LOCALE_ID, useFactory: (): string => 'pt-BR' },
@@ -63,6 +57,11 @@ export const appConfig: ApplicationConfig = {
       .withTopbar(appTopbar)
       .withLayout(appLayout)
       .withLayoutState(appLayoutState)
+      // Antigo `MenuType.HORIZONTAL` do `NewAthenaLayout`, com as mesmas larguras de sidebar.
+      .withMenu({ menuMode: 'horizontal', sidebarWidth: '16rem', sidebarSlimWidth: '6rem' })
+      // Antigos `loader` e `toast` do `SmzLayoutsConfig`, agora montados pela casca.
+      .withLoader({ type: 'square', title: 'Carregando...', message: 'Aguarde por favor' })
+      .withToast({ position: 'bottom-right' })
       .withMenuAuthorization(() => {
         const accessControlService = inject(AccessControlService);
 
@@ -82,6 +81,9 @@ export const appConfig: ApplicationConfig = {
         avatar: undefined,
         placeholder: 'avatar-placeholder.png',
         label: 'Perfil do Usuário',
+        // Antigos `profileMessage` e `usernameProperty` do `SmzLayoutsConfig`.
+        profileMessage: 'Olá, ',
+        username: store.select(AuthenticationSelectors.username),
         menuItems: [
           {
             label: 'Deslogar',

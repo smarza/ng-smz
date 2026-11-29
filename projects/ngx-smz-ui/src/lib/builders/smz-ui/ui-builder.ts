@@ -5,6 +5,9 @@ import { SmzDialogsConfig } from '../../modules/smz-dialogs/smz-dialogs.config';
 import { defaultFormsModuleConfig } from '../../modules/smz-forms/smz-forms.module';
 import { SmzLayoutsConfig } from '../../modules/smz-layouts/core/globals/smz-layouts.config';
 import { NgxSmzUiConfig } from '../../ngx-smz-ui.config';
+import { SmzThemeEditorOptions } from '../../modules/smz-theme-editor/theme-editor.models';
+import { SmzEndUserThemeOptions } from '../../modules/smz-theme-editor/end-user/end-user-theme.models';
+import { SmzTheme, SmzThemeDefinition, SmzTooltipDefaults, defineSmzTheme, smzSetComponentDefaults, smzSetToastDefaults, smzSetTooltipDefaults } from '@ngx-smz/ui-kit';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { SmzUiAuthorizationBuilder } from './authorization-builder';
@@ -70,24 +73,24 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
             },
           },
           viewer: {
-            container: 'bg-surface-a',
-            paper: 'bg-white text-black m-6 shadow-lg border border-solid border-white',
+            container: 'bg-ui-document-viewer',
+            paper: 'bg-ui-document-paper text-ui-document-paper m-6 shadow-ui-document-paper border border-solid border-ui-document-paper',
           },
           titles: {
-            container: 'bg-gray-200',
-            text: 'text-black smz-document-text-2xl font-bold',
+            container: 'bg-ui-document-title',
+            text: 'text-ui-document-title smz-document-text-2xl font-ui-document-title',
           },
           subTitles: {
             container: 'mt-2',
-            text: 'text-black smz-document-text-lg font-bold',
+            text: 'text-ui-document-sub-title smz-document-text-lg font-ui-document-sub-title',
           },
           dividers: {
             container: 'py-1'
           },
           fields: {
             container: 'p-1 px-2 smz-document-border',
-            label: 'text-black smz-document-text-xs my-1',
-            text: 'text-black smz-document-text-base',
+            label: 'text-ui-document-field-label smz-document-text-xs my-1',
+            text: 'text-ui-document-field-text smz-document-text-base',
           },
           fieldsGroup: {
             container: ''
@@ -97,10 +100,10 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
             styles: '',
           },
           tables: {
-            container: 'bg-white text-black smz-document-text-base text-left',
+            container: 'bg-ui-document-table text-ui-document-table smz-document-text-base text-left',
             header: {
               container: '',
-              columns: 'p-1 px-2 smz-document-border bg-gray-200'
+              columns: 'p-1 px-2 smz-document-border bg-ui-document-table-header'
             },
             content: 'p-1 px-2 smz-document-border'
           },
@@ -108,7 +111,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
             container: ''
           },
           components: {
-            container: 'bg-white text-black'
+            container: 'bg-ui-document-component text-ui-document-component'
           },
           contents: {
             container: ''
@@ -123,6 +126,7 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         allowSuperuser: false,
         useSingleTenantAplication: false,
         allowTenantSwitching: false,
+        keepRouteOnTenantSwitch: false,
         login: {
           route: 'login',
           errorHandlingType: 'toast',
@@ -182,7 +186,12 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
         errorTitle: 'ERRO',
         warningTitle: 'ALERTA',
         infoTitle: 'AVISO',
-        debounceDistinctDelay: 200
+        debounceDistinctDelay: 200,
+        showProgress: true,
+        pauseOnHover: true,
+        maxVisible: 5,
+        groupDuplicates: true,
+        lifeBySeverity: { warn: 8000, error: 8000 }
       },
       dialogsConfig: {
         errorDialogTitle: 'ERRO',
@@ -279,6 +288,68 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
 
   public disableUiDefinitions(): SmzUiBuilder {
     this._state.rbkUtils.uiDefinitions.isEnabled = false;
+    return this.that;
+  }
+
+  /**
+   * Padrões globais do `smzTooltip`: variante (`dark`/`light`), seta, `showDelay`, `hideDelay`, janela de aquecimento
+   * (`warmupWindow`), evento e posição.
+   */
+  public setTooltipDefaults(defaults: Partial<SmzTooltipDefaults>): SmzUiBuilder {
+    this._state.tooltips = { ...(this._state.tooltips ?? {}), ...defaults };
+    return this.that;
+  }
+
+  /**
+   * Padrões dos toasts (`ToastActions.*`, `ToastService`): `life`, `lifeBySeverity`, `showProgress`, `pauseOnHover`,
+   * `maxVisible`, `groupDuplicates`, títulos padrão etc. Mescla com `rbkUtils.toastConfig`.
+   */
+  public setToastDefaults(defaults: Partial<NgxRbkUtilsConfig['toastConfig']>): SmzUiBuilder {
+    this._state.rbkUtils.toastConfig = { ...this._state.rbkUtils.toastConfig, ...defaults };
+    return this.that;
+  }
+
+  /**
+   * Tema do app: o arquivo de tema é o contrato de toda a aparência das libs `@ngx-smz/*`.
+   * Aceita o tema pronto (`defineSmzTheme({...})`) ou a definição. É aplicado na inicialização do app.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme)
+   * ```
+   */
+  public setTheme(theme: SmzTheme | SmzThemeDefinition): SmzUiBuilder {
+    this._state.theme = 'overrides' in theme ? theme : defineSmzTheme(theme);
+    return this.that;
+  }
+
+  /**
+   * Turns on the visual theme editor: a panel docked to the app that edits the theme tokens live, keeps the draft in
+   * `localStorage` and writes the app theme file. Open it with `Topbar.showThemeEditor` (`@ngx-smz/layout`) or with a
+   * `<button smzThemeEditorButton>` in the `headerExtras` template of a legacy layout.
+   *
+   * Off in production builds by default: pass `{ allowInProduction: true }` to force it on. The editor code is loaded
+   * on demand, so an app that never opens it does not download it.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme).enableThemeEditor({ themeFile: 'src/app/app.theme.ts' })
+   * ```
+   */
+  public enableThemeEditor(options: SmzThemeEditorOptions = {}): SmzUiBuilder {
+    this._state.themeEditor = { ...options, enabled: true };
+    return this.that;
+  }
+
+  /**
+   * Lets the end user change part of the appearance of the app: the listed tokens and the settings `'mode'`,
+   * `'density'` and `'scale'`. Preferences are kept by user (`localStorage` by default, or the given `store`) and
+   * applied when the app starts. Place `<smz-end-user-theme-panel />` where the user reaches it.
+   *
+   * ```ts
+   * new SmzUiBuilder().setTheme(appTheme).enableEndUserTheme({ tokens: ['color.primary.default', 'mode', 'density'], claim: 'CHANGE_APPEARANCE' })
+   * ```
+   */
+  public enableEndUserTheme(options: SmzEndUserThemeOptions): SmzUiBuilder {
+    this._state.endUserTheme = { ...options, enabled: true };
     return this.that;
   }
 
@@ -458,6 +529,17 @@ export class SmzUiBuilder extends SmzBuilderUtilities<SmzUiBuilder> {
   }
 
   public build(): NgxSmzUiConfig {
+    smzSetTooltipDefaults(this._state.tooltips);
+    smzSetComponentDefaults(this._state.theme?.defaults);
+
+    const toastConfig = this._state.rbkUtils.toastConfig;
+    smzSetToastDefaults({
+      showProgress: toastConfig?.showProgress,
+      pauseOnHover: toastConfig?.pauseOnHover,
+      maxVisible: toastConfig?.maxVisible,
+      groupDuplicates: toastConfig?.groupDuplicates,
+    });
+
     if (this._state.debugMode) {
       console.log(this._state);
     }
@@ -507,18 +589,17 @@ const defaultDialogsModuleConfig: SmzDialogsConfig = {
       // confirmClass: 'smz-button-success',
       confirmDependsOnValidation: true,
       cancelName: 'CANCEL',
-      cancelClass: 'p-button-outlined',
       okName: 'OK',
       okDependsOnValidation: false,
       saveName: 'SALVAR',
       saveDependsOnValidation: true
     },
     featureTemplate: {
-      extraSmall: { row: 'col-12' }
+      extraSmall: { row: 12 }
     },
     dialogTemplate: {
-      extraSmall: { row: 'col-12' },
-      large: { row: 'col-6' },
+      extraSmall: { row: 12 },
+      large: { row: 6 },
     }
   },
   forms: defaultFormsModuleConfig,

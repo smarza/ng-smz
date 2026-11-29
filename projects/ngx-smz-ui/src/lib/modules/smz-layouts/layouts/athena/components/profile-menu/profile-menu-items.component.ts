@@ -1,5 +1,5 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-athena-profile-menu-items]',
@@ -41,7 +41,7 @@ import { MenuItem } from 'primeng/api';
 })
 export class AthenaProfileMenuItemsComponent implements OnInit, AfterViewInit {
 
-  @Input() public items: MenuItem[];
+  @Input() public items: SmzUiMenuItem[];
   @Output() public collapse: EventEmitter<void> = new EventEmitter<void>();
   private isLoaded = false;
   public isAnyMenuExpanded = false;
@@ -56,14 +56,14 @@ export class AthenaProfileMenuItemsComponent implements OnInit, AfterViewInit {
     }, 0);
   }
 
-  public toogleOnly(item: MenuItem, menu: MenuItem[]): void {
+  public toogleOnly(item: SmzUiMenuItem, menu: SmzUiMenuItem[]): void {
     this.collapseAll(menu);
 
     item.expanded = !item.expanded;
     this.isAnyMenuExpanded = item.expanded;
   }
 
-  public collapseAll(menu: MenuItem[]): void {
+  public collapseAll(menu: SmzUiMenuItem[]): void {
     menu.forEach(x => {
       x.expanded = false;
       if (x.items != null && x.items.length > 0) {

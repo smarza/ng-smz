@@ -45,6 +45,21 @@ export const routes: Routes = [
           import('./pages/demos/cards/cards-demo.component').then((m) => m.CardsDemoComponent),
       },
       {
+        path: 'toast',
+        loadComponent: () =>
+          import('./pages/demos/toast/toast-demo.component').then((m) => m.ToastDemoComponent),
+      },
+      {
+        path: 'tooltip',
+        loadComponent: () =>
+          import('./pages/demos/tooltip/tooltip-demo.component').then((m) => m.TooltipDemoComponent),
+      },
+      {
+        path: 'appearance',
+        loadComponent: () =>
+          import('./pages/demos/appearance/appearance-demo.component').then((m) => m.AppearanceDemoComponent),
+      },
+      {
         path: 'timeline',
         loadComponent: () =>
           import('./pages/demos/timeline/timeline-demo.component').then((m) => m.TimelineDemoComponent),
@@ -59,6 +74,20 @@ export const routes: Routes = [
             tag: 'demo',
           },
         },
+      },
+      {
+        path: 'ui-kit',
+        loadComponent: () =>
+          import('./pages/demos/ui-kit/ui-kit-demo.component').then((m) => m.UiKitDemoComponent),
+      },
+      {
+        path: 'ui-kit-extras',
+        loadComponent: () =>
+          import('./pages/demos/ui-kit/ui-kit-extras-demo.component').then((m) => m.UiKitExtrasDemoComponent),
+      },
+      {
+        path: 'design-system/gallery',
+        loadChildren: () => import('@ngx-smz/core').then((m) => m.SMZ_DESIGN_SYSTEM_GALLERY_ROUTES),
       },
       {
         path: 'gauge',

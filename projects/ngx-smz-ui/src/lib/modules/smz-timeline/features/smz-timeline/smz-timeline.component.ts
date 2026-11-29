@@ -2,14 +2,11 @@
 import { AfterContentInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, inject, Input, OnInit, QueryList, TemplateRef, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PrimeTemplate } from 'primeng/api';
-import { SharedModule } from 'primeng/api';
-import { SelectModule } from 'primeng/select';
-import { TimelineModule } from 'primeng/timeline';
 import { SmzCardsSource } from '../../../smz-cards/models/smz-cards-state';
 import { SmzTimelineState } from '../../models/smz-timeline-state';
 import { SafeContentPipeModule } from '../../../../common/pipes/safe-html.pipe';
 import { NgxSmzCardsModule } from '../../../smz-cards/smz-cards.module';
+import { SmzSelectComponent, SmzTemplateDirective, SmzUiTimelineComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-timeline',
@@ -17,21 +14,20 @@ import { NgxSmzCardsModule } from '../../../smz-cards/smz-cards.module';
   imports: [
     CommonModule,
     FormsModule,
-    SharedModule,
-    SelectModule,
-    TimelineModule,
+    SmzTemplateDirective,
+    SmzSelectComponent,
+    SmzUiTimelineComponent,
     SafeContentPipeModule,
     NgxSmzCardsModule,
   ],
   templateUrl: './smz-timeline.component.html',
-  styleUrls: ['./smz-timeline.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
 
 export class SmzTimelineComponent implements OnInit, AfterContentInit {
   private readonly cdr = inject(ChangeDetectorRef);
-  @ContentChildren(PrimeTemplate) public templates: QueryList<PrimeTemplate>;
+  @ContentChildren(SmzTemplateDirective) public templates: QueryList<SmzTemplateDirective>;
   @Input() public state: SmzTimelineState<any>;
   public headerTemplate: TemplateRef<any>;
   public contentTemplates: { type: string, template: TemplateRef<any> }[] = [];

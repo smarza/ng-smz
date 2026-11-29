@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ContentChildren, ElementRef, inject, Input, OnInit, QueryList, Renderer2, TemplateRef, ViewChild, ViewEncapsulation } from '@angular/core';
 import { isEmpty } from 'lodash-es';
-import { PrimeTemplate } from 'primeng/api';
-import { DataView } from 'primeng/dataview';
+import { SmzDataViewComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 import { hasCardsGlobalFilterPaths, SmzCardsSource, SmzCardsState } from '../../models/smz-cards-state';
 
 @Component({
@@ -17,8 +16,8 @@ import { hasCardsGlobalFilterPaths, SmzCardsSource, SmzCardsState } from '../../
 export class SmzCardsComponent implements OnInit, AfterContentInit, AfterViewInit {
   private readonly renderer = inject(Renderer2);
   private readonly cdr = inject(ChangeDetectorRef);
-  @ViewChild(DataView) public dataView: DataView;
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate>;
+  @ViewChild(SmzDataViewComponent) public dataView: SmzDataViewComponent;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective>;
   @Input() public state: SmzCardsState<any>;
   public headerTemplate: TemplateRef<any>;
   public contentTemplates: { type: string, template: TemplateRef<any> }[] = [];

@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { SmzFormBaseLinkedControl } from '../models/control-types';
 import { BehaviorSubject } from 'rxjs';
-import { SelectChangeEvent } from 'primeng/select';
+import { SmzSelectChangeEvent } from '@ngx-smz/ui-kit';
 
 @Injectable({
   providedIn: 'root'
@@ -45,7 +45,7 @@ export class SmzFormsDropdownService {
     }
   }
 
-  public setValue(input: SmzFormBaseLinkedControl, formId: string, onChangeDropdownEvent: SelectChangeEvent): void {
+  public setValue(input: SmzFormBaseLinkedControl, formId: string, onChangeDropdownEvent: SmzSelectChangeEvent): void {
 
     const dependsOn = formId + input.propertyName;
     const data = this.dependsOn[dependsOn];
@@ -104,7 +104,9 @@ export class SmzFormsDropdownService {
         // console.log('Emitindo opções.', newList);
         this.observers[observer].options.next(newList);
 
-        if (match.input.defaultValue === null) {
+        // `undefined` conta como "sem valor padrão" (ng-smz#86): a 17 comparava com `== null` e limpava o controle,
+        // o que também dispara o `statusChanges` do formulário (e o `customBehavior`) quando as opções chegam.
+        if (match.input.defaultValue === null || match.input.defaultValue === undefined) {
           // console.log('Setando valor padrão.');
           match.input._inputFormControl.setValue('');
           emitValue = null;

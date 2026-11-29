@@ -8,9 +8,6 @@ export function createPlaceholderElement(rootElement: any): HTMLElement {
   // Stop pointer events on the preview so the user can't
   // interact with it while the preview is animating.
   placeholder.classList.add('cdk-drag-placeholder');
-  placeholder.classList.add('border-1');
-  placeholder.classList.add('border-solid');
-  placeholder.classList.add('border-red-500');
   placeholder.classList.add('cursor-none');
 
   return placeholder;

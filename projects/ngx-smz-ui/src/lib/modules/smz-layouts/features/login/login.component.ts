@@ -6,7 +6,7 @@ import { SmzLoginData } from '../../core/models/login';
 import { SmzFormsResponse } from '../../../smz-forms/models/smz-forms';
 import { SmzLoginState } from './login-state';
 import { SmzLoginBuilder } from '../../../../builders/smz-login/state-builder';
-import { PrimeTemplate } from 'primeng/api';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-login',
@@ -15,7 +15,7 @@ import { PrimeTemplate } from 'primeng/api';
   standalone: false
 })
 export class SmzLoginComponent implements OnInit, AfterContentInit {
-  @ContentChildren(forwardRef(() => PrimeTemplate)) templates: QueryList<PrimeTemplate>;
+  @ContentChildren(forwardRef(() => SmzTemplateDirective)) templates: QueryList<SmzTemplateDirective>;
   public appLogo$ = inject(Store).select(LayoutUiSelectors.appContentLogo);
   @Input() public state: SmzLoginState<any, any> = this.buildState();
   public baseClass = 'fixed inset-0';

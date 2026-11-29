@@ -5,6 +5,7 @@ import { SmzUiAuthenticationBuilder } from './authentication-builder';
 import { LoginResponse } from '../../modules/rbk-utils/auth/models';
 import { buildAuthenticationEndpointsRoutes } from '../../modules/rbk-utils/auth/authentication-endpoints.routes';
 import { SmzGenericMenuBuilder } from '../smz-menu/generic-menu-builder';
+import { SMZ_LOGIN_DEFAULT_STYLE_CLASS } from '../smz-login/state-builder';
 
 export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAuthenticationLoginBuilder> {
   protected override that = this;
@@ -50,6 +51,12 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public allowTenantSwitching(): SmzUiAuthenticationLoginBuilder {
     this._state.rbkUtils.authentication.allowTenantSwitching = true;
     this._state.rbkUtils.authentication.accessTokenClaims.push({ claimName: 'allowed-tenants', propertyName: 'allowedTenants', type: 'array' });
+    return this.that;
+  }
+
+  /** After switching tenant, reloads the page keeping the current route instead of going back to the root. Use together with allowTenantSwitching(). */
+  public keepRouteOnTenantSwitch(): SmzUiAuthenticationLoginBuilder {
+    this._state.rbkUtils.authentication.keepRouteOnTenantSwitch = true;
     return this.that;
   }
 
@@ -119,7 +126,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public setBackground(styleClass: string): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.styleClass == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { background: 'bg-primary-color', card: 'bg-surface-overlay' };
+      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { ...SMZ_LOGIN_DEFAULT_STYLE_CLASS };
     }
 
     this._state.rbkUtils.authentication.login.page.overrideState.styleClass.background = styleClass;
@@ -129,7 +136,7 @@ export class SmzUiAuthenticationLoginBuilder extends SmzBuilderUtilities<SmzUiAu
   public setCard(styleClass: string): SmzUiAuthenticationLoginBuilder {
 
     if (this._state.rbkUtils.authentication.login.page.overrideState.styleClass == null) {
-      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { background: 'bg-primary-color', card: 'bg-surface-overlay' };
+      this._state.rbkUtils.authentication.login.page.overrideState.styleClass = { ...SMZ_LOGIN_DEFAULT_STYLE_CLASS };
     }
 
     this._state.rbkUtils.authentication.login.page.overrideState.styleClass.card = styleClass;

@@ -9,6 +9,10 @@ export default defineConfig({
   retries: isContinuousIntegration ? 1 : 0,
   workers: isContinuousIntegration ? 1 : undefined,
   reporter: [['html', { open: 'never' }], ['list']],
+  // Baselines visuais: um arquivo por snapshot e plataforma, na pasta `__screenshots__` ao lado do spec
+  // (e2e/layout para o grid, e2e/design-system para a galeria), sem pasta por teste.
+  snapshotPathTemplate: '{testDir}/{testFileDir}/__screenshots__/{arg}-{platform}{ext}',
+  expect: { toHaveScreenshot: { maxDiffPixels: 0 } },
   use: {
     trace: isContinuousIntegration ? 'retain-on-failure' : 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -21,43 +25,13 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4105',
       },
-      testMatch: /(forms|tables|dialogs|login-return)\/.*\.spec\.ts$/,
-    },
-    {
-      name: 'chromium-ui-spec-demo',
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: 'http://localhost:4106',
-      },
-      testMatch: /(ui-spec-ui-render|ui-spec-registry-|ui-spec-protocol-).*\.spec\.ts$/,
-    },
-    {
-      name: 'chromium-harness',
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: 'http://localhost:4107',
-      },
-      testMatch: /harness\/.*\.spec\.ts$/,
+      testMatch: /(forms|tables|dialogs|login-return|layout|toast|tooltip|design-system|theme-editor)\/.*\.spec\.ts$/,
     },
   ],
-  webServer: [
-    {
-      command: 'npm run start:demos',
-      url: 'http://localhost:4105',
-      reuseExistingServer: !isContinuousIntegration,
-      timeout: 120_000,
-    },
-    {
-      command: 'npm run start:ui-spec-demo',
-      url: 'http://localhost:4106',
-      reuseExistingServer: !isContinuousIntegration,
-      timeout: 120_000,
-    },
-    {
-      command: 'npm run start:e2e-builder-harness',
-      url: 'http://localhost:4107',
-      reuseExistingServer: !isContinuousIntegration,
-      timeout: 120_000,
-    },
-  ],
+  webServer: {
+    command: 'npm run start:demos',
+    url: 'http://localhost:4105',
+    reuseExistingServer: !isContinuousIntegration,
+    timeout: 120_000,
+  },
 });

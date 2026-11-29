@@ -7,10 +7,14 @@ import { SSO_AUTH_STATE_NAME, SsoAuthState, getSsoAuthInitialState } from '../ui
 import { CustomUserTableBuilder } from '../ui/features/proteus/functions/custom-user-table-state';
 import { showUserCreationDialog } from '../ui/features/proteus/functions/show-user-creation-dialog';
 import { PROTEUS_STATE_NAME, ProteusState, getInitialProteusState } from '../ui/features/proteus/state/proteus.state';
+import { athenaTheme } from '../app.theme';
 
 export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
   .setApplicationName('ATHENA')
   .setLocale('pt-BR')
+  .setTheme(athenaTheme)
+  // Visual theme editor (development builds only), opened by the topbar button (`Topbar.showThemeEditor`).
+  .enableThemeEditor({ themeFile: 'projects/athena/src/app/app.theme.ts', themeExport: 'athenaTheme' })
   .setDialogsConfigManually(smzDialogsConfig)
   .layouts(smzLayoutsConfig)
     .setLoader(SmzLoader.SQUARE)
@@ -34,6 +38,7 @@ export const UiBuilder: SmzUiBuilder = new SmzUiBuilder()
       .useWindowsAuthentication()
       .allowSuperuser()
       .allowTenantSwitching()
+      .keepRouteOnTenantSwitch()
       .authorization
     .builder
   .authorization()

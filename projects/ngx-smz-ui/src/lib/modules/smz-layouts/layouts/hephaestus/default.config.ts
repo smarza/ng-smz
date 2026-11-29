@@ -10,8 +10,8 @@ export const defaultHephaestusConfig: HephaestusLayout = {
   sidebarWidth: '16rem',
   sidebarSlimWidth: '6rem',
   topbarMenuIcon: {
-    toOpen: 'pi pi-chevron-right',
-    toClose: 'pi pi-chevron-left'
+    toOpen: 'fa-solid fa-chevron-right',
+    toClose: 'fa-solid fa-chevron-left'
   },
   enableNavigationBack: false
 };

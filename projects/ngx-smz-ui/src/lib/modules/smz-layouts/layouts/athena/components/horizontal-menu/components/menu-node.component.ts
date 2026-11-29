@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-athena-horizontal-menu-node]',
@@ -9,24 +9,22 @@ import { MenuItem } from 'primeng/api';
         @switch (subItem | hasChild) {
           @case (false) {
             <li [ngClass]="{ 'active-menuitem': currentUrl | urlChecker : subItem.routerLink }">
-              <a class="p-ripple" menuItemAction [item]="subItem" [parent]="item" [breadcrumbs]="true" [tabindex]="subItemIndex" (collapse)="collapse.emit()">
+              <a smzRipple menuItemAction [item]="subItem" [parent]="item" [breadcrumbs]="true" [tabindex]="subItemIndex" (collapse)="collapse.emit()">
                 @if (subItem.icon) {
                   <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
                 }
                 <span>{{ subItem.label }}</span>
-                <span class="p-ink"></span>
               </a>
             </li>
           }
           @case (true) {
             <li [ngClass]="{ 'active-menuitem' : subItem.expanded }">
-              <a class="p-ripple" [tabindex]="subItemIndex" (click)="toogleOnly(subItem, subItem.items)">
+              <a smzRipple [tabindex]="subItemIndex" (click)="toogleOnly(subItem, subItem.items)">
                 @if (subItem.icon) {
                   <i class="layout-menuitem-icon" [ngClass]="subItem.icon"></i>
                 }
                 <span>{{ subItem.label }}</span>
-                <i class="pi pi-fw pi-angle-down layout-menuitem-toggler"></i>
-                <span class="p-ink"></span>
+                <i class="fa-solid fa-fw fa-angle-down layout-menuitem-toggler"></i>
               </a>
               @if (subItem.expanded) {
                 <ul smz-ui-athena-horizontal-menu-node [item]="subItem" [currentUrl]="currentUrl" (collapse)="collapse.emit()"
@@ -41,7 +39,7 @@ import { MenuItem } from 'primeng/api';
 })
 
 export class AthenaHorizontalMenuNodeComponent implements OnInit {
-  @Input() public item: MenuItem;
+  @Input() public item: SmzUiMenuItem;
   @Input() public index: number;
   @Input() public currentUrl: string;
   @Output() public collapse: EventEmitter<void> = new EventEmitter<void>();
@@ -51,14 +49,14 @@ export class AthenaHorizontalMenuNodeComponent implements OnInit {
   ngOnInit() { }
 
 
-  public toogleOnly(item: MenuItem, menu: MenuItem[]): void {
+  public toogleOnly(item: SmzUiMenuItem, menu: SmzUiMenuItem[]): void {
     this.collapseAll(menu);
 
     item.expanded = !item.expanded;
     this.isAnyMenuExpanded = item.expanded;
   }
 
-  public collapseAll(menu: MenuItem[]): void {
+  public collapseAll(menu: SmzUiMenuItem[]): void {
     menu.forEach(x => {
       x.expanded = false;
       if (x.items != null && x.items.length > 0) {

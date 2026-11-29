@@ -2,13 +2,13 @@
 import { AfterContentInit, Component, ContentChildren, forwardRef, HostListener, inject, Input, OnInit, QueryList, TemplateRef } from '@angular/core';
 import { Store } from '@ngxs/store';
 import { RouterDataListenerService } from '../../core/services/router-data-listener.service';
-import { PrimeTemplate, MenuItem } from 'primeng/api';
 import { LayoutUiSelectors } from '../../../../state/ui/layout/layout.selectors';
 import { PrimeConfigService } from '../../../../common/services/prime-config.service';
 import { LayoutUiActions } from '../../../../state/ui/layout/layout.actions';
 import { GlobalInjector } from '../../../../common/services/global-injector';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { UiLocalizationDbActions } from '../../../../state/database/ui-localization/ui-localization.actions';
+import { SmzTemplateDirective, SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-ui-outlet',
@@ -17,9 +17,9 @@ import { UiLocalizationDbActions } from '../../../../state/database/ui-localizat
   standalone: false
 })
 export class OutletComponent implements OnInit, AfterContentInit {
-  @ContentChildren(PrimeTemplate) templates: QueryList<PrimeTemplate> | undefined;
+  @ContentChildren(SmzTemplateDirective) templates: QueryList<SmzTemplateDirective> | undefined;
   public toast$ = inject(Store).select(LayoutUiSelectors.toast);
-  @Input() public menu: MenuItem[];
+  @Input() public menu: SmzUiMenuItem[];
   public layoutTemplate: TemplateRef<any> | undefined;
   public contentTemplate: TemplateRef<any> | undefined;
 

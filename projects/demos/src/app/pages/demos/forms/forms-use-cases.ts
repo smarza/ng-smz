@@ -7,6 +7,9 @@ import {
 import { Observable, of } from 'rxjs';
 import { UntypedFormControl } from '@angular/forms';
 
+/** Data fixa para os defaults de calendario: os baselines visuais do e2e (e2e/layout) foram gerados em 17/10/2026 e `new Date()` mudava o screenshot a cada dia. */
+const DEMO_DEFAULT_DATE = new Date(2026, 9, 17);
+
 export interface FormUseCase {
   id: string;
   title: string;
@@ -25,7 +28,7 @@ function buildVisibilityCondition(): FormConfig {
   }>()
   .withFormTestId('visibility-condition')
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .multiselect('multiselect1', 'Multiselect', [
         { id: '1', name: 'Option 1' },
@@ -72,17 +75,17 @@ function buildAllInputs(): FormConfig {
     .withNestedResponseKeySeparator('_')
     .disableFlattenResponse()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('info_input1', 'I\'m required', 'sample')
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .validators()
           .required()
           .input
         .group
 
       .checkbox('info_input3', 'I\'m required')
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .useLabel('Label Text')
         .validators()
           .required()
@@ -94,13 +97,13 @@ function buildAllInputs(): FormConfig {
         { id: '2', name: 'Option 2' },
         { id: '3', name: 'Option 3' },
       ])
-        .setLayout('EXTRA_SMALL', 'col-4')
+        .setLayout('EXTRA_SMALL', 4)
         .validators()
           .input
         .group
 
-      .calendar('info_input2', 'Date', new Date())
-        .setLayout('EXTRA_SMALL', 'col-4')
+      .calendar('info_input2', 'Date', DEMO_DEFAULT_DATE)
+        .setLayout('EXTRA_SMALL', 4)
         .validators()
           .required()
           .input
@@ -175,12 +178,12 @@ function buildAllInputs(): FormConfig {
 function buildCalendar(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .calendar('input1', 'I\'m not required')
         .group
 
-      .calendar('input2', 'With default', new Date())
+      .calendar('input2', 'With default', DEMO_DEFAULT_DATE)
         .group
 
       .calendar('input3', 'I\'m required')
@@ -196,7 +199,7 @@ function buildCalendar(): FormConfig {
 function buildCheckbox(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .checkbox('input1', 'I\'m not required')
         .group
@@ -214,7 +217,7 @@ function buildCheckbox(): FormConfig {
 function buildCheckboxGroup(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .checkboxGroup('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
@@ -233,7 +236,7 @@ function buildCheckboxGroup(): FormConfig {
 function buildDropdown(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .dropdown('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
@@ -254,7 +257,7 @@ function buildLinkedDropdown(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .disableFlattenResponse()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .dropdown('plant', 'Planta', [
         { id: 'A', name: 'Plant A' },
@@ -290,10 +293,44 @@ function buildLinkedDropdown(): FormConfig {
     .build();
 }
 
+function buildLinkedDropdownCustomBehavior(): FormConfig {
+  const years = [
+    { parentId: 'A', data: [{ id: 'A1', name: '2024' }, { id: 'A2', name: '2025' }] },
+    { parentId: 'B', data: [{ id: 'B1', name: '2026' }, { id: 'B2', name: '2027' }] },
+  ];
+
+  return new SmzFormBuilder<unknown>()
+    .withFormTestId('linked-dropdown-custom-behavior')
+    .disableFlattenResponse()
+    .setCustomBehavior((data, config, form) => {
+      // Linked dropdown vazio: aplica a primeira opção da planta selecionada.
+      const values = data.data as { plant?: { id: string }; year?: unknown };
+      const options = years.find((x) => x.parentId === values.plant?.id)?.data ?? [];
+      if (!values.year && options.length > 0) {
+        form.get('year').patchValue(options[0], { emitEvent: false });
+        config.context.cdf.markForCheck();
+      }
+    })
+    .group()
+      .setLayout('EXTRA_SMALL', 12)
+
+      .dropdown('plant', 'Planta', [
+        { id: 'A', name: 'Plant A' },
+        { id: 'B', name: 'Plant B' },
+      ], 'B')
+        .group
+
+      .linkedDropdown('year', 'plant', 'Ano', years)
+        .group
+
+      .form
+    .build();
+}
+
 function buildDropdownVisibilityCondition(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .dropdown('category', 'Category', [
         { id: 'A', name: 'General' },
@@ -323,7 +360,7 @@ function buildDropdownVisibilityCondition(): FormConfig {
 function buildVisibilityCascade(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .radioGroup('importRtiData', 'Import RTI data?', [
         { id: 'no', name: 'No' },
@@ -352,7 +389,7 @@ function buildVisibilityCascade(): FormConfig {
 function buildVisibleDropdownCondition(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .checkbox('showRegion', 'Select a region', false)
         .group
@@ -379,7 +416,7 @@ function buildDropdownVisibilityFunction(): FormConfig {
     paidPlanNotes: string;
   }>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .dropdown('category', 'Category', [
         { id: 'A', name: 'General' },
@@ -412,7 +449,7 @@ function buildVisibleDropdownFunction(): FormConfig {
     regionId: string;
   }>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .checkbox('showRegion', 'Select a region', false)
         .group
@@ -435,7 +472,7 @@ function buildVisibleDropdownFunction(): FormConfig {
 function buildMultiselect(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .multiselect('input1', 'I\'m required', [
         { id: '1', name: 'Option 1' },
@@ -454,7 +491,7 @@ function buildMultiselect(): FormConfig {
 function buildLinkedMultiselect(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .dropdown('input1', 'I\'m required', [
         { id: 'A', name: 'Group A' },
@@ -493,7 +530,7 @@ function buildLinkedMultiselect(): FormConfig {
 function buildColorPicker(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .colorPicker('input1', 'I\'m not required')
         .group
@@ -511,7 +548,7 @@ function buildColorPicker(): FormConfig {
 function buildCurrency(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .currency('input1', 'I\'m not required')
         .group
@@ -530,7 +567,7 @@ function buildNumber(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .emitChangesOnFocusExit()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .number('input1', 'I\'m not required')
         .group
@@ -553,7 +590,7 @@ function buildNumber(): FormConfig {
 function buildRadioGroup(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .radioGroup('radio', 'Radio', [
         { id: 'Nenhum', name: 'Nenhum' },
@@ -569,7 +606,7 @@ function buildRadioGroup(): FormConfig {
 function buildSwitch(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .switch('isContracted', 'IsContracted')
         .validators()
@@ -588,7 +625,7 @@ function buildSwitch(): FormConfig {
 function buildText(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('input1', 'I\'m not required')
         .group
@@ -606,7 +643,7 @@ function buildText(): FormConfig {
 function buildLabelHelpTooltipPopover(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('fieldWithHelp', 'With help (defaults)')
         .withHelp('Default question icon and blue hint class; position top.')
@@ -706,7 +743,7 @@ function buildTextButton(): FormConfig {
 function buildFile(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('input1', 'I\'m not required', 'Texto')
         .group
@@ -731,7 +768,7 @@ function buildFile(): FormConfig {
 function buildListDialogCrud(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
         .useDialogEditMode()
@@ -752,7 +789,7 @@ function buildListDialogCrud(): FormConfig {
 function buildListInlineCrud(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .list('input1', 'I\'m not required', ['Option 1', 'Option 2', 'Option 3'])
         .buttons()
@@ -772,7 +809,7 @@ function buildListInlineCrud(): FormConfig {
 function buildPassword(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .password('password', 'Password')
         .validators()
@@ -787,7 +824,7 @@ function buildPassword(): FormConfig {
 function buildPasswordWithConfirmation(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .password('password', 'Password')
         .validators()
@@ -808,7 +845,7 @@ function buildPasswordWithConfirmation(): FormConfig {
 function buildTagArea(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .tagArea('description', 'Descrição')
         .validators()
@@ -826,7 +863,7 @@ function buildMultipleGroups(): FormConfig {
   return new SmzFormBuilder<unknown>()
     .runCustomFunctionsOnLoad()
     .group('Main')
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .dropdown('input1', 'I\'m required', [
         { id: 'both', name: 'Show Both Groups' },
@@ -845,7 +882,7 @@ function buildMultipleGroups(): FormConfig {
 
     .group('Group 1', 'group1')
       .hide()
-      .setLayout('EXTRA_SMALL', 'col-6')
+      .setLayout('EXTRA_SMALL', 6)
 
       .dropdown('country1', 'Países', [
         { id: '55e08b38-cec6-4063-acd0-25747f31dc59', name: 'Brazil' },
@@ -859,7 +896,7 @@ function buildMultipleGroups(): FormConfig {
 
     .group('Group 2', 'group2')
       .hide()
-      .setLayout('EXTRA_SMALL', 'col-6')
+      .setLayout('EXTRA_SMALL', 6)
 
       .dropdown('country2', 'Países', [
         { id: '55e08b38-cec6-4063-acd0-25747f31dc59', name: 'Brazil' },
@@ -887,10 +924,10 @@ function buildValidatorUtilities(): FormConfig {
     demoWorkEmail: string;
   }>()
     .group()
-      .setLayout('EXTRA_SMALL', 'col-12')
+      .setLayout('EXTRA_SMALL', 12)
 
       .text('demoProductCode', 'Código do produto', 'Ex.: AB12 (2–12 caracteres)')
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .validators()
           .length(2, 12)
           .if(strictBuildTimeRules)
@@ -905,7 +942,7 @@ function buildValidatorUtilities(): FormConfig {
         .group
 
       .text('demoOptionalNotes', 'Notas opcionais', 'Pode ficar vazio — não é obrigatório')
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .validators()
         .input
         .withHelp(
@@ -916,7 +953,7 @@ function buildValidatorUtilities(): FormConfig {
         .group
 
       .text('demoNickname', 'Apelido', 'Se strict = true: mín. 3 e máx. 32 caracteres')
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .validators()
           .if(strictBuildTimeRules)
             .length(3, 32)
@@ -930,7 +967,7 @@ function buildValidatorUtilities(): FormConfig {
         .group
 
       .text('demoWorkEmail', 'E-mail corporativo', 'Formato válido se preenchido')
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('EXTRA_SMALL', 12)
         .validators()
           .if(strictBuildTimeRules)
             .email()
@@ -1045,6 +1082,22 @@ const SNIPPET_LINKED_DROPDOWN = `new SmzFormBuilder<any>()
     .linkedDropdown('year', 'plant', 'Ano', linkedData, 'A1')
       .validators().required().input
       .group
+    .form
+  .build();`;
+
+const SNIPPET_LINKED_DROPDOWN_CUSTOM_BEHAVIOR = `// Sem runCustomFunctionsOnLoad: o customBehavior roda quando o linked dropdown recebe as opções do pai.
+new SmzFormBuilder<any>()
+  .disableFlattenResponse()
+  .setCustomBehavior((data, config, form) => {
+    const options = years.find((x) => x.parentId === data.data.plant?.id)?.data ?? [];
+    if (!data.data.year && options.length > 0) {
+      form.get('year').patchValue(options[0], { emitEvent: false });
+      config.context.cdf.markForCheck();
+    }
+  })
+  .group()
+    .dropdown('plant', 'Planta', plants, 'B').group
+    .linkedDropdown('year', 'plant', 'Ano', years).group
     .form
   .build();`;
 
@@ -1561,5 +1614,11 @@ export const FORMS_USE_CASES: FormUseCase[] = [
     title: 'Multiple groups',
     getConfig: buildMultipleGroups,
     snippet: SNIPPET_MULTIPLE_GROUPS,
+  },
+  {
+    id: 'linked-dropdown-custom-behavior',
+    title: 'Linked dropdown + customBehavior (sem runCustomFunctionsOnLoad)',
+    getConfig: buildLinkedDropdownCustomBehavior,
+    snippet: SNIPPET_LINKED_DROPDOWN_CUSTOM_BEHAVIOR,
   },
 ];

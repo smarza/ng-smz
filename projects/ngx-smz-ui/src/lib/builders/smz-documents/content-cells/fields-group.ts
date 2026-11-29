@@ -59,14 +59,14 @@ export class SmzCellFieldGroupBuilder {
       container: { styles: defaultConfig.fields.container },
       label: { value: label, isVisible: label !== null && label !== undefined, styles: defaultConfig.fields.label },
       text: { value: text, styles: defaultConfig.fields.text },
-      flexWidth: 'col'
+      flexWidth: 'flex-1'
     };
 
     this.groupBuilderRef.cellData.fields.push(this.fieldGroupData);
   }
 
   public setWidth(width: SmzDocumentWidthTypes): SmzCellFieldGroupBuilder {
-    const newStyle = width === 'auto' ? 'col' : `${width}`;
+    const newStyle = width === 'auto' ? 'flex-1' : `${width}`;
     this.fieldGroupData.flexWidth = newStyle;
     return this;
   }
@@ -142,7 +142,7 @@ export class SmzCellFieldGroupBuilder {
       throw new Error('You can\'t use alert on the group field, because it will override your previous text color choice (setTextColor).');
     }
 
-    this.fieldGroupData.text.color = 'red !important';
+    this.fieldGroupData.text.color = 'var(--smz-document-field-alert-color, red) !important';
     return this;
   }
 

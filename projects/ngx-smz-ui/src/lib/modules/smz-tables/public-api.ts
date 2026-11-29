@@ -1,12 +1,17 @@
 // MODULES
 export * from './ngx-smz-tables.module';
 
+// TABELA BASE (substitui o p-table do PrimeNG; seletores p-table, pSortableColumn, p-columnFilter... mantidos)
+export * from './ui-table/ui-table';
+
 // COMPONENTS
 export * from './features/table/table.component';
 
 // MODELS
 export * from './models/table-column';
 export * from './models/table-state';
+export * from './models/table-footer';
+export * from './models/table-selection-handle';
 export * from './models/smz-table-test-ids';
 export * from './models/content-types';
 export * from './models/filter-types';

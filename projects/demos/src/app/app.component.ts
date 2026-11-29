@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BoilerplateService, NgxSmzDockModule } from '@ngx-smz/core';
-import { ToastModule } from 'primeng/toast';
+import { SmzToastContainerComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NgxSmzDockModule, ToastModule],
+  imports: [RouterOutlet, NgxSmzDockModule, SmzToastContainerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

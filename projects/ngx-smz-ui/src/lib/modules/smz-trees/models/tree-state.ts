@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { TreeNode } from 'primeng/api';
 import { SmzTreeMenuItem } from './tree-menu-item';
 import { SmzTreeToolbarButton } from './tree-toolbar-button';
 import { SmzTreeNode } from './tree-node';
 import { SmzTreeDynamicMenuBuilder } from '../../../builders/smz-trees/tree-builder';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export interface SmzTreeState {
   isDebug?: boolean;
@@ -146,7 +146,7 @@ export interface SmzTreeGroupNodeConfig {
   keyPropertyValue: string;
   labelProperty: string;
   type: string;
-  nodeOverrides: Partial<TreeNode>;
+  nodeOverrides: Partial<SmzUiTreeNode>;
 }
 
 export interface SmzTreeGroupData extends SmzTreeGroupNodeConfig {
@@ -175,6 +175,6 @@ export interface SmzTreeNestedData{
 }
 
 export interface SmzTreeOverridesConfig {
-  nodeOverrides: Partial<TreeNode>;
+  nodeOverrides: Partial<SmzUiTreeNode>;
   conditionalSelection: (item: any) => boolean;
 }

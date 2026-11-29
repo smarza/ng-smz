@@ -1,13 +1,13 @@
-import { MenuItem, TreeNode } from 'primeng/api';
+import { SmzUiMenuItem, SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 export interface SmzTreeMenuItem {
   unallowedTypes?: string[];
   allowedTypes?: string[];
   label?: string;
   icon?: string;
-  callback?: (node?: TreeNode) => void;
+  callback?: (node?: SmzUiTreeNode) => void;
   redirect?: string[];
-  items?: MenuItem[];
+  items?: SmzUiMenuItem[];
   disabled?: boolean;
   visible?: boolean;
   separator?: boolean;

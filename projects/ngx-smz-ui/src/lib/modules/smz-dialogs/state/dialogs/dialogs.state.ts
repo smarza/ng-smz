@@ -4,11 +4,11 @@ import { DialogsActions } from './dialogs.actions';
 import { SmzDialogsService } from '../../services/smz-dialogs.service';
 import { SmzDialog } from '../../models/smz-dialogs';
 import { SmzPresets } from '../../models/smz-presets';
-import { DialogService } from 'primeng/dynamicdialog';
 import { SmzFormsResponse } from '../../../smz-forms/models/smz-forms';
 import { InputListDialogCrudComponent } from '../../../smz-forms/components/input-list/input-list-dialog-crud.component';
 import { DialogCrudStateService } from './dialog-crud-state.service';
 import { InputListBatchCrudComponent } from '../../../smz-forms/components/input-list/input-list-batch-crud.component';
+import { SmzDialogService } from '@ngx-smz/ui-kit';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- NGXS state placeholder
 export interface DialogsStateModel {
@@ -25,7 +25,7 @@ export const getDialogsInitialState = (): DialogsStateModel => ({
 
 @Injectable()
 export class DialogsState {
-  constructor(private dialogs: SmzDialogsService, public dialogService: DialogService, public dialogCrudService: DialogCrudStateService) { }
+  constructor(private dialogs: SmzDialogsService, public dialogService: SmzDialogService, public dialogCrudService: DialogCrudStateService) { }
 
 
   @Action(DialogsActions.Message)

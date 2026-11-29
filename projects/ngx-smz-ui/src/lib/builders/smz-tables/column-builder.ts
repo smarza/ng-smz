@@ -1,8 +1,7 @@
-import { ObjectUtils } from 'primeng/utils';
 import { SmzContentType, SmzCustomContent, SmzDataTransform, SmzExportableContentType, SmzIconContent } from '../../modules/smz-tables/models/content-types';
 import { SmzEditableType } from '../../modules/smz-tables/models/editable-types';
 import { SmzFilterType } from '../../modules/smz-tables/models/filter-types';
-import { SmzTableColumn } from '../../modules/smz-tables/models/table-column';
+import { SmzTableColumn, SmzTableFooterAggregate } from '../../modules/smz-tables/models/table-column';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzContentActionsBuilder } from './column-content-action-builder';
 import { SmzEditableCollectionBuilder } from './editable-builder';
@@ -12,6 +11,7 @@ import { LOCALE_ID } from '@angular/core';
 import { getCurrencySymbol, getLocaleCurrencyCode } from '@angular/common';
 import { SmzHeaderActionsBuilder } from './column-header-action-builder';
 import { ColumnFieldName, ColumnFieldValue } from './column-field-value';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TData>, TData> {
   protected that: T;
@@ -63,7 +63,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
         hasSubTotal: false,
         content: {
           type: type,
-          contentStyleClass: 'grid grid-nogutter items-center justify-start gap-2',
+          contentStyleClass: 'flex flex-wrap items-center justify-start gap-2',
           styleClass: '',
           data: { matches: [] },
           ngStyle: {},
@@ -72,7 +72,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
           exportAs: undefined,
           isExportable: true,
           /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature */
-          dataCallback: (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : ObjectUtils.resolveFieldData(item, field),
+          dataCallback: (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : SmzObjectUtils.resolveFieldData(item, field),
           header
         },
         editable: {
@@ -161,12 +161,37 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
-  public useSubTotal(): T {
-    if (!this.tableRef.tableState.caption.exportToExcel.isButtonVisible) {
-      throw Error('You need to call \'enableExportToExcel\' before');
-    }
-
+  /**
+   * Shows a totals row in the table footer with the aggregate of this column (sum by default) over the
+   * filtered items, and marks the column to have a subtotal in the excel export.
+   * Totals cover all the items, not only the current page.
+   */
+  public useSubTotal(options: { aggregate?: SmzTableFooterAggregate; compute?: (items: TData[]) => number | string; format?: (value: number | string) => string; label?: string; styleClass?: string } = {}): T {
     this.columnRef.hasSubTotal = true;
+    this.columnRef.footer = {
+      ...this.columnRef.footer,
+      isEnabled: true,
+      aggregate: options.aggregate ?? 'sum',
+      compute: options.compute as ((items: unknown[]) => number | string) | undefined,
+      format: options.format,
+      label: options.label ?? this.columnRef.footer?.label,
+      styleClass: options.styleClass ?? this.columnRef.footer?.styleClass
+    };
+    return this.that;
+  }
+
+  /**
+   * Static text for the footer cell of this column (ie. 'Total'), without an aggregate.
+   * Combine with `useSubTotal()` on other columns.
+   */
+  public setFooterLabel(label: string, styleClass: string = ''): T {
+    this.columnRef.footer = {
+      aggregate: 'sum',
+      ...this.columnRef.footer,
+      isEnabled: this.columnRef.footer?.isEnabled ?? false,
+      label,
+      styleClass
+    };
     return this.that;
   }
 
@@ -210,6 +235,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mirrors SmzTableColumn.export.dataCallback; the cell value type is only known by the caller
   public setExportTransform(callback: (data: any, row: TData, index: number) => string): T {
 
     if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {
@@ -264,7 +290,7 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     }
 
     if (this.columnRef.actions.length > 0 && this.columnRef.actionsAlignment === 'begin') {
-      this.columnRef.content.styleClass += ' col grid grid-nogutter items-center justify-start';
+      this.columnRef.content.styleClass += ' flex-1 flex flex-wrap items-center justify-start';
     }
 
     return this.parentRef;
@@ -323,6 +349,15 @@ export class SmzTextColumnBuilder<TData> extends SmzBaseColumnBuilder<SmzTextCol
 
   public setFilter(type: SmzFilterType): SmzTextColumnBuilder<TData> {
     this.columnRef.filter.type = type;
+    return this;
+  }
+
+  /**
+   * Text filter only: splits the typed text by spaces and requires every word to appear in the cell, in any order
+   * (accent and case insensitive).
+   */
+  public setFilterAllWords(): SmzTextColumnBuilder<TData> {
+    this.columnRef.filter.matchMode = 'allWords';
     return this;
   }
 
@@ -530,8 +565,8 @@ export class SmzDataTransformColumnBuilder<TData, TField extends string = string
       throw new Error(`You need to setExportAs before ignoreTransformOnExport for the field ${this.columnRef.field}`);
     }
 
-    /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature, ObjectUtils */
-    this.columnRef.export.dataCallback = (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : ObjectUtils.resolveFieldData(item, this.columnRef.field);
+    /* eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-unsafe-return -- callback signature, SmzObjectUtils */
+    this.columnRef.export.dataCallback = (data: unknown, item: unknown, _index: number): string => item === null || item === undefined ? '' : SmzObjectUtils.resolveFieldData(item, this.columnRef.field);
     return this;
   }
 

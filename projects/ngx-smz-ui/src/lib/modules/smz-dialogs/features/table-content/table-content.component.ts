@@ -13,8 +13,10 @@ import { SmzTableState } from '../../../smz-tables/models/table-state';
 export class TableContentComponent {
     @Input() public items$: Observable<unknown[]>;
     @Input() public state: SmzTableState;
+    /** Validade informada pela tabela (que pode trabalhar com uma copia de `state`); `null` ate a primeira mudanca. */
+    public tableValid: boolean | null = null;
     public get isValid(): boolean {
-      return this.state == null ? true : this.state.isValid;
+      return this.state == null ? true : (this.tableValid ?? this.state.isValid);
     }
     public onValidationError$: BehaviorSubject<boolean | null> = new BehaviorSubject<boolean | null>(null);
 

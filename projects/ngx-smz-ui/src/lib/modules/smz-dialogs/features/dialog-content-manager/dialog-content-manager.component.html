@@ -1,17 +1,17 @@
 <div class="smz-dialog-content smz_form_grid_container" [ngClass]="config.data.contentClass">
 
   <div class="smz-dialog-container">
-    <div [ngClass]="config.data.featureContainerClass ?? 'grid grid-nogutter items-start justify-start'">
+    <div [ngClass]="config.data.featureContainerClass ?? 'grid grid-cols-12 items-start'">
 
-      <!-- <p-progressBar *ngIf="config.data._context.isLoading" mode="indeterminate" [ngStyle]="{ 'width': '100%;' }" styleClass="dialog-loading"></p-progressBar> -->
+      <!-- <ui-progress-bar *ngIf="config.data._context.isLoading" mode="indeterminate" [ngStyle]="{ 'width': '100%;' }" class="dialog-loading"></ui-progress-bar> -->
       @for (error of config.data._context.apiErrors; track error) {
-        <p-message [ngStyle]="{ 'width': '100%;' }" styleClass="dialog-messages">
+        <ui-message class="dialog-messages col-span-full w-full">
           {{error}}
-        </p-message>
+        </ui-message>
       }
 
       @for (feature of config.data._context.injectables; track feature) {
-        <div class="col" [ngClass]="(feature.template != null ? feature.template : config.data._context.featureTemplate) | setTemplateClasses : ['row']">
+        <div class="min-w-0" [ngClass]="(feature.template != null ? feature.template : config.data._context.featureTemplate) | setTemplateClasses : ['row']">
           @if (feature.visibilityDependsOn != null) {
             @if ((visibility.observers[feature.componentId + feature.component.name].visibility$ | async); as visibilityState) {
               @if (!feature.visibilityDependsOn.reversed === visibilityState.state || feature.visibilityDependsOn.reversed === !visibilityState.state) {

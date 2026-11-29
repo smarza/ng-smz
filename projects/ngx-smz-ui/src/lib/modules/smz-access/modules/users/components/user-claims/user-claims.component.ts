@@ -46,8 +46,8 @@ export class UserClaimsComponent implements OnInit {
   public addItemToTarget(event: { items: SimpleNamedEntity[] }): void {
     this.dialogs.open(new SmzDialogBuilder()
         .setTitle('Nível de Acesso')
-        .setLayout('MEDIUM', 'col-4')
-        .setLayout('EXTRA_SMALL', 'col-12')
+        .setLayout('MEDIUM', 4)
+        .setLayout('EXTRA_SMALL', 12)
         .message('Que tipo de acesso deseja dar para o claim(s) escolhido(s) ?')
         .buttons()
           .confirm('Permitir')

@@ -2,10 +2,10 @@
 @switch (mode) {
   @case (modes.GRID) {
     <ng-container *ngVar="template._context.getFlipState(data) as status">
-      <div class="w-full h-full grid grid-nogutter items-center justify-center relative select-none">
+      <div class="w-full h-full flex flex-wrap items-center justify-center relative select-none">
         <div class="relative" [ngStyle]="{ width: template.width, height: template.height}" [ngClass]="template.cardStyleClass + (isDebug ? ' border border-red-500 border-solid' : '')">
           <div class="cmp-card w-full h-full" [ngClass]="{ 'cmp-card-flipped': status === 'back', 'cursor-pointer': template.back != null }" (click)="flip()">
-            <div class="cmp-content">
+            <div class="cmp-content duration-ui-card-list-flip">
               <div class="cmp-front">
                 @if (status === 'front') {
                   <!-- FRONT IMAGE -->
@@ -82,15 +82,15 @@
 
     <ng-template #buttonsTemplate let-template>
       <div class="absolute bottom-0 inset-x-0">
-        <div class="grid grid-nogutter flex-col items-start justify-center gap-2 col" [ngClass]="template.contentStyleClass">
+        <div class="flex flex-wrap flex-col items-start justify-center flex-1 basis-0 gap-2 p-2" [ngClass]="template.contentStyleClass">
 
           <!-- BUTTONS -->
           @if (buttons.callback != null && buttons.callback(data); as buttonsData) {
-            <div class="w-full grid grid-nogutter items-center justify-center gap-1">
+            <div class="w-full flex flex-wrap items-center justify-center gap-1">
               @for (button of buttonsData; track button; let i = $index) {
                 1
                 @if (button.visible) {
-                  <button pButton clickStopPropagation type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [pTooltip]="button.tooltip" class="p-button-sm px-3 py-2" [ngClass]="button.styleClass + ' ' + buttons.styleClass"></button>
+                  <button smzButton clickStopPropagation type="button" buttonAction [item]="button" [data]="data" [label]="button.label" [icon]="button.icon" [disabled]="button.disabled" [smzTooltip]="button.tooltip" class="px-3 py-2" [styleClass]="button.styleClass + ' ' + buttons.styleClass" size="sm"></button>
                 }
               }
             </div>
@@ -103,7 +103,7 @@
     <ng-template #menuTemplate let-template>
       <!-- MENU -->
       @if (menu.callback != null && menu.callback(data); as menuItem) {
-        <div class="grid grid-nogutter items-center justify-end gap-1 col-12 absolute top-2 right-2">
+        <div class="flex flex-wrap items-center justify-end w-full flex-none absolute top-2 right-2 gap-1 p-2">
           <smz-menu clickStopPropagation [items]="menuItem" [data]="data" [icon]="menu.icon" [styleClass]="menu.styleClass" [buttonClass]="menu.buttonClass"></smz-menu>
         </div>
       }

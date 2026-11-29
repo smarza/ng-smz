@@ -1,0 +1,516 @@
+.p-datatable {
+    position: relative;
+}
+
+.p-datatable > .p-datatable-wrapper {
+    overflow: auto;
+}
+
+.p-datatable-table {
+    border-spacing: 0px;
+    width: 100%;
+}
+
+.p-datatable .p-sortable-column {
+    cursor: pointer;
+    user-select: none;
+}
+
+.p-datatable .p-sortable-column .p-column-title,
+.p-datatable .p-sortable-column .p-sortable-column-icon,
+.p-datatable .p-sortable-column .p-sortable-column-badge {
+    vertical-align: middle;
+}
+
+.p-datatable .p-sortable-column .p-sortable-column-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p-datatable-hoverable-rows .p-selectable-row {
+    cursor: pointer;
+}
+
+/* Scrollable */
+.p-datatable-scrollable > .p-datatable-wrapper {
+    position: relative;
+}
+
+.p-datatable-scrollable-table > .p-datatable-thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.p-datatable-scrollable-table > .p-datatable-frozen-tbody {
+    position: sticky;
+    z-index: 1;
+}
+
+.p-datatable-scrollable-table > .p-datatable-tfoot {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+}
+
+.p-datatable-scrollable .p-frozen-column {
+    position: sticky;
+    background: inherit;
+}
+
+.p-datatable-scrollable th.p-frozen-column {
+    z-index: 1;
+}
+
+.p-datatable-flex-scrollable {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.p-datatable-flex-scrollable > .p-datatable-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+}
+
+.p-datatable-scrollable-table > .p-datatable-tbody > .p-rowgroup-header {
+    position: sticky;
+    z-index: 1;
+}
+
+/* Resizable */
+.p-datatable-resizable-table > .p-datatable-thead > tr > th,
+.p-datatable-resizable-table > .p-datatable-tfoot > tr > td,
+.p-datatable-resizable-table > .p-datatable-tbody > tr > td {
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.p-datatable-resizable-table > .p-datatable-thead > tr > th.p-resizable-column:not(.p-frozen-column) {
+    background-clip: padding-box;
+    position: relative;
+}
+
+.p-datatable-resizable-table-fit > .p-datatable-thead > tr > th.p-resizable-column:last-child .p-column-resizer {
+    display: none;
+}
+
+.p-datatable .p-column-resizer {
+    display: block;
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    margin: 0;
+    width: .5rem;
+    height: 100%;
+    padding: 0px;
+    cursor:col-resize;
+    border: 1px solid transparent;
+}
+
+.p-datatable .p-column-resizer-helper {
+    width: 1px;
+    position: absolute;
+    z-index: 10;
+    display: none;
+}
+
+.p-datatable .p-row-editor-init,
+.p-datatable .p-row-editor-save,
+.p-datatable .p-row-editor-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Expand */
+.p-datatable .p-row-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Reorder */
+.p-datatable-reorder-indicator-up,
+.p-datatable-reorder-indicator-down {
+    position: absolute;
+}
+
+.p-datatable-reorderablerow-handle {
+    cursor: move;
+}
+
+[pReorderableColumn] {
+    cursor: move;
+}
+
+/* Loader */
+.p-datatable .p-datatable-loading-overlay {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Filter */
+.p-column-filter-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.p-column-filter-menu {
+    display: inline-flex;
+}
+
+.p-column-filter-row p-columnfilterformelement {
+    flex: 1 1 auto;
+    width: 1%;
+}
+
+.p-column-filter-menu-button,
+.p-column-filter-clear-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    text-decoration: none;
+    overflow: hidden;
+    position: relative;
+}
+
+.p-column-filter-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.p-column-filter-row-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.p-column-filter-row-item {
+    cursor: pointer;
+}
+
+.p-column-filter-add-button,
+.p-column-filter-remove-button {
+    justify-content: center;
+}
+
+.p-column-filter-add-button .p-button-label,
+.p-column-filter-remove-button .p-button-label {
+    flex-grow: 0;
+}
+
+.p-column-filter-buttonbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.p-column-filter-buttonbar .p-button {
+    width: auto;
+}
+
+/* Responsive */
+.p-datatable-tbody > tr > td > .p-column-title {
+    display: none;
+}
+
+/* Virtual Scroll */
+.p-datatable-scroller-spacer {
+    display: flex;
+}
+
+.p-datatable .p-scroller .p-scroller-loading {
+    transform: none !important;
+    min-height: 0;
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+
+/*
+ * Aparencia da tabela. Antes vinha do tema Aura do PrimeNG; agora usa apenas os tokens do kit (--smz-*),
+ * entao qualquer tema do kit (ou sobrescrita de variaveis) restila a tabela.
+ */
+.p-datatable {
+    color: var(--smz-table-color, var(--smz-fg));
+    font-family: var(--smz-font-sans);
+    font-size: var(--smz-table-font-size, var(--smz-text-md));
+}
+
+/* O paginador da tabela e o ui-paginator do kit: os tokens table.paginator.* valem so dentro da tabela. */
+.p-datatable ui-paginator {
+    padding-left: var(--smz-table-paginator-padding-x, 0);
+    padding-right: var(--smz-table-paginator-padding-x, 0);
+    background: var(--smz-table-paginator-background, transparent);
+    border-bottom: var(--smz-table-paginator-border-width, 0) solid var(--smz-table-paginator-border-color, var(--smz-line));
+    --smz-paginator-padding-y: var(--smz-table-paginator-padding-y, 0.5rem);
+    --smz-paginator-color: var(--smz-table-paginator-color, var(--smz-fg));
+    --smz-paginator-page-current-background: var(--smz-table-paginator-page-current-background, color-mix(in srgb, var(--smz-primary) 10%, transparent));
+    --smz-paginator-page-current-color: var(--smz-table-paginator-page-current-color, var(--smz-primary));
+    --smz-paginator-page-current-font-weight: var(--smz-table-paginator-page-current-font-weight, 500);
+}
+
+/*
+ * Botao "..." do menu de linha nos tamanhos small e extra-small (botao de texto pequeno so com icone, montado pelo
+ * builder): os tokens table.rowMenu.* entram nas variaveis do botao do kit so dentro da tabela.
+ */
+.p-datatable smz-menu {
+    --smz-button-sm-icon-only-height: var(--smz-table-row-menu-height, var(--smz-button-sm-height, var(--smz-control-h-sm)));
+    --smz-button-text-secondary-color: var(--smz-table-row-menu-color, var(--smz-fg));
+}
+
+.p-datatable-table {
+    border-collapse: separate;
+    background: var(--smz-table-background, var(--smz-surface-1));
+}
+
+.p-datatable-thead > tr > th,
+.p-datatable-tfoot > tr > td {
+    padding: var(--smz-table-header-padding-y, 0.75rem) var(--smz-table-header-padding-x, 1rem);
+    text-align: left;
+    font-weight: var(--smz-table-header-font-weight, 600);
+    background: var(--smz-table-header-background, var(--smz-surface-1));
+    color: var(--smz-table-header-color, var(--smz-fg));
+    border-bottom: 1px solid var(--smz-table-header-border-color, var(--smz-line));
+}
+
+.p-datatable-tfoot > tr > td {
+    background: var(--smz-table-footer-background, var(--smz-surface-1));
+    color: var(--smz-table-footer-color, var(--smz-fg));
+    border-top: 1px solid var(--smz-table-footer-border-color, var(--smz-line));
+    border-bottom: 0;
+}
+
+.p-datatable-tbody > tr {
+    background: var(--smz-table-row-background, var(--smz-surface-1));
+    color: var(--smz-table-row-color, var(--smz-fg));
+    transition: background-color var(--smz-duration);
+}
+
+/* Linha impar da tabela listrada. O :where mantem a especificidade abaixo da linha selecionada e do hover. */
+:where(.p-datatable-striped) .p-datatable-tbody > tr:nth-child(odd) {
+    background: var(--smz-table-row-odd-background, var(--smz-table-row-background, var(--smz-surface-1)));
+}
+
+.p-datatable-tbody > tr > td {
+    padding: var(--smz-table-cell-padding-y, 0.75rem) var(--smz-table-cell-padding-x, 1rem);
+    border-bottom: 1px solid var(--smz-table-cell-border-color, var(--smz-line));
+}
+
+.p-datatable-hoverable-rows .p-datatable-tbody > tr:not(.p-datatable-row-selected):hover {
+    background: var(--smz-table-row-hover-background, var(--smz-surface-3));
+}
+
+.p-datatable-tbody > tr.p-datatable-row-selected,
+.p-datatable-tbody > tr.p-highlight {
+    background: var(--smz-table-row-selected-background, color-mix(in srgb, var(--smz-primary) 12%, transparent));
+    color: var(--smz-table-row-selected-color, var(--smz-fg));
+}
+
+.p-datatable-gridlines .p-datatable-thead > tr > th,
+.p-datatable-gridlines .p-datatable-tbody > tr > td,
+.p-datatable-gridlines .p-datatable-tfoot > tr > td {
+    border: 1px solid var(--smz-table-gridlines-border-color, var(--smz-line));
+    border-width: 0 0 1px 1px;
+}
+
+.p-datatable-gridlines .p-datatable-thead > tr > th:last-child,
+.p-datatable-gridlines .p-datatable-tbody > tr > td:last-child,
+.p-datatable-gridlines .p-datatable-tfoot > tr > td:last-child {
+    border-right-width: 1px;
+}
+
+.p-datatable-lg .p-datatable-thead > tr > th,
+.p-datatable-lg .p-datatable-tbody > tr > td,
+.p-datatable-lg .p-datatable-tfoot > tr > td {
+    padding: var(--smz-table-lg-padding-y, 1.1rem) var(--smz-table-lg-padding-x, 1.25rem);
+}
+
+.p-datatable-header,
+.p-datatable-footer {
+    padding: var(--smz-table-caption-padding-y, 0.75rem) var(--smz-table-caption-padding-x, 1rem);
+    font-size: var(--smz-table-caption-font-size, var(--smz-table-font-size, var(--smz-text-md)));
+    background: var(--smz-table-caption-background, var(--smz-surface-1));
+    color: var(--smz-table-caption-color, var(--smz-fg));
+    font-weight: var(--smz-table-caption-font-weight, 400);
+    border-bottom: 1px solid var(--smz-table-caption-border-color, var(--smz-line));
+}
+
+.p-datatable-footer {
+    border-top: 1px solid var(--smz-table-caption-border-color, var(--smz-line));
+    border-bottom: 0;
+}
+
+.p-datatable .p-sortable-column:hover {
+    background: var(--smz-table-header-hover-background, var(--smz-surface-3));
+}
+
+.p-datatable .p-sortable-column:focus-visible {
+    outline: 2px solid var(--smz-table-header-focus-outline-color, var(--smz-focus));
+    outline-offset: -2px;
+}
+
+.p-datatable .p-datatable-loading-overlay {
+    background: var(--smz-table-loading-background, color-mix(in srgb, var(--smz-surface-1) 60%, transparent));
+    color: var(--smz-table-loading-color, var(--smz-primary));
+}
+
+/* Checkbox e radio de selecao de linha (marcacao propria da tabela). */
+.p-datatable .p-hidden-accessible {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.p-datatable .p-checkbox,
+.p-datatable .p-radiobutton {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+}
+
+.p-datatable .p-checkbox-box,
+.p-datatable .p-radiobutton-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--smz-table-checkbox-size, 1.25rem);
+    height: var(--smz-table-checkbox-size, 1.25rem);
+    border: 1px solid var(--smz-table-checkbox-border-color, var(--smz-line-strong));
+    background: var(--smz-table-checkbox-background, var(--smz-surface-1));
+    color: var(--smz-table-checkbox-checked-color, var(--smz-on-primary));
+    transition: background-color var(--smz-duration), border-color var(--smz-duration), box-shadow var(--smz-duration);
+}
+
+.p-datatable .p-checkbox-box {
+    border-radius: var(--smz-table-checkbox-radius, 0.3rem);
+}
+
+.p-datatable .p-radiobutton-box {
+    border-radius: var(--smz-table-radio-radius, var(--smz-radius-pill));
+}
+
+.p-datatable .p-checkbox-box.p-highlight,
+.p-datatable .p-radiobutton-box.p-highlight {
+    background: var(--smz-table-checkbox-checked-background, var(--smz-primary));
+    border-color: var(--smz-table-checkbox-checked-border-color, var(--smz-primary));
+}
+
+.p-datatable .p-checkbox-box.p-focus,
+.p-datatable .p-radiobutton-box.p-focus {
+    box-shadow: 0 0 0 2px var(--smz-table-checkbox-focus-ring-color, color-mix(in srgb, var(--smz-focus) 45%, transparent));
+}
+
+.p-datatable .p-checkbox-box.p-disabled,
+.p-datatable .p-radiobutton-box.p-disabled {
+    opacity: var(--smz-table-checkbox-disabled-opacity, var(--smz-opacity-disabled));
+    cursor: not-allowed;
+}
+
+.p-datatable .p-checkbox-icon {
+    font-size: var(--smz-table-checkbox-icon-font-size, 0.7rem);
+    line-height: 1;
+}
+
+.p-datatable .p-radiobutton-icon {
+    width: var(--smz-table-radio-icon-size, 0.5rem);
+    height: var(--smz-table-radio-icon-size, 0.5rem);
+    border-radius: var(--smz-radius-pill);
+    background: var(--smz-table-checkbox-checked-color, var(--smz-on-primary));
+    opacity: 0;
+}
+
+.p-datatable .p-radiobutton-box.p-highlight .p-radiobutton-icon {
+    opacity: 1;
+}
+
+/* Coluna ordenada em destaque. */
+.p-datatable-thead > tr > th.p-highlight {
+    background: var(--smz-table-header-sorted-background, color-mix(in srgb, var(--smz-primary) 10%, transparent));
+    color: var(--smz-table-header-sorted-color, var(--smz-primary));
+}
+
+/* Zebra mais suave que a cor do fundo da pagina. */
+.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+    background: var(--smz-table-row-even-background, color-mix(in srgb, var(--smz-surface-3) 50%, transparent));
+}
+
+.p-datatable-sm .p-datatable-thead > tr > th,
+.p-datatable-sm .p-datatable-tbody > tr > td,
+.p-datatable-sm .p-datatable-tfoot > tr > td {
+    padding: var(--smz-table-sm-padding, 0.5rem);
+}
+
+/* Botoes de filtro de coluna: redondos, discretos. */
+.p-column-filter-menu-button,
+.p-column-filter-clear-button {
+    width: var(--smz-table-filter-button-size, 2rem);
+    height: var(--smz-table-filter-button-size, 2rem);
+    border-radius: var(--smz-table-filter-button-radius, var(--smz-radius-pill));
+    color: var(--smz-table-filter-button-color, var(--smz-fg-muted));
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background-color var(--smz-duration);
+}
+
+.p-column-filter-menu-button:hover,
+.p-column-filter-clear-button:hover {
+    background: var(--smz-table-filter-button-hover-background, var(--smz-surface-3));
+    color: var(--smz-table-filter-button-hover-color, var(--smz-fg));
+}
+
+/* Painel do filtro de coluna. */
+.p-column-filter-overlay {
+    min-width: var(--smz-table-filter-panel-min-width, 14rem);
+    padding: var(--smz-table-filter-panel-padding, 0.5rem);
+    background: var(--smz-table-filter-panel-background, var(--smz-surface-2));
+    color: var(--smz-table-filter-panel-color, var(--smz-fg));
+    border: 1px solid var(--smz-table-filter-panel-border-color, var(--smz-line));
+    border-radius: var(--smz-table-filter-panel-radius, var(--smz-radius-overlay));
+    box-shadow: var(--smz-table-filter-panel-shadow, var(--smz-shadow-overlay));
+    font-family: var(--smz-font-sans);
+    font-size: var(--smz-table-filter-panel-font-size, var(--smz-text-md));
+}
+
+.p-column-filter-overlay .p-column-filter-row-items,
+.p-column-filter-overlay .p-column-filter-constraint {
+    padding: 0.25rem 0;
+}
+
+.p-column-filter-overlay .p-column-filter-row-item {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--smz-radius-control);
+    cursor: pointer;
+}
+
+.p-column-filter-overlay .p-column-filter-row-item:hover,
+.p-column-filter-overlay .p-column-filter-row-item.p-highlight {
+    background: rgb(var(--smz-color-surface-3));
+}
+
+.p-column-filter-overlay .p-column-filter-buttonbar {
+    padding: 0.5rem 0 0;
+    border-top: 1px solid var(--smz-table-filter-panel-border-color, var(--smz-line));
+}

@@ -1,0 +1,36 @@
+{
+ "viewport": 576,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "[data-testid=\"message-content\"] > smz-dialog-content-manager > div > div > div",
+   "cls": "grid grid-cols-12 items-start",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 89.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message\"]",
+   "cls": "w-full lg:w-6/12 xl:w-6/12",
+   "fx": 0,
+   "fw": 1,
+   "py": 326.2,
+   "h": 247.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"message-content\"]",
+   "cls": "",
+   "fx": 0.0017,
+   "fw": 0.9965,
+   "py": 54,
+   "h": 131.6,
+   "pl": 21,
+   "pr": 21
+  }
+ ]
+}

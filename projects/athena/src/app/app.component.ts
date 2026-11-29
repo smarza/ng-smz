@@ -1,25 +1,32 @@
 import { Component, inject } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule } from '@ngx-smz/core';
-import { FilterMatchMode } from 'primeng/api';
-import { PrimeNG } from 'primeng/config';
+import { AuthenticationActions, BoilerplateService, NgxSmzFaqsModule, RbkAccessControlModule, SmzTenantSwitchComponent } from '@ngx-smz/core';
 import { MenuCreation, MenuHelperService, ThemeManagerService } from '@ngx-smz/core';
-import { RouterOutlet } from '@angular/router';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
-import { ToastModule } from 'primeng/toast';
-import { SmzUILayout } from '@ngx-smz/layout';
+import { AppLayout, SmzUILayout } from '@ngx-smz/layout';
+import { SmzFilterMatchMode, SmzLocaleService, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
+    AppLayout,
+    SmzTemplateDirective,
+    SmzTenantSwitchComponent,
     ProteusModule,
-    ToastModule,
     RbkAccessControlModule,
     NgxSmzFaqsModule
   ],
   template: `
-    <router-outlet></router-outlet>
+    <!--
+      Casca do @ngx-smz/layout em volta de todas as rotas (ela tem o próprio router-outlet). Login e páginas de erro
+      usam data.layout.mode 'none'. Loader e toast são montados pela casca (app.config.ts).
+    -->
+    <app-layout>
+      <!-- Troca de tenant na topbar, como no layout antigo. -->
+      <ng-template smzTemplate="headerExtras">
+        <smz-tenant-switch></smz-tenant-switch>
+      </ng-template>
+    </app-layout>
     <smz-faqs></smz-faqs>
 `
 })
@@ -28,13 +35,12 @@ export class AppComponent {
   protected readonly menuService = inject(MenuHelperService);
   protected readonly smzUILayout = inject(SmzUILayout);
   private readonly themeManager = inject(ThemeManagerService);
-  private readonly primeNg = inject(PrimeNG);
+  private readonly locale = inject(SmzLocaleService);
   private readonly boilerplateService = inject(BoilerplateService);
 
   constructor() {
 
     this.boilerplateService.init(() => {
-      this.themeManager.createCss('assets/styles/custom-prime-menu.css');
       this.themeManager.createCss('assets/styles/custom-forms.css');
       this.themeManager.createCss('assets/styles/custom-layout.css');
       this.themeManager.createCss('assets/styles/custom-tables.css');
@@ -45,28 +51,28 @@ export class AppComponent {
       this.menuService.rebuild();
     });
 
-    this.primeNg.filterMatchModeOptions = {
+    this.locale.filterMatchModeOptions = {
       text: [
-        FilterMatchMode.STARTS_WITH,
-        FilterMatchMode.CONTAINS,
-        FilterMatchMode.NOT_CONTAINS,
-        FilterMatchMode.ENDS_WITH,
-        FilterMatchMode.EQUALS,
-        FilterMatchMode.NOT_EQUALS
+        SmzFilterMatchMode.STARTS_WITH,
+        SmzFilterMatchMode.CONTAINS,
+        SmzFilterMatchMode.NOT_CONTAINS,
+        SmzFilterMatchMode.ENDS_WITH,
+        SmzFilterMatchMode.EQUALS,
+        SmzFilterMatchMode.NOT_EQUALS
       ],
       numeric: [
-        FilterMatchMode.EQUALS,
-        FilterMatchMode.NOT_EQUALS,
-        FilterMatchMode.LESS_THAN,
-        FilterMatchMode.LESS_THAN_OR_EQUAL_TO,
-        FilterMatchMode.GREATER_THAN,
-        FilterMatchMode.GREATER_THAN_OR_EQUAL_TO
+        SmzFilterMatchMode.EQUALS,
+        SmzFilterMatchMode.NOT_EQUALS,
+        SmzFilterMatchMode.LESS_THAN,
+        SmzFilterMatchMode.LESS_THAN_OR_EQUAL_TO,
+        SmzFilterMatchMode.GREATER_THAN,
+        SmzFilterMatchMode.GREATER_THAN_OR_EQUAL_TO
       ],
       date: [
-        FilterMatchMode.DATE_IS,
-        FilterMatchMode.DATE_IS_NOT,
-        FilterMatchMode.DATE_BEFORE,
-        FilterMatchMode.DATE_AFTER
+        SmzFilterMatchMode.DATE_IS,
+        SmzFilterMatchMode.DATE_IS_NOT,
+        SmzFilterMatchMode.DATE_BEFORE,
+        SmzFilterMatchMode.DATE_AFTER
       ]
     };
   }

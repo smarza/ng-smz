@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
-import { FilterMetadata } from 'primeng/api';
 import { Observable } from 'rxjs';
 import { SmzMenuItem } from '../../smz-menu/models/smz-menu-item';
 import { EditableChanges } from './editable-model';
 import { SmzTableCaptionButton, SmzTableColumn, SmzTableContextColumn } from './table-column';
 import { WritableSignal } from '@angular/core';
+import { SmzFilterMetadata } from '@ngx-smz/ui-kit';
 
 export interface SmzTableState {
   /**
@@ -233,6 +233,11 @@ export interface SmzTableState {
        * If true the input will expand to 100% of the width table
        */
       expanded: boolean;
+      /**
+       * How the typed term is matched. `contains` (default) looks for the whole term as a substring;
+       * `allWords` splits the term by spaces and requires every word to appear in at least one searchable field, in any order
+       */
+      matchMode?: 'contains' | 'allWords';
     };
     /**
      * Allows the end user to export the table content to PDF
@@ -278,6 +283,20 @@ export interface SmzTableState {
      */
     rowSelection: {
       /**
+       * 'multiple' (default): checkbox in each row. 'single': radio button in each row, only one item selected;
+       * the callback and the `selectionChange` output receive the item (or null) instead of an array.
+       */
+      mode?: 'multiple' | 'single';
+      /**
+       * Decides which rows can be selected. Rows for which it returns false have a disabled checkbox/radio
+       * and are ignored by the header 'select all' checkbox.
+       */
+      isRowSelectable?: (item: any) => boolean;
+      /**
+       * Internal: used by the table component to hand its selection controls to the builder handle
+       */
+      attach?: (controls: { clear: () => void; get: () => any } | null) => void;
+      /**
        * Controls the visibility of the button that alternates between
        * no selection and multi selection
        */
@@ -292,7 +311,7 @@ export interface SmzTableState {
        * This can be used, for instance, in the case you want to open a
        * side bar when the multi selection is activated
        */
-      callback?: (selection: any[]) => void;
+      callback?: (selection: any) => void;
       /**
        * Controls whether the multi selection is enabled or not
        * Use this when you want to control this through the code instead
@@ -316,6 +335,17 @@ export interface SmzTableState {
      * Controls de visibility of the header area
      */
     isVisible?: boolean;
+  };
+
+  /**
+   * Behavior of the footer (totals row). The row itself is configured per column (`SmzTableColumn.footer`)
+   */
+  footer?: {
+    /**
+     * When true only the header and the footer are rendered; the body rows are hidden (summary tables).
+     * The footer totals are still computed from the table items.
+     */
+    hideBody?: boolean;
   };
 
   columns: SmzTableColumn[];
@@ -586,6 +616,6 @@ export interface SmzTableViewportState {
 export interface SmzTableViewportStateData {
   visibility: { key: string, isVisible: boolean }[];
   sort: { mode: 'single', field: string, order: any };
-  filters: { [s: string]: FilterMetadata | FilterMetadata[] | undefined };
+  filters: { [s: string]: SmzFilterMetadata | SmzFilterMetadata[] | undefined };
   pagination?: { first: number, rows: number };
 }

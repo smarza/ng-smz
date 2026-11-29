@@ -1,18 +1,18 @@
 /* eslint-disable no-console */
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
 import { TempService } from './temp.service';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-temp',
-  imports: [CommonModule, ButtonModule],
+  imports: [CommonModule, SmzButtonComponent],
   template: `
   <div>
     <h1>Temp Component</h1>
-    <button pButton type="button" label="Dispatch Safe Exception Test" (click)="dispatchSafeExceptionTest()"></button>
-    <button pButton type="button" label="Dispatch Validation Exception Test" (click)="dispatchValidationExceptionTest()"></button>
-    <button pButton type="button" label="Dispatch 500 Error Test" (click)="dispatch500ErrorTest()"></button>
+    <button smzButton type="button" label="Dispatch Safe Exception Test" (click)="dispatchSafeExceptionTest()"></button>
+    <button smzButton type="button" label="Dispatch Validation Exception Test" (click)="dispatchValidationExceptionTest()"></button>
+    <button smzButton type="button" label="Dispatch 500 Error Test" (click)="dispatch500ErrorTest()"></button>
   </div>
   `,
 })

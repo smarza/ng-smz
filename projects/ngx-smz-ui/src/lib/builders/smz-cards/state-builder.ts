@@ -31,7 +31,7 @@ export class SmzCardsBuilder<TData> {
       isVisible: false,
       styleClass: {
         all: '',
-        layout: 'col-12 lg:col-6 xl:col-3',
+        layout: 'w-full flex-none lg:w-6/12 xl:w-3/12',
         padding: 'p-2',
         general: ''
       }
@@ -40,7 +40,7 @@ export class SmzCardsBuilder<TData> {
       isVisible: false,
       styleClass: {
         all: '',
-        layout: 'col-12 lg:col-6 xl:col-3',
+        layout: 'w-full flex-none lg:w-6/12 xl:w-3/12',
         padding: 'p-2',
         general: ''
       }

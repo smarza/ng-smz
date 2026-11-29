@@ -60,7 +60,7 @@ export class SmzUiUsersCrudBuilder<TData> extends SmzBuilderUtilities<SmzUiUsers
     return this.that;
   }
 
-  public customTable(callback: () => SmzTableBuilder<TData>, ignoreDefaultMenu = false): SmzUiUsersCrudBuilder<TData> {
+  public customTable(callback: () => SmzTableBuilder<any>, ignoreDefaultMenu = false): SmzUiUsersCrudBuilder<TData> {
     this._config.table.customBuilder = callback;
     this._config.table.useDefaultMenu = !ignoreDefaultMenu;
     return this.that;

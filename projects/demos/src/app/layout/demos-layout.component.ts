@@ -19,6 +19,7 @@ import { NgxSmzFaqsModule, NotificationsUiActions, SmzNotificationsModule } from
 import { Store } from '@ngxs/store';
 import { DEMO_NAV_SECTIONS } from './demo-nav.config';
 import { DemosTocService } from './demos-toc.service';
+import { ThemeSwitcherComponent } from '../components/theme-switcher/theme-switcher.component';
 
 /** Offset em px para o rootMargin do observer (altura do header). */
 const HEADER_OFFSET_PX = 64;
@@ -37,6 +38,7 @@ const TOC_NAVIGATION_GRACE_MS = 900;
     RouterOutlet,
     NgxSmzFaqsModule,
     SmzNotificationsModule,
+    ThemeSwitcherComponent,
   ],
   templateUrl: './demos-layout.component.html',
   styleUrl: './demos-layout.component.scss',

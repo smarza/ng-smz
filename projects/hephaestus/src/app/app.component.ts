@@ -1,34 +1,29 @@
 import { Component, inject } from '@angular/core';
 import {
   BoilerplateService,
-  GlobalLoaderModule,
   RbkAccessControlModule,
   ThemeManagerService,
   NgxSmzDockModule,
   NgxSmzUiBlockModule,
   SmzExportDialogModule,
-  HephaestusLayoutModule,
   MenuCreation,
   AuthenticationActions,
   MenuHelperService,
-  SmzToastComponent
+  SmzTenantSwitchComponent
 } from '@ngx-smz/core';
 
-import { RouterOutlet } from '@angular/router';
-import { ToastModule } from 'primeng/toast';
-import { SmzUILayout } from '@ngx-smz/layout';
+import { AppLayout, SmzUILayout } from '@ngx-smz/layout';
 import { Store } from '@ngxs/store';
 import { CommonModule } from '@angular/common';
 import { ProteusModule } from './ui/features/proteus/proteus.module';
+import { SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
-    HephaestusLayoutModule,
-    GlobalLoaderModule,
-    ToastModule,
-    SmzToastComponent,
+    AppLayout,
+    SmzTemplateDirective,
+    SmzTenantSwitchComponent,
     NgxSmzDockModule,
     NgxSmzUiBlockModule,
     SmzExportDialogModule,
@@ -37,8 +32,17 @@ import { ProteusModule } from './ui/features/proteus/proteus.module';
     CommonModule
   ],
   template: `
-  <smz-ui-hephaestus-layout [menu]="smzUILayout.sidebar()" [profile]="menuService.profile"><router-outlet></router-outlet></smz-ui-hephaestus-layout>
-  <smz-ui-toast></smz-ui-toast>
+  <!--
+    Casca do @ngx-smz/layout em volta de todas as rotas (ela tem o próprio router-outlet), no lugar do antigo
+    smz-ui-hephaestus-layout. Login e páginas de erro usam data.layout.mode 'none'. Menu, perfil, loader e toast
+    vêm da configuração (app.config.ts), não de inputs.
+  -->
+  <app-layout>
+    <!-- Troca de tenant na topbar, como no layout antigo. -->
+    <ng-template smzTemplate="headerExtras">
+      <smz-tenant-switch></smz-tenant-switch>
+    </ng-template>
+  </app-layout>
   `,
 })
 export class AppComponent {

@@ -4,16 +4,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { AuthenticationActions, peekAttemptedRoute } from '@ngx-smz/core';
-import { ButtonModule } from 'primeng/button';
 import { createDemoAccessToken, DEMO_REFRESH_TOKEN } from './login-return-demo-token';
 import { navigateToExternalSsoUrl } from './login-return-sso-redirect';
+import { SmzButtonComponent } from '@ngx-smz/ui-kit';
 
 const SSO_DEMO_TENANT = 'demo-tenant';
 
 @Component({
   selector: 'app-login-return-login',
   standalone: true,
-  imports: [ButtonModule],
+  imports: [SmzButtonComponent],
   templateUrl: './login-return-login.component.html',
   styleUrl: './login-return-login.component.scss',
 })

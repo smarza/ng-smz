@@ -1,7 +1,7 @@
-import { MenuItem } from 'primeng/api';
 import { SmzMenuItem } from '../../modules/smz-menu/models/smz-menu-item';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzTableBuilder } from './state-builder';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 export class SmzMenuTableBuilder<TData, TMappedData> extends SmzBuilderUtilities<SmzMenuTableBuilder<TData, TMappedData>> {
   protected override that = this;
@@ -85,7 +85,7 @@ export class SmzMenuItemTableBuilder<TBuilder, TData, TMappedData = TData> exten
     return this.that;
   }
 
-  public addTransformRule<T>(callback: (item: T) => Partial<MenuItem>): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
+  public addTransformRule<T>(callback: (item: T) => Partial<SmzUiMenuItem>): SmzMenuItemTableBuilder<TBuilder, TData, TMappedData> {
     this.itemRef.transforms.push(callback);
     return this.that;
   }

@@ -2,21 +2,15 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { SmzNotificationsComponent } from './features/notifications/notifications.component';
 import { SmzNotificationsService } from './services/smz-notifications.service';
-import { BadgeModule } from 'primeng/badge';
-import { PopoverModule } from 'primeng/popover';
-import { ButtonModule } from 'primeng/button';
+import { SmzBadgeDirective, SmzButtonComponent, SmzInputTextDirective, SmzPopoverComponent, SmzSelectButtonComponent, SmzTemplateDirective, SmzTooltipDirective } from '@ngx-smz/ui-kit';
 import { NotificationsListComponent } from './components/list/notifications-list.component';
 import { NotificationItemComponent } from './components/item/notification-item.component';
-import { InputTextModule } from 'primeng/inputtext';
 import { NgxSmzTablesModule } from '../smz-tables/ngx-smz-tables.module';
-import { TooltipModule } from 'primeng/tooltip';
-import { SelectButtonModule } from 'primeng/selectbutton';
 import { FormsModule } from '@angular/forms';
 import { NgVarModule } from '../../common/directives/ng-var/ng-var.module';
 import { ClickStopPropagationModule } from '../../common/stop-click-propagation/click-stop-propagation.module';
 import { NgxSmzDataPipesModule } from '../../common/data-pipes/data-pipes.module';
 import { GlobalInjector } from '../../common/services/global-injector';
-import { SharedModule } from 'primeng/api';
 import { SmzResponsiveComponent } from '../smz-responsive/smz-responsive.component';
 import { FilterByPipe } from '../../common/data-pipes/pipes/filter-by';
 import { ShortenPipe } from '../../common/data-pipes/pipes/shorten.pipe';
@@ -25,17 +19,17 @@ import { ShortenPipe } from '../../common/data-pipes/pipes/shorten.pipe';
   imports: [
     CommonModule,
     FormsModule,
-    BadgeModule,
-    PopoverModule,
-    ButtonModule,
+    SmzBadgeDirective,
+    SmzPopoverComponent,
+    SmzButtonComponent,
     NgxSmzTablesModule,
-    InputTextModule,
-    TooltipModule,
-    SelectButtonModule,
+    SmzInputTextDirective,
+    SmzTooltipDirective,
+    SmzSelectButtonComponent,
     NgVarModule,
     ClickStopPropagationModule,
     NgxSmzDataPipesModule,
-    SharedModule,
+    SmzTemplateDirective,
     SmzResponsiveComponent,
     FilterByPipe,
     ShortenPipe

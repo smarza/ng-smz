@@ -1,4 +1,4 @@
-<div [ngClass]="{ 'invisible fixed': type == null || type === 'empty' }"
+<div data-smz-part="plot" [ngClass]="{ 'invisible fixed': type == null || type === 'empty' }"
   [style.width]="responsive && !width ? null : width"
   [style.height]="responsive && !height ? null : height"
   class="{{styleClass}}">
@@ -14,8 +14,8 @@
     @if (title != null) {
       <div class="text-center smz-chart-title">{{title}}</div>
     }
-    <div class="grid grid-nogutter flex-col gap-3 items-center justify-center h-full">
-      <i class="fa-solid fa-chart-bar text-4xl"></i>
+    <div class="flex flex-wrap flex-col items-center justify-center h-full gap-3">
+      <i class="fa-solid fa-chart-bar smz-chart-empty-icon"></i>
       <p>{{uiConfig.dialogs.charts.emptyMessage}}</p>
     </div>
   </div>

@@ -2,11 +2,6 @@ import { NgModule, ModuleWithProviders } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SmzFaqsComponent } from './featured/faqs/smz-faqs.component';
 import { FaqsContentComponent } from './components/faqs-content/faqs-content.component';
-import { ButtonModule } from 'primeng/button';
-import { AccordionModule } from 'primeng/accordion';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { SearchFaqsPipe } from './pipes/search-faqs.pipe';
 import { FormsModule } from '@angular/forms';
 import { HighlightSearch } from './pipes/highlight.pipe';
@@ -17,6 +12,7 @@ import { SmzFaqsConfig } from './smz-faqs.config';
 import { SmzMessagesModule } from '../smz-messages/smz-messages.module';
 import { NgxSmzFormsModule } from '../smz-forms/smz-forms.module';
 import { RbkAccessControlModule } from '../rbk-utils/auth/guards/access-control.module';
+import { SmzAccordionComponent, SmzAccordionContentComponent, SmzAccordionHeaderComponent, SmzAccordionPanelComponent, SmzButtonComponent, SmzInputGroupAddonComponent, SmzInputGroupComponent, SmzInputTextDirective } from '@ngx-smz/ui-kit';
 
 const initial: SmzFaqsConfig =
 {
@@ -56,11 +52,11 @@ export const ngxsModuleForFeatureFaqsDbState = NgxsModule.forFeature([FaqsDbStat
     CommonModule,
     SmzMessagesModule,
     NgxSmzFormsModule,
-    ButtonModule,
-    AccordionModule,
-    InputTextModule,
-    InputGroupModule,
-    InputGroupAddonModule,
+    SmzButtonComponent,
+    SmzAccordionComponent, SmzAccordionPanelComponent, SmzAccordionHeaderComponent, SmzAccordionContentComponent,
+    SmzInputTextDirective,
+    SmzInputGroupComponent,
+    SmzInputGroupAddonComponent,
     FormsModule,
     ngxsModuleForFeatureFaqsDbState,
     RbkAccessControlModule

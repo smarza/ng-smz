@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { ChangeDetectionStrategy, Component, HostBinding, inject, Input, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { MenuItem } from 'primeng/api';
 import { AuthenticationSelectors } from '../../../../../../state/global/authentication/authentication.selectors';
 import { GlobalInjector } from '../../../../../../common/services/global-injector';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: '[smz-ui-hephaestus-profile-menu]',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="profile clickable grid items-center justify-end m-0 p-0 flex-nowrap gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
+    <a class="profile clickable flex flex-wrap items-center justify-end m-0 p-0 gap-2" [ngClass]="{ 'profile-with-icon': !uiConfig.layouts.useAvatar }" (click)="toggle()">
       @if (userData$ | async; as userdata) {
         <span class="username">{{ uiConfig.layouts.profileMessage }}{{ userdata[uiConfig.layouts.usernameProperty] }}</span>
         @if (uiConfig.layouts.useAvatar && userdata[uiConfig.layouts.avatarProperty]) {
@@ -22,10 +22,10 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
         @if (!uiConfig.layouts.useAvatar || (uiConfig.layouts.useAvatar && !userdata[uiConfig.layouts.avatarProperty])) {
           <i class="fa-solid fa-circle-user profile-image profile-icon-menu"></i>
         }
-        <i class="profile-submenu-icon pi pi-angle-down"></i>
+        <i class="profile-submenu-icon fa-solid fa-angle-down"></i>
       } @else {
         <i class="fa-solid fa-circle-user profile-image profile-icon-menu"></i>
-        <i class="profile-submenu-icon pi pi-angle-down"></i>
+        <i class="profile-submenu-icon fa-solid fa-angle-down"></i>
       }
 
     </a>
@@ -36,7 +36,7 @@ import { GlobalInjector } from '../../../../../../common/services/global-injecto
   standalone: false
 })
 export class HephaestusProfileMenuComponent implements OnInit {
-  @Input() public items: MenuItem[] = [];
+  @Input() public items: SmzUiMenuItem[] = [];
   public userData$ = inject(Store).select(AuthenticationSelectors.userdata);
   public isExpanded = false;
   public uiConfig = GlobalInjector.config;

@@ -30,7 +30,7 @@ export namespace FaqsForms
       const questionInput: SmzTextControl = {
         propertyName: 'question', name: 'Escreva a pergunta', type: SmzControlType.TEXT,
         defaultValue: question,
-        template: { large: { row: 'col-12' } },
+        template: { large: { row: 12 } },
         validatorsPreset: { isRequired: true, minLength: 5 },
         isDisabled: false,
         advancedSettings: {
@@ -43,7 +43,7 @@ export namespace FaqsForms
       const answerInput: SmzTextAreaControl = {
         propertyName: 'answer', name: 'Resposta...', type: SmzControlType.TEXT_AREA,
         defaultValue: answer,
-        template: { large: { row: 'col-12' } },
+        template: { large: { row: 12 } },
         validatorsPreset: { isRequired: true, minLength: 5 },
         isDisabled: false,
         textAreaRows: 10,

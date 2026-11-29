@@ -10,6 +10,10 @@ import { Router } from '@angular/router';
 import { NgxSmzDialogsModule } from './modules/smz-dialogs/smz-dialogs.module';
 import { NgxSmzLayoutsModule } from './modules/smz-layouts/ngx-smz-layouts.module';
 import { SmzDialogBuilder, SmzDialogsService } from '../public-api';
+import { provideSmzTheme } from '@ngx-smz/ui-kit';
+import { provideSmzThemeEditorStartup } from './modules/smz-theme-editor/theme-editor.providers';
+import { provideSmzEndUserThemeStartup } from './modules/smz-theme-editor/end-user/end-user-theme.providers';
+import { provideSmzLocaleStartup } from './common/services/prime-config.providers';
 
 @NgModule({
   declarations: [NgxSmzUiComponent],
@@ -65,7 +69,15 @@ export class NgxSmzUiModule {
 
     return {
       ngModule: NgxSmzUiModule,
+      // O tema do app (builder.setTheme) é aplicado na inicialização; sem tema, vale o preset padrão do kit.
       providers: [
+        // Textos do kit em pt-BR (tradução do builder) e filtros do core, sem depender de um layout que chame `PrimeConfigService.init()`.
+        provideSmzLocaleStartup(),
+        ...(GlobalInjector.config.theme != null ? [provideSmzTheme(GlobalInjector.config.theme)] : []),
+        // Theme editor (builder.enableThemeEditor): creates the launcher at startup so a stored draft is applied.
+        ...(GlobalInjector.config.themeEditor?.enabled ? [provideSmzThemeEditorStartup()] : []),
+        // End-user theme (builder.enableEndUserTheme): applies the stored preferences of the user at startup.
+        ...(GlobalInjector.config.endUserTheme?.enabled ? [provideSmzEndUserThemeStartup()] : []),
       ]
     };
   }

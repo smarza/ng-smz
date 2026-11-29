@@ -9,14 +9,7 @@
 </smz-label>
 
 <div class="input_inner__wrapper">
-    <p-inputMask
-        class="smz__input_value flex-1"
-        [mask]="input.mask"
-        [characterPattern]="input.characterPattern"
-        [unmask]="input.unmask"
-        [id]="input.propertyName"
-        type="text"
-        [formControl]="control">
-    </p-inputMask>
+    <ui-input-mask class="smz__input_value flex-1" [mask]="input.mask" [characterPattern]="input.characterPattern" [unmask]="input.unmask" [inputId]="input.propertyName" [name]="input.propertyName" type="text" [formControl]="control">
+    </ui-input-mask>
     <smz-validation-messages [input]="input" [control]="control" [behaviors]="behaviors"></smz-validation-messages>
 </div>

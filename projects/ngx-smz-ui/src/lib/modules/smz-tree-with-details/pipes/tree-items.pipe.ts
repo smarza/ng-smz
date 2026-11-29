@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/explicit-function-return-type, @typescript-eslint/typedef, no-underscore-dangle, no-console, eqeqeq, @typescript-eslint/no-unused-vars, @typescript-eslint/no-useless-constructor, @typescript-eslint/explicit-member-accessibility, max-len, no-prototype-builtins, @typescript-eslint/no-shadow, @typescript-eslint/no-empty-object-type */
 import { Pipe, PipeTransform } from '@angular/core';
-import { TreeNode } from 'primeng/api';
 import { SmzTreeWithDetailsState } from '../models/tree-with-details-state';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Pipe({
   name: 'treeItems',
@@ -9,7 +9,7 @@ import { SmzTreeWithDetailsState } from '../models/tree-with-details-state';
 })
 
 export class TreeItemsPipe implements PipeTransform {
-  transform(tree: TreeNode[], state: SmzTreeWithDetailsState): TreeNode[] {
+  transform(tree: SmzUiTreeNode[], state: SmzTreeWithDetailsState): SmzUiTreeNode[] {
 
     const keys: string[] = [];
 
@@ -35,7 +35,7 @@ export class TreeItemsPipe implements PipeTransform {
     return tree;
   }
 
-  private resolveNodes(nodes: TreeNode[], state: SmzTreeWithDetailsState, keys: string[]): void {
+  private resolveNodes(nodes: SmzUiTreeNode[], state: SmzTreeWithDetailsState, keys: string[]): void {
     nodes.forEach(node => {
       const selectable = state.tree.allowAllNodesToBeClicked ? null :
         (state.tree.selectableTypes.some(x => x === node.type) ? true : false);

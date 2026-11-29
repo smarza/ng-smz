@@ -65,9 +65,9 @@ export class ServerImageToBase64Directive implements AfterViewInit, OnChanges {
         .if(this.openMaximized)
           .openMaximized()
           .endIf
-        .setLayout('EXTRA_LARGE', 'col-8')
-        .setLayout('LARGE', 'col-10')
-        .setLayout('MEDIUM', 'col-12')
+        .setLayout('EXTRA_LARGE', 8)
+        .setLayout('LARGE', 10)
+        .setLayout('MEDIUM', 12)
         .html([`<img src="${this.currentSrc}" class="w-full">`])
         .hideFooter()
         .build());

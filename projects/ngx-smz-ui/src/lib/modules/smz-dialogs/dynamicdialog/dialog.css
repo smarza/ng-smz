@@ -143,3 +143,118 @@
   display: flex;
   align-items: center;
 }
+/*
+ * Aparencia do dialog. Antes vinha do tema do PrimeNG; agora usa apenas os tokens do kit (--smz-*).
+ */
+.p-component-overlay {
+  background-color: var(--smz-dynamic-dialog-mask-background, rgb(0 0 0 / 0.4));
+}
+
+.p-component-overlay-enter {
+  animation: smz-dialog-mask-enter var(--smz-duration, 150ms) forwards;
+}
+
+.p-component-overlay-leave {
+  animation: smz-dialog-mask-leave var(--smz-duration, 150ms) forwards;
+}
+
+@keyframes smz-dialog-mask-enter {
+  from { background-color: transparent; }
+  to { background-color: var(--smz-dynamic-dialog-mask-background, rgb(0 0 0 / 0.4)); }
+}
+
+@keyframes smz-dialog-mask-leave {
+  from { background-color: var(--smz-dynamic-dialog-mask-background, rgb(0 0 0 / 0.4)); }
+  to { background-color: transparent; }
+}
+
+.p-dialog {
+  background: var(--smz-dynamic-dialog-background, var(--smz-dialog-background, var(--smz-surface-2)));
+  color: var(--smz-dynamic-dialog-color, var(--smz-dialog-color, var(--smz-fg)));
+  font-family: var(--smz-font-sans);
+  font-size: var(--smz-dynamic-dialog-font-size, var(--smz-text-md));
+  border: 1px solid var(--smz-dynamic-dialog-border-color, var(--smz-dialog-border-color, var(--smz-line)));
+  border-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
+  box-shadow: var(--smz-dynamic-dialog-shadow, var(--smz-dialog-shadow, var(--smz-shadow-overlay)));
+}
+
+.p-dialog-header {
+  padding: var(--smz-dynamic-dialog-header-padding, 1.25rem);
+  gap: var(--smz-dynamic-dialog-header-gap, 0.5rem);
+  background: transparent;
+  color: inherit;
+  border-top-left-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
+  border-top-right-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
+}
+
+.p-dialog-title {
+  font-size: var(--smz-dynamic-dialog-title-font-size, 1.25rem);
+  font-weight: var(--smz-dynamic-dialog-title-font-weight, 600);
+}
+
+.p-dialog-content {
+  padding: 0 var(--smz-dynamic-dialog-content-padding, 1.25rem) var(--smz-dynamic-dialog-content-padding, 1.25rem);
+  background: transparent;
+  color: inherit;
+}
+
+.p-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--smz-dynamic-dialog-footer-gap, var(--smz-dialog-footer-gap, 0.5rem));
+  padding: 0 var(--smz-dynamic-dialog-footer-padding, 1.25rem) var(--smz-dynamic-dialog-footer-padding, 1.25rem);
+  background: transparent;
+  border-bottom-left-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
+  border-bottom-right-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
+}
+
+.p-dialog-footer button {
+  width: auto;
+}
+
+.p-dialog .p-dialog-header-icon {
+  width: var(--smz-dynamic-dialog-action-size, 2rem);
+  height: var(--smz-dynamic-dialog-action-size, 2rem);
+  border: var(--smz-dynamic-dialog-action-border-width, 0) solid var(--smz-dynamic-dialog-action-border-color, var(--smz-line));
+  border-radius: var(--smz-dynamic-dialog-action-radius, var(--smz-dialog-action-radius, var(--smz-radius-pill)));
+  background: transparent;
+  color: var(--smz-dynamic-dialog-action-color, var(--smz-dialog-action-color, var(--smz-fg-muted)));
+  cursor: pointer;
+  transition-property: background-color;
+}
+
+.p-dialog .p-dialog-header-icon:hover {
+  background: var(--smz-dynamic-dialog-action-hover-background, var(--smz-dialog-action-hover-background, var(--smz-surface-3)));
+  color: var(--smz-dynamic-dialog-action-hover-color, var(--smz-fg));
+}
+
+.p-dialog .p-dialog-header-icon:focus-visible {
+  outline: 2px solid var(--smz-dynamic-dialog-action-focus-outline-color, var(--smz-dialog-action-focus-ring-color, var(--smz-focus)));
+}
+
+.p-dialog-footer .p-toolbar,
+.p-dialog-footer [class*='toolbar'],
+.p-dialog-footer ui-toolbar {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Mascara na top layer (Popover API): neutraliza o estilo padrao de [popover] do navegador. */
+.p-dialog-mask[popover] {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+}
+
+.p-dialog-mask[popover]::backdrop {
+  display: none;
+}

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { NgxSmzFormsModule, SmzFormsResponse } from '@ngx-smz/core';
 import { FORMS_USE_CASES, FormUseCase } from './forms-use-cases';
 import { DemoCodeBlockComponent } from '../../../components/demo-code-block/demo-code-block.component';
@@ -14,6 +14,9 @@ import { DemosTocService } from '../../../layout/demos-toc.service';
 })
 export class FormsDemoComponent implements OnInit {
   public readonly useCases = FORMS_USE_CASES;
+
+  /** Último `hasUnsavedChanges` emitido por `statusChanges` em cada use case. */
+  public readonly hasUnsavedChangesByUseCaseId = signal<Record<string, boolean>>({});
 
   private readonly tableOfContentsService = inject(DemosTocService);
   private readonly destroyRef = inject(DestroyRef);
@@ -37,6 +40,10 @@ export class FormsDemoComponent implements OnInit {
 
   public getConfigForUseCase(useCase: FormUseCase): ReturnType<FormUseCase['getConfig']> | undefined {
     return this.cachedConfigByUseCaseId.get(useCase.id);
+  }
+
+  public onStatusChanges(useCaseId: string, event: SmzFormsResponse<any>): void {
+    this.hasUnsavedChangesByUseCaseId.update((current) => ({ ...current, [useCaseId]: event.hasUnsavedChanges }));
   }
 
   public onInitialStateChanged(event: SmzFormsResponse<any>): void {

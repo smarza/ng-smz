@@ -1,13 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SharedModule } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
 import { NgxSmzFormsModule } from '../../../smz-forms/smz-forms.module';
 import { SmzRouteData } from '../../core/models/route-layout-data';
 import { SmzLoginModule } from '../../features/login/login.module';
 import { SuperuserLoginComponent } from './superuser-login.component';
 import { RbkDatabaseStateGuard } from '../../../rbk-utils/utils/state/database-state.guard';
+import { SmzButtonComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 
 const data: SmzRouteData = {
   layout: {
@@ -34,15 +33,15 @@ export const routerModuleForChildSuperuserLoginModule = RouterModule.forChild(ro
   declarations: [SuperuserLoginComponent],
   imports: [
     CommonModule,
-    SharedModule,
+    SmzTemplateDirective,
     routerModuleForChildSuperuserLoginModule,
-    ButtonModule,
+    SmzButtonComponent,
     NgxSmzFormsModule,
     SmzLoginModule
   ],
   exports: [
     SuperuserLoginComponent,
-    SharedModule
+    SmzTemplateDirective
   ]
 })
 export class SuperuserLoginModule { }

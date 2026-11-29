@@ -4,7 +4,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call -- control/splice */
 /* eslint-disable @typescript-eslint/explicit-function-return-type -- moveItem */
 /* eslint-disable @typescript-eslint/typedef -- moveItem params */
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Actions, ofActionDispatched, Store } from '@ngxs/store';
 import { take } from 'rxjs/operators';
@@ -14,8 +15,8 @@ import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzListControl } from '../../models/control-types';
 import { SimpleEntity } from '../../../../../lib/common/models/simple-named-entity';
 import { MustBeUnique } from '../../../../common/utils/custom-validations';
-import { ListboxClickEvent } from 'primeng/listbox';
 import { generateGUID } from '../../../../common/utils/guid-generator';
+import { SmzListboxClickEvent } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-list',
@@ -23,17 +24,39 @@ import { generateGUID } from '../../../../common/utils/guid-generator';
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
-export class InputListComponent {
+export class InputListComponent implements OnInit {
   @Input() public input: SmzListControl;
   @Input() public control: any;
   @Input() public behaviors: SmzFormsBehaviorsConfig;
   public current: string = null;
   public isInlineEditingEnabled = false;
   public editForm: UntypedFormGroup = null;
+  private readonly destroyRef = inject(DestroyRef);
   constructor(private cdf: ChangeDetectorRef, private store: Store, private actions$: Actions, public fb: UntypedFormBuilder) {
   }
 
-  public onClick(event: ListboxClickEvent): void {
+  public ngOnInit(): void {
+    // A lista e desenhada a partir de `input.listBoxOptions`, nao do controle. Quando o valor do controle muda
+    // por fora (descartar alteracoes, limpar, updateInputValue), reconstroi o estado interno para nao divergir.
+    this.control?.valueChanges?.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((value: unknown) => {
+      this.syncFromControl(value);
+    });
+  }
+
+  private syncFromControl(value: unknown): void {
+    const values: any[] = Array.isArray(value) ? value : [];
+
+    if (JSON.stringify(values) === JSON.stringify(this.input.options ?? [])) return;
+
+    this.input.options = [...values];
+    this.input.listBoxOptions = values.map(x => ({ id: generateGUID(), name: x }));
+    this.current = null;
+    this.isInlineEditingEnabled = false;
+    this.editForm = null;
+    this.cdf.markForCheck();
+  }
+
+  public onClick(event: SmzListboxClickEvent): void {
     this.isInlineEditingEnabled = false;
     this.editForm = null;
 
@@ -124,7 +147,11 @@ export class InputListComponent {
       break;
 
     case 'inline':
+      // Monta o estado aqui: nao depende de `onClick` ter rodado antes nem da ordem de eventos do listbox.
+      this.current = option as any;
+      this.editForm = this.createEditForm(option.name);
       this.isInlineEditingEnabled = true;
+      this.cdf.markForCheck();
       break;
 
     default:
@@ -150,6 +177,15 @@ export class InputListComponent {
 
     this.confirmEdit(option, value);
     this.isInlineEditingEnabled = false;
+    this.editForm = null;
+  }
+
+  public onInlineEditorEnter(event: Event, option: SimpleEntity<any>): void {
+    event.preventDefault();
+
+    if (this.editForm?.valid) {
+      this.onConfirmInlineEditing(option);
+    }
   }
 
   public confirmEdit(old: SimpleEntity<any>, newName: string): void {
@@ -166,6 +202,7 @@ export class InputListComponent {
 
   public cancelEdit(): void {
     this.isInlineEditingEnabled = false;
+    this.editForm = null;
   }
 
   public onAdd(): void {

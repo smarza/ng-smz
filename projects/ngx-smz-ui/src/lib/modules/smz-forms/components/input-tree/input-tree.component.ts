@@ -3,10 +3,10 @@ import { Component, Input, OnInit, AfterViewInit } from '@angular/core';
 import { SmzFormsBehaviorsConfig } from '../../models/behaviors';
 import { SmzTreeControl } from '../../models/control-types';
 import { Observable, of, tap } from 'rxjs';
-import { TreeNode } from 'primeng/api';
 import { SmzFormsDropdownService } from '../../services/smz-forms-dropdown.service';
 import { CONTROL_FUNCTIONS } from '../../models/control-type-functions';
 import { getFirstElement } from '../../../../common/utils/utils';
+import { SmzUiTreeNode } from '@ngx-smz/ui-kit';
 
 @Component({
   selector: 'smz-input-tree',
@@ -18,7 +18,7 @@ export class InputTreeComponent implements OnInit, AfterViewInit {
     @Input() public formId: string;
     @Input() public control: any;
     @Input() public behaviors: SmzFormsBehaviorsConfig;
-    public nodes$: Observable<TreeNode[]>;
+    public nodes$: Observable<SmzUiTreeNode[]>;
     constructor(public service: SmzFormsDropdownService) {
     }
 

@@ -1,9 +1,9 @@
 import { signal, WritableSignal } from '@angular/core';
-import { MenuItem } from 'primeng/api';
 import { USERS_PATH } from '../../routes';
 import { AuthClaimDefinitions } from '@ngx-smz/core';
+import { SmzUiMenuItem } from '@ngx-smz/ui-kit';
 
-export const INITIAL_SIDEBAR: MenuItem[] = [
+export const INITIAL_SIDEBAR: SmzUiMenuItem[] = [
   {
     label: 'Usuários',
     icon: 'fa-solid fa-calendar-alt',
@@ -33,4 +33,4 @@ export const INITIAL_SIDEBAR: MenuItem[] = [
   },
 ];
 
-export const appSidebar: WritableSignal<MenuItem[]> = signal<MenuItem[]>(INITIAL_SIDEBAR);
+export const appSidebar: WritableSignal<SmzUiMenuItem[]> = signal<SmzUiMenuItem[]>(INITIAL_SIDEBAR);

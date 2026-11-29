@@ -1,0 +1,396 @@
+{
+ "viewport": 768,
+ "platform": "linux",
+ "entries": [
+  {
+   "path": "[data-testid=\"basic\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 808.7,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"viewport-persistence\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 856.7,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"columns-with-filter\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 1138.2,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"object-filters\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 510.9,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"data-transform\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 799.1,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"filterable-data\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 786.3,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"menu-actions\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 932,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-click-callback\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 80.1,
+   "h": 763.9,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"multi-selection\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 786.3,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"grid-style\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 1112.6,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"size-small\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 667.9,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"size-large\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 957.4,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"conditional-columns\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 794.3,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"empty-feedback\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 276.8,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"estimated-width\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 1067.8,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-expansion\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 882.4,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"footer-totals\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 579.1,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"footer-only\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 151.8,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-selectable\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 855.5,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"single-selection\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 501.3,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"selection-clear\"]",
+   "cls": "",
+   "fx": 0,
+   "fw": 1,
+   "py": 25.6,
+   "h": 523.7,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"basic\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"viewport-persistence\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"columns-with-filter\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"data-transform\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"filterable-data\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"menu-actions\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-click-callback\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"multi-selection\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"grid-style\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"size-small\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"size-large\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"conditional-columns\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"estimated-width\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-expansion\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"footer-totals\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"row-selectable\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"single-selection\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  },
+  {
+   "path": "[data-testid=\"selection-clear\"] > p-table > div > ui-paginator > nav",
+   "cls": "flex flex-wrap items-center justify-center gap-1",
+   "fx": 0,
+   "fw": 1,
+   "py": 0,
+   "h": 160,
+   "pl": 0,
+   "pr": 0
+  }
+ ]
+}

@@ -2,12 +2,13 @@ import { signal } from '@angular/core';
 import { SmzFormsBaseControl } from '../../modules/smz-forms/models/controls';
 
 export class SmzFormConditionalTooltipBuilder<TInput, TResponse> {
-  private styleClass = 'fa-solid fa-exclamation-triangle text-red-500';
+  private styleClass = 'fa-solid fa-exclamation-triangle text-ui-form-label-warning';
   private position: 'top' | 'bottom' | 'left' | 'right' = 'top';
 
   constructor(
     private readonly inputBuilder: TInput,
     private readonly inputRef: SmzFormsBaseControl,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- must match SmzFormsBaseControl.warningFunction; a stricter type would break existing callers
     private readonly resolveMessage: (formValues: any) => string | null
   ) {
     this.inputRef.warningFunction = this.resolveMessage;

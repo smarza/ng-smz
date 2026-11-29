@@ -1,8 +1,8 @@
-import { ObjectUtils } from 'primeng/utils';
+import { SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export function GlobalFilter<T>(array: T[], search: string, propertyPaths: string[], matchMode: 'contain'): T[] {
   const normalized = String(search);
-  const searchWords: string[] = (ObjectUtils.removeAccents(normalized) as string).toLocaleLowerCase().split(' ');
+  const searchWords: string[] = (SmzObjectUtils.removeAccents(normalized) as string).toLocaleLowerCase().split(' ');
 
   const results: T[] = [];
 
@@ -11,7 +11,7 @@ export function GlobalFilter<T>(array: T[], search: string, propertyPaths: strin
     let includeToResult = false;
 
     propertyPaths.forEach((property: string) => {
-      const value = ObjectUtils.resolveFieldData(item, property) as unknown;
+      const value = SmzObjectUtils.resolveFieldData(item, property) as unknown;
       const match = searchWords.some((word: string) => {
 
         switch (matchMode) {
@@ -47,7 +47,7 @@ export function FilterContains(value: unknown, filter: unknown, filterLocale?: s
   }
 
   const filterValue = filter;
-  const stringValue = (ObjectUtils.removeAccents(String(value)) as string).toLocaleLowerCase(filterLocale);
+  const stringValue = (SmzObjectUtils.removeAccents(String(value)) as string).toLocaleLowerCase(filterLocale);
 
   return stringValue.indexOf(String(filterValue)) !== -1;
 }
