@@ -6,6 +6,53 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+[21.10.0] - 2026-11-29
+
+Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design System SMZ", validada em dois apps consumidores), para quem vem da `21.2.1`. O layout passa a seguir a versão dos outros dois pacotes e sai junto com `@ngx-smz/ui-kit` `21.10.0` e `@ngx-smz/core` `21.10.0`. O resumo do kit está no [CHANGELOG da raiz](../../CHANGELOG.md) e o do core no [CHANGELOG do core](../ngx-smz-ui/CHANGELOG.md); o detalhe de cada pré-release continua abaixo, em "Histórico das pré-releases".
+
+### Adicionado
+
+- **Casca no contrato de tema**: tokens `layout.*` e `layoutErrors.*` (topbar, sidebar, menu lateral, horizontal e slim, rodapé, máscara, tipografia do conteúdo, raiz do documento, loader e páginas de erro). O padrão de cada token reproduz o valor que estava fixo.
+- **Modos de menu** `horizontal` e `slim` e largura da sidebar pela configuração: `.withMenu({ menuMode, sidebarWidth, sidebarSlimWidth })`. Os painéis do menu horizontal e do slim ficam dentro da viewport, e a barra horizontal rola quando os grupos não cabem.
+- **Slots** `headerExtras` (e as variantes `headerExtrasLandscape`/`headerExtrasPortrait`) e `footerExtras` por `ng-template smzTemplate`.
+- **Topbar**: nome do usuário e mensagem no perfil (`username`, `profileMessage`), sino de notificações do core (`showNotifications`), `showPageTitle`, `showSeparator`, `showCaret` no perfil e `showThemeEditor` (botão do editor de tema do core).
+- **Rodapé**: texto livre dos dois lados (`leftSideText`, `rightSideText`) e imagens de marca (`rightSideImages`, `rightSideImageStyleClass`).
+- **Loader, toast e assistência montados pela casca**, só quando pedidos: `.withLoader()`, `.withToast()`, `.withAssistance()`. Com `.withLoader()` o loader acompanha o carregamento global do core; `LayoutLoaderService` soma as fontes (`initial`, `explicit`, `global`).
+- **Layout por rota**: `data.layout` com `mode` (`full`, `menu-only`, `topbar-only`, `none`), `hideFooter`, `contentPadding` e `contentStyleClass`.
+- **Galeria**: `SMZ_LAYOUT_GALLERY_ENTRIES` registra as peças da casca na galeria de referência do core; `resources/layout/gallery-stage.scss` para mostrar a galeria fora de `<app-layout>`.
+
+### Alterado (pode exigir ajuste no app)
+
+- **`peerDependencies`**: entram `@ngx-smz/ui-kit` e `@ngx-smz/core` (`>=21.10.0-0 <22.0.0`) e `@ngxs/store` (`>=21.0.0 <22.0.0`, a casca importa a `Store`). A `21.2.1` não declarava peers.
+- **PrimeNG removido**: a casca usa os componentes do `@ngx-smz/ui-kit`.
+- **`.layout-main`** usa `flex: 1 1 0` (antes `1 1 auto`): um filho com `height: 100%` passa a ocupar a área de conteúdo inteira.
+- **Vocabulário antigo** (`--surface-a`…`--surface-f`, `--surface-ground`, `--surface-section` em `legacy-layout.scss`) segue o tema e o modo escuro; no claro, `--surface-ground` passa de `#f1f5f9` para a superfície 0 do tema (`#f8fafc` no preset padrão). A casca não lê mais variáveis legadas.
+- **Menu**: folha com `items: []` é tratada como link, não como grupo; `queryParams` de item viram parâmetros de matriz, como nos layouts do core; o grupo ativo do menu horizontal é calculado a partir do destino completo do `routerLink`.
+- **Gaveta do menu horizontal** abaixo de 992px começa abaixo da topbar; o popup do perfil abre abaixo da topbar; o botão "⋮" só aparece com itens.
+- **Antes da primeira navegação** a casca respeita `data.layout` da rota inicial (antes caía em `mode: 'full'`).
+- `provideSmzLayoutLogging()` é opcional (sem ele o log fica desligado).
+- Com o editor de tema acoplado, topbar, sidebar, barra horizontal e assistência recuam a largura do painel.
+
+### Corrigido
+
+- **[varejo-101-dark-inicial] `darkTheme: true` no valor inicial de `withLayout` era ignorado** (smarza/ng-smz#101). O `LayoutService` só aplicava o modo nas mudanças seguintes do signal, então um app que restaura `darkTheme: true` do storage abria claro, com o alternador da topbar no estado "escuro". Agora o primeiro valor com `darkTheme: true` aplica o modo escuro sem transição (a classe `app-dark` no `<html>`, a mesma do alternador); as mudanças seguintes mantêm a transição. Sem `darkTheme`, o primeiro valor não mexe no documento (o modo claro pode vir do `SmzThemeService` ou do `index.html`). Cena nova `layout-shell` › `dark-initial` na galeria e `e2e/layout/shell-dark-initial.spec.ts`.
+
+### Depreciado
+
+- `<app-configurator>`, `<app-floating-configurator>` e `Topbar.showConfigurator`: use `SmzUiBuilder.enableThemeEditor()` com `Topbar.showThemeEditor`, e `SmzUiBuilder.enableEndUserTheme()` com `<smz-end-user-theme-panel />`.
+- Os layouts `athena`, `new-athena` e `hephaestus` do core, `legacy-layout.scss` e as variáveis legadas saem na 22.0; a substituição é `<app-layout>`.
+
+### Como atualizar
+
+1. Atualize os três pacotes juntos para `21.10.0` e instale `@ngxs/store` se o app ainda não tiver (passos do kit no [CHANGELOG da raiz](../../CHANGELOG.md), "Como atualizar").
+2. Siga `docs/design-system/migracao-layout.md` para trocar os layouts do core por `<app-layout>`: configuração campo a campo, slots, dados de rota, estilos e o que muda de propósito.
+3. Converta o tema com `npx smz-theme migrate <theme.css>`; as sobrescritas da casca viram tokens `layout.*` (`npx smz-theme migrate --overrides <folha.scss>`).
+4. Referência para agentes: `node_modules/@ngx-smz/ui-kit/AI.md`.
+
+### Histórico das pré-releases
+
+As entradas abaixo são as pré-releases que compõem a `21.10.0`, da mais nova para a mais antiga.
+
 ### 21.10.0-next.38 — painéis do menu horizontal e do slim dentro da viewport (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor.
@@ -170,6 +217,11 @@ Relatos da validação no app consumidor (smarza/ng-smz#101):
 ### Alterado
 
 - **Tipagens (sem mudança de comportamento, ng-smz#61)**: `LoggingService`/`ScopedLogger` recebem `message?: unknown, ...optionalParams: unknown[]` em vez de `any`; `provideSmzUILayout` passa a ter uma única assinatura com `resolveHasClaim` opcional (mesmas chamadas); `LayoutService.overlayOpen$` é `Observable<null>`; `AppLayout.menuOutsideClickListener` é `(() => void) | null`. Membros sem modificador ganham `public`.
+[21.2.1] - 2026-10-23
+
+### Alterado
+
+- Versão publicada junto com `@ngx-smz/core` `21.8.1`. Sem mudanças funcionais no layout.
 
 [21.2.0] - 2026-09-09
 

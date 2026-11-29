@@ -176,6 +176,132 @@ describe('defineSmzTheme', () => {
   });
 });
 
+describe('precedência entre a raiz da camada e os modos (smarza/ng-smz#101, varejo-101-precedencia)', () => {
+  const SORTED = 'table.header.sorted.color';
+  const VAR = '--smz-table-header-sorted-color';
+  const value = (definition: Parameters<typeof defineSmzTheme>[0]): { light: string; dark: string } => {
+    const theme = defineSmzTheme(definition);
+
+    return { light: smzLiteralTokenValue(theme, SORTED, 'light'), dark: smzLiteralTokenValue(theme, SORTED, 'dark') };
+  };
+
+  it('raiz + dark na mesma definição: o dark vence no modo escuro, qualquer que seja a ordem das chaves', () => {
+    const rootFirst = { components: { table: { header: { sorted: { color: '#111111' } } }, dark: { table: { header: { sorted: { color: '#eeeeee' } } } } } };
+    const darkFirst = { components: { dark: { table: { header: { sorted: { color: '#eeeeee' } } } }, table: { header: { sorted: { color: '#111111' } } } } };
+    for (const definition of [rootFirst, darkFirst]) {
+      expect(value(definition)).toEqual({ light: '#111111', dark: '#eeeeee' });
+      const blocks = smzThemeCssBlocks(defineSmzTheme(definition));
+      expect(blocks.light[VAR]).toBe('#111111');
+      expect(blocks.dark[VAR]).toBe('#eeeeee');
+    }
+  });
+
+  it('raiz + light na mesma definição: o light vence no modo claro, a raiz vale no escuro', () => {
+    const definition = { components: { light: { table: { header: { sorted: { color: '#222222' } } } }, table: { header: { sorted: { color: '#111111' } } } } };
+    expect(value(definition)).toEqual({ light: '#222222', dark: '#111111' });
+  });
+
+  it('só a raiz: vale nos dois modos', () => {
+    expect(value({ components: { table: { header: { sorted: { color: '#111111' } } } } })).toEqual({ light: '#111111', dark: '#111111' });
+  });
+
+  it('só dark: o modo claro segue o padrão do catálogo', () => {
+    const fallback = smzLiteralTokenValue(SMZ_DEFAULT_THEME, SORTED, 'light');
+    expect(value({ components: { dark: { table: { header: { sorted: { color: '#eeeeee' } } } } } })).toEqual({ light: fallback, dark: '#eeeeee' });
+  });
+
+  it('vale também para a camada semântica', () => {
+    const theme = defineSmzTheme({ semantic: { dark: { color: { surface: { 0: '#17212f' } } }, color: { surface: { 0: '#fafafa' } } } });
+    expect(smzLiteralTokenValue(theme, 'color.surface.0', 'light')).toBe('#fafafa');
+    expect(smzLiteralTokenValue(theme, 'color.surface.0', 'dark')).toBe('#17212f');
+  });
+
+  it('extends: a raiz do filho sobrescreve o modo do pai nos dois modos', () => {
+    const parent = defineSmzTheme({ components: { dark: { table: { header: { sorted: { color: '#eeeeee' } } } } } });
+    const child = defineSmzTheme({ extends: parent, components: { table: { header: { sorted: { color: '#111111' } } } } });
+    expect(smzLiteralTokenValue(child, SORTED, 'light')).toBe('#111111');
+    expect(smzLiteralTokenValue(child, SORTED, 'dark')).toBe('#111111');
+  });
+
+  it('extends: o modo do filho sobrescreve só aquele modo da raiz do pai', () => {
+    const parent = defineSmzTheme({ components: { table: { header: { sorted: { color: '#111111' } } } } });
+    const child = defineSmzTheme({ extends: parent, components: { dark: { table: { header: { sorted: { color: '#eeeeee' } } } } } });
+    expect(smzLiteralTokenValue(child, SORTED, 'light')).toBe('#111111');
+    expect(smzLiteralTokenValue(child, SORTED, 'dark')).toBe('#eeeeee');
+  });
+
+  it('extends: raiz + dark no filho sobre um pai com os dois', () => {
+    const parent = defineSmzTheme({ components: { table: { header: { sorted: { color: '#000001' } } }, dark: { table: { header: { sorted: { color: '#000002' } } } } } });
+    const child = defineSmzTheme({ extends: parent, components: { dark: { table: { header: { sorted: { color: '#eeeeee' } } } }, table: { header: { sorted: { color: '#111111' } } } } });
+    expect(smzLiteralTokenValue(child, SORTED, 'light')).toBe('#111111');
+    expect(smzLiteralTokenValue(child, SORTED, 'dark')).toBe('#eeeeee');
+  });
+});
+
+describe('escopo com modo fixo (smarza/ng-smz#101, varejo-101-escopo-claro)', () => {
+  const SCOPE = '[data-smz-theme-scope="s"]';
+  const declarations = (css: string): Record<string, string> => {
+    const body = css.match(/^\[data-smz-theme-scope="s"\] \{\n([\s\S]*?)\n\}/)?.[1] ?? '';
+
+    return Object.fromEntries(body.split('\n').map((line) => line.trim().replace(/;$/, '').split(/:\s(.*)/s).slice(0, 2) as [string, string]));
+  };
+  const channels = (theme: ReturnType<typeof defineSmzTheme>, path: string, mode: 'light' | 'dark'): string => smzToChannels(smzParseColor(smzLiteralTokenValue(theme, path, mode)) ?? { r: 0, g: 0, b: 0, a: 0 });
+
+  it('escopo claro: um bloco só no escopo, com os valores claros do que muda entre os modos e os aliases', () => {
+    const theme = defineSmzTheme({});
+    const css = smzThemeToCss(theme, { scope: SCOPE, mode: 'light' });
+    expect(css).not.toContain('data-smz-mode');
+    expect(css.match(/\{/g)).toHaveLength(1);
+    const values = declarations(css);
+    expect(values['--smz-color-surface-1']).toBe(channels(theme, 'color.surface.1', 'light'));
+    expect(values['--smz-color-fg']).toBe(channels(theme, 'color.fg.default', 'light'));
+    expect(values['--smz-fg']).toBe('rgb(var(--smz-color-fg))');
+    expect(values['--smz-primary']).toBe('rgb(var(--smz-color-primary))');
+    // Igual nos dois modos e sem mudança no tema: continua vindo da raiz.
+    expect(values['--smz-radius-control']).toBeUndefined();
+    expect(values['--smz-color-danger']).toBeUndefined();
+  });
+
+  it('escopo escuro: os valores escuros, no mesmo bloco do escopo (vence a raiz clara)', () => {
+    const theme = defineSmzTheme({});
+    const values = declarations(smzThemeToCss(theme, { scope: SCOPE, mode: 'dark' }));
+    expect(values['--smz-color-surface-1']).toBe(channels(theme, 'color.surface.1', 'dark'));
+    expect(values['--smz-color-primary']).toBe(channels(theme, 'color.primary.default', 'dark'));
+    expect(values['--smz-surface-1']).toBe('rgb(var(--smz-color-surface-1))');
+  });
+
+  it('leva as sobrescritas do tema naquele modo, inclusive de componente e o que vale nos dois modos', () => {
+    const theme = defineSmzTheme({
+      semantic: { radius: { control: '0' } },
+      components: { table: { header: { sorted: { color: '#111111' } } }, dark: { table: { header: { sorted: { color: '#eeeeee' } } } } },
+    });
+    const light = declarations(smzThemeToCss(theme, { scope: SCOPE, mode: 'light' }));
+    const dark = declarations(smzThemeToCss(theme, { scope: SCOPE, mode: 'dark' }));
+    expect(light['--smz-table-header-sorted-color']).toBe('#111111');
+    expect(dark['--smz-table-header-sorted-color']).toBe('#eeeeee');
+    expect(light['--smz-radius-control']).toBe('0');
+    expect(dark['--smz-radius-control']).toBe('0');
+  });
+
+  it('redeclara o que depende de uma variável que muda entre os modos', () => {
+    const values = declarations(smzThemeToCss(defineSmzTheme({ components: { button: { solid: { primary: { background: '{color.primary.default}' } } } } }), { scope: SCOPE, mode: 'light' }));
+    expect(values['--smz-button-solid-primary-background']).toBe('var(--smz-primary)');
+  });
+
+  it('é bem menor que o conjunto completo do modo', () => {
+    const theme = defineSmzTheme({});
+    const small = Object.keys(declarations(smzThemeToCss(theme, { scope: SCOPE, mode: 'light' }))).length;
+    const full = Object.keys(declarations(smzThemeToCss(theme, { scope: SCOPE, mode: 'light', full: true }))).length;
+    expect(small).toBeGreaterThan(0);
+    expect(small).toBeLessThan(full / 2);
+  });
+
+  it('sem modo, o escopo segue o modo da raiz como antes', () => {
+    const css = smzThemeToCss(defineSmzTheme({ semantic: { radius: { control: '0' } } }), { scope: SCOPE });
+    expect(css).toBe(`${SCOPE} {\n  --smz-radius-control: 0;\n}\n`);
+  });
+});
+
 describe('tokens de componente', () => {
   it('o preset padrão não declara token de componente: vale o fallback do utilitário', () => {
     const css = smzThemeToCss(SMZ_DEFAULT_THEME, { full: true });

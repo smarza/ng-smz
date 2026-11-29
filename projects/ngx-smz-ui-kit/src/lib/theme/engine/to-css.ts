@@ -190,12 +190,42 @@ export interface SmzThemeCssOptions {
   full?: boolean;
   /** Seletor de escopo: aplica o tema a um contêiner em vez de `:root`. */
   scope?: string;
+  /**
+   * Só com `scope`: modo fixo do escopo (`smzThemeMode` da diretiva). O escopo passa a declarar os valores desse modo
+   * em um bloco só, que vence o modo da raiz nos dois sentidos (escopo claro em app escuro e escopo escuro em app claro).
+   */
+  mode?: SmzThemeMode;
+}
+
+/**
+ * Declarações de um escopo com modo fixo. Sem `full`, entra o que pode chegar da raiz com outro valor: toda variável
+ * cujo valor muda entre os modos, o que o tema muda em relação ao preset padrão e, como em todo escopo, as variáveis
+ * que dependem delas (uma `var(--…)` herdada da raiz chega resolvida no modo da raiz). O que vale igual nos dois
+ * modos e o tema não muda continua vindo da raiz pela cascata, como no escopo sem modo.
+ */
+function fixedModeDeclarations(theme: SmzTheme, mode: SmzThemeMode, full: boolean): Declarations {
+  const all = desired(theme);
+  const own = all[mode];
+  if (full) return { ...own };
+  const other = all[mode === 'dark' ? 'light' : 'dark'];
+  const changed = smzThemeCssBlocks(theme);
+  const picked: Declarations = {};
+  for (const [name, value] of Object.entries(own)) {
+    if (other[name] !== value || name in changed.light || name in changed.dark) picked[name] = value;
+  }
+
+  return withDependents(picked, own);
 }
 
 /** CSS (variáveis `--smz-*`) de um tema. */
 export function smzThemeToCss(theme: SmzTheme, options: SmzThemeCssOptions = {}): string {
   const blocks = smzThemeCssBlocks(theme, { full: options.full });
   const scope = options.scope;
+  const density = (level: string): string => (scope == null ? `:root[data-smz-density='${level}']` : `${scope}[data-smz-density='${level}'], :root[data-smz-density='${level}'] ${scope}`);
+  const densityBlocks = Object.entries(blocks.density).map(([level, declarations]) => block(density(level), declarations ?? {}));
+  if (scope != null && options.mode != null) {
+    return [block(scope, fixedModeDeclarations(theme, options.mode, options.full === true)), ...densityBlocks].filter(Boolean).join('\n');
+  }
   if (scope != null && !options.full) {
     const all = desired(theme);
     blocks.light = withDependents(blocks.light, all.light);
@@ -207,11 +237,6 @@ export function smzThemeToCss(theme: SmzTheme, options: SmzThemeCssOptions = {})
   const dark = scope == null
     ? SMZ_DARK_ROOT_SELECTORS.join(',\n')
     : [...SMZ_DARK_ROOT_SELECTORS.map((root) => `${root} ${scope}`), `${scope}[data-smz-mode='dark']`].join(',\n');
-  const density = (level: string): string => (scope == null ? `:root[data-smz-density='${level}']` : `${scope}[data-smz-density='${level}'], :root[data-smz-density='${level}'] ${scope}`);
 
-  return [
-    block(base, blocks.light),
-    block(dark, blocks.dark),
-    ...Object.entries(blocks.density).map(([level, declarations]) => block(density(level), declarations ?? {})),
-  ].filter(Boolean).join('\n');
+  return [block(base, blocks.light), block(dark, blocks.dark), ...densityBlocks].filter(Boolean).join('\n');
 }

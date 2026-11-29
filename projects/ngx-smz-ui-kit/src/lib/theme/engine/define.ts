@@ -1,5 +1,5 @@
 import { SMZ_TOKENS, smzFindToken } from '../catalog/catalog';
-import { SmzTokenLayer } from '../catalog/token.models';
+import { SmzThemeMode, SmzTokenLayer } from '../catalog/token.models';
 import { SMZ_THEME_MODES, SmzComponentDefaults, SmzTheme, SmzThemeDefinition, SmzTokenOverride } from './theme.models';
 
 const REFERENCE = /\{([^{}]+)\}/g;
@@ -15,15 +15,26 @@ interface Tree {
 
 const MODE_KEYS = new Set<string>(SMZ_THEME_MODES);
 
-function collect(tree: Tree | undefined, layer: SmzTokenLayer, prefix: string, modes: readonly ('light' | 'dark')[], into: Record<string, SmzTokenOverride>, problems: string[]): void {
-  for (const [key, node] of Object.entries(tree ?? {})) {
-    if (prefix === '' && MODE_KEYS.has(key)) {
-      collect(node as Tree, layer, '', [key as 'light' | 'dark'], into, problems);
-      continue;
-    }
+/**
+ * Achata uma camada do tema em `into`. Primeiro a raiz da camada (vale nos dois modos), depois os blocos `light` e
+ * `dark`, qualquer que seja a ordem das chaves no objeto: dentro de uma definição, o valor de um modo vence o valor
+ * da raiz da camada naquele modo.
+ */
+function collect(tree: Tree | undefined, layer: SmzTokenLayer, into: Record<string, SmzTokenOverride>, problems: string[]): void {
+  const entries = Object.entries(tree ?? {});
+  walk(entries.filter(([key]) => !MODE_KEYS.has(key)), layer, '', SMZ_THEME_MODES, into, problems);
+  for (const mode of SMZ_THEME_MODES) {
+    const node = tree?.[mode];
+    if (node != null && typeof node === 'object') walk(Object.entries(node as Tree), layer, '', [mode], into, problems);
+    else if (node != null) problems.push(`"${mode}" na camada ${layer} precisa ser um objeto de tokens`);
+  }
+}
+
+function walk(entries: [string, unknown][], layer: SmzTokenLayer, prefix: string, modes: readonly SmzThemeMode[], into: Record<string, SmzTokenOverride>, problems: string[]): void {
+  for (const [key, node] of entries) {
     const path = prefix === '' ? key : `${prefix}.${key}`;
     if (node != null && typeof node === 'object') {
-      collect(node as Tree, layer, path, modes, into, problems);
+      walk(Object.entries(node as Tree), layer, path, modes, into, problems);
       continue;
     }
     if (node == null) continue;
@@ -85,9 +96,9 @@ export function defineSmzTheme(definition: SmzThemeDefinition): SmzTheme {
   const parent = definition.extends ?? SMZ_DEFAULT_THEME;
   const own: Record<string, SmzTokenOverride> = {};
   const problems: string[] = [];
-  collect(definition.primitive as Tree | undefined, 'primitive', '', SMZ_THEME_MODES, own, problems);
-  collect(definition.semantic as Tree | undefined, 'semantic', '', SMZ_THEME_MODES, own, problems);
-  collect(definition.components as Tree | undefined, 'component', '', SMZ_THEME_MODES, own, problems);
+  collect(definition.primitive as Tree | undefined, 'primitive', own, problems);
+  collect(definition.semantic as Tree | undefined, 'semantic', own, problems);
+  collect(definition.components as Tree | undefined, 'component', own, problems);
   checkReferences(own, problems);
   if (problems.length > 0) throw new Error(`defineSmzTheme(${definition.name ?? 'tema'}): ${problems.join('; ')}`);
 

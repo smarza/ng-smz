@@ -77,6 +77,7 @@ export class LayoutService {
 
   public transitionComplete = signal<boolean>(false);
 
+  /** Falso até o primeiro valor do signal de `withLayout`, que é aplicado sem transição. */
   private initialized = false;
 
   constructor() {
@@ -89,9 +90,14 @@ export class LayoutService {
 
     effect(() => {
       const config = this.layoutConfig();
+      if (!config) return;
 
-      if (!this.initialized || !config) {
+      if (!this.initialized) {
         this.initialized = true;
+        // Valor inicial do signal de `withLayout` (por exemplo `darkTheme: true` restaurado do storage): aplica o modo
+        // escuro sem transição, com as mesmas classes do alternador da topbar. Sem `darkTheme`, o documento fica como
+        // está: o modo claro inicial pode vir de outro dono (o `SmzThemeService` do kit ou o `index.html` do app).
+        if (config.darkTheme === true) this.toggleDarkMode(config);
         return;
       }
 

@@ -27,7 +27,7 @@ Os três layouts estão marcados com `@deprecated` (JSDoc) e, em modo de desenvo
 npm install @ngx-smz/ui-kit @ngx-smz/core @ngx-smz/layout
 ```
 
-`@ngx-smz/layout` exige `@ngx-smz/ui-kit` e `@ngx-smz/core` em `>=21.10.0-0`.
+`@ngx-smz/layout` exige `@ngx-smz/ui-kit` e `@ngx-smz/core` em `>=21.10.0-0 <22.0.0` (os três na mesma versão, `21.10.0` ou mais nova da linha 21) e `@ngxs/store` `>=21.0.0 <22.0.0`.
 
 Depois do `npm install` de uma versão nova das bibliotecas, reinicie o `ng serve` que estiver rodando: um servidor de desenvolvimento que já estava no ar continua servindo o JavaScript anterior da biblioteca (o CSS atualiza), o que dá resultado falso ao conferir uma correção.
 
