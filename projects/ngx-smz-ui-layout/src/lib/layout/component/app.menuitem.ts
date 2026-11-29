@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, ElementRef, HostBinding, Injector, Input, OnInit, OnDestroy, afterNextRender, inject } from '@angular/core';
 import { IsActiveMatchOptions, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Subscription } from 'rxjs';
@@ -145,6 +145,10 @@ export class AppMenuitem implements OnInit, OnDestroy {
 
   private readonly desktop = menuDesktopViewport();
 
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  private readonly injector = inject(Injector);
+
   private readonly subscriptions = new Subscription();
 
   private linkCache: { item: SmzUiMenuItem; routerLink: unknown; queryParams: unknown; link: MenuItemLink } | null = null;
@@ -186,6 +190,7 @@ export class AppMenuitem implements OnInit, OnDestroy {
       this.subscriptions.add(this.flyouts.close$.subscribe(() => {
         this.flyoutOpen = false;
       }));
+      this.subscriptions.add(this.flyouts.reposition$.subscribe(() => this.positionFlyout()));
     }
   }
 
@@ -206,6 +211,37 @@ export class AppMenuitem implements OnInit, OnDestroy {
     if (this.item.routerLink) {
       this.updateActiveStateFromRoute();
     }
+
+    if (this.root) {
+      // Painel aberto já na criação (`item.expanded`): o `left` depende do grupo desenhado.
+      afterNextRender(() => this.positionFlyout(), { injector: this.injector });
+    }
+  }
+
+  /**
+   * Menu horizontal: alinha o painel do grupo da raiz à borda esquerda do grupo, descontada a rolagem da barra. O
+   * painel tem como referência a barra (`.layout-sidebar`), fora da área que rola, para não ser cortado por ela
+   * (`_menu.scss`); o grupo é medido nessa mesma referência, desfeita a escala de um `transform` (palco da galeria).
+   * Nos outros modos o `left` em linha sai.
+   */
+  public positionFlyout(): void {
+    const panel = this.host.nativeElement.querySelector<HTMLElement>(':scope > ul');
+    if (panel == null) {
+      return;
+    }
+
+    const reference = this.host.nativeElement.offsetParent as HTMLElement | null;
+    if (!this.root || !this.flyout || reference == null) {
+      panel.style.removeProperty('left');
+      return;
+    }
+
+    // Posição visível do grupo (já descontada a rolagem), com fração de pixel, na escala de layout da referência.
+    const box = reference.getBoundingClientRect();
+    const scale = reference.offsetWidth > 0 ? box.width / reference.offsetWidth : 1;
+    const left = (this.host.nativeElement.getBoundingClientRect().left - box.left) / (scale || 1) - reference.clientLeft;
+
+    panel.style.left = `${left}px`;
   }
 
   /**
@@ -263,6 +299,7 @@ export class AppMenuitem implements OnInit, OnDestroy {
 
       if (this.flyout) {
         this.flyoutOpen = !this.flyoutOpen;
+        this.positionFlyout();
       }
     }
     else if (this.insideFlyout) {

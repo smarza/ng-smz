@@ -35,7 +35,9 @@ interface ShellScene {
  * As cenas `content` e `preloader` não usam `<app-layout>`: mostram o CSS global da casca que nenhuma peça desenha
  * (`.card` e a tipografia de `_typography.scss`; a tela de pré-carregamento de `_preloading.scss`), dentro de uma
  * caixa com o mesmo atributo do palco. A cena `content-body` acrescenta o que `body` recebe em um app com a casca
- * (`layout.lineHeight`); nas demais o palco herda a altura de linha da página da galeria.
+ * (`layout.lineHeight`); nas demais o palco herda a altura de linha da página da galeria. A cena `content-root` faz o
+ * mesmo com o tamanho de fonte que `html` recebe (`layout.root.fontSize`), na caixa marcada com
+ * `data-smz-gallery-layout-root`.
  */
 @Component({
   selector: 'smz-gallery-layout-shell-entry',
@@ -78,6 +80,18 @@ interface ShellScene {
                   <li>Outro item de lista</li>
                 </ul>
                 <div>Último texto solto do cartão.</div>
+              </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('content-root') {
+        <smz-gallery-section label="Conteúdo com o tamanho de fonte da raiz" [columns]="1">
+          <smz-gallery-case label="texto com layout.root.fontSize, que html recebe em um app com a casca (base de todo rem; a galeria não troca a raiz da página, a caixa faz esse papel)">
+            <div class="relative max-w-full overflow-hidden border border-ui-line p-8" data-smz-gallery-layout-stage data-smz-gallery-layout-root>
+              <div class="card">
+                <div>Texto no tamanho da raiz do documento: em um app com a casca, todo rem do app parte deste valor.</div>
+                <div>Por padrão ele segue text.md; um app com raiz própria fixa layout.root.fontSize no tema.</div>
               </div>
             </div>
           </smz-gallery-case>

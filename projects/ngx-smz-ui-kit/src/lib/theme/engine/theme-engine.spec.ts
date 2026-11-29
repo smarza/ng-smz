@@ -204,4 +204,22 @@ describe('tokens de componente', () => {
     const theme = defineSmzTheme({ base: { scale: 2 } });
     expect(smzThemeToCss(theme)).toContain('--smz-button-gap: 1rem;');
   });
+
+  describe('layout.root.fontSize (smarza/ng-smz#101)', () => {
+    it('o padrão segue text.md e não é declarado nem com raiz e escala próprias', () => {
+      const item = smzFindToken('layout.root.fontSize');
+      expect(item && smzTokenVarExpression(item)).toBe('var(--smz-layout-root-font-size, var(--smz-text-md))');
+      const blocks = smzThemeCssBlocks(defineSmzTheme({ base: { rootFontSize: 14, scale: 1.1 } }));
+      expect(blocks.light['--smz-layout-root-font-size']).toBeUndefined();
+    });
+
+    it('o valor do tema sai como está, sem a conversão de base.rootFontSize e base.scale', () => {
+      const px = smzThemeCssBlocks(defineSmzTheme({ base: { rootFontSize: 14 }, components: { layout: { root: { fontSize: '14px' } } } }));
+      expect(px.light['--smz-layout-root-font-size']).toBe('14px');
+      const rem = smzThemeCssBlocks(defineSmzTheme({ base: { rootFontSize: 14, scale: 2 }, components: { layout: { root: { fontSize: '0.875rem' } } } }));
+      expect(rem.light['--smz-layout-root-font-size']).toBe('0.875rem');
+      // As demais dimensões seguem convertidas.
+      expect(rem.light['--smz-text-md']).toBe('2rem');
+    });
+  });
 });

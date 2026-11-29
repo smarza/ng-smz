@@ -54,6 +54,7 @@ export const SMZ_COMPONENT_PROPERTIES: Record<string, { keys: SmzTailwindThemeKe
   height: { keys: ['height', 'minHeight'] },
   width: { keys: ['width', 'minWidth'] },
   minWidth: { keys: ['minWidth'], suffix: '-min' },
+  minHeight: { keys: ['minHeight'], suffix: '-min' },
   maxWidth: { keys: ['maxWidth'], suffix: '-max' },
   maxHeight: { keys: ['maxHeight'], suffix: '-max' },
   size: { keys: ['size', 'width', 'height'], suffix: '-size' },

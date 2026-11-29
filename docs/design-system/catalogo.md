@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1606 | 71 |
-| Total | 2248 | |
+| Componente | 1620 | 71 |
+| Total | 2262 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -61,7 +61,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`input`](#c-input) | 21 | `input` |
 | [`inputMask`](#c-input-mask) | 13 | `input-mask` |
 | [`inputNumber`](#c-input-number) | 22 | `input-number` |
-| [`layout`](#c-layout) | 89 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`layout`](#c-layout) | 103 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
 | [`login`](#c-login) | 4 | `login` |
@@ -1880,10 +1880,11 @@ Galeria: `input-number`. Tokens: 22.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 89.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 103.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
+| `layout.root.fontSize` | `--smz-layout-root-font-size` | dimension | `{text.md}` | Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa. |
 | `layout.fontFamily` | `--smz-layout-font-family` | fontFamily | `'Lato', sans-serif` | Família de fonte da casca, aplicada em `body`. |
 | `layout.lineHeight` | `--smz-layout-line-height` | number | `1.2` | Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. |
 | `layout.duration` | `--smz-layout-duration` | duration | `0.2s` | Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu. |
@@ -1898,6 +1899,8 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.topbar.brand.fontWeight` | `--smz-layout-topbar-brand-font-weight` | fontWeight | `500` | Peso de fonte do logotipo e do nome do app na topbar. |
 | `layout.topbar.brand.color` | `--smz-layout-topbar-brand-color` | color | `{color.fg.default}` | Texto do logotipo e do nome do app na topbar. |
 | `layout.topbar.brand.radius` | `--smz-layout-topbar-brand-radius` | dimension | `{radius.card}` | Raio do link do logotipo na topbar (aparece no contorno de foco). |
+| `layout.topbar.brand.logo.maxHeight` | `--smz-layout-topbar-brand-logo-max-height` | dimension | `2.25rem` | Altura máxima da imagem do logotipo (`logoPath`) na topbar. |
+| `layout.topbar.brand.logo.minHeight` | `--smz-layout-topbar-brand-logo-min-height` | dimension | `2rem` | Altura mínima da imagem do logotipo (`logoPath`) na topbar. |
 | `layout.topbar.title.fontSize` | `--smz-layout-topbar-title-font-size` | dimension | `1.25rem` | Tamanho de fonte do título da página na topbar. |
 | `layout.topbar.title.fontWeight` | `--smz-layout-topbar-title-font-weight` | fontWeight | `500` | Peso de fonte do título da página na topbar. |
 | `layout.topbar.title.color` | `--smz-layout-topbar-title-color` | color | `{color.fg.default}` | Texto do título da página na topbar. |
@@ -1910,9 +1913,11 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.topbar.action.icon.fontSize` | `--smz-layout-topbar-action-icon-font-size` | dimension | `1.25rem` | Tamanho do ícone de uma ação da topbar. |
 | `layout.topbar.action.label.fontSize` | `--smz-layout-topbar-action-label-font-size` | dimension | `1rem` | Tamanho de fonte do rótulo de uma ação da topbar (visível só no menu móvel, onde o ícone usa o mesmo tamanho). |
 | `layout.topbar.avatar.radius` | `--smz-layout-topbar-avatar-radius` | dimension | `{radius.pill}` | Raio do avatar de perfil na topbar. |
+| `layout.topbar.avatar.size` | `--smz-layout-topbar-avatar-size` | dimension | `2rem` | Largura e altura do avatar de perfil na topbar. |
 | `layout.topbar.profile.fontSize` | `--smz-layout-topbar-profile-font-size` | dimension | `{text.md}` | Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. |
 | `layout.topbar.profile.fontWeight` | `--smz-layout-topbar-profile-font-weight` | fontWeight | `500` | Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. |
-| `layout.topbar.profile.color` | `--smz-layout-topbar-profile-color` | color | `{color.fg.default}` | Texto da mensagem e do nome do usuário ao lado do perfil na topbar. |
+| `layout.topbar.profile.color` | `--smz-layout-topbar-profile-color` | color | `{color.fg.default}` | Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`). |
+| `layout.topbar.profile.icon.fontSize` | `--smz-layout-topbar-profile-icon-font-size` | dimension | `{layout.topbar.action.icon.fontSize}` | Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele). |
 | `layout.sidebar.width` | `--smz-layout-sidebar-width` | dimension | `20rem` | Largura da sidebar; no menu estático, a área principal recua essa largura mais a margem. |
 | `layout.sidebar.background` | `--smz-layout-sidebar-background` | color | `{color.surface.2}` | Fundo da sidebar. |
 | `layout.sidebar.radius` | `--smz-layout-sidebar-radius` | dimension | `{radius.card}` | Raio da sidebar. |
@@ -1920,6 +1925,8 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.sidebar.overlay.duration` | `--smz-layout-sidebar-overlay-duration` | duration | `0.4s` | Duração do deslize da sidebar em modo overlay e no menu móvel. |
 | `layout.sidebar.slim.width` | `--smz-layout-sidebar-slim-width` | dimension | `6rem` | Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem. |
 | `layout.sidebar.horizontal.height` | `--smz-layout-sidebar-horizontal-height` | dimension | `4rem` | Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. |
+| `layout.sidebar.horizontal.paddingX` | `--smz-layout-sidebar-horizontal-padding-x` | dimension | `2rem` | Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo. |
+| `layout.sidebar.horizontal.shadow` | `--smz-layout-sidebar-horizontal-shadow` | shadow | `none` | Sombra da barra do menu horizontal. |
 | `layout.menu.group.fontSize` | `--smz-layout-menu-group-font-size` | dimension | `0.857rem` | Tamanho de fonte do título de um grupo do menu lateral. |
 | `layout.menu.group.fontWeight` | `--smz-layout-menu-group-font-weight` | fontWeight | `700` | Peso de fonte do título de um grupo do menu lateral. |
 | `layout.menu.group.color` | `--smz-layout-menu-group-color` | color | `{color.fg.default}` | Texto do título de um grupo do menu lateral. |
@@ -1931,6 +1938,11 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.menu.item.active.fontWeight` | `--smz-layout-menu-item-active-font-weight` | fontWeight | `700` | Peso de fonte do item do menu lateral da rota ativa. |
 | `layout.menu.item.toggler.fontSize` | `--smz-layout-menu-item-toggler-font-size` | dimension | `75%` | Tamanho da seta de um item do menu lateral com submenu. |
 | `layout.menu.submenu.radius` | `--smz-layout-menu-submenu-radius` | dimension | `{radius.card}` | Raio da lista de um submenu do menu lateral. |
+| `layout.menu.horizontal.gap` | `--smz-layout-menu-horizontal-gap` | dimension | `0.5rem` | Espaço entre os grupos da raiz na barra do menu horizontal. |
+| `layout.menu.horizontal.item.paddingX` | `--smz-layout-menu-horizontal-item-padding-x` | dimension | `1rem` | Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. |
+| `layout.menu.horizontal.item.paddingY` | `--smz-layout-menu-horizontal-item-padding-y` | dimension | `0.75rem` | Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. |
+| `layout.menu.horizontal.item.open.color` | `--smz-layout-menu-horizontal-item-open-color` | color | `{layout.menu.item.color}` | Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. |
+| `layout.menu.horizontal.submenu.minWidth` | `--smz-layout-menu-horizontal-submenu-min-width` | dimension | `15rem` | Largura mínima do painel de um grupo da raiz no menu horizontal. |
 | `layout.footer.background` | `--smz-layout-footer-background` | color | `transparent` | Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. |
 | `layout.footer.paddingX` | `--smz-layout-footer-padding-x` | dimension | `0` | Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). |
 | `layout.footer.paddingY` | `--smz-layout-footer-padding-y` | dimension | `1rem` | Espaçamento vertical interno do rodapé. |
@@ -1938,7 +1950,9 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.footer.borderColor` | `--smz-layout-footer-border-color` | color | `{color.line.default}` | Cor da linha superior do rodapé. |
 | `layout.footer.fontSize` | `--smz-layout-footer-font-size` | dimension | `{text.md}` | Tamanho de fonte da versão e do copyright no rodapé. |
 | `layout.footer.fontWeight` | `--smz-layout-footer-font-weight` | fontWeight | `500` | Peso de fonte da versão e do copyright no rodapé. |
+| `layout.paragraph.lineHeight` | `--smz-layout-paragraph-line-height` | number | `{text.leading}` | Altura de linha dos parágrafos (`p`) no conteúdo da casca. |
 | `layout.heading.fontWeight` | `--smz-layout-heading-font-weight` | fontWeight | `700` | Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. |
+| `layout.heading.lineHeight` | `--smz-layout-heading-line-height` | number | `{text.leading}` | Altura de linha dos títulos (h1 a h6) no conteúdo da casca. |
 | `layout.heading.color` | `--smz-layout-heading-color` | color | `{color.fg.default}` | Texto dos títulos (h1 a h6) no conteúdo da casca. |
 | `layout.heading.h1.fontSize` | `--smz-layout-heading-h1-font-size` | dimension | `2.5rem` | Tamanho de fonte do título de nível 1 (h1) no conteúdo da casca. |
 | `layout.heading.h2.fontSize` | `--smz-layout-heading-h2-font-size` | dimension | `2rem` | Tamanho de fonte do título de nível 2 (h2) no conteúdo da casca. |

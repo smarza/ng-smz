@@ -7,8 +7,14 @@
     transition: margin-left var(--smz-layout-duration, 0.2s);
 }
 
+/*
+ * Base flexível definida (`0`), como o `.layout-content-container` do `new-athena`: a altura esticada da área de conteúdo
+ * passa a valer como referência, e um filho com `height: 100%` ocupa a área toda (com `auto` ele ficava da altura do
+ * próprio conteúdo). O mínimo automático (`min-height: auto`) mantém o conteúdo alto crescendo a página, com o rodapé
+ * depois dele (smarza/ng-smz#101).
+ */
 .layout-main {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     padding-bottom: 2rem;
 }
 

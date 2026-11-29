@@ -16,6 +16,21 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### 21.10.0-next.36 — menu horizontal, raiz do documento, topbar e menu do `MenuHelperService` (smarza/ng-smz#101, épica ng-smz#89)
+
+Os três pacotes sobem para `21.10.0-next.36`. Relato do segundo app consumidor (layout `new-athena` com menu horizontal, oito grupos na raiz, `html` em 14px). As correções da casca (`varejo-101-menu-horizontal`, `varejo-101-raiz-14px`, `varejo-101-topbar`, `varejo-101-tipografia`) e a altura da área de conteúdo (`varejo-101-altura-conteudo`, `.layout-main` com `flex: 1 1 0`) estão no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); a do `MenuHelperService.bindNavigationMenuToSidebar` (`varejo-101-doc-sidebar`) e a tipagem de `SmzFormGroupBuilder` e `showPersistentDialog`, no [CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md).
+
+### Adicionado
+
+`@ngx-smz/ui-kit` (catálogo; padrão = o visual de hoje):
+
+- [varejo-101-menu-horizontal] `layout.sidebar.horizontal.paddingX` (`2rem`), `layout.sidebar.horizontal.shadow` (`none`), `layout.menu.horizontal.gap` (`0.5rem`), `layout.menu.horizontal.item.paddingX` (`1rem`), `layout.menu.horizontal.item.paddingY` (`0.75rem`), `layout.menu.horizontal.item.open.color` (`{layout.menu.item.color}`) e `layout.menu.horizontal.submenu.minWidth` (`15rem`).
+- [varejo-101-raiz-14px] `layout.root.fontSize` (`{text.md}`), lido por `html`. Campo novo `$unscaled` na definição de token (`token.models.ts`): a dimensão não passa pela conversão de `base.rootFontSize` e `base.scale` em `smzThemeToCss` (o valor do tema sai como está; o padrão, uma referência a `text.md`, segue a conversão do semântico). Specs novas em `theme-engine.spec.ts`.
+- [varejo-101-tipografia] `layout.paragraph.lineHeight` e `layout.heading.lineHeight` (`{text.leading}`).
+- [varejo-101-topbar] `layout.topbar.brand.logo.maxHeight` (`2.25rem`), `layout.topbar.brand.logo.minHeight` (`2rem`), `layout.topbar.profile.icon.fontSize` (`{layout.topbar.action.icon.fontSize}`) e `layout.topbar.avatar.size` (`2rem`). Propriedade nova `minHeight` em `SMZ_COMPONENT_PROPERTIES` (utilitário `min-h-ui-<nome>-min`).
+
+Cenas novas: `layout-menu-horizontal-overflow`, `layout-menu-horizontal-open-root`, `layout-shell-content-root`, `layout-topbar-profile-caret` (capturas win32 novas; as linux faltam, a gravar pelo workflow "E2E Demos (Playwright)" com `update_baselines`). Testes novos `e2e/layout/shell-horizontal-overflow.spec.ts` e `e2e/layout/shell-content-height.spec.ts`. Capturas regravadas de propósito pela contagem do catálogo (1606 para 1620 tokens de componente), nos modos claro e escuro: `smz-theme-editor`, `-saved`, `-tokens-color`, `-tokens-radius`, `-tokens-shadow`, `-tokens-duration` (win32 regravadas; as linux foram apagadas e precisam ser gravadas pelo workflow). Nenhuma outra captura muda.
+
 ### 21.10.0-next.35 — loader da casca durante as requisições (smarza/ng-smz#101, épica ng-smz#89)
 
 Os três pacotes sobem para `21.10.0-next.35`. A correção (m10-f16: com `.withLoader()`, o loader da casca segue o carregamento global do core, as fontes do `LayoutLoaderService` somam e, depois da carga inicial, o fundo é translúcido) está no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md); o core só acompanha a versão.

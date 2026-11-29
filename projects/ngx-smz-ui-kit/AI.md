@@ -279,6 +279,8 @@ When it is applied: the stored choice is read after bootstrap, in an app initial
 
 The reference gallery renders every component in every variant and state with the app's theme. It ships in `@ngx-smz/core`, not in the kit.
 
+After `npm install` of a new version of the libraries, restart a running `ng serve`: a dev server that was already running keeps serving the previous JavaScript of the library (the CSS updates), which gives false results when checking a fix.
+
 1. Check that the app's routes contain the gallery. If not, add:
 
 ```ts

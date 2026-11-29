@@ -6,6 +6,15 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+### 21.10.0-next.36 — menu do `MenuHelperService` no `appSidebar` (smarza/ng-smz#101)
+
+Os ids entre colchetes são os do relato do consumidor.
+
+### Corrigido
+
+- **[varejo-101-doc-sidebar] `MenuHelperService.bindNavigationMenuToSidebar(appSidebar)`.** O guia de migração dizia que, para apps que montam o menu com `setMenu`/`setMenuBuild`, o bind mantinha o signal da sidebar do `@ngx-smz/layout` atualizado; o código só mesclava o menu de navegação da autorização (`rbkUtils.authorization.navigationMenu`) ao que o signal já tinha, e o menu do app (`menu`) nunca era copiado: a barra ficava vazia. Agora, quando o app definiu o menu por `setMenu` ou `setMenuBuild`, o signal recebe uma cópia de `menu` (que já inclui o menu de navegação, sem mesclar de novo) a cada `setMenu` e a cada `rebuild()`, inclusive os disparados por `RemoteLoginSuccess` e `LocalLoginSuccess`; com `setMenuBuild`, a partir do primeiro `rebuild()` (antes dele o signal fica como está). App que nunca chamou `setMenu` nem `setMenuBuild`: exatamente como antes. Testes em `menu-helper-service.spec.ts` (os dois caminhos e os rebuilds de login).
+- **Tipagem (sem mudança em runtime).** `SmzFormGroupBuilder`, o tipo devolvido por `SmzFormBuilder.group()`, passa a sair na API pública (export nomeado em `smz-forms/public-api.ts`). `showPersistentDialog` ganha o genérico `TPayload` (padrão `unknown`) e a ação passa a ser `(payload: TPayload) => void`: uma ação com payload tipado é aceita sem `as unknown as (payload?: unknown) => void`. Uso em tempo de compilação em `smz-dialogs/utils/dialogs.spec.ts`.
+
 ### 21.10.0-next.35 — alinhamento de versão (smarza/ng-smz#101)
 
 Sem mudança no core: sobe junto com `@ngx-smz/ui-kit` e `@ngx-smz/layout` (m10-f16, o loader da casca segue `ApplicationSelectors.globalIsLoading`; detalhes no CHANGELOG do layout).

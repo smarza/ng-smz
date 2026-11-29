@@ -3426,6 +3426,10 @@ export interface SmzComponentsTheme {
     };
   };
   layout?: {
+    root?: {
+      /** Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa. Padrão: `{text.md}`. Variável CSS: `--smz-layout-root-font-size`. */
+      fontSize?: string;
+    };
     /** Família de fonte da casca, aplicada em `body`. Padrão: `'Lato', sans-serif`. Variável CSS: `--smz-layout-font-family`. */
     fontFamily?: string;
     /** Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam. Padrão: `1.2`. Variável CSS: `--smz-layout-line-height`. */
@@ -3462,6 +3466,12 @@ export interface SmzComponentsTheme {
         color?: string;
         /** Raio do link do logotipo na topbar (aparece no contorno de foco). Padrão: `{radius.card}`. Variável CSS: `--smz-layout-topbar-brand-radius`. */
         radius?: string;
+        logo?: {
+          /** Altura máxima da imagem do logotipo (`logoPath`) na topbar. Padrão: `2.25rem`. Variável CSS: `--smz-layout-topbar-brand-logo-max-height`. */
+          maxHeight?: string;
+          /** Altura mínima da imagem do logotipo (`logoPath`) na topbar. Padrão: `2rem`. Variável CSS: `--smz-layout-topbar-brand-logo-min-height`. */
+          minHeight?: string;
+        };
       };
       title?: {
         /** Tamanho de fonte do título da página na topbar. Padrão: `1.25rem`. Variável CSS: `--smz-layout-topbar-title-font-size`. */
@@ -3500,14 +3510,20 @@ export interface SmzComponentsTheme {
       avatar?: {
         /** Raio do avatar de perfil na topbar. Padrão: `{radius.pill}`. Variável CSS: `--smz-layout-topbar-avatar-radius`. */
         radius?: string;
+        /** Largura e altura do avatar de perfil na topbar. Padrão: `2rem`. Variável CSS: `--smz-layout-topbar-avatar-size`. */
+        size?: string;
       };
       profile?: {
         /** Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: `{text.md}`. Variável CSS: `--smz-layout-topbar-profile-font-size`. */
         fontSize?: string;
         /** Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: `500`. Variável CSS: `--smz-layout-topbar-profile-font-weight`. */
         fontWeight?: string;
-        /** Texto da mensagem e do nome do usuário ao lado do perfil na topbar. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-topbar-profile-color`. */
+        /** Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`). Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-topbar-profile-color`. */
         color?: string;
+        icon?: {
+          /** Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele). Padrão: `{layout.topbar.action.icon.fontSize}`. Variável CSS: `--smz-layout-topbar-profile-icon-font-size`. */
+          fontSize?: string;
+        };
       };
     };
     sidebar?: {
@@ -3530,6 +3546,10 @@ export interface SmzComponentsTheme {
       horizontal?: {
         /** Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela. Padrão: `4rem`. Variável CSS: `--smz-layout-sidebar-horizontal-height`. */
         height?: string;
+        /** Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo. Padrão: `2rem`. Variável CSS: `--smz-layout-sidebar-horizontal-padding-x`. */
+        paddingX?: string;
+        /** Sombra da barra do menu horizontal. Padrão: `none`. Variável CSS: `--smz-layout-sidebar-horizontal-shadow`. */
+        shadow?: string;
       };
     };
     menu?: {
@@ -3567,6 +3587,24 @@ export interface SmzComponentsTheme {
         /** Raio da lista de um submenu do menu lateral. Padrão: `{radius.card}`. Variável CSS: `--smz-layout-menu-submenu-radius`. */
         radius?: string;
       };
+      horizontal?: {
+        /** Espaço entre os grupos da raiz na barra do menu horizontal. Padrão: `0.5rem`. Variável CSS: `--smz-layout-menu-horizontal-gap`. */
+        gap?: string;
+        item?: {
+          /** Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. Padrão: `1rem`. Variável CSS: `--smz-layout-menu-horizontal-item-padding-x`. */
+          paddingX?: string;
+          /** Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. Padrão: `0.75rem`. Variável CSS: `--smz-layout-menu-horizontal-item-padding-y`. */
+          paddingY?: string;
+          open?: {
+            /** Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: `{layout.menu.item.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-open-color`. */
+            color?: string;
+          };
+        };
+        submenu?: {
+          /** Largura mínima do painel de um grupo da raiz no menu horizontal. Padrão: `15rem`. Variável CSS: `--smz-layout-menu-horizontal-submenu-min-width`. */
+          minWidth?: string;
+        };
+      };
     };
     footer?: {
       /** Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: `transparent`. Variável CSS: `--smz-layout-footer-background`. */
@@ -3586,9 +3624,15 @@ export interface SmzComponentsTheme {
       /** Peso de fonte da versão e do copyright no rodapé. Padrão: `500`. Variável CSS: `--smz-layout-footer-font-weight`. */
       fontWeight?: string;
     };
+    paragraph?: {
+      /** Altura de linha dos parágrafos (`p`) no conteúdo da casca. Padrão: `{text.leading}`. Variável CSS: `--smz-layout-paragraph-line-height`. */
+      lineHeight?: string;
+    };
     heading?: {
       /** Peso de fonte dos títulos (h1 a h6) no conteúdo da casca. Padrão: `700`. Variável CSS: `--smz-layout-heading-font-weight`. */
       fontWeight?: string;
+      /** Altura de linha dos títulos (h1 a h6) no conteúdo da casca. Padrão: `{text.leading}`. Variável CSS: `--smz-layout-heading-line-height`. */
+      lineHeight?: string;
       /** Texto dos títulos (h1 a h6) no conteúdo da casca. Padrão: `{color.fg.default}`. Variável CSS: `--smz-layout-heading-color`. */
       color?: string;
       h1?: {

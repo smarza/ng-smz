@@ -68,7 +68,12 @@ interface Desired {
 function declaresComponentToken(theme: SmzTheme, item: SmzCatalogToken, factor: number): boolean {
   if (theme.overrides[item.path] != null) return true;
 
-  return factor !== 1 && item.$type === 'dimension' && typeof item.$value === 'string' && /\drem\b/.test(item.$value);
+  return factor !== 1 && scaled(item) && typeof item.$value === 'string' && /\drem\b/.test(item.$value);
+}
+
+/** Dimensão que acompanha a raiz do app e a escala do tema (`$unscaled` fica de fora: o tamanho da raiz em si). */
+function scaled(item: SmzCatalogToken): boolean {
+  return item.$type === 'dimension' && item.$unscaled !== true;
 }
 
 /** O que cada variável CSS deve valer em cada modo para um tema. */
@@ -79,7 +84,7 @@ function desired(theme: SmzTheme): Desired {
     if (item.layer === 'primitive') continue;
     if (item.layer === 'component' && !declaresComponentToken(theme, item, factor)) continue;
     for (const mode of SMZ_THEME_MODES) {
-      const compiled = item.$type === 'dimension' ? scaleDimension(compile(theme, item, mode), factor) : compile(theme, item, mode);
+      const compiled = scaled(item) ? scaleDimension(compile(theme, item, mode), factor) : compile(theme, item, mode);
       if (item.$legacyChannels == null) {
         out[mode][item.cssVar] = compiled;
         continue;

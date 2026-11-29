@@ -1372,6 +1372,14 @@ var heading = (level, value) => ({
   fontSize: dimension(value, `Tamanho de fonte do título de nível ${level} (h${level}) no conteúdo da casca.`)
 });
 var LAYOUT_TOKENS = {
+  root: {
+    fontSize: token(
+      "dimension",
+      "{text.md}",
+      "Tamanho de fonte da raiz do documento (`html`), a base de todo `rem` do app. Segue `text.md` por padrão; um app com raiz própria (por exemplo `14px`) a fixa aqui sem mexer em `text.md`. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (sai como está); o padrão acompanha `text.md`, que passa.",
+      { $unscaled: true }
+    )
+  },
   fontFamily: token("fontFamily", "'Lato', sans-serif", "Família de fonte da casca, aplicada em `body`."),
   lineHeight: number("1.2", "Altura de linha base da casca, aplicada em `body`; as peças com altura de linha própria não a herdam."),
   duration: duration("0.2s", "Duração do deslize da sidebar, da área principal e da topbar ao abrir e fechar o menu."),
@@ -1396,7 +1404,11 @@ var LAYOUT_TOKENS = {
       fontSize: dimension("1.5rem", "Tamanho de fonte do logotipo e do nome do app na topbar."),
       fontWeight: fontWeight("500", "Peso de fonte do logotipo e do nome do app na topbar."),
       color: color("{color.fg.default}", "Texto do logotipo e do nome do app na topbar."),
-      radius: dimension("{radius.card}", "Raio do link do logotipo na topbar (aparece no contorno de foco).")
+      radius: dimension("{radius.card}", "Raio do link do logotipo na topbar (aparece no contorno de foco)."),
+      logo: {
+        maxHeight: dimension("2.25rem", "Altura máxima da imagem do logotipo (`logoPath`) na topbar."),
+        minHeight: dimension("2rem", "Altura mínima da imagem do logotipo (`logoPath`) na topbar.")
+      }
     },
     title: {
       fontSize: dimension("1.25rem", "Tamanho de fonte do título da página na topbar."),
@@ -1422,12 +1434,19 @@ var LAYOUT_TOKENS = {
       }
     },
     avatar: {
-      radius: dimension("{radius.pill}", "Raio do avatar de perfil na topbar.")
+      radius: dimension("{radius.pill}", "Raio do avatar de perfil na topbar."),
+      size: dimension("2rem", "Largura e altura do avatar de perfil na topbar.")
     },
     profile: {
       fontSize: dimension("{text.md}", "Tamanho de fonte da mensagem e do nome do usuário ao lado do perfil na topbar."),
       fontWeight: fontWeight("500", "Peso de fonte da mensagem e do nome do usuário ao lado do perfil na topbar."),
-      color: color("{color.fg.default}", "Texto da mensagem e do nome do usuário ao lado do perfil na topbar.")
+      color: color("{color.fg.default}", "Texto da mensagem e do nome do usuário ao lado do perfil na topbar, e a seta do perfil (`showCaret`)."),
+      icon: {
+        fontSize: dimension(
+          "{layout.topbar.action.icon.fontSize}",
+          "Tamanho do ícone de perfil na topbar. Segue o ícone das ações por padrão (o alternador de menu e as outras ações não mudam com ele)."
+        )
+      }
     }
   },
   sidebar: {
@@ -1442,7 +1461,9 @@ var LAYOUT_TOKENS = {
       width: dimension("6rem", "Largura da sidebar no menu slim (só ícones); a área principal recua essa largura mais a margem.")
     },
     horizontal: {
-      height: dimension("4rem", "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela.")
+      height: dimension("4rem", "Altura da barra do menu horizontal, abaixo da topbar; a área principal começa abaixo dela."),
+      paddingX: dimension("2rem", "Espaçamento horizontal interno da barra do menu horizontal, antes do primeiro e depois do último grupo."),
+      shadow: shadow("none", "Sombra da barra do menu horizontal.")
     }
   },
   menu: {
@@ -1468,6 +1489,22 @@ var LAYOUT_TOKENS = {
     },
     submenu: {
       radius: dimension("{radius.card}", "Raio da lista de um submenu do menu lateral.")
+    },
+    horizontal: {
+      gap: dimension("0.5rem", "Espaço entre os grupos da raiz na barra do menu horizontal."),
+      item: {
+        paddingX: dimension("1rem", "Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal."),
+        paddingY: dimension("0.75rem", "Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal."),
+        open: {
+          color: color(
+            "{layout.menu.item.color}",
+            "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa."
+          )
+        }
+      },
+      submenu: {
+        minWidth: dimension("15rem", "Largura mínima do painel de um grupo da raiz no menu horizontal.")
+      }
     }
   },
   footer: {
@@ -1481,8 +1518,12 @@ var LAYOUT_TOKENS = {
     fontSize: dimension("{text.md}", "Tamanho de fonte da versão e do copyright no rodapé."),
     fontWeight: fontWeight("500", "Peso de fonte da versão e do copyright no rodapé.")
   },
+  paragraph: {
+    lineHeight: number("{text.leading}", "Altura de linha dos parágrafos (`p`) no conteúdo da casca.")
+  },
   heading: {
     fontWeight: fontWeight("700", "Peso de fonte dos títulos (h1 a h6) no conteúdo da casca."),
+    lineHeight: number("{text.leading}", "Altura de linha dos títulos (h1 a h6) no conteúdo da casca."),
     color: color("{color.fg.default}", "Texto dos títulos (h1 a h6) no conteúdo da casca."),
     h1: heading(1, "2.5rem"),
     h2: heading(2, "2rem"),
@@ -3602,6 +3643,7 @@ var SMZ_COMPONENT_PROPERTIES = {
   height: { keys: ["height", "minHeight"] },
   width: { keys: ["width", "minWidth"] },
   minWidth: { keys: ["minWidth"], suffix: "-min" },
+  minHeight: { keys: ["minHeight"], suffix: "-min" },
   maxWidth: { keys: ["maxWidth"], suffix: "-max" },
   maxHeight: { keys: ["maxHeight"], suffix: "-max" },
   size: { keys: ["size", "width", "height"], suffix: "-size" },
@@ -3830,7 +3872,10 @@ function smzDimensionFactor(theme) {
 }
 function declaresComponentToken(theme, item, factor) {
   if (theme.overrides[item.path] != null) return true;
-  return factor !== 1 && item.$type === "dimension" && typeof item.$value === "string" && /\drem\b/.test(item.$value);
+  return factor !== 1 && scaled(item) && typeof item.$value === "string" && /\drem\b/.test(item.$value);
+}
+function scaled(item) {
+  return item.$type === "dimension" && item.$unscaled !== true;
 }
 function desired(theme) {
   const out = { light: {}, dark: {}, warnings: [] };
@@ -3839,7 +3884,7 @@ function desired(theme) {
     if (item.layer === "primitive") continue;
     if (item.layer === "component" && !declaresComponentToken(theme, item, factor)) continue;
     for (const mode of SMZ_THEME_MODES) {
-      const compiled = item.$type === "dimension" ? scaleDimension(compile(theme, item, mode), factor) : compile(theme, item, mode);
+      const compiled = scaled(item) ? scaleDimension(compile(theme, item, mode), factor) : compile(theme, item, mode);
       if (item.$legacyChannels == null) {
         out[mode][item.cssVar] = compiled;
         continue;

@@ -40,5 +40,13 @@
     line-height: var(--smz-layout-line-height, 1.2);
   }
 
+  /*
+   * Tamanho de fonte de `html` (`layout.root.fontSize`), só na caixa marcada (cena `content-root` de `layout-shell`):
+   * o texto da caixa usa `em`, que segue o token como o `rem` de um app com a casca segue a raiz.
+   */
+  &[data-smz-gallery-layout-root] {
+    font-size: var(--smz-layout-root-font-size, var(--smz-text-md));
+  }
+
   @include meta.load-css('./layout.scss');
 }

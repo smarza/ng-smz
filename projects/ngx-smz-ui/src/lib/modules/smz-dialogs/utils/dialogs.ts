@@ -9,11 +9,16 @@ import { GlobalInjector } from '../../../common/services/global-injector';
 import { SmzDialogBuilder } from '../../../builders/smz-dialogs/dialog-builder';
 import { PrettyJsonPipe } from '../../../common/data-pipes/pipes/pretty-json.pipe';
 
-export function showPersistentDialog(
+/**
+ * Diálogo de edição persistente (botão salvar) para uma entidade da UI definition. `action` recebe o payload do
+ * salvar; o tipo `TPayload` aceita uma ação tipada (`(payload: MeuPayload) => void`) sem cast. Só tipagem: o diálogo
+ * chama a ação como antes.
+ */
+export function showPersistentDialog<TPayload = unknown>(
   entity: Record<string, unknown>,
   entityName: string,
   title: string,
-  action: (payload?: unknown) => void,
+  action: (payload: TPayload) => void,
   options: InputConversionOptions = null,
 ): void {
 
@@ -44,7 +49,8 @@ export function showPersistentDialog(
       saveDependsOnValidation: true, // Habilita salvar somente se o form estiver validado
     },
     callbacks: {
-      onSaveAction: action
+      // O diálogo entrega o payload do formulário (`unknown` para ele); o tipo do payload é contrato do chamador.
+      onSaveAction: action as (payload?: unknown) => void
     }
   });
 }

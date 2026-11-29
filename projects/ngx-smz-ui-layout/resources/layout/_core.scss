@@ -2,8 +2,11 @@
 
 html {
     height: 100%;
-    /* Na raiz, `rem` é relativo ao tamanho inicial do navegador (16px): o padrão do tema (0.875rem) dá os 14px de sempre. */
-    font-size: var(--smz-text-md);
+    /*
+     * Na raiz, `rem` é relativo ao tamanho inicial do navegador (16px): o padrão (`layout.root.fontSize`, que segue
+     * `text.md`, 0.875rem) dá os 14px de sempre. Um app com raiz e escala próprias fixa o token (`'14px'`).
+     */
+    font-size: var(--smz-layout-root-font-size, var(--smz-text-md));
 }
 
 body {

@@ -6,6 +6,36 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### 21.10.0-next.36 — menu horizontal, raiz do documento e topbar do app vindo do `new-athena` (smarza/ng-smz#101)
+
+Relato do segundo app consumidor (layout `new-athena` com menu horizontal, oito grupos na raiz, `html` em 14px) migrado na `next.34`. Os ids entre colchetes são os do relato. O padrão de cada token novo reproduz o visual de hoje; nenhuma captura existente da galeria muda.
+
+### Corrigido
+
+- **[varejo-101-menu-horizontal] Grupos que não cabem na barra.** A partir de 992px, com grupos demais, o último era cortado na borda direita, sem rolagem nem quebra. A barra (`.layout-menu` dentro do painel horizontal) passa a rolar na horizontal: nenhum grupo é cortado nem quebra de linha, e o foco pelo teclado rola o grupo para a vista (`scroll-padding-inline` igual ao espaçamento da barra). Os grupos da raiz deixam de ser posicionados: o painel de cada grupo tem como referência a barra (`.layout-sidebar`), fora da área que rola, e por isso abre inteiro, sem ser cortado pela rolagem. `AppMenuitem.positionFlyout()` alinha o `left` do painel à borda do grupo descontada a rolagem, ao abrir, na criação (`expanded`) e a cada rolagem da barra (`MenuFlyoutController.repositionAll()`, chamado pelo `(scroll)` do `app-menu`); o painel continua logo abaixo do grupo, como antes. O espaçamento horizontal da barra sai do `.layout-sidebar` e entra no `.layout-menu` (mesma posição dos grupos).
+- **[varejo-101-altura-conteudo] Altura da área de conteúdo.** `.layout-main` usava `flex: 1 1 auto`: esticado pelo `.layout-main-container`, mas com base indefinida, um filho com `height: 100%` ficava da altura do próprio conteúdo (no app consumidor, a 1500x950, área de 789px e filho de 501px: conteúdo centralizado na vertical ia para o topo e áreas de rolagem internas não enchiam a tela). Agora `flex: 1 1 0`, como o `.layout-content-container` do `new-athena`: o filho ocupa a área toda. O mínimo automático do item mantém o conteúdo mais alto que a tela crescendo a página, com o rodapé depois dele. Nenhuma captura existente muda (todos os modos de menu e de layout por rota). Teste novo `e2e/layout/shell-content-height.spec.ts` (filho com `height: 100%` em `static`, `overlay`, `horizontal`, `slim`, `full`, `menu-only` e `topbar-only`, e conteúdo alto com o rodapé depois).
+
+### Adicionado
+
+- [varejo-101-menu-horizontal] Tokens da barra do menu horizontal, antes literais em `_menu.scss`: **`layout.sidebar.horizontal.paddingX`** (`2rem`), **`layout.menu.horizontal.gap`** (`0.5rem`), **`layout.menu.horizontal.item.paddingX`** (`1rem`) e **`layout.menu.horizontal.item.paddingY`** (`0.75rem`); **`layout.sidebar.horizontal.shadow`** (`none`); **`layout.menu.horizontal.submenu.minWidth`** (`15rem`, largura mínima do painel de um grupo).
+- [varejo-101-menu-horizontal] **`layout.menu.horizontal.item.open.color`** (padrão `{layout.menu.item.color}`): cor de um grupo da raiz com o painel aberto. No `new-athena` o grupo aberto ficava na cor ativa; para reproduzir, `'{layout.menu.item.active.color}'`. O grupo da rota ativa mantém a cor ativa.
+- [varejo-101-raiz-14px] **`layout.root.fontSize`** (padrão `{text.md}`): `html` lê o token em vez de `text.md` direto, então nada muda para quem não o define. Um app com raiz de 14px e escala própria (`text.md: '1rem'`) fixa `components.layout.root.fontSize: '14px'` e a tela deixa de crescer 14%. O valor do tema não passa pela conversão de `base.rootFontSize` e `base.scale` (campo novo `$unscaled` no catálogo, ver CHANGELOG da raiz). O nome pedido no relato (`layout.rootFontSize`) não segue a regra de que o último segmento é a propriedade; a variável CSS é a mesma, `--smz-layout-root-font-size`.
+- [varejo-101-topbar] **`layout.topbar.brand.logo.maxHeight`** (`2.25rem`) e **`layout.topbar.brand.logo.minHeight`** (`2rem`): altura da imagem do logotipo, antes `max-h-9 min-h-8` (agora `max-h-ui-layout-topbar-brand-logo-max` e `min-h-ui-layout-topbar-brand-logo-min`).
+- [varejo-101-topbar] **`layout.topbar.profile.icon.fontSize`** (padrão `{layout.topbar.action.icon.fontSize}`): tamanho do ícone de perfil, separado do alternador de menu e das outras ações (o botão do ícone ganha a classe `layout-topbar-profile-icon`). **`layout.topbar.avatar.size`** (`2rem`): largura e altura do avatar, antes `w-8 h-8`.
+- [varejo-101-topbar] **`showCaret`** no recurso de perfil (`Topbar.features[]`), padrão `false`: com `true`, uma seta `fa-angle-down` depois do avatar ou do ícone (`.layout-topbar-profile-caret`, `data-smz-part="profile-caret"`), na cor de `layout.topbar.profile.color`, que também abre o menu, como no `new-athena`.
+
+- [varejo-101-tipografia] **`layout.paragraph.lineHeight`** e **`layout.heading.lineHeight`** (padrão `{text.leading}` nos dois, o valor de hoje): altura de linha de `p` e de `h1`…`h6` no conteúdo da casca, antes `var(--smz-leading)` direto. `layout.heading.lineHeight` atende também o pedido `m10-f15b`. Têm efeito na cena `content` de `layout-shell`, sem mudar a captura.
+
+Cenas novas: `horizontal-overflow` (oito grupos em uma barra estreita, com e sem painel aberto) e `horizontal-open-root` (grupo aberto fora da rota ativa) na entrada `layout-menu`; `content-root` (caixa marcada com `data-smz-gallery-layout-root`, que lê `layout.root.fontSize` como `html`) na entrada `layout-shell`; `profile-caret` na entrada `layout-topbar`. Os demais tokens novos têm efeito nas cenas que já existiam.
+
+### Documentação
+
+- [varejo-101-raiz-14px] `docs/design-system/migracao-layout.md`: seção nova "Raiz do documento em 14px com escala própria".
+- [varejo-101-menu-horizontal] [varejo-101-topbar] "O que muda de propósito": linhas novas para o grupo aberto do menu horizontal, a barra que rola e a seta do perfil (opcional, `showCaret`); a linha de logotipo cita os tokens de altura.
+- [varejo-101-tipografia] Seção nova "Regras de elemento que o layout antigo impunha": `html`/`body` em 14px, peso e altura de linha dos títulos, parágrafos, cor de link (sem token: documentado), `.card` global da casca e a posição do nome do checkbox para quem vinha da `next.32`/`next.33`.
+- [varejo-101-doc-sidebar] Seções 3 e 5 do guia: o que `MenuHelperService.bindNavigationMenuToSidebar` faz em cada caminho (correção no CHANGELOG do core).
+- Passo 1 do guia (e "Verify with the gallery" do `AI.md` do kit): depois do `npm install` de uma versão nova das bibliotecas, reiniciar o `ng serve` que estiver rodando, que continua servindo o JavaScript anterior da biblioteca (o CSS atualiza).
+
 ### 21.10.0-next.35 — loader da casca segue o carregamento global do core (smarza/ng-smz#101)
 
 Os ids entre colchetes são os do relato do consumidor. Nenhuma captura existente da galeria muda.

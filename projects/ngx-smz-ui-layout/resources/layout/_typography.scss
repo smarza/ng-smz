@@ -7,7 +7,7 @@ h6 {
     margin: 1.5rem 0 1rem 0;
     font-family: inherit;
     font-weight: var(--smz-layout-heading-font-weight, 700);
-    line-height: var(--smz-leading);
+    line-height: var(--smz-layout-heading-line-height, var(--smz-leading));
     color: var(--smz-layout-heading-color, var(--smz-fg));
 
     &:first-child {
@@ -60,7 +60,7 @@ hr {
 
 p {
     margin: 0 0 1rem 0;
-    line-height: var(--smz-leading);
+    line-height: var(--smz-layout-paragraph-line-height, var(--smz-leading));
 
     &:last-child {
         margin-bottom: 0;

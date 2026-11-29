@@ -34,10 +34,10 @@ export type { TopbarValue } from './app.topbar-profile';
         }
         <a class="layout-topbar-logo" routerLink="/">
           @if (topbar.logoPath?.light && !layoutService.isDarkTheme()) {
-            <img [src]="topbar.logoPath?.light" [alt]="topbar.logoPath?.light" class="max-h-9 min-h-8" />
+            <img [src]="topbar.logoPath?.light" [alt]="topbar.logoPath?.light" class="max-h-ui-layout-topbar-brand-logo-max min-h-ui-layout-topbar-brand-logo-min" />
           }
           @if (topbar.logoPath?.dark && layoutService.isDarkTheme()) {
-            <img [src]="topbar.logoPath?.dark" [alt]="topbar.logoPath?.dark" class="max-h-9 min-h-8" />
+            <img [src]="topbar.logoPath?.dark" [alt]="topbar.logoPath?.dark" class="max-h-ui-layout-topbar-brand-logo-max min-h-ui-layout-topbar-brand-logo-min" />
           }
         </a>
         @if (topbar.appName) {
@@ -116,13 +116,16 @@ export type { TopbarValue } from './app.topbar-profile';
               </button>
             }
             @if (feature.avatar && feature.avatar() != null) {
-              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-8 h-8 rounded-ui-layout-topbar-avatar"
+              <img [src]="feature.avatar()" [alt]="feature.label" class="layout-topbar-action w-ui-layout-topbar-avatar-size h-ui-layout-topbar-avatar-size rounded-ui-layout-topbar-avatar"
                 (click)="toggleProfileMenu(menu, $event)" [smzTooltip]="feature.tooltip" (error)="handleMissingImage($event, feature.placeholder)"/>
             }
             @else {
-            <button type="button" class="layout-topbar-action" (click)="toggleProfileMenu(menu, $event)" [smzTooltip]="feature.tooltip">
+            <button type="button" class="layout-topbar-action layout-topbar-profile-icon" (click)="toggleProfileMenu(menu, $event)" [smzTooltip]="feature.tooltip">
               <i [ngClass]="feature.icon()"></i>
             </button>
+          }
+          @if (feature.showCaret === true) {
+            <i class="fa-solid fa-angle-down layout-topbar-profile-caret" data-smz-part="profile-caret" aria-hidden="true" (click)="toggleProfileMenu(menu, $event)"></i>
           }
         }
         }
@@ -268,6 +271,11 @@ export interface Topbar
     username?: TopbarValue<string>;
     /** Mensagem escrita antes do nome do usuário (antigo `profileMessage`, por exemplo `'Olá, '`). */
     profileMessage?: TopbarValue<string>;
+    /**
+     * Mostra uma seta (`fa-angle-down`) depois do avatar ou do ícone, indicando o menu, como no `new-athena`.
+     * Padrão: `false`. A seta usa a cor do texto do perfil (`layout.topbar.profile.color`) e também abre o menu.
+     */
+    showCaret?: boolean;
   }[]
   menuItems?: {
     icon?: string;

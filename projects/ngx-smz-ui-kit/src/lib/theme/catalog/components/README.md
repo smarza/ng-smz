@@ -20,7 +20,7 @@ O caminho do token define tudo:
 | `padding`, `paddingX`, `paddingY` | `p-ui-<nome>`, `px-ui-<nome>-x`, `py-ui-<nome>-y` | |
 | `gap`, `margin` | `gap-ui-<nome>`, `m*-ui-<nome>` | |
 | `height`, `width` | `h-`/`min-h-ui-<nome>`, `w-`/`min-w-ui-<nome>` | |
-| `minWidth`, `maxWidth`, `maxHeight` | `min-w-ui-<nome>-min`, `max-w-ui-<nome>-max`, `max-h-ui-<nome>-max` | |
+| `minWidth`, `minHeight`, `maxWidth`, `maxHeight` | `min-w-ui-<nome>-min`, `min-h-ui-<nome>-min`, `max-w-ui-<nome>-max`, `max-h-ui-<nome>-max` | |
 | `size` | `size-ui-<nome>-size` (também `w-`/`h-`) | |
 | `fontSize` | `text-ui-<nome>-size` (leva a altura de linha do tema) | |
 | `fontWeight`, `lineHeight`, `fontFamily` | `font-ui-<nome>`, `leading-ui-<nome>`, `font-ui-<nome>-family` | |
