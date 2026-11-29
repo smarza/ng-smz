@@ -4,7 +4,7 @@ import { ComponentData, ComponentDataBase } from '../../common/modules/inject-co
 import { SmzFormBuilder } from '../smz-forms/form-builder';
 import { getSmzTemplate } from '../smz-forms/form-group-builder';
 import { SmzForm } from '../../modules/smz-forms/models/smz-forms';
-import { SmzDialog, SmzDialogFeature } from '../../modules/smz-dialogs/models/smz-dialogs';
+import { SmzDialog, SmzDialogFeature, SmzDialogSaveAction } from '../../modules/smz-dialogs/models/smz-dialogs';
 import { SmzDialogButtonsBuilder } from './dialog-buttons-builder';
 import { SmzDialogUiDefinitionBuilder } from './dialog-ui-definition-builder';
 import { SmzTableState } from '../../modules/smz-tables/models/table-state';
@@ -218,8 +218,9 @@ export class SmzDialogBuilder<TResponse> extends SmzBuilderUtilities<SmzDialogBu
     return this;
   }
 
-  public onSave(callback: (dialog: SmzDialog<TResponse>) => void): SmzDialogBuilder<TResponse> {
-    this.dialogState.callbacks.onSaveAction = callback;
+  /** Classe da ação NGXS que o botão salvar despacha com `new action(payload)`. */
+  public onSave<TPayload = unknown>(action: SmzDialogSaveAction<TPayload>): SmzDialogBuilder<TResponse> {
+    this.dialogState.callbacks.onSaveAction = action as SmzDialogSaveAction;
     return this;
   }
 

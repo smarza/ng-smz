@@ -6,6 +6,12 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.1-next.0] - 2026-11-29
+
+### Corrigido
+
+- **Tipagem da ação do botão salvar (sem mudança em runtime).** O diálogo despacha `new action(payload)`, mas `showPersistentDialog` tipava `action` como função `(payload: TPayload) => void` e `SmzDialogCallbacks.onSaveAction` como `(payload?: unknown) => void`: a classe de uma ação NGXS só passava com `as unknown as ...`. Os dois, e `SmzDialogBuilder.onSave()`, passam a usar o novo tipo exportado `SmzDialogSaveAction<TPayload>` (`new (payload: TPayload) => unknown`). Uma função comum, que quebrava no `new` em tempo de execução, passa a ser recusada pelo compilador. Relatado pelo primeiro app consumidor depois da `21.10.0` (smarza/ng-smz#101).
+
 [21.10.0] - 2026-11-29
 
 Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design System SMZ", validada em dois apps consumidores), para quem vem da `21.8.2`. Sai junto com `@ngx-smz/ui-kit` `21.10.0` e `@ngx-smz/layout` `21.10.0`. O resumo do kit (arquivo de tema, tokens, presets, CLI) está no [CHANGELOG da raiz](../../CHANGELOG.md); o detalhe de cada pré-release continua abaixo, em "Histórico das pré-releases".

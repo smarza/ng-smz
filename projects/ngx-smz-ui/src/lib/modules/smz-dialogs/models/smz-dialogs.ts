@@ -135,13 +135,19 @@ export interface SmzInjectable extends ComponentData
     type: FeatureType;
 }
 
+/**
+ * Ação disparada pelo botão salvar: a classe de uma ação NGXS. O diálogo faz `store.dispatch(new action(payload))`,
+ * por isso o tipo é um construtor e não uma função.
+ */
+export type SmzDialogSaveAction<TPayload = unknown> = new (payload: TPayload) => unknown;
+
 export interface SmzDialogCallbacks<T>
 {
     onConfirm?: (data: T) => void;
     onOk?: (data: T) => void;
     onCancel?: () => void;
     onClose?: () => void;
-    onSaveAction?: (payload?: unknown) => void;
+    onSaveAction?: SmzDialogSaveAction;
     postProcessResponse?: (data: T, dialog: SmzDialog<T>) => T
 
 }
