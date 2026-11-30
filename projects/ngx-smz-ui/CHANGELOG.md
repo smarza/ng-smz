@@ -6,6 +6,15 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.2-next.0] - 2026-11-30
+
+### Corrigido
+
+Duas correções de tipagem, sem mudança em runtime, relatadas pelo primeiro app consumidor:
+
+- **`getData` aceita interfaces** (smarza/ng-smz#120). `FormGroupComponent.getData` e `SmzFormViewdata.getData` passam de `<T extends Record<string, unknown>>` para `<T extends object = Record<string, unknown>>`. Uma interface (sem assinatura de índice implícita) dava TS2344 e exigia asserção; sem argumento de tipo, o retorno continua `Record<string, unknown>`.
+- **Transformação de exportação devolve o valor da célula** (smarza/ng-smz#121). `setExportTransform` e `SmzTableColumn.export.dataCallback` passam a devolver o novo tipo exportado `SmzExportCellValue` (`string | number | boolean | Date | null`) em vez de `string`. Uma coluna `exportAs(BOOLEAN)` só exporta `boolean` (outro valor vira célula vazia), e a tipagem anterior obrigava a devolver texto.
+
 [21.10.1] - 2026-11-30
 
 Correção de tipagem sobre a `21.10.0`, sem mudança em runtime. Só o core muda; `@ngx-smz/ui-kit` e `@ngx-smz/layout` continuam na `21.10.0`. Saiu antes como `21.10.1-next.0`.
