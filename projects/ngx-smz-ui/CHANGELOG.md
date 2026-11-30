@@ -6,7 +6,9 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
-[21.10.1-next.0] - 2026-11-29
+[21.10.1] - 2026-11-30
+
+Correção de tipagem sobre a `21.10.0`, sem mudança em runtime. Só o core muda; `@ngx-smz/ui-kit` e `@ngx-smz/layout` continuam na `21.10.0`. Saiu antes como `21.10.1-next.0`.
 
 ### Corrigido
 
