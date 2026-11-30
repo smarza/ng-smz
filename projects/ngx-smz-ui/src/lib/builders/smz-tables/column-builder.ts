@@ -1,7 +1,7 @@
 import { SmzContentType, SmzCustomContent, SmzDataTransform, SmzExportableContentType, SmzIconContent } from '../../modules/smz-tables/models/content-types';
 import { SmzEditableType } from '../../modules/smz-tables/models/editable-types';
 import { SmzFilterType } from '../../modules/smz-tables/models/filter-types';
-import { SmzTableColumn, SmzTableFooterAggregate } from '../../modules/smz-tables/models/table-column';
+import { SmzExportCellValue, SmzTableColumn, SmzTableFooterAggregate } from '../../modules/smz-tables/models/table-column';
 import { SmzBuilderUtilities } from '../common/smz-builder-utilities';
 import { SmzContentActionsBuilder } from './column-content-action-builder';
 import { SmzEditableCollectionBuilder } from './editable-builder';
@@ -235,8 +235,9 @@ export abstract class SmzBaseColumnBuilder<T extends SmzBaseColumnBuilder<T, TDa
     return this.that;
   }
 
+  /** Valor exportado da célula. Com `exportAs(BOOLEAN)` devolva um `boolean`; outro valor vira célula vazia. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mirrors SmzTableColumn.export.dataCallback; the cell value type is only known by the caller
-  public setExportTransform(callback: (data: any, row: TData, index: number) => string): T {
+  public setExportTransform(callback: (data: any, row: TData, index: number) => SmzExportCellValue): T {
 
     if (this.columnRef.export.exportAs === SmzExportableContentType.NONE) {
       throw new Error(`You need to setExportAs before setExportTransform for the field ${this.columnRef.field}`);

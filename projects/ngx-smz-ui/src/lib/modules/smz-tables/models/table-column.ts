@@ -6,6 +6,9 @@ import { SmzFilterType } from './filter-types';
 
 export type SmzTableFooterAggregate = 'sum' | 'avg' | 'count' | 'min' | 'max';
 
+/** Valor de uma célula exportada para planilha (ver `SmzTableColumn.export.dataCallback`). */
+export type SmzExportCellValue = string | number | boolean | Date | null;
+
 export interface SmzTableColumnFooter {
   /**
    * When true, the footer cell shows the aggregate of the column over the (filtered) table items
@@ -94,7 +97,11 @@ export interface SmzTableColumn {
      */
     exportAs?: SmzExportableContentType;
 
-    dataCallback?: (data: any, row: any, index: number) => string;
+    /**
+     * Valor da célula exportada. O tipo aceito depende de `exportAs`: `BOOLEAN` exporta só `boolean` (outro valor vira
+     * célula vazia), `NUMBER` um número, `DATE` uma data; `TEXT` converte qualquer valor com `toString()`.
+     */
+    dataCallback?: (data: any, row: any, index: number) => SmzExportCellValue;
     isMultilined?: boolean;
     newLineSeparator?: string;
     dataFormat?: string;
