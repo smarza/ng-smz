@@ -37,7 +37,7 @@ export class FormGroupComponent implements OnInit, AfterViewInit, OnChanges, OnD
     }
     return this.viewdata?.isValid && this.viewdata?.isCustomValidationValid;
   }
-  public getData<T extends Record<string, unknown>>(): SmzFormsResponse<T> { return this.viewdata?.getData<T>(); }
+  public getData<T extends object = Record<string, unknown>>(): SmzFormsResponse<T> { return this.viewdata?.getData<T>(); }
 
   public getFormControl(propertyName: string): FormControl { return this.viewdata.form.controls[propertyName] as FormControl; }
     @Input() public config: SmzForm<any>;
