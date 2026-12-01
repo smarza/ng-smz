@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isContinuousIntegration = Boolean(process.env.CI);
+// E2E_DIST=<pasta do build do demos>: serve o build pronto em vez de compilar com `ng serve`.
+// O CI builda o demos uma vez e todos os shards servem os mesmos arquivos (ver .github/workflows/e2e-demos.yml).
+const builtDemos = process.env.E2E_DIST;
 
 export default defineConfig({
   testDir: './e2e',
@@ -29,7 +32,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run start:demos',
+    command: builtDemos ? `node scripts/serve-static.mjs "${builtDemos}" 4105` : 'npm run start:demos',
     url: 'http://localhost:4105',
     reuseExistingServer: !isContinuousIntegration,
     timeout: 120_000,

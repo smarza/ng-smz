@@ -28,6 +28,15 @@ pnpm run e2e:ci
 
 Mesmo comportamento do gate do GitHub Actions (`CI=true`: 1 retry, 1 worker, trace em falha).
 
+O gate do CI não usa `ng serve`: o job `build` de `e2e-demos.yml` gera o demos com a configuração `development` (a mesma do `ng serve`; o editor de tema não existe em produção) uma vez e cada shard serve esses arquivos com `scripts/serve-static.mjs`. Para reproduzir localmente:
+
+```bash
+pnpm run build:libs && pnpm exec ng build demos --configuration development
+E2E_DIST=dist/demos/browser pnpm run e2e:ci          # PowerShell: $env:E2E_DIST='dist/demos/browser'; pnpm run e2e:ci
+```
+
+Para economizar minutos do Actions, o E2E (e o `ci.yml`) não roda em PR **draft**: abra o PR como draft enquanto itera e marque *Ready for review* quando quiser o gate. Antes disso, rode localmente o spec afetado (`npx playwright test e2e/<pasta> -g "<id>"`).
+
 ```bash
 pnpm run lint:e2e
 ```
