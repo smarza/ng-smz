@@ -1,0 +1,29 @@
+# @ngx-smz/core
+
+> Feature layer for Angular 21 apps on NGXS: app configuration through `SmzUiBuilder` and `NgxSmzUiModule.forRoot`, database and feature states loaded and cached by route guards, `BaseApiService` with loader, token and error handling, authentication and claims, and fluent builders for tables, forms, dialogs, documents, charts, trees and menus, with Excel and PDF export. Appearance comes from the theme file of `@ngx-smz/ui-kit`; the app shell is `@ngx-smz/layout`. Peer dependencies: `@ngx-smz/ui-kit` (same 21.x version), Angular 21, `@ngxs/store` and `@ngxs/router-plugin` 21.
+
+Paths below are relative to the package root (`node_modules/@ngx-smz/core/`). JSDoc in the types is partly in Portuguese.
+
+## Instructions
+
+- [AI.md](AI.md): how an agent builds features on the core: `SmzUiBuilder` branches and a minimal `app.config.ts`; database states (`addDatabase`) and feature states (`addFeature`), cache, route preloading with `RbkDatabaseStateGuard` / `RbkFeatureStateGuard` and a complete new-state example (`useCodeGenerator` is not recommended); `BaseApiService` headers and `fixDates`; authentication, claims on routes, menus and templates, tenant; typed table, form, dialog, document, chart, tree and menu builders with minimal examples; `getData<T>()`, response keys, validation, linked dropdowns, `resetState`; `onSave` / `showPersistentDialog` with `SmzDialogSaveAction`; Excel and PDF export (`setExportTransform`, `SmzExportCellValue`); and what never to do.
+- [README.md](README.md): installation.
+
+## Types
+
+- [types/ngx-smz-core.d.ts](types/ngx-smz-core.d.ts): public API, including `SmzUiBuilder`, `NgxSmzUiModule`, `buildState`, `BaseApiService`, `fixDates`, `RbkAuthGuard`, `RbkDatabaseStateGuard`, `RbkFeatureStateGuard`, `SmzRouteData`, `AuthenticationActions`, `AuthenticationSelectors`, `AccessControlService`, `SmzTableBuilder`, `SmzFormBuilder`, `FormGroupComponent`, `SmzFormsResponse`, `SmzDialogBuilder`, `SmzDialogsService`, `SmzDialogSaveAction`, `showDialog`, `showPersistentDialog`, `SmzDocumentBuilder`, `CreateLinearChart`, `CreateRadialChart`, `SmzTreeBuilder`, `SmzMenuBuilder`, `SmzExportCellValue` and `SmzExportableContentType`.
+
+## Styles
+
+- [resources/assets/scss/](resources/assets/scss/): stylesheets of the core modules (`styles.scss`, `fontawesome-free.scss`). The full `angular.json` `styles` list is in `../layout/AI.md`.
+- [tailwind.preset.js](tailwind.preset.js): Tailwind preset of the core (legacy vocabulary).
+
+## Related packages
+
+- [../ui-kit/AI.md](../ui-kit/AI.md): theming. Every colour, size and radius of the core components is a token in [../ui-kit/tokens/tokens.json](../ui-kit/tokens/tokens.json). Also covers the theme editor and the end-user theme enabled through `SmzUiBuilder`.
+- [../layout/AI.md](../layout/AI.md): the app shell (`<app-layout>`), sidebar menu fed by `MenuHelperService.bindNavigationMenuToSidebar`, per-route layout and error pages.
+
+## Optional
+
+- [Source repository](https://github.com/smarza/ng-smz): the demos app shows every builder in use.
+- [Changelog](https://github.com/smarza/ng-smz/blob/main/projects/ngx-smz-ui/CHANGELOG.md)

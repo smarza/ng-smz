@@ -1,0 +1,30 @@
+# @ngx-smz/layout
+
+> Application shell for Angular 21: one standalone component, `<app-layout>`, with topbar, sidebar menu (static, overlay, horizontal and slim modes; entries hidden by claims), footer, optional loader, toast and assistance panel, per-route layout through `data.layout`, and error pages (`access`, `error`, `notfound`). It is configured by five writable signals passed to `configureSmzUILayout()` and themed by the `layout.*` and `layoutErrors.*` tokens of `@ngx-smz/ui-kit`. Peer dependencies: `@ngx-smz/ui-kit` and `@ngx-smz/core` (same 21.x version) and `@ngxs/store` 21.
+
+Paths below are relative to the package root (`node_modules/@ngx-smz/layout/`). JSDoc in the types is partly in Portuguese.
+
+## Instructions
+
+- [AI.md](AI.md): how an agent sets up and changes the shell: styles in `angular.json`, Tailwind `content`, `configureSmzUILayout()` builder methods, complete minimal app (`app.config.ts`, root component, routes), topbar fields, slots (`headerExtras`, `headerExtrasLandscape`, `headerExtrasPortrait`, `footerExtras`), sidebar menu and claims, menu modes and the 992px breakpoint, footer, `data.layout` per route, loader, toast, assistance, error pages, runtime services, theming pointer, migration from the core layouts and what never to do.
+- [README.md](README.md): installation and the stylesheet import (Portuguese).
+
+## Types
+
+- [types/ngx-smz-layout.d.ts](types/ngx-smz-layout.d.ts): public API, including `AppLayout`, `configureSmzUILayout`, `SmzUILayoutProvisionBuilder`, `provideSmzUILayout`, `SMZ_UI_LAYOUT_CONFIG`, `SmzUILayout`, `Topbar`, `TopbarValue`, `Footer`, `LayoutConfig`, `LayoutState`, `LayoutToast`, `LayoutLoader`, `LayoutAssistance`, `LayoutRouteData`, `LayoutRouteMode`, `LayoutService`, `RouteLayoutService`, `LayoutLoaderService`, `ErrorsRoutes`, `ErrorPagesConfigService`, `provideSmzLayoutLogging` and `SMZ_LAYOUT_GALLERY_ENTRIES`.
+
+## Styles
+
+- [resources/layout/layout.scss](resources/layout/layout.scss): shell stylesheet. Add it to the app styles after `@ngx-smz/ui-kit/themes/default.css`.
+- [resources/layout/legacy-layout.scss](resources/layout/legacy-layout.scss): legacy variables (`--surface-a`, `--text-color`…) only, for apps migrating from the core layouts. Removed in 22.0.
+- [resources/layout/gallery-stage.scss](resources/layout/gallery-stage.scss): shell styles scoped to the design-system gallery stage, for apps that show the gallery without `<app-layout>`.
+
+## Related packages
+
+- [../ui-kit/AI.md](../ui-kit/AI.md): theming. The shell's colours, sizes and spacing are tokens `layout.*` and `layoutErrors.*` in [../ui-kit/tokens/tokens.json](../ui-kit/tokens/tokens.json); set them in the app's `defineSmzTheme` file. Includes a worked example for a coloured topbar.
+- [../core/AI.md](../core/AI.md): `@ngx-smz/core` app configuration (`SmzUiBuilder`, `NgxSmzUiModule.forRoot`), menu building (`MenuHelperService.bindNavigationMenuToSidebar`), notifications, theme editor (`Topbar.showThemeEditor`) and the reference gallery.
+
+## Optional
+
+- [Source repository](https://github.com/smarza/ng-smz): migration guide from the core layouts (`athena`, `new-athena`, `hephaestus`) in `docs/design-system/migracao-layout.md` (Portuguese).
+- [Changelog](https://github.com/smarza/ng-smz/blob/main/projects/ngx-smz-ui-layout/CHANGELOG.md)

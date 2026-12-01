@@ -34,6 +34,11 @@ Paths below are relative to the package root (`node_modules/@ngx-smz/ui-kit/`). 
 - [tokens/tailwind-tokens.cjs](tokens/tailwind-tokens.cjs): generated `theme.extend` entries read by the preset.
 - [tailwind.content.js](tailwind.content.js): `content` globs the app's Tailwind config must include.
 
+## Related packages
+
+- [../core/AI.md](../core/AI.md) and [../core/llms.txt](../core/llms.txt): `@ngx-smz/core`: app setup with `SmzUiBuilder`, database and feature states, API services, authentication and claims, and the typed builders for tables, forms, dialogs, documents, charts, trees and menus.
+- [../layout/AI.md](../layout/AI.md) and [../layout/llms.txt](../layout/llms.txt): `@ngx-smz/layout`: the app shell (`<app-layout>`), topbar, sidebar menu, footer, per-route layout and error pages.
+
 ## Optional
 
 - [Source repository](https://github.com/smarza/ng-smz): theme contract, recipes and versioning policy under `docs/design-system/` (Portuguese).

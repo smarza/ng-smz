@@ -16,6 +16,13 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+[21.10.1] - 2026-12-01
+
+### Alterado (`@ngx-smz/ui-kit`)
+
+- **`llms.txt`** cita o `AI.md` e o `llms.txt` do `@ngx-smz/core` e do `@ngx-smz/layout`, publicados a partir da `21.10.3` do core e da `21.10.1` do layout (smarza/ng-smz#125). Sem mudança em código.
+
+
 [21.10.0] - 2026-11-29
 
 Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design System SMZ", validada em dois apps consumidores). Os três pacotes saem juntos em `21.10.0`; a última estável do `@ngx-smz/core` era a `21.8.2` e a do `@ngx-smz/layout`, a `21.2.1`. Para o `@ngx-smz/ui-kit` esta é a primeira versão estável: no npm só saíram as pré-releases `21.9.0-next.*` e `21.10.0-next.*`. Esta entrada resume a linha para quem atualiza; o que é do core e do layout está resumido nos CHANGELOGs deles, e o detalhe de cada pré-release continua abaixo, em "Histórico das pré-releases".
