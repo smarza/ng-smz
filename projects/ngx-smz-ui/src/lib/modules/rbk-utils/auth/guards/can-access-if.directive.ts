@@ -17,13 +17,12 @@ export class RbkClaimGuardDirective {
 
   @Input() set rbkClaimGuard(claim: string) {
     const validationSelectors = GlobalInjector.config.rbkUtils.authorization.validationSelectors;
-    const canAccess = this.store.select(validationSelectors.hasClaimAccess(claim));
+    const canAccess = this.store.selectSnapshot(validationSelectors.hasClaimAccess(claim));
+
+    this.viewContainer.clear();
 
     if (canAccess) {
       this.viewContainer.createEmbeddedView(this.templateRef);
-    }
-    else {
-      this.viewContainer.clear();
     }
   }
 }

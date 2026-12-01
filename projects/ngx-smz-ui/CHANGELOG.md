@@ -6,6 +6,19 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.3] - 2026-12-01
+
+Documentação para agentes de IA e uma correção de autorização. Sai junto com `@ngx-smz/layout` `21.10.1` e `@ngx-smz/ui-kit` `21.10.1` (smarza/ng-smz#125).
+
+### Adicionado
+
+- **`AI.md` e `llms.txt` no pacote**, no formato do ui-kit, para os assistentes de IA dos apps consumidores: montagem com `SmzUiBuilder`; estados de banco (`addDatabase`) e de feature (`addFeature`), cache, pré-carga por rota com `RbkDatabaseStateGuard`/`RbkFeatureStateGuard` e um exemplo completo de estado novo (`useCodeGenerator` não é recomendado em código novo); `BaseApiService` e `fixDates`; autenticação, claims e tenant; builders tipados de tabela, formulário, diálogo, documento, gráfico, árvore e menu; `getData<T>()`, chaves da resposta, validação, dropdown encadeado e `resetState`; `onSave`/`showPersistentDialog`; exportação para Excel e PDF; e o que nunca fazer.
+
+### Corrigido
+
+- **`*rbkClaimGuard` mostrava o conteúdo sem checar a claim.** A diretiva testava o `Observable` devolvido por `store.select`, sempre verdadeiro. Passa a ler a claim com `selectSnapshot` uma vez, quando o input muda. Quem tem a claim não vê diferença; quem não tem deixa de ver o bloco. Para reagir a login ou troca de claims, use o pipe `rbkCanAccess`.
+
+
 [21.10.2] - 2026-11-30
 
 Correções de tipagem sobre a `21.10.1`, sem mudança em runtime. Só o core muda; `@ngx-smz/ui-kit` e `@ngx-smz/layout` continuam na `21.10.0`. Saiu antes como `21.10.2-next.0`.

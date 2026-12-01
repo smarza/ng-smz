@@ -6,6 +6,15 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+[21.10.1] - 2026-12-01
+
+Documentação para agentes de IA, sem mudança em runtime. Sai junto com `@ngx-smz/core` `21.10.3` e `@ngx-smz/ui-kit` `21.10.1` (smarza/ng-smz#125).
+
+### Adicionado
+
+- **`AI.md` e `llms.txt` no pacote**, no formato do ui-kit: estilos no `angular.json`, `content` do Tailwind, métodos de `configureSmzUILayout()`, app mínimo completo, campos da topbar, slots, menu lateral e claims, modos de menu, rodapé, `data.layout` por rota, loader, toast, assistência, páginas de erro, ponteiro para os tokens `layout.*` e o que nunca fazer.
+
+
 [21.10.0] - 2026-11-29
 
 Versão estável da linha `21.10.0-next.*` (épica smarza/ng-smz#89, "Design System SMZ", validada em dois apps consumidores), para quem vem da `21.2.1`. O layout passa a seguir a versão dos outros dois pacotes e sai junto com `@ngx-smz/ui-kit` `21.10.0` e `@ngx-smz/core` `21.10.0`. O resumo do kit está no [CHANGELOG da raiz](../../CHANGELOG.md) e o do core no [CHANGELOG do core](../ngx-smz-ui/CHANGELOG.md); o detalhe de cada pré-release continua abaixo, em "Histórico das pré-releases".
