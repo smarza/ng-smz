@@ -2,7 +2,9 @@
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../dist/ngx-smz-ui-layout",
   "assets": [
-    "./resources/layout/**/*.*"
+    "./resources/layout/**/*.*",
+    "./AI.md",
+    "./llms.txt"
   ],
   "lib": {
     "entryFile": "src/public-api.ts"

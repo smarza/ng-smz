@@ -20,7 +20,9 @@
     "./resources/assets/images/dock/*.*",
     "./resources/assets/locales/*.*",
     "./resources/assets/help/**/*.*",
-    "./tailwind.preset.js"
+    "./tailwind.preset.js",
+    "./AI.md",
+    "./llms.txt"
   ],
   "lib": {
     "entryFile": "src/public-api.ts"
