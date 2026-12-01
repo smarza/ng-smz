@@ -1,6 +1,12 @@
 # Merge-blocking E2E for demos (Chromium, one retry, offline-safe scenarios).
-# A suite roda em 4 shards paralelos (um runner por shard, 1 worker cada: mesma determinacao de antes,
-# so que o tempo de parede cai ~4x). Failed runs upload traces/screenshots under test-results/.
+#
+# Custo de minutos (o E2E era ~90% da cota do Actions):
+#   - o job `build` builda libs + demos (configuracao development, a mesma do `ng serve`: o editor de tema so existe nela) uma unica vez; os 4 shards baixam o build e servem os arquivos
+#     estaticos (E2E_DIST + scripts/serve-static.mjs) em vez de cada um compilar o app com `ng serve`;
+#   - cada shard para apos 5 falhas (--max-failures): um PR quebrado continua vermelho, so que mais cedo;
+#   - PR em draft nao roda E2E (roda ao marcar "Ready for review");
+#   - sem gatilho em push para main: o mesmo commit ja passou no PR staging -> main.
+# Failed runs upload traces/screenshots under test-results/.
 
 name: E2E Demos (Playwright)
 
@@ -15,21 +21,8 @@ on:
         description: 'Pastas de spec cujas baselines serao regeradas (separadas por espaco)'
         type: string
         default: 'e2e/layout e2e/design-system'
-  push:
-    branches:
-      - main
-    paths:
-      - 'projects/demos/**'
-      - 'projects/ngx-smz-ui-kit/**'
-      - 'projects/ngx-smz-ui/**'
-      - 'projects/ngx-smz-ui-layout/**'
-      - 'e2e/**'
-      - 'playwright.config.ts'
-      - 'angular.json'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '.github/workflows/e2e-demos.yml'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'projects/demos/**'
       - 'projects/ngx-smz-ui-kit/**'
@@ -37,6 +30,7 @@ on:
       - 'projects/ngx-smz-ui-layout/**'
       - 'e2e/**'
       - 'playwright.config.ts'
+      - 'scripts/serve-static.mjs'
       - 'angular.json'
       - 'package.json'
       - 'pnpm-lock.yaml'
@@ -49,16 +43,15 @@ concurrency:
   group: e2e-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  # Pasta onde o build do demos e servido nos shards (playwright.config.ts le E2E_DIST).
+  DEMOS_DIST: dist/demos/browser
+
 jobs:
-  e2e-demos:
-    if: ${{ !inputs.update_baselines }}
-    name: e2e-demos (shard ${{ matrix.shard }}/4)
+  build:
+    if: ${{ !inputs.update_baselines && !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -76,9 +69,54 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Legacy grid gate (ng-smz#26)
+        run: pnpm run check:legacy-grid
+
       # Demos resolve @ngx-smz/* via tsconfig paths. Keep this order (kit -> core -> layout) so dist exists before dependent targets.
       - name: Build workspace libraries
         run: pnpm run build:libs
+
+      - name: Build demos (development, same output as ng serve)
+        run: pnpm exec ng build demos --configuration development
+
+      - name: Upload demos build
+        uses: actions/upload-artifact@v4
+        with:
+          name: demos-browser
+          path: ${{ env.DEMOS_DIST }}
+          retention-days: 1
+          if-no-files-found: error
+
+  e2e-demos:
+    needs: build
+    name: e2e-demos (shard ${{ matrix.shard }}/4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download demos build
+        uses: actions/download-artifact@v4
+        with:
+          name: demos-browser
+          path: ${{ env.DEMOS_DIST }}
 
       # O download do Chromium se repete nos 4 shards: guardado por versao do lockfile.
       - name: Cache Playwright browsers
@@ -91,11 +129,10 @@ jobs:
         # Local clones get Chromium from package.json postinstall; CI skips that hook (CI=true) so deploy jobs do not download browsers.
         run: pnpm exec playwright install chromium
 
-      - name: Legacy grid gate (ng-smz#26)
-        run: pnpm run check:legacy-grid
-
       - name: Run E2E (CI, shard ${{ matrix.shard }}/4)
-        run: pnpm exec cross-env CI=true playwright test --shard=${{ matrix.shard }}/4
+        env:
+          E2E_DIST: ${{ env.DEMOS_DIST }}
+        run: pnpm exec cross-env CI=true playwright test --shard=${{ matrix.shard }}/4 --max-failures=5
 
       - name: Upload Playwright report and test results on failure
         if: failure()
@@ -109,7 +146,8 @@ jobs:
 
   # Baselines visuais (grid ng-smz#27, galeria do Design System ng-smz#89) sao por plataforma: os de Linux so podem nascer aqui.
   # Revisar o diff antes de aceitar: na galeria, diferenca em baseline existente e regressao, nao atualizacao.
-  # Job separado e sem shards: gera tudo e faz um unico commit na branch.
+  # Job separado e sem shards: gera tudo e faz um unico commit na branch. Usa o mesmo build development servido
+  # estatico que o gate, para que a baseline gerada seja a mesma que o gate compara.
   update-baselines:
     if: ${{ inputs.update_baselines }}
     runs-on: ubuntu-24.04
@@ -133,12 +171,16 @@ jobs:
       - name: Build workspace libraries
         run: pnpm run build:libs
 
+      - name: Build demos (development, same output as ng serve)
+        run: pnpm exec ng build demos --configuration development
+
       - name: Install Playwright Chromium
         run: pnpm exec playwright install chromium
 
       - name: Update baselines (geometry + screenshots)
         env:
           GEOMETRY_UPDATE: '1'
+          E2E_DIST: ${{ env.DEMOS_DIST }}
         run: CI=true pnpm exec playwright test ${{ inputs.baseline_dirs }} --project=chromium-demos --update-snapshots
 
       - name: Commit updated baselines
