@@ -6,7 +6,9 @@ import html2pdf from 'html2pdf.js';
 import { cloneDeep } from 'lodash-es';
 import { ApplicationActions } from '../../../state/global/application/application.actions';
 import { SmzDocumentState } from '../models/smz-document';
+import { ToastActions } from '../../../state/global/application/application.actions.toast';
 import { SmzJsPdfUtils } from './jspdf-utils';
+import { smzWithHtml2CanvasColorFix } from './html2canvas-colors';
 
 const INITIAL_ZOOM = 1;
 
@@ -48,9 +50,15 @@ export class SmzDocumentsService {
     window.scrollTo(0, 0);
 
     setTimeout(() => {
-      this.generatePdf(action, this.paperElement, this.state).then(() => {
-        this.store.dispatch(new ApplicationActions.StopGlobalLoading());
-      });
+      this.generatePdf(action, this.paperElement, this.state)
+        .then(() => {
+          this.store.dispatch(new ApplicationActions.StopGlobalLoading());
+        })
+        .catch((error: unknown) => {
+          console.error('SmzDocumentsService: PDF generation failed.', error);
+          this.store.dispatch(new ApplicationActions.StopGlobalLoading());
+          this.store.dispatch(new ToastActions.Error('Não foi possível gerar o PDF.'));
+        });
     }, 100);
   }
 
@@ -71,19 +79,23 @@ export class SmzDocumentsService {
   private generatePdf(action: 'open' | 'print' | 'download', element: ElementRef, state: SmzDocumentState): Promise<any> {
 
     if (state.isDebug) {
-      throw new Error('You cannot download in debug mode.');
+      return Promise.reject(new Error('You cannot download in debug mode.'));
     }
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
 
       setTimeout(() => {
 
         switch (state.renderer) {
         case 'html2pdf':
-          // console.log('1 Document html2pdfOptions', state.export.html2pdfOptions);
+          // html2canvas 1.x cannot parse color(srgb …) and other modern colour functions: convert them in the clone.
+          const html2pdfOptions = state.export.html2pdfOptions ?? {};
           const html2pdfWorker = html2pdf()
               .from(element.nativeElement)
-              .set(state.export.html2pdfOptions as object)
+              .set({
+                ...html2pdfOptions,
+                html2canvas: { ...html2pdfOptions.html2canvas, onclone: smzWithHtml2CanvasColorFix(html2pdfOptions.html2canvas?.['onclone']) },
+              } as object)
               .toPdf();
 
           html2pdfWorker.get('pdf').then((pdf) => {
@@ -92,7 +104,7 @@ export class SmzDocumentsService {
               SmzJsPdfUtils.addPageNumbers(pdf, state);
             }
 
-          });
+          }, () => undefined); // the failure is reported by the output promise below
 
           switch (action) {
           case 'open': {
@@ -101,14 +113,14 @@ export class SmzDocumentsService {
                     const base64Pdf = btoa(pdf);
                     window.open(base64Pdf, '_blank');
                     resolve('Resolved');
-                  });
+                  }, reject);
 
             break;
           }
           // case 'print': this.pdfMakeService.pdfMake.createPdf(document).print(); break;
           case 'download': {
             html2pdfWorker.save()
-                  .then(() => { resolve('Resolved'); });
+                  .then(() => { resolve('Resolved'); }, reject);
 
             break;
           }
@@ -127,7 +139,10 @@ export class SmzDocumentsService {
           doc.addFont('assets/fonts/Roboto-Medium.ttf', 'Medium', 'normal', 500);
           doc.addFont('assets/fonts/Roboto-Bold.ttf', 'Bold', 'normal', 700);
 
-          doc.html(element.nativeElement, cloneDeep(state.export.htmlOptions)).then(() => {
+          const htmlOptions = cloneDeep(state.export.htmlOptions) ?? {};
+          htmlOptions.html2canvas = { ...htmlOptions.html2canvas, onclone: smzWithHtml2CanvasColorFix(htmlOptions.html2canvas?.onclone) } as typeof htmlOptions.html2canvas;
+
+          doc.html(element.nativeElement, htmlOptions).then(() => {
 
             switch (action) {
             case 'open': {
@@ -141,12 +156,12 @@ export class SmzDocumentsService {
               const saving = doc.save(`${this.filename}.pdf`, { returnPromise: true });
               (saving as any).then(() => {
                 resolve('Resolved');
-              });
+              }, reject);
 
               break;
             }
             }
-          });
+          }, reject);
 
           break;
 
