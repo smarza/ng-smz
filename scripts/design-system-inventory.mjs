@@ -165,6 +165,9 @@ const FALSE_POSITIVES = {
     'src/lib/modules/smz-cards/components/types/image-with-details/image-with-details-type.component.html': { twPalette: 2 },
     'src/lib/modules/smz-cards/components/types/info-a/info-a-type.component.html': { twPalette: 2 },
     'src/lib/modules/smz-documents/components/content/content.component.html': { twPalette: 3, twOpacity: 1 },
+    // Lista de propriedades CSS que o html2canvas le como cor (`'outline-color'` e nome de propriedade, dado do conversor,
+    // nao classe aplicada): smarza/ng-smz#129.
+    'src/lib/modules/smz-documents/services/html2canvas-colors.ts': { legacyUtility: 1 },
     'src/lib/modules/smz-svg/smz-svg.component.html': { twPalette: 1 },
     'src/lib/modules/smz-svg/smz-svg.component.ts': { twPalette: 2 },
     // Input `[rounded]` do botao do kit e o prefixo `rounded` do tipo de botao da toolbar (`startsWith('rounded')`).
