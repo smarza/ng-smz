@@ -49,6 +49,15 @@ Regras: roda vitest, `check:primeng` e o build de produção antes; só publica 
 
 Autenticação por **Trusted Publishing (OIDC)**, sem token (e sem provenance, que o npm só aceita em repositório público). No cadastro do Trusted Publisher use a permissão de **publish** (a de "stage publish" não autoriza `npm publish` direto). Cadastro único em cada pacote (`@ngx-smz/ui-kit`, `@ngx-smz/core`, `@ngx-smz/layout`): npmjs.com → pacote → *Settings* → *Trusted Publisher* → GitHub Actions, com usuário `smarza`, repositório `ng-smz` e workflow `publish.yml`. Para publicar uma nova versão basta subir o número nos três `package.json` e mergear.
 
+## Quando o GitHub Actions não roda
+
+Em uma queda do GitHub Actions (consulte <https://www.githubstatus.com>), nenhum workflow é criado: as PRs ficam sem checks, e o GitHub as mostra como `CLEAN`; um push em `main` ou `staging` não publica. Foi o que aconteceu em 2026-12-02 (smarza/ng-smz#132).
+
+1. **Não mergear sem checks.** PR sem nenhum check concluído conta como não verificada, não como verde. O `ci.yml` roda em toda PR, então uma PR sem checks significa que o Actions não rodou.
+2. **Destravar o consumidor sem o npm.** Gere o tarball do build de produção da versão (Opção A, ou `npm pack` em `dist/<lib>`). O consumidor instala com `npm i --no-save <arquivo>.tgz`, valida e só commita depois de trocar para a versão do registro.
+3. **Publicar localmente**, se a versão não puder esperar o Actions. O dono roda `npm login` (o Trusted Publishing não impede a publicação por token). Depois, a partir de `origin/main` (estável) ou `origin/staging` (pré-release com `--tag next`), na ordem kit → core → layout, apenas os pacotes com versão nova: `npm run publish:<pkg>`. O registro pode levar alguns minutos para listar a versão (`npm view @ngx-smz/<pkg>@<versão>`).
+4. **Quando o Actions voltar**, rode o que foi pulado na branch publicada e anote o resultado no issue: `gh workflow run ci.yml --ref main`, `gh workflow run e2e-demos.yml --ref main` e, em `main`, `gh workflow run deploy-demos-pages.yml --ref main`. O `publish.yml` pula as versões que já existem no npm, então rodá-lo de novo não republica nada.
+
 ## O que o projeto consumidor precisa mudar
 
 1. Remover `providePrimeNG`, `primeng`, `@primeuix/themes`, `primeflex`, `tailwindcss-primeui`, `primeicons`.
