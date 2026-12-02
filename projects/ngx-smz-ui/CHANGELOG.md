@@ -6,6 +6,15 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.5] - 2026-12-02
+
+Ajuste da correção da `21.10.4`, sem mudança visível. Só o core muda (smarza/ng-smz#132).
+
+### Corrigido
+
+- **Conversor de cores do PDF**: em vez de pintar uma cor fixa antes, valida a cor com `CSS.supports('color', …)` antes de ler o pixel no canvas. Uma cor inválida volta sem conversão. A `21.10.4` foi mergeada durante a queda do GitHub Actions de 2026-12-02 e não passou pelo gate `check:design-tokens`, que acusou o literal de cor. Agora passa.
+
+
 [21.10.4] - 2026-12-02
 
 Correção do PDF dos documentos. Só o core muda; `@ngx-smz/ui-kit` e `@ngx-smz/layout` continuam na `21.10.1` (smarza/ng-smz#129).
