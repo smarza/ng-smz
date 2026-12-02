@@ -35,6 +35,7 @@ Order matters: `@ngx-smz/core` depends on the kit build, `@ngx-smz/layout` depen
 - `pnpm run e2e` — Playwright against `demos` (see `e2e/README.md`).
 - `pnpm run check:primeng`, `pnpm run check:legacy-grid` — regression gates.
 - CI: `.github/workflows/ci.yml` (build + lint + unit tests), `e2e-demos.yml` (Playwright), `deploy-demos-pages.yml` (GitHub Pages).
+- Merge a PR only when it has at least one completed check and every check is green. A PR with no checks is not green: GitHub reports it as `CLEAN` when Actions did not run (outage, disabled workflow). `ci.yml` runs on every pull request, so a PR without checks means Actions did not run. When Actions is down, follow "Quando o GitHub Actions não roda" in `docs/publishing-prerelease.md` (smarza/ng-smz#132).
 
 ## Design System
 
