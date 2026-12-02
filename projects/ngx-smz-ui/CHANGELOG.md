@@ -6,6 +6,16 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.4] - 2026-12-02
+
+Correção do PDF dos documentos. Só o core muda; `@ngx-smz/ui-kit` e `@ngx-smz/layout` continuam na `21.10.1` (smarza/ng-smz#129).
+
+### Corrigido
+
+- **`smz-ui-document` não gerava o PDF depois da `21.10.0`.** Os utilitários de cor do kit usam `color-mix()`, que o navegador devolve no estilo computado como `color(srgb …)`. O html2canvas 1.x, usado pelo html2pdf.js e pelo `html()` do jsPDF, não entende essa função e falhava com `Attempting to parse an unsupported color function "color"`. Os dois renderizadores (`html2pdf` e `jspdf`) passam a registrar um `onclone` que converte para `rgb()`/`rgba()` as cores do clone (`color()`, `oklab()`, `oklch()`, `lab()`, `lch()`, `hwb()`), como declarações inline `!important` só no clone; a tela não muda. Um `onclone` passado pelo app em `html2pdfOptions.html2canvas` ou `htmlOptions.html2canvas` continua rodando depois.
+- **Loader preso quando a geração falha.** A falha do html2pdf/jsPDF não era tratada e o loader global ficava aberto. Agora o loader fecha, o erro vai para o console e um toast de erro avisa "Não foi possível gerar o PDF.".
+
+
 [21.10.3] - 2026-12-01
 
 Documentação para agentes de IA e uma correção de autorização. Sai junto com `@ngx-smz/layout` `21.10.1` e `@ngx-smz/ui-kit` `21.10.1` (smarza/ng-smz#125).
