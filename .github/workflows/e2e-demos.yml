@@ -5,7 +5,11 @@
 #     estaticos (E2E_DIST + scripts/serve-static.mjs) em vez de cada um compilar o app com `ng serve`;
 #   - cada shard para apos 5 falhas (--max-failures): um PR quebrado continua vermelho, so que mais cedo;
 #   - PR em draft nao roda E2E (roda ao marcar "Ready for review");
-#   - sem gatilho em push para main: o mesmo commit ja passou no PR staging -> main.
+#   - sem gatilho em push para main: o mesmo commit ja passou no PR staging -> main;
+#   - PR que nao mexe em nada do E2E (so docs, por exemplo) pula build e shards pelo job `changes`.
+# Check obrigatorio no ruleset: `e2e-result` (smarza/ng-smz#132). Ele sempre reporta: verde quando os shards passaram
+# ou foram pulados por `changes`, vermelho quando algum falhou ou foi cancelado. Os nomes dos shards nao servem como
+# check obrigatorio porque nao reportam quando o workflow e pulado.
 # Failed runs upload traces/screenshots under test-results/.
 
 name: E2E Demos (Playwright)
@@ -23,18 +27,6 @@ on:
         default: 'e2e/layout e2e/design-system'
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - 'projects/demos/**'
-      - 'projects/ngx-smz-ui-kit/**'
-      - 'projects/ngx-smz-ui/**'
-      - 'projects/ngx-smz-ui-layout/**'
-      - 'e2e/**'
-      - 'playwright.config.ts'
-      - 'scripts/serve-static.mjs'
-      - 'angular.json'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '.github/workflows/e2e-demos.yml'
 
 permissions:
   contents: write
@@ -48,8 +40,35 @@ env:
   DEMOS_DIST: dist/demos/browser
 
 jobs:
-  build:
+  # Decide se o PR mexe em algo que o E2E cobre. O filtro ficava em `on.pull_request.paths`, mas um workflow pulado
+  # nao reporta check nenhum e travaria o check obrigatorio `e2e-result`.
+  changes:
     if: ${{ !inputs.update_baselines && !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      e2e: ${{ steps.diff.outputs.e2e }}
+    steps:
+      - name: Checkout
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Paths changed
+        id: diff
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "e2e=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pattern='^(projects/(demos|ngx-smz-ui-kit|ngx-smz-ui|ngx-smz-ui-layout)/|e2e/|playwright\.config\.ts$|scripts/serve-static\.mjs$|angular\.json$|package\.json$|pnpm-lock\.yaml$|\.github/workflows/e2e-demos\.yml$)'
+          if git diff --name-only "origin/${BASE_REF}...HEAD" | grep -Eq "$pattern"; then e2e=true; else e2e=false; fi
+          echo "e2e=$e2e" >> "$GITHUB_OUTPUT"
+          echo "E2E necessario: $e2e"
+
+  build:
+    needs: changes
+    if: ${{ !inputs.update_baselines && !github.event.pull_request.draft && needs.changes.outputs.e2e == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -143,6 +162,25 @@ jobs:
             playwright-report/
             test-results/
           if-no-files-found: warn
+
+  # Check obrigatorio do ruleset (ver o cabecalho).
+  e2e-result:
+    needs: [changes, build, e2e-demos]
+    if: ${{ always() && !inputs.update_baselines }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Resultado do E2E
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          BUILD: ${{ needs.build.result }}
+          SHARDS: ${{ needs.e2e-demos.result }}
+        run: |
+          echo "changes=$CHANGES build=$BUILD shards=$SHARDS"
+          for r in "$CHANGES" "$BUILD" "$SHARDS"; do
+            case "$r" in failure|cancelled) echo "E2E nao passou"; exit 1;; esac
+          done
+          echo "E2E ok (passou ou nao era necessario)"
 
   # Baselines visuais (grid ng-smz#27, galeria do Design System ng-smz#89) sao por plataforma: os de Linux so podem nascer aqui.
   # Revisar o diff antes de aceitar: na galeria, diferenca em baseline existente e regressao, nao atualizacao.

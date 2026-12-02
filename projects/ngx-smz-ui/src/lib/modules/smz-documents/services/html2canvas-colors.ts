@@ -109,6 +109,11 @@ export function smzCreateCanvasColorResolver(doc: Document): SmzColorResolver {
 
     let result: [number, number, number, number] | null = null;
     try {
+      // An invalid colour would leave the previous fillStyle in place and return a wrong pixel.
+      if (doc.defaultView?.CSS?.supports('color', color) !== true) {
+        cache.set(color, null);
+        return null;
+      }
       if (context === undefined) {
         const canvas = doc.createElement('canvas');
         canvas.width = 1;
@@ -117,7 +122,6 @@ export function smzCreateCanvasColorResolver(doc: Document): SmzColorResolver {
       }
       if (context) {
         context.clearRect(0, 0, 1, 1);
-        context.fillStyle = '#000000';
         context.fillStyle = color;
         context.fillRect(0, 0, 1, 1);
         const [r, g, b, a] = Array.from(context.getImageData(0, 0, 1, 1).data);
