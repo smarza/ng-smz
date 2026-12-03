@@ -1,3 +1,5 @@
+import { SMZ_DARK_ROOT_SELECTORS } from '@ngx-smz/ui-kit';
+
 /**
  * html2canvas 1.x (used by html2pdf.js and by jsPDF `html()`) only parses `rgb()`, `rgba()`, `hsl()`, `hsla()`,
  * hex and named colours. The token utilities of `@ngx-smz/ui-kit` use `color-mix()`, which browsers report in
@@ -182,11 +184,35 @@ export function smzNormalizeColorsForHtml2Canvas(root: Element, resolve?: SmzCol
   writes.forEach(({ style, property, value }) => style.setProperty(property, value, 'important'));
 }
 
-/** html2canvas `onclone` that normalizes colours, then runs the `onclone` the app passed, if any. */
+/** Classes on `<html>` that switch the theme to dark, read from the kit's dark root selectors (`:root.app-dark`, `:root.dark`). */
+const DARK_ROOT_CLASSES: readonly string[] = SMZ_DARK_ROOT_SELECTORS
+  .map((selector) => /^:root\.([\w-]+)$/.exec(selector)?.[1])
+  .filter((name): name is string => name != null);
+
+/**
+ * Puts a cloned document in light mode: removes the dark classes from `<html>`, marks `data-smz-mode="light"` and
+ * `color-scheme: light`. A document is paper, so the PDF has the light colours whatever the app mode is. Only the clone
+ * changes. Scopes with their own `smzThemeMode` keep their mode.
+ */
+export function smzForceLightModeForExport(doc: Document): void {
+  const root = doc.documentElement;
+  if (!root) {
+    return;
+  }
+  DARK_ROOT_CLASSES.forEach((name) => root.classList.remove(name));
+  root.setAttribute('data-smz-mode', 'light');
+  root.style.setProperty('color-scheme', 'light');
+}
+
+/**
+ * html2canvas `onclone` that puts the clone in light mode, normalizes its colours, then runs the `onclone` the app
+ * passed, if any.
+ */
 export function smzWithHtml2CanvasColorFix(
   previous?: unknown,
 ): (clonedDocument: Document, clonedElement: HTMLElement) => unknown {
   return (clonedDocument: Document, clonedElement: HTMLElement) => {
+    smzForceLightModeForExport(clonedDocument);
     smzNormalizeColorsForHtml2Canvas(clonedElement ?? clonedDocument.body);
     return typeof previous === 'function'
       ? (previous as (clonedDocument: Document, clonedElement: HTMLElement) => unknown)(clonedDocument, clonedElement)
