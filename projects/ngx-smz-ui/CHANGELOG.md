@@ -6,6 +6,14 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.6] - 2026-12-03
+
+O PDF dos documentos sai sempre no modo claro. Só o core muda (smarza/ng-smz#138).
+
+### Corrigido
+
+- **PDF de documento com as cores do modo escuro.** Com o app em modo escuro (`app-dark`), o html2canvas clona o documento com o `<html>` escuro, e os tokens `--smz-*` do clone resolviam para o bloco escuro. O PDF saía com texto quase branco no papel branco e cabeçalho de tabela escuro, embora o papel aparecesse certo na tela. O `onclone` dos dois renderizadores (`html2pdf` e `jspdf`) agora põe o clone no modo claro antes de converter as cores: tira as classes escuras da raiz (`app-dark`, `dark`, as de `SMZ_DARK_ROOT_SELECTORS`) e marca `data-smz-mode="light"` e `color-scheme: light`. O mesmo documento gera o mesmo PDF nos dois modos. Só o clone muda. O `onclone` do app continua rodando depois e já recebe o clone no modo claro.
+
 [21.10.5] - 2026-12-02
 
 Ajuste da correção da `21.10.4`, sem mudança visível. Só o core muda (smarza/ng-smz#132).

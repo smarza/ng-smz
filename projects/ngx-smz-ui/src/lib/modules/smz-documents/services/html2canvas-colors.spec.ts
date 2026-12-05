@@ -1,3 +1,4 @@
+import '@angular/compiler';
 import { describe, expect, it, vi } from 'vitest';
 import {
   smzNormalizeColorsForHtml2Canvas,
@@ -55,8 +56,24 @@ describe('html2canvas colour normalization', () => {
 
   it('chains the onclone the app passed', () => {
     const previous = vi.fn();
-    const element = document.createElement('div');
-    smzWithHtml2CanvasColorFix(previous)(document, element);
-    expect(previous).toHaveBeenCalledWith(document, element);
+    const clone = document.implementation.createHTMLDocument('clone');
+    const element = clone.createElement('div');
+    smzWithHtml2CanvasColorFix(previous)(clone, element);
+    expect(previous).toHaveBeenCalledWith(clone, element);
+  });
+
+  it('puts the cloned document in light mode before the app onclone runs (smarza/ng-smz#138)', () => {
+    const clone = document.implementation.createHTMLDocument('clone');
+    clone.documentElement.classList.add('app-dark', 'dark', 'keep');
+    clone.documentElement.setAttribute('data-smz-mode', 'dark');
+    let seen: { classes: string; mode: string | null; scheme: string } | null = null;
+    const previous = vi.fn((doc: Document) => {
+      seen = { classes: doc.documentElement.className, mode: doc.documentElement.getAttribute('data-smz-mode'), scheme: doc.documentElement.style.getPropertyValue('color-scheme') };
+    });
+
+    smzWithHtml2CanvasColorFix(previous)(clone, clone.body);
+
+    expect(seen).toEqual({ classes: 'keep', mode: 'light', scheme: 'light' });
+    expect(document.documentElement.getAttribute('data-smz-mode')).toBeNull();
   });
 });
