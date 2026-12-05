@@ -253,7 +253,7 @@
                 [callback]="context.state.actions.rowBehavior.clickCallback"
                 [expandRowOnClick]="context.state.actions.rowBehavior.expandRowOnClick"
                 [item]="item"
-                class="p-selectable-row"
+                [class.p-selectable-row]="isRowInteractive(context.state)"
                 [class.p-datatable-row-selected]="context.state.caption.rowSelection.isEnabled && dt.isSelected(item)"
                 [attr.data-testid]="buildRowTestId(item, rowIndex)"
                 [ngClass]="{ 'highlight-row': item?.id === state.actions.rowBehavior.highlights, 'preserve-in-small': state.actions.rowBehavior.preserveLayoutInSmallDevices }"

@@ -6,6 +6,14 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.10.7] - 2026-12-05
+
+Cursor de mão só nas linhas da tabela que têm ação. Só o core muda (smarza/ng-smz#153).
+
+### Corrigido
+
+- **`smz-ui-table` com cursor de mão em toda linha.** O `<tr>` do corpo tinha a classe `p-selectable-row` fixa, e o estilo da tabela põe `cursor: pointer` nela. Uma tabela sem clique, expansão ou seleção sugeria uma ação que não existe. Agora a classe só entra quando a linha reage ao clique: `rowBehavior.isClickable` com `clickCallback` (`setRowClickCallback`), `rowBehavior.expandRowOnClick` ou `caption.rowSelection.isEnabled`. Sem nenhuma delas a linha fica com o cursor padrão. O realce de hover não muda, porque não depende dessa classe. Quem estilizava `.p-selectable-row` no app passa a ver o estilo só nas linhas com ação.
+
 [21.10.6] - 2026-12-03
 
 O PDF dos documentos sai sempre no modo claro. Só o core muda (smarza/ng-smz#138).

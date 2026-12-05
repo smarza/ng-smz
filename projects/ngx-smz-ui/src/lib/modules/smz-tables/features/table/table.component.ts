@@ -5,6 +5,7 @@ import { SmzFilterType } from '../../models/filter-types';
 import { SmzTableState, SmzTableContext, SmzTableViewportStateData } from '../../models/table-state';
 import { SmzTableColumn } from '../../models/table-column';
 import { hasFooter } from '../../models/table-footer';
+import { isSmzTableRowInteractive } from '../../models/table-row-interaction';
 import { SmzEditableType } from '../../models/editable-types';
 import { TableEditableService } from '../../services/table-editable.service';
 import { TableFormsService } from '../../services/table-forms.service';
@@ -786,6 +787,7 @@ export class SmzTableComponent implements OnInit, AfterViewInit, AfterContentIni
   }
 
   public hasFooter = hasFooter;
+  public isRowInteractive = isSmzTableRowInteractive;
 
   /**
    * Clears the row selection (multiple or single mode) and notifies the selection callback and output.
