@@ -75,4 +75,27 @@ test.describe('SmzTableBuilder', () => {
     await page.getByTestId(getTableRowTestId(root, sampleRowId)).click();
     await expect(page.getByTestId('demo-table-row-click-feedback')).toContainText('Notebook Pro · Electronics');
   });
+
+  // smarza/ng-smz#153: só a linha com ação (clique, expansão ou seleção) mostra a mão.
+  test('row without action keeps the default cursor', async ({ page }) => {
+    const root = 'basic';
+
+    await navigateToTableUseCase(page, root);
+
+    const row = page.getByTestId(getTableRowTestId(root, sampleRowId));
+
+    await expect(row).not.toHaveClass(/p-selectable-row/);
+    await expect(row).not.toHaveCSS('cursor', 'pointer');
+  });
+
+  test('row with click callback shows the hand cursor', async ({ page }) => {
+    const root = 'row-click-callback';
+
+    await navigateToTableUseCase(page, root);
+
+    const row = page.getByTestId(getTableRowTestId(root, sampleRowId));
+
+    await expect(row).toHaveClass(/p-selectable-row/);
+    await expect(row).toHaveCSS('cursor', 'pointer');
+  });
 });
