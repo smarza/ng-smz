@@ -35,7 +35,7 @@ type Variant = 'solid' | 'outlined' | 'text';
         }
         <smz-gallery-case label="solid · hover" force="hover"><button smzButton type="button" label="Salvar" raised></button></smz-gallery-case>
         <smz-gallery-case label="só ícone"><button smzButton type="button" icon="fa-solid fa-plus" raised aria-label="Adicionar"></button></smz-gallery-case>
-        <smz-gallery-case label="styleClass p-button-raised"><button smzButton type="button" label="Salvar" severity="secondary" styleClass="p-button-raised"></button></smz-gallery-case>
+        <smz-gallery-case label="styleClass p-button-raised (descartada, sem sombra)"><button smzButton type="button" label="Salvar" severity="secondary" styleClass="p-button-raised"></button></smz-gallery-case>
       </smz-gallery-section>
     }
     @else {

@@ -1089,7 +1089,7 @@ Galeria: `button`. Tokens: 78.
 |---|---|---|---|---|
 | `button.radius` | `--smz-button-radius` | dimension | `{radius.control}` | Raio do botão. |
 | `button.rounded.radius` | `--smz-button-rounded-radius` | dimension | `{radius.pill}` | Raio do botão arredondado (`rounded`). |
-| `button.raised.shadow` | `--smz-button-raised-shadow` | shadow | `0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)` | Sombra do botão elevado (`raised` ou `p-button-raised`). |
+| `button.raised.shadow` | `--smz-button-raised-shadow` | shadow | `0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)` | Sombra do botão elevado (input `raised`). |
 | `button.gap` | `--smz-button-gap` | dimension | `0.5rem` | Espaço entre o ícone e o rótulo do botão. |
 | `button.fontWeight` | `--smz-button-font-weight` | fontWeight | `500` | Peso da fonte do rótulo do botão. |
 | `button.duration` | `--smz-button-duration` | duration | `{duration.default}` | Duração da transição de cor do botão. |

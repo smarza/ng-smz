@@ -28,7 +28,6 @@ interface ParsedStyleClass {
   variant?: SmzButtonVariant;
   size?: SmzButtonSize;
   rounded?: boolean;
-  raised?: boolean;
   extra: string;
 }
 
@@ -60,7 +59,8 @@ export function smzParseButtonStyleClass(styleClass: SmzStyleClass): ParsedStyle
     if (name === 'text' || name === 'link') parsed.variant = 'text';
     else if (name === 'outlined') parsed.variant = 'outlined';
     else if (name === 'rounded') parsed.rounded = true;
-    else if (name === 'raised') parsed.raised = true;
+    // `p-button-raised` é descartada: a variante elevada só liga pelo input `raised`, para quem migrou do PrimeNG não ganhar sombra sem pedir.
+    else if (name === 'raised') continue;
     else if (name === 'sm' || name === 'small') parsed.size = 'sm';
     else if (name === 'lg' || name === 'large') parsed.size = 'lg';
     else if (SEVERITIES.includes(name as SmzButtonSeverity)) parsed.severity = name as SmzButtonSeverity;
@@ -102,7 +102,7 @@ export interface SmzResolvedButtonProps {
   variant: SmzButtonVariant;
   size: SmzButtonSize;
   rounded: boolean;
-  /** Variante elevada (sombra `button.raised.shadow`): input `raised` ou `p-button-raised` em `styleClass`. */
+  /** Variante elevada (sombra `button.raised.shadow`): só pelo input `raised`; `p-button-raised` em `styleClass` é descartada. */
   raised: boolean;
   /** Classes livres de `styleClass` (o que não é `p-button-*`). */
   extra: string;
@@ -134,7 +134,7 @@ export function smzResolveButtonProps(inputs: SmzButtonInputs, defaults: Partial
     size: inputs.size ?? parsed.size ?? defaults.size ?? SMZ_BUTTON_DEFAULTS.size,
     // `p-button-rounded` em `styleClass` sempre arredonda, como antes; fora isso vale o input e, sem ele, o padrão.
     rounded: inputs.rounded || !!parsed.rounded || ((inputs.rounded ?? defaults.rounded ?? SMZ_BUTTON_DEFAULTS.rounded) === true),
-    raised: !!inputs.raised || !!parsed.raised,
+    raised: !!inputs.raised,
     extra: parsed.extra,
   };
 }
@@ -225,7 +225,7 @@ const buttonClasses = smzVariants({
  *
  * <button smzButton label="Excluir" icon="fa-solid fa-trash" severity="danger" variant="outlined"></button>
  *
- * `styleClass` aceita o vocabulario antigo (`p-button-outlined p-button-sm p-button-raised`) alem de classes livres.
+ * `styleClass` aceita o vocabulario antigo (`p-button-outlined p-button-sm`) alem de classes livres; `p-button-raised` e descartada (use `[raised]`).
  */
 @Component({
   selector: 'button[smzButton], a[smzButton]',

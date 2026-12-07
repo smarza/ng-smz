@@ -43,9 +43,10 @@ describe('smzResolveButtonProps', () => {
     expect(smzResolveButtonProps({ severity: 'warn' }, theme)).toMatchObject({ severity: 'warning', variant: 'outlined' });
   });
 
-  it('raised liga a variante elevada pelo input ou por p-button-raised em styleClass', () => {
+  it('raised liga a variante elevada só pelo input; p-button-raised em styleClass é descartada', () => {
     expect(smzResolveButtonProps({ raised: true }).raised).toBe(true);
-    expect(smzResolveButtonProps({ styleClass: 'p-button-raised px-3' })).toMatchObject({ raised: true, extra: 'px-3' });
+    expect(smzResolveButtonProps({ styleClass: 'p-button-raised px-3' })).toMatchObject({ raised: false, extra: 'px-3' });
+    expect(smzResolveButtonProps({ raised: true, styleClass: 'p-button-raised' }).raised).toBe(true);
     expect(smzResolveButtonProps({ styleClass: 'p-button-outlined' }).raised).toBe(false);
   });
 
