@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1620 | 71 |
-| Total | 2262 | |
+| Componente | 1621 | 71 |
+| Total | 2263 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -27,7 +27,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | Componente | Tokens | Galeria |
 |---|---|---|
 | [`access`](#c-access) | 20 | sem entrada na galeria |
-| [`accordion`](#c-accordion) | 16 | `accordion` |
+| [`accordion`](#c-accordion) | 17 | `accordion` |
 | [`autoComplete`](#c-auto-complete) | 34 | `auto-complete` |
 | [`badge`](#c-badge) | 19 | `badge` |
 | [`blockUi`](#c-block-ui) | 3 | `block-ui` |
@@ -970,7 +970,7 @@ Galeria: sem entrada na galeria. Tokens: 20.
 
 ### Componente `accordion`
 
-Galeria: `accordion`. Tokens: 16.
+Galeria: `accordion`. Tokens: 17.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -988,6 +988,7 @@ Galeria: `accordion`. Tokens: 16.
 | `accordion.header.hover.background` | `--smz-accordion-header-hover-background` | color | `{color.surface.3}` | Fundo do cabeçalho do acordeão sob o ponteiro. |
 | `accordion.header.focus.ringColor` | `--smz-accordion-header-focus-ring-color` | color | `{color.focus}` | Anel de foco do cabeçalho do acordeão. |
 | `accordion.header.icon.color` | `--smz-accordion-header-icon-color` | color | `{color.fg.muted}` | Seta do cabeçalho do acordeão. |
+| `accordion.header.disabled.opacity` | `--smz-accordion-header-disabled-opacity` | number | `{opacity.disabled}` | Opacidade do cabeçalho do painel desabilitado do acordeão. |
 | `accordion.content.paddingX` | `--smz-accordion-content-padding-x` | dimension | `1rem` | Padding horizontal do conteúdo do painel do acordeão. |
 | `accordion.content.paddingY` | `--smz-accordion-content-padding-y` | dimension | `0.75rem` | Padding vertical do conteúdo do painel do acordeão. |
 

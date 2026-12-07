@@ -1619,6 +1619,10 @@ export interface SmzComponentsTheme {
         /** Seta do cabeçalho do acordeão. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-accordion-header-icon-color`. */
         color?: string;
       };
+      disabled?: {
+        /** Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-accordion-header-disabled-opacity`. */
+        opacity?: string;
+      };
     };
     content?: {
       /** Padding horizontal do conteúdo do painel do acordeão. Padrão: `1rem`. Variável CSS: `--smz-accordion-content-padding-x`. */

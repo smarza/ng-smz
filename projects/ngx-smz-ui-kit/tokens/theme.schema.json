@@ -4145,6 +4145,16 @@
                       "description": "Seta do cabeçalho do acordeão. Padrão: {color.fg.muted}."
                     }
                   }
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: {opacity.disabled}."
+                    }
+                  }
                 }
               }
             },
@@ -15325,6 +15335,16 @@
                         "color": {
                           "type": "string",
                           "description": "Seta do cabeçalho do acordeão. Padrão: {color.fg.muted}."
+                        }
+                      }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: {opacity.disabled}."
                         }
                       }
                     }
@@ -26509,6 +26529,16 @@
                         "color": {
                           "type": "string",
                           "description": "Seta do cabeçalho do acordeão. Padrão: {color.fg.muted}."
+                        }
+                      }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: {opacity.disabled}."
                         }
                       }
                     }

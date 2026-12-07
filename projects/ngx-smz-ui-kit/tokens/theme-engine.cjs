@@ -193,6 +193,9 @@ var ACCORDION_TOKENS = {
     },
     icon: {
       color: color("{color.fg.muted}", "Seta do cabeçalho do acordeão.")
+    },
+    disabled: {
+      opacity: number("{opacity.disabled}", "Opacidade do cabeçalho do painel desabilitado do acordeão.")
     }
   },
   content: {

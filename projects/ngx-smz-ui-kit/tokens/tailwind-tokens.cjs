@@ -503,6 +503,7 @@ module.exports = {
   },
   "opacity": {
     "ui-disabled": "var(--smz-opacity-disabled)",
+    "ui-accordion-header-disabled": "var(--smz-accordion-header-disabled-opacity, var(--smz-opacity-disabled))",
     "ui-auto-complete-field-disabled": "var(--smz-auto-complete-field-disabled-opacity, var(--smz-input-disabled-opacity, var(--smz-opacity-disabled)))",
     "ui-auto-complete-dropdown-disabled": "var(--smz-auto-complete-dropdown-disabled-opacity, var(--smz-opacity-disabled))",
     "ui-button-disabled": "var(--smz-button-disabled-opacity, var(--smz-opacity-disabled))",
