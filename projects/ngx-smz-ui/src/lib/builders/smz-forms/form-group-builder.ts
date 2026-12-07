@@ -31,7 +31,7 @@ import { SmzFormCustomTooltipBuilder } from './smz-form-custom-tooltip-builder';
 import { SmzFormPopoverBuilder } from './smz-form-popover-builder';
 import { SmzFormTooltipHelpBuilder } from './smz-form-tooltip-help-builder';
 import { SmzFormConditionalTooltipBuilder } from './smz-form-conditional-tooltip-builder';
-import { SmzObjectUtils } from '@ngx-smz/ui-kit';
+import { SmzButtonSeverity, SmzObjectUtils } from '@ngx-smz/ui-kit';
 
 export { SmzFormCustomTooltipBuilder, SmzFormPopoverBuilder, SmzFormTooltipHelpBuilder, SmzFormConditionalTooltipBuilder };
 
@@ -1499,6 +1499,12 @@ export class SmzFormTextButtonBuilder<TResponse> extends SmzFormInputBuilder<Smz
 
   public setStyle(styleClass: string): SmzFormTextButtonBuilder<TResponse> {
     this._textButtonInput.styleClass = styleClass;
+    return this;
+  }
+
+  /** Severidade do botão ao lado do campo. Padrão: `primary`. */
+  public setSeverity(severity: SmzButtonSeverity): SmzFormTextButtonBuilder<TResponse> {
+    this._textButtonInput.severity = severity;
     return this;
   }
 
