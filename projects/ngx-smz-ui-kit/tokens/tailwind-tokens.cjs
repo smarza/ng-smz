@@ -543,6 +543,7 @@ module.exports = {
     "overlay": "var(--smz-shadow-overlay)",
     "ui-access-role-more": "var(--smz-access-role-more-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05))",
     "ui-auto-complete-panel": "var(--smz-auto-complete-panel-shadow, var(--smz-shadow-overlay))",
+    "ui-button-raised": "var(--smz-button-raised-shadow, 0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12))",
     "ui-card": "var(--smz-card-shadow, var(--smz-shadow-card))",
     "ui-configurator": "var(--smz-configurator-shadow, 0px 3px 5px rgba(0,0,0,0.02), 0px 0px 2px rgba(0,0,0,0.05), 0px 1px 4px rgba(0,0,0,0.08))",
     "ui-date-picker-panel": "var(--smz-date-picker-panel-shadow, var(--smz-shadow-overlay))",

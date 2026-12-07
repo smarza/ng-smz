@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1621 | 71 |
-| Total | 2263 | |
+| Componente | 1622 | 71 |
+| Total | 2264 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -31,7 +31,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`autoComplete`](#c-auto-complete) | 34 | `auto-complete` |
 | [`badge`](#c-badge) | 19 | `badge` |
 | [`blockUi`](#c-block-ui) | 3 | `block-ui` |
-| [`button`](#c-button) | 77 | `button` |
+| [`button`](#c-button) | 78 | `button` |
 | [`card`](#c-card) | 10 | `card` |
 | [`cardList`](#c-card-list) | 27 | `smz-cards` |
 | [`chart`](#c-chart) | 4 | `smz-charts` |
@@ -1079,12 +1079,13 @@ Galeria: `block-ui`. Tokens: 3.
 
 ### Componente `button`
 
-Galeria: `button`. Tokens: 77.
+Galeria: `button`. Tokens: 78.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
 | `button.radius` | `--smz-button-radius` | dimension | `{radius.control}` | Raio do botão. |
 | `button.rounded.radius` | `--smz-button-rounded-radius` | dimension | `{radius.pill}` | Raio do botão arredondado (`rounded`). |
+| `button.raised.shadow` | `--smz-button-raised-shadow` | shadow | `0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)` | Sombra do botão elevado (`raised` ou `p-button-raised`). |
 | `button.gap` | `--smz-button-gap` | dimension | `0.5rem` | Espaço entre o ícone e o rótulo do botão. |
 | `button.fontWeight` | `--smz-button-font-weight` | fontWeight | `500` | Peso da fonte do rótulo do botão. |
 | `button.duration` | `--smz-button-duration` | duration | `{duration.default}` | Duração da transição de cor do botão. |

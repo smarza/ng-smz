@@ -1800,6 +1800,10 @@ export interface SmzComponentsTheme {
       /** Raio do botão arredondado (`rounded`). Padrão: `{radius.pill}`. Variável CSS: `--smz-button-rounded-radius`. */
       radius?: string;
     };
+    raised?: {
+      /** Sombra do botão elevado (`raised` ou `p-button-raised`). Padrão: `0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)`. Variável CSS: `--smz-button-raised-shadow`. */
+      shadow?: string;
+    };
     /** Espaço entre o ícone e o rótulo do botão. Padrão: `0.5rem`. Variável CSS: `--smz-button-gap`. */
     gap?: string;
     /** Peso da fonte do rótulo do botão. Padrão: `500`. Variável CSS: `--smz-button-font-weight`. */

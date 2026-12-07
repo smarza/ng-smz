@@ -7,7 +7,7 @@ import { SmzGallerySectionComponent } from '../../gallery-section.component';
 type Severity = 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
 type Variant = 'solid' | 'outlined' | 'text';
 
-/** Galeria: botão em todas as variantes, severidades, tamanhos e estados. Cenas `icon-only` e `icon-only-rounded`: só ícone, quadrado e arredondado. */
+/** Galeria: botão em todas as variantes, severidades, tamanhos e estados. Cenas `icon-only` e `icon-only-rounded`: só ícone, quadrado e arredondado. Cena `raised`: variante elevada. */
 @Component({
   selector: 'smz-gallery-button-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +26,16 @@ type Variant = 'solid' | 'outlined' | 'text';
         <smz-gallery-case label="sm"><button smzButton type="button" icon="fa-solid fa-plus" size="sm" rounded aria-label="Adicionar"></button></smz-gallery-case>
         <smz-gallery-case label="md"><button smzButton type="button" icon="fa-solid fa-plus" size="md" rounded aria-label="Adicionar"></button></smz-gallery-case>
         <smz-gallery-case label="lg"><button smzButton type="button" icon="fa-solid fa-plus" size="lg" rounded aria-label="Adicionar"></button></smz-gallery-case>
+      </smz-gallery-section>
+    }
+    @else if (scene() === 'raised') {
+      <smz-gallery-section label="Elevado (raised), por variante" [columns]="3">
+        @for (variant of variants; track variant) {
+          <smz-gallery-case [label]="variant"><button smzButton type="button" label="Salvar" [variant]="variant" raised></button></smz-gallery-case>
+        }
+        <smz-gallery-case label="solid · hover" force="hover"><button smzButton type="button" label="Salvar" raised></button></smz-gallery-case>
+        <smz-gallery-case label="só ícone"><button smzButton type="button" icon="fa-solid fa-plus" raised aria-label="Adicionar"></button></smz-gallery-case>
+        <smz-gallery-case label="styleClass p-button-raised"><button smzButton type="button" label="Salvar" severity="secondary" styleClass="p-button-raised"></button></smz-gallery-case>
       </smz-gallery-section>
     }
     @else {
