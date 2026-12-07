@@ -1,6 +1,6 @@
 {
   "name": "@ngx-smz/core",
-  "version": "21.10.7",
+  "version": "21.11.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/smarza/ng-smz.git",
@@ -9,7 +9,7 @@
 
 
   "peerDependencies": {
-    "@ngx-smz/ui-kit": ">=21.10.0-0 <22.0.0",
+    "@ngx-smz/ui-kit": ">=21.11.0 <22.0.0",
     "@angular/cdk": ">=21.0.0 <22.0.0",
     "@angular/animations": ">=21.0.0 <22.0.0",
     "@angular/common": ">=21.0.0 <22.0.0",
