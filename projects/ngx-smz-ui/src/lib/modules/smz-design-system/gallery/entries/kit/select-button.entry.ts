@@ -1,13 +1,21 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { SmzSelectButtonComponent } from '@ngx-smz/ui-kit';
+import { SmzSelectButtonComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
 import { SmzGallerySectionComponent } from '../../gallery-section.component';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 
 interface PeriodOption {
   label: string;
   value: string;
   blocked: boolean;
+}
+
+interface FolderOption {
+  label: string;
+  value: string;
+  icon: string;
+  count: number;
 }
 
 interface ViewOption {
@@ -16,13 +24,36 @@ interface ViewOption {
   icon: string;
 }
 
-/** Galeria: grupo de botões de seleção única e múltipla, em todos os tamanhos e estados. */
+/**
+ * Galeria: grupo de botões de seleção única e múltipla, em todos os tamanhos e estados.
+ * Cena `item-template`: opção desenhada pelo template de item (`#item` ou `smzTemplate="item"`), como o seletor de pasta
+ * do painel de notificações.
+ */
 @Component({
   selector: 'smz-gallery-select-button-entry',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, SmzSelectButtonComponent, SmzGalleryCaseComponent, SmzGallerySectionComponent],
+  imports: [ReactiveFormsModule, SmzSelectButtonComponent, SmzTemplateDirective, SmzGalleryCaseComponent, SmzGallerySectionComponent],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'item-template') {
+      <smz-gallery-section label="Template de item" [columns]="3">
+        <smz-gallery-case label="#item: ícone e contador">
+          <ui-select-button [options]="folders" [formControl]="folder">
+            <ng-template #item let-option><i [class]="option.icon" aria-hidden="true"></i><span>({{ option.count }})</span></ng-template>
+          </ui-select-button>
+        </smz-gallery-case>
+        <smz-gallery-case label="smzTemplate=&quot;item&quot;: rótulo e contador">
+          <ui-select-button [options]="folders" [formControl]="folder">
+            <ng-template smzTemplate="item" let-option><span>{{ option.label }}</span><span>({{ option.count }})</span></ng-template>
+          </ui-select-button>
+        </smz-gallery-case>
+        <smz-gallery-case label="#item · hover" force="hover" target="button:nth-child(2)">
+          <ui-select-button [options]="folders" [formControl]="folder">
+            <ng-template #item let-option><i [class]="option.icon" aria-hidden="true"></i><span>({{ option.count }})</span></ng-template>
+          </ui-select-button>
+        </smz-gallery-case>
+      </smz-gallery-section>
+    } @else {
     <smz-gallery-section label="Seleção única · estados" [columns]="3">
       <smz-gallery-case label="nenhum selecionado"><ui-select-button [options]="periods" [formControl]="empty" /></smz-gallery-case>
       <smz-gallery-case label="um selecionado"><ui-select-button [options]="periods" [formControl]="single" /></smz-gallery-case>
@@ -66,9 +97,16 @@ interface ViewOption {
       <smz-gallery-case label="padrão · desabilitado"><ui-select-button [options]="periods" [formControl]="disabledSingle" /></smz-gallery-case>
       <smz-gallery-case label="large · desabilitado"><ui-select-button size="large" [options]="periods" [formControl]="disabledSingle" /></smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class SelectButtonGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
+  protected readonly folders: FolderOption[] = [
+    { label: 'Caixa de Entrada', value: 'inbox', icon: 'fa-solid fa-inbox', count: 4 },
+    { label: 'Arquivados', value: 'archived', icon: 'fa-solid fa-box-archive', count: 12 },
+  ];
+  protected readonly folder = new FormControl<string | null>('inbox');
   protected readonly periods: string[] = ['Dia', 'Semana', 'Mês'];
   protected readonly binary: string[] = ['Sim', 'Não'];
   protected readonly noOptions: string[] = [];
