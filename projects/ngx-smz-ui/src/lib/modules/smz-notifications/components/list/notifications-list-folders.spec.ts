@@ -74,10 +74,11 @@ describe('painel de notificações: seletor de pasta (smarza/ng-smz#156)', () =>
 
     expect(buttons[0].querySelector('i')?.classList.contains('fa-inbox')).toBe(true);
     expect(buttons[1].querySelector('i')?.classList.contains('fa-box-archive')).toBe(true);
-    expect(buttons.map((button) => button.textContent?.trim())).toEqual(['(4)', '(12)']);
+    expect(buttons.map((button) => button.querySelector('span:not(.sr-only)')?.textContent?.trim())).toEqual(['(4)', '(12)']);
     expect(buttons.some((button) => button.textContent?.includes('fa-solid'))).toBe(false);
 
-    // Nome acessível de cada botão: o nome da pasta.
-    expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual(['Caixa de Entrada', 'Arquivados']);
+    // Nome acessível de cada botão: o nome da pasta e a contagem, pelo conteúdo (sem aria-label por cima).
+    expect(buttons.map((button) => button.hasAttribute('aria-label'))).toEqual([false, false]);
+    expect(buttons.map((button) => button.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['Caixa de Entrada (4)', 'Arquivados (12)']);
   });
 });

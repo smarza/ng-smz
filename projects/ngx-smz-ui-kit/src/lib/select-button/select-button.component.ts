@@ -51,7 +51,8 @@ export interface SmzSelectButtonChangeEvent {
  * <ui-select-button [options]="tipos" optionLabel="label" optionValue="value" [(ngModel)]="tipo" />
  *
  * Template de item opcional (`smzTemplate="item"` ou `#item`, `let-option`): substitui o ícone e o rótulo da opção.
- * Com template, o rótulo de `optionLabel` vira o nome acessível do botão (`aria-label`).
+ * Com template, o rótulo de `optionLabel` (ou o campo `label` da opção) vira o nome acessível do botão (`aria-label`).
+ * Sem nenhum dos dois, o nome vem do conteúdo do template (por exemplo um texto `sr-only`).
  */
 @Component({
   selector: 'ui-select-button',
@@ -71,7 +72,7 @@ export interface SmzSelectButtonChangeEvent {
           [disabled]="isDisabled() || isOptionDisabled(option)"
           (click)="toggle(option, $event)"
           (blur)="touch()"
-          [attr.aria-label]="itemTemplate() ? labelOf(option) || null : null"
+          [attr.aria-label]="itemTemplate() && config().optionLabel ? labelOf(option) || null : null"
         >
           @if (itemTemplate(); as tpl) {
             <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: option, index: $index, selected: isSelected(option) }" />

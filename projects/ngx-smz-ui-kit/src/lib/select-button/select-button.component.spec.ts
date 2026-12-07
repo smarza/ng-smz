@@ -56,6 +56,19 @@ class SemTemplateHostComponent {
   protected readonly opcoes = [{ label: 'Lista', value: 'lista', icon: 'fa-solid fa-list' }, { label: 'Grade', value: 'grade' }];
 }
 
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [SmzSelectButtonComponent],
+  template: `
+    <ui-select-button [options]="pastas">
+      <ng-template #item let-pasta><span class="sr-only">{{ pasta.tooltip }}</span> ({{ pasta.count }})</ng-template>
+    </ui-select-button>
+  `,
+})
+class TemplateSemRotuloHostComponent {
+  protected readonly pastas = PASTAS;
+}
+
 function render<T>(type: new () => T): HTMLElement {
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
@@ -105,6 +118,13 @@ describe('ui-select-button com template de item (smarza/ng-smz#156)', () => {
     const host = render(DiretivaHostComponent);
 
     expect(options(host).map((button) => button.querySelector('[data-test="item"]')?.textContent)).toEqual(['0:Caixa de Entrada', '1:Arquivadas']);
+  });
+
+  it('com template e sem optionLabel nem label, não põe aria-label: o nome vem do conteúdo do template', () => {
+    const buttons = options(render(TemplateSemRotuloHostComponent));
+
+    expect(buttons.map((button) => button.hasAttribute('aria-label'))).toEqual([false, false]);
+    expect(buttons[0].textContent?.trim()).toBe('Caixa de Entrada (3)');
   });
 
   it('sem template, continua com ícone e rótulo e sem aria-label', () => {
