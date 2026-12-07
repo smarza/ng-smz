@@ -8891,6 +8891,30 @@
                               "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
                             }
                           }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                            },
+                            "indicator": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "borderWidth": {
+                                  "type": "string",
+                                  "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                },
+                                "borderColor": {
+                                  "type": "string",
+                                  "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -11031,6 +11055,206 @@
                 "fontSize": {
                   "type": "string",
                   "description": "Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: {text.xs}."
+                }
+              }
+            }
+          }
+        },
+        "orderList": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gap": {
+              "type": "string",
+              "description": "Espaço entre os botões de ordem e a lista do order-list. Padrão: 0.75rem."
+            },
+            "fontSize": {
+              "type": "string",
+              "description": "Tamanho de fonte do order-list. Padrão: {text.md}."
+            },
+            "color": {
+              "type": "string",
+              "description": "Texto do order-list. Padrão: {color.fg.default}."
+            },
+            "disabled": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "opacity": {
+                  "type": "string",
+                  "description": "Opacidade do order-list desabilitado. Padrão: {opacity.disabled}."
+                }
+              }
+            },
+            "list": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio da lista do order-list. Padrão: {radius.control}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da lista do order-list. Padrão: {color.surface.1}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda da lista do order-list. Padrão: {color.line.default}."
+                }
+              }
+            },
+            "header": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do cabeçalho do order-list. Padrão: 0.75rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Padding vertical do cabeçalho do order-list. Padrão: 0.5rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do cabeçalho do order-list. Padrão: 500."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cabeçalho do order-list. Padrão: {color.surface.3}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Divisor abaixo do cabeçalho do order-list. Padrão: {color.line.default}."
+                }
+              }
+            },
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "padding": {
+                  "type": "string",
+                  "description": "Padding da área de itens do order-list. Padrão: 0.25rem."
+                }
+              }
+            },
+            "item": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do item do order-list. Padrão: {radius.control}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do item do order-list. Padrão: 0.75rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Padding vertical do item do order-list. Padrão: 0.5rem."
+                },
+                "hover": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do item do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                    }
+                  }
+                },
+                "selected": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do item selecionado do order-list. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do item selecionado do order-list. Padrão: {color.primary.default}."
+                    }
+                  }
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ringColor": {
+                      "type": "string",
+                      "description": "Anel de foco do item do order-list. Padrão: {color.focus}."
+                    }
+                  }
+                }
+              }
+            },
+            "controls": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os botões de ordem do order-list. Padrão: 0.5rem."
+                }
+              }
+            },
+            "button": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do botão de ordem do order-list. Padrão: 2rem."
+                },
+                "width": {
+                  "type": "string",
+                  "description": "Largura do botão de ordem do order-list. Padrão: 2.5rem."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do botão de ordem do order-list. Padrão: {radius.control}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Seta do botão de ordem do order-list. Padrão: {color.fg.default}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do botão de ordem do order-list. Padrão: {color.line.strong}."
+                },
+                "hover": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão de ordem do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                    }
+                  }
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ringColor": {
+                      "type": "string",
+                      "description": "Anel de foco do botão de ordem do order-list. Padrão: {color.focus}."
+                    }
+                  }
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do botão de ordem desabilitado do order-list. Padrão: 0.4."
+                    }
+                  }
                 }
               }
             }
@@ -20241,6 +20465,30 @@
                                   "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
                                 }
                               }
+                            },
+                            "active": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "background": {
+                                  "type": "string",
+                                  "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                                },
+                                "indicator": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "borderWidth": {
+                                      "type": "string",
+                                      "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                    },
+                                    "borderColor": {
+                                      "type": "string",
+                                      "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         },
@@ -22381,6 +22629,206 @@
                     "fontSize": {
                       "type": "string",
                       "description": "Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: {text.xs}."
+                    }
+                  }
+                }
+              }
+            },
+            "orderList": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os botões de ordem e a lista do order-list. Padrão: 0.75rem."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do order-list. Padrão: {text.md}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do order-list. Padrão: {color.fg.default}."
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do order-list desabilitado. Padrão: {opacity.disabled}."
+                    }
+                  }
+                },
+                "list": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da lista do order-list. Padrão: {radius.control}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista do order-list. Padrão: {color.surface.1}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da lista do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do cabeçalho do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do cabeçalho do order-list. Padrão: 0.5rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do cabeçalho do order-list. Padrão: 500."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do order-list. Padrão: {color.surface.3}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Divisor abaixo do cabeçalho do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "padding": {
+                      "type": "string",
+                      "description": "Padding da área de itens do order-list. Padrão: 0.25rem."
+                    }
+                  }
+                },
+                "item": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do item do order-list. Padrão: {radius.control}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do item do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do item do order-list. Padrão: 0.5rem."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item selecionado do order-list. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do item selecionado do order-list. Padrão: {color.primary.default}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do item do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "controls": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os botões de ordem do order-list. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "button": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão de ordem do order-list. Padrão: 2rem."
+                    },
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão de ordem do order-list. Padrão: 2.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão de ordem do order-list. Padrão: {radius.control}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Seta do botão de ordem do order-list. Padrão: {color.fg.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão de ordem do order-list. Padrão: {color.line.strong}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de ordem do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do botão de ordem do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do botão de ordem desabilitado do order-list. Padrão: 0.4."
+                        }
+                      }
                     }
                   }
                 }
@@ -31593,6 +32041,30 @@
                                   "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
                                 }
                               }
+                            },
+                            "active": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "background": {
+                                  "type": "string",
+                                  "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                                },
+                                "indicator": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "borderWidth": {
+                                      "type": "string",
+                                      "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                    },
+                                    "borderColor": {
+                                      "type": "string",
+                                      "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         },
@@ -33733,6 +34205,206 @@
                     "fontSize": {
                       "type": "string",
                       "description": "Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: {text.xs}."
+                    }
+                  }
+                }
+              }
+            },
+            "orderList": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os botões de ordem e a lista do order-list. Padrão: 0.75rem."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do order-list. Padrão: {text.md}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do order-list. Padrão: {color.fg.default}."
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do order-list desabilitado. Padrão: {opacity.disabled}."
+                    }
+                  }
+                },
+                "list": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da lista do order-list. Padrão: {radius.control}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista do order-list. Padrão: {color.surface.1}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da lista do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do cabeçalho do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do cabeçalho do order-list. Padrão: 0.5rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do cabeçalho do order-list. Padrão: 500."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do order-list. Padrão: {color.surface.3}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Divisor abaixo do cabeçalho do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "padding": {
+                      "type": "string",
+                      "description": "Padding da área de itens do order-list. Padrão: 0.25rem."
+                    }
+                  }
+                },
+                "item": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do item do order-list. Padrão: {radius.control}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do item do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do item do order-list. Padrão: 0.5rem."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item selecionado do order-list. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do item selecionado do order-list. Padrão: {color.primary.default}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do item do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "controls": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os botões de ordem do order-list. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "button": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão de ordem do order-list. Padrão: 2rem."
+                    },
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão de ordem do order-list. Padrão: 2.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão de ordem do order-list. Padrão: {radius.control}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Seta do botão de ordem do order-list. Padrão: {color.fg.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão de ordem do order-list. Padrão: {color.line.strong}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de ordem do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do botão de ordem do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do botão de ordem desabilitado do order-list. Padrão: 0.4."
+                        }
+                      }
                     }
                   }
                 }

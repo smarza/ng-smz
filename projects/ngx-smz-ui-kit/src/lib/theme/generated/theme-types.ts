@@ -3647,6 +3647,16 @@ export interface SmzComponentsTheme {
             /** Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: `{layout.menu.item.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-open-color`. */
             color?: string;
           };
+          active?: {
+            /** Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: `transparent`. Variável CSS: `--smz-layout-menu-horizontal-item-active-background`. */
+            background?: string;
+            indicator?: {
+              /** Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: `0`. Variável CSS: `--smz-layout-menu-horizontal-item-active-indicator-border-width`. */
+              borderWidth?: string;
+              /** Cor do indicador do item ativo da raiz no menu horizontal. Padrão: `{layout.menu.item.active.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-active-indicator-border-color`. */
+              borderColor?: string;
+            };
+          };
         };
         submenu?: {
           /** Largura mínima do painel de um grupo da raiz no menu horizontal. Padrão: `15rem`. Variável CSS: `--smz-layout-menu-horizontal-submenu-min-width`. */
@@ -4575,6 +4585,92 @@ export interface SmzComponentsTheme {
       color?: string;
       /** Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: `{text.xs}`. Variável CSS: `--smz-password-label-font-size`. */
       fontSize?: string;
+    };
+  };
+  orderList?: {
+    /** Espaço entre os botões de ordem e a lista do order-list. Padrão: `0.75rem`. Variável CSS: `--smz-order-list-gap`. */
+    gap?: string;
+    /** Tamanho de fonte do order-list. Padrão: `{text.md}`. Variável CSS: `--smz-order-list-font-size`. */
+    fontSize?: string;
+    /** Texto do order-list. Padrão: `{color.fg.default}`. Variável CSS: `--smz-order-list-color`. */
+    color?: string;
+    disabled?: {
+      /** Opacidade do order-list desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-order-list-disabled-opacity`. */
+      opacity?: string;
+    };
+    list?: {
+      /** Raio da lista do order-list. Padrão: `{radius.control}`. Variável CSS: `--smz-order-list-list-radius`. */
+      radius?: string;
+      /** Fundo da lista do order-list. Padrão: `{color.surface.1}`. Variável CSS: `--smz-order-list-list-background`. */
+      background?: string;
+      /** Borda da lista do order-list. Padrão: `{color.line.default}`. Variável CSS: `--smz-order-list-list-border-color`. */
+      borderColor?: string;
+    };
+    header?: {
+      /** Padding horizontal do cabeçalho do order-list. Padrão: `0.75rem`. Variável CSS: `--smz-order-list-header-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do cabeçalho do order-list. Padrão: `0.5rem`. Variável CSS: `--smz-order-list-header-padding-y`. */
+      paddingY?: string;
+      /** Peso da fonte do cabeçalho do order-list. Padrão: `500`. Variável CSS: `--smz-order-list-header-font-weight`. */
+      fontWeight?: string;
+      /** Fundo do cabeçalho do order-list. Padrão: `{color.surface.3}`. Variável CSS: `--smz-order-list-header-background`. */
+      background?: string;
+      /** Divisor abaixo do cabeçalho do order-list. Padrão: `{color.line.default}`. Variável CSS: `--smz-order-list-header-border-color`. */
+      borderColor?: string;
+    };
+    items?: {
+      /** Padding da área de itens do order-list. Padrão: `0.25rem`. Variável CSS: `--smz-order-list-items-padding`. */
+      padding?: string;
+    };
+    item?: {
+      /** Raio do item do order-list. Padrão: `{radius.control}`. Variável CSS: `--smz-order-list-item-radius`. */
+      radius?: string;
+      /** Padding horizontal do item do order-list. Padrão: `0.75rem`. Variável CSS: `--smz-order-list-item-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do item do order-list. Padrão: `0.5rem`. Variável CSS: `--smz-order-list-item-padding-y`. */
+      paddingY?: string;
+      hover?: {
+        /** Fundo do item do order-list sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-order-list-item-hover-background`. */
+        background?: string;
+      };
+      selected?: {
+        /** Fundo do item selecionado do order-list. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-order-list-item-selected-background`. */
+        background?: string;
+        /** Texto do item selecionado do order-list. Padrão: `{color.primary.default}`. Variável CSS: `--smz-order-list-item-selected-color`. */
+        color?: string;
+      };
+      focus?: {
+        /** Anel de foco do item do order-list. Padrão: `{color.focus}`. Variável CSS: `--smz-order-list-item-focus-ring-color`. */
+        ringColor?: string;
+      };
+    };
+    controls?: {
+      /** Espaço entre os botões de ordem do order-list. Padrão: `0.5rem`. Variável CSS: `--smz-order-list-controls-gap`. */
+      gap?: string;
+    };
+    button?: {
+      /** Altura do botão de ordem do order-list. Padrão: `2rem`. Variável CSS: `--smz-order-list-button-height`. */
+      height?: string;
+      /** Largura do botão de ordem do order-list. Padrão: `2.5rem`. Variável CSS: `--smz-order-list-button-width`. */
+      width?: string;
+      /** Raio do botão de ordem do order-list. Padrão: `{radius.control}`. Variável CSS: `--smz-order-list-button-radius`. */
+      radius?: string;
+      /** Seta do botão de ordem do order-list. Padrão: `{color.fg.default}`. Variável CSS: `--smz-order-list-button-color`. */
+      color?: string;
+      /** Borda do botão de ordem do order-list. Padrão: `{color.line.strong}`. Variável CSS: `--smz-order-list-button-border-color`. */
+      borderColor?: string;
+      hover?: {
+        /** Fundo do botão de ordem do order-list sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-order-list-button-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do botão de ordem do order-list. Padrão: `{color.focus}`. Variável CSS: `--smz-order-list-button-focus-ring-color`. */
+        ringColor?: string;
+      };
+      disabled?: {
+        /** Opacidade do botão de ordem desabilitado do order-list. Padrão: `0.4`. Variável CSS: `--smz-order-list-button-disabled-opacity`. */
+        opacity?: string;
+      };
     };
   };
   pickList?: {
