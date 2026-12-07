@@ -59,6 +59,8 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
   /** Cores do tema com que o gráfico foi desenhado; mudou, redesenha. */
   private themeSignature = '';
   private themeObserver: MutationObserver | null = null;
+  /** Espera o host entrar no documento quando o gráfico foi criado fora dele. */
+  private connectionObserver: ResizeObserver | null = null;
 
   constructor(public el: ElementRef) {
     // Tema ou modo trocados pelo serviço de tema: as variáveis já estão no documento quando o efeito roda.
@@ -153,13 +155,32 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
    * Cores do tema para o canvas, lidas do estilo computado dos elementos que carregam os tokens `chart.*`
    * (ver `chart.component.css`): eixos no host, legenda no contêiner, título e grade no canvas.
    */
-  private themeColors(): { axis: string; legend: string; title: string; grid: string } {
+  private themeColors(): { axis: string | undefined; legend: string | undefined; title: string | undefined; grid: string | undefined } {
     const host = this.el.nativeElement as HTMLElement;
     const plot = host.children[0];
     const canvas = plot.children[0];
     const canvasStyle = getComputedStyle(canvas);
+    // Fora do documento o estilo computado vem vazio: cor vazia é ausente, e o Chart.js usa o padrão dele até a releitura.
+    const color = (value: string): string | undefined => (value ? value : undefined);
 
-    return { axis: getComputedStyle(host).color, legend: getComputedStyle(plot).color, title: canvasStyle.color, grid: canvasStyle.borderTopColor };
+    return { axis: color(getComputedStyle(host).color), legend: color(getComputedStyle(plot).color), title: color(canvasStyle.color), grid: color(canvasStyle.borderTopColor) };
+  }
+
+  /**
+   * Gráfico criado com o host fora do documento (diretiva estrutural, `ng-template`, aba ainda não ligada):
+   * as cores do tema são relidas quando o host entra no documento.
+   */
+  private watchConnection(): void {
+    const host = this.el.nativeElement as HTMLElement;
+    if (host.isConnected || this.connectionObserver || typeof ResizeObserver === 'undefined') return;
+
+    this.connectionObserver = new ResizeObserver(() => {
+      if (!host.isConnected) return;
+      this.connectionObserver?.disconnect();
+      this.connectionObserver = null;
+      this.syncThemeColors();
+    });
+    this.connectionObserver.observe(host);
   }
 
   /** Opções do gráfico com as cores do tema onde o app não definiu a sua. As opções recebidas não são alteradas. */
@@ -237,6 +258,7 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
       options: this.themedOptions(),
       plugins: this.plugins
     });
+    this.watchConnection();
   }
 
   public getCanvas(): void {
@@ -269,6 +291,8 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
   public ngOnDestroy(): void {
     this.themeObserver?.disconnect();
     this.themeObserver = null;
+    this.connectionObserver?.disconnect();
+    this.connectionObserver = null;
     if (this.chart) {
       this.chart.destroy();
       this.chart = null;

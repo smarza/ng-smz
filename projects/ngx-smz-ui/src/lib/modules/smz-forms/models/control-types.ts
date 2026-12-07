@@ -7,6 +7,7 @@ import { SmzQuickAction } from '../directives/transfer-value-acessor';
 import { SmzFormsResponse } from './smz-forms';
 import { SmzFormViewdata } from './form-viewdata';
 import { Observable } from 'rxjs';
+import type { SmzButtonSeverity } from '@ngx-smz/ui-kit';
 import { ChangeDetectorRef } from '@angular/core';
 import { SmzTreeSourceTransform } from '../../smz-trees/models/tree-state';
 import { AbstractControl } from '@angular/forms';
@@ -88,6 +89,8 @@ export interface SmzTextButtonControl extends SmzFormsBaseControl
     label?: string;
     icon?: string;
     styleClass: string;
+    /** Severidade do botão ao lado do campo (`smzButton`). Padrão: `primary`. */
+    severity?: SmzButtonSeverity;
     // Callback has to return if the button clicked turned the input valid or invalid.
     // Everytime the button is clicked, the input is automatically invalidated.
     callback: (data: SmzFormsResponse<unknown>, utils: SmzFormViewdata) => Observable<{ isValid: boolean, messages?: string[] }>;

@@ -58,6 +58,8 @@ module.exports = __toCommonJS(stdin_exports);
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/gallery-entries.ts
 var SMZ_TOKEN_GALLERY_ENTRIES = {
   "table": ["smz-tables"],
+  // `tree.header.title.*` só aparece no cabeçalho do `smz-ui-tree` do core.
+  "tree": ["tree", "smz-trees"],
   "tree-with-details": ["smz-tree-with-details"],
   "dynamic-dialog": ["smz-dialogs", "smz-ui-guides", "smz-export-dialog"],
   "form": ["smz-forms"],
@@ -3154,7 +3156,17 @@ var TREE_TOKENS = {
     }
   },
   header: {
-    margin: dimension("0.5rem", "Espaço abaixo do cabeçalho da árvore.")
+    margin: dimension("0.5rem", "Espaço abaixo do cabeçalho da árvore."),
+    /**
+     * Título do cabeçalho do `smz-ui-tree` (@ngx-smz/core). Os padrões reproduzem o `h3` que o título era antes,
+     * como a galeria o mostra.
+     */
+    title: {
+      fontSize: dimension("1.0625rem", "Tamanho de fonte do título do cabeçalho do smz-ui-tree."),
+      fontWeight: fontWeight("600", "Peso da fonte do título do cabeçalho do smz-ui-tree."),
+      color: color("{color.fg.default}", "Cor do título do cabeçalho do smz-ui-tree."),
+      margin: dimension("1.5rem 0 0.5rem", "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base).")
+    }
   },
   footer: {
     margin: dimension("0.5rem", "Espaço acima do rodapé da árvore.")

@@ -1190,6 +1190,10 @@ module.exports = {
       "var(--smz-tree-loading-icon-font-size, var(--smz-text-xl))",
       "var(--smz-leading)"
     ],
+    "ui-tree-header-title-size": [
+      "var(--smz-tree-header-title-font-size, 1.0625rem)",
+      "var(--smz-leading)"
+    ],
     "ui-tree-filter-field-size": [
       "var(--smz-tree-filter-field-font-size, var(--smz-text-sm))",
       "var(--smz-leading)"
@@ -1505,6 +1509,7 @@ module.exports = {
     "ui-tooltip-success": "color-mix(in srgb, var(--smz-tooltip-success-color, var(--smz-on-success)) calc(<alpha-value> * 100%), transparent)",
     "ui-tooltip-warning": "color-mix(in srgb, var(--smz-tooltip-warning-color, var(--smz-on-warning)) calc(<alpha-value> * 100%), transparent)",
     "ui-tree": "color-mix(in srgb, var(--smz-tree-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
+    "ui-tree-header-title": "color-mix(in srgb, var(--smz-tree-header-title-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-tree-node-selected": "color-mix(in srgb, var(--smz-tree-node-selected-color, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-tree-toggler": "color-mix(in srgb, var(--smz-tree-toggler-color, var(--smz-fg-muted)) calc(<alpha-value> * 100%), transparent)",
     "ui-tree-checkbox-checked": "color-mix(in srgb, var(--smz-tree-checkbox-checked-color, var(--smz-on-primary)) calc(<alpha-value> * 100%), transparent)",
@@ -1667,6 +1672,7 @@ module.exports = {
     "ui-toast-count": "var(--smz-toast-count-font-weight, 500)",
     "ui-toast-action": "var(--smz-toast-action-font-weight, 600)",
     "ui-tooltip-title": "var(--smz-tooltip-title-font-weight, 600)",
+    "ui-tree-header-title": "var(--smz-tree-header-title-font-weight, 600)",
     "ui-tree-table-header": "var(--smz-tree-table-header-font-weight, 600)"
   },
   "backgroundColor": {
@@ -2289,6 +2295,7 @@ module.exports = {
     "ui-popover-offset": "var(--smz-popover-offset, 8px)",
     "ui-select-panel-offset": "var(--smz-select-panel-offset, 4px)",
     "ui-tree-header": "var(--smz-tree-header-margin, 0.5rem)",
+    "ui-tree-header-title": "var(--smz-tree-header-title-margin, 1.5rem 0 0.5rem)",
     "ui-tree-footer": "var(--smz-tree-footer-margin, 0.5rem)",
     "ui-tree-filter": "var(--smz-tree-filter-margin, 0.5rem)",
     "ui-tree-select-panel-offset": "var(--smz-tree-select-panel-offset, 4px)"

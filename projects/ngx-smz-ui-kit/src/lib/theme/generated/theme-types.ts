@@ -6143,6 +6143,16 @@ export interface SmzComponentsTheme {
     header?: {
       /** Espaço abaixo do cabeçalho da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-header-margin`. */
       margin?: string;
+      title?: {
+        /** Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: `1.0625rem`. Variável CSS: `--smz-tree-header-title-font-size`. */
+        fontSize?: string;
+        /** Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: `600`. Variável CSS: `--smz-tree-header-title-font-weight`. */
+        fontWeight?: string;
+        /** Cor do título do cabeçalho do smz-ui-tree. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-header-title-color`. */
+        color?: string;
+        /** Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: `1.5rem 0 0.5rem`. Variável CSS: `--smz-tree-header-title-margin`. */
+        margin?: string;
+      };
     };
     footer?: {
       /** Espaço acima do rodapé da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-footer-margin`. */

@@ -14647,6 +14647,28 @@
                 "margin": {
                   "type": "string",
                   "description": "Espaço abaixo do cabeçalho da árvore. Padrão: 0.5rem."
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: 1.0625rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 600."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Cor do título do cabeçalho do smz-ui-tree. Padrão: {color.fg.default}."
+                    },
+                    "margin": {
+                      "type": "string",
+                      "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: 1.5rem 0 0.5rem."
+                    }
+                  }
                 }
               }
             },
@@ -26221,6 +26243,28 @@
                     "margin": {
                       "type": "string",
                       "description": "Espaço abaixo do cabeçalho da árvore. Padrão: 0.5rem."
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: 1.0625rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 600."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Cor do título do cabeçalho do smz-ui-tree. Padrão: {color.fg.default}."
+                        },
+                        "margin": {
+                          "type": "string",
+                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: 1.5rem 0 0.5rem."
+                        }
+                      }
                     }
                   }
                 },
@@ -37797,6 +37841,28 @@
                     "margin": {
                       "type": "string",
                       "description": "Espaço abaixo do cabeçalho da árvore. Padrão: 0.5rem."
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: 1.0625rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 600."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Cor do título do cabeçalho do smz-ui-tree. Padrão: {color.fg.default}."
+                        },
+                        "margin": {
+                          "type": "string",
+                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: 1.5rem 0 0.5rem."
+                        }
+                      }
                     }
                   }
                 },

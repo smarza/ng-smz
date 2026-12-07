@@ -1,5 +1,6 @@
 import { afterEveryRender, ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
 import { Validators } from '@angular/forms';
+import { of } from 'rxjs';
 import { SMZ_COMPONENT_DEFAULTS, SmzComponentDefaults } from '@ngx-smz/ui-kit';
 import { SmzFormBuilder } from '../../../../../builders/smz-forms/form-builder';
 import { SimpleEntity } from '../../../../../common/models/simple-named-entity';
@@ -358,6 +359,23 @@ function rotulos(): SmzForm<Resposta> {
     .build());
 }
 
+/** Cena `text-button`: campo de texto com botão na mesma linha, na severidade padrão (primária) e em outra. */
+function textoComBotao(): SmzForm<Resposta> {
+  return semFoco(new SmzFormBuilder<Resposta>()
+    .group('Campo de texto com botão')
+      .setLayout('EXTRA_SMALL', 12)
+      .textButton('cep', 'CEP', '20040-020', () => of({ isValid: true }))
+        .useLabel('Buscar')
+        .setPlaceholder('00000-000')
+        .group
+      .textButton('cupom', 'Cupom (severidade danger, só ícone)', 'PROMO10', () => of({ isValid: true }))
+        .useIcon('fa-solid fa-magnifying-glass')
+        .setSeverity('danger')
+        .group
+      .form
+    .build());
+}
+
 /** Cena `extras`: conteúdo com variáveis e campo de arquivo desabilitado. */
 function extras(): SmzForm<Resposta> {
   return semFoco(new SmzFormBuilder<Resposta>()
@@ -395,6 +413,12 @@ function extras(): SmzForm<Resposta> {
         </smz-gallery-case>
         <smz-gallery-case label="tema: defaults.form.checkbox.labelPosition 'above'">
           <smz-gallery-forms-checkbox-label-above />
+        </smz-gallery-case>
+      </smz-gallery-section>
+    } @else if (scene() === 'text-button') {
+      <smz-gallery-section label="Campo de texto com botão" [columns]="2">
+        <smz-gallery-case label="botão na linha do campo, mesma altura · primária (padrão) e danger">
+          <smz-form-group class="w-full" [config]="textoComBotao" />
         </smz-gallery-case>
       </smz-gallery-section>
     } @else if (scene() === 'extras') {
@@ -455,6 +479,7 @@ export class SmzFormsGalleryEntryComponent {
   protected readonly colunas: SmzForm<Resposta> = colunas();
   protected readonly rotulos: SmzForm<Resposta> = rotulos();
   protected readonly extras: SmzForm<Resposta> = extras();
+  protected readonly textoComBotao: SmzForm<Resposta> = textoComBotao();
   protected readonly scene = inject(SMZ_GALLERY_SCENE);
 
   private readonly formularioInvalido = viewChild<FormGroupComponent>('formInvalido');
