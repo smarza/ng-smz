@@ -184,8 +184,15 @@
                 display: none;
             }
 
+            /*
+             * O grupo da raiz ocupa a altura da barra (`align-self: stretch`), com o `a` centrado nela
+             * (`align-content: center`, bloco comum: o painel `> ul` continua na posição estática logo abaixo do `a`).
+             * Assim a caixa do grupo chega à base da barra, onde fica o indicador do item ativo (mais abaixo).
+             */
             > .layout-root-menuitem {
                 flex-shrink: 0;
+                align-self: stretch;
+                align-content: center;
 
                 > .layout-menuitem-root-text {
                     display: none;
@@ -239,30 +246,24 @@
                     color: var(--smz-layout-menu-item-active-color, var(--smz-primary));
                 }
 
-                /*
-                 * Item ativo da raiz (grupo da rota ativa, ou item da raiz que é a própria rota): fundo próprio, que cede
-                 * ao hover, e indicador na base da barra. O indicador é um traço da largura do item, ancorado no `a`
-                 * (o grupo não é posicionado, por causa do painel): o `a` fica centrado na barra, então descer metade da
-                 * diferença entre a altura da barra e a do `a` encosta o traço na base. Espessura 0 por padrão.
-                 */
+                /* Item ativo da raiz (grupo da rota ativa, ou item da raiz que é a própria rota): fundo próprio, que cede ao hover. */
                 &.layout-menuitem-route-active > a,
                 > a.active-route {
-                    position: relative;
-
                     &:not(:hover) {
                         background-color: var(--smz-layout-menu-horizontal-item-active-background, transparent);
                     }
+                }
 
-                    &::after {
-                        content: '';
-                        position: absolute;
-                        left: 0;
-                        right: 0;
-                        bottom: calc((100% - var(--smz-layout-sidebar-horizontal-height, 4rem)) / 2);
-                        // Caixa sem altura: a borda de cima desenha o traço encostado na base (igual a border-bottom).
-                        border-top: var(--smz-layout-menu-horizontal-item-active-indicator-border-width, 0) solid var(--smz-layout-menu-horizontal-item-active-indicator-border-color, var(--smz-layout-menu-item-active-color, var(--smz-primary)));
-                        pointer-events: none;
-                    }
+                /*
+                 * Indicador do item ativo da raiz: traço da largura do grupo na base da barra, desenhado como sombra
+                 * interna do `li` (que tem a altura da barra) deslocada para cima na espessura do token. Fica fora do
+                 * `a`, cujo `overflow: hidden` (do `smzRipple`) recortava o traço quando ele era um `::after` do `a`
+                 * (smarza/ng-smz#158), e não exige grupo posicionado, que prenderia o painel dentro da área que rola.
+                 * Espessura `0` por padrão: `calc(-1 * 0)` não é comprimento, a sombra fica inválida e vale `none`.
+                 */
+                &.layout-menuitem-route-active,
+                &:has(> a.active-route) {
+                    box-shadow: inset 0 calc(-1 * var(--smz-layout-menu-horizontal-item-active-indicator-border-width, 0)) 0 0 var(--smz-layout-menu-horizontal-item-active-indicator-border-color, var(--smz-layout-menu-item-active-color, var(--smz-primary)));
                 }
 
                 /*

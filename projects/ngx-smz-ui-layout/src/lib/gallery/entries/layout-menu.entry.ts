@@ -14,7 +14,9 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
  * gaveta, que depende da viewport e não é coberta): `horizontal`, `horizontal-open` e `horizontal-string-links`
  * (barra abaixo da topbar; a última com `routerLink` em texto), `horizontal-overflow` (oito grupos em uma barra
  * estreita: a barra rola, e o painel aberto sai dela sem corte), `horizontal-open-root` (grupo aberto que não é o da
- * rota ativa, com a cor de grupo aberto), `horizontal-active-indicator` (indicador e fundo do item ativo da raiz),
+ * rota ativa, com a cor de grupo aberto), `horizontal-active-indicator` (indicador e fundo do item ativo da raiz,
+ * na barra padrão de `4rem`, mais alta que o item; o `div` que troca os tokens precisa de `w-full`, porque o caso é
+ * uma linha flex e a barra, fixa no palco, não dá largura ao `div`: sem isso a cena saía vazia, smarza/ng-smz#158),
  * `slim` e `slim-hover` (só ícones) e `widths` (larguras pela configuração). Nesses modos o painel flutuante abre
  * por clique, por `:hover` (slim) ou já aberto com `expanded` no item, que é como as cenas o mostram.
  *
@@ -75,12 +77,12 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
       @case ('horizontal-active-indicator') {
         <smz-gallery-section label="Menu horizontal: indicador e fundo do item ativo" [columns]="1">
           <smz-gallery-case label="layout.menu.horizontal.item.active.indicator.borderWidth 2px (cor padrão: a do item ativo) e item.active.background trocados pelo tema · traço na base da barra">
-            <div [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
+            <div class="w-full" [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
               <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontal" />
             </div>
           </smz-gallery-case>
           <smz-gallery-case label="hover no item ativo · o fundo de hover vence item.active.background" force="hover" target=".layout-menuitem-route-active > a">
-            <div [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
+            <div class="w-full" [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
               <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontal" />
             </div>
           </smz-gallery-case>

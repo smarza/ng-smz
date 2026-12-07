@@ -6,6 +6,15 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+[21.12.0] - 2026-12-07
+
+Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/core` `21.12.0`.
+
+### Corrigido
+
+- **Indicador do item ativo no menu horizontal não aparecia.** O traço de `layout.menu.horizontal.item.active.indicator.borderWidth` / `.borderColor` (21.11.0, smarza/ng-smz#149) era um `::after` do `a` do item, posicionado abaixo dele até a base da barra; o `a` tem `overflow: hidden` por causa do `smzRipple`, e como a barra (`layout.sidebar.horizontal.height`, `4rem` por padrão) é mais alta que o item, o traço ficava fora da caixa e era recortado. Agora o grupo da raiz (`li`) ocupa a altura da barra, com o `a` centrado nela como antes, e o traço é uma sombra interna na base do `li`: aparece encostado na base da barra, na largura do item. O painel do grupo, o ripple e os modos estático, overlay e slim não mudam; com `borderWidth` `0` (padrão) nada é desenhado (smarza/ng-smz#158).
+- Galeria: a cena `layout-menu/horizontal-active-indicator` saía vazia. O `div` que troca os tokens ficava numa linha flex sem largura, e a barra (fixa no palco) não lhe dava largura, então o palco media zero; a captura de referência da 21.11.0 não mostrava nem a barra. O `div` passa a ter largura total e a cena mostra a barra padrão de `4rem`, mais alta que o item, com o traço na base; referência visual regravada (smarza/ng-smz#158).
+
 [21.11.0] - 2026-12-07
 
 Sai junto com `@ngx-smz/ui-kit` `21.11.0` e `@ngx-smz/core` `21.11.0`. Os peers `@ngx-smz/ui-kit` e `@ngx-smz/core` passam a `>=21.11.0 <22.0.0`.
