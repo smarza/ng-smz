@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1620 | 71 |
-| Total | 2262 | |
+| Componente | 1624 | 71 |
+| Total | 2266 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -92,7 +92,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`toggleSwitch`](#c-toggle-switch) | 14 | `toggle-switch` |
 | [`toolbar`](#c-toolbar) | 6 | `toolbar` |
 | [`tooltip`](#c-tooltip) | 41 | `tooltip` |
-| [`tree`](#c-tree) | 44 | `tree` |
+| [`tree`](#c-tree) | 48 | `tree`, `smz-trees` |
 | [`treeSelect`](#c-tree-select) | 34 | `tree-select` |
 | [`treeTable`](#c-tree-table) | 42 | `tree-table` |
 | [`treeWithDetails`](#c-tree-with-details) | 7 | `smz-tree-with-details` |
@@ -3027,7 +3027,7 @@ Galeria: `tooltip`. Tokens: 41.
 
 ### Componente `tree`
 
-Galeria: `tree`. Tokens: 44.
+Galeria: `tree`, `smz-trees`. Tokens: 48.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -3040,6 +3040,10 @@ Galeria: `tree`. Tokens: 44.
 | `tree.loading.background` | `--smz-tree-loading-background` | color | `color-mix(in srgb, {color.surface.1} 70%, transparent)` | Véu sobre a árvore em carregamento. |
 | `tree.loading.icon.fontSize` | `--smz-tree-loading-icon-font-size` | dimension | `{text.xl}` | Tamanho do ícone de carregamento da árvore. |
 | `tree.header.margin` | `--smz-tree-header-margin` | dimension | `0.5rem` | Espaço abaixo do cabeçalho da árvore. |
+| `tree.header.title.fontSize` | `--smz-tree-header-title-font-size` | dimension | `1.0625rem` | Tamanho de fonte do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.fontWeight` | `--smz-tree-header-title-font-weight` | fontWeight | `600` | Peso da fonte do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.color` | `--smz-tree-header-title-color` | color | `{color.fg.default}` | Cor do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.margin` | `--smz-tree-header-title-margin` | dimension | `1.5rem 0 0.5rem` | Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). |
 | `tree.footer.margin` | `--smz-tree-footer-margin` | dimension | `0.5rem` | Espaço acima do rodapé da árvore. |
 | `tree.filter.margin` | `--smz-tree-filter-margin` | dimension | `0.5rem` | Espaço abaixo do filtro da árvore. |
 | `tree.filter.field.height` | `--smz-tree-filter-field-height` | dimension | `{control.height.sm}` | Altura do campo de filtro da árvore. |
