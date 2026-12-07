@@ -47,6 +47,8 @@ Convenções:
 | 32 | Nome do checkbox do formulário em cima ou ao lado da caixa | `defaults.form.checkbox.labelPosition` |
 | 33 | Imagem e título do aviso de lista vazia | `components.dataInfo.*` |
 | 34 | Altura do botão arredondado só com ícone | `components.button.<tamanho>.iconOnly.rounded.height` |
+| 35 | Largura máxima do conteúdo da casca | `components.layout.content.maxWidth` |
+| 36 | Padding do cabeçalho e do rodapé do diálogo do core | `components.dynamicDialog.header.padding`, `components.dynamicDialog.footer.padding` |
 
 ## 1. Cor primária
 
@@ -705,6 +707,43 @@ export const appTheme = defineSmzTheme({
 ```
 
 Cena na galeria: `/design-system/gallery/button?scene=icon-only-rounded`.
+
+## 35. Largura máxima do conteúdo da casca
+
+Por padrão o conteúdo das páginas do `<app-layout>` (`@ngx-smz/layout`) ocupa a largura inteira da área de conteúdo, em qualquer resolução (`layout.content.maxWidth` vale `none`). Para conteúdo centralizado com largura máxima:
+
+```ts
+export const appTheme = defineSmzTheme({
+  components: {
+    layout: {
+      content: { maxWidth: '1504px' },
+    },
+  },
+});
+```
+
+Sem arquivo de tema, o equivalente em CSS: `:root { --smz-layout-content-max-width: 1504px; }`. Com `'none'` o limite sai.
+
+O limite vale em qualquer largura de tela, em todos os modos de menu (centraliza no espaço ao lado ou abaixo do menu) e com o `contentPadding` por rota, que continua em `.layout-main`, dentro do limite. Até a 21.11.0 a casca fixava o conteúdo em `1504px` centralizados só a partir de 1960px de viewport, sem token; `maxWidth: '1504px'` dá um resultado parecido, agora em qualquer largura. Cena na galeria: `/design-system/gallery/layout-shell?scene=content-max-width`.
+
+## 36. Padding do cabeçalho e do rodapé do diálogo do core
+
+Os diálogos do `SmzDialogsService` (`@ngx-smz/core`) têm `behaviors.contentPadding` (padrão `1.5em` no builder). Sem tema, o cabeçalho usa esse valor no topo e nas laterais, com base 0, e o rodapé nas laterais e na base, com topo 0. Definido no tema, `dynamicDialog.header.padding` manda em todos os lados do cabeçalho, base incluída, e `dynamicDialog.footer.padding` nas laterais e na base do rodapé; `contentPadding` continua valendo para o conteúdo. Com o cabeçalho pintado, dê padding também à base para o título ficar centrado na faixa:
+
+```ts
+export const appTheme = defineSmzTheme({
+  components: {
+    dynamicDialog: {
+      header: { padding: '0.75rem 1rem', background: '{color.primary.default}', color: '{color.primary.contrast}' },
+      action: { color: '{color.primary.contrast}' },
+    },
+  },
+});
+```
+
+O token vale quando o app o define, no arquivo de tema, num tema por escopo (`[smzTheme]`) ou por `SmzThemeService.setVariable`. Com `base.rootFontSize` ou `base.scale` próprios, o motor guarda o padrão convertido em `--smz-dynamic-dialog-header-padding-default` (e `-footer-padding-default`), que não vence o `contentPadding` do diálogo. `dynamicDialog.footer.padding` aceita um valor só (`1rem`): o topo do rodapé é sempre 0, e a forma abreviada (`0.75rem 1rem`) invalida o padding do rodapé.
+
+Cenas na galeria: `/design-system/gallery/smz-dialogs?scene=header-token` e, com raiz de 14px, `?scene=root-font-14`.
 
 ## Quando não há token
 

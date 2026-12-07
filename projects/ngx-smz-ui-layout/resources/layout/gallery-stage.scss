@@ -29,8 +29,8 @@
 
   /* O que `body` recebe em um app com a casca. */
   font-family: var(--smz-layout-font-family, 'Lato', sans-serif);
-  color: var(--text-color);
-  background-color: var(--surface-ground);
+  color: var(--smz-fg);
+  background-color: var(--smz-surface-0);
 
   /*
    * Altura de linha de `body` (`layout.lineHeight`), só na caixa marcada (cena `content-body` de `layout-shell`).

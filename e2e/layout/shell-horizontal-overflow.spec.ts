@@ -167,3 +167,27 @@ test('topbar: a seta do perfil só aparece com showCaret e abre o menu', async (
   await caret.click();
   await expect(page.getByRole('menuitem', { name: 'Meu perfil' }).first()).toBeVisible();
 });
+
+test('menu horizontal: o painel aberto do grupo ativo começa na base da barra e não cobre o indicador (smarza/ng-smz#158)', async ({ page }) => {
+  await openGalleryScene(page, scene('layout-menu', 'horizontal-active-indicator-open'));
+  const stage = page.locator('[data-smz-gallery-layout-stage]').first();
+  const bar = stage.locator('.layout-sidebar.layout-sidebar-horizontal');
+  const group = stage.locator('.layout-menu > .layout-root-menuitem.layout-menuitem-route-active');
+  const panel = group.locator('> ul');
+  await expect(panel).toBeVisible();
+
+  const barBox = (await bar.boundingBox())!;
+  const groupBox = (await group.boundingBox())!;
+  const panelBox = (await panel.boundingBox())!;
+  // O grupo vai até a base da barra, e o painel começa nela.
+  expect(Math.abs(groupBox.y + groupBox.height - (barBox.y + barBox.height))).toBeLessThanOrEqual(1);
+  expect(panelBox.y).toBeGreaterThanOrEqual(barBox.y + barBox.height - 0.5);
+  // O traço (sombra interna de 2px na base do grupo) não fica sob o painel: o ponto 1px acima da base é do grupo.
+  const hit = await page.evaluate(([x, y]) => {
+    const element = document.elementFromPoint(x, y);
+
+    return element?.closest('.layout-root-menuitem > ul') != null;
+  }, [panelBox.x + 4, barBox.y + barBox.height - 1]);
+  expect(hit).toBe(false);
+  expect(await group.evaluate((element) => getComputedStyle(element).boxShadow)).toContain('inset');
+});

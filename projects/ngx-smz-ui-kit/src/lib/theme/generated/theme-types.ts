@@ -2805,7 +2805,7 @@ export interface SmzComponentsTheme {
       background?: string;
     };
     header?: {
-      /** Padding do cabeçalho do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-header-padding`. */
+      /** Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido pelo app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-header-padding-default`. Padrão: `1.25rem 1.25rem 0`. Variável CSS: `--smz-dynamic-dialog-header-padding`. */
       padding?: string;
       /** Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: `0.5rem`. Variável CSS: `--smz-dynamic-dialog-header-gap`. */
       gap?: string;
@@ -2849,7 +2849,7 @@ export interface SmzComponentsTheme {
       padding?: string;
     };
     footer?: {
-      /** Padding lateral e inferior do rodapé do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-footer-padding`. */
+      /** Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Um valor só (`1rem`): a forma abreviada (`0.75rem 1rem`) invalida o padding do rodapé. Definido pelo app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-footer-padding-default`. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-footer-padding`. */
       padding?: string;
       /** Espaço entre os botões do rodapé do diálogo do core. Padrão: `{dialog.footer.gap}`. Variável CSS: `--smz-dynamic-dialog-footer-gap`. */
       gap?: string;
@@ -3663,6 +3663,10 @@ export interface SmzComponentsTheme {
           minWidth?: string;
         };
       };
+    };
+    content?: {
+      /** Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. Padrão: `none`. Variável CSS: `--smz-layout-content-max-width`. */
+      maxWidth?: string;
     };
     footer?: {
       /** Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: `transparent`. Variável CSS: `--smz-layout-footer-background`. */

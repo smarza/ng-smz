@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1695 | 72 |
-| Total | 2337 | |
+| Componente | 1696 | 72 |
+| Total | 2338 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -61,7 +61,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`input`](#c-input) | 24 | `input` |
 | [`inputMask`](#c-input-mask) | 16 | `input-mask` |
 | [`inputNumber`](#c-input-number) | 25 | `input-number` |
-| [`layout`](#c-layout) | 106 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`layout`](#c-layout) | 107 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
 | [`login`](#c-login) | 4 | `login` |
@@ -1555,7 +1555,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.shadow` | `--smz-dynamic-dialog-shadow` | shadow | `{dialog.shadow}` | Sombra do diálogo do core. |
 | `dynamicDialog.fontSize` | `--smz-dynamic-dialog-font-size` | dimension | `{text.md}` | Tamanho de fonte base do diálogo do core. |
 | `dynamicDialog.mask.background` | `--smz-dynamic-dialog-mask-background` | color | `rgb(0 0 0 / 0.4)` | Fundo da máscara atrás do diálogo modal do core. |
-| `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem` | Padding do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem 1.25rem 0` | Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido pelo app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-header-padding-default`. |
 | `dynamicDialog.header.gap` | `--smz-dynamic-dialog-header-gap` | dimension | `0.5rem` | Espaço entre o título e as ações do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.background` | `--smz-dynamic-dialog-header-background` | color | `{dialog.header.background}` | Fundo do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.color` | `--smz-dynamic-dialog-header-color` | color | `{dynamicDialog.color}` | Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. |
@@ -1571,7 +1571,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{color.fg.default}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. |
 | `dynamicDialog.action.focus.outlineColor` | `--smz-dynamic-dialog-action-focus-outline-color` | color | `{dialog.action.focus.ringColor}` | Contorno de foco dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.content.padding` | `--smz-dynamic-dialog-content-padding` | dimension | `1.25rem` | Padding lateral e inferior da área de conteúdo do diálogo do core. |
-| `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core. |
+| `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Um valor só (`1rem`): a forma abreviada (`0.75rem 1rem`) invalida o padding do rodapé. Definido pelo app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-footer-padding-default`. |
 | `dynamicDialog.footer.gap` | `--smz-dynamic-dialog-footer-gap` | dimension | `{dialog.footer.gap}` | Espaço entre os botões do rodapé do diálogo do core. |
 | `dynamicDialog.overlayPanel.shadow` | `--smz-dynamic-dialog-overlay-panel-shadow` | shadow | `0 1px 3px rgb(0 0 0 / 30%)` | Sombra do painel ancorado. |
 | `dynamicDialog.overlayPanel.offset` | `--smz-dynamic-dialog-overlay-panel-offset` | dimension | `10px` | Distância entre o painel ancorado e o elemento alvo. |
@@ -1903,7 +1903,7 @@ Galeria: `input-number`. Tokens: 25.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 106.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 107.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1969,6 +1969,7 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.menu.horizontal.item.active.indicator.borderWidth` | `--smz-layout-menu-horizontal-item-active-indicator-border-width` | dimension | `0` | Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. |
 | `layout.menu.horizontal.item.active.indicator.borderColor` | `--smz-layout-menu-horizontal-item-active-indicator-border-color` | color | `{layout.menu.item.active.color}` | Cor do indicador do item ativo da raiz no menu horizontal. |
 | `layout.menu.horizontal.submenu.minWidth` | `--smz-layout-menu-horizontal-submenu-min-width` | dimension | `15rem` | Largura mínima do painel de um grupo da raiz no menu horizontal. |
+| `layout.content.maxWidth` | `--smz-layout-content-max-width` | dimension | `none` | Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. |
 | `layout.footer.background` | `--smz-layout-footer-background` | color | `transparent` | Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. |
 | `layout.footer.paddingX` | `--smz-layout-footer-padding-x` | dimension | `0` | Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). |
 | `layout.footer.paddingY` | `--smz-layout-footer-padding-y` | dimension | `1rem` | Espaçamento vertical interno do rodapé. |

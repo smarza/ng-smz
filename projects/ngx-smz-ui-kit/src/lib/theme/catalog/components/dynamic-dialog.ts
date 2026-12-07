@@ -18,7 +18,15 @@ export const DYNAMIC_DIALOG_TOKENS = {
     background: color('rgb(0 0 0 / 0.4)', 'Fundo da máscara atrás do diálogo modal do core.'),
   },
   header: {
-    padding: dimension('1.25rem', 'Padding do cabeçalho do diálogo do core.'),
+    padding: token(
+      'dimension',
+      '1.25rem 1.25rem 0',
+      'Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido pelo ' +
+        'app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais ' +
+        'do cabeçalho. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e ' +
+        '`base.scale` fica em `--smz-dynamic-dialog-header-padding-default`.',
+      { $appDefinedOnly: true },
+    ),
     gap: dimension('0.5rem', 'Espaço entre o título e as ações do cabeçalho do diálogo do core.'),
     background: color('{dialog.header.background}', 'Fundo do cabeçalho do diálogo do core.'),
     color: color('{dynamicDialog.color}', 'Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`.'),
@@ -46,7 +54,15 @@ export const DYNAMIC_DIALOG_TOKENS = {
     padding: dimension('1.25rem', 'Padding lateral e inferior da área de conteúdo do diálogo do core.'),
   },
   footer: {
-    padding: dimension('1.25rem', 'Padding lateral e inferior do rodapé do diálogo do core.'),
+    padding: token(
+      'dimension',
+      '1.25rem',
+      'Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Um valor só (`1rem`): a forma abreviada ' +
+        '(`0.75rem 1rem`) invalida o padding do rodapé. Definido pelo app (tema, tema por escopo ou `setVariable`), vence ' +
+        '`behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. A variável só existe quando o app a ' +
+        'define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-footer-padding-default`.',
+      { $appDefinedOnly: true },
+    ),
     gap: dimension('{dialog.footer.gap}', 'Espaço entre os botões do rodapé do diálogo do core.'),
   },
   overlayPanel: {

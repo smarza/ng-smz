@@ -10,6 +10,9 @@ export default {
     'projects/ngx-smz-ui-layout/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui/src/**/*.{html,ts,tsx,js,jsx,mjs}',
     'projects/ngx-smz-ui-kit/src/**/*.{html,ts}',
+    // Os testes citam utilitários do vocabulário legado como dado (smz-theme migrate): fora do scan, como no pacote
+    // publicado (o consumidor varre `fesm2022`, sem testes). Sem isso o verificador de tema acusa o demos (smarza/ng-smz#161).
+    '!projects/**/*.spec.ts',
   ],
   plugins: [],
   theme: {

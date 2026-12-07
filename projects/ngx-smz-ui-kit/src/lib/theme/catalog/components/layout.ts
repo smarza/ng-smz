@@ -167,6 +167,14 @@ export const LAYOUT_TOKENS = {
       },
     },
   },
+  content: {
+    maxWidth: dimension(
+      'none',
+      'Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: ' +
+        'largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em ' +
+        'todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px.',
+    ),
+  },
   footer: {
     background: color('transparent', 'Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal.'),
     paddingX: dimension('0', 'Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita).'),

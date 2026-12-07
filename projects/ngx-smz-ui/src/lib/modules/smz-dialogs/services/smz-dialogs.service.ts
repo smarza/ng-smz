@@ -16,6 +16,7 @@ import { SmzControlTypes } from '../../smz-forms/models/control-types';
 import { SmzCheckBoxControl } from '../../smz-forms/models/control-types';
 import { SmzFeaturesService } from './smz-features.service';
 import { GlobalInjector } from '../../../common/services/global-injector';
+import { smzDialogPaddingStyles } from './dialog-padding-styles';
 
 const BASE_DIALOG: SmzDialog<unknown> = {
   title: '',
@@ -87,13 +88,13 @@ export class SmzDialogsService {
     this.featuresService.createInjectables(data);
 
     const behaviors = data._context.behaviors;
-    const paddingStyle = behaviors.contentPadding ? { 'padding': behaviors.contentPadding } : {};
+    const padding = smzDialogPaddingStyles(behaviors.contentPadding);
 
     const config: SmzDynamicDialogConfig = {
       header: dialog.title,
-      contentStyle: { 'overflow': 'auto', ...paddingStyle },
-      headerStyle: { ...paddingStyle, 'padding-bottom': '0em' },
-      footerStyle: { ...paddingStyle, 'padding-top': '0em' },
+      contentStyle: { 'overflow': 'auto', ...padding.contentStyle },
+      headerStyle: padding.headerStyle,
+      footerStyle: padding.footerStyle,
       styleClass: data.behaviors.showAsLinkedOverlayPanel ? data.overlayPanel.styleClass : SetTemplateClasses(data._context.dialogTemplate, ['row'], 'width'),
       footer: behaviors.showFooter ? '-' : null,
       closable: behaviors.showCloseButton === true,

@@ -6,7 +6,7 @@ Instructions for an AI agent that must set up or change the application shell (t
 
 One standalone shell component, `<app-layout>` (`AppLayout`), configured by five writable signals that the app owns, plus optional loader, toast and assistance panel, per-route layout data and three error pages. It renders its own `<router-outlet>`: every routed page appears inside it.
 
-- Peer dependencies: `@ngx-smz/ui-kit` and `@ngx-smz/core` `>=21.11.0 <22.0.0`, `@ngxs/store` `>=21.0.0 <22.0.0`. Keep the three `@ngx-smz/*` packages on the same version.
+- Peer dependencies: `@ngx-smz/ui-kit` and `@ngx-smz/core` `>=21.12.0 <22.0.0`, `@ngxs/store` `>=21.0.0 <22.0.0`. Keep the three `@ngx-smz/*` packages on the same version.
 - Appearance comes from the theme file of `@ngx-smz/ui-kit` (tokens `layout.*`). See "Theming" below and `../ui-kit/AI.md`.
 - The app configuration of `@ngx-smz/core` (`SmzUiBuilder`, `NgxSmzUiModule.forRoot`) is described in `../core/AI.md`.
 
@@ -261,6 +261,28 @@ Below 992px every mode becomes a drawer opened by the toggle, with a mask over t
 
 `data.title` (string) is the topbar page title. To change the shell without navigating, `inject(RouteLayoutService).set({ mode: 'none' })`; `set(null)` returns control to the route. `RouteLayoutService` also exposes the signals `layout`, `pending`, `showTopbar`, `showSidebar`, `showFooter`.
 
+## Content width (`layout.content.maxWidth`)
+
+- Default: the page content (`.layout-main`) uses the whole width of the content area, at any screen width. The token `layout.content.maxWidth` (CSS variable `--smz-layout-content-max-width`) defaults to `none`.
+- Centred content: set a limit in the theme. The content gets `max-width` and stays centred in the content area at any screen width (no breakpoint):
+
+  ```ts
+  // src/app/app.theme.ts
+  import { defineSmzTheme } from '@ngx-smz/ui-kit';
+
+  export const appTheme = defineSmzTheme({
+    components: {
+      layout: {
+        content: { maxWidth: '1504px' },
+      },
+    },
+  });
+  ```
+
+  Without a theme file, the same in CSS: `:root { --smz-layout-content-max-width: 1504px; }`. `'none'` turns the limit off again.
+- Up to 21.11.0 the shell fixed the content at `1504px`, centred, only from a 1960px wide viewport (full width below it), with no way to change it. Since 21.12.0 the default is full width. To get close to the old look, set `maxWidth: '1504px'`; note that the limit now applies at any width (on screens narrower than the limit plus the menu nothing changes, because the content is already narrower).
+- The limit works with every menu mode (static, overlay, slim, horizontal; the area the limit centres in is what is left beside or below the menu) and with the per-route `contentPadding`, which stays on `.layout-main` and sits inside the limit.
+
 ## Loader, toast, assistance
 
 - Loader (`withLoader`): `LayoutLoader` = `{ type?: 'cube' | 'square', title?, message?, timeout? }` (defaults `cube`, `Carregando...`, `Aguarde por favor`; `timeout` in ms hides the initial loader if the first navigation never ends). It covers the screen until the first navigation ends, while the `@ngx-smz/core` global loading is on (requests with `loadingBehavior: 'global'`), and while the app holds `inject(LayoutLoaderService).show(timeout?)`; `hide()` releases only the app's request. Read `LayoutLoaderService.visible` to know the state.
@@ -279,7 +301,7 @@ Below 992px every mode becomes a drawer opened by the toggle, with a mask over t
 
 ## Theming
 
-Shell colours, sizes, spacing, focus, loader and error pages are tokens `layout.*` and `layoutErrors.*` in `../ui-kit/tokens/tokens.json` (groups include `layout.topbar`, `layout.sidebar`, `layout.menu`, `layout.footer`, `layout.preloader`, `layout.assistance`, `layout.mask`, `layout.focus`, `layout.heading`). Set them in the app's `defineSmzTheme` file. Follow `../ui-kit/AI.md`; its section "Change a background together with what sits on it" has a worked example for a coloured topbar. Shell pages in the reference gallery (`/design-system/gallery/<id>` of `@ngx-smz/core`): `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`, `layout-errors`, `layout-configurator`, registered with `{ provide: SMZ_GALLERY_ENTRIES, multi: true, useValue: SMZ_LAYOUT_GALLERY_ENTRIES }`.
+Shell colours, sizes, spacing, focus, loader and error pages are tokens `layout.*` and `layoutErrors.*` in `../ui-kit/tokens/tokens.json` (groups include `layout.topbar`, `layout.sidebar`, `layout.menu`, `layout.content` (content width, see "Content width"), `layout.footer`, `layout.preloader`, `layout.assistance`, `layout.mask`, `layout.focus`, `layout.heading`). Set them in the app's `defineSmzTheme` file. Follow `../ui-kit/AI.md`; its section "Change a background together with what sits on it" has a worked example for a coloured topbar. Shell pages in the reference gallery (`/design-system/gallery/<id>` of `@ngx-smz/core`): `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`, `layout-errors`, `layout-configurator`, registered with `{ provide: SMZ_GALLERY_ENTRIES, multi: true, useValue: SMZ_LAYOUT_GALLERY_ENTRIES }`.
 
 ## Migrating from the core layouts
 
