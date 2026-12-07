@@ -6,7 +6,7 @@ Paths below are relative to the package root (`node_modules/@ngx-smz/layout/`). 
 
 ## Instructions
 
-- [AI.md](AI.md): how an agent sets up and changes the shell: styles in `angular.json`, Tailwind `content`, `configureSmzUILayout()` builder methods, complete minimal app (`app.config.ts`, root component, routes), topbar fields, slots (`headerExtras`, `headerExtrasLandscape`, `headerExtrasPortrait`, `footerExtras`), sidebar menu and claims, menu modes and the 992px breakpoint, footer, `data.layout` per route, loader, toast, assistance, error pages, runtime services, theming pointer, migration from the core layouts and what never to do.
+- [AI.md](AI.md): how an agent sets up and changes the shell: styles in `angular.json`, Tailwind `content`, `configureSmzUILayout()` builder methods, complete minimal app (`app.config.ts`, root component, routes), topbar fields, slots (`headerExtras`, `headerExtrasLandscape`, `headerExtrasPortrait`, `footerExtras`), sidebar menu and claims, menu modes and the 992px breakpoint, footer, content width (full width by default; `layout.content.maxWidth` centres it with a limit), `data.layout` per route, loader, toast, assistance, error pages, runtime services, theming pointer, migration from the core layouts and what never to do.
 - [README.md](README.md): installation and the stylesheet import (Portuguese).
 
 ## Types
@@ -21,7 +21,7 @@ Paths below are relative to the package root (`node_modules/@ngx-smz/layout/`). 
 
 ## Related packages
 
-- [../ui-kit/AI.md](../ui-kit/AI.md): theming. The shell's colours, sizes and spacing are tokens `layout.*` and `layoutErrors.*` in [../ui-kit/tokens/tokens.json](../ui-kit/tokens/tokens.json); set them in the app's `defineSmzTheme` file. Includes a worked example for a coloured topbar.
+- [../ui-kit/AI.md](../ui-kit/AI.md): theming. The shell's colours, sizes and spacing (including the content width, `layout.content.maxWidth`, default `none`) are tokens `layout.*` and `layoutErrors.*` in [../ui-kit/tokens/tokens.json](../ui-kit/tokens/tokens.json); set them in the app's `defineSmzTheme` file. Includes a worked example for a coloured topbar.
 - [../core/AI.md](../core/AI.md): `@ngx-smz/core` app configuration (`SmzUiBuilder`, `NgxSmzUiModule.forRoot`), menu building (`MenuHelperService.bindNavigationMenuToSidebar`), notifications, theme editor (`Topbar.showThemeEditor`) and the reference gallery.
 
 ## Optional

@@ -80,6 +80,35 @@ describe('relatório de uso legado (desenvolvimento)', () => {
     ]);
   });
 
+  describe('regras que a própria lib publica (smarza/ng-smz#161)', () => {
+    /** Como o Chromium serializa as regras de `ui-table.css` do core e de `gallery-stage.scss` do layout. */
+    const CORE_TABLE = sheet([
+      rule('.p-datatable-tfoot > tr > td', 'background: var(--smz-table-footer-background, var(--smz-surface-1)); color: var(--smz-table-footer-color, var(--smz-fg)); ' +
+        'border-top: 1px solid var(--smz-table-footer-border-color, var(--smz-line)); border-bottom: 0px;'),
+      // `border: 1px solid var(…)` seguido de `border-width`: o CSSOM mostra os longhands do atalho vazios.
+      rule('.p-datatable-gridlines .p-datatable-thead > tr > th, .p-datatable-gridlines .p-datatable-tbody > tr > td, .p-datatable-gridlines .p-datatable-tfoot > tr > td',
+        'border-top-color: ; border-top-style: ; border-right-color: ; border-right-style: ; border-bottom-color: ; border-bottom-style: ; border-left-color: ; ' +
+        'border-left-style: ; border-image-source: ; border-image-slice: ; border-image-width: ; border-image-outset: ; border-image-repeat: ; border-width: 0px 0px 1px 1px;'),
+      rule('[data-smz-gallery-layout-stage] .layout-sidebar.layout-sidebar-horizontal', 'width: 100%; border-radius: 0px;'),
+    ]);
+
+    it('não acusa a regra que já lê a variável do token recomendado nem o longhand de um atalho com var()', () => {
+      expect(scan([LIB_SHEET, CORE_TABLE]).selectors).toEqual([]);
+    });
+
+    it('continua acusando a mesma regra escrita pelo app com valor fixo', () => {
+      const usage = scan([CORE_TABLE, sheet([
+        rule('.p-datatable-tfoot > tr > td', 'border-top: 1px solid #cccccc; border-bottom: 0px;'),
+        rule('.p-datatable-gridlines .p-datatable-thead > tr > th, .p-datatable-gridlines .p-datatable-tbody > tr > td, .p-datatable-gridlines .p-datatable-tfoot > tr > td',
+          'border-color: rgb(200, 200, 200);'),
+      ])]);
+      expect(usage.selectors.map((item) => [item.selector, item.property])).toEqual([
+        ['.p-datatable-tfoot > tr > td', 'border-color'],
+        ['.p-datatable-gridlines .p-datatable-thead > tr > th, .p-datatable-gridlines .p-datatable-tbody > tr > td, .p-datatable-gridlines .p-datatable-tfoot > tr > td', 'border-color'],
+      ]);
+    });
+  });
+
   it('relata --smz-* fora do catálogo', () => {
     expect(scan([sheet([rule(':root', '--smz-cor-inventada: red; --smz-button-radius: 2px;')])]).unknown).toEqual(['--smz-cor-inventada']);
   });

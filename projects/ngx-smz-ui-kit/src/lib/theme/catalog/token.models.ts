@@ -98,6 +98,14 @@ export interface SmzTokenDefinition {
    * não à raiz do app: converter o valor aplicaria a raiz duas vezes.
    */
   $unscaled?: boolean;
+  /**
+   * Só para token de componente: a variável do token só existe quando o app a define (arquivo de tema, tema por
+   * escopo, `setVariable`). O padrão convertido por `base.rootFontSize` e `base.scale` vai para a variável
+   * `<variável>-default`, lida no fallback (`var(--smz-x, var(--smz-x-default, <padrão>))`). Serve para quem precisa
+   * distinguir o valor do app do padrão: o diálogo do core deixa o token vencer `contentPadding` só quando o app o
+   * definiu (smarza/ng-smz#160).
+   */
+  $appDefinedOnly?: boolean;
   /** Token mantido por compatibilidade: mensagem com o substituto. */
   $deprecated?: string;
 }

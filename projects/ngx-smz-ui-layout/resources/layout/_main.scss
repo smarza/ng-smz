@@ -13,8 +13,20 @@
  * próprio conteúdo). O mínimo automático (`min-height: auto`) mantém o conteúdo alto crescendo a página, com o rodapé
  * depois dele (smarza/ng-smz#101).
  */
+/*
+ * Largura do conteúdo: inteira por padrão (`layout.content.maxWidth` = `none`). Com um limite no tema, o conteúdo
+ * fica centralizado na área principal, em qualquer largura de tela (smarza/ng-smz#159; até a 21.11.0 eram `1504px`
+ * fixos a partir de 1960px). `width: 100%` mantém a largura inteira abaixo do limite: numa coluna flex, margens
+ * automáticas sem largura encolheriam o conteúdo ao tamanho dele.
+ */
 .layout-main {
     flex: 1 1 0;
+    /* `border-box`: o `contentPadding` da rota (estilo em linha) fica dentro da largura e do limite. */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--smz-layout-content-max-width, none);
+    margin-left: auto;
+    margin-right: auto;
     padding-bottom: 2rem;
 }
 

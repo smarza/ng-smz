@@ -46,7 +46,7 @@ import { SmzSelectComponent, SmzTemplateDirective } from '@ngx-smz/ui-kit';
       </ng-template>
       <!-- PORTRAIT -->
       <ng-template smzTemplate="portrait">
-        <i class="fa-solid fa-repeat cursor-pointer text-2xl text-text-color switch-tenant" (click)="showSwitchDialog()">
+        <i class="fa-solid fa-repeat cursor-pointer text-2xl text-ui-fg switch-tenant" (click)="showSwitchDialog()">
         </i>
       </ng-template>
     </smz-responsive>

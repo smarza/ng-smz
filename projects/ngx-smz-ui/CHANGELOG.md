@@ -6,6 +6,20 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.12.0] - 2026-12-07
+
+Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/layout` `21.12.0`. O peer `@ngx-smz/ui-kit` passa a `>=21.12.0 <22.0.0`, com os três pacotes na mesma versão. Sem mudança visível para quem não define os tokens de padding do diálogo.
+
+### Corrigido
+
+- **Padding do cabeçalho e do rodapé do diálogo pelo tema.** O `SmzDialogsService` escrevia em linha no cabeçalho `padding: behaviors.contentPadding` e `padding-bottom: 0em` (no rodapé, `padding-top: 0em`), o que vencia `dynamicDialog.header.padding` e `dynamicDialog.footer.padding`: num cabeçalho pintado pelo tema (`dynamicDialog.header.background`, 21.11.0), o título e o botão fechar encostavam na base da faixa. Agora o estilo em linha lê o token e só cai em `contentPadding` quando o app não o define (`var(--smz-dynamic-dialog-header-padding, <topo> <direita> 0 <esquerda>)`; no rodapé, `0` e o token nas laterais e na base). O token conta como definido quando o app o põe no arquivo de tema, num tema por escopo (`[smzTheme]`) ou por `SmzThemeService.setVariable`; o padrão convertido por `base.rootFontSize` ou `base.scale` (por exemplo raiz de 14px) fica em `--smz-dynamic-dialog-header-padding-default` e `--smz-dynamic-dialog-footer-padding-default`, que não vencem `contentPadding`. Sem token definido pelo app, o cabeçalho e o rodapé medem o mesmo que na 21.11.0, com ou sem `contentPadding`, em qualquer raiz e escala; com `dynamicDialog.header.padding` definido, o token manda em todos os lados do cabeçalho, base incluída, e `dynamicDialog.footer.padding` nas laterais e na base do rodapé (o topo do rodapé continua 0; por isso `dynamicDialog.footer.padding` aceita um valor só). `contentPadding` continua valendo para o conteúdo. Sem `contentPadding` (`padding('')`) não há estilo em linha e valem as regras de `dialog.css`. Padrão de `dynamicDialog.header.padding`: `1.25rem 1.25rem 0`, o que o cabeçalho já media (smarza/ng-smz#160).
+
+- **Seletor de idioma** (`localization-switch`, botão `switch-tenant` das topbars do core): o ícone usa `text-ui-fg` em vez do utilitário legado `text-text-color`, que lia `--text-color` e fazia o verificador de tema acusar o app (o `content` do Tailwind do consumidor varre o `fesm2022` do core). Mesma cor no preset padrão (smarza/ng-smz#161).
+
+### Adicionado
+
+- Galeria do design system: cena `smz-dialogs/header-token` (cabeçalho pintado com `dynamicDialog.header.padding: '0.75rem 1rem'`, título centrado na faixa); função `smzDialogPaddingStyles` (interna) com teste unitário, e `e2e/dialogs/dialog-header-padding-token.spec.ts` medindo o padding do cabeçalho com e sem o token; cena `smz-dialogs/root-font-14` (`base.rootFontSize: 14` no tema e raiz de 14px, diálogo com `padding('0.5em')`) e casos do mesmo teste que medem cabeçalho e rodapé com raiz de 14px, sem o token e com ele (smarza/ng-smz#160).
+
 [21.11.0] - 2026-12-07
 
 Sai junto com `@ngx-smz/ui-kit` `21.11.0` e `@ngx-smz/layout` `21.11.0`. O peer `@ngx-smz/ui-kit` passa a `>=21.11.0 <22.0.0`: o core usa o template de item do `ui-select-button` e tokens novos do kit. Mudanças visíveis: o campo de texto com botão (smarza/ng-smz#152) e o título do cabeçalho do `smz-ui-tree` (smarza/ng-smz#151).

@@ -207,9 +207,9 @@ module.exports = {
     "ui-drawer-header-y": "var(--smz-drawer-header-padding-y, 0.75rem)",
     "ui-drawer-footer-x": "var(--smz-drawer-footer-padding-x, 1rem)",
     "ui-drawer-footer-y": "var(--smz-drawer-footer-padding-y, 0.75rem)",
-    "ui-dynamic-dialog-header": "var(--smz-dynamic-dialog-header-padding, 1.25rem)",
+    "ui-dynamic-dialog-header": "var(--smz-dynamic-dialog-header-padding, var(--smz-dynamic-dialog-header-padding-default, 1.25rem 1.25rem 0))",
     "ui-dynamic-dialog-content": "var(--smz-dynamic-dialog-content-padding, 1.25rem)",
-    "ui-dynamic-dialog-footer": "var(--smz-dynamic-dialog-footer-padding, 1.25rem)",
+    "ui-dynamic-dialog-footer": "var(--smz-dynamic-dialog-footer-padding, var(--smz-dynamic-dialog-footer-padding-default, 1.25rem))",
     "ui-faqs-panel": "var(--smz-faqs-panel-padding, 2rem)",
     "ui-file-upload-dropzone": "var(--smz-file-upload-dropzone-padding, 1.5rem)",
     "ui-file-upload-button-x": "var(--smz-file-upload-button-padding-x, var(--smz-control-px))",
@@ -2360,6 +2360,7 @@ module.exports = {
   "maxWidth": {
     "ui-data-info-image-max": "var(--smz-data-info-image-max-width, 250px)",
     "ui-dialog-max": "var(--smz-dialog-max-width, 95vw)",
+    "ui-layout-content-max": "var(--smz-layout-content-max-width, none)",
     "ui-login-card-max": "var(--smz-login-card-max-width, 28rem)",
     "ui-toast-max": "var(--smz-toast-max-width, 95vw)",
     "ui-tooltip-max": "var(--smz-tooltip-max-width, min(280px, calc(100vw - 16px)))"
