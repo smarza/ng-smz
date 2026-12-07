@@ -193,6 +193,9 @@ var ACCORDION_TOKENS = {
     },
     icon: {
       color: color("{color.fg.muted}", "Seta do cabeçalho do acordeão.")
+    },
+    disabled: {
+      opacity: number("{opacity.disabled}", "Opacidade do cabeçalho do painel desabilitado do acordeão.")
     }
   },
   content: {
@@ -220,7 +223,10 @@ var AUTO_COMPLETE_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do auto-complete inválido.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do auto-complete desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do auto-complete desabilitado."),
+      background: color("{input.disabled.background}", "Fundo do campo do auto-complete desabilitado."),
+      color: color("{input.disabled.color}", "Texto do campo do auto-complete desabilitado."),
+      borderColor: color("{input.disabled.borderColor}", "Borda do campo do auto-complete desabilitado.")
     }
   },
   placeholder: {
@@ -335,6 +341,12 @@ var BUTTON_TOKENS = {
   radius: dimension("{radius.control}", "Raio do botão."),
   rounded: {
     radius: dimension("{radius.pill}", "Raio do botão arredondado (`rounded`).")
+  },
+  raised: {
+    shadow: shadow(
+      "0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)",
+      "Sombra do botão elevado (`raised` ou `p-button-raised`)."
+    )
   },
   gap: dimension("0.5rem", "Espaço entre o ícone e o rótulo do botão."),
   fontWeight: fontWeight("500", "Peso da fonte do rótulo do botão."),
@@ -581,7 +593,10 @@ var DATE_PICKER_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do date-picker inválido.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do date-picker desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do date-picker desabilitado."),
+      background: color("{input.disabled.background}", "Fundo do campo do date-picker desabilitado."),
+      color: color("{input.disabled.color}", "Texto do campo do date-picker desabilitado."),
+      borderColor: color("{input.disabled.borderColor}", "Borda do campo do date-picker desabilitado.")
     }
   },
   placeholder: {
@@ -717,7 +732,9 @@ var DIALOG_TOKENS = {
     gap: dimension("1rem", "Espaço entre o título e as ações do cabeçalho do dialog."),
     paddingX: dimension("1rem", "Padding horizontal do cabeçalho do dialog."),
     paddingY: dimension("0.75rem", "Padding vertical do cabeçalho do dialog."),
-    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`.")
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`."),
+    background: color("transparent", "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`."),
+    color: color("{dialog.color}", "Texto (título) do cabeçalho do dialog.")
   },
   title: {
     fontSize: dimension("{text.lg}", "Tamanho de fonte do título do dialog."),
@@ -731,7 +748,8 @@ var DIALOG_TOKENS = {
     color: color("{color.fg.muted}", "Ícone dos botões de maximizar e fechar do dialog."),
     duration: duration("{duration.default}", "Duração da transição de cor dos botões de maximizar e fechar do dialog."),
     hover: {
-      background: color("{color.surface.3}", "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro.")
+      background: color("{color.surface.3}", "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro."),
+      color: color("{dialog.action.color}", "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro.")
     },
     focus: {
       ringColor: color("{color.focus}", "Anel de foco dos botões de maximizar e fechar do dialog.")
@@ -902,7 +920,9 @@ var DYNAMIC_DIALOG_TOKENS = {
   },
   header: {
     padding: dimension("1.25rem", "Padding do cabeçalho do diálogo do core."),
-    gap: dimension("0.5rem", "Espaço entre o título e as ações do cabeçalho do diálogo do core.")
+    gap: dimension("0.5rem", "Espaço entre o título e as ações do cabeçalho do diálogo do core."),
+    background: color("{dialog.header.background}", "Fundo do cabeçalho do diálogo do core."),
+    color: color("{dialog.header.color}", "Texto (título) do cabeçalho do diálogo do core.")
   },
   title: {
     fontSize: dimension("1.25rem", "Tamanho de fonte do título do diálogo do core."),
@@ -1275,7 +1295,10 @@ var INPUT_TOKENS = {
     borderColor: color("{color.danger.default}", "Borda do campo de texto inválido.")
   },
   disabled: {
-    opacity: number("{opacity.disabled}", "Opacidade do campo de texto desabilitado.")
+    opacity: number("{opacity.disabled}", "Opacidade do campo de texto desabilitado."),
+    background: color("{input.background}", "Fundo do campo de texto e da área de texto desabilitados."),
+    color: color("{input.color}", "Texto do campo de texto e da área de texto desabilitados."),
+    borderColor: color("{input.borderColor}", "Borda do campo de texto e da área de texto desabilitados.")
   },
   sm: {
     height: dimension("{control.height.sm}", "Altura do campo de texto pequeno."),
@@ -1319,7 +1342,10 @@ var INPUT_MASK_TOKENS = {
     borderColor: color("{input.invalid.borderColor}", "Borda do campo com máscara quando o controle está inválido e sujo.")
   },
   disabled: {
-    opacity: number("{input.disabled.opacity}", "Opacidade do campo com máscara desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo com máscara desabilitado."),
+    background: color("{input.disabled.background}", "Fundo do campo com máscara desabilitado."),
+    color: color("{input.disabled.color}", "Texto do campo com máscara desabilitado."),
+    borderColor: color("{input.disabled.borderColor}", "Borda do campo com máscara desabilitado.")
   }
 };
 
@@ -1341,7 +1367,10 @@ var INPUT_NUMBER_TOKENS = {
     ringColor: color("{input.focus.ringColor}", "Anel de foco do campo numérico.")
   },
   disabled: {
-    opacity: number("{input.disabled.opacity}", "Opacidade do campo numérico desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo numérico desabilitado."),
+    background: color("{input.disabled.background}", "Fundo do campo numérico desabilitado."),
+    color: color("{input.disabled.color}", "Texto do campo numérico desabilitado."),
+    borderColor: color("{input.disabled.borderColor}", "Borda do campo numérico desabilitado.")
   },
   clear: {
     size: dimension("1.5rem", "Largura e altura do botão de limpar do campo numérico."),
@@ -1834,7 +1863,10 @@ var MULTI_SELECT_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do multi-select quando o controle está inválido e sujo.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado."),
+      background: color("{input.disabled.background}", "Fundo do campo do multi-select desabilitado."),
+      color: color("{input.disabled.color}", "Texto do campo do multi-select desabilitado."),
+      borderColor: color("{input.disabled.borderColor}", "Borda do campo do multi-select desabilitado.")
     }
   },
   placeholder: {
@@ -2063,7 +2095,10 @@ var PASSWORD_TOKENS = {
     borderColor: color("{input.invalid.borderColor}", "Borda do campo de senha quando o controle está inválido e sujo.")
   },
   disabled: {
-    opacity: number("{input.disabled.opacity}", "Opacidade do campo de senha desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo de senha desabilitado."),
+    background: color("{input.disabled.background}", "Fundo do campo de senha desabilitado."),
+    color: color("{input.disabled.color}", "Texto do campo de senha desabilitado."),
+    borderColor: color("{input.disabled.borderColor}", "Borda do campo de senha desabilitado.")
   },
   toggle: {
     radius: dimension("{radius.control}", "Raio do lado direito do botão que mostra ou oculta a senha."),
@@ -2244,7 +2279,10 @@ var SELECT_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do select quando o controle está inválido e sujo.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado."),
+      background: color("{input.disabled.background}", "Fundo do campo do select desabilitado."),
+      color: color("{input.disabled.color}", "Texto do campo do select desabilitado."),
+      borderColor: color("{input.disabled.borderColor}", "Borda do campo do select desabilitado.")
     }
   },
   placeholder: {
@@ -2528,7 +2566,8 @@ var TABLE_TOKENS = {
 var TABS_TOKENS = {
   color: color("{color.fg.default}", "Texto das abas e dos seus painéis."),
   list: {
-    borderColor: color("{color.line.default}", "Linha abaixo da lista de abas.")
+    borderColor: color("{color.line.default}", "Linha abaixo da lista de abas."),
+    background: color("transparent", "Fundo da lista de abas.")
   },
   tab: {
     gap: dimension("0.5rem", "Espaço entre o ícone e o rótulo da aba."),
@@ -2538,13 +2577,17 @@ var TABS_TOKENS = {
     fontWeight: fontWeight("500", "Peso da fonte da aba."),
     color: color("{color.fg.muted}", "Texto da aba inativa."),
     borderColor: color("transparent", "Linha sob a aba inativa."),
+    borderWidth: dimension("2px", "Espessura da linha sob a aba (a barra da aba ativa)."),
+    background: color("transparent", "Fundo da aba inativa."),
     duration: duration("{duration.default}", "Duração da transição de cor da aba."),
     hover: {
-      color: color("{color.fg.default}", "Texto da aba inativa sob o ponteiro.")
+      color: color("{color.fg.default}", "Texto da aba inativa sob o ponteiro."),
+      background: color("transparent", "Fundo da aba inativa sob o ponteiro.")
     },
     active: {
       color: color("{color.primary.default}", "Texto da aba ativa."),
-      borderColor: color("{color.primary.default}", "Linha sob a aba ativa.")
+      borderColor: color("{color.primary.default}", "Linha sob a aba ativa."),
+      background: color("transparent", "Fundo da aba ativa.")
     },
     focus: {
       ringColor: color("{color.focus}", "Anel de foco da aba.")
@@ -3130,7 +3173,10 @@ var TREE_SELECT_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do tree-select quando o controle está inválido e sujo.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado."),
+      background: color("{input.disabled.background}", "Fundo do campo do tree-select desabilitado."),
+      color: color("{input.disabled.color}", "Texto do campo do tree-select desabilitado."),
+      borderColor: color("{input.disabled.borderColor}", "Borda do campo do tree-select desabilitado.")
     }
   },
   placeholder: {

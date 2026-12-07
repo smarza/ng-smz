@@ -1,5 +1,5 @@
 import { SmzTokenGroup } from '../token.models';
-import { SeverityName, alpha, bySeverity, color, dimension, duration, fontWeight, number } from './helpers';
+import { SeverityName, alpha, bySeverity, color, dimension, duration, fontWeight, number, shadow } from './helpers';
 
 /** Semânticos de onde cada severidade sólida parte. A secundária usa as superfícies, não uma cor de destaque. */
 const SOLID: Record<SeverityName, { background: string; color: string; hover: string; active: string }> = {
@@ -37,6 +37,12 @@ export const BUTTON_TOKENS = {
   radius: dimension('{radius.control}', 'Raio do botão.'),
   rounded: {
     radius: dimension('{radius.pill}', 'Raio do botão arredondado (`rounded`).'),
+  },
+  raised: {
+    shadow: shadow(
+      '0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)',
+      'Sombra do botão elevado (`raised` ou `p-button-raised`).',
+    ),
   },
   gap: dimension('0.5rem', 'Espaço entre o ícone e o rótulo do botão.'),
   fontWeight: fontWeight('500', 'Peso da fonte do rótulo do botão.'),

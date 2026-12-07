@@ -20,6 +20,9 @@ export const INPUT_TOKENS = {
   },
   disabled: {
     opacity: number('{opacity.disabled}', 'Opacidade do campo de texto desabilitado.'),
+    background: color('{input.background}', 'Fundo do campo de texto e da área de texto desabilitados.'),
+    color: color('{input.color}', 'Texto do campo de texto e da área de texto desabilitados.'),
+    borderColor: color('{input.borderColor}', 'Borda do campo de texto e da área de texto desabilitados.'),
   },
   sm: {
     height: dimension('{control.height.sm}', 'Altura do campo de texto pequeno.'),

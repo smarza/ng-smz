@@ -20,6 +20,8 @@ export const DYNAMIC_DIALOG_TOKENS = {
   header: {
     padding: dimension('1.25rem', 'Padding do cabeçalho do diálogo do core.'),
     gap: dimension('0.5rem', 'Espaço entre o título e as ações do cabeçalho do diálogo do core.'),
+    background: color('{dialog.header.background}', 'Fundo do cabeçalho do diálogo do core.'),
+    color: color('{dialog.header.color}', 'Texto (título) do cabeçalho do diálogo do core.'),
   },
   title: {
     fontSize: dimension('1.25rem', 'Tamanho de fonte do título do diálogo do core.'),

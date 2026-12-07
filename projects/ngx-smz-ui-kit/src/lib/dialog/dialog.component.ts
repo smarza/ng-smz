@@ -58,14 +58,16 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
         [style.transform]="maximized() || (dx() === 0 && dy() === 0) ? null : 'translate(' + dx() + 'px, ' + dy() + 'px)'"
       >
         @if (headerFullTemplate(); as fullTpl) {
-          <div data-smz-part="header" class="border-b border-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
+          <div data-smz-part="header" class="border-b border-ui-dialog-header bg-ui-dialog-header text-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y" [class.rounded-t-ui-dialog]="!maximized()" [class.rounded-t-ui-dialog-maximized]="maximized()" [class.cursor-move]="draggable() && !maximized()" (pointerdown)="startDrag($event)">
             <ng-container [ngTemplateOutlet]="fullTpl" />
           </div>
         }
         @else if (header() || headerTemplate() || closable() || maximizable()) {
           <div
             data-smz-part="header"
-            class="flex items-center justify-between gap-ui-dialog-header border-b border-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y"
+            class="flex items-center justify-between gap-ui-dialog-header border-b border-ui-dialog-header bg-ui-dialog-header text-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y"
+            [class.rounded-t-ui-dialog]="!maximized()"
+            [class.rounded-t-ui-dialog-maximized]="maximized()"
             [class.cursor-move]="draggable() && !maximized()"
             (pointerdown)="startDrag($event)"
           >
@@ -84,7 +86,7 @@ export type SmzDialogPosition = 'center' | 'top' | 'bottom' | 'left' | 'right' |
               <button
                 type="button"
                 data-smz-part="maximize"
-                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
+                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover hover:text-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus"
                 [attr.aria-label]="maximized() ? 'Restaurar' : 'Maximizar'"
                 (click)="maximize()"
               >

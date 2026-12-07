@@ -28,6 +28,7 @@ interface ParsedStyleClass {
   variant?: SmzButtonVariant;
   size?: SmzButtonSize;
   rounded?: boolean;
+  raised?: boolean;
   extra: string;
 }
 
@@ -49,7 +50,7 @@ export function smzParseButtonStyleClass(styleClass: SmzStyleClass): ParsedStyle
   const extra: string[] = [];
 
   for (const token of smzNormalizeStyleClass(styleClass).split(/\s+/).filter(Boolean)) {
-    if (token === 'p-button' || token === 'p-button-icon-only' || token === 'p-button-raised') continue;
+    if (token === 'p-button' || token === 'p-button-icon-only') continue;
     if (!token.startsWith('p-button-')) {
       extra.push(token);
       continue;
@@ -59,6 +60,7 @@ export function smzParseButtonStyleClass(styleClass: SmzStyleClass): ParsedStyle
     if (name === 'text' || name === 'link') parsed.variant = 'text';
     else if (name === 'outlined') parsed.variant = 'outlined';
     else if (name === 'rounded') parsed.rounded = true;
+    else if (name === 'raised') parsed.raised = true;
     else if (name === 'sm' || name === 'small') parsed.size = 'sm';
     else if (name === 'lg' || name === 'large') parsed.size = 'lg';
     else if (SEVERITIES.includes(name as SmzButtonSeverity)) parsed.severity = name as SmzButtonSeverity;
@@ -91,6 +93,7 @@ export interface SmzButtonInputs {
   text?: boolean;
   outlined?: boolean;
   rounded?: boolean | null;
+  raised?: boolean | null;
   styleClass?: SmzStyleClass;
 }
 
@@ -99,6 +102,8 @@ export interface SmzResolvedButtonProps {
   variant: SmzButtonVariant;
   size: SmzButtonSize;
   rounded: boolean;
+  /** Variante elevada (sombra `button.raised.shadow`): input `raised` ou `p-button-raised` em `styleClass`. */
+  raised: boolean;
   /** Classes livres de `styleClass` (o que não é `p-button-*`). */
   extra: string;
 }
@@ -129,6 +134,7 @@ export function smzResolveButtonProps(inputs: SmzButtonInputs, defaults: Partial
     size: inputs.size ?? parsed.size ?? defaults.size ?? SMZ_BUTTON_DEFAULTS.size,
     // `p-button-rounded` em `styleClass` sempre arredonda, como antes; fora isso vale o input e, sem ele, o padrão.
     rounded: inputs.rounded || !!parsed.rounded || ((inputs.rounded ?? defaults.rounded ?? SMZ_BUTTON_DEFAULTS.rounded) === true),
+    raised: !!inputs.raised || !!parsed.raised,
     extra: parsed.extra,
   };
 }
@@ -155,8 +161,9 @@ const buttonClasses = smzVariants({
     rounded: { true: 'rounded-ui-button-rounded', false: 'rounded-ui-button' },
     loading: { true: 'pointer-events-none opacity-ui-button-loading', false: '' },
     iconOnly: { true: 'aspect-square px-0', false: '' },
+    raised: { true: 'shadow-ui-button-raised', false: '' },
   },
-  defaults: { size: 'md', variant: 'solid', severity: 'primary', rounded: 'false', loading: 'false', iconOnly: 'false' },
+  defaults: { size: 'md', variant: 'solid', severity: 'primary', rounded: 'false', loading: 'false', iconOnly: 'false', raised: 'false' },
   compound: [
     // O padding horizontal só entra no botão com rótulo: no botão só com ícone a largura vem do token próprio.
     // A altura também: o botão só com ícone tem token próprio, que por padrão é a do tamanho; o arredondado só com
@@ -218,7 +225,7 @@ const buttonClasses = smzVariants({
  *
  * <button smzButton label="Excluir" icon="fa-solid fa-trash" severity="danger" variant="outlined"></button>
  *
- * `styleClass` aceita o vocabulario antigo (`p-button-outlined p-button-sm`) alem de classes livres.
+ * `styleClass` aceita o vocabulario antigo (`p-button-outlined p-button-sm p-button-raised`) alem de classes livres.
  */
 @Component({
   selector: 'button[smzButton], a[smzButton]',
@@ -258,6 +265,8 @@ export class SmzButtonComponent {
   public readonly outlined = input(false, { transform: booleanAttribute });
   public readonly rounded = input<boolean | undefined, unknown>(undefined, { transform: optionalBoolean });
   public readonly loading = input(false, { transform: booleanAttribute });
+  /** Variante elevada: sombra `button.raised.shadow`. Equivale ao `[raised]` do `p-button`. */
+  public readonly raised = input(false, { transform: booleanAttribute });
   public readonly styleClass = input<SmzStyleClass>('');
 
   private readonly staticClass = smzStaticHostClass();
@@ -273,6 +282,7 @@ export class SmzButtonComponent {
         text: this.text(),
         outlined: this.outlined(),
         rounded: this.rounded(),
+        raised: this.raised(),
         styleClass: this.styleClass(),
       },
       this.defaults,
@@ -285,6 +295,7 @@ export class SmzButtonComponent {
       rounded: String(props.rounded) as 'true' | 'false',
       loading: String(this.loading()) as 'true' | 'false',
       iconOnly: String(!this.label() && !!this.icon()) as 'true' | 'false',
+      raised: String(props.raised) as 'true' | 'false',
     });
 
     return smzMergeClasses(base, `${props.extra} ${this.staticClass}`);

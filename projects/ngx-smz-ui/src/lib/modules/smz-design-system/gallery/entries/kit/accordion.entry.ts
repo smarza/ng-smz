@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SMZ_GALLERY_SCENE } from '../../gallery.models';
 import {
   SmzAccordionComponent,
   SmzAccordionContentComponent,
@@ -37,6 +38,23 @@ interface Caso {
   ],
   host: { class: 'flex flex-col gap-8' },
   template: `
+    @if (scene() === 'disabled') {
+      <smz-gallery-section label="Painel desabilitado" [columns]="3">
+        @for (caso of desabilitados; track caso.label) {
+          <smz-gallery-case [label]="caso.label" [force]="caso.force" [target]="caso.target">
+            <ui-accordion class="w-full" [multiple]="caso.multiple" [value]="caso.value">
+              @for (secao of secoes; track secao.value) {
+                <ui-accordion-panel [value]="secao.value" [disabled]="secao.value === 'contato'">
+                  <ui-accordion-header>{{ secao.titulo }}</ui-accordion-header>
+                  <ui-accordion-content>{{ secao.texto }}</ui-accordion-content>
+                </ui-accordion-panel>
+              }
+            </ui-accordion>
+          </smz-gallery-case>
+        }
+      </smz-gallery-section>
+    }
+    @else {
     <smz-gallery-section label="Abertura" [columns]="3">
       @for (caso of abertura; track caso.label) {
         <smz-gallery-case [label]="caso.label">
@@ -114,9 +132,11 @@ interface Caso {
         </ui-accordion>
       </smz-gallery-case>
     </smz-gallery-section>
+    }
   `,
 })
 export class AccordionGalleryEntryComponent {
+  protected readonly scene = inject(SMZ_GALLERY_SCENE);
   protected readonly secoes: Secao[] = [
     { value: 'dados', titulo: 'Dados cadastrais', texto: 'Nome, documento e endereço do cliente.' },
     { value: 'contato', titulo: 'Contato', texto: 'Telefone, e-mail e responsável pelo atendimento.' },
@@ -139,5 +159,12 @@ export class AccordionGalleryEntryComponent {
     { label: 'foco no cabeçalho aberto', value: 'contato', multiple: false, force: 'focus-visible', target: 'ui-accordion-panel:nth-of-type(2) ui-accordion-header' },
     { label: 'foco no último cabeçalho', value: null, multiple: false, force: 'focus-visible', target: 'ui-accordion-panel:nth-of-type(3) ui-accordion-header' },
     { label: 'hover + foco', value: null, multiple: false, force: 'hover focus-visible', target: 'ui-accordion-panel:nth-of-type(2) ui-accordion-header' },
+  ];
+
+  /** Cena `disabled`: o painel do meio ("Contato") está travado. */
+  protected readonly desabilitados: Caso[] = [
+    { label: 'desabilitado · recolhido', value: null, multiple: false, force: '', target: '' },
+    { label: 'desabilitado · aberto por código', value: 'contato', multiple: false, force: '', target: '' },
+    { label: 'desabilitado · hover', value: null, multiple: false, force: 'hover', target: 'ui-accordion-panel:nth-of-type(2) ui-accordion-header' },
   ];
 }

@@ -3,7 +3,7 @@ import { SMZ_BUTTON_DEFAULTS, smzResolveButtonProps } from './button.component';
 
 describe('smzResolveButtonProps', () => {
   it('usa o padrão do componente quando nada é informado', () => {
-    expect(smzResolveButtonProps({})).toEqual({ severity: 'primary', variant: 'solid', size: 'md', rounded: false, extra: '' });
+    expect(smzResolveButtonProps({})).toEqual({ severity: 'primary', variant: 'solid', size: 'md', rounded: false, raised: false, extra: '' });
   });
 
   it('usa o padrão do tema quando o input não é informado', () => {
@@ -24,7 +24,7 @@ describe('smzResolveButtonProps', () => {
     const styleClass = 'p-button-outlined p-button-sm p-button-danger p-button-rounded px-3';
 
     expect(smzResolveButtonProps({ styleClass }, theme))
-      .toEqual({ severity: 'danger', variant: 'outlined', size: 'sm', rounded: true, extra: 'px-3' });
+      .toEqual({ severity: 'danger', variant: 'outlined', size: 'sm', rounded: true, raised: false, extra: 'px-3' });
     expect(smzResolveButtonProps({ styleClass, severity: 'success', variant: 'solid', size: 'md' }, theme))
       .toMatchObject({ severity: 'success', variant: 'solid', size: 'md' });
   });
@@ -41,6 +41,12 @@ describe('smzResolveButtonProps', () => {
 
     expect(smzResolveButtonProps({ severity: 'plain' }, theme)).toMatchObject({ severity: 'secondary', variant: 'text' });
     expect(smzResolveButtonProps({ severity: 'warn' }, theme)).toMatchObject({ severity: 'warning', variant: 'outlined' });
+  });
+
+  it('raised liga a variante elevada pelo input ou por p-button-raised em styleClass', () => {
+    expect(smzResolveButtonProps({ raised: true }).raised).toBe(true);
+    expect(smzResolveButtonProps({ styleClass: 'p-button-raised px-3' })).toMatchObject({ raised: true, extra: 'px-3' });
+    expect(smzResolveButtonProps({ styleClass: 'p-button-outlined' }).raised).toBe(false);
   });
 
   it('aceita severidade antiga como padrão do tema', () => {
