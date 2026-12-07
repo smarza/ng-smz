@@ -1,5 +1,5 @@
 import { SmzTokenGroup } from '../token.models';
-import { color, dimension, duration, fontWeight } from './helpers';
+import { color, dimension, duration, fontWeight, number } from './helpers';
 
 /** Tokens de `ui-accordion` e das suas peças (`ui-accordion-panel`, `ui-accordion-header`, `ui-accordion-content`). */
 export const ACCORDION_TOKENS = {
@@ -25,6 +25,9 @@ export const ACCORDION_TOKENS = {
     },
     icon: {
       color: color('{color.fg.muted}', 'Seta do cabeçalho do acordeão.'),
+    },
+    disabled: {
+      opacity: number('{opacity.disabled}', 'Opacidade do cabeçalho do painel desabilitado do acordeão.'),
     },
   },
   content: {

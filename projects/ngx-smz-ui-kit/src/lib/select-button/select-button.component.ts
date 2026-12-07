@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/no-unsafe-return, max-len */
 /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-argument */
-import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, forwardRef, input, output } from '@angular/core';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, TemplateRef, booleanAttribute, computed, contentChild, contentChildren, forwardRef, input, output } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { optionDisabled, optionLabel, optionValue, sameValue, SmzOptionConfig } from '../core/option-utils';
+import { SmzTemplateDirective, smzFindTemplate } from '../core/template.directive';
 import { SmzValueAccessor } from '../core/value-accessor';
 import { smzVariants } from '../core/variants';
 import { smzComponentDefaults } from '../theme/component-defaults';
@@ -48,11 +49,15 @@ export interface SmzSelectButtonChangeEvent {
  * Grupo de botoes de selecao unica ou multipla. Substitui o `p-selectbutton` do PrimeNG.
  *
  * <ui-select-button [options]="tipos" optionLabel="label" optionValue="value" [(ngModel)]="tipo" />
+ *
+ * Template de item opcional (`smzTemplate="item"` ou `#item`, `let-option`): substitui o ícone e o rótulo da opção.
+ * Com template, o rótulo de `optionLabel` (ou o campo `label` da opção) vira o nome acessível do botão (`aria-label`).
+ * Sem nenhum dos dois, o nome vem do conteúdo do template (por exemplo um texto `sr-only`).
  */
 @Component({
   selector: 'ui-select-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass],
+  imports: [NgClass, NgTemplateOutlet],
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => SmzSelectButtonComponent), multi: true }],
   host: { class: 'inline-flex', 'data-smz-part': 'root' },
   template: `
@@ -67,11 +72,16 @@ export interface SmzSelectButtonChangeEvent {
           [disabled]="isDisabled() || isOptionDisabled(option)"
           (click)="toggle(option, $event)"
           (blur)="touch()"
+          [attr.aria-label]="itemTemplate() && config().optionLabel ? labelOf(option) || null : null"
         >
-          @if (iconOf(option); as icon) {
-            <i [class]="icon" aria-hidden="true"></i>
+          @if (itemTemplate(); as tpl) {
+            <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: option, index: $index, selected: isSelected(option) }" />
+          } @else {
+            @if (iconOf(option); as icon) {
+              <i [class]="icon" aria-hidden="true"></i>
+            }
+            {{ labelOf(option) }}
           }
-          {{ labelOf(option) }}
         </button>
       }
     </div>
@@ -91,6 +101,11 @@ export class SmzSelectButtonComponent extends SmzValueAccessor<any> {
   public readonly appendTo = input<unknown>(undefined);
 
   public readonly changed = output<SmzSelectButtonChangeEvent>();
+
+  /** Template de item, como no `p-selectbutton`: `smzTemplate="item"` ou a referência `#item`. Contexto: `$implicit` = opção, `index`, `selected`. */
+  private readonly templates = contentChildren(SmzTemplateDirective);
+  private readonly itemRef = contentChild('item', { read: TemplateRef });
+  protected readonly itemTemplate = computed<TemplateRef<unknown> | null>(() => smzFindTemplate(this.templates(), 'item') ?? this.itemRef() ?? null);
 
   private readonly defaults = smzComponentDefaults<{ size: SmzSelectButtonSize }>('selectButton', { size: 'md' });
   /** Tamanho aplicado: o input, senão o padrão do tema. */

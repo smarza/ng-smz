@@ -41,7 +41,7 @@ export interface SmzInputNumberInputEvent {
         inputmode="decimal"
         autocomplete="off"
         data-smz-part="input"
-        class="h-ui-input-number w-full min-w-0 rounded-ui-input-number border border-ui-input-number bg-ui-input-number px-ui-input-number-x font-ui text-ui-input-number-size text-ui-input-number transition-colors duration-ui-input-number placeholder:text-ui-input-number-placeholder focus:outline-none focus:border-ui-input-number-focus focus:ring-1 focus:ring-ui-input-number-focus disabled:cursor-not-allowed disabled:opacity-ui-input-number-disabled"
+        class="h-ui-input-number w-full min-w-0 rounded-ui-input-number border border-ui-input-number bg-ui-input-number px-ui-input-number-x font-ui text-ui-input-number-size text-ui-input-number transition-colors duration-ui-input-number placeholder:text-ui-input-number-placeholder focus:outline-none focus:border-ui-input-number-focus focus:ring-1 focus:ring-ui-input-number-focus disabled:cursor-not-allowed disabled:opacity-ui-input-number-disabled disabled:border-ui-input-number-disabled disabled:bg-ui-input-number-disabled disabled:text-ui-input-number-disabled"
         [class.pr-14]="showButtons()"
         [attr.id]="inputId() || null"
         [attr.name]="name() || null"

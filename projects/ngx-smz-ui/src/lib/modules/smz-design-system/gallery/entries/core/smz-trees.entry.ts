@@ -123,6 +123,16 @@ function comMenu(): SmzTreeState {
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('header-solid') {
+        <smz-gallery-section label="Cabeçalho com botões sólidos (buttonType e color do builder)" [columns]="2">
+          <smz-gallery-case label="rounded-filled: expandir/colapsar e selecionar/limpar em secondary sólido">
+            <div class="w-full"><smz-ui-tree [state]="cabecalhoSolidoRedondo" [items]="nosCabecalhoSolidoRedondo" [selection]="selecaoCheckbox" /></div>
+          </smz-gallery-case>
+          <smz-gallery-case label="square-filled: botões customizados sem cor, secondary e danger">
+            <div class="w-full"><smz-ui-tree [state]="cabecalhoSolidoQuadrado" [items]="nosCabecalhoSolidoQuadrado" /></div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @default {
         <smz-gallery-section label="Nós, ícones e seleção" [columns]="3">
           <smz-gallery-case label="título, filtro, nós expandidos e recolhidos, sem seleção">
@@ -277,6 +287,37 @@ export class SmzTreesGalleryEntryComponent {
           .setCallback(noop)
           .setTooltip('Pendências')
           .setColor('warning')
+          .buttons
+        .toolbar
+      .tree
+    .build();
+
+  protected readonly nosCabecalhoSolidoRedondo: SmzTreeNode[] = documentos();
+  protected readonly nosCabecalhoSolidoQuadrado: SmzTreeNode[] = documentos();
+
+  protected readonly cabecalhoSolidoRedondo: SmzTreeState = new SmzTreeBuilder()
+    .setTitle('Documentos')
+    .setSelection('checkbox')
+    .toolbar('rounded-filled')
+      .useTreeExpandButtons()
+      .useTreeSelectionButtons()
+      .tree
+    .build();
+
+  protected readonly cabecalhoSolidoQuadrado: SmzTreeState = new SmzTreeBuilder()
+    .setTitle('Documentos')
+    .toolbar('square-filled')
+      .buttons()
+        .button('Nova pasta', 'fa-solid fa-folder-plus')
+          .setCallback(noop)
+          .buttons
+        .button('Imprimir', 'fa-solid fa-print')
+          .setCallback(noop)
+          .setColor('secondary')
+          .buttons
+        .button('Excluir', 'fa-solid fa-trash')
+          .setCallback(noop)
+          .setColor('danger')
           .buttons
         .toolbar
       .tree

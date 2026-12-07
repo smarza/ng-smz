@@ -1,5 +1,5 @@
 import { SmzTokenGroup } from '../token.models';
-import { alpha, color, dimension, duration } from './helpers';
+import { alpha, color, dimension, duration, fontWeight } from './helpers';
 
 /** Tokens de `ui-tree`. */
 export const TREE_TOKENS = {
@@ -17,6 +17,16 @@ export const TREE_TOKENS = {
   },
   header: {
     margin: dimension('0.5rem', 'Espaço abaixo do cabeçalho da árvore.'),
+    /**
+     * Título do cabeçalho do `smz-ui-tree` (@ngx-smz/core). Os padrões seguem o `<h3 class="m-2">` que o título era antes
+     * (margem `m-2`, negrito), sem depender do estilo global de heading do app.
+     */
+    title: {
+      fontSize: dimension('1.0625rem', 'Tamanho de fonte do título do cabeçalho do smz-ui-tree.'),
+      fontWeight: fontWeight('700', 'Peso da fonte do título do cabeçalho do smz-ui-tree.'),
+      color: color('{color.fg.default}', 'Cor do título do cabeçalho do smz-ui-tree.'),
+      margin: dimension('0.5rem', 'Margem do título do cabeçalho do smz-ui-tree (abreviação CSS).'),
+    },
   },
   footer: {
     margin: dimension('0.5rem', 'Espaço acima do rodapé da árvore.'),

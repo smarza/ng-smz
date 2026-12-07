@@ -21,6 +21,9 @@ export const DATE_PICKER_TOKENS = {
     },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do date-picker desabilitado.'),
+      background: color('{datePicker.field.background}', 'Fundo do campo do date-picker desabilitado.'),
+      color: color('{datePicker.field.color}', 'Texto do campo do date-picker desabilitado.'),
+      borderColor: color('{datePicker.field.borderColor}', 'Borda do campo do date-picker desabilitado.'),
     },
   },
   placeholder: {

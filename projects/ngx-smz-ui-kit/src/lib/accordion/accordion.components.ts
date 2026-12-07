@@ -52,11 +52,15 @@ export class SmzAccordionComponent {
 })
 export class SmzAccordionPanelComponent {
   public readonly value = input.required<SmzAccordionValue>();
+  /** Trava o painel: o cabeçalho ignora clique e teclado e sai da ordem de foco. O valor definido por código continua valendo. */
+  public readonly disabled = input(false, { transform: booleanAttribute });
 
   private readonly accordion = inject(SmzAccordionComponent);
   public readonly open = computed(() => this.accordion.isOpen(this.value()));
 
-  public toggle(): void {
+  public toggle(event?: Event): void {
+    event?.preventDefault();
+    if (this.disabled()) return;
     this.accordion.toggle(this.value());
   }
 }
@@ -66,14 +70,15 @@ export class SmzAccordionPanelComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'button',
-    tabindex: '0',
+    // Desabilitado: sem tabindex, o cabeçalho não recebe foco nem pelo Tab nem pelo clique do mouse.
+    '[attr.tabindex]': 'panel.disabled() ? null : 0',
     '[attr.aria-expanded]': 'panel.open()',
+    '[attr.aria-disabled]': 'panel.disabled() || null',
     'data-smz-part': 'header',
-    class: 'flex w-full cursor-pointer items-center justify-between gap-ui-accordion-header bg-ui-accordion-header px-ui-accordion-header-x py-ui-accordion-header-y text-ui-accordion-header-size font-ui-accordion-header ' +
-      'transition-colors duration-ui-accordion-header hover:bg-ui-accordion-header-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-accordion-header-focus',
+    '[class]': 'classes()',
     '(click)': 'panel.toggle()',
     '(keydown.enter)': 'panel.toggle()',
-    '(keydown.space)': 'panel.toggle(); $event.preventDefault()',
+    '(keydown.space)': 'panel.toggle($event)',
   },
   template: `
     <span class="min-w-0 flex-1"><ng-content /></span>
@@ -84,6 +89,12 @@ export class SmzAccordionPanelComponent {
 })
 export class SmzAccordionHeaderComponent {
   protected readonly panel = inject(SmzAccordionPanelComponent);
+  protected readonly classes = computed(
+    () =>
+      'flex w-full items-center justify-between gap-ui-accordion-header bg-ui-accordion-header px-ui-accordion-header-x py-ui-accordion-header-y text-ui-accordion-header-size font-ui-accordion-header ' +
+      'transition-colors duration-ui-accordion-header focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-accordion-header-focus ' +
+      (this.panel.disabled() ? 'cursor-not-allowed opacity-ui-accordion-header-disabled' : 'cursor-pointer hover:bg-ui-accordion-header-hover'),
+  );
 }
 
 @Component({

@@ -14,7 +14,7 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
  * gaveta, que depende da viewport e não é coberta): `horizontal`, `horizontal-open` e `horizontal-string-links`
  * (barra abaixo da topbar; a última com `routerLink` em texto), `horizontal-overflow` (oito grupos em uma barra
  * estreita: a barra rola, e o painel aberto sai dela sem corte), `horizontal-open-root` (grupo aberto que não é o da
- * rota ativa, com a cor de grupo aberto),
+ * rota ativa, com a cor de grupo aberto), `horizontal-active-indicator` (indicador e fundo do item ativo da raiz),
  * `slim` e `slim-hover` (só ícones) e `widths` (larguras pela configuração). Nesses modos o painel flutuante abre
  * por clique, por `:hover` (slim) ou já aberto com `expanded` no item, que é como as cenas o mostram.
  *
@@ -69,6 +69,20 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
         <smz-gallery-section label="Menu horizontal: grupo aberto fora da rota ativa" [columns]="1">
           <smz-gallery-case label="grupo Início aberto (clique, ou expanded no item) · cor layout.menu.horizontal.item.open.color; Cadastros, da rota ativa, segue destacado">
             <smz-gallery-layout-stage piece="sidebar" height="16rem" [config]="horizontalOpenRoot" />
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('horizontal-active-indicator') {
+        <smz-gallery-section label="Menu horizontal: indicador e fundo do item ativo" [columns]="1">
+          <smz-gallery-case label="layout.menu.horizontal.item.active.indicator.borderWidth 2px (cor padrão: a do item ativo) e item.active.background trocados pelo tema · traço na base da barra">
+            <div [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
+              <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontal" />
+            </div>
+          </smz-gallery-case>
+          <smz-gallery-case label="hover no item ativo · o fundo de hover vence item.active.background" force="hover" target=".layout-menuitem-route-active > a">
+            <div [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
+              <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontal" />
+            </div>
           </smz-gallery-case>
         </smz-gallery-section>
       }

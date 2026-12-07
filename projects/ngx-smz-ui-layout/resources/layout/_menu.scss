@@ -240,6 +240,32 @@
                 }
 
                 /*
+                 * Item ativo da raiz (grupo da rota ativa, ou item da raiz que é a própria rota): fundo próprio, que cede
+                 * ao hover, e indicador na base da barra. O indicador é um traço da largura do item, ancorado no `a`
+                 * (o grupo não é posicionado, por causa do painel): o `a` fica centrado na barra, então descer metade da
+                 * diferença entre a altura da barra e a do `a` encosta o traço na base. Espessura 0 por padrão.
+                 */
+                &.layout-menuitem-route-active > a,
+                > a.active-route {
+                    position: relative;
+
+                    &:not(:hover) {
+                        background-color: var(--smz-layout-menu-horizontal-item-active-background, transparent);
+                    }
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: calc((100% - var(--smz-layout-sidebar-horizontal-height, 4rem)) / 2);
+                        // Caixa sem altura: a borda de cima desenha o traço encostado na base (igual a border-bottom).
+                        border-top: var(--smz-layout-menu-horizontal-item-active-indicator-border-width, 0) solid var(--smz-layout-menu-horizontal-item-active-indicator-border-color, var(--smz-layout-menu-item-active-color, var(--smz-primary)));
+                        pointer-events: none;
+                    }
+                }
+
+                /*
                  * Painel do grupo. Sem `top`, fica logo abaixo do grupo (posição estática); o `left` vem do `app-menuitem`
                  * (até lá, a posição estática, que é a borda esquerda do grupo sem rolagem), que mantém o painel dentro
                  * da viewport na horizontal. Na vertical, um painel mais alto que o espaço abaixo da barra rola (os

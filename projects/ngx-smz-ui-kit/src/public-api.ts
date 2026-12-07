@@ -62,6 +62,7 @@ export * from './lib/style-class/style-class.directive';
 export * from './lib/paginator/paginator.component';
 export * from './lib/data-view/data-view.component';
 export * from './lib/pick-list/pick-list.component';
+export * from './lib/order-list/order-list.component';
 export * from './lib/core/filter.service';
 export * from './lib/tree/tree.component';
 export * from './lib/tree-select/tree-select.component';

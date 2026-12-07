@@ -45,7 +45,7 @@ interface ParsedMask {
       #field
       [attr.type]="type()"
       data-smz-part="input"
-      class="h-ui-input-mask w-full min-w-0 rounded-ui-input-mask border border-ui-input-mask bg-ui-input-mask px-ui-input-mask-x font-ui text-ui-input-mask-size text-ui-input-mask transition-colors duration-ui-input-mask placeholder:text-ui-input-mask-placeholder focus:outline-none focus:border-ui-input-mask-focus focus:ring-1 focus:ring-ui-input-mask-focus disabled:cursor-not-allowed disabled:opacity-ui-input-mask-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-input-mask-invalid"
+      class="h-ui-input-mask w-full min-w-0 rounded-ui-input-mask border border-ui-input-mask bg-ui-input-mask px-ui-input-mask-x font-ui text-ui-input-mask-size text-ui-input-mask transition-colors duration-ui-input-mask placeholder:text-ui-input-mask-placeholder focus:outline-none focus:border-ui-input-mask-focus focus:ring-1 focus:ring-ui-input-mask-focus disabled:cursor-not-allowed disabled:opacity-ui-input-mask-disabled disabled:border-ui-input-mask-disabled disabled:bg-ui-input-mask-disabled disabled:text-ui-input-mask-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-input-mask-invalid"
       [attr.id]="inputId() || null"
       [attr.name]="name() || null"
       [attr.placeholder]="placeholder() || null"

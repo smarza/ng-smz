@@ -4145,6 +4145,16 @@
                       "description": "Seta do cabeçalho do acordeão. Padrão: {color.fg.muted}."
                     }
                   }
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: {opacity.disabled}."
+                    }
+                  }
                 }
               }
             },
@@ -4235,6 +4245,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do auto-complete desabilitado. Padrão: {autoComplete.field.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do auto-complete desabilitado. Padrão: {autoComplete.field.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do auto-complete desabilitado. Padrão: {autoComplete.field.borderColor}."
                     }
                   }
                 }
@@ -4553,6 +4575,16 @@
                 "radius": {
                   "type": "string",
                   "description": "Raio do botão arredondado (`rounded`). Padrão: {radius.pill}."
+                }
+              }
+            },
+            "raised": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "shadow": {
+                  "type": "string",
+                  "description": "Sombra do botão elevado (input `raised`). Padrão: 0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)."
                 }
               }
             },
@@ -5801,6 +5833,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do date-picker desabilitado. Padrão: {datePicker.field.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do date-picker desabilitado. Padrão: {datePicker.field.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do date-picker desabilitado. Padrão: {datePicker.field.borderColor}."
                     }
                   }
                 }
@@ -6273,6 +6317,14 @@
                 "borderColor": {
                   "type": "string",
                   "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: transparent."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto (título) do cabeçalho do dialog. Padrão: {dialog.color}."
                 }
               }
             },
@@ -6323,6 +6375,10 @@
                     "background": {
                       "type": "string",
                       "description": "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {color.surface.3}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {dialog.action.color}."
                     }
                   }
                 },
@@ -6883,6 +6939,14 @@
                 "gap": {
                   "type": "string",
                   "description": "Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: 0.5rem."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cabeçalho do diálogo do core. Padrão: {dialog.header.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. Padrão: {dynamicDialog.color}."
                 }
               }
             },
@@ -6938,7 +7002,7 @@
                     },
                     "color": {
                       "type": "string",
-                      "description": "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: {color.fg.default}."
+                      "description": "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. Padrão: {color.fg.default}."
                     }
                   }
                 },
@@ -8079,6 +8143,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo de texto desabilitado. Padrão: {opacity.disabled}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo de texto e da área de texto desabilitados. Padrão: {input.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo de texto e da área de texto desabilitados. Padrão: {input.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo de texto e da área de texto desabilitados. Padrão: {input.borderColor}."
                 }
               }
             },
@@ -8229,6 +8305,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo com máscara desabilitado. Padrão: {inputMask.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo com máscara desabilitado. Padrão: {inputMask.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo com máscara desabilitado. Padrão: {inputMask.borderColor}."
                 }
               }
             }
@@ -8301,6 +8389,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo numérico desabilitado. Padrão: {inputNumber.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo numérico desabilitado. Padrão: {inputNumber.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo numérico desabilitado. Padrão: {inputNumber.borderColor}."
                 }
               }
             },
@@ -8789,6 +8889,30 @@
                             "color": {
                               "type": "string",
                               "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                            }
+                          }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                            },
+                            "indicator": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "borderWidth": {
+                                  "type": "string",
+                                  "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                },
+                                "borderColor": {
+                                  "type": "string",
+                                  "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                }
+                              }
                             }
                           }
                         }
@@ -10035,6 +10159,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.borderColor}."
                     }
                   }
                 }
@@ -10807,6 +10943,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo de senha desabilitado. Padrão: {password.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo de senha desabilitado. Padrão: {password.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo de senha desabilitado. Padrão: {password.borderColor}."
                 }
               }
             },
@@ -10907,6 +11055,206 @@
                 "fontSize": {
                   "type": "string",
                   "description": "Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: {text.xs}."
+                }
+              }
+            }
+          }
+        },
+        "orderList": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gap": {
+              "type": "string",
+              "description": "Espaço entre os botões de ordem e a lista do order-list. Padrão: 0.75rem."
+            },
+            "fontSize": {
+              "type": "string",
+              "description": "Tamanho de fonte do order-list. Padrão: {text.md}."
+            },
+            "color": {
+              "type": "string",
+              "description": "Texto do order-list. Padrão: {color.fg.default}."
+            },
+            "disabled": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "opacity": {
+                  "type": "string",
+                  "description": "Opacidade do order-list desabilitado. Padrão: {opacity.disabled}."
+                }
+              }
+            },
+            "list": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio da lista do order-list. Padrão: {radius.control}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da lista do order-list. Padrão: {color.surface.1}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda da lista do order-list. Padrão: {color.line.default}."
+                }
+              }
+            },
+            "header": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do cabeçalho do order-list. Padrão: 0.75rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Padding vertical do cabeçalho do order-list. Padrão: 0.5rem."
+                },
+                "fontWeight": {
+                  "type": "string",
+                  "description": "Peso da fonte do cabeçalho do order-list. Padrão: 500."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cabeçalho do order-list. Padrão: {color.surface.3}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Divisor abaixo do cabeçalho do order-list. Padrão: {color.line.default}."
+                }
+              }
+            },
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "padding": {
+                  "type": "string",
+                  "description": "Padding da área de itens do order-list. Padrão: 0.25rem."
+                }
+              }
+            },
+            "item": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do item do order-list. Padrão: {radius.control}."
+                },
+                "paddingX": {
+                  "type": "string",
+                  "description": "Padding horizontal do item do order-list. Padrão: 0.75rem."
+                },
+                "paddingY": {
+                  "type": "string",
+                  "description": "Padding vertical do item do order-list. Padrão: 0.5rem."
+                },
+                "hover": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do item do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                    }
+                  }
+                },
+                "selected": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do item selecionado do order-list. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do item selecionado do order-list. Padrão: {color.primary.default}."
+                    }
+                  }
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ringColor": {
+                      "type": "string",
+                      "description": "Anel de foco do item do order-list. Padrão: {color.focus}."
+                    }
+                  }
+                }
+              }
+            },
+            "controls": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os botões de ordem do order-list. Padrão: 0.5rem."
+                }
+              }
+            },
+            "button": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "height": {
+                  "type": "string",
+                  "description": "Altura do botão de ordem do order-list. Padrão: 2rem."
+                },
+                "width": {
+                  "type": "string",
+                  "description": "Largura do botão de ordem do order-list. Padrão: 2.5rem."
+                },
+                "radius": {
+                  "type": "string",
+                  "description": "Raio do botão de ordem do order-list. Padrão: {radius.control}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Seta do botão de ordem do order-list. Padrão: {color.fg.default}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do botão de ordem do order-list. Padrão: {color.line.strong}."
+                },
+                "hover": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do botão de ordem do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                    }
+                  }
+                },
+                "focus": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ringColor": {
+                      "type": "string",
+                      "description": "Anel de foco do botão de ordem do order-list. Padrão: {color.focus}."
+                    }
+                  }
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do botão de ordem desabilitado do order-list. Padrão: 0.4."
+                    }
+                  }
                 }
               }
             }
@@ -11407,6 +11755,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do select desabilitado. Padrão: {select.trigger.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do select desabilitado. Padrão: {select.trigger.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do select desabilitado. Padrão: {select.trigger.borderColor}."
                     }
                   }
                 }
@@ -12389,6 +12749,10 @@
                 "borderColor": {
                   "type": "string",
                   "description": "Linha abaixo da lista de abas. Padrão: {color.line.default}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da lista de abas. Padrão: transparent."
                 }
               }
             },
@@ -12424,6 +12788,14 @@
                   "type": "string",
                   "description": "Linha sob a aba inativa. Padrão: transparent."
                 },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da linha sob a aba (a barra da aba ativa). Padrão: 2px."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da aba inativa. Padrão: transparent."
+                },
                 "duration": {
                   "type": "string",
                   "description": "Duração da transição de cor da aba. Padrão: {duration.default}."
@@ -12435,6 +12807,10 @@
                     "color": {
                       "type": "string",
                       "description": "Texto da aba inativa sob o ponteiro. Padrão: {color.fg.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba inativa sob o ponteiro. Padrão: transparent."
                     }
                   }
                 },
@@ -12449,6 +12825,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Linha sob a aba ativa. Padrão: {color.primary.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba ativa. Padrão: transparent."
                     }
                   }
                 },
@@ -14267,6 +14647,28 @@
                 "margin": {
                   "type": "string",
                   "description": "Espaço abaixo do cabeçalho da árvore. Padrão: 0.5rem."
+                },
+                "title": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fontSize": {
+                      "type": "string",
+                      "description": "Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: 1.0625rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 700."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Cor do título do cabeçalho do smz-ui-tree. Padrão: {color.fg.default}."
+                    },
+                    "margin": {
+                      "type": "string",
+                      "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: 0.5rem."
+                    }
+                  }
                 }
               }
             },
@@ -14583,6 +14985,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.borderColor}."
                     }
                   }
                 }
@@ -15327,6 +15741,16 @@
                           "description": "Seta do cabeçalho do acordeão. Padrão: {color.fg.muted}."
                         }
                       }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: {opacity.disabled}."
+                        }
+                      }
                     }
                   }
                 },
@@ -15417,6 +15841,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {autoComplete.field.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {autoComplete.field.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {autoComplete.field.borderColor}."
                         }
                       }
                     }
@@ -15735,6 +16171,16 @@
                     "radius": {
                       "type": "string",
                       "description": "Raio do botão arredondado (`rounded`). Padrão: {radius.pill}."
+                    }
+                  }
+                },
+                "raised": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra do botão elevado (input `raised`). Padrão: 0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)."
                     }
                   }
                 },
@@ -16983,6 +17429,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {datePicker.field.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do date-picker desabilitado. Padrão: {datePicker.field.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do date-picker desabilitado. Padrão: {datePicker.field.borderColor}."
                         }
                       }
                     }
@@ -17455,6 +17913,14 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: transparent."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do dialog. Padrão: {dialog.color}."
                     }
                   }
                 },
@@ -17505,6 +17971,10 @@
                         "background": {
                           "type": "string",
                           "description": "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {dialog.action.color}."
                         }
                       }
                     },
@@ -18065,6 +18535,14 @@
                     "gap": {
                       "type": "string",
                       "description": "Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: 0.5rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do diálogo do core. Padrão: {dialog.header.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. Padrão: {dynamicDialog.color}."
                     }
                   }
                 },
@@ -18120,7 +18598,7 @@
                         },
                         "color": {
                           "type": "string",
-                          "description": "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: {color.fg.default}."
+                          "description": "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. Padrão: {color.fg.default}."
                         }
                       }
                     },
@@ -19261,6 +19739,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de texto desabilitado. Padrão: {opacity.disabled}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de texto e da área de texto desabilitados. Padrão: {input.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de texto e da área de texto desabilitados. Padrão: {input.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de texto e da área de texto desabilitados. Padrão: {input.borderColor}."
                     }
                   }
                 },
@@ -19411,6 +19901,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo com máscara desabilitado. Padrão: {inputMask.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo com máscara desabilitado. Padrão: {inputMask.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo com máscara desabilitado. Padrão: {inputMask.borderColor}."
                     }
                   }
                 }
@@ -19483,6 +19985,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo numérico desabilitado. Padrão: {inputNumber.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo numérico desabilitado. Padrão: {inputNumber.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo numérico desabilitado. Padrão: {inputNumber.borderColor}."
                     }
                   }
                 },
@@ -19971,6 +20485,30 @@
                                 "color": {
                                   "type": "string",
                                   "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                                }
+                              }
+                            },
+                            "active": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "background": {
+                                  "type": "string",
+                                  "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                                },
+                                "indicator": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "borderWidth": {
+                                      "type": "string",
+                                      "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                    },
+                                    "borderColor": {
+                                      "type": "string",
+                                      "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                    }
+                                  }
                                 }
                               }
                             }
@@ -21217,6 +21755,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.borderColor}."
                         }
                       }
                     }
@@ -21989,6 +22539,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de senha desabilitado. Padrão: {password.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de senha desabilitado. Padrão: {password.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de senha desabilitado. Padrão: {password.borderColor}."
                     }
                   }
                 },
@@ -22089,6 +22651,206 @@
                     "fontSize": {
                       "type": "string",
                       "description": "Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: {text.xs}."
+                    }
+                  }
+                }
+              }
+            },
+            "orderList": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os botões de ordem e a lista do order-list. Padrão: 0.75rem."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do order-list. Padrão: {text.md}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do order-list. Padrão: {color.fg.default}."
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do order-list desabilitado. Padrão: {opacity.disabled}."
+                    }
+                  }
+                },
+                "list": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da lista do order-list. Padrão: {radius.control}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista do order-list. Padrão: {color.surface.1}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da lista do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do cabeçalho do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do cabeçalho do order-list. Padrão: 0.5rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do cabeçalho do order-list. Padrão: 500."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do order-list. Padrão: {color.surface.3}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Divisor abaixo do cabeçalho do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "padding": {
+                      "type": "string",
+                      "description": "Padding da área de itens do order-list. Padrão: 0.25rem."
+                    }
+                  }
+                },
+                "item": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do item do order-list. Padrão: {radius.control}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do item do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do item do order-list. Padrão: 0.5rem."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item selecionado do order-list. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do item selecionado do order-list. Padrão: {color.primary.default}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do item do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "controls": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os botões de ordem do order-list. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "button": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão de ordem do order-list. Padrão: 2rem."
+                    },
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão de ordem do order-list. Padrão: 2.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão de ordem do order-list. Padrão: {radius.control}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Seta do botão de ordem do order-list. Padrão: {color.fg.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão de ordem do order-list. Padrão: {color.line.strong}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de ordem do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do botão de ordem do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do botão de ordem desabilitado do order-list. Padrão: 0.4."
+                        }
+                      }
                     }
                   }
                 }
@@ -22589,6 +23351,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do select desabilitado. Padrão: {select.trigger.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do select desabilitado. Padrão: {select.trigger.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do select desabilitado. Padrão: {select.trigger.borderColor}."
                         }
                       }
                     }
@@ -23571,6 +24345,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Linha abaixo da lista de abas. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista de abas. Padrão: transparent."
                     }
                   }
                 },
@@ -23606,6 +24384,14 @@
                       "type": "string",
                       "description": "Linha sob a aba inativa. Padrão: transparent."
                     },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da linha sob a aba (a barra da aba ativa). Padrão: 2px."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba inativa. Padrão: transparent."
+                    },
                     "duration": {
                       "type": "string",
                       "description": "Duração da transição de cor da aba. Padrão: {duration.default}."
@@ -23617,6 +24403,10 @@
                         "color": {
                           "type": "string",
                           "description": "Texto da aba inativa sob o ponteiro. Padrão: {color.fg.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba inativa sob o ponteiro. Padrão: transparent."
                         }
                       }
                     },
@@ -23631,6 +24421,10 @@
                         "borderColor": {
                           "type": "string",
                           "description": "Linha sob a aba ativa. Padrão: {color.primary.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba ativa. Padrão: transparent."
                         }
                       }
                     },
@@ -25449,6 +26243,28 @@
                     "margin": {
                       "type": "string",
                       "description": "Espaço abaixo do cabeçalho da árvore. Padrão: 0.5rem."
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: 1.0625rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 700."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Cor do título do cabeçalho do smz-ui-tree. Padrão: {color.fg.default}."
+                        },
+                        "margin": {
+                          "type": "string",
+                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: 0.5rem."
+                        }
+                      }
                     }
                   }
                 },
@@ -25765,6 +26581,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.borderColor}."
                         }
                       }
                     }
@@ -26511,6 +27339,16 @@
                           "description": "Seta do cabeçalho do acordeão. Padrão: {color.fg.muted}."
                         }
                       }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: {opacity.disabled}."
+                        }
+                      }
                     }
                   }
                 },
@@ -26601,6 +27439,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {autoComplete.field.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {autoComplete.field.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {autoComplete.field.borderColor}."
                         }
                       }
                     }
@@ -26919,6 +27769,16 @@
                     "radius": {
                       "type": "string",
                       "description": "Raio do botão arredondado (`rounded`). Padrão: {radius.pill}."
+                    }
+                  }
+                },
+                "raised": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "shadow": {
+                      "type": "string",
+                      "description": "Sombra do botão elevado (input `raised`). Padrão: 0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)."
                     }
                   }
                 },
@@ -28167,6 +29027,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {datePicker.field.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do date-picker desabilitado. Padrão: {datePicker.field.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do date-picker desabilitado. Padrão: {datePicker.field.borderColor}."
                         }
                       }
                     }
@@ -28639,6 +29511,14 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: transparent."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do dialog. Padrão: {dialog.color}."
                     }
                   }
                 },
@@ -28689,6 +29569,10 @@
                         "background": {
                           "type": "string",
                           "description": "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {dialog.action.color}."
                         }
                       }
                     },
@@ -29249,6 +30133,14 @@
                     "gap": {
                       "type": "string",
                       "description": "Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: 0.5rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do diálogo do core. Padrão: {dialog.header.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. Padrão: {dynamicDialog.color}."
                     }
                   }
                 },
@@ -29304,7 +30196,7 @@
                         },
                         "color": {
                           "type": "string",
-                          "description": "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: {color.fg.default}."
+                          "description": "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. Padrão: {color.fg.default}."
                         }
                       }
                     },
@@ -30445,6 +31337,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de texto desabilitado. Padrão: {opacity.disabled}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de texto e da área de texto desabilitados. Padrão: {input.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de texto e da área de texto desabilitados. Padrão: {input.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de texto e da área de texto desabilitados. Padrão: {input.borderColor}."
                     }
                   }
                 },
@@ -30595,6 +31499,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo com máscara desabilitado. Padrão: {inputMask.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo com máscara desabilitado. Padrão: {inputMask.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo com máscara desabilitado. Padrão: {inputMask.borderColor}."
                     }
                   }
                 }
@@ -30667,6 +31583,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo numérico desabilitado. Padrão: {inputNumber.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo numérico desabilitado. Padrão: {inputNumber.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo numérico desabilitado. Padrão: {inputNumber.borderColor}."
                     }
                   }
                 },
@@ -31155,6 +32083,30 @@
                                 "color": {
                                   "type": "string",
                                   "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                                }
+                              }
+                            },
+                            "active": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "background": {
+                                  "type": "string",
+                                  "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                                },
+                                "indicator": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "borderWidth": {
+                                      "type": "string",
+                                      "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                    },
+                                    "borderColor": {
+                                      "type": "string",
+                                      "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                    }
+                                  }
                                 }
                               }
                             }
@@ -32401,6 +33353,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.borderColor}."
                         }
                       }
                     }
@@ -33173,6 +34137,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de senha desabilitado. Padrão: {password.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de senha desabilitado. Padrão: {password.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de senha desabilitado. Padrão: {password.borderColor}."
                     }
                   }
                 },
@@ -33273,6 +34249,206 @@
                     "fontSize": {
                       "type": "string",
                       "description": "Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: {text.xs}."
+                    }
+                  }
+                }
+              }
+            },
+            "orderList": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "gap": {
+                  "type": "string",
+                  "description": "Espaço entre os botões de ordem e a lista do order-list. Padrão: 0.75rem."
+                },
+                "fontSize": {
+                  "type": "string",
+                  "description": "Tamanho de fonte do order-list. Padrão: {text.md}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do order-list. Padrão: {color.fg.default}."
+                },
+                "disabled": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "opacity": {
+                      "type": "string",
+                      "description": "Opacidade do order-list desabilitado. Padrão: {opacity.disabled}."
+                    }
+                  }
+                },
+                "list": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio da lista do order-list. Padrão: {radius.control}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista do order-list. Padrão: {color.surface.1}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda da lista do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "header": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do cabeçalho do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do cabeçalho do order-list. Padrão: 0.5rem."
+                    },
+                    "fontWeight": {
+                      "type": "string",
+                      "description": "Peso da fonte do cabeçalho do order-list. Padrão: 500."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do order-list. Padrão: {color.surface.3}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Divisor abaixo do cabeçalho do order-list. Padrão: {color.line.default}."
+                    }
+                  }
+                },
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "padding": {
+                      "type": "string",
+                      "description": "Padding da área de itens do order-list. Padrão: 0.25rem."
+                    }
+                  }
+                },
+                "item": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do item do order-list. Padrão: {radius.control}."
+                    },
+                    "paddingX": {
+                      "type": "string",
+                      "description": "Padding horizontal do item do order-list. Padrão: 0.75rem."
+                    },
+                    "paddingY": {
+                      "type": "string",
+                      "description": "Padding vertical do item do order-list. Padrão: 0.5rem."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "selected": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do item selecionado do order-list. Padrão: color-mix(in srgb, {color.primary.default} 10%, transparent)."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do item selecionado do order-list. Padrão: {color.primary.default}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do item do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    }
+                  }
+                },
+                "controls": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "gap": {
+                      "type": "string",
+                      "description": "Espaço entre os botões de ordem do order-list. Padrão: 0.5rem."
+                    }
+                  }
+                },
+                "button": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "type": "string",
+                      "description": "Altura do botão de ordem do order-list. Padrão: 2rem."
+                    },
+                    "width": {
+                      "type": "string",
+                      "description": "Largura do botão de ordem do order-list. Padrão: 2.5rem."
+                    },
+                    "radius": {
+                      "type": "string",
+                      "description": "Raio do botão de ordem do order-list. Padrão: {radius.control}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Seta do botão de ordem do order-list. Padrão: {color.fg.default}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do botão de ordem do order-list. Padrão: {color.line.strong}."
+                    },
+                    "hover": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do botão de ordem do order-list sob o ponteiro. Padrão: {color.surface.3}."
+                        }
+                      }
+                    },
+                    "focus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "ringColor": {
+                          "type": "string",
+                          "description": "Anel de foco do botão de ordem do order-list. Padrão: {color.focus}."
+                        }
+                      }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "opacity": {
+                          "type": "string",
+                          "description": "Opacidade do botão de ordem desabilitado do order-list. Padrão: 0.4."
+                        }
+                      }
                     }
                   }
                 }
@@ -33773,6 +34949,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do select desabilitado. Padrão: {select.trigger.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do select desabilitado. Padrão: {select.trigger.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do select desabilitado. Padrão: {select.trigger.borderColor}."
                         }
                       }
                     }
@@ -34755,6 +35943,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Linha abaixo da lista de abas. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista de abas. Padrão: transparent."
                     }
                   }
                 },
@@ -34790,6 +35982,14 @@
                       "type": "string",
                       "description": "Linha sob a aba inativa. Padrão: transparent."
                     },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da linha sob a aba (a barra da aba ativa). Padrão: 2px."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba inativa. Padrão: transparent."
+                    },
                     "duration": {
                       "type": "string",
                       "description": "Duração da transição de cor da aba. Padrão: {duration.default}."
@@ -34801,6 +36001,10 @@
                         "color": {
                           "type": "string",
                           "description": "Texto da aba inativa sob o ponteiro. Padrão: {color.fg.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba inativa sob o ponteiro. Padrão: transparent."
                         }
                       }
                     },
@@ -34815,6 +36019,10 @@
                         "borderColor": {
                           "type": "string",
                           "description": "Linha sob a aba ativa. Padrão: {color.primary.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba ativa. Padrão: transparent."
                         }
                       }
                     },
@@ -36633,6 +37841,28 @@
                     "margin": {
                       "type": "string",
                       "description": "Espaço abaixo do cabeçalho da árvore. Padrão: 0.5rem."
+                    },
+                    "title": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fontSize": {
+                          "type": "string",
+                          "description": "Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: 1.0625rem."
+                        },
+                        "fontWeight": {
+                          "type": "string",
+                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 700."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Cor do título do cabeçalho do smz-ui-tree. Padrão: {color.fg.default}."
+                        },
+                        "margin": {
+                          "type": "string",
+                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: 0.5rem."
+                        }
+                      }
                     }
                   }
                 },
@@ -36949,6 +38179,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.borderColor}."
                         }
                       }
                     }

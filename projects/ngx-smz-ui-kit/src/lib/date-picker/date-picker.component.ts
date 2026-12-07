@@ -55,7 +55,7 @@ interface DayCell {
         type="text"
         autocomplete="off"
         data-smz-part="field"
-        class="h-ui-date-picker-field w-full min-w-0 rounded-ui-date-picker-field border border-ui-date-picker-field bg-ui-date-picker-field px-ui-date-picker-field-x font-ui text-ui-date-picker-field-size text-ui-date-picker-field transition-colors duration-ui-date-picker-field placeholder:text-ui-date-picker-placeholder focus:outline-none focus:border-ui-date-picker-field-focus focus:ring-1 focus:ring-ui-date-picker-field-focus disabled:cursor-not-allowed disabled:opacity-ui-date-picker-field-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-date-picker-field-invalid"
+        class="h-ui-date-picker-field w-full min-w-0 rounded-ui-date-picker-field border border-ui-date-picker-field bg-ui-date-picker-field px-ui-date-picker-field-x font-ui text-ui-date-picker-field-size text-ui-date-picker-field transition-colors duration-ui-date-picker-field placeholder:text-ui-date-picker-placeholder focus:outline-none focus:border-ui-date-picker-field-focus focus:ring-1 focus:ring-ui-date-picker-field-focus disabled:cursor-not-allowed disabled:opacity-ui-date-picker-field-disabled disabled:border-ui-date-picker-field-disabled disabled:bg-ui-date-picker-field-disabled disabled:text-ui-date-picker-field-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-date-picker-field-invalid"
         [class.pr-10]="showIcon()"
         [attr.id]="inputId() || null"
         [attr.placeholder]="placeholder() || null"
