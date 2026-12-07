@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1649 | 72 |
-| Total | 2291 | |
+| Componente | 1652 | 72 |
+| Total | 2294 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -61,7 +61,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`input`](#c-input) | 21 | `input` |
 | [`inputMask`](#c-input-mask) | 13 | `input-mask` |
 | [`inputNumber`](#c-input-number) | 22 | `input-number` |
-| [`layout`](#c-layout) | 103 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`layout`](#c-layout) | 106 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
 | [`login`](#c-login) | 4 | `login` |
@@ -1881,7 +1881,7 @@ Galeria: `input-number`. Tokens: 22.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 103.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 106.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1943,6 +1943,9 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.menu.horizontal.item.paddingX` | `--smz-layout-menu-horizontal-item-padding-x` | dimension | `1rem` | Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. |
 | `layout.menu.horizontal.item.paddingY` | `--smz-layout-menu-horizontal-item-padding-y` | dimension | `0.75rem` | Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. |
 | `layout.menu.horizontal.item.open.color` | `--smz-layout-menu-horizontal-item-open-color` | color | `{layout.menu.item.color}` | Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. |
+| `layout.menu.horizontal.item.active.background` | `--smz-layout-menu-horizontal-item-active-background` | color | `transparent` | Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. |
+| `layout.menu.horizontal.item.active.indicator.borderWidth` | `--smz-layout-menu-horizontal-item-active-indicator-border-width` | dimension | `0` | Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. |
+| `layout.menu.horizontal.item.active.indicator.borderColor` | `--smz-layout-menu-horizontal-item-active-indicator-border-color` | color | `{layout.menu.item.active.color}` | Cor do indicador do item ativo da raiz no menu horizontal. |
 | `layout.menu.horizontal.submenu.minWidth` | `--smz-layout-menu-horizontal-submenu-min-width` | dimension | `15rem` | Largura mínima do painel de um grupo da raiz no menu horizontal. |
 | `layout.footer.background` | `--smz-layout-footer-background` | color | `transparent` | Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. |
 | `layout.footer.paddingX` | `--smz-layout-footer-padding-x` | dimension | `0` | Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). |

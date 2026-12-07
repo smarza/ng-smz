@@ -1500,6 +1500,19 @@ var LAYOUT_TOKENS = {
             "{layout.menu.item.color}",
             "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa."
           )
+        },
+        active: {
+          background: color(
+            "transparent",
+            "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover."
+          ),
+          indicator: {
+            borderWidth: dimension(
+              "0",
+              "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`."
+            ),
+            borderColor: color("{layout.menu.item.active.color}", "Cor do indicador do item ativo da raiz no menu horizontal.")
+          }
         }
       },
       submenu: {

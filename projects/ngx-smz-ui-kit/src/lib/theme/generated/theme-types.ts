@@ -3599,6 +3599,16 @@ export interface SmzComponentsTheme {
             /** Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: `{layout.menu.item.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-open-color`. */
             color?: string;
           };
+          active?: {
+            /** Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: `transparent`. Variável CSS: `--smz-layout-menu-horizontal-item-active-background`. */
+            background?: string;
+            indicator?: {
+              /** Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: `0`. Variável CSS: `--smz-layout-menu-horizontal-item-active-indicator-border-width`. */
+              borderWidth?: string;
+              /** Cor do indicador do item ativo da raiz no menu horizontal. Padrão: `{layout.menu.item.active.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-active-indicator-border-color`. */
+              borderColor?: string;
+            };
+          };
         };
         submenu?: {
           /** Largura mínima do painel de um grupo da raiz no menu horizontal. Padrão: `15rem`. Variável CSS: `--smz-layout-menu-horizontal-submenu-min-width`. */

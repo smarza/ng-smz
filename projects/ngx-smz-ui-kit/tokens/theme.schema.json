@@ -8791,6 +8791,30 @@
                               "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
                             }
                           }
+                        },
+                        "active": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "background": {
+                              "type": "string",
+                              "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                            },
+                            "indicator": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "borderWidth": {
+                                  "type": "string",
+                                  "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                },
+                                "borderColor": {
+                                  "type": "string",
+                                  "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     },
@@ -20171,6 +20195,30 @@
                                 "color": {
                                   "type": "string",
                                   "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                                }
+                              }
+                            },
+                            "active": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "background": {
+                                  "type": "string",
+                                  "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                                },
+                                "indicator": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "borderWidth": {
+                                      "type": "string",
+                                      "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                    },
+                                    "borderColor": {
+                                      "type": "string",
+                                      "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                    }
+                                  }
                                 }
                               }
                             }
@@ -31555,6 +31603,30 @@
                                 "color": {
                                   "type": "string",
                                   "description": "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: {layout.menu.item.color}."
+                                }
+                              }
+                            },
+                            "active": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "background": {
+                                  "type": "string",
+                                  "description": "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: transparent."
+                                },
+                                "indicator": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "borderWidth": {
+                                      "type": "string",
+                                      "description": "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: 0."
+                                    },
+                                    "borderColor": {
+                                      "type": "string",
+                                      "description": "Cor do indicador do item ativo da raiz no menu horizontal. Padrão: {layout.menu.item.active.color}."
+                                    }
+                                  }
                                 }
                               }
                             }
