@@ -8,6 +8,7 @@ export const KIT_OVERLAYS_MANIFEST: SmzGalleryManifestEntry[] = [
   { id: 'date-picker', label: 'Date Picker', group: 'kit', scenes: ['open', 'open-range', 'open-time', 'open-hover', 'open-month'] },
   { id: 'listbox', label: 'Listbox', group: 'kit' },
   { id: 'pick-list', label: 'Pick List', group: 'kit' },
+  { id: 'order-list', label: 'Order List', group: 'kit', scenes: ['selection', 'disabled', 'no-controls'] },
   { id: 'menu', label: 'Menu', group: 'kit', scenes: ['popup'] },
   { id: 'popover', label: 'Popover', group: 'kit', scenes: ['open'] },
   {

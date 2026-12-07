@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1620 | 71 |
-| Total | 2262 | |
+| Componente | 1649 | 72 |
+| Total | 2291 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -73,6 +73,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`paginator`](#c-paginator) | 17 | `paginator` |
 | [`panel`](#c-panel) | 23 | `panel` |
 | [`password`](#c-password) | 26 | `password` |
+| [`orderList`](#c-order-list) | 29 | `order-list` |
 | [`pickList`](#c-pick-list) | 33 | `pick-list` |
 | [`popover`](#c-popover) | 7 | `popover` |
 | [`progressBar`](#c-progress-bar) | 8 | `progress-bar` |
@@ -2356,6 +2357,44 @@ Galeria: `password`. Tokens: 26.
 | `password.meter.strong.background` | `--smz-password-meter-strong-background` | color | `{color.success.default}` | Preenchimento do medidor de força para senha forte. |
 | `password.label.color` | `--smz-password-label-color` | color | `{color.fg.muted}` | Texto do rótulo abaixo do medidor de força da senha. |
 | `password.label.fontSize` | `--smz-password-label-font-size` | dimension | `{text.xs}` | Tamanho de fonte do rótulo abaixo do medidor de força da senha. |
+
+<a id="c-order-list"></a>
+
+### Componente `orderList`
+
+Galeria: `order-list`. Tokens: 29.
+
+| Caminho | Variável CSS | Tipo | Padrão | Descrição |
+|---|---|---|---|---|
+| `orderList.gap` | `--smz-order-list-gap` | dimension | `0.75rem` | Espaço entre os botões de ordem e a lista do order-list. |
+| `orderList.fontSize` | `--smz-order-list-font-size` | dimension | `{text.md}` | Tamanho de fonte do order-list. |
+| `orderList.color` | `--smz-order-list-color` | color | `{color.fg.default}` | Texto do order-list. |
+| `orderList.disabled.opacity` | `--smz-order-list-disabled-opacity` | number | `{opacity.disabled}` | Opacidade do order-list desabilitado. |
+| `orderList.list.radius` | `--smz-order-list-list-radius` | dimension | `{radius.control}` | Raio da lista do order-list. |
+| `orderList.list.background` | `--smz-order-list-list-background` | color | `{color.surface.1}` | Fundo da lista do order-list. |
+| `orderList.list.borderColor` | `--smz-order-list-list-border-color` | color | `{color.line.default}` | Borda da lista do order-list. |
+| `orderList.header.paddingX` | `--smz-order-list-header-padding-x` | dimension | `0.75rem` | Padding horizontal do cabeçalho do order-list. |
+| `orderList.header.paddingY` | `--smz-order-list-header-padding-y` | dimension | `0.5rem` | Padding vertical do cabeçalho do order-list. |
+| `orderList.header.fontWeight` | `--smz-order-list-header-font-weight` | fontWeight | `500` | Peso da fonte do cabeçalho do order-list. |
+| `orderList.header.background` | `--smz-order-list-header-background` | color | `{color.surface.3}` | Fundo do cabeçalho do order-list. |
+| `orderList.header.borderColor` | `--smz-order-list-header-border-color` | color | `{color.line.default}` | Divisor abaixo do cabeçalho do order-list. |
+| `orderList.items.padding` | `--smz-order-list-items-padding` | dimension | `0.25rem` | Padding da área de itens do order-list. |
+| `orderList.item.radius` | `--smz-order-list-item-radius` | dimension | `{radius.control}` | Raio do item do order-list. |
+| `orderList.item.paddingX` | `--smz-order-list-item-padding-x` | dimension | `0.75rem` | Padding horizontal do item do order-list. |
+| `orderList.item.paddingY` | `--smz-order-list-item-padding-y` | dimension | `0.5rem` | Padding vertical do item do order-list. |
+| `orderList.item.hover.background` | `--smz-order-list-item-hover-background` | color | `{color.surface.3}` | Fundo do item do order-list sob o ponteiro. |
+| `orderList.item.selected.background` | `--smz-order-list-item-selected-background` | color | `color-mix(in srgb, {color.primary.default} 10%, transparent)` | Fundo do item selecionado do order-list. |
+| `orderList.item.selected.color` | `--smz-order-list-item-selected-color` | color | `{color.primary.default}` | Texto do item selecionado do order-list. |
+| `orderList.item.focus.ringColor` | `--smz-order-list-item-focus-ring-color` | color | `{color.focus}` | Anel de foco do item do order-list. |
+| `orderList.controls.gap` | `--smz-order-list-controls-gap` | dimension | `0.5rem` | Espaço entre os botões de ordem do order-list. |
+| `orderList.button.height` | `--smz-order-list-button-height` | dimension | `2rem` | Altura do botão de ordem do order-list. |
+| `orderList.button.width` | `--smz-order-list-button-width` | dimension | `2.5rem` | Largura do botão de ordem do order-list. |
+| `orderList.button.radius` | `--smz-order-list-button-radius` | dimension | `{radius.control}` | Raio do botão de ordem do order-list. |
+| `orderList.button.color` | `--smz-order-list-button-color` | color | `{color.fg.default}` | Seta do botão de ordem do order-list. |
+| `orderList.button.borderColor` | `--smz-order-list-button-border-color` | color | `{color.line.strong}` | Borda do botão de ordem do order-list. |
+| `orderList.button.hover.background` | `--smz-order-list-button-hover-background` | color | `{color.surface.3}` | Fundo do botão de ordem do order-list sob o ponteiro. |
+| `orderList.button.focus.ringColor` | `--smz-order-list-button-focus-ring-color` | color | `{color.focus}` | Anel de foco do botão de ordem do order-list. |
+| `orderList.button.disabled.opacity` | `--smz-order-list-button-disabled-opacity` | number | `0.4` | Opacidade do botão de ordem desabilitado do order-list. |
 
 <a id="c-pick-list"></a>
 

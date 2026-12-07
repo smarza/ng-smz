@@ -46,6 +46,7 @@ import { NOTIFICATIONS_TOKENS } from './notifications';
 import { PAGINATOR_TOKENS } from './paginator';
 import { PANEL_TOKENS } from './panel';
 import { PASSWORD_TOKENS } from './password';
+import { ORDER_LIST_TOKENS } from './order-list';
 import { PICK_LIST_TOKENS } from './pick-list';
 import { POPOVER_TOKENS } from './popover';
 import { PROGRESS_BAR_TOKENS } from './progress-bar';
@@ -124,6 +125,7 @@ export const SMZ_COMPONENT_TOKENS = {
   paginator: PAGINATOR_TOKENS,
   panel: PANEL_TOKENS,
   password: PASSWORD_TOKENS,
+  orderList: ORDER_LIST_TOKENS,
   pickList: PICK_LIST_TOKENS,
   popover: POPOVER_TOKENS,
   progressBar: PROGRESS_BAR_TOKENS,
