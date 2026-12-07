@@ -8,6 +8,7 @@ export type SmzInputSize = 'sm' | 'md' | 'lg';
 const base =
   'w-full border bg-ui-input font-ui text-ui-input placeholder:text-ui-input-placeholder transition-colors duration-ui-input ' +
   'focus:outline-none focus:border-ui-input-focus focus:ring-1 focus:ring-ui-input-focus disabled:cursor-not-allowed disabled:opacity-ui-input-disabled ' +
+  'disabled:border-ui-input-disabled disabled:bg-ui-input-disabled disabled:text-ui-input-disabled ' +
   '[&.ng-invalid.ng-dirty]:border-ui-input-invalid';
 
 const invalidVariant = { true: 'border-ui-input-invalid', false: 'border-ui-input' };

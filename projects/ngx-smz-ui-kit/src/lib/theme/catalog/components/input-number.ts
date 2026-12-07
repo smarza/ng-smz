@@ -20,6 +20,9 @@ export const INPUT_NUMBER_TOKENS = {
   },
   disabled: {
     opacity: number('{input.disabled.opacity}', 'Opacidade do campo numérico desabilitado.'),
+    background: color('{input.disabled.background}', 'Fundo do campo numérico desabilitado.'),
+    color: color('{input.disabled.color}', 'Texto do campo numérico desabilitado.'),
+    borderColor: color('{input.disabled.borderColor}', 'Borda do campo numérico desabilitado.'),
   },
   clear: {
     size: dimension('1.5rem', 'Largura e altura do botão de limpar do campo numérico.'),

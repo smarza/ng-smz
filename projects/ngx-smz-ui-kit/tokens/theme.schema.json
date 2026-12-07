@@ -4245,6 +4245,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do auto-complete desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do auto-complete desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do auto-complete desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -5821,6 +5833,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do date-picker desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do date-picker desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do date-picker desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -8119,6 +8143,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo de texto desabilitado. Padrão: {opacity.disabled}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo de texto e da área de texto desabilitados. Padrão: {input.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo de texto e da área de texto desabilitados. Padrão: {input.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo de texto e da área de texto desabilitados. Padrão: {input.borderColor}."
                 }
               }
             },
@@ -8269,6 +8305,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo com máscara desabilitado. Padrão: {input.disabled.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo com máscara desabilitado. Padrão: {input.disabled.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo com máscara desabilitado. Padrão: {input.disabled.borderColor}."
                 }
               }
             }
@@ -8341,6 +8389,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo numérico desabilitado. Padrão: {input.disabled.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo numérico desabilitado. Padrão: {input.disabled.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo numérico desabilitado. Padrão: {input.disabled.borderColor}."
                 }
               }
             },
@@ -10075,6 +10135,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do multi-select desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do multi-select desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do multi-select desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -10847,6 +10919,18 @@
                 "opacity": {
                   "type": "string",
                   "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do campo de senha desabilitado. Padrão: {input.disabled.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto do campo de senha desabilitado. Padrão: {input.disabled.color}."
+                },
+                "borderColor": {
+                  "type": "string",
+                  "description": "Borda do campo de senha desabilitado. Padrão: {input.disabled.borderColor}."
                 }
               }
             },
@@ -11447,6 +11531,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do select desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do select desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do select desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -14643,6 +14739,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo do tree-select desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo do tree-select desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo do tree-select desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -15487,6 +15595,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -17063,6 +17183,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do date-picker desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do date-picker desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -19361,6 +19493,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de texto desabilitado. Padrão: {opacity.disabled}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de texto e da área de texto desabilitados. Padrão: {input.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de texto e da área de texto desabilitados. Padrão: {input.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de texto e da área de texto desabilitados. Padrão: {input.borderColor}."
                     }
                   }
                 },
@@ -19511,6 +19655,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo com máscara desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo com máscara desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo com máscara desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -19583,6 +19739,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo numérico desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo numérico desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo numérico desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 },
@@ -21317,6 +21485,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do multi-select desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do multi-select desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -22089,6 +22269,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de senha desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de senha desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de senha desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 },
@@ -22689,6 +22881,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do select desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do select desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do select desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -25885,6 +26089,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do tree-select desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do tree-select desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -26731,6 +26947,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do auto-complete desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -28307,6 +28535,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do date-picker desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do date-picker desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do date-picker desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -30605,6 +30845,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de texto desabilitado. Padrão: {opacity.disabled}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de texto e da área de texto desabilitados. Padrão: {input.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de texto e da área de texto desabilitados. Padrão: {input.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de texto e da área de texto desabilitados. Padrão: {input.borderColor}."
                     }
                   }
                 },
@@ -30755,6 +31007,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo com máscara desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo com máscara desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo com máscara desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo com máscara desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 }
@@ -30827,6 +31091,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo numérico desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo numérico desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo numérico desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo numérico desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 },
@@ -32561,6 +32837,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do multi-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do multi-select desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do multi-select desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -33333,6 +33621,18 @@
                     "opacity": {
                       "type": "string",
                       "description": "Opacidade do campo de senha desabilitado. Padrão: {input.disabled.opacity}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do campo de senha desabilitado. Padrão: {input.disabled.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto do campo de senha desabilitado. Padrão: {input.disabled.color}."
+                    },
+                    "borderColor": {
+                      "type": "string",
+                      "description": "Borda do campo de senha desabilitado. Padrão: {input.disabled.borderColor}."
                     }
                   }
                 },
@@ -33933,6 +34233,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do select desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do select desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do select desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }
@@ -37129,6 +37441,18 @@
                         "opacity": {
                           "type": "string",
                           "description": "Opacidade do campo do tree-select desabilitado. Padrão: {input.disabled.opacity}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {input.disabled.background}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Texto do campo do tree-select desabilitado. Padrão: {input.disabled.color}."
+                        },
+                        "borderColor": {
+                          "type": "string",
+                          "description": "Borda do campo do tree-select desabilitado. Padrão: {input.disabled.borderColor}."
                         }
                       }
                     }

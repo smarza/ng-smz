@@ -23,7 +23,7 @@ const DEFAULT_STRONG = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.{8,})';
         [type]="visible() ? 'text' : 'password'"
         autocomplete="off"
         data-smz-part="input"
-        class="h-ui-password w-full min-w-0 rounded-ui-password border border-ui-password bg-ui-password px-ui-password-x font-ui text-ui-password-size text-ui-password transition-colors duration-ui-password placeholder:text-ui-password-placeholder focus:outline-none focus:border-ui-password-focus focus:ring-1 focus:ring-ui-password-focus disabled:cursor-not-allowed disabled:opacity-ui-password-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-password-invalid"
+        class="h-ui-password w-full min-w-0 rounded-ui-password border border-ui-password bg-ui-password px-ui-password-x font-ui text-ui-password-size text-ui-password transition-colors duration-ui-password placeholder:text-ui-password-placeholder focus:outline-none focus:border-ui-password-focus focus:ring-1 focus:ring-ui-password-focus disabled:cursor-not-allowed disabled:opacity-ui-password-disabled disabled:border-ui-password-disabled disabled:bg-ui-password-disabled disabled:text-ui-password-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-password-invalid"
         [class.pr-10]="toggleMask()"
         [attr.id]="inputId() || null"
         [attr.placeholder]="placeholder() || null"

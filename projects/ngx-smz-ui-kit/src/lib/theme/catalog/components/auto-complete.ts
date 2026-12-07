@@ -21,6 +21,9 @@ export const AUTO_COMPLETE_TOKENS = {
     },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do auto-complete desabilitado.'),
+      background: color('{input.disabled.background}', 'Fundo do campo do auto-complete desabilitado.'),
+      color: color('{input.disabled.color}', 'Texto do campo do auto-complete desabilitado.'),
+      borderColor: color('{input.disabled.borderColor}', 'Borda do campo do auto-complete desabilitado.'),
     },
   },
   placeholder: {

@@ -23,6 +23,9 @@ export const PASSWORD_TOKENS = {
   },
   disabled: {
     opacity: number('{input.disabled.opacity}', 'Opacidade do campo de senha desabilitado.'),
+    background: color('{input.disabled.background}', 'Fundo do campo de senha desabilitado.'),
+    color: color('{input.disabled.color}', 'Texto do campo de senha desabilitado.'),
+    borderColor: color('{input.disabled.borderColor}', 'Borda do campo de senha desabilitado.'),
   },
   toggle: {
     radius: dimension('{radius.control}', 'Raio do lado direito do botão que mostra ou oculta a senha.'),
