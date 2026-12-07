@@ -21,7 +21,7 @@ export const DYNAMIC_DIALOG_TOKENS = {
     padding: dimension('1.25rem', 'Padding do cabeçalho do diálogo do core.'),
     gap: dimension('0.5rem', 'Espaço entre o título e as ações do cabeçalho do diálogo do core.'),
     background: color('{dialog.header.background}', 'Fundo do cabeçalho do diálogo do core.'),
-    color: color('{dialog.header.color}', 'Texto (título) do cabeçalho do diálogo do core.'),
+    color: color('{dynamicDialog.color}', 'Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`.'),
   },
   title: {
     fontSize: dimension('1.25rem', 'Tamanho de fonte do título do diálogo do core.'),
@@ -36,7 +36,7 @@ export const DYNAMIC_DIALOG_TOKENS = {
     duration: duration('{dialog.action.duration}', 'Duração da transição de cor dos botões do cabeçalho do diálogo do core.'),
     hover: {
       background: color('{dialog.action.hover.background}', 'Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro.'),
-      color: color('{color.fg.default}', 'Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro.'),
+      color: color('{dialog.action.hover.color}', 'Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro.'),
     },
     focus: {
       outlineColor: color('{dialog.action.focus.ringColor}', 'Contorno de foco dos botões do cabeçalho do diálogo do core.'),

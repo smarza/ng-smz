@@ -2811,7 +2811,7 @@ export interface SmzComponentsTheme {
       gap?: string;
       /** Fundo do cabeçalho do diálogo do core. Padrão: `{dialog.header.background}`. Variável CSS: `--smz-dynamic-dialog-header-background`. */
       background?: string;
-      /** Texto (título) do cabeçalho do diálogo do core. Padrão: `{dialog.header.color}`. Variável CSS: `--smz-dynamic-dialog-header-color`. */
+      /** Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. Padrão: `{dynamicDialog.color}`. Variável CSS: `--smz-dynamic-dialog-header-color`. */
       color?: string;
     };
     title?: {
@@ -2836,7 +2836,7 @@ export interface SmzComponentsTheme {
       hover?: {
         /** Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{dialog.action.hover.background}`. Variável CSS: `--smz-dynamic-dialog-action-hover-background`. */
         background?: string;
-        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
+        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{dialog.action.hover.color}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
         color?: string;
       };
       focus?: {

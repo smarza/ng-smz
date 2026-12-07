@@ -1558,7 +1558,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem` | Padding do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.gap` | `--smz-dynamic-dialog-header-gap` | dimension | `0.5rem` | Espaço entre o título e as ações do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.background` | `--smz-dynamic-dialog-header-background` | color | `{dialog.header.background}` | Fundo do cabeçalho do diálogo do core. |
-| `dynamicDialog.header.color` | `--smz-dynamic-dialog-header-color` | color | `{dialog.header.color}` | Texto (título) do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.color` | `--smz-dynamic-dialog-header-color` | color | `{dynamicDialog.color}` | Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. |
 | `dynamicDialog.title.fontSize` | `--smz-dynamic-dialog-title-font-size` | dimension | `1.25rem` | Tamanho de fonte do título do diálogo do core. |
 | `dynamicDialog.title.fontWeight` | `--smz-dynamic-dialog-title-font-weight` | fontWeight | `600` | Peso da fonte do título do diálogo do core. |
 | `dynamicDialog.action.size` | `--smz-dynamic-dialog-action-size` | dimension | `2rem` | Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar). |
@@ -1568,7 +1568,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.action.color` | `--smz-dynamic-dialog-action-color` | color | `{dialog.action.color}` | Ícone dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.duration` | `--smz-dynamic-dialog-action-duration` | duration | `{dialog.action.duration}` | Duração da transição de cor dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.hover.background` | `--smz-dynamic-dialog-action-hover-background` | color | `{dialog.action.hover.background}` | Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. |
-| `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{color.fg.default}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. |
+| `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{dialog.action.hover.color}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. |
 | `dynamicDialog.action.focus.outlineColor` | `--smz-dynamic-dialog-action-focus-outline-color` | color | `{dialog.action.focus.ringColor}` | Contorno de foco dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.content.padding` | `--smz-dynamic-dialog-content-padding` | dimension | `1.25rem` | Padding lateral e inferior da área de conteúdo do diálogo do core. |
 | `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core. |
