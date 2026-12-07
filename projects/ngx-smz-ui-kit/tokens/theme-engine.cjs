@@ -3158,14 +3158,14 @@ var TREE_TOKENS = {
   header: {
     margin: dimension("0.5rem", "Espaço abaixo do cabeçalho da árvore."),
     /**
-     * Título do cabeçalho do `smz-ui-tree` (@ngx-smz/core). Os padrões reproduzem o `h3` que o título era antes,
-     * como a galeria o mostra.
+     * Título do cabeçalho do `smz-ui-tree` (@ngx-smz/core). Os padrões seguem o `<h3 class="m-2">` que o título era antes
+     * (margem `m-2`, negrito), sem depender do estilo global de heading do app.
      */
     title: {
       fontSize: dimension("1.0625rem", "Tamanho de fonte do título do cabeçalho do smz-ui-tree."),
-      fontWeight: fontWeight("600", "Peso da fonte do título do cabeçalho do smz-ui-tree."),
+      fontWeight: fontWeight("700", "Peso da fonte do título do cabeçalho do smz-ui-tree."),
       color: color("{color.fg.default}", "Cor do título do cabeçalho do smz-ui-tree."),
-      margin: dimension("1.5rem 0 0.5rem", "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base).")
+      margin: dimension("0.5rem", "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS).")
     }
   },
   footer: {

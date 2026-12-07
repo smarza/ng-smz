@@ -14658,7 +14658,7 @@
                     },
                     "fontWeight": {
                       "type": "string",
-                      "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 600."
+                      "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 700."
                     },
                     "color": {
                       "type": "string",
@@ -14666,7 +14666,7 @@
                     },
                     "margin": {
                       "type": "string",
-                      "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: 1.5rem 0 0.5rem."
+                      "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: 0.5rem."
                     }
                   }
                 }
@@ -26254,7 +26254,7 @@
                         },
                         "fontWeight": {
                           "type": "string",
-                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 600."
+                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 700."
                         },
                         "color": {
                           "type": "string",
@@ -26262,7 +26262,7 @@
                         },
                         "margin": {
                           "type": "string",
-                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: 1.5rem 0 0.5rem."
+                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: 0.5rem."
                         }
                       }
                     }
@@ -37852,7 +37852,7 @@
                         },
                         "fontWeight": {
                           "type": "string",
-                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 600."
+                          "description": "Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: 700."
                         },
                         "color": {
                           "type": "string",
@@ -37860,7 +37860,7 @@
                         },
                         "margin": {
                           "type": "string",
-                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). Padrão: 1.5rem 0 0.5rem."
+                          "description": "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: 0.5rem."
                         }
                       }
                     }

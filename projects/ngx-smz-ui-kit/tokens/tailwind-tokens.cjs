@@ -1672,7 +1672,7 @@ module.exports = {
     "ui-toast-count": "var(--smz-toast-count-font-weight, 500)",
     "ui-toast-action": "var(--smz-toast-action-font-weight, 600)",
     "ui-tooltip-title": "var(--smz-tooltip-title-font-weight, 600)",
-    "ui-tree-header-title": "var(--smz-tree-header-title-font-weight, 600)",
+    "ui-tree-header-title": "var(--smz-tree-header-title-font-weight, 700)",
     "ui-tree-table-header": "var(--smz-tree-table-header-font-weight, 600)"
   },
   "backgroundColor": {
@@ -2295,7 +2295,7 @@ module.exports = {
     "ui-popover-offset": "var(--smz-popover-offset, 8px)",
     "ui-select-panel-offset": "var(--smz-select-panel-offset, 4px)",
     "ui-tree-header": "var(--smz-tree-header-margin, 0.5rem)",
-    "ui-tree-header-title": "var(--smz-tree-header-title-margin, 1.5rem 0 0.5rem)",
+    "ui-tree-header-title": "var(--smz-tree-header-title-margin, 0.5rem)",
     "ui-tree-footer": "var(--smz-tree-footer-margin, 0.5rem)",
     "ui-tree-filter": "var(--smz-tree-filter-margin, 0.5rem)",
     "ui-tree-select-panel-offset": "var(--smz-tree-select-panel-offset, 4px)"

@@ -3119,9 +3119,9 @@ Galeria: `tree`, `smz-trees`. Tokens: 48.
 | `tree.loading.icon.fontSize` | `--smz-tree-loading-icon-font-size` | dimension | `{text.xl}` | Tamanho do ícone de carregamento da árvore. |
 | `tree.header.margin` | `--smz-tree-header-margin` | dimension | `0.5rem` | Espaço abaixo do cabeçalho da árvore. |
 | `tree.header.title.fontSize` | `--smz-tree-header-title-font-size` | dimension | `1.0625rem` | Tamanho de fonte do título do cabeçalho do smz-ui-tree. |
-| `tree.header.title.fontWeight` | `--smz-tree-header-title-font-weight` | fontWeight | `600` | Peso da fonte do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.fontWeight` | `--smz-tree-header-title-font-weight` | fontWeight | `700` | Peso da fonte do título do cabeçalho do smz-ui-tree. |
 | `tree.header.title.color` | `--smz-tree-header-title-color` | color | `{color.fg.default}` | Cor do título do cabeçalho do smz-ui-tree. |
-| `tree.header.title.margin` | `--smz-tree-header-title-margin` | dimension | `1.5rem 0 0.5rem` | Margem do título do cabeçalho do smz-ui-tree (abreviação CSS: topo, laterais, base). |
+| `tree.header.title.margin` | `--smz-tree-header-title-margin` | dimension | `0.5rem` | Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). |
 | `tree.footer.margin` | `--smz-tree-footer-margin` | dimension | `0.5rem` | Espaço acima do rodapé da árvore. |
 | `tree.filter.margin` | `--smz-tree-filter-margin` | dimension | `0.5rem` | Espaço abaixo do filtro da árvore. |
 | `tree.filter.field.height` | `--smz-tree-filter-field-height` | dimension | `{control.height.sm}` | Altura do campo de filtro da árvore. |
