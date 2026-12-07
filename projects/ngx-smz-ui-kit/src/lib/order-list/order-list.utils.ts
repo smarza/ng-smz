@@ -82,3 +82,41 @@ function swap<T>(items: T[], a: number, b: number): void {
   items[a] = items[b];
   items[b] = temp;
 }
+
+/**
+ * Posições dos itens selecionados. Com `equals` (há `dataKey`), todo item que casa com a seleção conta.
+ * Sem ele, cada entrada da seleção ocupa uma posição só, comparada por identidade: em `['a', 'a']`, selecionar
+ * um `'a'` não seleciona o outro. `previous` são as posições guardadas pelo componente; valem enquanto
+ * ainda descrevem a mesma seleção.
+ */
+export function smzOrderListSelectedIndexes<T>(items: readonly T[], selection: readonly T[], equals: ((a: T, b: T) => boolean) | null, previous: readonly number[] | null = null): number[] {
+  if (equals) return items.reduce<number[]>((found, item, index) => (selection.some((entry) => equals(entry, item)) ? [...found, index] : found), []);
+
+  if (previous && previous.length === selection.length && previous.every((index, position) => index < items.length && Object.is(items[index], selection[position]))) return [...previous];
+
+  const used = new Set<number>();
+  for (const entry of selection) {
+    const index = items.findIndex((item, position) => !used.has(position) && Object.is(item, entry));
+    if (index >= 0) used.add(index);
+  }
+
+  return [...used];
+}
+
+/**
+ * Move os itens nas posições `selected` na direção pedida, alterando `items` no lugar.
+ * Devolve a permutação aplicada (`order[novaPosição] = posiçãoAntiga`) ou `null` quando nada mudou.
+ */
+export function smzOrderListMoveSelected<T>(items: T[], selected: readonly number[], action: SmzOrderListMoveAction): number[] | null {
+  const order = items.map((_, index) => index);
+  if (!smzOrderListMove(order, selected, action)) return null;
+  const before = [...items];
+  items.splice(0, items.length, ...order.map((index) => before[index]));
+
+  return order;
+}
+
+/** Posição nova de cada posição antiga, a partir da permutação de `smzOrderListMoveSelected`. */
+export function smzOrderListRemap(order: readonly number[], indexes: readonly number[]): number[] {
+  return indexes.map((index) => order.indexOf(index));
+}

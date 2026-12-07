@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import { SmzObjectUtils } from '../core/object-utils';
 import { smzFindTemplate, SmzTemplateDirective } from '../core/template.directive';
-import { SmzOrderListMoveAction, smzOrderListKeyCommand, smzOrderListMove, smzOrderListMoveIndex } from './order-list.utils';
+import { SmzOrderListMoveAction, smzOrderListKeyCommand, smzOrderListMoveIndex, smzOrderListMoveSelected, smzOrderListRemap, smzOrderListSelectedIndexes } from './order-list.utils';
 
 export * from './order-list.utils';
 
@@ -101,11 +101,11 @@ export type SmzOrderListSelectionMode = 'single' | 'multiple';
               role="option"
               data-smz-part="item"
               class="cursor-pointer rounded-ui-order-list-item px-ui-order-list-item-x py-ui-order-list-item-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-order-list-item-focus"
-              [class]="isSelected(item) ? 'bg-ui-order-list-item-selected text-ui-order-list-item-selected' : disabled() ? '' : 'hover:bg-ui-order-list-item-hover'"
+              [class]="isSelectedAt(index) ? 'bg-ui-order-list-item-selected text-ui-order-list-item-selected' : disabled() ? '' : 'hover:bg-ui-order-list-item-hover'"
               [attr.data-index]="index"
-              [attr.aria-selected]="isSelected(item)"
-              [attr.tabindex]="!disabled() && index === activeIndex() ? 0 : -1"
-              (click)="onItemClick(item, index)"
+              [attr.aria-selected]="isSelectedAt(index)"
+              [attr.tabindex]="!disabled() && index === focusableIndex() ? 0 : -1"
+              (click)="onItemClick(index)"
             >
               @if (itemTemplate(); as tpl) { <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: item, index: index }" /> } @else { {{ label(item) }} }
             </li>
@@ -152,16 +152,19 @@ export class SmzOrderListComponent<T = any> {
   protected readonly itemTemplate = computed(() => smzFindTemplate(this.templates(), 'item'));
   protected readonly headerTemplate = computed(() => smzFindTemplate(this.templates(), 'header'));
   protected readonly view = computed(() => (this.tick(), [...(this.value() ?? [])]));
-  protected readonly selectionCount = computed(() => (this.selection() ?? []).length);
+  protected readonly selectionCount = computed(() => this.selectedIndexes().length);
   protected readonly activeIndex = signal(0);
+  /** Item que entra na ordem do Tab: o ativo, limitado ao tamanho da lista (que pode encolher por fora). */
+  protected readonly focusableIndex = computed(() => Math.max(0, Math.min(this.activeIndex(), this.view().length - 1)));
+
+  /** Posições selecionadas, na ordem de `selection`. Sem `dataKey`, guardadas aqui para itens iguais (`['a', 'a']`) não se confundirem. */
+  private readonly storedIndexes = signal<number[] | null>(null);
+  private readonly selectedIndexes = computed(() => smzOrderListSelectedIndexes(this.view(), this.selection() ?? [], this.equals(), this.storedIndexes()));
+  private readonly selectedSet = computed(() => new Set(this.selectedIndexes()));
 
   /** Move os itens selecionados. Sem efeito com a lista desabilitada ou sem seleção. */
   public move(action: SmzOrderListMoveAction): void {
-    const items = this.value();
-    const selected = this.selection() ?? [];
-    if (this.disabled() || !items || selected.length === 0) return;
-    if (!smzOrderListMove(items, selected, action, (a, b) => this.same(a, b))) return;
-    this.changed(items, items.filter((item) => this.isSelected(item)));
+    this.moveWithOrder(action);
   }
 
   protected trackKey(item: T, index: number): unknown {
@@ -177,26 +180,29 @@ export class SmzOrderListComponent<T = any> {
     return value === null || value === undefined ? '' : String(value);
   }
 
-  protected isSelected(item: T): boolean {
-    return (this.selection() ?? []).some((entry) => this.same(entry, item));
+  protected isSelectedAt(index: number): boolean {
+    return this.selectedSet().has(index);
   }
 
-  protected onItemClick(item: T, index: number): void {
+  protected onItemClick(index: number): void {
     if (this.disabled()) return;
     this.activeIndex.set(index);
-    this.toggle(item);
+    this.toggle(index);
   }
 
   protected onKeydown(event: KeyboardEvent): void {
     if (this.disabled()) return;
+    // Só as teclas do próprio item: um campo ou botão dentro do template `item` fica com as suas.
+    const target = event.target as HTMLElement | null;
+    if (!target?.matches?.('li[data-index]')) return;
     const command = smzOrderListKeyCommand(event);
     const items = this.view();
     if (!command || items.length === 0) return;
     event.preventDefault();
 
-    const current = this.indexOf(event.target) ?? this.activeIndex();
+    const current = this.indexOf(target) ?? this.focusableIndex();
     if (command.kind === 'toggle') {
-      this.toggle(items[current]);
+      this.toggle(current);
       return;
     }
 
@@ -207,26 +213,49 @@ export class SmzOrderListComponent<T = any> {
       return;
     }
 
-    const focused = items[current];
-    if (this.selectionCount() === 0 && focused !== undefined) this.selection.set([focused]);
-    this.move(command.action);
-    const index = (this.value() ?? []).findIndex((item) => this.same(item, focused));
-    this.focusIndex(index >= 0 ? index : current);
+    if (this.selectionCount() === 0 && current < items.length) this.select([current]);
+    const order = this.moveWithOrder(command.action);
+    this.focusIndex(order ? order.indexOf(current) : current);
   }
 
   protected dropped(event: CdkDragDrop<T[]>): void {
     const items = this.value();
-    if (this.disabled() || !items || !smzOrderListMoveIndex(items, event.previousIndex, event.currentIndex)) return;
+    if (this.disabled() || !items) return;
+    const order = items.map((_, index) => index);
+    if (!smzOrderListMoveIndex(order, event.previousIndex, event.currentIndex)) return;
+    smzOrderListMoveIndex(items, event.previousIndex, event.currentIndex);
+    this.storedIndexes.set(smzOrderListRemap(order, this.selectedIndexes()));
     this.activeIndex.set(event.currentIndex);
     this.changed(items, [event.item.data as T]);
   }
 
   /** Clique ou Espaço: no modo `multiple` alterna o item na seleção; no `single` seleciona só ele (ou limpa). */
-  private toggle(item: T): void {
-    const selected = this.selection() ?? [];
-    const wasSelected = this.isSelected(item);
-    if (this.selectionMode() === 'single') this.selection.set(wasSelected ? [] : [item]);
-    else this.selection.set(wasSelected ? selected.filter((entry) => !this.same(entry, item)) : [...selected, item]);
+  private toggle(index: number): void {
+    const selected = this.selectedIndexes();
+    const wasSelected = this.selectedSet().has(index);
+    if (this.selectionMode() === 'single') this.select(wasSelected ? [] : [index]);
+    else this.select(wasSelected ? selected.filter((entry) => entry !== index) : [...selected, index]);
+  }
+
+  /** Seleciona por posição e publica os itens em `selection`, na mesma ordem. */
+  private select(indexes: number[]): void {
+    const items = this.view();
+    this.storedIndexes.set(indexes);
+    this.selection.set(indexes.map((index) => items[index]));
+  }
+
+  /** `move` que devolve a permutação aplicada, para o teclado seguir o item com foco. */
+  private moveWithOrder(action: SmzOrderListMoveAction): number[] | null {
+    const items = this.value();
+    const selected = this.selectedIndexes();
+    if (this.disabled() || !items || selected.length === 0) return null;
+    const applied = smzOrderListMoveSelected(items, selected, action);
+    if (!applied) return null;
+    const positions = smzOrderListRemap(applied, selected);
+    this.storedIndexes.set(positions);
+    this.changed(items, [...positions].sort((a, b) => a - b).map((index) => items[index]));
+
+    return applied;
   }
 
   private changed(items: T[], moved: T[]): void {
@@ -248,9 +277,10 @@ export class SmzOrderListComponent<T = any> {
     return Number.isNaN(index) ? null : index;
   }
 
-  private same(a: T, b: T): boolean {
+  /** Comparação pelo `dataKey`; sem ele, `null` (a seleção vale por posição). */
+  private readonly equals = computed<((a: T, b: T) => boolean) | null>(() => {
     const key = this.dataKey();
 
-    return key ? SmzObjectUtils.resolveFieldData(a, key) === SmzObjectUtils.resolveFieldData(b, key) : Object.is(a, b);
-  }
+    return key ? (a: T, b: T): boolean => SmzObjectUtils.resolveFieldData(a, key) === SmzObjectUtils.resolveFieldData(b, key) : null;
+  });
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SmzOrderListKey, SmzOrderListMoveAction, smzOrderListKeyCommand, smzOrderListMove, smzOrderListMoveIndex } from './order-list.utils';
+import { SmzOrderListKey, SmzOrderListMoveAction, smzOrderListKeyCommand, smzOrderListMove, smzOrderListMoveIndex, smzOrderListMoveSelected, smzOrderListRemap, smzOrderListSelectedIndexes } from './order-list.utils';
 
 const letters = (): string[] => ['a', 'b', 'c', 'd', 'e'];
 
@@ -119,5 +119,37 @@ describe('teclado', () => {
 
     expect(pressMove(items, ['c'], { key: 'ArrowUp' })).toBe(false);
     expect(items).toEqual(letters());
+  });
+});
+
+describe('seleção por posição (itens iguais sem dataKey)', () => {
+  it('em string[] com repetidos, selecionar um item não seleciona os iguais', () => {
+    const items = ['a', 'b', 'a', 'c'];
+
+    expect(smzOrderListSelectedIndexes(items, ['a'], null)).toEqual([0]);
+    expect(smzOrderListSelectedIndexes(items, ['a', 'a'], null)).toEqual([0, 2]);
+    // As posições guardadas pelo componente valem enquanto descrevem a mesma seleção.
+    expect(smzOrderListSelectedIndexes(items, ['a'], null, [2])).toEqual([2]);
+    expect(smzOrderListSelectedIndexes(items, ['a'], null, [1])).toEqual([0]);
+  });
+
+  it('com dataKey, todo item com a mesma chave conta', () => {
+    const items = [{ id: 1 }, { id: 2 }, { id: 1 }];
+
+    expect(smzOrderListSelectedIndexes(items, [{ id: 1 }], (a, b) => a.id === b.id)).toEqual([0, 2]);
+  });
+
+  it('move só a posição selecionada, não os itens iguais', () => {
+    const items = ['a', 'b', 'a', 'c'];
+    const order = smzOrderListMoveSelected(items, [2], 'top');
+
+    expect(items).toEqual(['a', 'a', 'b', 'c']);
+    expect(order).toEqual([2, 0, 1, 3]);
+    expect(smzOrderListRemap(order ?? [], [2])).toEqual([0]);
+
+    const down = ['a', 'b', 'a'];
+    expect(smzOrderListMoveSelected(down, [0], 'down')).toEqual([1, 0, 2]);
+    expect(down).toEqual(['b', 'a', 'a']);
+    expect(smzOrderListMoveSelected(['a', 'b'], [1], 'bottom')).toBeNull();
   });
 });
