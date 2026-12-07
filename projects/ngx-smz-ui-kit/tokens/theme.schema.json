@@ -6293,6 +6293,14 @@
                 "borderColor": {
                   "type": "string",
                   "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: transparent."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto (título) do cabeçalho do dialog. Padrão: {dialog.color}."
                 }
               }
             },
@@ -6343,6 +6351,10 @@
                     "background": {
                       "type": "string",
                       "description": "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {color.surface.3}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {dialog.action.color}."
                     }
                   }
                 },
@@ -6903,6 +6915,14 @@
                 "gap": {
                   "type": "string",
                   "description": "Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: 0.5rem."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo do cabeçalho do diálogo do core. Padrão: {dialog.header.background}."
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Texto (título) do cabeçalho do diálogo do core. Padrão: {dialog.header.color}."
                 }
               }
             },
@@ -17495,6 +17515,14 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: transparent."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do dialog. Padrão: {dialog.color}."
                     }
                   }
                 },
@@ -17545,6 +17573,10 @@
                         "background": {
                           "type": "string",
                           "description": "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {dialog.action.color}."
                         }
                       }
                     },
@@ -18105,6 +18137,14 @@
                     "gap": {
                       "type": "string",
                       "description": "Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: 0.5rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do diálogo do core. Padrão: {dialog.header.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do diálogo do core. Padrão: {dialog.header.color}."
                     }
                   }
                 },
@@ -28699,6 +28739,14 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: transparent."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do dialog. Padrão: {dialog.color}."
                     }
                   }
                 },
@@ -28749,6 +28797,10 @@
                         "background": {
                           "type": "string",
                           "description": "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {color.surface.3}."
+                        },
+                        "color": {
+                          "type": "string",
+                          "description": "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: {dialog.action.color}."
                         }
                       }
                     },
@@ -29309,6 +29361,14 @@
                     "gap": {
                       "type": "string",
                       "description": "Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: 0.5rem."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo do cabeçalho do diálogo do core. Padrão: {dialog.header.background}."
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Texto (título) do cabeçalho do diálogo do core. Padrão: {dialog.header.color}."
                     }
                   }
                 },

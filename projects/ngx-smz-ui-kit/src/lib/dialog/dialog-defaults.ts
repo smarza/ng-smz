@@ -20,7 +20,7 @@ export interface SmzDialogDefaults {
 export const SMZ_DIALOG_DEFAULTS: SmzDialogDefaults = { closeButtonVariant: 'text', cancelButtonVariant: 'outlined' };
 
 const CLOSE_BUTTON_BASE =
-  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus';
+  'inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-ui-dialog-action text-ui-dialog-action transition-colors duration-ui-dialog-action hover:bg-ui-dialog-action-hover hover:text-ui-dialog-action-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ui-dialog-action-focus';
 
 const CLOSE_BUTTON_VARIANT: Record<SmzDialogCloseButtonVariant, string> = {
   text: '',

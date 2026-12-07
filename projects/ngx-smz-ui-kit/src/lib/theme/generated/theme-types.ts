@@ -2531,6 +2531,10 @@ export interface SmzComponentsTheme {
       paddingY?: string;
       /** Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: `{color.line.default}`. Variável CSS: `--smz-dialog-header-border-color`. */
       borderColor?: string;
+      /** Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: `transparent`. Variável CSS: `--smz-dialog-header-background`. */
+      background?: string;
+      /** Texto (título) do cabeçalho do dialog. Padrão: `{dialog.color}`. Variável CSS: `--smz-dialog-header-color`. */
+      color?: string;
     };
     title?: {
       /** Tamanho de fonte do título do dialog. Padrão: `{text.lg}`. Variável CSS: `--smz-dialog-title-font-size`. */
@@ -2552,6 +2556,8 @@ export interface SmzComponentsTheme {
       hover?: {
         /** Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-dialog-action-hover-background`. */
         background?: string;
+        /** Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: `{dialog.action.color}`. Variável CSS: `--smz-dialog-action-hover-color`. */
+        color?: string;
       };
       focus?: {
         /** Anel de foco dos botões de maximizar e fechar do dialog. Padrão: `{color.focus}`. Variável CSS: `--smz-dialog-action-focus-ring-color`. */
@@ -2791,6 +2797,10 @@ export interface SmzComponentsTheme {
       padding?: string;
       /** Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: `0.5rem`. Variável CSS: `--smz-dynamic-dialog-header-gap`. */
       gap?: string;
+      /** Fundo do cabeçalho do diálogo do core. Padrão: `{dialog.header.background}`. Variável CSS: `--smz-dynamic-dialog-header-background`. */
+      background?: string;
+      /** Texto (título) do cabeçalho do diálogo do core. Padrão: `{dialog.header.color}`. Variável CSS: `--smz-dynamic-dialog-header-color`. */
+      color?: string;
     };
     title?: {
       /** Tamanho de fonte do título do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-title-font-size`. */

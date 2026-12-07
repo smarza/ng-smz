@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1622 | 71 |
-| Total | 2264 | |
+| Componente | 1627 | 71 |
+| Total | 2269 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -42,12 +42,12 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`dataInfo`](#c-data-info) | 2 | `smz-data-info` |
 | [`dataView`](#c-data-view) | 3 | `data-view` |
 | [`datePicker`](#c-date-picker) | 71 | `date-picker` |
-| [`dialog`](#c-dialog) | 31 | `dialog` |
+| [`dialog`](#c-dialog) | 34 | `dialog` |
 | [`divider`](#c-divider) | 4 | `divider` |
 | [`dock`](#c-dock) | 4 | `smz-dock` |
 | [`document`](#c-document) | 29 | `smz-documents` |
 | [`drawer`](#c-drawer) | 20 | `drawer` |
-| [`dynamicDialog`](#c-dynamic-dialog) | 28 | `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog` |
+| [`dynamicDialog`](#c-dynamic-dialog) | 30 | `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog` |
 | [`easyTable`](#c-easy-table) | 22 | `easy-table` |
 | [`eventTimeline`](#c-event-timeline) | 2 | `smz-timeline` |
 | [`exportDialog`](#c-export-dialog) | 4 | `smz-export-dialog` |
@@ -1401,7 +1401,7 @@ Galeria: `date-picker`. Tokens: 71.
 
 ### Componente `dialog`
 
-Galeria: `dialog`. Tokens: 31.
+Galeria: `dialog`. Tokens: 34.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1417,6 +1417,8 @@ Galeria: `dialog`. Tokens: 31.
 | `dialog.header.paddingX` | `--smz-dialog-header-padding-x` | dimension | `1rem` | Padding horizontal do cabeçalho do dialog. |
 | `dialog.header.paddingY` | `--smz-dialog-header-padding-y` | dimension | `0.75rem` | Padding vertical do cabeçalho do dialog. |
 | `dialog.header.borderColor` | `--smz-dialog-header-border-color` | color | `{color.line.default}` | Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. |
+| `dialog.header.background` | `--smz-dialog-header-background` | color | `transparent` | Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. |
+| `dialog.header.color` | `--smz-dialog-header-color` | color | `{dialog.color}` | Texto (título) do cabeçalho do dialog. |
 | `dialog.title.fontSize` | `--smz-dialog-title-font-size` | dimension | `{text.lg}` | Tamanho de fonte do título do dialog. |
 | `dialog.title.fontWeight` | `--smz-dialog-title-font-weight` | fontWeight | `500` | Peso da fonte do título do dialog. |
 | `dialog.actions.gap` | `--smz-dialog-actions-gap` | dimension | `0.25rem` | Espaço entre os botões de maximizar e fechar do dialog. |
@@ -1424,6 +1426,7 @@ Galeria: `dialog`. Tokens: 31.
 | `dialog.action.color` | `--smz-dialog-action-color` | color | `{color.fg.muted}` | Ícone dos botões de maximizar e fechar do dialog. |
 | `dialog.action.duration` | `--smz-dialog-action-duration` | duration | `{duration.default}` | Duração da transição de cor dos botões de maximizar e fechar do dialog. |
 | `dialog.action.hover.background` | `--smz-dialog-action-hover-background` | color | `{color.surface.3}` | Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. |
+| `dialog.action.hover.color` | `--smz-dialog-action-hover-color` | color | `{dialog.action.color}` | Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. |
 | `dialog.action.focus.ringColor` | `--smz-dialog-action-focus-ring-color` | color | `{color.focus}` | Anel de foco dos botões de maximizar e fechar do dialog. |
 | `dialog.content.padding` | `--smz-dialog-content-padding` | dimension | `1rem` | Padding da área de conteúdo do dialog. |
 | `dialog.footer.gap` | `--smz-dialog-footer-gap` | dimension | `0.5rem` | Espaço entre os botões do rodapé do dialog. |
@@ -1534,7 +1537,7 @@ Galeria: `drawer`. Tokens: 20.
 
 ### Componente `dynamicDialog`
 
-Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 28.
+Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1547,6 +1550,8 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 28.
 | `dynamicDialog.mask.background` | `--smz-dynamic-dialog-mask-background` | color | `rgb(0 0 0 / 0.4)` | Fundo da máscara atrás do diálogo modal do core. |
 | `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem` | Padding do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.gap` | `--smz-dynamic-dialog-header-gap` | dimension | `0.5rem` | Espaço entre o título e as ações do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.background` | `--smz-dynamic-dialog-header-background` | color | `{dialog.header.background}` | Fundo do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.color` | `--smz-dynamic-dialog-header-color` | color | `{dialog.header.color}` | Texto (título) do cabeçalho do diálogo do core. |
 | `dynamicDialog.title.fontSize` | `--smz-dynamic-dialog-title-font-size` | dimension | `1.25rem` | Tamanho de fonte do título do diálogo do core. |
 | `dynamicDialog.title.fontWeight` | `--smz-dynamic-dialog-title-font-weight` | fontWeight | `600` | Peso da fonte do título do diálogo do core. |
 | `dynamicDialog.action.size` | `--smz-dynamic-dialog-action-size` | dimension | `2rem` | Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar). |

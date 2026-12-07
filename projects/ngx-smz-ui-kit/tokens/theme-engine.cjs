@@ -726,7 +726,9 @@ var DIALOG_TOKENS = {
     gap: dimension("1rem", "Espaço entre o título e as ações do cabeçalho do dialog."),
     paddingX: dimension("1rem", "Padding horizontal do cabeçalho do dialog."),
     paddingY: dimension("0.75rem", "Padding vertical do cabeçalho do dialog."),
-    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`.")
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`."),
+    background: color("transparent", "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`."),
+    color: color("{dialog.color}", "Texto (título) do cabeçalho do dialog.")
   },
   title: {
     fontSize: dimension("{text.lg}", "Tamanho de fonte do título do dialog."),
@@ -740,7 +742,8 @@ var DIALOG_TOKENS = {
     color: color("{color.fg.muted}", "Ícone dos botões de maximizar e fechar do dialog."),
     duration: duration("{duration.default}", "Duração da transição de cor dos botões de maximizar e fechar do dialog."),
     hover: {
-      background: color("{color.surface.3}", "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro.")
+      background: color("{color.surface.3}", "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro."),
+      color: color("{dialog.action.color}", "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro.")
     },
     focus: {
       ringColor: color("{color.focus}", "Anel de foco dos botões de maximizar e fechar do dialog.")
@@ -911,7 +914,9 @@ var DYNAMIC_DIALOG_TOKENS = {
   },
   header: {
     padding: dimension("1.25rem", "Padding do cabeçalho do diálogo do core."),
-    gap: dimension("0.5rem", "Espaço entre o título e as ações do cabeçalho do diálogo do core.")
+    gap: dimension("0.5rem", "Espaço entre o título e as ações do cabeçalho do diálogo do core."),
+    background: color("{dialog.header.background}", "Fundo do cabeçalho do diálogo do core."),
+    color: color("{dialog.header.color}", "Texto (título) do cabeçalho do diálogo do core.")
   },
   title: {
     fontSize: dimension("1.25rem", "Tamanho de fonte do título do diálogo do core."),
