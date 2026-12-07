@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1620 | 71 |
-| Total | 2262 | |
+| Componente | 1695 | 72 |
+| Total | 2337 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -27,11 +27,11 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | Componente | Tokens | Galeria |
 |---|---|---|
 | [`access`](#c-access) | 20 | sem entrada na galeria |
-| [`accordion`](#c-accordion) | 16 | `accordion` |
-| [`autoComplete`](#c-auto-complete) | 34 | `auto-complete` |
+| [`accordion`](#c-accordion) | 17 | `accordion` |
+| [`autoComplete`](#c-auto-complete) | 37 | `auto-complete` |
 | [`badge`](#c-badge) | 19 | `badge` |
 | [`blockUi`](#c-block-ui) | 3 | `block-ui` |
-| [`button`](#c-button) | 77 | `button` |
+| [`button`](#c-button) | 78 | `button` |
 | [`card`](#c-card) | 10 | `card` |
 | [`cardList`](#c-card-list) | 27 | `smz-cards` |
 | [`chart`](#c-chart) | 4 | `smz-charts` |
@@ -41,13 +41,13 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`configurator`](#c-configurator) | 3 | `layout-configurator` |
 | [`dataInfo`](#c-data-info) | 2 | `smz-data-info` |
 | [`dataView`](#c-data-view) | 3 | `data-view` |
-| [`datePicker`](#c-date-picker) | 71 | `date-picker` |
-| [`dialog`](#c-dialog) | 31 | `dialog` |
+| [`datePicker`](#c-date-picker) | 74 | `date-picker` |
+| [`dialog`](#c-dialog) | 34 | `dialog` |
 | [`divider`](#c-divider) | 4 | `divider` |
 | [`dock`](#c-dock) | 4 | `smz-dock` |
 | [`document`](#c-document) | 29 | `smz-documents` |
 | [`drawer`](#c-drawer) | 20 | `drawer` |
-| [`dynamicDialog`](#c-dynamic-dialog) | 28 | `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog` |
+| [`dynamicDialog`](#c-dynamic-dialog) | 30 | `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog` |
 | [`easyTable`](#c-easy-table) | 22 | `easy-table` |
 | [`eventTimeline`](#c-event-timeline) | 2 | `smz-timeline` |
 | [`exportDialog`](#c-export-dialog) | 4 | `smz-export-dialog` |
@@ -58,33 +58,34 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`gauge`](#c-gauge) | 7 | `smz-gauge` |
 | [`iconField`](#c-icon-field) | 10 | `icon-field` |
 | [`infoDate`](#c-info-date) | 8 | `smz-info-date` |
-| [`input`](#c-input) | 21 | `input` |
-| [`inputMask`](#c-input-mask) | 13 | `input-mask` |
-| [`inputNumber`](#c-input-number) | 22 | `input-number` |
-| [`layout`](#c-layout) | 103 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`input`](#c-input) | 24 | `input` |
+| [`inputMask`](#c-input-mask) | 16 | `input-mask` |
+| [`inputNumber`](#c-input-number) | 25 | `input-number` |
+| [`layout`](#c-layout) | 106 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
 | [`login`](#c-login) | 4 | `login` |
 | [`menu`](#c-menu) | 29 | `menu` |
 | [`message`](#c-message) | 21 | `message` |
 | [`messages`](#c-messages) | 30 | `smz-messages` |
-| [`multiSelect`](#c-multi-select) | 44 | `multi-select` |
+| [`multiSelect`](#c-multi-select) | 47 | `multi-select` |
 | [`notifications`](#c-notifications) | 26 | `smz-notifications` |
 | [`paginator`](#c-paginator) | 17 | `paginator` |
 | [`panel`](#c-panel) | 23 | `panel` |
-| [`password`](#c-password) | 26 | `password` |
+| [`password`](#c-password) | 29 | `password` |
+| [`orderList`](#c-order-list) | 29 | `order-list` |
 | [`pickList`](#c-pick-list) | 33 | `pick-list` |
 | [`popover`](#c-popover) | 7 | `popover` |
 | [`progressBar`](#c-progress-bar) | 8 | `progress-bar` |
 | [`progressSpinner`](#c-progress-spinner) | 1 | `progress-spinner` |
 | [`radioButton`](#c-radio-button) | 17 | `radio-button` |
-| [`select`](#c-select) | 37 | `select` |
+| [`select`](#c-select) | 40 | `select` |
 | [`selectButton`](#c-select-button) | 24 | `select-button` |
 | [`skeleton`](#c-skeleton) | 3 | `skeleton` |
 | [`splitter`](#c-splitter) | 10 | `splitter` |
 | [`svg`](#c-svg) | 3 | `smz-svg` |
 | [`table`](#c-table) | 80 | `smz-tables` |
-| [`tabs`](#c-tabs) | 16 | `tabs` |
+| [`tabs`](#c-tabs) | 21 | `tabs` |
 | [`tag`](#c-tag) | 17 | `tag` |
 | [`themeEditor`](#c-theme-editor) | 99 | `smz-theme-editor` |
 | [`timeline`](#c-timeline) | 9 | `timeline` |
@@ -92,8 +93,8 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`toggleSwitch`](#c-toggle-switch) | 14 | `toggle-switch` |
 | [`toolbar`](#c-toolbar) | 6 | `toolbar` |
 | [`tooltip`](#c-tooltip) | 41 | `tooltip` |
-| [`tree`](#c-tree) | 44 | `tree` |
-| [`treeSelect`](#c-tree-select) | 34 | `tree-select` |
+| [`tree`](#c-tree) | 48 | `tree`, `smz-trees` |
+| [`treeSelect`](#c-tree-select) | 37 | `tree-select` |
 | [`treeTable`](#c-tree-table) | 42 | `tree-table` |
 | [`treeWithDetails`](#c-tree-with-details) | 7 | `smz-tree-with-details` |
 | [`tenantSwitch`](#c-tenant-switch) | 1 | sem entrada na galeria |
@@ -970,7 +971,7 @@ Galeria: sem entrada na galeria. Tokens: 20.
 
 ### Componente `accordion`
 
-Galeria: `accordion`. Tokens: 16.
+Galeria: `accordion`. Tokens: 17.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -988,6 +989,7 @@ Galeria: `accordion`. Tokens: 16.
 | `accordion.header.hover.background` | `--smz-accordion-header-hover-background` | color | `{color.surface.3}` | Fundo do cabeçalho do acordeão sob o ponteiro. |
 | `accordion.header.focus.ringColor` | `--smz-accordion-header-focus-ring-color` | color | `{color.focus}` | Anel de foco do cabeçalho do acordeão. |
 | `accordion.header.icon.color` | `--smz-accordion-header-icon-color` | color | `{color.fg.muted}` | Seta do cabeçalho do acordeão. |
+| `accordion.header.disabled.opacity` | `--smz-accordion-header-disabled-opacity` | number | `{opacity.disabled}` | Opacidade do cabeçalho do painel desabilitado do acordeão. |
 | `accordion.content.paddingX` | `--smz-accordion-content-padding-x` | dimension | `1rem` | Padding horizontal do conteúdo do painel do acordeão. |
 | `accordion.content.paddingY` | `--smz-accordion-content-padding-y` | dimension | `0.75rem` | Padding vertical do conteúdo do painel do acordeão. |
 
@@ -995,7 +997,7 @@ Galeria: `accordion`. Tokens: 16.
 
 ### Componente `autoComplete`
 
-Galeria: `auto-complete`. Tokens: 34.
+Galeria: `auto-complete`. Tokens: 37.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1011,6 +1013,9 @@ Galeria: `auto-complete`. Tokens: 34.
 | `autoComplete.field.focus.ringColor` | `--smz-auto-complete-field-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do auto-complete. |
 | `autoComplete.field.invalid.borderColor` | `--smz-auto-complete-field-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do auto-complete inválido. |
 | `autoComplete.field.disabled.opacity` | `--smz-auto-complete-field-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do auto-complete desabilitado. |
+| `autoComplete.field.disabled.background` | `--smz-auto-complete-field-disabled-background` | color | `{autoComplete.field.background}` | Fundo do campo do auto-complete desabilitado. |
+| `autoComplete.field.disabled.color` | `--smz-auto-complete-field-disabled-color` | color | `{autoComplete.field.color}` | Texto do campo do auto-complete desabilitado. |
+| `autoComplete.field.disabled.borderColor` | `--smz-auto-complete-field-disabled-border-color` | color | `{autoComplete.field.borderColor}` | Borda do campo do auto-complete desabilitado. |
 | `autoComplete.placeholder.color` | `--smz-auto-complete-placeholder-color` | color | `{color.fg.subtle}` | Texto do placeholder do auto-complete. |
 | `autoComplete.clear.radius` | `--smz-auto-complete-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do auto-complete. |
 | `autoComplete.clear.color` | `--smz-auto-complete-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do auto-complete. |
@@ -1078,12 +1083,13 @@ Galeria: `block-ui`. Tokens: 3.
 
 ### Componente `button`
 
-Galeria: `button`. Tokens: 77.
+Galeria: `button`. Tokens: 78.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
 | `button.radius` | `--smz-button-radius` | dimension | `{radius.control}` | Raio do botão. |
 | `button.rounded.radius` | `--smz-button-rounded-radius` | dimension | `{radius.pill}` | Raio do botão arredondado (`rounded`). |
+| `button.raised.shadow` | `--smz-button-raised-shadow` | shadow | `0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)` | Sombra do botão elevado (input `raised`). |
 | `button.gap` | `--smz-button-gap` | dimension | `0.5rem` | Espaço entre o ícone e o rótulo do botão. |
 | `button.fontWeight` | `--smz-button-font-weight` | fontWeight | `500` | Peso da fonte do rótulo do botão. |
 | `button.duration` | `--smz-button-duration` | duration | `{duration.default}` | Duração da transição de cor do botão. |
@@ -1319,7 +1325,7 @@ Galeria: `data-view`. Tokens: 3.
 
 ### Componente `datePicker`
 
-Galeria: `date-picker`. Tokens: 71.
+Galeria: `date-picker`. Tokens: 74.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1335,6 +1341,9 @@ Galeria: `date-picker`. Tokens: 71.
 | `datePicker.field.focus.ringColor` | `--smz-date-picker-field-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do date-picker. |
 | `datePicker.field.invalid.borderColor` | `--smz-date-picker-field-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do date-picker inválido. |
 | `datePicker.field.disabled.opacity` | `--smz-date-picker-field-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do date-picker desabilitado. |
+| `datePicker.field.disabled.background` | `--smz-date-picker-field-disabled-background` | color | `{datePicker.field.background}` | Fundo do campo do date-picker desabilitado. |
+| `datePicker.field.disabled.color` | `--smz-date-picker-field-disabled-color` | color | `{datePicker.field.color}` | Texto do campo do date-picker desabilitado. |
+| `datePicker.field.disabled.borderColor` | `--smz-date-picker-field-disabled-border-color` | color | `{datePicker.field.borderColor}` | Borda do campo do date-picker desabilitado. |
 | `datePicker.placeholder.color` | `--smz-date-picker-placeholder-color` | color | `{color.fg.subtle}` | Texto do placeholder do date-picker. |
 | `datePicker.icon.radius` | `--smz-date-picker-icon-radius` | dimension | `{radius.control}` | Raio dos cantos direitos do botão de calendário do date-picker. |
 | `datePicker.icon.color` | `--smz-date-picker-icon-color` | color | `{color.fg.muted}` | Ícone do botão de calendário do date-picker. |
@@ -1399,7 +1408,7 @@ Galeria: `date-picker`. Tokens: 71.
 
 ### Componente `dialog`
 
-Galeria: `dialog`. Tokens: 31.
+Galeria: `dialog`. Tokens: 34.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1415,6 +1424,8 @@ Galeria: `dialog`. Tokens: 31.
 | `dialog.header.paddingX` | `--smz-dialog-header-padding-x` | dimension | `1rem` | Padding horizontal do cabeçalho do dialog. |
 | `dialog.header.paddingY` | `--smz-dialog-header-padding-y` | dimension | `0.75rem` | Padding vertical do cabeçalho do dialog. |
 | `dialog.header.borderColor` | `--smz-dialog-header-border-color` | color | `{color.line.default}` | Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. |
+| `dialog.header.background` | `--smz-dialog-header-background` | color | `transparent` | Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. |
+| `dialog.header.color` | `--smz-dialog-header-color` | color | `{dialog.color}` | Texto (título) do cabeçalho do dialog. |
 | `dialog.title.fontSize` | `--smz-dialog-title-font-size` | dimension | `{text.lg}` | Tamanho de fonte do título do dialog. |
 | `dialog.title.fontWeight` | `--smz-dialog-title-font-weight` | fontWeight | `500` | Peso da fonte do título do dialog. |
 | `dialog.actions.gap` | `--smz-dialog-actions-gap` | dimension | `0.25rem` | Espaço entre os botões de maximizar e fechar do dialog. |
@@ -1422,6 +1433,7 @@ Galeria: `dialog`. Tokens: 31.
 | `dialog.action.color` | `--smz-dialog-action-color` | color | `{color.fg.muted}` | Ícone dos botões de maximizar e fechar do dialog. |
 | `dialog.action.duration` | `--smz-dialog-action-duration` | duration | `{duration.default}` | Duração da transição de cor dos botões de maximizar e fechar do dialog. |
 | `dialog.action.hover.background` | `--smz-dialog-action-hover-background` | color | `{color.surface.3}` | Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. |
+| `dialog.action.hover.color` | `--smz-dialog-action-hover-color` | color | `{dialog.action.color}` | Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. |
 | `dialog.action.focus.ringColor` | `--smz-dialog-action-focus-ring-color` | color | `{color.focus}` | Anel de foco dos botões de maximizar e fechar do dialog. |
 | `dialog.content.padding` | `--smz-dialog-content-padding` | dimension | `1rem` | Padding da área de conteúdo do dialog. |
 | `dialog.footer.gap` | `--smz-dialog-footer-gap` | dimension | `0.5rem` | Espaço entre os botões do rodapé do dialog. |
@@ -1532,7 +1544,7 @@ Galeria: `drawer`. Tokens: 20.
 
 ### Componente `dynamicDialog`
 
-Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 28.
+Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1545,6 +1557,8 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 28.
 | `dynamicDialog.mask.background` | `--smz-dynamic-dialog-mask-background` | color | `rgb(0 0 0 / 0.4)` | Fundo da máscara atrás do diálogo modal do core. |
 | `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem` | Padding do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.gap` | `--smz-dynamic-dialog-header-gap` | dimension | `0.5rem` | Espaço entre o título e as ações do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.background` | `--smz-dynamic-dialog-header-background` | color | `{dialog.header.background}` | Fundo do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.color` | `--smz-dynamic-dialog-header-color` | color | `{dynamicDialog.color}` | Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. |
 | `dynamicDialog.title.fontSize` | `--smz-dynamic-dialog-title-font-size` | dimension | `1.25rem` | Tamanho de fonte do título do diálogo do core. |
 | `dynamicDialog.title.fontWeight` | `--smz-dynamic-dialog-title-font-weight` | fontWeight | `600` | Peso da fonte do título do diálogo do core. |
 | `dynamicDialog.action.size` | `--smz-dynamic-dialog-action-size` | dimension | `2rem` | Largura e altura dos botões do cabeçalho do diálogo do core (minimizar, maximizar, fechar). |
@@ -1554,7 +1568,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 28.
 | `dynamicDialog.action.color` | `--smz-dynamic-dialog-action-color` | color | `{dialog.action.color}` | Ícone dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.duration` | `--smz-dynamic-dialog-action-duration` | duration | `{dialog.action.duration}` | Duração da transição de cor dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.hover.background` | `--smz-dynamic-dialog-action-hover-background` | color | `{dialog.action.hover.background}` | Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. |
-| `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{color.fg.default}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. |
+| `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{color.fg.default}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. |
 | `dynamicDialog.action.focus.outlineColor` | `--smz-dynamic-dialog-action-focus-outline-color` | color | `{dialog.action.focus.ringColor}` | Contorno de foco dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.content.padding` | `--smz-dynamic-dialog-content-padding` | dimension | `1.25rem` | Padding lateral e inferior da área de conteúdo do diálogo do core. |
 | `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core. |
@@ -1797,7 +1811,7 @@ Galeria: `smz-info-date`. Tokens: 8.
 
 ### Componente `input`
 
-Galeria: `input`. Tokens: 21.
+Galeria: `input`. Tokens: 24.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1811,6 +1825,9 @@ Galeria: `input`. Tokens: 21.
 | `input.focus.ringColor` | `--smz-input-focus-ring-color` | color | `{color.focus}` | Anel de foco do campo de texto. |
 | `input.invalid.borderColor` | `--smz-input-invalid-border-color` | color | `{color.danger.default}` | Borda do campo de texto inválido. |
 | `input.disabled.opacity` | `--smz-input-disabled-opacity` | number | `{opacity.disabled}` | Opacidade do campo de texto desabilitado. |
+| `input.disabled.background` | `--smz-input-disabled-background` | color | `{input.background}` | Fundo do campo de texto e da área de texto desabilitados. |
+| `input.disabled.color` | `--smz-input-disabled-color` | color | `{input.color}` | Texto do campo de texto e da área de texto desabilitados. |
+| `input.disabled.borderColor` | `--smz-input-disabled-border-color` | color | `{input.borderColor}` | Borda do campo de texto e da área de texto desabilitados. |
 | `input.sm.height` | `--smz-input-sm-height` | dimension | `{control.height.sm}` | Altura do campo de texto pequeno. |
 | `input.sm.paddingX` | `--smz-input-sm-padding-x` | dimension | `{input.paddingX.sm}` | Padding horizontal do campo de texto pequeno. |
 | `input.sm.fontSize` | `--smz-input-sm-font-size` | dimension | `{text.sm}` | Tamanho de fonte do campo de texto pequeno. |
@@ -1827,7 +1844,7 @@ Galeria: `input`. Tokens: 21.
 
 ### Componente `inputMask`
 
-Galeria: `input-mask`. Tokens: 13.
+Galeria: `input-mask`. Tokens: 16.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1844,12 +1861,15 @@ Galeria: `input-mask`. Tokens: 13.
 | `inputMask.focus.ringColor` | `--smz-input-mask-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo com máscara. |
 | `inputMask.invalid.borderColor` | `--smz-input-mask-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo com máscara quando o controle está inválido e sujo. |
 | `inputMask.disabled.opacity` | `--smz-input-mask-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo com máscara desabilitado. |
+| `inputMask.disabled.background` | `--smz-input-mask-disabled-background` | color | `{inputMask.background}` | Fundo do campo com máscara desabilitado. |
+| `inputMask.disabled.color` | `--smz-input-mask-disabled-color` | color | `{inputMask.color}` | Texto do campo com máscara desabilitado. |
+| `inputMask.disabled.borderColor` | `--smz-input-mask-disabled-border-color` | color | `{inputMask.borderColor}` | Borda do campo com máscara desabilitado. |
 
 <a id="c-input-number"></a>
 
 ### Componente `inputNumber`
 
-Galeria: `input-number`. Tokens: 22.
+Galeria: `input-number`. Tokens: 25.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1865,6 +1885,9 @@ Galeria: `input-number`. Tokens: 22.
 | `inputNumber.focus.borderColor` | `--smz-input-number-focus-border-color` | color | `{input.focus.borderColor}` | Borda do campo numérico em foco. |
 | `inputNumber.focus.ringColor` | `--smz-input-number-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo numérico. |
 | `inputNumber.disabled.opacity` | `--smz-input-number-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo numérico desabilitado. |
+| `inputNumber.disabled.background` | `--smz-input-number-disabled-background` | color | `{inputNumber.background}` | Fundo do campo numérico desabilitado. |
+| `inputNumber.disabled.color` | `--smz-input-number-disabled-color` | color | `{inputNumber.color}` | Texto do campo numérico desabilitado. |
+| `inputNumber.disabled.borderColor` | `--smz-input-number-disabled-border-color` | color | `{inputNumber.borderColor}` | Borda do campo numérico desabilitado. |
 | `inputNumber.clear.size` | `--smz-input-number-clear-size` | dimension | `1.5rem` | Largura e altura do botão de limpar do campo numérico. |
 | `inputNumber.clear.radius` | `--smz-input-number-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do campo numérico. |
 | `inputNumber.clear.color` | `--smz-input-number-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do campo numérico. |
@@ -1880,7 +1903,7 @@ Galeria: `input-number`. Tokens: 22.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 103.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 106.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1942,6 +1965,9 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.menu.horizontal.item.paddingX` | `--smz-layout-menu-horizontal-item-padding-x` | dimension | `1rem` | Espaçamento horizontal interno de um grupo da raiz na barra do menu horizontal. |
 | `layout.menu.horizontal.item.paddingY` | `--smz-layout-menu-horizontal-item-padding-y` | dimension | `0.75rem` | Espaçamento vertical interno de um grupo da raiz na barra do menu horizontal. |
 | `layout.menu.horizontal.item.open.color` | `--smz-layout-menu-horizontal-item-open-color` | color | `{layout.menu.item.color}` | Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. |
+| `layout.menu.horizontal.item.active.background` | `--smz-layout-menu-horizontal-item-active-background` | color | `transparent` | Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. |
+| `layout.menu.horizontal.item.active.indicator.borderWidth` | `--smz-layout-menu-horizontal-item-active-indicator-border-width` | dimension | `0` | Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. |
+| `layout.menu.horizontal.item.active.indicator.borderColor` | `--smz-layout-menu-horizontal-item-active-indicator-border-color` | color | `{layout.menu.item.active.color}` | Cor do indicador do item ativo da raiz no menu horizontal. |
 | `layout.menu.horizontal.submenu.minWidth` | `--smz-layout-menu-horizontal-submenu-min-width` | dimension | `15rem` | Largura mínima do painel de um grupo da raiz no menu horizontal. |
 | `layout.footer.background` | `--smz-layout-footer-background` | color | `transparent` | Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. |
 | `layout.footer.paddingX` | `--smz-layout-footer-padding-x` | dimension | `0` | Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). |
@@ -2180,7 +2206,7 @@ Galeria: `smz-messages`. Tokens: 30.
 
 ### Componente `multiSelect`
 
-Galeria: `multi-select`. Tokens: 44.
+Galeria: `multi-select`. Tokens: 47.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -2197,6 +2223,9 @@ Galeria: `multi-select`. Tokens: 44.
 | `multiSelect.trigger.focus.ringColor` | `--smz-multi-select-trigger-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do multi-select. |
 | `multiSelect.trigger.invalid.borderColor` | `--smz-multi-select-trigger-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do multi-select quando o controle está inválido e sujo. |
 | `multiSelect.trigger.disabled.opacity` | `--smz-multi-select-trigger-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do multi-select desabilitado. |
+| `multiSelect.trigger.disabled.background` | `--smz-multi-select-trigger-disabled-background` | color | `{multiSelect.trigger.background}` | Fundo do campo do multi-select desabilitado. |
+| `multiSelect.trigger.disabled.color` | `--smz-multi-select-trigger-disabled-color` | color | `{multiSelect.trigger.color}` | Texto do campo do multi-select desabilitado. |
+| `multiSelect.trigger.disabled.borderColor` | `--smz-multi-select-trigger-disabled-border-color` | color | `{multiSelect.trigger.borderColor}` | Borda do campo do multi-select desabilitado. |
 | `multiSelect.placeholder.color` | `--smz-multi-select-placeholder-color` | color | `{input.placeholder.color}` | Texto do placeholder do multi-select. |
 | `multiSelect.clear.radius` | `--smz-multi-select-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do multi-select. |
 | `multiSelect.clear.color` | `--smz-multi-select-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do multi-select. |
@@ -2326,7 +2355,7 @@ Galeria: `panel`. Tokens: 23.
 
 ### Componente `password`
 
-Galeria: `password`. Tokens: 26.
+Galeria: `password`. Tokens: 29.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -2343,6 +2372,9 @@ Galeria: `password`. Tokens: 26.
 | `password.focus.ringColor` | `--smz-password-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo de senha. |
 | `password.invalid.borderColor` | `--smz-password-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo de senha quando o controle está inválido e sujo. |
 | `password.disabled.opacity` | `--smz-password-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo de senha desabilitado. |
+| `password.disabled.background` | `--smz-password-disabled-background` | color | `{password.background}` | Fundo do campo de senha desabilitado. |
+| `password.disabled.color` | `--smz-password-disabled-color` | color | `{password.color}` | Texto do campo de senha desabilitado. |
+| `password.disabled.borderColor` | `--smz-password-disabled-border-color` | color | `{password.borderColor}` | Borda do campo de senha desabilitado. |
 | `password.toggle.radius` | `--smz-password-toggle-radius` | dimension | `{radius.control}` | Raio do lado direito do botão que mostra ou oculta a senha. |
 | `password.toggle.color` | `--smz-password-toggle-color` | color | `{color.fg.muted}` | Ícone do botão que mostra ou oculta a senha. |
 | `password.toggle.hover.color` | `--smz-password-toggle-hover-color` | color | `{color.fg.default}` | Ícone do botão que mostra ou oculta a senha sob o ponteiro. |
@@ -2356,6 +2388,44 @@ Galeria: `password`. Tokens: 26.
 | `password.meter.strong.background` | `--smz-password-meter-strong-background` | color | `{color.success.default}` | Preenchimento do medidor de força para senha forte. |
 | `password.label.color` | `--smz-password-label-color` | color | `{color.fg.muted}` | Texto do rótulo abaixo do medidor de força da senha. |
 | `password.label.fontSize` | `--smz-password-label-font-size` | dimension | `{text.xs}` | Tamanho de fonte do rótulo abaixo do medidor de força da senha. |
+
+<a id="c-order-list"></a>
+
+### Componente `orderList`
+
+Galeria: `order-list`. Tokens: 29.
+
+| Caminho | Variável CSS | Tipo | Padrão | Descrição |
+|---|---|---|---|---|
+| `orderList.gap` | `--smz-order-list-gap` | dimension | `0.75rem` | Espaço entre os botões de ordem e a lista do order-list. |
+| `orderList.fontSize` | `--smz-order-list-font-size` | dimension | `{text.md}` | Tamanho de fonte do order-list. |
+| `orderList.color` | `--smz-order-list-color` | color | `{color.fg.default}` | Texto do order-list. |
+| `orderList.disabled.opacity` | `--smz-order-list-disabled-opacity` | number | `{opacity.disabled}` | Opacidade do order-list desabilitado. |
+| `orderList.list.radius` | `--smz-order-list-list-radius` | dimension | `{radius.control}` | Raio da lista do order-list. |
+| `orderList.list.background` | `--smz-order-list-list-background` | color | `{color.surface.1}` | Fundo da lista do order-list. |
+| `orderList.list.borderColor` | `--smz-order-list-list-border-color` | color | `{color.line.default}` | Borda da lista do order-list. |
+| `orderList.header.paddingX` | `--smz-order-list-header-padding-x` | dimension | `0.75rem` | Padding horizontal do cabeçalho do order-list. |
+| `orderList.header.paddingY` | `--smz-order-list-header-padding-y` | dimension | `0.5rem` | Padding vertical do cabeçalho do order-list. |
+| `orderList.header.fontWeight` | `--smz-order-list-header-font-weight` | fontWeight | `500` | Peso da fonte do cabeçalho do order-list. |
+| `orderList.header.background` | `--smz-order-list-header-background` | color | `{color.surface.3}` | Fundo do cabeçalho do order-list. |
+| `orderList.header.borderColor` | `--smz-order-list-header-border-color` | color | `{color.line.default}` | Divisor abaixo do cabeçalho do order-list. |
+| `orderList.items.padding` | `--smz-order-list-items-padding` | dimension | `0.25rem` | Padding da área de itens do order-list. |
+| `orderList.item.radius` | `--smz-order-list-item-radius` | dimension | `{radius.control}` | Raio do item do order-list. |
+| `orderList.item.paddingX` | `--smz-order-list-item-padding-x` | dimension | `0.75rem` | Padding horizontal do item do order-list. |
+| `orderList.item.paddingY` | `--smz-order-list-item-padding-y` | dimension | `0.5rem` | Padding vertical do item do order-list. |
+| `orderList.item.hover.background` | `--smz-order-list-item-hover-background` | color | `{color.surface.3}` | Fundo do item do order-list sob o ponteiro. |
+| `orderList.item.selected.background` | `--smz-order-list-item-selected-background` | color | `color-mix(in srgb, {color.primary.default} 10%, transparent)` | Fundo do item selecionado do order-list. |
+| `orderList.item.selected.color` | `--smz-order-list-item-selected-color` | color | `{color.primary.default}` | Texto do item selecionado do order-list. |
+| `orderList.item.focus.ringColor` | `--smz-order-list-item-focus-ring-color` | color | `{color.focus}` | Anel de foco do item do order-list. |
+| `orderList.controls.gap` | `--smz-order-list-controls-gap` | dimension | `0.5rem` | Espaço entre os botões de ordem do order-list. |
+| `orderList.button.height` | `--smz-order-list-button-height` | dimension | `2rem` | Altura do botão de ordem do order-list. |
+| `orderList.button.width` | `--smz-order-list-button-width` | dimension | `2.5rem` | Largura do botão de ordem do order-list. |
+| `orderList.button.radius` | `--smz-order-list-button-radius` | dimension | `{radius.control}` | Raio do botão de ordem do order-list. |
+| `orderList.button.color` | `--smz-order-list-button-color` | color | `{color.fg.default}` | Seta do botão de ordem do order-list. |
+| `orderList.button.borderColor` | `--smz-order-list-button-border-color` | color | `{color.line.strong}` | Borda do botão de ordem do order-list. |
+| `orderList.button.hover.background` | `--smz-order-list-button-hover-background` | color | `{color.surface.3}` | Fundo do botão de ordem do order-list sob o ponteiro. |
+| `orderList.button.focus.ringColor` | `--smz-order-list-button-focus-ring-color` | color | `{color.focus}` | Anel de foco do botão de ordem do order-list. |
+| `orderList.button.disabled.opacity` | `--smz-order-list-button-disabled-opacity` | number | `0.4` | Opacidade do botão de ordem desabilitado do order-list. |
 
 <a id="c-pick-list"></a>
 
@@ -2472,7 +2542,7 @@ Galeria: `radio-button`. Tokens: 17.
 
 ### Componente `select`
 
-Galeria: `select`. Tokens: 37.
+Galeria: `select`. Tokens: 40.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -2489,6 +2559,9 @@ Galeria: `select`. Tokens: 37.
 | `select.trigger.focus.ringColor` | `--smz-select-trigger-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do select. |
 | `select.trigger.invalid.borderColor` | `--smz-select-trigger-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do select quando o controle está inválido e sujo. |
 | `select.trigger.disabled.opacity` | `--smz-select-trigger-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do select desabilitado. |
+| `select.trigger.disabled.background` | `--smz-select-trigger-disabled-background` | color | `{select.trigger.background}` | Fundo do campo do select desabilitado. |
+| `select.trigger.disabled.color` | `--smz-select-trigger-disabled-color` | color | `{select.trigger.color}` | Texto do campo do select desabilitado. |
+| `select.trigger.disabled.borderColor` | `--smz-select-trigger-disabled-border-color` | color | `{select.trigger.borderColor}` | Borda do campo do select desabilitado. |
 | `select.placeholder.color` | `--smz-select-placeholder-color` | color | `{input.placeholder.color}` | Texto do placeholder do select. |
 | `select.clear.radius` | `--smz-select-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do select. |
 | `select.clear.color` | `--smz-select-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do select. |
@@ -2683,12 +2756,13 @@ Galeria: `smz-tables`. Tokens: 80.
 
 ### Componente `tabs`
 
-Galeria: `tabs`. Tokens: 16.
+Galeria: `tabs`. Tokens: 21.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
 | `tabs.color` | `--smz-tabs-color` | color | `{color.fg.default}` | Texto das abas e dos seus painéis. |
 | `tabs.list.borderColor` | `--smz-tabs-list-border-color` | color | `{color.line.default}` | Linha abaixo da lista de abas. |
+| `tabs.list.background` | `--smz-tabs-list-background` | color | `transparent` | Fundo da lista de abas. |
 | `tabs.tab.gap` | `--smz-tabs-tab-gap` | dimension | `0.5rem` | Espaço entre o ícone e o rótulo da aba. |
 | `tabs.tab.paddingX` | `--smz-tabs-tab-padding-x` | dimension | `1rem` | Padding horizontal da aba. |
 | `tabs.tab.paddingY` | `--smz-tabs-tab-padding-y` | dimension | `0.75rem` | Padding vertical da aba. |
@@ -2696,10 +2770,14 @@ Galeria: `tabs`. Tokens: 16.
 | `tabs.tab.fontWeight` | `--smz-tabs-tab-font-weight` | fontWeight | `500` | Peso da fonte da aba. |
 | `tabs.tab.color` | `--smz-tabs-tab-color` | color | `{color.fg.muted}` | Texto da aba inativa. |
 | `tabs.tab.borderColor` | `--smz-tabs-tab-border-color` | color | `transparent` | Linha sob a aba inativa. |
+| `tabs.tab.borderWidth` | `--smz-tabs-tab-border-width` | dimension | `2px` | Espessura da linha sob a aba (a barra da aba ativa). |
+| `tabs.tab.background` | `--smz-tabs-tab-background` | color | `transparent` | Fundo da aba inativa. |
 | `tabs.tab.duration` | `--smz-tabs-tab-duration` | duration | `{duration.default}` | Duração da transição de cor da aba. |
 | `tabs.tab.hover.color` | `--smz-tabs-tab-hover-color` | color | `{color.fg.default}` | Texto da aba inativa sob o ponteiro. |
+| `tabs.tab.hover.background` | `--smz-tabs-tab-hover-background` | color | `transparent` | Fundo da aba inativa sob o ponteiro. |
 | `tabs.tab.active.color` | `--smz-tabs-tab-active-color` | color | `{color.primary.default}` | Texto da aba ativa. |
 | `tabs.tab.active.borderColor` | `--smz-tabs-tab-active-border-color` | color | `{color.primary.default}` | Linha sob a aba ativa. |
+| `tabs.tab.active.background` | `--smz-tabs-tab-active-background` | color | `transparent` | Fundo da aba ativa. |
 | `tabs.tab.focus.ringColor` | `--smz-tabs-tab-focus-ring-color` | color | `{color.focus}` | Anel de foco da aba. |
 | `tabs.tab.disabled.opacity` | `--smz-tabs-tab-disabled-opacity` | number | `{opacity.disabled}` | Opacidade da aba desabilitada. |
 | `tabs.panels.padding` | `--smz-tabs-panels-padding` | dimension | `1rem` | Espaço entre a lista de abas e o conteúdo do painel. |
@@ -3027,7 +3105,7 @@ Galeria: `tooltip`. Tokens: 41.
 
 ### Componente `tree`
 
-Galeria: `tree`. Tokens: 44.
+Galeria: `tree`, `smz-trees`. Tokens: 48.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -3040,6 +3118,10 @@ Galeria: `tree`. Tokens: 44.
 | `tree.loading.background` | `--smz-tree-loading-background` | color | `color-mix(in srgb, {color.surface.1} 70%, transparent)` | Véu sobre a árvore em carregamento. |
 | `tree.loading.icon.fontSize` | `--smz-tree-loading-icon-font-size` | dimension | `{text.xl}` | Tamanho do ícone de carregamento da árvore. |
 | `tree.header.margin` | `--smz-tree-header-margin` | dimension | `0.5rem` | Espaço abaixo do cabeçalho da árvore. |
+| `tree.header.title.fontSize` | `--smz-tree-header-title-font-size` | dimension | `1.0625rem` | Tamanho de fonte do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.fontWeight` | `--smz-tree-header-title-font-weight` | fontWeight | `700` | Peso da fonte do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.color` | `--smz-tree-header-title-color` | color | `{color.fg.default}` | Cor do título do cabeçalho do smz-ui-tree. |
+| `tree.header.title.margin` | `--smz-tree-header-title-margin` | dimension | `0.5rem` | Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). |
 | `tree.footer.margin` | `--smz-tree-footer-margin` | dimension | `0.5rem` | Espaço acima do rodapé da árvore. |
 | `tree.filter.margin` | `--smz-tree-filter-margin` | dimension | `0.5rem` | Espaço abaixo do filtro da árvore. |
 | `tree.filter.field.height` | `--smz-tree-filter-field-height` | dimension | `{control.height.sm}` | Altura do campo de filtro da árvore. |
@@ -3080,7 +3162,7 @@ Galeria: `tree`. Tokens: 44.
 
 ### Componente `treeSelect`
 
-Galeria: `tree-select`. Tokens: 34.
+Galeria: `tree-select`. Tokens: 37.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -3097,6 +3179,9 @@ Galeria: `tree-select`. Tokens: 34.
 | `treeSelect.trigger.focus.ringColor` | `--smz-tree-select-trigger-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo e do filtro do tree-select. |
 | `treeSelect.trigger.invalid.borderColor` | `--smz-tree-select-trigger-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do tree-select quando o controle está inválido e sujo. |
 | `treeSelect.trigger.disabled.opacity` | `--smz-tree-select-trigger-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do tree-select desabilitado. |
+| `treeSelect.trigger.disabled.background` | `--smz-tree-select-trigger-disabled-background` | color | `{treeSelect.trigger.background}` | Fundo do campo do tree-select desabilitado. |
+| `treeSelect.trigger.disabled.color` | `--smz-tree-select-trigger-disabled-color` | color | `{treeSelect.trigger.color}` | Texto do campo do tree-select desabilitado. |
+| `treeSelect.trigger.disabled.borderColor` | `--smz-tree-select-trigger-disabled-border-color` | color | `{treeSelect.trigger.borderColor}` | Borda do campo do tree-select desabilitado. |
 | `treeSelect.placeholder.color` | `--smz-tree-select-placeholder-color` | color | `{input.placeholder.color}` | Texto do placeholder do tree-select. |
 | `treeSelect.clear.radius` | `--smz-tree-select-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do tree-select. |
 | `treeSelect.clear.color` | `--smz-tree-select-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do tree-select. |

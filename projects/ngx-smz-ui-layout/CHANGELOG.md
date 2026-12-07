@@ -6,6 +6,15 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+[21.11.0] - 2026-12-07
+
+Sai junto com `@ngx-smz/ui-kit` `21.11.0` e `@ngx-smz/core` `21.11.0`. Os peers `@ngx-smz/ui-kit` e `@ngx-smz/core` passam a `>=21.11.0 <22.0.0`.
+
+### Adicionado
+
+- **Indicador e fundo do item ativo no menu horizontal** do `<app-layout>`: o item ativo da raiz (grupo da rota ativa, ou item da raiz que é a rota) ganha um traço na largura do item, encostado na base da barra, com `layout.menu.horizontal.item.active.indicator.borderWidth` (padrão `0`, sem indicador) e `layout.menu.horizontal.item.active.indicator.borderColor` (padrão `{layout.menu.item.active.color}`), e fundo com `layout.menu.horizontal.item.active.background` (padrão `transparent`; sob o ponteiro vale `layout.menu.item.hover.background`). Para o visual do `new-athena`: `indicator.borderWidth: '2px'`. Sem mudança visível com o padrão (smarza/ng-smz#149).
+- Galeria: cena `horizontal-active-indicator` na entrada `layout-menu` (smarza/ng-smz#149).
+
 [21.10.1] - 2026-12-01
 
 Documentação para agentes de IA, sem mudança em runtime. Sai junto com `@ngx-smz/core` `21.10.3` e `@ngx-smz/ui-kit` `21.10.1` (smarza/ng-smz#125).

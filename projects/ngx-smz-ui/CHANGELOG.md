@@ -6,6 +6,28 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.11.0] - 2026-12-07
+
+Sai junto com `@ngx-smz/ui-kit` `21.11.0` e `@ngx-smz/layout` `21.11.0`. O peer `@ngx-smz/ui-kit` passa a `>=21.11.0 <22.0.0`: o core usa o template de item do `ui-select-button` e tokens novos do kit. Mudanças visíveis: o campo de texto com botão (smarza/ng-smz#152) e o título do cabeçalho do `smz-ui-tree` (smarza/ng-smz#151).
+
+### Adicionado
+
+- **Diálogo dinâmico**: `dynamicDialog.header.background` (padrão `{dialog.header.background}`) e `dynamicDialog.header.color` (padrão `{dynamicDialog.color}`, a cor que o título já herdava). Para um cabeçalho escuro nos diálogos do core: `dynamicDialog.header.background`, `dynamicDialog.header.color`, os tokens `dialog.action.*` do kit (cor e fundo dos botões do cabeçalho) e `dynamicDialog.action.hover.color`, que mantém o padrão `{color.fg.default}` e não segue `dialog.action.hover.color` (smarza/ng-smz#142).
+- **Campo de texto com botão**: `textButton(...).setSeverity('primary' | 'secondary' | 'danger' | 'success' | 'warning')` (`SmzTextButtonControl.severity`), padrão `primary` (smarza/ng-smz#152).
+- Galeria do design system: cenas `accordion/disabled` (smarza/ng-smz#140), `button/raised` (smarza/ng-smz#141), `select-button/item-template` (smarza/ng-smz#156), `smz-trees/header-solid` (smarza/ng-smz#151), `smz-forms/text-button` (smarza/ng-smz#152) e entrada `order-list` (`default`, `selection`, `disabled`, `no-controls`; smarza/ng-smz#143).
+
+### Alterado (mudança visível)
+
+- **Campo de texto com botão (`textButton(...)`)**: o botão volta à cor primária e fica na mesma linha do campo, alinhado e com a mesma altura. Na `21.10.x` ele saía amarelo (`styleClass="p-button-warn"` fixo no template) e 10,5px abaixo do campo (um `mt-3` que sobrou da versão PrimeNG); antes da migração era primário. Para outra cor, use `setSeverity(...)` (smarza/ng-smz#152).
+- **Título do cabeçalho do `smz-ui-tree`**: deixa de ser um `<h3>` e não herda mais o estilo global de heading do app. É um `div` com `role="heading" aria-level="3"` e `data-smz-part="title"`, com tamanho, peso, cor e margem pelos tokens `tree.header.title.fontSize` (`1.0625rem`), `tree.header.title.fontWeight` (`700`), `tree.header.title.color` (`{color.fg.default}`) e `tree.header.title.margin` (`0.5rem`, o `m-2` que o `h3` já declarava). O que muda é o tamanho: o título não segue mais o `h3` global do app (no issue, 24,5px) e fica em 17px; a margem continua 8px em volta e o peso, negrito. Um app que estilizava `h3` com outro peso ou outra cor deixa de afetar o título. Na galeria do demos, onde o `h3` global tinha margem `1.5rem 0 0.5rem` e peso 600, a referência visual do `smz-trees` muda. Para o tamanho antigo, defina os tokens no tema (smarza/ng-smz#151).
+
+### Corrigido
+
+- **Botões do cabeçalho do `smz-ui-tree`** (customizados, expandir/colapsar nó e árvore, selecionar tudo/limpar) recebem `rounded`, `variant` e `severity` do `smzButton` em vez de classes `p-button-*` em `styleClass`. `buttonType` (`rounded|square` + `filled|outlined|borderless`) e `color` do builder voltam a valer quando o tema define outro padrão de botão (`defaults.button`) (smarza/ng-smz#151).
+- **Painel de notificações**: o seletor de pasta volta a mostrar o ícone e a contagem de cada pasta (mostrava `fa-solid fa-inbox` como texto). O nome acessível de cada opção é o nome da pasta com a contagem ("Caixa de Entrada (4)"), por um texto `sr-only` no template (smarza/ng-smz#156).
+- **Sino de notificações ao recarregar a página**: `SmzNotificationsService.init()` carrega as notificações uma vez na hora quando a sessão já está autenticada na inicialização, e o sino aparece sem esperar o primeiro `updateRate`. Sem sessão, a carga continua só com `LocalLoginSuccess`/`RemoteLoginSuccess` e o intervalo. Apps que despacham `NotificationsUiActions.LoadAll` no inicializador como contorno podem retirá-lo (smarza/ng-smz#147).
+- **`smz-ui-chart` criado fora do documento** (diretiva estrutural, `ng-template`, aba ainda não ligada) não recebe mais cor vazia do estilo computado. Até o host entrar no documento vale o padrão do Chart.js; nesse momento o componente relê as cores dos tokens `chart.*` e redesenha sem animação (`syncThemeColors()`) (smarza/ng-smz#145).
+
 [21.10.7] - 2026-12-05
 
 Cursor de mão só nas linhas da tabela que têm ação. Só o core muda (smarza/ng-smz#153).

@@ -58,7 +58,7 @@ export interface SmzAutoCompleteSelectEvent {
         autocomplete="off"
         aria-autocomplete="list"
         data-smz-part="field"
-        class="h-ui-auto-complete-field w-full min-w-0 rounded-ui-auto-complete-field border border-ui-auto-complete-field bg-ui-auto-complete-field px-ui-auto-complete-field-x font-ui text-ui-auto-complete-field-size text-ui-auto-complete-field transition-colors duration-ui-auto-complete-field placeholder:text-ui-auto-complete-placeholder focus:outline-none focus:border-ui-auto-complete-field-focus focus:ring-1 focus:ring-ui-auto-complete-field-focus disabled:cursor-not-allowed disabled:opacity-ui-auto-complete-field-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-auto-complete-field-invalid"
+        class="h-ui-auto-complete-field w-full min-w-0 rounded-ui-auto-complete-field border border-ui-auto-complete-field bg-ui-auto-complete-field px-ui-auto-complete-field-x font-ui text-ui-auto-complete-field-size text-ui-auto-complete-field transition-colors duration-ui-auto-complete-field placeholder:text-ui-auto-complete-placeholder focus:outline-none focus:border-ui-auto-complete-field-focus focus:ring-1 focus:ring-ui-auto-complete-field-focus disabled:cursor-not-allowed disabled:opacity-ui-auto-complete-field-disabled disabled:border-ui-auto-complete-field-disabled disabled:bg-ui-auto-complete-field-disabled disabled:text-ui-auto-complete-field-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-auto-complete-field-invalid"
         [class]="dropdown() ? 'pr-10' : ''"
         [attr.id]="inputId() || null"
         [attr.placeholder]="placeholder() || null"

@@ -8,6 +8,7 @@ export const KIT_OVERLAYS_LOADERS: Record<string, SmzGalleryLoader> = {
   'date-picker': () => import('../entries/kit/date-picker.entry').then((m) => m.DatePickerGalleryEntryComponent),
   listbox: () => import('../entries/kit/listbox.entry').then((m) => m.ListboxGalleryEntryComponent),
   'pick-list': () => import('../entries/kit/pick-list.entry').then((m) => m.PickListGalleryEntryComponent),
+  'order-list': () => import('../entries/kit/order-list.entry').then((m) => m.OrderListGalleryEntryComponent),
   menu: () => import('../entries/kit/menu.entry').then((m) => m.MenuGalleryEntryComponent),
   popover: () => import('../entries/kit/popover.entry').then((m) => m.PopoverGalleryEntryComponent),
   tooltip: () => import('../entries/kit/tooltip.entry').then((m) => m.TooltipGalleryEntryComponent),

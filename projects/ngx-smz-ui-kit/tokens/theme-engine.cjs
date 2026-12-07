@@ -58,6 +58,8 @@ module.exports = __toCommonJS(stdin_exports);
 // projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/gallery-entries.ts
 var SMZ_TOKEN_GALLERY_ENTRIES = {
   "table": ["smz-tables"],
+  // `tree.header.title.*` só aparece no cabeçalho do `smz-ui-tree` do core.
+  "tree": ["tree", "smz-trees"],
   "tree-with-details": ["smz-tree-with-details"],
   "dynamic-dialog": ["smz-dialogs", "smz-ui-guides", "smz-export-dialog"],
   "form": ["smz-forms"],
@@ -193,6 +195,9 @@ var ACCORDION_TOKENS = {
     },
     icon: {
       color: color("{color.fg.muted}", "Seta do cabeçalho do acordeão.")
+    },
+    disabled: {
+      opacity: number("{opacity.disabled}", "Opacidade do cabeçalho do painel desabilitado do acordeão.")
     }
   },
   content: {
@@ -220,7 +225,10 @@ var AUTO_COMPLETE_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do auto-complete inválido.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do auto-complete desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do auto-complete desabilitado."),
+      background: color("{autoComplete.field.background}", "Fundo do campo do auto-complete desabilitado."),
+      color: color("{autoComplete.field.color}", "Texto do campo do auto-complete desabilitado."),
+      borderColor: color("{autoComplete.field.borderColor}", "Borda do campo do auto-complete desabilitado.")
     }
   },
   placeholder: {
@@ -335,6 +343,12 @@ var BUTTON_TOKENS = {
   radius: dimension("{radius.control}", "Raio do botão."),
   rounded: {
     radius: dimension("{radius.pill}", "Raio do botão arredondado (`rounded`).")
+  },
+  raised: {
+    shadow: shadow(
+      "0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)",
+      "Sombra do botão elevado (input `raised`)."
+    )
   },
   gap: dimension("0.5rem", "Espaço entre o ícone e o rótulo do botão."),
   fontWeight: fontWeight("500", "Peso da fonte do rótulo do botão."),
@@ -581,7 +595,10 @@ var DATE_PICKER_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do date-picker inválido.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do date-picker desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do date-picker desabilitado."),
+      background: color("{datePicker.field.background}", "Fundo do campo do date-picker desabilitado."),
+      color: color("{datePicker.field.color}", "Texto do campo do date-picker desabilitado."),
+      borderColor: color("{datePicker.field.borderColor}", "Borda do campo do date-picker desabilitado.")
     }
   },
   placeholder: {
@@ -717,7 +734,9 @@ var DIALOG_TOKENS = {
     gap: dimension("1rem", "Espaço entre o título e as ações do cabeçalho do dialog."),
     paddingX: dimension("1rem", "Padding horizontal do cabeçalho do dialog."),
     paddingY: dimension("0.75rem", "Padding vertical do cabeçalho do dialog."),
-    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`.")
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`."),
+    background: color("transparent", "Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`."),
+    color: color("{dialog.color}", "Texto (título) do cabeçalho do dialog.")
   },
   title: {
     fontSize: dimension("{text.lg}", "Tamanho de fonte do título do dialog."),
@@ -731,7 +750,8 @@ var DIALOG_TOKENS = {
     color: color("{color.fg.muted}", "Ícone dos botões de maximizar e fechar do dialog."),
     duration: duration("{duration.default}", "Duração da transição de cor dos botões de maximizar e fechar do dialog."),
     hover: {
-      background: color("{color.surface.3}", "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro.")
+      background: color("{color.surface.3}", "Fundo dos botões de maximizar e fechar do dialog sob o ponteiro."),
+      color: color("{dialog.action.color}", "Ícone dos botões de maximizar e fechar do dialog sob o ponteiro.")
     },
     focus: {
       ringColor: color("{color.focus}", "Anel de foco dos botões de maximizar e fechar do dialog.")
@@ -902,7 +922,9 @@ var DYNAMIC_DIALOG_TOKENS = {
   },
   header: {
     padding: dimension("1.25rem", "Padding do cabeçalho do diálogo do core."),
-    gap: dimension("0.5rem", "Espaço entre o título e as ações do cabeçalho do diálogo do core.")
+    gap: dimension("0.5rem", "Espaço entre o título e as ações do cabeçalho do diálogo do core."),
+    background: color("{dialog.header.background}", "Fundo do cabeçalho do diálogo do core."),
+    color: color("{dynamicDialog.color}", "Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`.")
   },
   title: {
     fontSize: dimension("1.25rem", "Tamanho de fonte do título do diálogo do core."),
@@ -917,7 +939,7 @@ var DYNAMIC_DIALOG_TOKENS = {
     duration: duration("{dialog.action.duration}", "Duração da transição de cor dos botões do cabeçalho do diálogo do core."),
     hover: {
       background: color("{dialog.action.hover.background}", "Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro."),
-      color: color("{color.fg.default}", "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro.")
+      color: color("{color.fg.default}", "Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também.")
     },
     focus: {
       outlineColor: color("{dialog.action.focus.ringColor}", "Contorno de foco dos botões do cabeçalho do diálogo do core.")
@@ -1275,7 +1297,10 @@ var INPUT_TOKENS = {
     borderColor: color("{color.danger.default}", "Borda do campo de texto inválido.")
   },
   disabled: {
-    opacity: number("{opacity.disabled}", "Opacidade do campo de texto desabilitado.")
+    opacity: number("{opacity.disabled}", "Opacidade do campo de texto desabilitado."),
+    background: color("{input.background}", "Fundo do campo de texto e da área de texto desabilitados."),
+    color: color("{input.color}", "Texto do campo de texto e da área de texto desabilitados."),
+    borderColor: color("{input.borderColor}", "Borda do campo de texto e da área de texto desabilitados.")
   },
   sm: {
     height: dimension("{control.height.sm}", "Altura do campo de texto pequeno."),
@@ -1319,7 +1344,10 @@ var INPUT_MASK_TOKENS = {
     borderColor: color("{input.invalid.borderColor}", "Borda do campo com máscara quando o controle está inválido e sujo.")
   },
   disabled: {
-    opacity: number("{input.disabled.opacity}", "Opacidade do campo com máscara desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo com máscara desabilitado."),
+    background: color("{inputMask.background}", "Fundo do campo com máscara desabilitado."),
+    color: color("{inputMask.color}", "Texto do campo com máscara desabilitado."),
+    borderColor: color("{inputMask.borderColor}", "Borda do campo com máscara desabilitado.")
   }
 };
 
@@ -1341,7 +1369,10 @@ var INPUT_NUMBER_TOKENS = {
     ringColor: color("{input.focus.ringColor}", "Anel de foco do campo numérico.")
   },
   disabled: {
-    opacity: number("{input.disabled.opacity}", "Opacidade do campo numérico desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo numérico desabilitado."),
+    background: color("{inputNumber.background}", "Fundo do campo numérico desabilitado."),
+    color: color("{inputNumber.color}", "Texto do campo numérico desabilitado."),
+    borderColor: color("{inputNumber.borderColor}", "Borda do campo numérico desabilitado.")
   },
   clear: {
     size: dimension("1.5rem", "Largura e altura do botão de limpar do campo numérico."),
@@ -1500,6 +1531,19 @@ var LAYOUT_TOKENS = {
             "{layout.menu.item.color}",
             "Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa."
           )
+        },
+        active: {
+          background: color(
+            "transparent",
+            "Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover."
+          ),
+          indicator: {
+            borderWidth: dimension(
+              "0",
+              "Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`."
+            ),
+            borderColor: color("{layout.menu.item.active.color}", "Cor do indicador do item ativo da raiz no menu horizontal.")
+          }
         }
       },
       submenu: {
@@ -1834,7 +1878,10 @@ var MULTI_SELECT_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do multi-select quando o controle está inválido e sujo.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado."),
+      background: color("{multiSelect.trigger.background}", "Fundo do campo do multi-select desabilitado."),
+      color: color("{multiSelect.trigger.color}", "Texto do campo do multi-select desabilitado."),
+      borderColor: color("{multiSelect.trigger.borderColor}", "Borda do campo do multi-select desabilitado.")
     }
   },
   placeholder: {
@@ -2063,7 +2110,10 @@ var PASSWORD_TOKENS = {
     borderColor: color("{input.invalid.borderColor}", "Borda do campo de senha quando o controle está inválido e sujo.")
   },
   disabled: {
-    opacity: number("{input.disabled.opacity}", "Opacidade do campo de senha desabilitado.")
+    opacity: number("{input.disabled.opacity}", "Opacidade do campo de senha desabilitado."),
+    background: color("{password.background}", "Fundo do campo de senha desabilitado."),
+    color: color("{password.color}", "Texto do campo de senha desabilitado."),
+    borderColor: color("{password.borderColor}", "Borda do campo de senha desabilitado.")
   },
   toggle: {
     radius: dimension("{radius.control}", "Raio do lado direito do botão que mostra ou oculta a senha."),
@@ -2093,6 +2143,65 @@ var PASSWORD_TOKENS = {
   label: {
     color: color("{color.fg.muted}", "Texto do rótulo abaixo do medidor de força da senha."),
     fontSize: dimension("{text.xs}", "Tamanho de fonte do rótulo abaixo do medidor de força da senha.")
+  }
+};
+
+// projects/ngx-smz-ui-kit/src/lib/theme/catalog/components/order-list.ts
+var ORDER_LIST_TOKENS = {
+  gap: dimension("0.75rem", "Espaço entre os botões de ordem e a lista do order-list."),
+  fontSize: dimension("{text.md}", "Tamanho de fonte do order-list."),
+  color: color("{color.fg.default}", "Texto do order-list."),
+  disabled: {
+    opacity: number("{opacity.disabled}", "Opacidade do order-list desabilitado.")
+  },
+  list: {
+    radius: dimension("{radius.control}", "Raio da lista do order-list."),
+    background: color("{color.surface.1}", "Fundo da lista do order-list."),
+    borderColor: color("{color.line.default}", "Borda da lista do order-list.")
+  },
+  header: {
+    paddingX: dimension("0.75rem", "Padding horizontal do cabeçalho do order-list."),
+    paddingY: dimension("0.5rem", "Padding vertical do cabeçalho do order-list."),
+    fontWeight: fontWeight("500", "Peso da fonte do cabeçalho do order-list."),
+    background: color("{color.surface.3}", "Fundo do cabeçalho do order-list."),
+    borderColor: color("{color.line.default}", "Divisor abaixo do cabeçalho do order-list.")
+  },
+  items: {
+    padding: dimension("0.25rem", "Padding da área de itens do order-list.")
+  },
+  item: {
+    radius: dimension("{radius.control}", "Raio do item do order-list."),
+    paddingX: dimension("0.75rem", "Padding horizontal do item do order-list."),
+    paddingY: dimension("0.5rem", "Padding vertical do item do order-list."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do item do order-list sob o ponteiro.")
+    },
+    selected: {
+      background: color(alpha("{color.primary.default}", 10), "Fundo do item selecionado do order-list."),
+      color: color("{color.primary.default}", "Texto do item selecionado do order-list.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do item do order-list.")
+    }
+  },
+  controls: {
+    gap: dimension("0.5rem", "Espaço entre os botões de ordem do order-list.")
+  },
+  button: {
+    height: dimension("2rem", "Altura do botão de ordem do order-list."),
+    width: dimension("2.5rem", "Largura do botão de ordem do order-list."),
+    radius: dimension("{radius.control}", "Raio do botão de ordem do order-list."),
+    color: color("{color.fg.default}", "Seta do botão de ordem do order-list."),
+    borderColor: color("{color.line.strong}", "Borda do botão de ordem do order-list."),
+    hover: {
+      background: color("{color.surface.3}", "Fundo do botão de ordem do order-list sob o ponteiro.")
+    },
+    focus: {
+      ringColor: color("{color.focus}", "Anel de foco do botão de ordem do order-list.")
+    },
+    disabled: {
+      opacity: number("0.4", "Opacidade do botão de ordem desabilitado do order-list.")
+    }
   }
 };
 
@@ -2244,7 +2353,10 @@ var SELECT_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do select quando o controle está inválido e sujo.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado."),
+      background: color("{select.trigger.background}", "Fundo do campo do select desabilitado."),
+      color: color("{select.trigger.color}", "Texto do campo do select desabilitado."),
+      borderColor: color("{select.trigger.borderColor}", "Borda do campo do select desabilitado.")
     }
   },
   placeholder: {
@@ -2528,7 +2640,8 @@ var TABLE_TOKENS = {
 var TABS_TOKENS = {
   color: color("{color.fg.default}", "Texto das abas e dos seus painéis."),
   list: {
-    borderColor: color("{color.line.default}", "Linha abaixo da lista de abas.")
+    borderColor: color("{color.line.default}", "Linha abaixo da lista de abas."),
+    background: color("transparent", "Fundo da lista de abas.")
   },
   tab: {
     gap: dimension("0.5rem", "Espaço entre o ícone e o rótulo da aba."),
@@ -2538,13 +2651,17 @@ var TABS_TOKENS = {
     fontWeight: fontWeight("500", "Peso da fonte da aba."),
     color: color("{color.fg.muted}", "Texto da aba inativa."),
     borderColor: color("transparent", "Linha sob a aba inativa."),
+    borderWidth: dimension("2px", "Espessura da linha sob a aba (a barra da aba ativa)."),
+    background: color("transparent", "Fundo da aba inativa."),
     duration: duration("{duration.default}", "Duração da transição de cor da aba."),
     hover: {
-      color: color("{color.fg.default}", "Texto da aba inativa sob o ponteiro.")
+      color: color("{color.fg.default}", "Texto da aba inativa sob o ponteiro."),
+      background: color("transparent", "Fundo da aba inativa sob o ponteiro.")
     },
     active: {
       color: color("{color.primary.default}", "Texto da aba ativa."),
-      borderColor: color("{color.primary.default}", "Linha sob a aba ativa.")
+      borderColor: color("{color.primary.default}", "Linha sob a aba ativa."),
+      background: color("transparent", "Fundo da aba ativa.")
     },
     focus: {
       ringColor: color("{color.focus}", "Anel de foco da aba.")
@@ -3039,7 +3156,17 @@ var TREE_TOKENS = {
     }
   },
   header: {
-    margin: dimension("0.5rem", "Espaço abaixo do cabeçalho da árvore.")
+    margin: dimension("0.5rem", "Espaço abaixo do cabeçalho da árvore."),
+    /**
+     * Título do cabeçalho do `smz-ui-tree` (@ngx-smz/core). Os padrões seguem o `<h3 class="m-2">` que o título era antes
+     * (margem `m-2`, negrito), sem depender do estilo global de heading do app.
+     */
+    title: {
+      fontSize: dimension("1.0625rem", "Tamanho de fonte do título do cabeçalho do smz-ui-tree."),
+      fontWeight: fontWeight("700", "Peso da fonte do título do cabeçalho do smz-ui-tree."),
+      color: color("{color.fg.default}", "Cor do título do cabeçalho do smz-ui-tree."),
+      margin: dimension("0.5rem", "Margem do título do cabeçalho do smz-ui-tree (abreviação CSS).")
+    }
   },
   footer: {
     margin: dimension("0.5rem", "Espaço acima do rodapé da árvore.")
@@ -3130,7 +3257,10 @@ var TREE_SELECT_TOKENS = {
       borderColor: color("{input.invalid.borderColor}", "Borda do campo do tree-select quando o controle está inválido e sujo.")
     },
     disabled: {
-      opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado.")
+      opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado."),
+      background: color("{treeSelect.trigger.background}", "Fundo do campo do tree-select desabilitado."),
+      color: color("{treeSelect.trigger.color}", "Texto do campo do tree-select desabilitado."),
+      borderColor: color("{treeSelect.trigger.borderColor}", "Borda do campo do tree-select desabilitado.")
     }
   },
   placeholder: {
@@ -3325,6 +3455,7 @@ var SMZ_COMPONENT_TOKENS = {
   paginator: PAGINATOR_TOKENS,
   panel: PANEL_TOKENS,
   password: PASSWORD_TOKENS,
+  orderList: ORDER_LIST_TOKENS,
   pickList: PICK_LIST_TOKENS,
   popover: POPOVER_TOKENS,
   progressBar: PROGRESS_BAR_TOKENS,

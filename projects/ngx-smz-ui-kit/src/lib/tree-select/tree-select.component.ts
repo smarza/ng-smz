@@ -43,7 +43,7 @@ import { SmzUiTreeNode } from '../types/tree-node';
       role="combobox"
       aria-haspopup="tree"
       data-smz-part="trigger"
-      class="flex h-ui-tree-select-trigger w-full cursor-pointer items-center gap-ui-tree-select-trigger rounded-ui-tree-select-trigger border border-ui-tree-select-trigger bg-ui-tree-select-trigger px-ui-tree-select-trigger-x text-left font-ui text-ui-tree-select-trigger-size text-ui-tree-select-trigger transition-colors duration-ui-tree-select-trigger focus:outline-none focus:border-ui-tree-select-trigger-focus focus:ring-1 focus:ring-ui-tree-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-tree-select-trigger-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-tree-select-trigger-invalid"
+      class="flex h-ui-tree-select-trigger w-full cursor-pointer items-center gap-ui-tree-select-trigger rounded-ui-tree-select-trigger border border-ui-tree-select-trigger bg-ui-tree-select-trigger px-ui-tree-select-trigger-x text-left font-ui text-ui-tree-select-trigger-size text-ui-tree-select-trigger transition-colors duration-ui-tree-select-trigger focus:outline-none focus:border-ui-tree-select-trigger-focus focus:ring-1 focus:ring-ui-tree-select-trigger-focus disabled:cursor-not-allowed disabled:opacity-ui-tree-select-trigger-disabled disabled:border-ui-tree-select-trigger-disabled disabled:bg-ui-tree-select-trigger-disabled disabled:text-ui-tree-select-trigger-disabled group-[.ng-invalid.ng-dirty]/smz-field:border-ui-tree-select-trigger-invalid"
       [ngClass]="[containerStyleClass() ?? '', styleClass() ?? '']"
       [attr.aria-expanded]="open()"
       [disabled]="isDisabled()"

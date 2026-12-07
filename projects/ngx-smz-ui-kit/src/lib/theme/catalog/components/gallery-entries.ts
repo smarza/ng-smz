@@ -8,6 +8,8 @@
  */
 export const SMZ_TOKEN_GALLERY_ENTRIES: Record<string, string[]> = {
   'table': ['smz-tables'],
+  // `tree.header.title.*` só aparece no cabeçalho do `smz-ui-tree` do core.
+  'tree': ['tree', 'smz-trees'],
   'tree-with-details': ['smz-tree-with-details'],
   'dynamic-dialog': ['smz-dialogs', 'smz-ui-guides', 'smz-export-dialog'],
   'form': ['smz-forms'],

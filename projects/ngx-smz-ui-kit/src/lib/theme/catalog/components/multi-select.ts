@@ -22,6 +22,9 @@ export const MULTI_SELECT_TOKENS = {
     },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do multi-select desabilitado.'),
+      background: color('{multiSelect.trigger.background}', 'Fundo do campo do multi-select desabilitado.'),
+      color: color('{multiSelect.trigger.color}', 'Texto do campo do multi-select desabilitado.'),
+      borderColor: color('{multiSelect.trigger.borderColor}', 'Borda do campo do multi-select desabilitado.'),
     },
   },
   placeholder: {

@@ -39,7 +39,7 @@ export const SMZ_DIALOG_CONTENT = new InjectionToken<Type<unknown>>('SMZ_DIALOG_
       [ngStyle]="size.rest"
     >
       @if (config.showHeader !== false) {
-        <div data-smz-part="header" class="flex items-center justify-between gap-ui-dialog-header border-b border-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y">
+        <div data-smz-part="header" class="flex items-center justify-between gap-ui-dialog-header rounded-t-ui-dialog border-b border-ui-dialog-header bg-ui-dialog-header text-ui-dialog-header px-ui-dialog-header-x py-ui-dialog-header-y">
           <span data-smz-part="title" class="text-ui-dialog-title-size font-ui-dialog-title">{{ config.header }}</span>
           @if (config.closable !== false) {
             <button

@@ -1619,6 +1619,10 @@ export interface SmzComponentsTheme {
         /** Seta do cabeçalho do acordeão. Padrão: `{color.fg.muted}`. Variável CSS: `--smz-accordion-header-icon-color`. */
         color?: string;
       };
+      disabled?: {
+        /** Opacidade do cabeçalho do painel desabilitado do acordeão. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-accordion-header-disabled-opacity`. */
+        opacity?: string;
+      };
     };
     content?: {
       /** Padding horizontal do conteúdo do painel do acordeão. Padrão: `1rem`. Variável CSS: `--smz-accordion-content-padding-x`. */
@@ -1658,6 +1662,12 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do auto-complete desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-auto-complete-field-disabled-opacity`. */
         opacity?: string;
+        /** Fundo do campo do auto-complete desabilitado. Padrão: `{autoComplete.field.background}`. Variável CSS: `--smz-auto-complete-field-disabled-background`. */
+        background?: string;
+        /** Texto do campo do auto-complete desabilitado. Padrão: `{autoComplete.field.color}`. Variável CSS: `--smz-auto-complete-field-disabled-color`. */
+        color?: string;
+        /** Borda do campo do auto-complete desabilitado. Padrão: `{autoComplete.field.borderColor}`. Variável CSS: `--smz-auto-complete-field-disabled-border-color`. */
+        borderColor?: string;
       };
     };
     placeholder?: {
@@ -1795,6 +1805,10 @@ export interface SmzComponentsTheme {
     rounded?: {
       /** Raio do botão arredondado (`rounded`). Padrão: `{radius.pill}`. Variável CSS: `--smz-button-rounded-radius`. */
       radius?: string;
+    };
+    raised?: {
+      /** Sombra do botão elevado (input `raised`). Padrão: `0 3px 1px -2px rgba(0,0,0,0.2), 0 2px 2px 0 rgba(0,0,0,0.14), 0 1px 5px 0 rgba(0,0,0,0.12)`. Variável CSS: `--smz-button-raised-shadow`. */
+      shadow?: string;
     };
     /** Espaço entre o ícone e o rótulo do botão. Padrão: `0.5rem`. Variável CSS: `--smz-button-gap`. */
     gap?: string;
@@ -2318,6 +2332,12 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do date-picker desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-date-picker-field-disabled-opacity`. */
         opacity?: string;
+        /** Fundo do campo do date-picker desabilitado. Padrão: `{datePicker.field.background}`. Variável CSS: `--smz-date-picker-field-disabled-background`. */
+        background?: string;
+        /** Texto do campo do date-picker desabilitado. Padrão: `{datePicker.field.color}`. Variável CSS: `--smz-date-picker-field-disabled-color`. */
+        color?: string;
+        /** Borda do campo do date-picker desabilitado. Padrão: `{datePicker.field.borderColor}`. Variável CSS: `--smz-date-picker-field-disabled-border-color`. */
+        borderColor?: string;
       };
     };
     placeholder?: {
@@ -2523,6 +2543,10 @@ export interface SmzComponentsTheme {
       paddingY?: string;
       /** Divisor abaixo do cabeçalho do dialog e borda do botão fechar na variante `outlined`. Padrão: `{color.line.default}`. Variável CSS: `--smz-dialog-header-border-color`. */
       borderColor?: string;
+      /** Fundo do cabeçalho do dialog. Os cantos de cima seguem `dialog.radius`. Para um cabeçalho escuro, ajuste também `dialog.action.color` e `dialog.action.hover.*`. Padrão: `transparent`. Variável CSS: `--smz-dialog-header-background`. */
+      background?: string;
+      /** Texto (título) do cabeçalho do dialog. Padrão: `{dialog.color}`. Variável CSS: `--smz-dialog-header-color`. */
+      color?: string;
     };
     title?: {
       /** Tamanho de fonte do título do dialog. Padrão: `{text.lg}`. Variável CSS: `--smz-dialog-title-font-size`. */
@@ -2544,6 +2568,8 @@ export interface SmzComponentsTheme {
       hover?: {
         /** Fundo dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-dialog-action-hover-background`. */
         background?: string;
+        /** Ícone dos botões de maximizar e fechar do dialog sob o ponteiro. Padrão: `{dialog.action.color}`. Variável CSS: `--smz-dialog-action-hover-color`. */
+        color?: string;
       };
       focus?: {
         /** Anel de foco dos botões de maximizar e fechar do dialog. Padrão: `{color.focus}`. Variável CSS: `--smz-dialog-action-focus-ring-color`. */
@@ -2783,6 +2809,10 @@ export interface SmzComponentsTheme {
       padding?: string;
       /** Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: `0.5rem`. Variável CSS: `--smz-dynamic-dialog-header-gap`. */
       gap?: string;
+      /** Fundo do cabeçalho do diálogo do core. Padrão: `{dialog.header.background}`. Variável CSS: `--smz-dynamic-dialog-header-background`. */
+      background?: string;
+      /** Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. Padrão: `{dynamicDialog.color}`. Variável CSS: `--smz-dynamic-dialog-header-color`. */
+      color?: string;
     };
     title?: {
       /** Tamanho de fonte do título do diálogo do core. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-title-font-size`. */
@@ -2806,7 +2836,7 @@ export interface SmzComponentsTheme {
       hover?: {
         /** Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{dialog.action.hover.background}`. Variável CSS: `--smz-dynamic-dialog-action-hover-background`. */
         background?: string;
-        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
+        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. Padrão: `{color.fg.default}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
         color?: string;
       };
       focus?: {
@@ -3293,6 +3323,12 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo de texto desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-input-disabled-opacity`. */
       opacity?: string;
+      /** Fundo do campo de texto e da área de texto desabilitados. Padrão: `{input.background}`. Variável CSS: `--smz-input-disabled-background`. */
+      background?: string;
+      /** Texto do campo de texto e da área de texto desabilitados. Padrão: `{input.color}`. Variável CSS: `--smz-input-disabled-color`. */
+      color?: string;
+      /** Borda do campo de texto e da área de texto desabilitados. Padrão: `{input.borderColor}`. Variável CSS: `--smz-input-disabled-border-color`. */
+      borderColor?: string;
     };
     sm?: {
       /** Altura do campo de texto pequeno. Padrão: `{control.height.sm}`. Variável CSS: `--smz-input-sm-height`. */
@@ -3359,6 +3395,12 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo com máscara desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-input-mask-disabled-opacity`. */
       opacity?: string;
+      /** Fundo do campo com máscara desabilitado. Padrão: `{inputMask.background}`. Variável CSS: `--smz-input-mask-disabled-background`. */
+      background?: string;
+      /** Texto do campo com máscara desabilitado. Padrão: `{inputMask.color}`. Variável CSS: `--smz-input-mask-disabled-color`. */
+      color?: string;
+      /** Borda do campo com máscara desabilitado. Padrão: `{inputMask.borderColor}`. Variável CSS: `--smz-input-mask-disabled-border-color`. */
+      borderColor?: string;
     };
   };
   inputNumber?: {
@@ -3391,6 +3433,12 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo numérico desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-input-number-disabled-opacity`. */
       opacity?: string;
+      /** Fundo do campo numérico desabilitado. Padrão: `{inputNumber.background}`. Variável CSS: `--smz-input-number-disabled-background`. */
+      background?: string;
+      /** Texto do campo numérico desabilitado. Padrão: `{inputNumber.color}`. Variável CSS: `--smz-input-number-disabled-color`. */
+      color?: string;
+      /** Borda do campo numérico desabilitado. Padrão: `{inputNumber.borderColor}`. Variável CSS: `--smz-input-number-disabled-border-color`. */
+      borderColor?: string;
     };
     clear?: {
       /** Largura e altura do botão de limpar do campo numérico. Padrão: `1.5rem`. Variável CSS: `--smz-input-number-clear-size`. */
@@ -3598,6 +3646,16 @@ export interface SmzComponentsTheme {
           open?: {
             /** Texto e ícone de um grupo da raiz com o painel aberto no menu horizontal. Segue a cor dos itens por padrão; o `new-athena` usava a cor da rota ativa (`{layout.menu.item.active.color}`). O grupo da rota ativa mantém a cor ativa. Padrão: `{layout.menu.item.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-open-color`. */
             color?: string;
+          };
+          active?: {
+            /** Fundo do item ativo da raiz (grupo da rota ativa) na barra do menu horizontal. Sob o ponteiro vale o fundo de hover. Padrão: `transparent`. Variável CSS: `--smz-layout-menu-horizontal-item-active-background`. */
+            background?: string;
+            indicator?: {
+              /** Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. Padrão: `0`. Variável CSS: `--smz-layout-menu-horizontal-item-active-indicator-border-width`. */
+              borderWidth?: string;
+              /** Cor do indicador do item ativo da raiz no menu horizontal. Padrão: `{layout.menu.item.active.color}`. Variável CSS: `--smz-layout-menu-horizontal-item-active-indicator-border-color`. */
+              borderColor?: string;
+            };
           };
         };
         submenu?: {
@@ -4142,6 +4200,12 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do multi-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-multi-select-trigger-disabled-opacity`. */
         opacity?: string;
+        /** Fundo do campo do multi-select desabilitado. Padrão: `{multiSelect.trigger.background}`. Variável CSS: `--smz-multi-select-trigger-disabled-background`. */
+        background?: string;
+        /** Texto do campo do multi-select desabilitado. Padrão: `{multiSelect.trigger.color}`. Variável CSS: `--smz-multi-select-trigger-disabled-color`. */
+        color?: string;
+        /** Borda do campo do multi-select desabilitado. Padrão: `{multiSelect.trigger.borderColor}`. Variável CSS: `--smz-multi-select-trigger-disabled-border-color`. */
+        borderColor?: string;
       };
     };
     placeholder?: {
@@ -4473,6 +4537,12 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo de senha desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-password-disabled-opacity`. */
       opacity?: string;
+      /** Fundo do campo de senha desabilitado. Padrão: `{password.background}`. Variável CSS: `--smz-password-disabled-background`. */
+      background?: string;
+      /** Texto do campo de senha desabilitado. Padrão: `{password.color}`. Variável CSS: `--smz-password-disabled-color`. */
+      color?: string;
+      /** Borda do campo de senha desabilitado. Padrão: `{password.borderColor}`. Variável CSS: `--smz-password-disabled-border-color`. */
+      borderColor?: string;
     };
     toggle?: {
       /** Raio do lado direito do botão que mostra ou oculta a senha. Padrão: `{radius.control}`. Variável CSS: `--smz-password-toggle-radius`. */
@@ -4515,6 +4585,92 @@ export interface SmzComponentsTheme {
       color?: string;
       /** Tamanho de fonte do rótulo abaixo do medidor de força da senha. Padrão: `{text.xs}`. Variável CSS: `--smz-password-label-font-size`. */
       fontSize?: string;
+    };
+  };
+  orderList?: {
+    /** Espaço entre os botões de ordem e a lista do order-list. Padrão: `0.75rem`. Variável CSS: `--smz-order-list-gap`. */
+    gap?: string;
+    /** Tamanho de fonte do order-list. Padrão: `{text.md}`. Variável CSS: `--smz-order-list-font-size`. */
+    fontSize?: string;
+    /** Texto do order-list. Padrão: `{color.fg.default}`. Variável CSS: `--smz-order-list-color`. */
+    color?: string;
+    disabled?: {
+      /** Opacidade do order-list desabilitado. Padrão: `{opacity.disabled}`. Variável CSS: `--smz-order-list-disabled-opacity`. */
+      opacity?: string;
+    };
+    list?: {
+      /** Raio da lista do order-list. Padrão: `{radius.control}`. Variável CSS: `--smz-order-list-list-radius`. */
+      radius?: string;
+      /** Fundo da lista do order-list. Padrão: `{color.surface.1}`. Variável CSS: `--smz-order-list-list-background`. */
+      background?: string;
+      /** Borda da lista do order-list. Padrão: `{color.line.default}`. Variável CSS: `--smz-order-list-list-border-color`. */
+      borderColor?: string;
+    };
+    header?: {
+      /** Padding horizontal do cabeçalho do order-list. Padrão: `0.75rem`. Variável CSS: `--smz-order-list-header-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do cabeçalho do order-list. Padrão: `0.5rem`. Variável CSS: `--smz-order-list-header-padding-y`. */
+      paddingY?: string;
+      /** Peso da fonte do cabeçalho do order-list. Padrão: `500`. Variável CSS: `--smz-order-list-header-font-weight`. */
+      fontWeight?: string;
+      /** Fundo do cabeçalho do order-list. Padrão: `{color.surface.3}`. Variável CSS: `--smz-order-list-header-background`. */
+      background?: string;
+      /** Divisor abaixo do cabeçalho do order-list. Padrão: `{color.line.default}`. Variável CSS: `--smz-order-list-header-border-color`. */
+      borderColor?: string;
+    };
+    items?: {
+      /** Padding da área de itens do order-list. Padrão: `0.25rem`. Variável CSS: `--smz-order-list-items-padding`. */
+      padding?: string;
+    };
+    item?: {
+      /** Raio do item do order-list. Padrão: `{radius.control}`. Variável CSS: `--smz-order-list-item-radius`. */
+      radius?: string;
+      /** Padding horizontal do item do order-list. Padrão: `0.75rem`. Variável CSS: `--smz-order-list-item-padding-x`. */
+      paddingX?: string;
+      /** Padding vertical do item do order-list. Padrão: `0.5rem`. Variável CSS: `--smz-order-list-item-padding-y`. */
+      paddingY?: string;
+      hover?: {
+        /** Fundo do item do order-list sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-order-list-item-hover-background`. */
+        background?: string;
+      };
+      selected?: {
+        /** Fundo do item selecionado do order-list. Padrão: `color-mix(in srgb, {color.primary.default} 10%, transparent)`. Variável CSS: `--smz-order-list-item-selected-background`. */
+        background?: string;
+        /** Texto do item selecionado do order-list. Padrão: `{color.primary.default}`. Variável CSS: `--smz-order-list-item-selected-color`. */
+        color?: string;
+      };
+      focus?: {
+        /** Anel de foco do item do order-list. Padrão: `{color.focus}`. Variável CSS: `--smz-order-list-item-focus-ring-color`. */
+        ringColor?: string;
+      };
+    };
+    controls?: {
+      /** Espaço entre os botões de ordem do order-list. Padrão: `0.5rem`. Variável CSS: `--smz-order-list-controls-gap`. */
+      gap?: string;
+    };
+    button?: {
+      /** Altura do botão de ordem do order-list. Padrão: `2rem`. Variável CSS: `--smz-order-list-button-height`. */
+      height?: string;
+      /** Largura do botão de ordem do order-list. Padrão: `2.5rem`. Variável CSS: `--smz-order-list-button-width`. */
+      width?: string;
+      /** Raio do botão de ordem do order-list. Padrão: `{radius.control}`. Variável CSS: `--smz-order-list-button-radius`. */
+      radius?: string;
+      /** Seta do botão de ordem do order-list. Padrão: `{color.fg.default}`. Variável CSS: `--smz-order-list-button-color`. */
+      color?: string;
+      /** Borda do botão de ordem do order-list. Padrão: `{color.line.strong}`. Variável CSS: `--smz-order-list-button-border-color`. */
+      borderColor?: string;
+      hover?: {
+        /** Fundo do botão de ordem do order-list sob o ponteiro. Padrão: `{color.surface.3}`. Variável CSS: `--smz-order-list-button-hover-background`. */
+        background?: string;
+      };
+      focus?: {
+        /** Anel de foco do botão de ordem do order-list. Padrão: `{color.focus}`. Variável CSS: `--smz-order-list-button-focus-ring-color`. */
+        ringColor?: string;
+      };
+      disabled?: {
+        /** Opacidade do botão de ordem desabilitado do order-list. Padrão: `0.4`. Variável CSS: `--smz-order-list-button-disabled-opacity`. */
+        opacity?: string;
+      };
     };
   };
   pickList?: {
@@ -4734,6 +4890,12 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-select-trigger-disabled-opacity`. */
         opacity?: string;
+        /** Fundo do campo do select desabilitado. Padrão: `{select.trigger.background}`. Variável CSS: `--smz-select-trigger-disabled-background`. */
+        background?: string;
+        /** Texto do campo do select desabilitado. Padrão: `{select.trigger.color}`. Variável CSS: `--smz-select-trigger-disabled-color`. */
+        color?: string;
+        /** Borda do campo do select desabilitado. Padrão: `{select.trigger.borderColor}`. Variável CSS: `--smz-select-trigger-disabled-border-color`. */
+        borderColor?: string;
       };
     };
     placeholder?: {
@@ -5159,6 +5321,8 @@ export interface SmzComponentsTheme {
     list?: {
       /** Linha abaixo da lista de abas. Padrão: `{color.line.default}`. Variável CSS: `--smz-tabs-list-border-color`. */
       borderColor?: string;
+      /** Fundo da lista de abas. Padrão: `transparent`. Variável CSS: `--smz-tabs-list-background`. */
+      background?: string;
     };
     tab?: {
       /** Espaço entre o ícone e o rótulo da aba. Padrão: `0.5rem`. Variável CSS: `--smz-tabs-tab-gap`. */
@@ -5175,17 +5339,25 @@ export interface SmzComponentsTheme {
       color?: string;
       /** Linha sob a aba inativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-border-color`. */
       borderColor?: string;
+      /** Espessura da linha sob a aba (a barra da aba ativa). Padrão: `2px`. Variável CSS: `--smz-tabs-tab-border-width`. */
+      borderWidth?: string;
+      /** Fundo da aba inativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-background`. */
+      background?: string;
       /** Duração da transição de cor da aba. Padrão: `{duration.default}`. Variável CSS: `--smz-tabs-tab-duration`. */
       duration?: string;
       hover?: {
         /** Texto da aba inativa sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tabs-tab-hover-color`. */
         color?: string;
+        /** Fundo da aba inativa sob o ponteiro. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-hover-background`. */
+        background?: string;
       };
       active?: {
         /** Texto da aba ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tabs-tab-active-color`. */
         color?: string;
         /** Linha sob a aba ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tabs-tab-active-border-color`. */
         borderColor?: string;
+        /** Fundo da aba ativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-active-background`. */
+        background?: string;
       };
       focus?: {
         /** Anel de foco da aba. Padrão: `{color.focus}`. Variável CSS: `--smz-tabs-tab-focus-ring-color`. */
@@ -5971,6 +6143,16 @@ export interface SmzComponentsTheme {
     header?: {
       /** Espaço abaixo do cabeçalho da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-header-margin`. */
       margin?: string;
+      title?: {
+        /** Tamanho de fonte do título do cabeçalho do smz-ui-tree. Padrão: `1.0625rem`. Variável CSS: `--smz-tree-header-title-font-size`. */
+        fontSize?: string;
+        /** Peso da fonte do título do cabeçalho do smz-ui-tree. Padrão: `700`. Variável CSS: `--smz-tree-header-title-font-weight`. */
+        fontWeight?: string;
+        /** Cor do título do cabeçalho do smz-ui-tree. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tree-header-title-color`. */
+        color?: string;
+        /** Margem do título do cabeçalho do smz-ui-tree (abreviação CSS). Padrão: `0.5rem`. Variável CSS: `--smz-tree-header-title-margin`. */
+        margin?: string;
+      };
     };
     footer?: {
       /** Espaço acima do rodapé da árvore. Padrão: `0.5rem`. Variável CSS: `--smz-tree-footer-margin`. */
@@ -6108,6 +6290,12 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do tree-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-tree-select-trigger-disabled-opacity`. */
         opacity?: string;
+        /** Fundo do campo do tree-select desabilitado. Padrão: `{treeSelect.trigger.background}`. Variável CSS: `--smz-tree-select-trigger-disabled-background`. */
+        background?: string;
+        /** Texto do campo do tree-select desabilitado. Padrão: `{treeSelect.trigger.color}`. Variável CSS: `--smz-tree-select-trigger-disabled-color`. */
+        color?: string;
+        /** Borda do campo do tree-select desabilitado. Padrão: `{treeSelect.trigger.borderColor}`. Variável CSS: `--smz-tree-select-trigger-disabled-border-color`. */
+        borderColor?: string;
       };
     };
     placeholder?: {
