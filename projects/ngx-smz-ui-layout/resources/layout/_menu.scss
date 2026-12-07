@@ -267,14 +267,17 @@
                 }
 
                 /*
-                 * Painel do grupo. Sem `top`, fica logo abaixo do grupo (posição estática); o `left` vem do `app-menuitem`
-                 * (até lá, a posição estática, que é a borda esquerda do grupo sem rolagem), que mantém o painel dentro
-                 * da viewport na horizontal. Na vertical, um painel mais alto que o espaço abaixo da barra rola (os
-                 * subníveis expandem dentro dele) em vez de passar da borda de baixo.
+                 * Painel do grupo. `top: 100%` da barra (a referência do painel): começa na base da barra, abaixo do
+                 * indicador do item ativo, que o painel do grupo aberto cobria quando ficava na posição estática logo
+                 * abaixo do `a` (smarza/ng-smz#158). O `left` vem do `app-menuitem` (até lá, a posição estática, que é a
+                 * borda esquerda do grupo sem rolagem), que mantém o painel dentro da viewport na horizontal. Na
+                 * vertical, um painel mais alto que o espaço abaixo da barra rola (os subníveis expandem dentro dele) em
+                 * vez de passar da borda de baixo.
                  */
                 > ul {
                     display: none;
                     position: absolute;
+                    top: 100%;
                     max-height: calc(100vh - var(--smz-layout-topbar-height, 4rem) - var(--smz-layout-sidebar-horizontal-height, 4rem) - 0.5rem);
                     overflow-x: hidden;
                     overflow-y: auto;

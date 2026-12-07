@@ -17,6 +17,7 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
  * rota ativa, com a cor de grupo aberto), `horizontal-active-indicator` (indicador e fundo do item ativo da raiz,
  * na barra padrão de `4rem`, mais alta que o item; o `div` que troca os tokens precisa de `w-full`, porque o caso é
  * uma linha flex e a barra, fixa no palco, não dá largura ao `div`: sem isso a cena saía vazia, smarza/ng-smz#158),
+ * `horizontal-active-indicator-open` (o mesmo traço com o painel do grupo ativo aberto, que começa na base da barra),
  * `slim` e `slim-hover` (só ícones) e `widths` (larguras pela configuração). Nesses modos o painel flutuante abre
  * por clique, por `:hover` (slim) ou já aberto com `expanded` no item, que é como as cenas o mostram.
  *
@@ -84,6 +85,15 @@ import { GALLERY_MENU_SHORT, galleryDeepMenu, galleryMenu } from '../layout-gall
           <smz-gallery-case label="hover no item ativo · o fundo de hover vence item.active.background" force="hover" target=".layout-menuitem-route-active > a">
             <div class="w-full" [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'" [style.--smz-layout-menu-horizontal-item-active-background]="'rgb(var(--smz-color-primary) / 0.1)'">
               <smz-gallery-layout-stage piece="sidebar" height="12rem" [config]="horizontal" />
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('horizontal-active-indicator-open') {
+        <smz-gallery-section label="Menu horizontal: indicador do item ativo com o painel dele aberto" [columns]="1">
+          <smz-gallery-case label="grupo Cadastros (rota ativa) aberto, indicator.borderWidth 2px · o painel começa na base da barra e não cobre o traço">
+            <div class="w-full" [style.--smz-layout-menu-horizontal-item-active-indicator-border-width]="'2px'">
+              <smz-gallery-layout-stage piece="sidebar" height="30rem" [config]="horizontalOpen" />
             </div>
           </smz-gallery-case>
         </smz-gallery-section>
