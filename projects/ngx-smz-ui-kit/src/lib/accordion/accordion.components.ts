@@ -70,7 +70,8 @@ export class SmzAccordionPanelComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'button',
-    '[attr.tabindex]': 'panel.disabled() ? -1 : 0',
+    // Desabilitado: sem tabindex, o cabeçalho não recebe foco nem pelo Tab nem pelo clique do mouse.
+    '[attr.tabindex]': 'panel.disabled() ? null : 0',
     '[attr.aria-expanded]': 'panel.open()',
     '[attr.aria-disabled]': 'panel.disabled() || null',
     'data-smz-part': 'header',
