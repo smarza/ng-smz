@@ -180,7 +180,9 @@ export class SmzChartComponent implements AfterViewInit, OnDestroy {
       this.connectionObserver = null;
       this.syncThemeColors();
     });
-    this.connectionObserver.observe(host);
+    // O host é um elemento customizado inline: o ResizeObserver mede 0x0 em elemento inline e nunca notifica.
+    // O contêiner do gráfico (`data-smz-part="plot"`) é bloco e ganha caixa quando o host entra no documento.
+    this.connectionObserver.observe(host.children[0] ?? host);
   }
 
   /** Opções do gráfico com as cores do tema onde o app não definiu a sua. As opções recebidas não são alteradas. */

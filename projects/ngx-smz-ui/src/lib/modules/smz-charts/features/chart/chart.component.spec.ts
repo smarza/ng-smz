@@ -53,13 +53,14 @@ function fakeComputedStyle(element: Element): CSSStyleDeclaration {
 
 describe('smz-ui-chart criado fora do documento (smarza/ng-smz#145)', () => {
   const resizeCallbacks: (() => void)[] = [];
+  const observedTargets: Element[] = [];
   let injector: EnvironmentInjector;
 
   beforeEach(() => {
     vi.spyOn(window, 'getComputedStyle').mockImplementation((element: Element) => fakeComputedStyle(element));
     vi.stubGlobal('ResizeObserver', class {
       constructor(private readonly callback: () => void) {}
-      public observe(): void { resizeCallbacks.push(this.callback); }
+      public observe(target: Element): void { resizeCallbacks.push(this.callback); observedTargets.push(target); }
       public disconnect(): void { resizeCallbacks.splice(resizeCallbacks.indexOf(this.callback), 1); }
     });
     const themeService = { theme: signal('default'), mode: signal('light') };
@@ -74,6 +75,7 @@ describe('smz-ui-chart criado fora do documento (smarza/ng-smz#145)', () => {
   afterEach(() => {
     injector.destroy();
     resizeCallbacks.splice(0);
+    observedTargets.splice(0);
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
     document.body.innerHTML = '';
@@ -106,6 +108,8 @@ describe('smz-ui-chart criado fora do documento (smarza/ng-smz#145)', () => {
   it('relê as cores do tema quando o host entra no documento', () => {
     const { host, component } = create(false);
     expect(resizeCallbacks).toHaveLength(1);
+    // Observa o contêiner em bloco, não o host inline (o ResizeObserver mede elemento inline como 0x0 e não notifica).
+    expect(observedTargets).toEqual([host.children[0]]);
 
     // Antes de entrar no documento o observador não faz nada.
     resizeCallbacks[0]();
