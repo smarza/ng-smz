@@ -1662,11 +1662,11 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do auto-complete desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-auto-complete-field-disabled-opacity`. */
         opacity?: string;
-        /** Fundo do campo do auto-complete desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-auto-complete-field-disabled-background`. */
+        /** Fundo do campo do auto-complete desabilitado. Padrão: `{autoComplete.field.background}`. Variável CSS: `--smz-auto-complete-field-disabled-background`. */
         background?: string;
-        /** Texto do campo do auto-complete desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-auto-complete-field-disabled-color`. */
+        /** Texto do campo do auto-complete desabilitado. Padrão: `{autoComplete.field.color}`. Variável CSS: `--smz-auto-complete-field-disabled-color`. */
         color?: string;
-        /** Borda do campo do auto-complete desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-auto-complete-field-disabled-border-color`. */
+        /** Borda do campo do auto-complete desabilitado. Padrão: `{autoComplete.field.borderColor}`. Variável CSS: `--smz-auto-complete-field-disabled-border-color`. */
         borderColor?: string;
       };
     };
@@ -2332,11 +2332,11 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do date-picker desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-date-picker-field-disabled-opacity`. */
         opacity?: string;
-        /** Fundo do campo do date-picker desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-date-picker-field-disabled-background`. */
+        /** Fundo do campo do date-picker desabilitado. Padrão: `{datePicker.field.background}`. Variável CSS: `--smz-date-picker-field-disabled-background`. */
         background?: string;
-        /** Texto do campo do date-picker desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-date-picker-field-disabled-color`. */
+        /** Texto do campo do date-picker desabilitado. Padrão: `{datePicker.field.color}`. Variável CSS: `--smz-date-picker-field-disabled-color`. */
         color?: string;
-        /** Borda do campo do date-picker desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-date-picker-field-disabled-border-color`. */
+        /** Borda do campo do date-picker desabilitado. Padrão: `{datePicker.field.borderColor}`. Variável CSS: `--smz-date-picker-field-disabled-border-color`. */
         borderColor?: string;
       };
     };
@@ -3395,11 +3395,11 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo com máscara desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-input-mask-disabled-opacity`. */
       opacity?: string;
-      /** Fundo do campo com máscara desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-input-mask-disabled-background`. */
+      /** Fundo do campo com máscara desabilitado. Padrão: `{inputMask.background}`. Variável CSS: `--smz-input-mask-disabled-background`. */
       background?: string;
-      /** Texto do campo com máscara desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-input-mask-disabled-color`. */
+      /** Texto do campo com máscara desabilitado. Padrão: `{inputMask.color}`. Variável CSS: `--smz-input-mask-disabled-color`. */
       color?: string;
-      /** Borda do campo com máscara desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-input-mask-disabled-border-color`. */
+      /** Borda do campo com máscara desabilitado. Padrão: `{inputMask.borderColor}`. Variável CSS: `--smz-input-mask-disabled-border-color`. */
       borderColor?: string;
     };
   };
@@ -3433,11 +3433,11 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo numérico desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-input-number-disabled-opacity`. */
       opacity?: string;
-      /** Fundo do campo numérico desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-input-number-disabled-background`. */
+      /** Fundo do campo numérico desabilitado. Padrão: `{inputNumber.background}`. Variável CSS: `--smz-input-number-disabled-background`. */
       background?: string;
-      /** Texto do campo numérico desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-input-number-disabled-color`. */
+      /** Texto do campo numérico desabilitado. Padrão: `{inputNumber.color}`. Variável CSS: `--smz-input-number-disabled-color`. */
       color?: string;
-      /** Borda do campo numérico desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-input-number-disabled-border-color`. */
+      /** Borda do campo numérico desabilitado. Padrão: `{inputNumber.borderColor}`. Variável CSS: `--smz-input-number-disabled-border-color`. */
       borderColor?: string;
     };
     clear?: {
@@ -4200,11 +4200,11 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do multi-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-multi-select-trigger-disabled-opacity`. */
         opacity?: string;
-        /** Fundo do campo do multi-select desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-multi-select-trigger-disabled-background`. */
+        /** Fundo do campo do multi-select desabilitado. Padrão: `{multiSelect.trigger.background}`. Variável CSS: `--smz-multi-select-trigger-disabled-background`. */
         background?: string;
-        /** Texto do campo do multi-select desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-multi-select-trigger-disabled-color`. */
+        /** Texto do campo do multi-select desabilitado. Padrão: `{multiSelect.trigger.color}`. Variável CSS: `--smz-multi-select-trigger-disabled-color`. */
         color?: string;
-        /** Borda do campo do multi-select desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-multi-select-trigger-disabled-border-color`. */
+        /** Borda do campo do multi-select desabilitado. Padrão: `{multiSelect.trigger.borderColor}`. Variável CSS: `--smz-multi-select-trigger-disabled-border-color`. */
         borderColor?: string;
       };
     };
@@ -4537,11 +4537,11 @@ export interface SmzComponentsTheme {
     disabled?: {
       /** Opacidade do campo de senha desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-password-disabled-opacity`. */
       opacity?: string;
-      /** Fundo do campo de senha desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-password-disabled-background`. */
+      /** Fundo do campo de senha desabilitado. Padrão: `{password.background}`. Variável CSS: `--smz-password-disabled-background`. */
       background?: string;
-      /** Texto do campo de senha desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-password-disabled-color`. */
+      /** Texto do campo de senha desabilitado. Padrão: `{password.color}`. Variável CSS: `--smz-password-disabled-color`. */
       color?: string;
-      /** Borda do campo de senha desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-password-disabled-border-color`. */
+      /** Borda do campo de senha desabilitado. Padrão: `{password.borderColor}`. Variável CSS: `--smz-password-disabled-border-color`. */
       borderColor?: string;
     };
     toggle?: {
@@ -4890,11 +4890,11 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-select-trigger-disabled-opacity`. */
         opacity?: string;
-        /** Fundo do campo do select desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-select-trigger-disabled-background`. */
+        /** Fundo do campo do select desabilitado. Padrão: `{select.trigger.background}`. Variável CSS: `--smz-select-trigger-disabled-background`. */
         background?: string;
-        /** Texto do campo do select desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-select-trigger-disabled-color`. */
+        /** Texto do campo do select desabilitado. Padrão: `{select.trigger.color}`. Variável CSS: `--smz-select-trigger-disabled-color`. */
         color?: string;
-        /** Borda do campo do select desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-select-trigger-disabled-border-color`. */
+        /** Borda do campo do select desabilitado. Padrão: `{select.trigger.borderColor}`. Variável CSS: `--smz-select-trigger-disabled-border-color`. */
         borderColor?: string;
       };
     };
@@ -6290,11 +6290,11 @@ export interface SmzComponentsTheme {
       disabled?: {
         /** Opacidade do campo do tree-select desabilitado. Padrão: `{input.disabled.opacity}`. Variável CSS: `--smz-tree-select-trigger-disabled-opacity`. */
         opacity?: string;
-        /** Fundo do campo do tree-select desabilitado. Padrão: `{input.disabled.background}`. Variável CSS: `--smz-tree-select-trigger-disabled-background`. */
+        /** Fundo do campo do tree-select desabilitado. Padrão: `{treeSelect.trigger.background}`. Variável CSS: `--smz-tree-select-trigger-disabled-background`. */
         background?: string;
-        /** Texto do campo do tree-select desabilitado. Padrão: `{input.disabled.color}`. Variável CSS: `--smz-tree-select-trigger-disabled-color`. */
+        /** Texto do campo do tree-select desabilitado. Padrão: `{treeSelect.trigger.color}`. Variável CSS: `--smz-tree-select-trigger-disabled-color`. */
         color?: string;
-        /** Borda do campo do tree-select desabilitado. Padrão: `{input.disabled.borderColor}`. Variável CSS: `--smz-tree-select-trigger-disabled-border-color`. */
+        /** Borda do campo do tree-select desabilitado. Padrão: `{treeSelect.trigger.borderColor}`. Variável CSS: `--smz-tree-select-trigger-disabled-border-color`. */
         borderColor?: string;
       };
     };

@@ -22,9 +22,9 @@ export const TREE_SELECT_TOKENS = {
     },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do tree-select desabilitado.'),
-      background: color('{input.disabled.background}', 'Fundo do campo do tree-select desabilitado.'),
-      color: color('{input.disabled.color}', 'Texto do campo do tree-select desabilitado.'),
-      borderColor: color('{input.disabled.borderColor}', 'Borda do campo do tree-select desabilitado.'),
+      background: color('{treeSelect.trigger.background}', 'Fundo do campo do tree-select desabilitado.'),
+      color: color('{treeSelect.trigger.color}', 'Texto do campo do tree-select desabilitado.'),
+      borderColor: color('{treeSelect.trigger.borderColor}', 'Borda do campo do tree-select desabilitado.'),
     },
   },
   placeholder: {

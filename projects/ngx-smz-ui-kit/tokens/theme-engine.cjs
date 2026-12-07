@@ -226,9 +226,9 @@ var AUTO_COMPLETE_TOKENS = {
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do auto-complete desabilitado."),
-      background: color("{input.disabled.background}", "Fundo do campo do auto-complete desabilitado."),
-      color: color("{input.disabled.color}", "Texto do campo do auto-complete desabilitado."),
-      borderColor: color("{input.disabled.borderColor}", "Borda do campo do auto-complete desabilitado.")
+      background: color("{autoComplete.field.background}", "Fundo do campo do auto-complete desabilitado."),
+      color: color("{autoComplete.field.color}", "Texto do campo do auto-complete desabilitado."),
+      borderColor: color("{autoComplete.field.borderColor}", "Borda do campo do auto-complete desabilitado.")
     }
   },
   placeholder: {
@@ -596,9 +596,9 @@ var DATE_PICKER_TOKENS = {
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do date-picker desabilitado."),
-      background: color("{input.disabled.background}", "Fundo do campo do date-picker desabilitado."),
-      color: color("{input.disabled.color}", "Texto do campo do date-picker desabilitado."),
-      borderColor: color("{input.disabled.borderColor}", "Borda do campo do date-picker desabilitado.")
+      background: color("{datePicker.field.background}", "Fundo do campo do date-picker desabilitado."),
+      color: color("{datePicker.field.color}", "Texto do campo do date-picker desabilitado."),
+      borderColor: color("{datePicker.field.borderColor}", "Borda do campo do date-picker desabilitado.")
     }
   },
   placeholder: {
@@ -1345,9 +1345,9 @@ var INPUT_MASK_TOKENS = {
   },
   disabled: {
     opacity: number("{input.disabled.opacity}", "Opacidade do campo com máscara desabilitado."),
-    background: color("{input.disabled.background}", "Fundo do campo com máscara desabilitado."),
-    color: color("{input.disabled.color}", "Texto do campo com máscara desabilitado."),
-    borderColor: color("{input.disabled.borderColor}", "Borda do campo com máscara desabilitado.")
+    background: color("{inputMask.background}", "Fundo do campo com máscara desabilitado."),
+    color: color("{inputMask.color}", "Texto do campo com máscara desabilitado."),
+    borderColor: color("{inputMask.borderColor}", "Borda do campo com máscara desabilitado.")
   }
 };
 
@@ -1370,9 +1370,9 @@ var INPUT_NUMBER_TOKENS = {
   },
   disabled: {
     opacity: number("{input.disabled.opacity}", "Opacidade do campo numérico desabilitado."),
-    background: color("{input.disabled.background}", "Fundo do campo numérico desabilitado."),
-    color: color("{input.disabled.color}", "Texto do campo numérico desabilitado."),
-    borderColor: color("{input.disabled.borderColor}", "Borda do campo numérico desabilitado.")
+    background: color("{inputNumber.background}", "Fundo do campo numérico desabilitado."),
+    color: color("{inputNumber.color}", "Texto do campo numérico desabilitado."),
+    borderColor: color("{inputNumber.borderColor}", "Borda do campo numérico desabilitado.")
   },
   clear: {
     size: dimension("1.5rem", "Largura e altura do botão de limpar do campo numérico."),
@@ -1879,9 +1879,9 @@ var MULTI_SELECT_TOKENS = {
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do multi-select desabilitado."),
-      background: color("{input.disabled.background}", "Fundo do campo do multi-select desabilitado."),
-      color: color("{input.disabled.color}", "Texto do campo do multi-select desabilitado."),
-      borderColor: color("{input.disabled.borderColor}", "Borda do campo do multi-select desabilitado.")
+      background: color("{multiSelect.trigger.background}", "Fundo do campo do multi-select desabilitado."),
+      color: color("{multiSelect.trigger.color}", "Texto do campo do multi-select desabilitado."),
+      borderColor: color("{multiSelect.trigger.borderColor}", "Borda do campo do multi-select desabilitado.")
     }
   },
   placeholder: {
@@ -2111,9 +2111,9 @@ var PASSWORD_TOKENS = {
   },
   disabled: {
     opacity: number("{input.disabled.opacity}", "Opacidade do campo de senha desabilitado."),
-    background: color("{input.disabled.background}", "Fundo do campo de senha desabilitado."),
-    color: color("{input.disabled.color}", "Texto do campo de senha desabilitado."),
-    borderColor: color("{input.disabled.borderColor}", "Borda do campo de senha desabilitado.")
+    background: color("{password.background}", "Fundo do campo de senha desabilitado."),
+    color: color("{password.color}", "Texto do campo de senha desabilitado."),
+    borderColor: color("{password.borderColor}", "Borda do campo de senha desabilitado.")
   },
   toggle: {
     radius: dimension("{radius.control}", "Raio do lado direito do botão que mostra ou oculta a senha."),
@@ -2354,9 +2354,9 @@ var SELECT_TOKENS = {
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do select desabilitado."),
-      background: color("{input.disabled.background}", "Fundo do campo do select desabilitado."),
-      color: color("{input.disabled.color}", "Texto do campo do select desabilitado."),
-      borderColor: color("{input.disabled.borderColor}", "Borda do campo do select desabilitado.")
+      background: color("{select.trigger.background}", "Fundo do campo do select desabilitado."),
+      color: color("{select.trigger.color}", "Texto do campo do select desabilitado."),
+      borderColor: color("{select.trigger.borderColor}", "Borda do campo do select desabilitado.")
     }
   },
   placeholder: {
@@ -3258,9 +3258,9 @@ var TREE_SELECT_TOKENS = {
     },
     disabled: {
       opacity: number("{input.disabled.opacity}", "Opacidade do campo do tree-select desabilitado."),
-      background: color("{input.disabled.background}", "Fundo do campo do tree-select desabilitado."),
-      color: color("{input.disabled.color}", "Texto do campo do tree-select desabilitado."),
-      borderColor: color("{input.disabled.borderColor}", "Borda do campo do tree-select desabilitado.")
+      background: color("{treeSelect.trigger.background}", "Fundo do campo do tree-select desabilitado."),
+      color: color("{treeSelect.trigger.color}", "Texto do campo do tree-select desabilitado."),
+      borderColor: color("{treeSelect.trigger.borderColor}", "Borda do campo do tree-select desabilitado.")
     }
   },
   placeholder: {

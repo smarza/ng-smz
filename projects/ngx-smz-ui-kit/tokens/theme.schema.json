@@ -4248,15 +4248,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do auto-complete desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo do auto-complete desabilitado. Padrão: {autoComplete.field.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo do auto-complete desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo do auto-complete desabilitado. Padrão: {autoComplete.field.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do auto-complete desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo do auto-complete desabilitado. Padrão: {autoComplete.field.borderColor}."
                     }
                   }
                 }
@@ -5836,15 +5836,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do date-picker desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo do date-picker desabilitado. Padrão: {datePicker.field.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo do date-picker desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo do date-picker desabilitado. Padrão: {datePicker.field.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do date-picker desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo do date-picker desabilitado. Padrão: {datePicker.field.borderColor}."
                     }
                   }
                 }
@@ -8308,15 +8308,15 @@
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo com máscara desabilitado. Padrão: {input.disabled.background}."
+                  "description": "Fundo do campo com máscara desabilitado. Padrão: {inputMask.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto do campo com máscara desabilitado. Padrão: {input.disabled.color}."
+                  "description": "Texto do campo com máscara desabilitado. Padrão: {inputMask.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo com máscara desabilitado. Padrão: {input.disabled.borderColor}."
+                  "description": "Borda do campo com máscara desabilitado. Padrão: {inputMask.borderColor}."
                 }
               }
             }
@@ -8392,15 +8392,15 @@
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo numérico desabilitado. Padrão: {input.disabled.background}."
+                  "description": "Fundo do campo numérico desabilitado. Padrão: {inputNumber.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto do campo numérico desabilitado. Padrão: {input.disabled.color}."
+                  "description": "Texto do campo numérico desabilitado. Padrão: {inputNumber.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo numérico desabilitado. Padrão: {input.disabled.borderColor}."
+                  "description": "Borda do campo numérico desabilitado. Padrão: {inputNumber.borderColor}."
                 }
               }
             },
@@ -10162,15 +10162,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do multi-select desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo do multi-select desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do multi-select desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.borderColor}."
                     }
                   }
                 }
@@ -10946,15 +10946,15 @@
                 },
                 "background": {
                   "type": "string",
-                  "description": "Fundo do campo de senha desabilitado. Padrão: {input.disabled.background}."
+                  "description": "Fundo do campo de senha desabilitado. Padrão: {password.background}."
                 },
                 "color": {
                   "type": "string",
-                  "description": "Texto do campo de senha desabilitado. Padrão: {input.disabled.color}."
+                  "description": "Texto do campo de senha desabilitado. Padrão: {password.color}."
                 },
                 "borderColor": {
                   "type": "string",
-                  "description": "Borda do campo de senha desabilitado. Padrão: {input.disabled.borderColor}."
+                  "description": "Borda do campo de senha desabilitado. Padrão: {password.borderColor}."
                 }
               }
             },
@@ -11758,15 +11758,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do select desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo do select desabilitado. Padrão: {select.trigger.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo do select desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo do select desabilitado. Padrão: {select.trigger.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do select desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo do select desabilitado. Padrão: {select.trigger.borderColor}."
                     }
                   }
                 }
@@ -14988,15 +14988,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo do tree-select desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo do tree-select desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo do tree-select desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.borderColor}."
                     }
                   }
                 }
@@ -15844,15 +15844,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {autoComplete.field.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {autoComplete.field.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {autoComplete.field.borderColor}."
                         }
                       }
                     }
@@ -17432,15 +17432,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {datePicker.field.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do date-picker desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do date-picker desabilitado. Padrão: {datePicker.field.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do date-picker desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do date-picker desabilitado. Padrão: {datePicker.field.borderColor}."
                         }
                       }
                     }
@@ -19904,15 +19904,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo com máscara desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo com máscara desabilitado. Padrão: {inputMask.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo com máscara desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo com máscara desabilitado. Padrão: {inputMask.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo com máscara desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo com máscara desabilitado. Padrão: {inputMask.borderColor}."
                     }
                   }
                 }
@@ -19988,15 +19988,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo numérico desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo numérico desabilitado. Padrão: {inputNumber.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo numérico desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo numérico desabilitado. Padrão: {inputNumber.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo numérico desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo numérico desabilitado. Padrão: {inputNumber.borderColor}."
                     }
                   }
                 },
@@ -21758,15 +21758,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do multi-select desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do multi-select desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.borderColor}."
                         }
                       }
                     }
@@ -22542,15 +22542,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo de senha desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo de senha desabilitado. Padrão: {password.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo de senha desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo de senha desabilitado. Padrão: {password.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo de senha desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo de senha desabilitado. Padrão: {password.borderColor}."
                     }
                   }
                 },
@@ -23354,15 +23354,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do select desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do select desabilitado. Padrão: {select.trigger.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do select desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do select desabilitado. Padrão: {select.trigger.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do select desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do select desabilitado. Padrão: {select.trigger.borderColor}."
                         }
                       }
                     }
@@ -26584,15 +26584,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do tree-select desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do tree-select desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.borderColor}."
                         }
                       }
                     }
@@ -27442,15 +27442,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do auto-complete desabilitado. Padrão: {autoComplete.field.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do auto-complete desabilitado. Padrão: {autoComplete.field.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do auto-complete desabilitado. Padrão: {autoComplete.field.borderColor}."
                         }
                       }
                     }
@@ -29030,15 +29030,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do date-picker desabilitado. Padrão: {datePicker.field.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do date-picker desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do date-picker desabilitado. Padrão: {datePicker.field.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do date-picker desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do date-picker desabilitado. Padrão: {datePicker.field.borderColor}."
                         }
                       }
                     }
@@ -31502,15 +31502,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo com máscara desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo com máscara desabilitado. Padrão: {inputMask.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo com máscara desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo com máscara desabilitado. Padrão: {inputMask.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo com máscara desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo com máscara desabilitado. Padrão: {inputMask.borderColor}."
                     }
                   }
                 }
@@ -31586,15 +31586,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo numérico desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo numérico desabilitado. Padrão: {inputNumber.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo numérico desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo numérico desabilitado. Padrão: {inputNumber.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo numérico desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo numérico desabilitado. Padrão: {inputNumber.borderColor}."
                     }
                   }
                 },
@@ -33356,15 +33356,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do multi-select desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do multi-select desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do multi-select desabilitado. Padrão: {multiSelect.trigger.borderColor}."
                         }
                       }
                     }
@@ -34140,15 +34140,15 @@
                     },
                     "background": {
                       "type": "string",
-                      "description": "Fundo do campo de senha desabilitado. Padrão: {input.disabled.background}."
+                      "description": "Fundo do campo de senha desabilitado. Padrão: {password.background}."
                     },
                     "color": {
                       "type": "string",
-                      "description": "Texto do campo de senha desabilitado. Padrão: {input.disabled.color}."
+                      "description": "Texto do campo de senha desabilitado. Padrão: {password.color}."
                     },
                     "borderColor": {
                       "type": "string",
-                      "description": "Borda do campo de senha desabilitado. Padrão: {input.disabled.borderColor}."
+                      "description": "Borda do campo de senha desabilitado. Padrão: {password.borderColor}."
                     }
                   }
                 },
@@ -34952,15 +34952,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do select desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do select desabilitado. Padrão: {select.trigger.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do select desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do select desabilitado. Padrão: {select.trigger.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do select desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do select desabilitado. Padrão: {select.trigger.borderColor}."
                         }
                       }
                     }
@@ -38182,15 +38182,15 @@
                         },
                         "background": {
                           "type": "string",
-                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {input.disabled.background}."
+                          "description": "Fundo do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.background}."
                         },
                         "color": {
                           "type": "string",
-                          "description": "Texto do campo do tree-select desabilitado. Padrão: {input.disabled.color}."
+                          "description": "Texto do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.color}."
                         },
                         "borderColor": {
                           "type": "string",
-                          "description": "Borda do campo do tree-select desabilitado. Padrão: {input.disabled.borderColor}."
+                          "description": "Borda do campo do tree-select desabilitado. Padrão: {treeSelect.trigger.borderColor}."
                         }
                       }
                     }

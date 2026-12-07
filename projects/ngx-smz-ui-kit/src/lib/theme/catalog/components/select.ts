@@ -22,9 +22,9 @@ export const SELECT_TOKENS = {
     },
     disabled: {
       opacity: number('{input.disabled.opacity}', 'Opacidade do campo do select desabilitado.'),
-      background: color('{input.disabled.background}', 'Fundo do campo do select desabilitado.'),
-      color: color('{input.disabled.color}', 'Texto do campo do select desabilitado.'),
-      borderColor: color('{input.disabled.borderColor}', 'Borda do campo do select desabilitado.'),
+      background: color('{select.trigger.background}', 'Fundo do campo do select desabilitado.'),
+      color: color('{select.trigger.color}', 'Texto do campo do select desabilitado.'),
+      borderColor: color('{select.trigger.borderColor}', 'Borda do campo do select desabilitado.'),
     },
   },
   placeholder: {

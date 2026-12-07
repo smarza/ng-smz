@@ -1013,9 +1013,9 @@ Galeria: `auto-complete`. Tokens: 37.
 | `autoComplete.field.focus.ringColor` | `--smz-auto-complete-field-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do auto-complete. |
 | `autoComplete.field.invalid.borderColor` | `--smz-auto-complete-field-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do auto-complete inválido. |
 | `autoComplete.field.disabled.opacity` | `--smz-auto-complete-field-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do auto-complete desabilitado. |
-| `autoComplete.field.disabled.background` | `--smz-auto-complete-field-disabled-background` | color | `{input.disabled.background}` | Fundo do campo do auto-complete desabilitado. |
-| `autoComplete.field.disabled.color` | `--smz-auto-complete-field-disabled-color` | color | `{input.disabled.color}` | Texto do campo do auto-complete desabilitado. |
-| `autoComplete.field.disabled.borderColor` | `--smz-auto-complete-field-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo do auto-complete desabilitado. |
+| `autoComplete.field.disabled.background` | `--smz-auto-complete-field-disabled-background` | color | `{autoComplete.field.background}` | Fundo do campo do auto-complete desabilitado. |
+| `autoComplete.field.disabled.color` | `--smz-auto-complete-field-disabled-color` | color | `{autoComplete.field.color}` | Texto do campo do auto-complete desabilitado. |
+| `autoComplete.field.disabled.borderColor` | `--smz-auto-complete-field-disabled-border-color` | color | `{autoComplete.field.borderColor}` | Borda do campo do auto-complete desabilitado. |
 | `autoComplete.placeholder.color` | `--smz-auto-complete-placeholder-color` | color | `{color.fg.subtle}` | Texto do placeholder do auto-complete. |
 | `autoComplete.clear.radius` | `--smz-auto-complete-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do auto-complete. |
 | `autoComplete.clear.color` | `--smz-auto-complete-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do auto-complete. |
@@ -1341,9 +1341,9 @@ Galeria: `date-picker`. Tokens: 74.
 | `datePicker.field.focus.ringColor` | `--smz-date-picker-field-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do date-picker. |
 | `datePicker.field.invalid.borderColor` | `--smz-date-picker-field-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do date-picker inválido. |
 | `datePicker.field.disabled.opacity` | `--smz-date-picker-field-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do date-picker desabilitado. |
-| `datePicker.field.disabled.background` | `--smz-date-picker-field-disabled-background` | color | `{input.disabled.background}` | Fundo do campo do date-picker desabilitado. |
-| `datePicker.field.disabled.color` | `--smz-date-picker-field-disabled-color` | color | `{input.disabled.color}` | Texto do campo do date-picker desabilitado. |
-| `datePicker.field.disabled.borderColor` | `--smz-date-picker-field-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo do date-picker desabilitado. |
+| `datePicker.field.disabled.background` | `--smz-date-picker-field-disabled-background` | color | `{datePicker.field.background}` | Fundo do campo do date-picker desabilitado. |
+| `datePicker.field.disabled.color` | `--smz-date-picker-field-disabled-color` | color | `{datePicker.field.color}` | Texto do campo do date-picker desabilitado. |
+| `datePicker.field.disabled.borderColor` | `--smz-date-picker-field-disabled-border-color` | color | `{datePicker.field.borderColor}` | Borda do campo do date-picker desabilitado. |
 | `datePicker.placeholder.color` | `--smz-date-picker-placeholder-color` | color | `{color.fg.subtle}` | Texto do placeholder do date-picker. |
 | `datePicker.icon.radius` | `--smz-date-picker-icon-radius` | dimension | `{radius.control}` | Raio dos cantos direitos do botão de calendário do date-picker. |
 | `datePicker.icon.color` | `--smz-date-picker-icon-color` | color | `{color.fg.muted}` | Ícone do botão de calendário do date-picker. |
@@ -1861,9 +1861,9 @@ Galeria: `input-mask`. Tokens: 16.
 | `inputMask.focus.ringColor` | `--smz-input-mask-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo com máscara. |
 | `inputMask.invalid.borderColor` | `--smz-input-mask-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo com máscara quando o controle está inválido e sujo. |
 | `inputMask.disabled.opacity` | `--smz-input-mask-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo com máscara desabilitado. |
-| `inputMask.disabled.background` | `--smz-input-mask-disabled-background` | color | `{input.disabled.background}` | Fundo do campo com máscara desabilitado. |
-| `inputMask.disabled.color` | `--smz-input-mask-disabled-color` | color | `{input.disabled.color}` | Texto do campo com máscara desabilitado. |
-| `inputMask.disabled.borderColor` | `--smz-input-mask-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo com máscara desabilitado. |
+| `inputMask.disabled.background` | `--smz-input-mask-disabled-background` | color | `{inputMask.background}` | Fundo do campo com máscara desabilitado. |
+| `inputMask.disabled.color` | `--smz-input-mask-disabled-color` | color | `{inputMask.color}` | Texto do campo com máscara desabilitado. |
+| `inputMask.disabled.borderColor` | `--smz-input-mask-disabled-border-color` | color | `{inputMask.borderColor}` | Borda do campo com máscara desabilitado. |
 
 <a id="c-input-number"></a>
 
@@ -1885,9 +1885,9 @@ Galeria: `input-number`. Tokens: 25.
 | `inputNumber.focus.borderColor` | `--smz-input-number-focus-border-color` | color | `{input.focus.borderColor}` | Borda do campo numérico em foco. |
 | `inputNumber.focus.ringColor` | `--smz-input-number-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo numérico. |
 | `inputNumber.disabled.opacity` | `--smz-input-number-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo numérico desabilitado. |
-| `inputNumber.disabled.background` | `--smz-input-number-disabled-background` | color | `{input.disabled.background}` | Fundo do campo numérico desabilitado. |
-| `inputNumber.disabled.color` | `--smz-input-number-disabled-color` | color | `{input.disabled.color}` | Texto do campo numérico desabilitado. |
-| `inputNumber.disabled.borderColor` | `--smz-input-number-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo numérico desabilitado. |
+| `inputNumber.disabled.background` | `--smz-input-number-disabled-background` | color | `{inputNumber.background}` | Fundo do campo numérico desabilitado. |
+| `inputNumber.disabled.color` | `--smz-input-number-disabled-color` | color | `{inputNumber.color}` | Texto do campo numérico desabilitado. |
+| `inputNumber.disabled.borderColor` | `--smz-input-number-disabled-border-color` | color | `{inputNumber.borderColor}` | Borda do campo numérico desabilitado. |
 | `inputNumber.clear.size` | `--smz-input-number-clear-size` | dimension | `1.5rem` | Largura e altura do botão de limpar do campo numérico. |
 | `inputNumber.clear.radius` | `--smz-input-number-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do campo numérico. |
 | `inputNumber.clear.color` | `--smz-input-number-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do campo numérico. |
@@ -2223,9 +2223,9 @@ Galeria: `multi-select`. Tokens: 47.
 | `multiSelect.trigger.focus.ringColor` | `--smz-multi-select-trigger-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do multi-select. |
 | `multiSelect.trigger.invalid.borderColor` | `--smz-multi-select-trigger-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do multi-select quando o controle está inválido e sujo. |
 | `multiSelect.trigger.disabled.opacity` | `--smz-multi-select-trigger-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do multi-select desabilitado. |
-| `multiSelect.trigger.disabled.background` | `--smz-multi-select-trigger-disabled-background` | color | `{input.disabled.background}` | Fundo do campo do multi-select desabilitado. |
-| `multiSelect.trigger.disabled.color` | `--smz-multi-select-trigger-disabled-color` | color | `{input.disabled.color}` | Texto do campo do multi-select desabilitado. |
-| `multiSelect.trigger.disabled.borderColor` | `--smz-multi-select-trigger-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo do multi-select desabilitado. |
+| `multiSelect.trigger.disabled.background` | `--smz-multi-select-trigger-disabled-background` | color | `{multiSelect.trigger.background}` | Fundo do campo do multi-select desabilitado. |
+| `multiSelect.trigger.disabled.color` | `--smz-multi-select-trigger-disabled-color` | color | `{multiSelect.trigger.color}` | Texto do campo do multi-select desabilitado. |
+| `multiSelect.trigger.disabled.borderColor` | `--smz-multi-select-trigger-disabled-border-color` | color | `{multiSelect.trigger.borderColor}` | Borda do campo do multi-select desabilitado. |
 | `multiSelect.placeholder.color` | `--smz-multi-select-placeholder-color` | color | `{input.placeholder.color}` | Texto do placeholder do multi-select. |
 | `multiSelect.clear.radius` | `--smz-multi-select-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do multi-select. |
 | `multiSelect.clear.color` | `--smz-multi-select-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do multi-select. |
@@ -2372,9 +2372,9 @@ Galeria: `password`. Tokens: 29.
 | `password.focus.ringColor` | `--smz-password-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo de senha. |
 | `password.invalid.borderColor` | `--smz-password-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo de senha quando o controle está inválido e sujo. |
 | `password.disabled.opacity` | `--smz-password-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo de senha desabilitado. |
-| `password.disabled.background` | `--smz-password-disabled-background` | color | `{input.disabled.background}` | Fundo do campo de senha desabilitado. |
-| `password.disabled.color` | `--smz-password-disabled-color` | color | `{input.disabled.color}` | Texto do campo de senha desabilitado. |
-| `password.disabled.borderColor` | `--smz-password-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo de senha desabilitado. |
+| `password.disabled.background` | `--smz-password-disabled-background` | color | `{password.background}` | Fundo do campo de senha desabilitado. |
+| `password.disabled.color` | `--smz-password-disabled-color` | color | `{password.color}` | Texto do campo de senha desabilitado. |
+| `password.disabled.borderColor` | `--smz-password-disabled-border-color` | color | `{password.borderColor}` | Borda do campo de senha desabilitado. |
 | `password.toggle.radius` | `--smz-password-toggle-radius` | dimension | `{radius.control}` | Raio do lado direito do botão que mostra ou oculta a senha. |
 | `password.toggle.color` | `--smz-password-toggle-color` | color | `{color.fg.muted}` | Ícone do botão que mostra ou oculta a senha. |
 | `password.toggle.hover.color` | `--smz-password-toggle-hover-color` | color | `{color.fg.default}` | Ícone do botão que mostra ou oculta a senha sob o ponteiro. |
@@ -2559,9 +2559,9 @@ Galeria: `select`. Tokens: 40.
 | `select.trigger.focus.ringColor` | `--smz-select-trigger-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo do select. |
 | `select.trigger.invalid.borderColor` | `--smz-select-trigger-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do select quando o controle está inválido e sujo. |
 | `select.trigger.disabled.opacity` | `--smz-select-trigger-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do select desabilitado. |
-| `select.trigger.disabled.background` | `--smz-select-trigger-disabled-background` | color | `{input.disabled.background}` | Fundo do campo do select desabilitado. |
-| `select.trigger.disabled.color` | `--smz-select-trigger-disabled-color` | color | `{input.disabled.color}` | Texto do campo do select desabilitado. |
-| `select.trigger.disabled.borderColor` | `--smz-select-trigger-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo do select desabilitado. |
+| `select.trigger.disabled.background` | `--smz-select-trigger-disabled-background` | color | `{select.trigger.background}` | Fundo do campo do select desabilitado. |
+| `select.trigger.disabled.color` | `--smz-select-trigger-disabled-color` | color | `{select.trigger.color}` | Texto do campo do select desabilitado. |
+| `select.trigger.disabled.borderColor` | `--smz-select-trigger-disabled-border-color` | color | `{select.trigger.borderColor}` | Borda do campo do select desabilitado. |
 | `select.placeholder.color` | `--smz-select-placeholder-color` | color | `{input.placeholder.color}` | Texto do placeholder do select. |
 | `select.clear.radius` | `--smz-select-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do select. |
 | `select.clear.color` | `--smz-select-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do select. |
@@ -3179,9 +3179,9 @@ Galeria: `tree-select`. Tokens: 37.
 | `treeSelect.trigger.focus.ringColor` | `--smz-tree-select-trigger-focus-ring-color` | color | `{input.focus.ringColor}` | Anel de foco do campo e do filtro do tree-select. |
 | `treeSelect.trigger.invalid.borderColor` | `--smz-tree-select-trigger-invalid-border-color` | color | `{input.invalid.borderColor}` | Borda do campo do tree-select quando o controle está inválido e sujo. |
 | `treeSelect.trigger.disabled.opacity` | `--smz-tree-select-trigger-disabled-opacity` | number | `{input.disabled.opacity}` | Opacidade do campo do tree-select desabilitado. |
-| `treeSelect.trigger.disabled.background` | `--smz-tree-select-trigger-disabled-background` | color | `{input.disabled.background}` | Fundo do campo do tree-select desabilitado. |
-| `treeSelect.trigger.disabled.color` | `--smz-tree-select-trigger-disabled-color` | color | `{input.disabled.color}` | Texto do campo do tree-select desabilitado. |
-| `treeSelect.trigger.disabled.borderColor` | `--smz-tree-select-trigger-disabled-border-color` | color | `{input.disabled.borderColor}` | Borda do campo do tree-select desabilitado. |
+| `treeSelect.trigger.disabled.background` | `--smz-tree-select-trigger-disabled-background` | color | `{treeSelect.trigger.background}` | Fundo do campo do tree-select desabilitado. |
+| `treeSelect.trigger.disabled.color` | `--smz-tree-select-trigger-disabled-color` | color | `{treeSelect.trigger.color}` | Texto do campo do tree-select desabilitado. |
+| `treeSelect.trigger.disabled.borderColor` | `--smz-tree-select-trigger-disabled-border-color` | color | `{treeSelect.trigger.borderColor}` | Borda do campo do tree-select desabilitado. |
 | `treeSelect.placeholder.color` | `--smz-tree-select-placeholder-color` | color | `{input.placeholder.color}` | Texto do placeholder do tree-select. |
 | `treeSelect.clear.radius` | `--smz-tree-select-clear-radius` | dimension | `{radius.pill}` | Raio do botão de limpar do tree-select. |
 | `treeSelect.clear.color` | `--smz-tree-select-clear-color` | color | `{color.fg.muted}` | Ícone do botão de limpar do tree-select. |
