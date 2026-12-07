@@ -225,7 +225,7 @@
 
 .p-dialog .p-dialog-header-icon:hover {
   background: var(--smz-dynamic-dialog-action-hover-background, var(--smz-dialog-action-hover-background, var(--smz-surface-3)));
-  color: var(--smz-dynamic-dialog-action-hover-color, var(--smz-dialog-action-hover-color, var(--smz-dialog-action-color, var(--smz-fg-muted))));
+  color: var(--smz-dynamic-dialog-action-hover-color, var(--smz-fg));
 }
 
 .p-dialog .p-dialog-header-icon:focus-visible {

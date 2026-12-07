@@ -1332,7 +1332,7 @@ module.exports = {
     "ui-dynamic-dialog": "color-mix(in srgb, var(--smz-dynamic-dialog-color, var(--smz-dialog-color, var(--smz-fg))) calc(<alpha-value> * 100%), transparent)",
     "ui-dynamic-dialog-header": "color-mix(in srgb, var(--smz-dynamic-dialog-header-color, var(--smz-dynamic-dialog-color, var(--smz-dialog-color, var(--smz-fg)))) calc(<alpha-value> * 100%), transparent)",
     "ui-dynamic-dialog-action": "color-mix(in srgb, var(--smz-dynamic-dialog-action-color, var(--smz-dialog-action-color, var(--smz-fg-muted))) calc(<alpha-value> * 100%), transparent)",
-    "ui-dynamic-dialog-action-hover": "color-mix(in srgb, var(--smz-dynamic-dialog-action-hover-color, var(--smz-dialog-action-hover-color, var(--smz-dialog-action-color, var(--smz-fg-muted)))) calc(<alpha-value> * 100%), transparent)",
+    "ui-dynamic-dialog-action-hover": "color-mix(in srgb, var(--smz-dynamic-dialog-action-hover-color, var(--smz-fg)) calc(<alpha-value> * 100%), transparent)",
     "ui-easy-table-paginator": "color-mix(in srgb, var(--smz-easy-table-paginator-color, #374151) calc(<alpha-value> * 100%), transparent)",
     "ui-easy-table-paginator-button": "color-mix(in srgb, var(--smz-easy-table-paginator-button-color, #6b7280) calc(<alpha-value> * 100%), transparent)",
     "ui-easy-table-paginator-page-current": "color-mix(in srgb, var(--smz-easy-table-paginator-page-current-color, #4f46e5) calc(<alpha-value> * 100%), transparent)",

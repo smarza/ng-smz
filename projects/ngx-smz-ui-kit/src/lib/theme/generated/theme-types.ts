@@ -2836,7 +2836,7 @@ export interface SmzComponentsTheme {
       hover?: {
         /** Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{dialog.action.hover.background}`. Variável CSS: `--smz-dynamic-dialog-action-hover-background`. */
         background?: string;
-        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Padrão: `{dialog.action.hover.color}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
+        /** Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. Padrão: `{color.fg.default}`. Variável CSS: `--smz-dynamic-dialog-action-hover-color`. */
         color?: string;
       };
       focus?: {

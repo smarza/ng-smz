@@ -1568,7 +1568,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.action.color` | `--smz-dynamic-dialog-action-color` | color | `{dialog.action.color}` | Ícone dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.duration` | `--smz-dynamic-dialog-action-duration` | duration | `{dialog.action.duration}` | Duração da transição de cor dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.action.hover.background` | `--smz-dynamic-dialog-action-hover-background` | color | `{dialog.action.hover.background}` | Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro. |
-| `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{dialog.action.hover.color}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. |
+| `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{color.fg.default}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. |
 | `dynamicDialog.action.focus.outlineColor` | `--smz-dynamic-dialog-action-focus-outline-color` | color | `{dialog.action.focus.ringColor}` | Contorno de foco dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.content.padding` | `--smz-dynamic-dialog-content-padding` | dimension | `1.25rem` | Padding lateral e inferior da área de conteúdo do diálogo do core. |
 | `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core. |

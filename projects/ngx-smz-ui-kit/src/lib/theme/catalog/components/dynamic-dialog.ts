@@ -36,7 +36,7 @@ export const DYNAMIC_DIALOG_TOKENS = {
     duration: duration('{dialog.action.duration}', 'Duração da transição de cor dos botões do cabeçalho do diálogo do core.'),
     hover: {
       background: color('{dialog.action.hover.background}', 'Fundo dos botões do cabeçalho do diálogo do core sob o ponteiro.'),
-      color: color('{dialog.action.hover.color}', 'Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro.'),
+      color: color('{color.fg.default}', 'Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também.'),
     },
     focus: {
       outlineColor: color('{dialog.action.focus.ringColor}', 'Contorno de foco dos botões do cabeçalho do diálogo do core.'),
