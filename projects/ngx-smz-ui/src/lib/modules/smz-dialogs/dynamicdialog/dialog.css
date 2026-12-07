@@ -179,7 +179,7 @@
 }
 
 .p-dialog-header {
-  padding: var(--smz-dynamic-dialog-header-padding, 1.25rem);
+  padding: var(--smz-dynamic-dialog-header-padding, 1.25rem 1.25rem 0);
   gap: var(--smz-dynamic-dialog-header-gap, 0.5rem);
   background: var(--smz-dynamic-dialog-header-background, var(--smz-dialog-header-background, transparent));
   color: var(--smz-dynamic-dialog-header-color, var(--smz-dynamic-dialog-color, var(--smz-dialog-color, var(--smz-fg))));

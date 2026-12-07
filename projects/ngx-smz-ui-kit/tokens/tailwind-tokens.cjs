@@ -207,7 +207,7 @@ module.exports = {
     "ui-drawer-header-y": "var(--smz-drawer-header-padding-y, 0.75rem)",
     "ui-drawer-footer-x": "var(--smz-drawer-footer-padding-x, 1rem)",
     "ui-drawer-footer-y": "var(--smz-drawer-footer-padding-y, 0.75rem)",
-    "ui-dynamic-dialog-header": "var(--smz-dynamic-dialog-header-padding, 1.25rem)",
+    "ui-dynamic-dialog-header": "var(--smz-dynamic-dialog-header-padding, 1.25rem 1.25rem 0)",
     "ui-dynamic-dialog-content": "var(--smz-dynamic-dialog-content-padding, 1.25rem)",
     "ui-dynamic-dialog-footer": "var(--smz-dynamic-dialog-footer-padding, 1.25rem)",
     "ui-faqs-panel": "var(--smz-faqs-panel-padding, 2rem)",

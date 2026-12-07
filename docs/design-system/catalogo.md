@@ -1555,7 +1555,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.shadow` | `--smz-dynamic-dialog-shadow` | shadow | `{dialog.shadow}` | Sombra do diálogo do core. |
 | `dynamicDialog.fontSize` | `--smz-dynamic-dialog-font-size` | dimension | `{text.md}` | Tamanho de fonte base do diálogo do core. |
 | `dynamicDialog.mask.background` | `--smz-dynamic-dialog-mask-background` | color | `rgb(0 0 0 / 0.4)` | Fundo da máscara atrás do diálogo modal do core. |
-| `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem` | Padding do cabeçalho do diálogo do core. |
+| `dynamicDialog.header.padding` | `--smz-dynamic-dialog-header-padding` | dimension | `1.25rem 1.25rem 0` | Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. |
 | `dynamicDialog.header.gap` | `--smz-dynamic-dialog-header-gap` | dimension | `0.5rem` | Espaço entre o título e as ações do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.background` | `--smz-dynamic-dialog-header-background` | color | `{dialog.header.background}` | Fundo do cabeçalho do diálogo do core. |
 | `dynamicDialog.header.color` | `--smz-dynamic-dialog-header-color` | color | `{dynamicDialog.color}` | Texto (título) do cabeçalho do diálogo do core. Segue `dynamicDialog.color`; para um cabeçalho escuro, defina este token junto com `dynamicDialog.header.background`. |
@@ -1571,7 +1571,7 @@ Galeria: `smz-dialogs`, `smz-ui-guides`, `smz-export-dialog`. Tokens: 30.
 | `dynamicDialog.action.hover.color` | `--smz-dynamic-dialog-action-hover-color` | color | `{color.fg.default}` | Ícone dos botões do cabeçalho do diálogo do core sob o ponteiro. Não segue `dialog.action.hover.color`: num cabeçalho escuro, defina este token também. |
 | `dynamicDialog.action.focus.outlineColor` | `--smz-dynamic-dialog-action-focus-outline-color` | color | `{dialog.action.focus.ringColor}` | Contorno de foco dos botões do cabeçalho do diálogo do core. |
 | `dynamicDialog.content.padding` | `--smz-dynamic-dialog-content-padding` | dimension | `1.25rem` | Padding lateral e inferior da área de conteúdo do diálogo do core. |
-| `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core. |
+| `dynamicDialog.footer.padding` | `--smz-dynamic-dialog-footer-padding` | dimension | `1.25rem` | Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. |
 | `dynamicDialog.footer.gap` | `--smz-dynamic-dialog-footer-gap` | dimension | `{dialog.footer.gap}` | Espaço entre os botões do rodapé do diálogo do core. |
 | `dynamicDialog.overlayPanel.shadow` | `--smz-dynamic-dialog-overlay-panel-shadow` | shadow | `0 1px 3px rgb(0 0 0 / 30%)` | Sombra do painel ancorado. |
 | `dynamicDialog.overlayPanel.offset` | `--smz-dynamic-dialog-overlay-panel-offset` | dimension | `10px` | Distância entre o painel ancorado e o elemento alvo. |

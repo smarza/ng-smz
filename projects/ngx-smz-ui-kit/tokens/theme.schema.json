@@ -6934,7 +6934,7 @@
               "properties": {
                 "padding": {
                   "type": "string",
-                  "description": "Padding do cabeçalho do diálogo do core. Padrão: 1.25rem."
+                  "description": "Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. Padrão: 1.25rem 1.25rem 0."
                 },
                 "gap": {
                   "type": "string",
@@ -7034,7 +7034,7 @@
               "properties": {
                 "padding": {
                   "type": "string",
-                  "description": "Padding lateral e inferior do rodapé do diálogo do core. Padrão: 1.25rem."
+                  "description": "Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. Padrão: 1.25rem."
                 },
                 "gap": {
                   "type": "string",
@@ -18540,7 +18540,7 @@
                   "properties": {
                     "padding": {
                       "type": "string",
-                      "description": "Padding do cabeçalho do diálogo do core. Padrão: 1.25rem."
+                      "description": "Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. Padrão: 1.25rem 1.25rem 0."
                     },
                     "gap": {
                       "type": "string",
@@ -18640,7 +18640,7 @@
                   "properties": {
                     "padding": {
                       "type": "string",
-                      "description": "Padding lateral e inferior do rodapé do diálogo do core. Padrão: 1.25rem."
+                      "description": "Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. Padrão: 1.25rem."
                     },
                     "gap": {
                       "type": "string",
@@ -30148,7 +30148,7 @@
                   "properties": {
                     "padding": {
                       "type": "string",
-                      "description": "Padding do cabeçalho do diálogo do core. Padrão: 1.25rem."
+                      "description": "Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. Padrão: 1.25rem 1.25rem 0."
                     },
                     "gap": {
                       "type": "string",
@@ -30248,7 +30248,7 @@
                   "properties": {
                     "padding": {
                       "type": "string",
-                      "description": "Padding lateral e inferior do rodapé do diálogo do core. Padrão: 1.25rem."
+                      "description": "Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. Padrão: 1.25rem."
                     },
                     "gap": {
                       "type": "string",

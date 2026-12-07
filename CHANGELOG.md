@@ -24,8 +24,13 @@ Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no
 
 - **Largura do conteúdo do `@ngx-smz/layout`** (catálogo): `layout.content.maxWidth` (`--smz-layout-content-max-width`, padrão `none`, largura inteira). Com um valor (por exemplo `1504px`), o conteúdo das páginas fica centralizado com essa largura máxima, em qualquer largura de tela (smarza/ng-smz#159).
 
+### Alterado (`@ngx-smz/ui-kit`)
+
+- **`dynamicDialog.header.padding`** (catálogo): padrão `1.25rem` → `1.25rem 1.25rem 0`, e a descrição diz que o token cobre todos os lados do cabeçalho do diálogo do core. O cabeçalho já media isso no preset padrão (o `SmzDialogsService` zerava a base em linha), então nenhuma captura muda; um tema que referencia `{dynamicDialog.header.padding}` em outro token passa a receber o valor com a base 0. `dynamicDialog.footer.padding` só ganha descrição nova (smarza/ng-smz#160).
+
 ### Demos, CI e tooling
 
+- Galeria: cena `smz-dialogs/header-token`; teste `e2e/dialogs/dialog-header-padding-token.spec.ts` (smarza/ng-smz#160).
 - Galeria: cena `layout-shell/content-max-width`; teste `e2e/layout/shell-content-max-width.spec.ts` (largura de `.layout-main` em 1959, 1960 e 2560px, com e sem o token, nos modos de menu e com `contentPadding` por rota) (smarza/ng-smz#159).
 
 [21.11.0] - 2026-12-07

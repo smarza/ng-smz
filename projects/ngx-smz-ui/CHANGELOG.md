@@ -6,6 +6,18 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.12.0] - 2026-12-07
+
+Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/layout` `21.12.0`. O peer `@ngx-smz/ui-kit` passa a `>=21.12.0 <22.0.0`, com os três pacotes na mesma versão. Sem mudança visível para quem não define os tokens de padding do diálogo.
+
+### Corrigido
+
+- **Padding do cabeçalho e do rodapé do diálogo pelo tema.** O `SmzDialogsService` escrevia em linha no cabeçalho `padding: behaviors.contentPadding` e `padding-bottom: 0em` (no rodapé, `padding-top: 0em`), o que vencia `dynamicDialog.header.padding` e `dynamicDialog.footer.padding`: num cabeçalho pintado pelo tema (`dynamicDialog.header.background`, 21.11.0), o título e o botão fechar encostavam na base da faixa. Agora o estilo em linha lê o token e só cai em `contentPadding` quando o tema não o define (`var(--smz-dynamic-dialog-header-padding, <topo> <direita> 0 <esquerda>)`; no rodapé, `0` e o token nas laterais e na base). Sem tema, o cabeçalho e o rodapé medem o mesmo que na 21.11.0, com ou sem `contentPadding`; com `dynamicDialog.header.padding` no tema, o token manda em todos os lados do cabeçalho, base incluída, e `dynamicDialog.footer.padding` nas laterais e na base do rodapé (o topo do rodapé continua 0). `contentPadding` continua valendo para o conteúdo. Sem `contentPadding` (`padding('')`) não há estilo em linha e valem as regras de `dialog.css`. Padrão de `dynamicDialog.header.padding`: `1.25rem 1.25rem 0`, o que o cabeçalho já media (smarza/ng-smz#160).
+
+### Adicionado
+
+- Galeria do design system: cena `smz-dialogs/header-token` (cabeçalho pintado com `dynamicDialog.header.padding: '0.75rem 1rem'`, título centrado na faixa); função `smzDialogPaddingStyles` (interna) com teste unitário, e `e2e/dialogs/dialog-header-padding-token.spec.ts` medindo o padding do cabeçalho com e sem o token (smarza/ng-smz#160).
+
 [21.11.0] - 2026-12-07
 
 Sai junto com `@ngx-smz/ui-kit` `21.11.0` e `@ngx-smz/layout` `21.11.0`. O peer `@ngx-smz/ui-kit` passa a `>=21.11.0 <22.0.0`: o core usa o template de item do `ui-select-button` e tokens novos do kit. Mudanças visíveis: o campo de texto com botão (smarza/ng-smz#152) e o título do cabeçalho do `smz-ui-tree` (smarza/ng-smz#151).
