@@ -2805,7 +2805,7 @@ export interface SmzComponentsTheme {
       background?: string;
     };
     header?: {
-      /** Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. Padrão: `1.25rem 1.25rem 0`. Variável CSS: `--smz-dynamic-dialog-header-padding`. */
+      /** Padding do cabeçalho do diálogo do core, todos os lados (base 0 por padrão: o espaço vem do conteúdo). Definido pelo app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá o topo e as laterais do cabeçalho. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-header-padding-default`. Padrão: `1.25rem 1.25rem 0`. Variável CSS: `--smz-dynamic-dialog-header-padding`. */
       padding?: string;
       /** Espaço entre o título e as ações do cabeçalho do diálogo do core. Padrão: `0.5rem`. Variável CSS: `--smz-dynamic-dialog-header-gap`. */
       gap?: string;
@@ -2849,7 +2849,7 @@ export interface SmzComponentsTheme {
       padding?: string;
     };
     footer?: {
-      /** Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Definido no tema, vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-footer-padding`. */
+      /** Padding lateral e inferior do rodapé do diálogo do core (o topo é 0). Um valor só (`1rem`): a forma abreviada (`0.75rem 1rem`) invalida o padding do rodapé. Definido pelo app (tema, tema por escopo ou `setVariable`), vence `behaviors.contentPadding`, que sem ele dá as laterais e a base do rodapé. A variável só existe quando o app a define; o padrão convertido por `base.rootFontSize` e `base.scale` fica em `--smz-dynamic-dialog-footer-padding-default`. Padrão: `1.25rem`. Variável CSS: `--smz-dynamic-dialog-footer-padding`. */
       padding?: string;
       /** Espaço entre os botões do rodapé do diálogo do core. Padrão: `{dialog.footer.gap}`. Variável CSS: `--smz-dynamic-dialog-footer-gap`. */
       gap?: string;

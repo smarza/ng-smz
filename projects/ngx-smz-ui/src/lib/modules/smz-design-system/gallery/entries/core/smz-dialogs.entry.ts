@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { afterEveryRender, ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
-import { SmzButtonComponent, smzSetComponentDefaults } from '@ngx-smz/ui-kit';
+import { SmzButtonComponent, smzSetComponentDefaults, SmzThemeService } from '@ngx-smz/ui-kit';
 import { SmzDialogBuilder } from '../../../../../builders/smz-dialogs/dialog-builder';
 import { SmzDialogsService } from '../../../../smz-dialogs/services/smz-dialogs.service';
 import { SmzGalleryCaseComponent } from '../../gallery-case.component';
@@ -27,6 +27,9 @@ function noop(): void {
  * A cena `header-token` define, enquanto está aberta, os tokens do cabeçalho no `<html>` como faria o tema do app
  * (o diálogo abre fora da entrada): cabeçalho pintado e `dynamicDialog.header.padding`, que vence o `contentPadding`
  * do diálogo em todos os lados, base incluída (smarza/ng-smz#160).
+ * A cena `root-font-14` aplica, enquanto está aberta, `base.rootFontSize: 14` ao tema do app e raiz de 14px no `<html>`,
+ * como nos consumidores: o motor declara o padrão convertido dos paddings do diálogo, que não pode vencer o
+ * `contentPadding` do builder (aqui `0.5em`). Os outros gatilhos abrem o diálogo com o padrão do builder e sem padding.
  */
 @Component({
   selector: 'smz-gallery-smz-dialogs-entry',
@@ -77,6 +80,19 @@ function noop(): void {
           </smz-gallery-case>
         </smz-gallery-section>
       }
+      @case ('root-font-14') {
+        <smz-gallery-section label="Raiz de 14px no tema (base.rootFontSize), sem token de padding" [columns]="3">
+          <smz-gallery-case label="padding('0.5em') · cabeçalho e rodapé com 0.5em, como na 21.11.0">
+            <button smzButton type="button" label="Padding 0.5em" data-smz-auto-click data-smz-dialog-trigger="half-em" (click)="abrirMeioEm()"></button>
+          </smz-gallery-case>
+          <smz-gallery-case label="contentPadding padrão (1.5em)">
+            <button smzButton type="button" label="Padrão" variant="outlined" data-smz-dialog-trigger="default" (click)="abrirMensagem()"></button>
+          </smz-gallery-case>
+          <smz-gallery-case label="padding('') · padrão convertido do catálogo">
+            <button smzButton type="button" label="Sem padding" variant="outlined" data-smz-dialog-trigger="none" (click)="abrirSemPadding()"></button>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
       @case ('css-padding-hover') {
         <smz-gallery-section label="Diálogo sem padding do builder, botão do cabeçalho sob o ponteiro" [columns]="2">
           <smz-gallery-case label="padding('') · cabeçalho, conteúdo e rodapé com o padding da folha de estilo · maximizar em hover">
@@ -121,6 +137,9 @@ export class SmzDialogsGalleryEntryComponent {
     if (this.scene() === 'header-token') {
       destroyRef.onDestroy(this.definirTokensDoCabecalho());
     }
+    if (this.scene() === 'root-font-14') {
+      destroyRef.onDestroy(this.aplicarRaiz14());
+    }
     afterEveryRender(() => this.forcarHoverDoCabecalho());
   }
 
@@ -148,6 +167,37 @@ export class SmzDialogsGalleryEntryComponent {
     for (const [name, value] of Object.entries(tokens)) style.setProperty(name, value);
 
     return (): void => Object.keys(tokens).forEach((name) => style.removeProperty(name));
+  }
+
+  /** `base.rootFontSize: 14` no tema do app e raiz de 14px no `<html>`; devolve a função que restaura os dois. */
+  private aplicarRaiz14(): () => void {
+    const theme = inject(SmzThemeService);
+    const previous = theme.theme();
+    const style = this.document.documentElement.style;
+    const fontSize = style.fontSize;
+    theme.patch({ base: { rootFontSize: 14 } });
+    style.fontSize = '14px';
+
+    return (): void => {
+      theme.setTheme(previous);
+      style.fontSize = fontSize;
+    };
+  }
+
+  protected abrirMeioEm(): void {
+    this.dialogs.open(
+      new SmzDialogBuilder<void>()
+        .setTitle('Lançamento conferido')
+        .setLayout('EXTRA_SMALL', 12)
+        .setLayout('LARGE', 4)
+        .padding('0.5em')
+        .message(['O lançamento 128 do setor Contabilidade foi conferido em 31/03/2026.'])
+        .buttons()
+          .ok('Entendi')
+            .buttons
+          .dialog
+        .build()
+    );
   }
 
   protected abrirSemPadding(): void {

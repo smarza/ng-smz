@@ -42,11 +42,13 @@ export function smzPaddingSides(value: string): [string, string, string, string]
  * Padding do cabeçalho, do conteúdo e do rodapé de um diálogo aberto pelo `SmzDialogsService` (smarza/ng-smz#160).
  *
  * `contentPadding` vale para o conteúdo, como sempre. No cabeçalho e no rodapé ele é só o padrão: o estilo em linha
- * lê o token do tema (`dynamicDialog.header.padding`, `dynamicDialog.footer.padding`) e cai em `contentPadding` quando
- * o tema não o define. Sem tema, o cabeçalho e o rodapé medem o mesmo que na 21.11.0 (cabeçalho com `contentPadding`
+ * lê a variável do token (`dynamicDialog.header.padding`, `dynamicDialog.footer.padding`) e cai em `contentPadding` quando
+ * o app não o define. Os dois tokens são `$appDefinedOnly`: a variável só existe quando o app a define (tema, tema por
+ * escopo, `setVariable`); com `base.rootFontSize` ou `base.scale` próprios o motor põe o padrão convertido em
+ * `<variável>-default`, que o estilo em linha não lê. Sem token definido pelo app, o cabeçalho e o rodapé medem o mesmo que na 21.11.0 (cabeçalho com `contentPadding`
  * no topo e nas laterais e base 0; rodapé com topo 0); com o token no tema, ele manda em todos os lados do
  * cabeçalho, base incluída, e nas laterais e na base do rodapé (o topo do rodapé continua 0: o espaço acima dele é a
- * base do conteúdo).
+ * base do conteúdo; por isso o token do rodapé aceita um valor só).
  *
  * Sem `contentPadding` não há estilo em linha: valem as regras de `dialog.css`, com os mesmos tokens.
  */

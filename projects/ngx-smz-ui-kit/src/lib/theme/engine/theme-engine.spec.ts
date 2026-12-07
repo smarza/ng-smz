@@ -348,4 +348,44 @@ describe('tokens de componente', () => {
       expect(rem.light['--smz-text-md']).toBe('2rem');
     });
   });
+
+  describe('token que só existe quando o app o define: padding do diálogo do core (smarza/ng-smz#160)', () => {
+    const HEADER = '--smz-dynamic-dialog-header-padding';
+    const FOOTER = '--smz-dynamic-dialog-footer-padding';
+
+    it('o fallback passa pela variável do padrão convertido', () => {
+      const item = smzFindToken('dynamicDialog.header.padding');
+      expect(item && smzTokenVarExpression(item)).toBe(`var(${HEADER}, var(${HEADER}-default, 1.25rem 1.25rem 0))`);
+    });
+
+    it('com rootFontSize 14 e sem token no tema, a escala vai para a variável -default e a do token não existe', () => {
+      for (const blocks of [
+        smzThemeCssBlocks(defineSmzTheme({ base: { rootFontSize: 14 } })),
+        smzThemeCssBlocks(defineSmzTheme({ base: { rootFontSize: 14 } }), { full: true }),
+      ]) {
+        expect(blocks.light[HEADER]).toBeUndefined();
+        expect(blocks.light[FOOTER]).toBeUndefined();
+        expect(blocks.light[`${HEADER}-default`]).toBe('1.42857rem 1.42857rem 0');
+        expect(blocks.light[`${FOOTER}-default`]).toBe('1.42857rem');
+      }
+      const scoped = smzThemeToCss(defineSmzTheme({ base: { scale: 1.2 } }), { scope: '[data-x]' });
+      expect(scoped).toContain(`${HEADER}-default: 1.5rem 1.5rem 0;`);
+      expect(scoped).not.toContain(`${HEADER}:`);
+    });
+
+    it('com o token no tema (raiz 14 ou 16, escopo), declara a variável do token convertida e não a -default', () => {
+      const components = { dynamicDialog: { header: { padding: '0.75rem 1rem' }, footer: { padding: '1rem' } } };
+      const root14 = smzThemeCssBlocks(defineSmzTheme({ base: { rootFontSize: 14 }, components }));
+      expect(root14.light[HEADER]).toBe('0.85714rem 1.14286rem');
+      expect(root14.light[FOOTER]).toBe('1.14286rem');
+      expect(root14.light[`${HEADER}-default`]).toBeUndefined();
+      expect(smzThemeCssBlocks(defineSmzTheme({ components })).light[HEADER]).toBe('0.75rem 1rem');
+      expect(smzThemeToCss(defineSmzTheme({ components }), { scope: '[data-x]' })).toContain(`${HEADER}: 0.75rem 1rem;`);
+    });
+
+    it('sem escala nem token, nenhuma das duas variáveis é declarada', () => {
+      const blocks = smzThemeCssBlocks(SMZ_DEFAULT_THEME, { full: true });
+      expect(Object.keys(blocks.light).filter((name) => name.startsWith('--smz-dynamic-dialog-'))).toEqual([]);
+    });
+  });
 });

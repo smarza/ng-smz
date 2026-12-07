@@ -26,7 +26,8 @@ Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no
 
 ### Alterado (`@ngx-smz/ui-kit`)
 
-- **`dynamicDialog.header.padding`** (catálogo): padrão `1.25rem` → `1.25rem 1.25rem 0`, e a descrição diz que o token cobre todos os lados do cabeçalho do diálogo do core. O cabeçalho já media isso no preset padrão (o `SmzDialogsService` zerava a base em linha), então nenhuma captura muda; um tema que referencia `{dynamicDialog.header.padding}` em outro token passa a receber o valor com a base 0. `dynamicDialog.footer.padding` só ganha descrição nova (smarza/ng-smz#160).
+- **`dynamicDialog.header.padding`** (catálogo): padrão `1.25rem` → `1.25rem 1.25rem 0`, e a descrição diz que o token cobre todos os lados do cabeçalho do diálogo do core. O cabeçalho já media isso no preset padrão (o `SmzDialogsService` zerava a base em linha), então nenhuma captura muda; um tema que referencia `{dynamicDialog.header.padding}` em outro token passa a receber o valor com a base 0. `dynamicDialog.footer.padding` só ganha descrição nova, que diz que ele aceita um valor só (smarza/ng-smz#160).
+- **Tokens que só existem quando o app os define** (motor e catálogo, `$appDefinedOnly`): `dynamicDialog.header.padding` e `dynamicDialog.footer.padding`. Com `base.rootFontSize` ou `base.scale` próprios, o motor (runtime e `smz-theme build`) declara o padrão convertido em `--smz-dynamic-dialog-header-padding-default` e `--smz-dynamic-dialog-footer-padding-default`, e não mais na variável do token; o fallback dos usos passa por ela (`var(--smz-dynamic-dialog-header-padding, var(--smz-dynamic-dialog-header-padding-default, 1.25rem 1.25rem 0))`). Mesmos valores computados. Assim o diálogo do core distingue o token definido pelo app do padrão: com raiz de 14px, o padrão convertido vencia o `contentPadding` do builder em todos os diálogos (smarza/ng-smz#160).
 
 ### Corrigido (`@ngx-smz/ui-kit`)
 
@@ -35,7 +36,7 @@ Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no
 ### Demos, CI e tooling
 
 - `projects/demos/tailwind.config.js` deixa os `*.spec.ts` fora do `content`: os testes do CLI citam `bg-surface-a`, `border-surface-d` e `text-text-color` como dado, e o Tailwind do demos gerava esses utilitários, que o verificador acusava (smarza/ng-smz#161).
-- Galeria: cena `smz-dialogs/header-token`; teste `e2e/dialogs/dialog-header-padding-token.spec.ts` (smarza/ng-smz#160).
+- Galeria: cenas `smz-dialogs/header-token` e `smz-dialogs/root-font-14`; teste `e2e/dialogs/dialog-header-padding-token.spec.ts`, com raiz de 14px sem o token e com ele (smarza/ng-smz#160).
 - Galeria: cena `layout-shell/content-max-width`; teste `e2e/layout/shell-content-max-width.spec.ts` (largura de `.layout-main` em 1959, 1960 e 2560px, com e sem o token, nos modos de menu e com `contentPadding` por rota) (smarza/ng-smz#159).
 
 [21.11.0] - 2026-12-07

@@ -1,4 +1,4 @@
-import { SMZ_TOKENS } from '../catalog/catalog';
+import { SMZ_TOKENS, smzTokenDefaultVar } from '../catalog/catalog';
 import { SmzThemeMode } from '../catalog/token.models';
 import { smzParseColor } from '../engine/color';
 import { SMZ_DEFAULT_THEME } from '../engine/define';
@@ -317,7 +317,11 @@ export function smzIsExpectedLegacyValue(theme: SmzTheme, name: string, token: s
 let knownVariables: Set<string> | undefined;
 
 function catalogVariables(): Set<string> {
-  knownVariables ??= new Set(SMZ_TOKENS.flatMap((item) => (item.$legacyChannels != null ? [item.cssVar, item.$legacyChannels] : [item.cssVar])));
+  knownVariables ??= new Set(SMZ_TOKENS.flatMap((item) => [
+    item.cssVar,
+    ...(item.$legacyChannels != null ? [item.$legacyChannels] : []),
+    ...(item.$appDefinedOnly === true ? [smzTokenDefaultVar(item)] : []),
+  ]));
 
   return knownVariables;
 }

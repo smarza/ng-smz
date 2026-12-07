@@ -1,4 +1,4 @@
-import { SMZ_TOKENS, smzFindToken, smzTokenVarExpression } from '../catalog/catalog';
+import { SMZ_TOKENS, smzFindToken, smzTokenDefaultVar, smzTokenVarExpression } from '../catalog/catalog';
 import { SmzCatalogToken, SmzDensity, SmzThemeMode } from '../catalog/token.models';
 import { smzParseColor, smzToChannels } from './color';
 import { SMZ_DEFAULT_THEME } from './define';
@@ -83,10 +83,12 @@ function desired(theme: SmzTheme): Desired {
   for (const item of SMZ_TOKENS) {
     if (item.layer === 'primitive') continue;
     if (item.layer === 'component' && !declaresComponentToken(theme, item, factor)) continue;
+    // Token que só existe quando o app o define: o padrão convertido pela escala vai para `<variável>-default`.
+    const name = item.$appDefinedOnly === true && theme.overrides[item.path] == null ? smzTokenDefaultVar(item) : item.cssVar;
     for (const mode of SMZ_THEME_MODES) {
       const compiled = scaled(item) ? scaleDimension(compile(theme, item, mode), factor) : compile(theme, item, mode);
       if (item.$legacyChannels == null) {
-        out[mode][item.cssVar] = compiled;
+        out[mode][name] = compiled;
         continue;
       }
       const literal = smzParseColor(smzLiteralTokenValue(theme, item.path, mode));

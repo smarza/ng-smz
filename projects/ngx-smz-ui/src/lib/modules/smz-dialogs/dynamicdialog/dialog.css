@@ -179,7 +179,7 @@
 }
 
 .p-dialog-header {
-  padding: var(--smz-dynamic-dialog-header-padding, 1.25rem 1.25rem 0);
+  padding: var(--smz-dynamic-dialog-header-padding, var(--smz-dynamic-dialog-header-padding-default, 1.25rem 1.25rem 0));
   gap: var(--smz-dynamic-dialog-header-gap, 0.5rem);
   background: var(--smz-dynamic-dialog-header-background, var(--smz-dialog-header-background, transparent));
   color: var(--smz-dynamic-dialog-header-color, var(--smz-dynamic-dialog-color, var(--smz-dialog-color, var(--smz-fg))));
@@ -202,7 +202,7 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--smz-dynamic-dialog-footer-gap, var(--smz-dialog-footer-gap, 0.5rem));
-  padding: 0 var(--smz-dynamic-dialog-footer-padding, 1.25rem) var(--smz-dynamic-dialog-footer-padding, 1.25rem);
+  padding: 0 var(--smz-dynamic-dialog-footer-padding, var(--smz-dynamic-dialog-footer-padding-default, 1.25rem)) var(--smz-dynamic-dialog-footer-padding, var(--smz-dynamic-dialog-footer-padding-default, 1.25rem));
   background: transparent;
   border-bottom-left-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));
   border-bottom-right-radius: var(--smz-dynamic-dialog-radius, var(--smz-dialog-radius, var(--smz-radius-overlay)));

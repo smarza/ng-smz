@@ -137,5 +137,10 @@ export function smzTokenVarExpression(item: SmzCatalogToken, depth: number = 0):
     return smzTokenVarExpression(target, depth + 1);
   });
 
-  return `var(${item.cssVar}, ${fallback})`;
+  return item.$appDefinedOnly === true ? `var(${item.cssVar}, var(${smzTokenDefaultVar(item)}, ${fallback}))` : `var(${item.cssVar}, ${fallback})`;
+}
+
+/** Variável com o padrão convertido de um token `$appDefinedOnly` (`--smz-x-default`). */
+export function smzTokenDefaultVar(item: SmzCatalogToken): string {
+  return `${item.cssVar}-default`;
 }

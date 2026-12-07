@@ -741,7 +741,9 @@ export const appTheme = defineSmzTheme({
 });
 ```
 
-Cena na galeria: `/design-system/gallery/smz-dialogs?scene=header-token`.
+O token vale quando o app o define, no arquivo de tema, num tema por escopo (`[smzTheme]`) ou por `SmzThemeService.setVariable`. Com `base.rootFontSize` ou `base.scale` próprios, o motor guarda o padrão convertido em `--smz-dynamic-dialog-header-padding-default` (e `-footer-padding-default`), que não vence o `contentPadding` do diálogo. `dynamicDialog.footer.padding` aceita um valor só (`1rem`): o topo do rodapé é sempre 0, e a forma abreviada (`0.75rem 1rem`) invalida o padding do rodapé.
+
+Cenas na galeria: `/design-system/gallery/smz-dialogs?scene=header-token` e, com raiz de 14px, `?scene=root-font-14`.
 
 ## Quando não há token
 
