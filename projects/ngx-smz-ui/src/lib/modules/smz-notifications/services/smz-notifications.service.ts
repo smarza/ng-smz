@@ -25,6 +25,11 @@ export class SmzNotificationsService {
         this.loadAll();
       });
 
+      // Sessão já autenticada quando o serviço inicia (recarga com token válido): o login já passou e não vai
+      // disparar as ações acima, então carrega uma vez agora em vez de esperar o primeiro intervalo (smarza/ng-smz#147).
+      // Sem sessão, a carga fica com as ações de login, e não há carga dupla.
+      this.loadAll();
+
       const timer = setInterval(() => {
         this.loadAll();
       }, updateRate);
