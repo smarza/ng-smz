@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1627 | 71 |
-| Total | 2269 | |
+| Componente | 1632 | 71 |
+| Total | 2274 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -84,7 +84,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`splitter`](#c-splitter) | 10 | `splitter` |
 | [`svg`](#c-svg) | 3 | `smz-svg` |
 | [`table`](#c-table) | 80 | `smz-tables` |
-| [`tabs`](#c-tabs) | 16 | `tabs` |
+| [`tabs`](#c-tabs) | 21 | `tabs` |
 | [`tag`](#c-tag) | 17 | `tag` |
 | [`themeEditor`](#c-theme-editor) | 99 | `smz-theme-editor` |
 | [`timeline`](#c-timeline) | 9 | `timeline` |
@@ -2690,12 +2690,13 @@ Galeria: `smz-tables`. Tokens: 80.
 
 ### Componente `tabs`
 
-Galeria: `tabs`. Tokens: 16.
+Galeria: `tabs`. Tokens: 21.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
 | `tabs.color` | `--smz-tabs-color` | color | `{color.fg.default}` | Texto das abas e dos seus painéis. |
 | `tabs.list.borderColor` | `--smz-tabs-list-border-color` | color | `{color.line.default}` | Linha abaixo da lista de abas. |
+| `tabs.list.background` | `--smz-tabs-list-background` | color | `transparent` | Fundo da lista de abas. |
 | `tabs.tab.gap` | `--smz-tabs-tab-gap` | dimension | `0.5rem` | Espaço entre o ícone e o rótulo da aba. |
 | `tabs.tab.paddingX` | `--smz-tabs-tab-padding-x` | dimension | `1rem` | Padding horizontal da aba. |
 | `tabs.tab.paddingY` | `--smz-tabs-tab-padding-y` | dimension | `0.75rem` | Padding vertical da aba. |
@@ -2703,10 +2704,14 @@ Galeria: `tabs`. Tokens: 16.
 | `tabs.tab.fontWeight` | `--smz-tabs-tab-font-weight` | fontWeight | `500` | Peso da fonte da aba. |
 | `tabs.tab.color` | `--smz-tabs-tab-color` | color | `{color.fg.muted}` | Texto da aba inativa. |
 | `tabs.tab.borderColor` | `--smz-tabs-tab-border-color` | color | `transparent` | Linha sob a aba inativa. |
+| `tabs.tab.borderWidth` | `--smz-tabs-tab-border-width` | dimension | `2px` | Espessura da linha sob a aba (a barra da aba ativa). |
+| `tabs.tab.background` | `--smz-tabs-tab-background` | color | `transparent` | Fundo da aba inativa. |
 | `tabs.tab.duration` | `--smz-tabs-tab-duration` | duration | `{duration.default}` | Duração da transição de cor da aba. |
 | `tabs.tab.hover.color` | `--smz-tabs-tab-hover-color` | color | `{color.fg.default}` | Texto da aba inativa sob o ponteiro. |
+| `tabs.tab.hover.background` | `--smz-tabs-tab-hover-background` | color | `transparent` | Fundo da aba inativa sob o ponteiro. |
 | `tabs.tab.active.color` | `--smz-tabs-tab-active-color` | color | `{color.primary.default}` | Texto da aba ativa. |
 | `tabs.tab.active.borderColor` | `--smz-tabs-tab-active-border-color` | color | `{color.primary.default}` | Linha sob a aba ativa. |
+| `tabs.tab.active.background` | `--smz-tabs-tab-active-background` | color | `transparent` | Fundo da aba ativa. |
 | `tabs.tab.focus.ringColor` | `--smz-tabs-tab-focus-ring-color` | color | `{color.focus}` | Anel de foco da aba. |
 | `tabs.tab.disabled.opacity` | `--smz-tabs-tab-disabled-opacity` | number | `{opacity.disabled}` | Opacidade da aba desabilitada. |
 | `tabs.panels.padding` | `--smz-tabs-panels-padding` | dimension | `1rem` | Espaço entre a lista de abas e o conteúdo do painel. |

@@ -5177,6 +5177,8 @@ export interface SmzComponentsTheme {
     list?: {
       /** Linha abaixo da lista de abas. Padrão: `{color.line.default}`. Variável CSS: `--smz-tabs-list-border-color`. */
       borderColor?: string;
+      /** Fundo da lista de abas. Padrão: `transparent`. Variável CSS: `--smz-tabs-list-background`. */
+      background?: string;
     };
     tab?: {
       /** Espaço entre o ícone e o rótulo da aba. Padrão: `0.5rem`. Variável CSS: `--smz-tabs-tab-gap`. */
@@ -5193,17 +5195,25 @@ export interface SmzComponentsTheme {
       color?: string;
       /** Linha sob a aba inativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-border-color`. */
       borderColor?: string;
+      /** Espessura da linha sob a aba (a barra da aba ativa). Padrão: `2px`. Variável CSS: `--smz-tabs-tab-border-width`. */
+      borderWidth?: string;
+      /** Fundo da aba inativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-background`. */
+      background?: string;
       /** Duração da transição de cor da aba. Padrão: `{duration.default}`. Variável CSS: `--smz-tabs-tab-duration`. */
       duration?: string;
       hover?: {
         /** Texto da aba inativa sob o ponteiro. Padrão: `{color.fg.default}`. Variável CSS: `--smz-tabs-tab-hover-color`. */
         color?: string;
+        /** Fundo da aba inativa sob o ponteiro. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-hover-background`. */
+        background?: string;
       };
       active?: {
         /** Texto da aba ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tabs-tab-active-color`. */
         color?: string;
         /** Linha sob a aba ativa. Padrão: `{color.primary.default}`. Variável CSS: `--smz-tabs-tab-active-border-color`. */
         borderColor?: string;
+        /** Fundo da aba ativa. Padrão: `transparent`. Variável CSS: `--smz-tabs-tab-active-background`. */
+        background?: string;
       };
       focus?: {
         /** Anel de foco da aba. Padrão: `{color.focus}`. Variável CSS: `--smz-tabs-tab-focus-ring-color`. */

@@ -35,7 +35,7 @@ export class SmzTabsComponent {
 @Component({
   selector: 'ui-tab-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { role: 'tablist', 'data-smz-part': 'list', class: 'flex flex-wrap border-b border-ui-tabs-list' },
+  host: { role: 'tablist', 'data-smz-part': 'list', class: 'flex flex-wrap border-b border-ui-tabs-list bg-ui-tabs-list' },
   template: '<ng-content />',
 })
 export class SmzTabListComponent {
@@ -66,10 +66,10 @@ export class SmzTabComponent {
   protected readonly active = computed(() => this.tabs.value() === this.value());
   protected readonly classes = computed(
     () =>
-      'inline-flex -mb-px items-center gap-ui-tabs-tab border-b-2 px-ui-tabs-tab-x py-ui-tabs-tab-y text-ui-tabs-tab-size font-ui-tabs-tab transition-colors duration-ui-tabs-tab ' +
+      'inline-flex -mb-px items-center gap-ui-tabs-tab border-b-ui-tabs-tab-width px-ui-tabs-tab-x py-ui-tabs-tab-y text-ui-tabs-tab-size font-ui-tabs-tab transition-colors duration-ui-tabs-tab ' +
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ui-tabs-tab-focus ' +
       (this.disabled() ? 'cursor-not-allowed opacity-ui-tabs-tab-disabled ' : 'cursor-pointer ') +
-      (this.active() ? 'border-ui-tabs-tab-active text-ui-tabs-tab-active' : 'border-ui-tabs-tab text-ui-tabs-tab hover:text-ui-tabs-tab-hover'),
+      (this.active() ? 'border-ui-tabs-tab-active bg-ui-tabs-tab-active text-ui-tabs-tab-active' : 'border-ui-tabs-tab bg-ui-tabs-tab text-ui-tabs-tab hover:bg-ui-tabs-tab-hover hover:text-ui-tabs-tab-hover'),
   );
 
   protected activate(event?: Event): void {

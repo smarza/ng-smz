@@ -1838,6 +1838,10 @@ module.exports = {
     "ui-table-paginator": "color-mix(in srgb, var(--smz-table-paginator-background, transparent) calc(<alpha-value> * 100%), transparent)",
     "ui-table-paginator-page-current": "color-mix(in srgb, var(--smz-table-paginator-page-current-background, color-mix(in srgb, var(--smz-primary) 10%, transparent)) calc(<alpha-value> * 100%), transparent)",
     "ui-table-new-tag": "color-mix(in srgb, var(--smz-table-new-tag-background, #22d3ee) calc(<alpha-value> * 100%), transparent)",
+    "ui-tabs-list": "color-mix(in srgb, var(--smz-tabs-list-background, transparent) calc(<alpha-value> * 100%), transparent)",
+    "ui-tabs-tab": "color-mix(in srgb, var(--smz-tabs-tab-background, transparent) calc(<alpha-value> * 100%), transparent)",
+    "ui-tabs-tab-hover": "color-mix(in srgb, var(--smz-tabs-tab-hover-background, transparent) calc(<alpha-value> * 100%), transparent)",
+    "ui-tabs-tab-active": "color-mix(in srgb, var(--smz-tabs-tab-active-background, transparent) calc(<alpha-value> * 100%), transparent)",
     "ui-tag-primary": "color-mix(in srgb, var(--smz-tag-primary-background, var(--smz-primary)) calc(<alpha-value> * 100%), transparent)",
     "ui-tag-secondary": "color-mix(in srgb, var(--smz-tag-secondary-background, var(--smz-surface-3)) calc(<alpha-value> * 100%), transparent)",
     "ui-tag-danger": "color-mix(in srgb, var(--smz-tag-danger-background, var(--smz-danger)) calc(<alpha-value> * 100%), transparent)",
@@ -2279,6 +2283,7 @@ module.exports = {
     "ui-message-width": "var(--smz-message-border-width, 1px)",
     "ui-radio-button-box-width": "var(--smz-radio-button-box-border-width, 1px)",
     "ui-table-paginator-width": "var(--smz-table-paginator-border-width, 0)",
+    "ui-tabs-tab-width": "var(--smz-tabs-tab-border-width, 2px)",
     "ui-theme-editor-inspector-highlight-width": "var(--smz-theme-editor-inspector-highlight-border-width, 2px)"
   },
   "maxWidth": {

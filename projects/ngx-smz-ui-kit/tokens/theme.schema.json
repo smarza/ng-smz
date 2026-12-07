@@ -12429,6 +12429,10 @@
                 "borderColor": {
                   "type": "string",
                   "description": "Linha abaixo da lista de abas. Padrão: {color.line.default}."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da lista de abas. Padrão: transparent."
                 }
               }
             },
@@ -12464,6 +12468,14 @@
                   "type": "string",
                   "description": "Linha sob a aba inativa. Padrão: transparent."
                 },
+                "borderWidth": {
+                  "type": "string",
+                  "description": "Espessura da linha sob a aba (a barra da aba ativa). Padrão: 2px."
+                },
+                "background": {
+                  "type": "string",
+                  "description": "Fundo da aba inativa. Padrão: transparent."
+                },
                 "duration": {
                   "type": "string",
                   "description": "Duração da transição de cor da aba. Padrão: {duration.default}."
@@ -12475,6 +12487,10 @@
                     "color": {
                       "type": "string",
                       "description": "Texto da aba inativa sob o ponteiro. Padrão: {color.fg.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba inativa sob o ponteiro. Padrão: transparent."
                     }
                   }
                 },
@@ -12489,6 +12505,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Linha sob a aba ativa. Padrão: {color.primary.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba ativa. Padrão: transparent."
                     }
                   }
                 },
@@ -23651,6 +23671,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Linha abaixo da lista de abas. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista de abas. Padrão: transparent."
                     }
                   }
                 },
@@ -23686,6 +23710,14 @@
                       "type": "string",
                       "description": "Linha sob a aba inativa. Padrão: transparent."
                     },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da linha sob a aba (a barra da aba ativa). Padrão: 2px."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba inativa. Padrão: transparent."
+                    },
                     "duration": {
                       "type": "string",
                       "description": "Duração da transição de cor da aba. Padrão: {duration.default}."
@@ -23697,6 +23729,10 @@
                         "color": {
                           "type": "string",
                           "description": "Texto da aba inativa sob o ponteiro. Padrão: {color.fg.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba inativa sob o ponteiro. Padrão: transparent."
                         }
                       }
                     },
@@ -23711,6 +23747,10 @@
                         "borderColor": {
                           "type": "string",
                           "description": "Linha sob a aba ativa. Padrão: {color.primary.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba ativa. Padrão: transparent."
                         }
                       }
                     },
@@ -34875,6 +34915,10 @@
                     "borderColor": {
                       "type": "string",
                       "description": "Linha abaixo da lista de abas. Padrão: {color.line.default}."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da lista de abas. Padrão: transparent."
                     }
                   }
                 },
@@ -34910,6 +34954,14 @@
                       "type": "string",
                       "description": "Linha sob a aba inativa. Padrão: transparent."
                     },
+                    "borderWidth": {
+                      "type": "string",
+                      "description": "Espessura da linha sob a aba (a barra da aba ativa). Padrão: 2px."
+                    },
+                    "background": {
+                      "type": "string",
+                      "description": "Fundo da aba inativa. Padrão: transparent."
+                    },
                     "duration": {
                       "type": "string",
                       "description": "Duração da transição de cor da aba. Padrão: {duration.default}."
@@ -34921,6 +34973,10 @@
                         "color": {
                           "type": "string",
                           "description": "Texto da aba inativa sob o ponteiro. Padrão: {color.fg.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba inativa sob o ponteiro. Padrão: transparent."
                         }
                       }
                     },
@@ -34935,6 +34991,10 @@
                         "borderColor": {
                           "type": "string",
                           "description": "Linha sob a aba ativa. Padrão: {color.primary.default}."
+                        },
+                        "background": {
+                          "type": "string",
+                          "description": "Fundo da aba ativa. Padrão: transparent."
                         }
                       }
                     },
