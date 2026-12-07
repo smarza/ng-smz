@@ -3664,6 +3664,10 @@ export interface SmzComponentsTheme {
         };
       };
     };
+    content?: {
+      /** Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. Padrão: `none`. Variável CSS: `--smz-layout-content-max-width`. */
+      maxWidth?: string;
+    };
     footer?: {
       /** Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. Padrão: `transparent`. Variável CSS: `--smz-layout-footer-background`. */
       background?: string;

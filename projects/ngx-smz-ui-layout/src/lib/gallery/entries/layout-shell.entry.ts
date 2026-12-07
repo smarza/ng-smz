@@ -39,6 +39,10 @@ interface ShellScene {
  * mesmo com o tamanho de fonte que `html` recebe (`layout.root.fontSize`), na caixa marcada com
  * `data-smz-gallery-layout-root`.
  *
+ * A cena `content-max-width` limita a largura do conteúdo pelo token `layout.content.maxWidth` (padrão `none`) em um
+ * `div` em volta do palco, como faria o tema; o fundo de `contentStyleClass` mostra a área centralizada. A largura em
+ * viewports largas (1959, 1960 e 2560px), com e sem o token, é medida em `e2e/layout/shell-content-max-width.spec.ts`.
+ *
  * A cena `dark-initial` passa `darkTheme: true` no valor inicial do signal de `withLayout`: o `LayoutService` aplica o
  * modo escuro ao nascer (classe `app-dark` no `<html>`), então a captura do modo claro também sai escura
  * (`e2e/layout/shell-dark-initial.spec.ts`).
@@ -110,6 +114,15 @@ interface ShellScene {
                   <div class="preloader-content"></div>
                 </div>
               </div>
+            </div>
+          </smz-gallery-case>
+        </smz-gallery-section>
+      }
+      @case ('content-max-width') {
+        <smz-gallery-section label="Largura máxima do conteúdo pelo tema" [columns]="1">
+          <smz-gallery-case label="layout.content.maxWidth 10rem (padrão none: largura inteira) · conteúdo centralizado na área principal · contentStyleClass bg-ui-surface-1 mostra a área">
+            <div class="w-full" [style.--smz-layout-content-max-width]="'10rem'">
+              <smz-gallery-layout-stage piece="layout" height="100vh" [config]="contentMaxWidthConfig" />
             </div>
           </smz-gallery-case>
         </smz-gallery-section>
@@ -252,6 +265,13 @@ export class LayoutShellGalleryEntryComponent {
 
   /** Cena `loader-sources`: serviço do loader da cena, sem fonte ligada até o `<app-loader>` iniciar a carga inicial. */
   protected readonly loaderService = this.sceneInjector.get(LayoutLoaderService);
+
+  /** Cena `content-max-width`: o fundo do conteúdo (`contentStyleClass`) deixa ver a largura limitada e centralizada. */
+  protected readonly contentMaxWidthConfig: SmzLayoutGalleryStageConfig = {
+    ...this.base,
+    layout: { menuMode: 'static' },
+    routeLayout: { contentStyleClass: 'bg-ui-surface-1' },
+  };
 
   protected readonly loaderSourcesConfig: SmzLayoutGalleryStageConfig = {
     ...this.base,

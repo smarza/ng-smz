@@ -8932,6 +8932,16 @@
                 }
               }
             },
+            "content": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "maxWidth": {
+                  "type": "string",
+                  "description": "Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. Padrão: none."
+                }
+              }
+            },
             "footer": {
               "type": "object",
               "additionalProperties": false,
@@ -20525,6 +20535,16 @@
                           }
                         }
                       }
+                    }
+                  }
+                },
+                "content": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxWidth": {
+                      "type": "string",
+                      "description": "Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. Padrão: none."
                     }
                   }
                 },
@@ -32123,6 +32143,16 @@
                           }
                         }
                       }
+                    }
+                  }
+                },
+                "content": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxWidth": {
+                      "type": "string",
+                      "description": "Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. Padrão: none."
                     }
                   }
                 },

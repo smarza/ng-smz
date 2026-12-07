@@ -16,6 +16,18 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+[21.12.0] - 2026-12-07
+
+Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no kit) ganha a largura máxima do conteúdo da casca do `@ngx-smz/layout`; a casca passa a usar a largura inteira por padrão (mudança visível em telas a partir de 1960px, registrada no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md)). Catálogo: 1696 tokens de componente.
+
+### Adicionado (`@ngx-smz/ui-kit`)
+
+- **Largura do conteúdo do `@ngx-smz/layout`** (catálogo): `layout.content.maxWidth` (`--smz-layout-content-max-width`, padrão `none`, largura inteira). Com um valor (por exemplo `1504px`), o conteúdo das páginas fica centralizado com essa largura máxima, em qualquer largura de tela (smarza/ng-smz#159).
+
+### Demos, CI e tooling
+
+- Galeria: cena `layout-shell/content-max-width`; teste `e2e/layout/shell-content-max-width.spec.ts` (largura de `.layout-main` em 1959, 1960 e 2560px, com e sem o token, nos modos de menu e com `contentPadding` por rota) (smarza/ng-smz#159).
+
 [21.11.0] - 2026-12-07
 
 Minor dos três pacotes, que saem juntos em `21.11.0`. O kit ganha `ui-order-list`, template de item no `ui-select-button`, a variante elevada do `smzButton`, `[disabled]` no painel do acordeão e tokens novos de diálogo, abas, campo desabilitado, árvore e menu horizontal. O padrão de cada token novo reproduz a aparência atual. As `peerDependencies` `@ngx-smz/*` de core e layout passam a `>=21.11.0 <22.0.0`: o core `21.11.0` usa API do kit que só existe a partir desta versão.

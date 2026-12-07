@@ -8,7 +8,16 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [21.12.0] - 2026-12-07
 
-Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/core` `21.12.0`.
+Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/core` `21.12.0`. Mudança visível: a largura do conteúdo em telas a partir de 1960px (smarza/ng-smz#159).
+
+### Adicionado
+
+- **Largura máxima do conteúdo pelo tema**: token `layout.content.maxWidth` (`--smz-layout-content-max-width`, padrão `none`), aplicado como `max-width` de `.layout-main`, com o conteúdo centralizado na área principal, em qualquer largura de tela. Vale em todos os modos de menu e com o `contentPadding` por rota, que continua em `.layout-main`, dentro do limite. No tema: `components: { layout: { content: { maxWidth: '1504px' } } }`; em CSS: `--smz-layout-content-max-width: 1504px`. Para desligar o limite: `none` (smarza/ng-smz#159).
+- Galeria: cena `content-max-width` na entrada `layout-shell` (smarza/ng-smz#159).
+
+### Alterado (mudança visível)
+
+- **Conteúdo com a largura inteira em qualquer resolução.** Até a 21.11.0, `resources/layout/_responsive.scss` fixava `.layout-main` em `width: 1504px` com margens automáticas a partir de 1960px de viewport (abaixo disso, largura inteira), com valores literais: ao passar de 1959px para 1960px o conteúdo encolhia cerca de 450px, e num monitor de 2560px sobravam perto de 1000px vazios. A regra sai: sem configuração o conteúdo ocupa a área principal inteira em qualquer largura. Para recuperar um resultado parecido com o antigo, defina `layout.content.maxWidth: '1504px'` no tema; o limite agora vale em qualquer largura de tela, não só a partir de 1960px (abaixo de 1960px, com o menu estático, a área já é quase do tamanho do limite) (smarza/ng-smz#159).
 
 ### Corrigido
 

@@ -1,11 +1,3 @@
-@media screen and (min-width: 1960px) {
-    .layout-main {
-        width: 1504px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-
 /*
  * Ponto de quebra do menu (992px): literal, porque uma media query não lê variável CSS. Mudá-lo exige trocar
  * `992px`/`991px` aqui e em `_topbar.scss`.

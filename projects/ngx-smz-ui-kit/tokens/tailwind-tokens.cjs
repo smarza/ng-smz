@@ -2360,6 +2360,7 @@ module.exports = {
   "maxWidth": {
     "ui-data-info-image-max": "var(--smz-data-info-image-max-width, 250px)",
     "ui-dialog-max": "var(--smz-dialog-max-width, 95vw)",
+    "ui-layout-content-max": "var(--smz-layout-content-max-width, none)",
     "ui-login-card-max": "var(--smz-login-card-max-width, 28rem)",
     "ui-toast-max": "var(--smz-toast-max-width, 95vw)",
     "ui-tooltip-max": "var(--smz-tooltip-max-width, min(280px, calc(100vw - 16px)))"

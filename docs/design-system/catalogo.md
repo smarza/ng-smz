@@ -17,8 +17,8 @@ Como ler:
 |---|---|---|
 | Primitivo | 592 | 28 |
 | Semântico | 50 | 9 |
-| Componente | 1695 | 72 |
-| Total | 2337 | |
+| Componente | 1696 | 72 |
+| Total | 2338 | |
 
 Versão do formato do catálogo (`$schemaVersion`): 1.
 
@@ -61,7 +61,7 @@ Versão do formato do catálogo (`$schemaVersion`): 1.
 | [`input`](#c-input) | 24 | `input` |
 | [`inputMask`](#c-input-mask) | 16 | `input-mask` |
 | [`inputNumber`](#c-input-number) | 25 | `input-number` |
-| [`layout`](#c-layout) | 106 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
+| [`layout`](#c-layout) | 107 | `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer` |
 | [`layoutErrors`](#c-layout-errors) | 22 | `layout-errors` |
 | [`listbox`](#c-listbox) | 28 | `listbox` |
 | [`login`](#c-login) | 4 | `login` |
@@ -1903,7 +1903,7 @@ Galeria: `input-number`. Tokens: 25.
 
 ### Componente `layout`
 
-Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 106.
+Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens: 107.
 
 | Caminho | Variável CSS | Tipo | Padrão | Descrição |
 |---|---|---|---|---|
@@ -1969,6 +1969,7 @@ Galeria: `layout-shell`, `layout-topbar`, `layout-menu`, `layout-footer`. Tokens
 | `layout.menu.horizontal.item.active.indicator.borderWidth` | `--smz-layout-menu-horizontal-item-active-indicator-border-width` | dimension | `0` | Espessura do indicador do item ativo da raiz no menu horizontal: traço na largura do item, encostado na base da barra. Sem indicador por padrão; o `new-athena` usava `2px`. |
 | `layout.menu.horizontal.item.active.indicator.borderColor` | `--smz-layout-menu-horizontal-item-active-indicator-border-color` | color | `{layout.menu.item.active.color}` | Cor do indicador do item ativo da raiz no menu horizontal. |
 | `layout.menu.horizontal.submenu.minWidth` | `--smz-layout-menu-horizontal-submenu-min-width` | dimension | `15rem` | Largura mínima do painel de um grupo da raiz no menu horizontal. |
+| `layout.content.maxWidth` | `--smz-layout-content-max-width` | dimension | `none` | Largura máxima do conteúdo das páginas (`.layout-main`), centralizado quando a área é mais larga. Padrão `none`: largura inteira em qualquer resolução. Com um valor (por exemplo `1504px`), vale em qualquer largura de tela, em todos os modos de menu e com o `contentPadding` por rota. Até a 21.11.0 o conteúdo tinha `1504px` fixos a partir de 1960px. |
 | `layout.footer.background` | `--smz-layout-footer-background` | color | `transparent` | Fundo do rodapé. Transparente por padrão: o rodapé mostra o fundo da área principal. |
 | `layout.footer.paddingX` | `--smz-layout-footer-padding-x` | dimension | `0` | Espaçamento horizontal interno do rodapé (entre a borda e o logotipo da esquerda e as imagens da direita). |
 | `layout.footer.paddingY` | `--smz-layout-footer-padding-y` | dimension | `1rem` | Espaçamento vertical interno do rodapé. |
