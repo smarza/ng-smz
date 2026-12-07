@@ -28,8 +28,13 @@ Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no
 
 - **`dynamicDialog.header.padding`** (catálogo): padrão `1.25rem` → `1.25rem 1.25rem 0`, e a descrição diz que o token cobre todos os lados do cabeçalho do diálogo do core. O cabeçalho já media isso no preset padrão (o `SmzDialogsService` zerava a base em linha), então nenhuma captura muda; um tema que referencia `{dynamicDialog.header.padding}` em outro token passa a receber o valor com a base 0. `dynamicDialog.footer.padding` só ganha descrição nova (smarza/ng-smz#160).
 
+### Corrigido (`@ngx-smz/ui-kit`)
+
+- **Verificador de tema (`[smz-theme]`, desenvolvimento) acusava o app por regras da própria lib.** No relatório de seletores internos sobrescritos, uma regra deixa de ser acusada quando já lê, em alguma declaração, a variável do token que o aviso recomendaria (por exemplo `.p-datatable-tfoot > tr > td` do core, com `border-top: … var(--smz-table-footer-border-color)` e `border-bottom: 0`), e um valor vazio no CSSOM (longhand de um atalho com `var()`, como `border: 1px solid var(--smz-table-gridlines-border-color)` seguido de `border-width`) não conta como valor fixo. O critério não depende do arquivo da folha no bundle do consumidor; a mesma regra escrita pelo app com valor fixo continua sendo acusada. As regras da casca repetidas sob `[data-smz-gallery-layout-stage]` (`gallery-stage.scss` do layout) entram na lista de regras da lib (smarza/ng-smz#161).
+
 ### Demos, CI e tooling
 
+- `projects/demos/tailwind.config.js` deixa os `*.spec.ts` fora do `content`: os testes do CLI citam `bg-surface-a`, `border-surface-d` e `text-text-color` como dado, e o Tailwind do demos gerava esses utilitários, que o verificador acusava (smarza/ng-smz#161).
 - Galeria: cena `smz-dialogs/header-token`; teste `e2e/dialogs/dialog-header-padding-token.spec.ts` (smarza/ng-smz#160).
 - Galeria: cena `layout-shell/content-max-width`; teste `e2e/layout/shell-content-max-width.spec.ts` (largura de `.layout-main` em 1959, 1960 e 2560px, com e sem o token, nos modos de menu e com `contentPadding` por rota) (smarza/ng-smz#159).
 

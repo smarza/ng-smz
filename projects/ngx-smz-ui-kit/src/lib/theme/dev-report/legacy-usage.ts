@@ -68,11 +68,35 @@ const SELECTOR_HINT = /\.p-|\.layout-|\.topbar|\.card|smz|\.input__|\.badge-colo
  */
 const LIB_RULES: readonly RegExp[] = [
   /^\.p-datatable-smz-ui-table\.p-datatable-xs /,
-  /^\.layout-sidebar\.layout-sidebar-horizontal$/,
-  /^\.layout-wrapper \.layout-(topbar|footer)$/,
-  /^\.layout-(sidebar|topbar|menu)-[a-z]+ \.layout-/,
+  // A folha do palco da galeria (`gallery-stage.scss`) repete a casca sob `[data-smz-gallery-layout-stage]`.
+  /^(\[data-smz-gallery-layout-stage\] )?\.layout-sidebar\.layout-sidebar-horizontal$/,
+  /^(\[data-smz-gallery-layout-stage\] )?\.layout-wrapper \.layout-(topbar|footer)$/,
+  /^(\[data-smz-gallery-layout-stage\] )?\.layout-(sidebar|topbar|menu)-[a-z]+ \.layout-/,
   /^\.card$/,
 ];
+
+let tokenVariables: Map<string, string> | undefined;
+
+/** Variável CSS (`--smz-table-footer-border-color`) do caminho de um token (`table.footer.borderColor`). */
+function tokenVariable(path: string): string | undefined {
+  tokenVariables ??= new Map(SMZ_TOKENS.map((item) => [item.path, item.cssVar]));
+
+  return tokenVariables.get(path);
+}
+
+/**
+ * A regra já lê, em alguma declaração, a variável de um dos tokens que o aviso recomendaria: é a regra da própria lib
+ * que aplica esse token (`.p-datatable-tfoot > tr > td` com `border-top: … var(--smz-table-footer-border-color)` e
+ * `border-bottom: 0`), não uma sobrescrita do app. Não depende de onde a folha está no bundle do consumidor; a mesma
+ * regra escrita pelo app com valor fixo não lê a variável e continua sendo acusada (smarza/ng-smz#161).
+ */
+function readsRecommendedToken(cssText: string, tokens: readonly string[]): boolean {
+  return tokens.some((path) => {
+    const variable = tokenVariable(path);
+
+    return variable != null && cssText.includes(`var(${variable}`);
+  });
+}
 
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -206,8 +230,11 @@ export function smzScanLegacyUsage(sheets: ArrayLike<SmzStyleSheetLike>, options
           }
           else if (property.startsWith('--smz-') && !options.knownVariables.has(property)) unknown.add(property);
         }
-        else if (mayOverride && !value.includes(TOKEN_VARIABLE)) {
+        // Valor vazio: longhand de um atalho com `var()` (`border: 1px solid var(--smz-…)` seguido de `border-width`),
+        // que o CSSOM não mostra. Um valor fixo do app sempre aparece aqui (smarza/ng-smz#161).
+        else if (mayOverride && value !== '' && !value.includes(TOKEN_VARIABLE)) {
           for (const entry of smzMatchLegacySelectors(selector, property)) {
+            if (readsRecommendedToken(cssText, entry.tokens)) continue;
             const key = `${selector}|${entry.property}`;
             if (!selectors.has(key)) selectors.set(key, { selector, property: entry.property, tokens: entry.tokens });
           }
