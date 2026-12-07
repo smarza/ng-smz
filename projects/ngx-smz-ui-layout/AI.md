@@ -6,7 +6,7 @@ Instructions for an AI agent that must set up or change the application shell (t
 
 One standalone shell component, `<app-layout>` (`AppLayout`), configured by five writable signals that the app owns, plus optional loader, toast and assistance panel, per-route layout data and three error pages. It renders its own `<router-outlet>`: every routed page appears inside it.
 
-- Peer dependencies: `@ngx-smz/ui-kit` and `@ngx-smz/core` `>=21.11.0 <22.0.0`, `@ngxs/store` `>=21.0.0 <22.0.0`. Keep the three `@ngx-smz/*` packages on the same version.
+- Peer dependencies: `@ngx-smz/ui-kit` and `@ngx-smz/core` `>=21.12.0 <22.0.0`, `@ngxs/store` `>=21.0.0 <22.0.0`. Keep the three `@ngx-smz/*` packages on the same version.
 - Appearance comes from the theme file of `@ngx-smz/ui-kit` (tokens `layout.*`). See "Theming" below and `../ui-kit/AI.md`.
 - The app configuration of `@ngx-smz/core` (`SmzUiBuilder`, `NgxSmzUiModule.forRoot`) is described in `../core/AI.md`.
 

@@ -8,7 +8,7 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [21.12.0] - 2026-12-07
 
-Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/core` `21.12.0`. Mudança visível: a largura do conteúdo em telas a partir de 1960px (smarza/ng-smz#159).
+Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/core` `21.12.0`. Os peers `@ngx-smz/ui-kit` e `@ngx-smz/core` passam a `>=21.12.0 <22.0.0` (o token `layout.content.maxWidth` está no catálogo do kit `21.12.0`). Mudança visível: a largura do conteúdo em telas a partir de 1960px (smarza/ng-smz#159).
 
 ### Adicionado
 

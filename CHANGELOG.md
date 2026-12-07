@@ -18,7 +18,7 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [21.12.0] - 2026-12-07
 
-Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no kit) ganha a largura máxima do conteúdo da casca do `@ngx-smz/layout`; a casca passa a usar a largura inteira por padrão (mudança visível em telas a partir de 1960px, registrada no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md)). Catálogo: 1696 tokens de componente.
+Minor dos três pacotes, que saem juntos em `21.12.0`. O catálogo de tokens (no kit) ganha a largura máxima do conteúdo da casca do `@ngx-smz/layout`; a casca passa a usar a largura inteira por padrão (mudança visível em telas a partir de 1960px, registrada no [CHANGELOG do layout](projects/ngx-smz-ui-layout/CHANGELOG.md)), e o padding do cabeçalho do diálogo do core passa a vir do tema ([CHANGELOG do core](projects/ngx-smz-ui/CHANGELOG.md)). As `peerDependencies` `@ngx-smz/*` de core e layout passam a `>=21.12.0 <22.0.0`. Catálogo: 1696 tokens de componente.
 
 ### Adicionado (`@ngx-smz/ui-kit`)
 
