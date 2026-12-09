@@ -148,9 +148,17 @@ export class SmzInputNumberComponent extends SmzValueAccessor<number> {
 
   protected onFocus(): void {
     this.editing.set(true);
-    this.typed.set(this.rawText(this.current()));
+    const raw = this.rawText(this.current());
+    this.typed.set(raw);
     this.focused.emit();
-    setTimeout(() => this.field().nativeElement.select(), 0);
+    // O binding [value] só renderiza depois do foco e atribuir value desfaz a seleção: escreve o texto
+    // editável direto no elemento e seleciona na hora; o setTimeout cobre o navegador que ajusta o cursor após o foco.
+    const element = this.field().nativeElement;
+    if (element.value !== raw) element.value = raw;
+    element.select();
+    setTimeout(() => {
+      if (element.value === raw) element.select();
+    }, 0);
   }
 
   protected onInput(event: Event): void {
