@@ -401,6 +401,11 @@ export class SmzDocumentBuilder extends SmzBuilderUtilities<SmzDocumentBuilder> 
 
 function normalizeColspan(rows: SmzDocumentRow[], row: SmzDocumentRow, totalColsCount: number): void {
 
+  // Linha sem células: não há colspan para somar nem última célula para esticar.
+  if (row.cells.length === 0) {
+    return;
+  }
+
   const debug = false; // row.cells.findIndex(x => (x.data as any)?.text?.value === 'COMPRADOR') !== -1;
 
   const currentIndex = rows.findIndex(x => x.id === row.id);
