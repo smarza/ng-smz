@@ -55,6 +55,10 @@ export class SmzBuilderUtilities<T> {
   /**
    * Executa um bloco condicional dentro do builder, permitindo reverter as alterações
    * feitas se a condição não for atendida.
+   *
+   * O bloco é sempre executado, mesmo com a condição falsa: o `if` guarda uma cópia do estado e o `endIf`
+   * a devolve, descartando o que o bloco fez. Por isso o código entre `if(false)` e `endIf` não pode
+   * depender da condição para não lançar erro (por exemplo, ler um valor que só existe quando ela é verdadeira).
    * @param condition - A condição a ser avaliada. Se falsa, as alterações serão revertidas.
    * @returns A instância atual do builder para encadeamento de métodos.
    * @throws Erro se outro método condicional já estiver ativo.

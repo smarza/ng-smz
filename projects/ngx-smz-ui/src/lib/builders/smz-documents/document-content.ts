@@ -188,7 +188,8 @@ export class SmzDocumentRowBuilder extends SmzBuilderUtilities<SmzDocumentRowBui
   }
 
   public get content(): SmzDocumentContentBuilder {
-    const colsCount = this.rowData.cells.map(x => x.colspan).reduce((a, b) => (a + b));
+    // Linha sem células (por exemplo, criada num bloco `.if(false)`): soma 0 em vez de lançar.
+    const colsCount = this.rowData.cells.map(x => x.colspan).reduce((a, b) => (a + b), 0);
     const currentIndex = this.contentData.rows.findIndex(x => x.id === this.rowData.id);
     const rowsBefore = this.contentData.rows.slice(0, currentIndex);
 
