@@ -6,6 +6,19 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.12.1] - 2026-12-10
+
+Só o `@ngx-smz/core`. Sem mudança visível.
+
+### Corrigido
+
+- **`SmzDocumentBuilder`: linha sem células.** O getter `.content` do `SmzDocumentRowBuilder` somava os `colspan` com `reduce` sem valor inicial e lançava `TypeError: Reduce of empty array with no initial value` numa linha sem células, por exemplo `.row().for([], ...).content` dentro de um `.if(false)` (o `.if` executa o bloco e só descarta o resultado no `.endIf`). Agora a soma parte de 0 e o `build()` ignora a linha vazia ao normalizar os `colspan`; fora de um `.if(false)`, a linha sai como uma linha vazia do documento (smarza/ng-smz#167).
+- **`<smz-ui-document>` sem `state`.** Com `[state]` nulo ou indefinido, o componente lançava `Cannot read properties of undefined (reading 'header')` e `(reading 'globals')` a cada detecção de mudanças. Agora não renderiza nada até receber o estado, e aplica a escala de fonte (`globals.font.scale`) quando o `state` chega ou muda, não só na criação (smarza/ng-smz#167).
+
+### Documentação
+
+- JSDoc de `SmzBuilderUtilities.if` e `AI.md`: o bloco entre `.if(false)` e `.endIf` é sempre executado (smarza/ng-smz#167).
+
 [21.12.0] - 2026-12-07
 
 Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/layout` `21.12.0`. O peer `@ngx-smz/ui-kit` passa a `>=21.12.0 <22.0.0`, com os três pacotes na mesma versão. Sem mudança visível para quem não define os tokens de padding do diálogo.

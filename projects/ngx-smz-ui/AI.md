@@ -535,6 +535,8 @@ public readonly report: SmzDocumentState = new SmzDocumentBuilder()
 - Widths use the 12-column names `col-1` … `col-12`.
 - `pageBreak()` forces a new page. `hidePageNumbers()`, `hidePrintHour()`, `setFontFamily(...)`, `setLocale('pt-BR' | 'en-US')` adjust the output.
 - A dialog can host a document: `new SmzDialogBuilder().document(state)`.
+- `.if(condition)` … `.endIf` always runs the block: with a false condition, `.if` keeps a copy of the builder and `.endIf` returns that copy, discarding what the block did. Code inside the block must not throw when the condition is false.
+- A row may have no cells (for example `.row().for([], ...).content`); it renders as an empty row. `<smz-ui-document>` renders nothing while `[state]` is `null` or `undefined`.
 
 ### Chart (`CreateLinearChart` / `CreateRadialChart`)
 
