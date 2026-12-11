@@ -42,9 +42,9 @@ export const CONTROL_FUNCTIONS: { [key: string]: SmzControlTypeFunctionsDefiniti
     getValue: (form: UntypedFormGroup, input: SmzCalendarControl, flattenResponse: boolean) => {
       const value = form.get(input.propertyName).value;
 
-      if (!isEmpty(value) && !input.showTime && value instanceof Date) {
+      if (!isEmpty(value) && !input.showTime && !input.timeOnly && value instanceof Date) {
 
-        // Input está configurado para não mostrar o horário, então vamos remover o horário
+        // Sem horário na tela (nem showTime nem timeOnly), o horário é removido; com timeOnly o valor é o próprio horário
         try {
           const date = normalizeDateToUtc(value);
           return mapResponseValue(input, date, false);
