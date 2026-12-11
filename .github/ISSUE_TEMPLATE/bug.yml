@@ -1,0 +1,77 @@
+name: Defeito (bug)
+description: A lib, usada como documentado, faz algo diferente do que promete.
+title: "[pacote] "
+labels: ["bug", "consumer-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O repositório é público. Não inclua e-mail, senha, token, endereço interno, dado real de cliente nem código proprietário além do trecho mínimo.
+  - type: dropdown
+    id: pacote
+    attributes:
+      label: Pacote
+      options:
+        - "@ngx-smz/ui-kit"
+        - "@ngx-smz/core"
+        - "@ngx-smz/layout"
+    validations:
+      required: true
+  - type: input
+    id: projeto
+    attributes:
+      label: Projeto solicitante
+      description: Nome do app (ou um apelido, se o nome não puder ser público).
+    validations:
+      required: true
+  - type: textarea
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Versões instaladas de @ngx-smz/ui-kit, @ngx-smz/core, @ngx-smz/layout, @angular/core e tailwindcss; navegador e sistema; tema (preset, modo, densidade).
+    validations:
+      required: true
+  - type: textarea
+    id: caso-de-uso
+    attributes:
+      label: Caso de uso
+      description: O que o app precisa fazer e para quem.
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Esperado e obtido, com medição (valores computados, texto do erro, pilha). Em regressão, a última versão em que funcionava.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Reprodução
+      description: Passos e o trecho mínimo, só com a API pública da lib e dados genéricos. Reproduz no demos publicado (https://smarza.github.io/ng-smz/)?
+    validations:
+      required: true
+  - type: textarea
+    id: causa
+    attributes:
+      label: Causa provável
+      description: Arquivo e trecho da lib, se localizados, dizendo se foi verificado ou se é hipótese.
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão
+  - type: textarea
+    id: contorno
+    attributes:
+      label: Contorno atual
+      description: O que o app faz hoje para conviver com o problema, ou "nenhum".
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto
+      description: Bloqueia entrega? Quantas telas? Há prazo?
+    validations:
+      required: true

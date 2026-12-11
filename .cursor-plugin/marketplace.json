@@ -1,0 +1,18 @@
+{
+  "name": "ng-smz",
+  "owner": {
+    "name": "smarza"
+  },
+  "metadata": {
+    "description": "Agentes e skills para apps que consomem @ngx-smz/ui-kit, @ngx-smz/core e @ngx-smz/layout. Funciona no Claude Code, no Cursor e no GitHub Copilot.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "smz",
+      "source": "plugins/smz",
+      "description": "Decide se um problema em um app que usa @ngx-smz/* é da lib ou do projeto, gera o relatório completo e abre o issue em smarza/ng-smz.",
+      "version": "0.1.0"
+    }
+  ]
+}

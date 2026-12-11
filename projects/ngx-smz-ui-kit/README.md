@@ -32,6 +32,10 @@ E o tema por tokens (`angular.json` → `styles`):
 "node_modules/@ngx-smz/ui-kit/themes/default.css"
 ```
 
+## Encontrou algo estranho?
+
+Antes de contornar a lib no app, descubra de quem é a correção. O plugin `smz` (Claude Code, Cursor e GitHub Copilot) faz a triagem, escreve o relatório e abre o issue: [guia de instalação e uso](https://github.com/smarza/ng-smz/blob/main/docs/agente-smz-para-consumidores.md).
+
 ## Fonte e changelog
 
 Código em `projects/ngx-smz-ui-kit` no repositório [smarza/ng-smz](https://github.com/smarza/ng-smz). Mudanças em [`CHANGELOG.md`](https://github.com/smarza/ng-smz/blob/main/CHANGELOG.md).
