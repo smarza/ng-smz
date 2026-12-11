@@ -74,11 +74,22 @@ export function normalizeDateToUtc(date: Date): Date {
   ));
 }
 
-export function fixDateProperties(data: { [key: string]: any }) {
+export interface FixDatesOptions {
+  /**
+   * Chaves `date*`, `*Date` ou `birthdate` que carregam hora: o texto vira `Date` com o instante preservado,
+   * em qualquer nível do objeto. Sem a opção, essas chaves viram data sem hora.
+   */
+  keepTime?: string[];
+}
+
+export function fixDateProperties(data: { [key: string]: any }, options?: FixDatesOptions) {
   if (data != null) {
     for (const key of Object.keys(data)) {
       if (typeof data[key] === 'string') {
-        if (key.startsWith('date') || key.endsWith('Date') || key ==='birthdate') {
+        if (options?.keepTime?.includes(key)) {
+          data[key] = fixStringDate(data[key]);
+        }
+        else if (key.startsWith('date') || key.endsWith('Date') || key ==='birthdate') {
           const fixedDate = fixStringDate(data[key]);
           data[key] = new Date(fixedDate.getUTCFullYear(), fixedDate.getUTCMonth(), fixedDate.getUTCDate());
         }
@@ -104,7 +115,7 @@ export function fixDateProperties(data: { [key: string]: any }) {
         }
       }
       else if (typeof data[key] === 'object') {
-        fixDateProperties(data[key]);
+        fixDateProperties(data[key], options);
       }
     }
   }
