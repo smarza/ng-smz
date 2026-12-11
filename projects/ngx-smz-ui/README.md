@@ -29,6 +29,10 @@ Guia: [`docs/migracao-grid-legado.md`](https://github.com/smarza/ng-smz/blob/mai
 - [`docs/cascading-column-filters.md`](docs/cascading-column-filters.md) — filtros de coluna correlacionados em `smz-ui-table`.
 - [`eventos-do-form.md`](eventos-do-form.md) — saídas do `smz-form-group` (`statusChanges` e afins).
 
+## Encontrou algo estranho?
+
+Antes de contornar a lib no app, descubra de quem é a correção. O plugin `smz` (Claude Code, Cursor e GitHub Copilot) faz a triagem, escreve o relatório e abre o issue: [guia de instalação e uso](https://github.com/smarza/ng-smz/blob/main/docs/agente-smz-para-consumidores.md).
+
 ## Fonte e changelog
 
 Código em `projects/ngx-smz-ui` no repositório [smarza/ng-smz](https://github.com/smarza/ng-smz). Mudanças em [`CHANGELOG.md`](CHANGELOG.md).

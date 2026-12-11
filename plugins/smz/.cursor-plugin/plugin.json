@@ -1,0 +1,15 @@
+{
+  "name": "smz",
+  "description": "Decide se um problema em um app que usa @ngx-smz/* é da lib ou do projeto, gera o relatório completo e abre o issue em smarza/ng-smz.",
+  "version": "0.1.0",
+  "author": {
+    "name": "smarza"
+  },
+  "repository": "https://github.com/smarza/ng-smz",
+  "keywords": [
+    "ngx-smz",
+    "angular",
+    "triagem",
+    "issues"
+  ]
+}

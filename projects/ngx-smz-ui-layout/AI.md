@@ -327,3 +327,38 @@ Apps on `<smz-ui-athena-layout>`, `<smz-ui-new-athena-layout>` or `<smz-ui-hepha
 - The mobile actions panel of the topbar has no token of its own (see `../ui-kit/AI.md`, "Limits of this example").
 - `menuItems[]` buttons call `callback()` on click: give every button a `callback` (a no-op when only `routerLink` is needed).
 - `ErrorPagesConfig` and `ErrorPageButton` are not exported by name; type the argument as `Parameters<ErrorPagesConfigService['updateConfig']>[0]`.
+
+## Workarounds and reporting
+
+Do not patch around `@ngx-smz/layout` from the app. A defect fixed from outside stays hidden from the library and returns in every app that uses it.
+
+Stop and decide who owns the fix before you write any of these in the app, aimed at something this package renders or exports:
+
+- CSS against the package's internal DOM or classes (`.p-*`, `.smz-*`, `[data-smz-part]`, `smz-*` / `ui-*` tag selectors), `::ng-deep`, `ViewEncapsulation.None` or `!important`.
+- A hand-written `--smz-*` variable instead of a token in the theme file.
+- `as any`, `@ts-ignore` or a private member to reach something the public API does not expose.
+- `setTimeout`, `detectChanges()` or a `MutationObserver` that compensates for the package's timing or DOM.
+- `patch-package`, a copy of a library component, or a wrapper that reimplements what the component should do.
+
+Who owns it:
+
+| Situation | Owner | Do |
+|---|---|---|
+| The app follows this document and the result contradicts it, the types or the previous version | library (bug) | Report it |
+| No token, input, option or extension point exists for something another app would also need | library (gap) | Report it |
+| This document is wrong or silent and led to the wrong usage | library (docs) | Report it |
+| Wiring, peer dependency versions, the app's global CSS, data, or a business rule | app | Fix the app |
+| Fixed in a newer published version | app | Upgrade |
+
+Report at <https://github.com/smarza/ng-smz/issues> (public repository: no e-mail, secret, internal URL, customer data or proprietary code). Include the requesting project, the developer, installed versions of the three packages, the use case, expected and actual behaviour with measurements, a minimal reproduction with the public API, the probable cause, the current workaround and the impact.
+
+The `smz` agent plugin does this triage, writes the report and opens the issue. It works in Claude Code, Cursor and GitHub Copilot:
+
+```text
+claude plugin marketplace add smarza/ng-smz
+claude plugin install smz@ng-smz
+```
+
+Guide (Portuguese): <https://github.com/smarza/ng-smz/blob/main/docs/agente-smz-para-consumidores.md>.
+
+If a workaround is unavoidable while the issue is open, keep it to the smallest scope and mark it: `// TODO(lib): smarza/ng-smz#<issue> — remove when <condition>`.
