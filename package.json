@@ -27,6 +27,7 @@
     "test:smz-ui-kit": "vitest run --config projects/ngx-smz-ui-kit/vitest.config.ts",
     "check:primeng": "node scripts/check-primeng-imports.mjs",
     "check:legacy-grid": "node scripts/check-legacy-grid.mjs",
+    "check:agent-plugins": "node scripts/check-agent-plugins.mjs",
     "check:design-tokens": "node scripts/design-system-inventory.mjs --check",
     "build:design-tokens": "node scripts/build-design-tokens.mjs && node scripts/sync-token-css.mjs && node scripts/build-token-catalog-doc.mjs",
     "check:design-tokens-generated": "node scripts/build-design-tokens.mjs --check && node scripts/sync-token-css.mjs --check && node scripts/build-token-catalog-doc.mjs --check",

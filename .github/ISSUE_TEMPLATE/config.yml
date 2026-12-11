@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Relatar com o plugin smz (recomendado para apps consumidores)
+    url: https://github.com/smarza/ng-smz/blob/main/docs/agente-smz-para-consumidores.md
+    about: O agente decide se o problema é da lib ou do projeto, escreve o relatório e abre o issue.

@@ -34,6 +34,7 @@ Order matters: `@ngx-smz/core` depends on the kit build, `@ngx-smz/layout` depen
 - `pnpm run test:smz-ui` — vitest unit tests of `@ngx-smz/core` (`projects/ngx-smz-ui/src/lib/**/*.spec.ts`).
 - `pnpm run e2e` — Playwright against `demos` (see `e2e/README.md`).
 - `pnpm run check:primeng`, `pnpm run check:legacy-grid` — regression gates.
+- `pnpm run check:agent-plugins` — agent marketplace gate (see "Agent marketplace").
 - CI: `.github/workflows/ci.yml` (build + lint + unit tests), `e2e-demos.yml` (Playwright), `deploy-demos-pages.yml` (GitHub Pages).
 - Merge a PR only when it has at least one completed check and every check is green. A PR with no checks is not green: GitHub reports it as `CLEAN` when Actions did not run (outage, disabled workflow). `ci.yml` runs on every pull request, so a PR without checks means Actions did not run. The ruleset "Main Protection" (`main` and `staging`) requires the checks `libs` (`ci.yml`) and `e2e-result` (`e2e-demos.yml`, green when the shards passed or were not needed); GitHub itself blocks the merge while they are missing. When Actions is down, follow "Quando o GitHub Actions não roda" in `docs/publishing-prerelease.md` (smarza/ng-smz#132).
 
@@ -112,6 +113,25 @@ npx playwright test e2e/design-system/preset-visual.spec.ts             # select
 - Do not build a Tailwind class name by concatenation; Tailwind finds classes by scanning literals.
 - Do not remove hook classes (`p-*`, `smz-*`) or `data-smz-part` attributes that apps and tests rely on.
 - Do not add tokens or fixes to the frozen legacy code: `smz-layouts/athena`, `new-athena`, `hephaestus`, `resources/scss/extras/colors.scss`, the `smz-theme-<cor>.scss` files. They are out of the contract and leave in 22.0.
+
+## Agent marketplace
+
+The repository is also the agent marketplace `ng-smz`, installed by consumer apps in Claude Code, Cursor and GitHub Copilot. Developer guide: `docs/agente-smz-para-consumidores.md`.
+
+| What | Path |
+|---|---|
+| Catalogs, one per client, same content | `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`, `.github/plugin/marketplace.json` |
+| Plugin `smz` | `plugins/smz/` (three `plugin.json`, `agents/<name>.agent.md`, `skills/<name>/SKILL.md` with `references/` and `scripts/`) |
+| Triage criteria (library or app) | `plugins/smz/skills/smz-triagem/references/criterios.md`, `sinais-de-contorno.md` |
+| Report template read by the issue script and by the label workflow | `plugins/smz/skills/smz-relatorio/references/modelo-relatorio.md` |
+| Labels from the `smz-report:v1` block | `.github/workflows/issue-labels.yml` |
+
+- Skill and agent text is Portuguese. Scripts are Node with no dependencies and run in the consumer app, never in this repository.
+- A skill links only to files inside `plugins/smz`: only the plugin folder is distributed.
+- Skills point to the `AI.md` installed in the app (`node_modules/@ngx-smz/<pkg>/`). Do not copy library knowledge into a skill.
+- The section titles and the `smz-report:v1` block of the report template are a contract with `abrir-issue.mjs`, `issue-labels.yml` and `.github/ISSUE_TEMPLATE/`. Change them together.
+- Any change to the plugin bumps `version` in the three `plugin.json` and in the three catalog entries. Run `pnpm run check:agent-plugins`.
+- The "Workarounds and reporting" section of the three `AI.md` repeats the triage rule for agents without the plugin. Keep it consistent with `criterios.md`.
 
 ## Publishing
 

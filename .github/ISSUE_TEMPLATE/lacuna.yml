@@ -1,0 +1,72 @@
+name: Lacuna (token, opção ou ponto de extensão que falta)
+description: A lib funciona como documentada, mas não permite algo que um app comum precisa.
+title: "[pacote] "
+labels: ["enhancement", "consumer-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O repositório é público. Não inclua e-mail, senha, token, endereço interno, dado real de cliente nem código proprietário além do trecho mínimo.
+  - type: dropdown
+    id: pacote
+    attributes:
+      label: Pacote
+      options:
+        - "@ngx-smz/ui-kit"
+        - "@ngx-smz/core"
+        - "@ngx-smz/layout"
+    validations:
+      required: true
+  - type: input
+    id: projeto
+    attributes:
+      label: Projeto solicitante
+      description: Nome do app (ou um apelido, se o nome não puder ser público).
+    validations:
+      required: true
+  - type: textarea
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Versões instaladas de @ngx-smz/ui-kit, @ngx-smz/core, @ngx-smz/layout, @angular/core e tailwindcss; navegador e sistema; tema (preset, modo, densidade).
+    validations:
+      required: true
+  - type: textarea
+    id: caso-de-uso
+    attributes:
+      label: Caso de uso
+      description: O que o app precisa fazer e para quem.
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que não dá para fazer
+      description: O que falta e o que já foi tentado pela API pública (tokens procurados em tokens/tokens.json, opções lidas nos tipos).
+    validations:
+      required: true
+  - type: textarea
+    id: uso-desejado
+    attributes:
+      label: Uso desejado
+      description: O código ou o trecho de tema que você gostaria de escrever.
+    validations:
+      required: true
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão
+      description: Caminho do token (componente.parte.estado.propriedade) ou assinatura da opção.
+  - type: textarea
+    id: contorno
+    attributes:
+      label: Contorno atual
+      description: O que o app faz hoje, ou "nenhum".
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto
+    validations:
+      required: true

@@ -26,6 +26,7 @@ Guias para projetos consumidores em [`docs/`](docs/):
 - [`migracao-grid-legado.md`](docs/migracao-grid-legado.md) — fim do grid legado (`grid`/`col-N`) a partir de 21.10; codemod e lint publicados em `@ngx-smz/core/scripts`.
 - [`mapeamento-prime-para-kit.md`](docs/mapeamento-prime-para-kit.md) — componente PrimeNG → equivalente no ui-kit/core.
 - [`guia-tema-tokens-e-primeflex.md`](docs/guia-tema-tokens-e-primeflex.md) — tema por tokens e migração PrimeFlex → Tailwind.
+- [`agente-smz-para-consumidores.md`](docs/agente-smz-para-consumidores.md) — agente que decide se um problema é da lib ou do projeto, escreve o relatório e abre o issue aqui; instalação no Claude Code, no Cursor e no GitHub Copilot.
 - [`prompt-migracao-sem-primeng.md`](docs/prompt-migracao-sem-primeng.md) — prompt para migrar um consumidor com um agente.
 
 ## Desenvolvimento
@@ -49,6 +50,7 @@ Os apps resolvem `@ngx-smz/*` por path alias e precisam das libs em `dist/`. A o
 | `pnpm run e2e` / `e2e:ui` / `e2e:ci` | Playwright contra o `demos` (ver [`e2e/README.md`](e2e/README.md)) |
 | `pnpm run check:primeng` | Falha se houver import de PrimeNG |
 | `pnpm run check:legacy-grid` | Falha se voltar classe do grid legado |
+| `pnpm run check:agent-plugins` | Confere o marketplace de agentes (`plugins/`, catálogos e manifestos) |
 
 CI: [`ci.yml`](.github/workflows/ci.yml) (build + lint + unit), [`e2e-demos.yml`](.github/workflows/e2e-demos.yml) (Playwright) e [`deploy-demos-pages.yml`](.github/workflows/deploy-demos-pages.yml) (GitHub Pages).
 
