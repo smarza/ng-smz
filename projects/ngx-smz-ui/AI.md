@@ -329,7 +329,7 @@ return this.http.post<Order>(url, data, this.generateDefaultHeaders({ loadingBeh
 this.ordersService.withParameters<OrdersService>({ errorHandlingType: 'none' }).getAll();
 ```
 
-- `fixDates()` is an RxJS operator. It converts, in place and recursively, string values of keys that start with `date`, end with `Date` or `Time`, start with `time`, or are `birthdate`, `createdAt`, `lastUpdate`, `lastUpdated`, `timestamp` into `Date`. Keys matching `date*`/`*Date`/`birthdate` become a local date with no time. Numbers in `date*`/`*Date` keys are read as epoch. Other keys are left as strings.
+- `fixDates()` is an RxJS operator. It converts, in place and recursively, string values of keys that start with `date`, end with `Date` or `Time`, start with `time`, or are `birthdate`, `createdAt`, `lastUpdate`, `lastUpdated`, `timestamp` into `Date`. Keys matching `date*`/`*Date`/`birthdate` become a local date with no time (the UTC day of the value); for such a key that carries a time, list it in `fixDates({ keepTime: ['scheduleDate'] })` and it keeps the instant, at any depth. Numbers in `date*`/`*Date` keys are read as epoch. Other keys are left as strings.
 - A `302` response navigates to the relative URL in the response body instead of showing an error.
 - Build URLs with `buildServerApiUrl(inject(SmzEnvironment).serverUrl, route)`.
 
@@ -702,6 +702,7 @@ With the default flattened response, controls whose value is an entity send its 
 | `multiselect('tags', ...)`, `linkedMultiselect`, `checkboxGroup` | `tagsIds` | array of `id` |
 | `text`, `number`, `switch`, `checkbox`, `calendar`, `textArea`, … | the property name | the raw value |
 
+- `calendar` returns a `Date`. Date only (default): UTC midnight of the picked day, so read the day with the UTC getters (`getUTCDate()`…) or send it as is. With `.useDateAndTime()` or `.useTimeOnly()`: the picked `Date` unchanged, so `getHours()`/`getMinutes()` give the picked local time.
 - `.overrideResponseFormat('Raw' | 'IdOnly' | 'AppendIdSuffix')` on one control changes this. `'IdOnly'` keeps the property name with the id; `'Raw'` returns the whole option object.
 - `.disableFlattenResponse()` on the form switches every entity control to `'Raw'`.
 - `.withNestedResponseKeySeparator('_')` turns a property named `address_street` into `{ address: { street } }`. The dot is not allowed.

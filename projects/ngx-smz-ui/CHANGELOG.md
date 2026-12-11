@@ -6,8 +6,21 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.12.2] - 2026-12-11
+
+Só o `@ngx-smz/core`. Sem mudança visível.
+
+### Corrigido
+
+- **Calendário com `useTimeOnly()` perdia o horário.** O valor do calendário na resposta do formulário era normalizado para meia-noite UTC sempre que `showTime` era falso, inclusive no campo só de horário: `getHours()` devolvia o deslocamento do fuso (21 em Brasília) em vez da hora escolhida. Agora a normalização só acontece quando não há horário na tela (nem `useDateAndTime()` nem `useTimeOnly()`); com `useTimeOnly()` o valor é o `Date` escolhido, com hora e minuto locais. O calendário de data continua devolvendo meia-noite UTC do dia escolhido, que deve ser lido com os getters UTC (`getUTCDate()`...) ou enviado como está. Quem contornava com `.useTimeOnly().useDateAndTime()` pode tirar o `useDateAndTime()` (smarza/ng-smz#170).
+
+### Adicionado
+
+- **`fixDates({ keepTime: [...] })`.** O `fixDates()` converte chaves `date*`, `*Date` e `birthdate` em data local sem hora, o que zera a hora de um campo de data e hora com esse nome (por exemplo `scheduleDate`) e, perto da meia-noite UTC, muda o dia. As chaves listadas em `keepTime` viram `Date` com o instante preservado, em qualquer nível do objeto. Sem a opção, nada muda. `fixDateProperties(data, options)` aceita a mesma opção; tipo `FixDatesOptions` exportado (smarza/ng-smz#170).
+
 ### Documentação
 
+- `AI.md`: `keepTime` do `fixDates` e o valor que o calendário devolve em cada modo (smarza/ng-smz#170).
 - **`AI.md`: seção "Workarounds and reporting"** e uma linha no `llms.txt`. Diz ao agente de um app consumidor para não contornar o `@ngx-smz/core` por fora (CSS contra o DOM interno, `::ng-deep`, `!important`, `as any`, `setTimeout`, patch) antes de decidir se a correção é da lib ou do app, o que um relato precisa trazer e como instalar o plugin `smz`, que faz a triagem e abre o issue. Sem mudança de código.
 
 [21.12.1] - 2026-12-10
