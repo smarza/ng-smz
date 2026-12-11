@@ -6,6 +6,10 @@ Pacote **@ngx-smz/layout** (código-fonte em `projects/ngx-smz-ui-layout`). Form
 
 [Unreleased]
 
+### Documentação
+
+- **`AI.md`: seção "Workarounds and reporting"** e uma linha no `llms.txt`. Diz ao agente de um app consumidor para não contornar o `@ngx-smz/layout` por fora (CSS contra o DOM interno, `::ng-deep`, `!important`, `as any`, `setTimeout`, patch) antes de decidir se a correção é da lib ou do app, o que um relato precisa trazer e como instalar o plugin `smz`, que faz a triagem e abre o issue. Sem mudança de código.
+
 [21.12.0] - 2026-12-07
 
 Sai junto com `@ngx-smz/ui-kit` `21.12.0` e `@ngx-smz/core` `21.12.0`. Os peers `@ngx-smz/ui-kit` e `@ngx-smz/core` passam a `>=21.12.0 <22.0.0` (o token `layout.content.maxWidth` está no catálogo do kit `21.12.0`). Mudança visível: a largura do conteúdo em telas a partir de 1960px (smarza/ng-smz#159).

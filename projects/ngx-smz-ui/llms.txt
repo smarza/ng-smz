@@ -25,5 +25,6 @@ Paths below are relative to the package root (`node_modules/@ngx-smz/core/`). JS
 
 ## Optional
 
+- [Agent plugin `smz`](https://github.com/smarza/ng-smz/blob/main/docs/agente-smz-para-consumidores.md): decides whether a problem belongs to the library or to the app, writes the report and opens the issue in `smarza/ng-smz`. Read "Workarounds and reporting" in AI.md before patching around the package from the app.
 - [Source repository](https://github.com/smarza/ng-smz): the demos app shows every builder in use.
 - [Changelog](https://github.com/smarza/ng-smz/blob/main/projects/ngx-smz-ui/CHANGELOG.md)

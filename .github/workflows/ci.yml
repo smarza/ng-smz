@@ -57,6 +57,10 @@ jobs:
       - name: PrimeNG import gate
         run: pnpm run check:primeng
 
+      # Marketplace de agentes (plugins/): catálogos e manifestos em sincronia, frontmatter e links.
+      - name: Agent plugins marketplace
+        run: pnpm run check:agent-plugins
+
       # Design System (ng-smz#89): os artefatos gerados do catalogo de tokens precisam estar em dia, e a contagem de
       # valores de estilo fixos por componente so pode descer.
       - name: Design tokens artifacts up to date

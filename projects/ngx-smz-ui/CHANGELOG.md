@@ -21,6 +21,7 @@ Só o `@ngx-smz/core`. Sem mudança visível.
 ### Documentação
 
 - `AI.md`: `keepTime` do `fixDates` e o valor que o calendário devolve em cada modo (smarza/ng-smz#170).
+- **`AI.md`: seção "Workarounds and reporting"** e uma linha no `llms.txt`. Diz ao agente de um app consumidor para não contornar o `@ngx-smz/core` por fora (CSS contra o DOM interno, `::ng-deep`, `!important`, `as any`, `setTimeout`, patch) antes de decidir se a correção é da lib ou do app, o que um relato precisa trazer e como instalar o plugin `smz`, que faz a triagem e abre o issue. Sem mudança de código.
 
 [21.12.1] - 2026-12-10
 

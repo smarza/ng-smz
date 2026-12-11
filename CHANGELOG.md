@@ -16,6 +16,16 @@ Histórico antigo **antes desta divisão** (um único ficheiro, pesquisável): [
 
 [Unreleased]
 
+### Documentação (`@ngx-smz/ui-kit`)
+
+- **`AI.md`: seção "Workarounds and reporting"** e uma linha no `llms.txt`. Diz ao agente de um app consumidor para não contornar o `@ngx-smz/ui-kit` por fora antes de decidir se a correção é da lib ou do app, o que um relato precisa trazer e como instalar o plugin `smz`. Sem mudança de código.
+
+### Demos, CI e tooling
+
+- **Marketplace de agentes `ng-smz`** na raiz do repositório (`.claude-plugin/`, `.cursor-plugin/`, `.github/plugin/`), instalável no Claude Code, no Cursor e no GitHub Copilot, com o plugin **`smz`** (`plugins/smz`): agent `smz-especialista` e skills `smz-triagem` (decide se o problema de um app consumidor é da lib ou do projeto e varre o app atrás de contornos), `smz-relatorio` (relatório em markdown com projeto e desenvolvedor solicitantes, versões, caso de uso, esperado e obtido, reprodução, causa, contorno e impacto) e `smz-abrir-issue` (valida, mostra a prévia, espera a confirmação e abre o issue em `smarza/ng-smz`). Guia para o desenvolvedor: `docs/agente-smz-para-consumidores.md`.
+- **Issues**: modelos em `.github/ISSUE_TEMPLATE/` (defeito e lacuna) com os mesmos campos do relatório, e o workflow `issue-labels.yml`, que lê o bloco `smz-report:v1` do corpo e aplica `consumer-report`, `pkg:<pacote>`, o tipo e `blocking`.
+- **Gate `pnpm run check:agent-plugins`** (`scripts/check-agent-plugins.mjs`, no job `libs` do CI): os três catálogos e os três manifestos do plugin em sincronia, frontmatter das skills e do agent, links relativos.
+
 [21.12.1] - 2026-12-09
 
 Patch do `@ngx-smz/ui-kit` (smarza/ng-smz#164). `ui-input-number`: ao receber o foco, o texto editável (ex.: `1264,57`) é escrito direto no elemento e selecionado no mesmo ciclo, em vez de depender do `setTimeout` e da renderização do binding `[value]`, que desfazia a seleção e fazia o que o usuário digitava ser acrescentado ao valor. e2e: `e2e/forms/ui-kit-input-number-focus.spec.ts`. `core` e `layout` não mudam (peers `>=21.12.0`).

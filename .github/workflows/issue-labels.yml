@@ -1,0 +1,48 @@
+name: Issue labels
+
+# Aplica labels aos issues abertos pelo plugin `smz` (plugins/smz), que termina o corpo com
+# <!-- smz-report:v1 {"tipo","pacote","versao","projeto","severidade"} -->.
+# Quem abre o issue normalmente não é colaborador e não consegue aplicar labels.
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ler o bloco smz-report e aplicar labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // O corpo do issue é texto de terceiros: só é lido como dado, e só valores de listas fechadas viram label.
+            const body = context.payload.issue.body ?? '';
+            const match = /<!-- smz-report:v1 (\{[^\n]*\}) -->/.exec(body);
+            if (!match) {
+              core.info('Issue sem bloco smz-report: nada a fazer.');
+              return;
+            }
+            let meta;
+            try {
+              meta = JSON.parse(match[1]);
+            } catch {
+              core.warning('Bloco smz-report com JSON inválido.');
+              return;
+            }
+            const byType = { 'lib-bug': 'bug', 'lib-lacuna': 'enhancement', 'lib-docs': 'documentation' };
+            const byPackage = { 'ui-kit': 'pkg:ui-kit', core: 'pkg:core', layout: 'pkg:layout' };
+            const labels = ['consumer-report'];
+            if (Object.hasOwn(byType, meta.tipo)) labels.push(byType[meta.tipo]);
+            if (Object.hasOwn(byPackage, meta.pacote)) labels.push(byPackage[meta.pacote]);
+            if (meta.severidade === 'bloqueia') labels.push('blocking');
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.issue.number,
+              labels,
+            });
+            core.info(`Labels aplicados: ${labels.join(', ')}`);
