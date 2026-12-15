@@ -7,7 +7,8 @@ import { SMZ_DARK_ROOT_SELECTORS } from '@ngx-smz/ui-kit';
  * ("Attempting to parse an unsupported color function") and the PDF is never generated.
  *
  * These helpers run inside html2canvas `onclone`: they rewrite, as inline `!important` declarations on the cloned
- * elements only, every computed colour html2canvas reads into `rgb()`/`rgba()`. The page itself is not touched.
+ * elements only, every computed colour html2canvas reads into `rgb()`/`rgba()`. The page itself is not touched, except
+ * by `smzWithHtml2CanvasLightClone`, which puts it in light mode only while html2canvas builds the clone.
  */
 
 /** Colour functions html2canvas 1.x cannot parse. Computed values hold them without nested parentheses. */
@@ -217,5 +218,55 @@ export function smzWithHtml2CanvasColorFix(
     return typeof previous === 'function'
       ? (previous as (clonedDocument: Document, clonedElement: HTMLElement) => unknown)(clonedDocument, clonedElement)
       : undefined;
+  };
+}
+
+/** Stops every transition, so a computed style read right after the mode changes is the final value. */
+const NO_TRANSITION_CSS = '*, *::before, *::after { transition: none !important; }';
+
+/**
+ * Puts the page itself in light mode until the running script ends, and returns without waiting. The restore runs as a
+ * microtask: after the synchronous code that called this, and before the browser paints, so nothing is seen on screen.
+ * Does nothing when the page is not dark.
+ */
+function lightModeUntilMicrotask(doc: Document): void {
+  const root = doc.documentElement;
+  if (!root.matches(SMZ_DARK_ROOT_SELECTORS.join(','))) {
+    return;
+  }
+
+  const attributes = ['class', 'data-smz-mode', 'style'].map((name) => ({ name, value: root.getAttribute(name) }));
+  const noTransition = doc.createElement('style');
+  noTransition.textContent = NO_TRANSITION_CSS;
+  doc.head.appendChild(noTransition);
+  smzForceLightModeForExport(doc);
+
+  queueMicrotask(() => {
+    attributes.forEach(({ name, value }) => (value == null ? root.removeAttribute(name) : root.setAttribute(name, value)));
+    // Applies the restored styles while transitions are still off; otherwise the page would fade back to dark.
+    void doc.body.offsetHeight;
+    noTransition.remove();
+  });
+}
+
+/**
+ * html2canvas options that make it copy the light colours of the page (smarza/ng-smz#175).
+ *
+ * html2canvas 1.x treats every tag with a hyphen (`<smz-document-table>`) as a custom element and writes the computed
+ * style of the live page inline in its clone and in all its descendants. That happens before `onclone`, so light mode
+ * has to be on in the page itself while the clone is built. `ignoreElements` is the only option called at that moment
+ * (first for `<head>`, right after the clone starts), and the build is synchronous: the page goes back to its mode as
+ * soon as it ends, with or without an error. The `ignoreElements` the app passed still decides what is ignored.
+ */
+export function smzWithHtml2CanvasLightClone<T extends object>(
+  options: T,
+): T & { ignoreElements: (element: Element) => boolean } {
+  const previous = (options as { ignoreElements?: unknown }).ignoreElements;
+  return {
+    ...options,
+    ignoreElements: (element: Element): boolean => {
+      lightModeUntilMicrotask(element.ownerDocument);
+      return typeof previous === 'function' ? Boolean((previous as (element: Element) => unknown)(element)) : false;
+    },
   };
 }

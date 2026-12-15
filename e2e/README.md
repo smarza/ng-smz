@@ -49,6 +49,7 @@ pnpm run lint:e2e
 | `dialogs/` | `SmzDialogBuilder`, validação do footer, dialog sobre drawer |
 | `tables/` | `SmzTableBuilder`, filtros de coluna, multi-seleção, persistência de viewport |
 | `login-return/` | retorno à rota tentada após login (`@ngx-smz/core`) |
+| `documents/` | PDF do `smz-ui-document` pelo html2canvas real (`document-pdf-dark.spec.ts`): o arquivo sai igual com o app em claro e em escuro nos renderers `html2pdf` e `jspdf`, e a tela não pisca durante a exportação |
 | `toast/` | `ui-toast` na página `/toast`: severidades, role e contraste, barra de progresso e pausa, ação, carregamento, repetidas, limite da pilha, posições e API do core |
 | `tooltip/` | `smzTooltip` do ui-kit na página `/tooltip`: hover, foco por teclado, seta e inversão de lado, aquecimento, overflow, conteúdo rico, toque longo e contraste |
 | `layout/` | rede de proteção do grid: geometria (`grid-geometry.spec.ts`) e visual (`grid-visual.spec.ts`) |

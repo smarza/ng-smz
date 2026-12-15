@@ -6,6 +6,14 @@ Pacote **@ngx-smz/core** (código-fonte em `projects/ngx-smz-ui`). Formato: [Kee
 
 [Unreleased]
 
+[21.12.3] - 2026-12-15
+
+Só o `@ngx-smz/core`. Na tela, sem mudança visível.
+
+### Corrigido
+
+- **PDF de documentos no modo escuro: o texto das tabelas saía com a cor do escuro.** A correção do 21.10.6 punha o clone no modo claro no `onclone`, mas o html2canvas copia inline o estilo calculado da página para tudo o que está dentro de um elemento com hífen na tag (`smz-document-content`, `smz-document-table`), e faz isso antes do `onclone`. Uma célula cuja cor acompanha o modo (por exemplo `var(--smz-fg)`) saía quase branca sobre o papel branco. Agora a página fica no modo claro só enquanto o html2canvas monta o clone, e volta ao modo em que estava antes da próxima pintura, também quando a geração falha. Vale para os renderers `html2pdf` e `jspdf`. Os `onclone` e `ignoreElements` que o app passa continuam sendo chamados (smarza/ng-smz#175).
+
 [21.12.2] - 2026-12-11
 
 Só o `@ngx-smz/core`. Sem mudança visível.
