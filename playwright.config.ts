@@ -28,7 +28,7 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         baseURL: 'http://localhost:4105',
       },
-      testMatch: /(forms|tables|dialogs|login-return|layout|toast|tooltip|design-system|theme-editor)\/.*\.spec\.ts$/,
+      testMatch: /(forms|tables|dialogs|documents|login-return|layout|toast|tooltip|design-system|theme-editor)\/.*\.spec\.ts$/,
     },
   ],
   webServer: {

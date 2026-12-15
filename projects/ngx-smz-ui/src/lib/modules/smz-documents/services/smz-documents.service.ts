@@ -8,7 +8,7 @@ import { ApplicationActions } from '../../../state/global/application/applicatio
 import { SmzDocumentState } from '../models/smz-document';
 import { ToastActions } from '../../../state/global/application/application.actions.toast';
 import { SmzJsPdfUtils } from './jspdf-utils';
-import { smzWithHtml2CanvasColorFix } from './html2canvas-colors';
+import { smzWithHtml2CanvasColorFix, smzWithHtml2CanvasLightClone } from './html2canvas-colors';
 
 const INITIAL_ZOOM = 1;
 
@@ -94,7 +94,7 @@ export class SmzDocumentsService {
               .from(element.nativeElement)
               .set({
                 ...html2pdfOptions,
-                html2canvas: { ...html2pdfOptions.html2canvas, onclone: smzWithHtml2CanvasColorFix(html2pdfOptions.html2canvas?.['onclone']) },
+                html2canvas: smzWithHtml2CanvasLightClone({ ...html2pdfOptions.html2canvas, onclone: smzWithHtml2CanvasColorFix(html2pdfOptions.html2canvas?.['onclone']) }),
               } as object)
               .toPdf();
 
@@ -140,7 +140,7 @@ export class SmzDocumentsService {
           doc.addFont('assets/fonts/Roboto-Bold.ttf', 'Bold', 'normal', 700);
 
           const htmlOptions = cloneDeep(state.export.htmlOptions) ?? {};
-          htmlOptions.html2canvas = { ...htmlOptions.html2canvas, onclone: smzWithHtml2CanvasColorFix(htmlOptions.html2canvas?.onclone) } as typeof htmlOptions.html2canvas;
+          htmlOptions.html2canvas = smzWithHtml2CanvasLightClone({ ...htmlOptions.html2canvas, onclone: smzWithHtml2CanvasColorFix(htmlOptions.html2canvas?.onclone) }) as typeof htmlOptions.html2canvas;
 
           doc.html(element.nativeElement, htmlOptions).then(() => {
 
